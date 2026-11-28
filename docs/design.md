@@ -417,8 +417,12 @@ options: it's for everyone, and the tour never points at anything behind the box
   `"examples_added"` nor `"welcome_shown"` saved (`Welcome::Decide`). Anyone updating with a
   library already gets no welcome; both settings are saved then, so it never shows later. The
   library window opens by itself once the game is in gameplay (not on the loading screen or
-  character select), with the welcome in it.
-- **The welcome** (a pop-up at the library window's ID level, `###chatmsg_welcome`), two pages:
+  character select), with the welcome in front of it.
+- **The welcome** (a window of its own, `###chatmsg_welcome`, centred, with no close button: it
+  stays until it's answered), two pages. It was a pop-up until 2026-11-28; in game it never
+  showed, because every addon shares ImGui's pop-up stack and another window taking focus closes
+  an open pop-up. The window stays in front of our other windows, as the error window does, and
+  closing the library leaves it open. Its pages:
   1. "Add some example folders and macros to start with?" **Add the examples** (the Examples
      folder, see "Starter library", selected and shown) or **Start empty**. Either answer saves
      `"welcome_shown": true`; closing the game before answering asks again next time. Start
