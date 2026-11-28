@@ -259,6 +259,124 @@ namespace ChatLine
         return s;
     }
 
+    // The UTF-8 code point at s[i] and its length in bytes. A byte that doesn't start a valid
+    // sequence counts as one character U+FFFD (what the game gets), never as a space or "/".
+    size_t CodePointAt(const std::string& s, size_t i, uint32_t& aCp)
+    {
+        const unsigned char c = static_cast<unsigned char>(s[i]);
+        size_t len = 0;
+        if (c < 0x80)        { aCp = c;    len = 1; }
+        else if ((c & 0xE0) == 0xC0) { aCp = c & 0x1F; len = 2; }
+        else if ((c & 0xF0) == 0xE0) { aCp = c & 0x0F; len = 3; }
+        else if ((c & 0xF8) == 0xF0) { aCp = c & 0x07; len = 4; }
+        else { aCp = 0xFFFD; return 1; }
+        if (i + len > s.size()) { aCp = 0xFFFD; return 1; }
+        for (size_t k = 1; k < len; k++)
+        {
+        const unsigned char cc = static_cast<unsigned char>(s[i + k]);
+        if ((cc & 0xC0) != 0x80) { aCp = 0xFFFD; return 1; }
+        aCp = (aCp << 6) | (cc & 0x3F);
+        }
+        return len;
+    }
+
+    // Spaces the game might skip before a command: ASCII and Unicode white space and the
+    // invisible spaces and joiners (on purpose more than Unicode's White_Space list).
+    bool IsSpaceLike(uint32_t cp)
+    {
+        return cp == ' ' || (cp >= 0x09 && cp <= 0x0D) || cp == 0x85 || cp == 0xA0 || cp == 0x1680 ||
+           cp == 0x180E || (cp >= 0x2000 && cp <= 0x200D) || cp == 0x2028 || cp == 0x2029 ||
+           cp == 0x202F || cp == 0x205F || cp == 0x2060 || cp == 0x3000 || cp == 0xFEFF;
+    }
+
+    namespace
+    {
+        // Marks that join the character before them: accents and other combining marks,
+        // variation selectors and emoji skin tones.
+        bool IsCombining(uint32_t cp)
+        {
+            return (cp >= 0x0300 && cp <= 0x036F) || (cp >= 0x1AB0 && cp <= 0x1AFF) || (cp >= 0x1DC0 && cp <= 0x1DFF) ||
+                   (cp >= 0x20D0 && cp <= 0x20FF) || (cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0xFE20 && cp <= 0xFE2F) ||
+                   (cp >= 0x1F3FB && cp <= 0x1F3FF) || (cp >= 0xE0100 && cp <= 0xE01EF);
+        }
+    }
+
+    bool SplitLong(const Line& aLine, Line& aFirst, Line& aSecond)
+    {
+        if (!aLine.UnknownChannel.empty()) return false;
+        const std::string& msg = aLine.Message;
+        const size_t typed = Utf16Length(TypedText(aLine));
+        if (typed <= kMaxChatLength) return false;
+        const size_t prefix = typed - Utf16Length(msg); // the channel command and its space
+        if (prefix >= kMaxChatLength) return false;
+        const size_t budget = kMaxChatLength - prefix;  // units of the message that fit
+
+        // inside[k]: a cut just before byte k would break a { } or [ ] in two.
+        std::vector<bool> inside(msg.size() + 1, false);
+        for (size_t i = 0; i < msg.size(); i++)
+        {
+            const char close = msg[i] == '{' ? '}' : msg[i] == '[' ? ']' : '\0';
+            if (close == '\0') continue;
+            const size_t end = msg.find(close, i + 1);
+            if (end == std::string::npos) continue; // never closed: not a placeholder or link
+            for (size_t k = i + 1; k <= end; k++) inside[k] = true;
+            i = end;
+        }
+
+        const auto firstEnd = [&msg](size_t aCut) { while (aCut > 0 && msg[aCut - 1] == ' ') aCut--; return aCut; };
+        const auto restStart = [&msg](size_t aCut) { while (aCut < msg.size() && msg[aCut] == ' ') aCut++; return aCut; };
+        // Whether the rest would start a command: "/" after any spaces, visible or not.
+        const auto startsCommand = [&msg](size_t aAt)
+        {
+            uint32_t cp = 0;
+            while (aAt < msg.size())
+            {
+                const size_t len = CodePointAt(msg, aAt, cp);
+                if (!IsSpaceLike(cp)) return cp == '/';
+                aAt += len;
+            }
+            return false;
+        };
+
+        const size_t none = std::string::npos;
+        size_t atSpace = none, anyCut = none;
+        size_t units = 0;       // UTF-16 units of msg[0, i)
+        uint32_t prev = 0;      // the code point before i
+        size_t flagLetters = 0; // regional indicators (flag letters) in a row just before i
+        for (size_t i = 0; i < msg.size();)
+        {
+            uint32_t cp = 0;
+            const size_t len = CodePointAt(msg, i, cp);
+            if (units > budget) break;
+            const bool isFlagLetter = cp >= 0x1F1E6 && cp <= 0x1F1FF;
+            // Never between a letter and its accent, next to a zero-width joiner (emoji sequences),
+            // or between the two letters of a flag.
+            const bool joined = IsCombining(cp) || cp == 0x200D || prev == 0x200D || (isFlagLetter && flagLetters % 2 == 1);
+            const size_t rest = restStart(i);
+            if (i > 0 && !inside[i] && !joined && firstEnd(i) > 0 && rest < msg.size() && !startsCommand(rest))
+            {
+                if (msg[i] == ' ' || msg[i - 1] == ' ') atSpace = i;
+                anyCut = i;
+            }
+            units += (cp >= 0x10000) ? 2 : 1;
+            flagLetters = isFlagLetter ? flagLetters + 1 : 0;
+            prev = cp;
+            i += len;
+        }
+        const size_t cut = atSpace != none ? atSpace : anyCut;
+        if (cut == none) return false;
+
+        aFirst = aLine;
+        aFirst.Message = msg.substr(0, firstEnd(cut));
+        Line second;
+        second.Channel        = aLine.Channel;
+        second.WhisperTo      = aLine.WhisperTo;
+        second.SquadBroadcast = aLine.SquadBroadcast;
+        second.Message        = msg.substr(restStart(cut));
+        aSecond = std::move(second);
+        return true;
+    }
+
     bool RepairUtf8(std::string& aText)
     {
         const auto at = [&aText](size_t k) { return static_cast<unsigned char>(aText[k]); };

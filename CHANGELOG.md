@@ -55,6 +55,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   bolt (it was a scroll), so it reads as "chat, fast" even at small sizes.
 
 ### Added
+- **Split a long line:** a line over 199 characters now has a **Split into two lines** button
+  under it. It moves the end of the message to a new line under it, on the same channel (with
+  the same recipient or Broadcast box), breaking at the last space that fits. It never breaks
+  inside `{ }` or a chat link `[ ]`, and never so the new line starts with `/`.
 - **Import from Blish HUD:** the Import window's **From Blish HUD** brings over the macros you
   made in Blish HUD's Chat Shorts module. **Load from Blish HUD** reads them from Blish HUD's
   folder (or pick a copy of its `macros.db` in the imports folder). They go into a new

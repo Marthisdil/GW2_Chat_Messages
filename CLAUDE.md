@@ -130,7 +130,9 @@ to the todo list", add it there (don't start building it). Move agreed items int
   tested by `tests/FormatTests.cpp` with a sample file per format in `tests/samples/`.
 - `src/ChatLine.*`: the raw text format (parse and serialize, with English, German, French and
   Spanish commands), the text typed into chat, channel colours, and the 199-unit length (UTF-16
-  units, as the game counts). No Nexus or ImGui dependency. Tested by `tests/ChatLineTests.cpp`.
+  units, as the game counts), splitting a long line (`SplitLong`), and the space-like characters
+  skipped before a `/` (`IsSpaceLike`, also used by `SendPlan` for SEC-013). No Nexus or ImGui
+  dependency. Tested by `tests/ChatLineTests.cpp`.
 - `tests/`: `TestMain.cpp` runs every `Run*Tests()`, and `TestCheck.h` has `CHECK`. Add new test
   files and their sources to `tools/run_tests.ps1`.
 - `src/WorkQueue.*`: one background thread running jobs in order; a job with a key replaces
@@ -339,7 +341,7 @@ to the todo list", add it there (don't start building it). Move agreed items int
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 48).
+  the order to take them; the `#` is a fixed id (next: 49).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured

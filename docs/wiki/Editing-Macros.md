@@ -121,6 +121,19 @@ so you see the limit coming. A line over 199 gets a red line under it, "Over 199
 line won't be sent", and is refused. In Raw text the count is next to each row of **Will send**. If a line has
 placeholders, the count is shown with "~", because the real length is only known when it's sent.
 
+### Splitting a long line
+
+Under a line that's too long, **Split into two lines** moves the end of the message to a new line
+under it, on the same channel (a whisper keeps its recipient, a squad line its **Broadcast** box).
+It breaks at the last space that fits, so words stay whole. It never breaks inside `{ }` (a
+placeholder) or `[ ]` (a chat link), and never so the new line starts with `/`, which the game
+would read as a command. A message with no space where it's needed is cut after the last
+character that fits. If the new line is still too long, split it again. A macro already at its
+line limit says so instead. In Raw text, just start a new row.
+
+<!-- screenshot: split-long-line.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a line over 199 characters with its Split into two lines button.*
+
 ## Chat links
 
 Waypoint, item and other chat links (like `[&BDAEAAA=]`) work as they are: paste them into the

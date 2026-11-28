@@ -48,14 +48,8 @@ to everyone, smallest first.
 Own language files outside Advanced options (their own opt-in) and the future compatibility of
 language files were built on 2026-11-26 ("Languages", in `docs/design.md`).
 Duplicate a macro, notes on a macro and refreshing the map list after a game update were built
-on 2026-11-26 ("Features" and "Map names", in `docs/design.md`).
-
-### Split a long line (suggested 2026-11-23)
-
-When a line is over 199 characters, offer to split it into two lines on the same channel at a
-word break, instead of only showing it in red.
-
-**Advanced option?** No (2026-11-26): it only fixes a line that can't be sent as it is.
+on 2026-11-26 ("Features" and "Map names", in `docs/design.md`). Splitting a long line was
+built on 2026-11-28 ("Split a long line").
 
 ### Keyboard use of the quick menu pop-up (suggested 2026-11-23)
 

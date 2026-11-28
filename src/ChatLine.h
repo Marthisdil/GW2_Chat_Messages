@@ -51,12 +51,33 @@ namespace ChatLine
     // For whispers the recipient goes in a separate box, so it isn't included.
     std::string TypedText(const Line& aLine);
 
+    // The UTF-8 code point at s[i] and its length in bytes. A byte that doesn't start a valid
+    // sequence counts as one character U+FFFD (what the game gets), never as a space or "/".
+    size_t CodePointAt(const std::string& s, size_t i, uint32_t& aCp);
+
+    // Spaces the game might skip before a command: ASCII and Unicode white space and the
+    // invisible spaces and joiners (on purpose more than Unicode's White_Space list). Used by
+    // SendPlan (SEC-013) and SplitLong.
+    bool IsSpaceLike(uint32_t cp);
+
     // Length as the game counts it (UTF-16 code units of UTF-8 text).
     size_t Utf16Length(const std::string& aUtf8);
 
     // The longest start of aUtf8 that is at most aMaxUnits UTF-16 units, never cutting a
     // character in two. Text that already fits is returned as it is.
     std::string CutToUtf16(const std::string& aUtf8, size_t aMaxUnits);
+
+    // Splits a line that's too long for chat into two lines (docs/design.md, "Split a long line"):
+    // the first keeps as much of the message as fits with its channel command, the second gets
+    // the rest, on the same channel with the same recipient and Broadcast box (not the original's
+    // Extra fields). It breaks at the last space that fits; never inside { } (a placeholder) or
+    // [ ] (a chat link), and never so the second line starts with "/", even after spaces or
+    // invisible characters (IsSpaceLike): that would type a command. With no such space it cuts
+    // after the last whole character that fits, never before an accent or other combining mark,
+    // next to a zero-width joiner, or inside a flag's pair of letters. Counted on the raw
+    // text: placeholders are filled in later. Returns false, leaving the outputs alone, when the
+    // line already fits, has a newer version's channel, or has no place to break.
+    bool SplitLong(const Line& aLine, Line& aFirst, Line& aSecond);
 
     // Makes raw text from a file or the clipboard valid UTF-8, as a macro's lines must be (they're
     // saved as JSON): every byte sequence that isn't UTF-8 (a stray byte, a cut-off character, an
