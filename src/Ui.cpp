@@ -1007,7 +1007,6 @@ namespace
         s_TourEntered = true;
     }
 
-
     // --- Folding sections of the details pane (docs/design.md, "Macro editor layout") --------------
 
     EditorLayout::Sections s_Sections; // settings.json "editor_sections": which sections are open
@@ -4348,7 +4347,7 @@ namespace
     // no close button, so it stays until it's answered.
     void DrawWelcomeWindow()
     {
-        if (!s_WelcomeOpen) return;
+        if (!s_WelcomeOpen || s_TourOn) return; // the tour (from the options page) goes first
         const ImVec2 screen = ImGui::GetIO().DisplaySize;
         ImGui::SetNextWindowPos(ImVec2(screen.x * 0.5f, screen.y * 0.5f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         const float width = std::min(Px(460.0f), screen.x);
@@ -4376,7 +4375,16 @@ namespace
             if (ImGui::Button(T("Add the examples")))
             {
                 NoteWelcomeShown();
-                if (Node* ex = Examples::Add(s_Tree))
+                // The library stays usable while the welcome is up, so the examples may already
+                // be there (the options page's button): show them instead of adding a second copy.
+                if (Node* had = Examples::Find(s_Tree))
+                {
+                    s_SelectedId = had->Id; // selected and shown, as a new one would be
+                    for (Node* p = had->Parent; p; p = p->Parent) p->Expanded = true;
+                    MarkDirty();
+                    s_ShowMainWindow = true;
+                }
+                else if (Node* ex = Examples::Add(s_Tree))
                 {
                     ShowNewExamples(*ex, T("Added the example macros in a new Examples folder."));
                     s_ShowMainWindow = true; // to show them, if the library was closed meanwhile
@@ -5565,7 +5573,7 @@ void Ui::Render()
     }
     UiFont::NewFrame();
     UiFont::Push(); // the chosen text size, for our windows only
-    if (s_WelcomePending && InGameplay()) // a first run: the library opens with the welcome in it
+    if (s_WelcomePending && InGameplay()) // a first run: the library opens, with the welcome in front
     {
         s_WelcomePending = false;
         s_ShowMainWindow = true;
