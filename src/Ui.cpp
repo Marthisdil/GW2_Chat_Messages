@@ -4331,6 +4331,7 @@ namespace
     bool s_WelcomeShown   = false; // settings.json "welcome_shown"
     bool s_WelcomePending = false; // a first run: open the library and the welcome once in gameplay
     bool s_WelcomeOpen    = false; // the welcome window is up (until it's answered)
+    bool s_WelcomeExamples = false; // the Examples folder was there when it opened (not looked up per frame)
 
     // The welcome was answered (or wasn't needed): it never shows again. "welcome_pending" is
     // cleared with it.
@@ -4344,9 +4345,9 @@ namespace
 
     // One page: the Examples folder (added by Ui::Init on a first run) and the tour offer (Take
     // the tour / Not now). "welcome_shown" is saved with the answer; closing the game before it
-    // asks again ("welcome_pending"). A window of its own, not a pop-up: every addon shares ImGui's pop-up stack, and another
-    // window taking focus closed the pop-up before anyone saw it (in game, 2026-11-28). It has
-    // no close button, so it stays until it's answered.
+    // asks again ("welcome_pending"). A window of its own, not a pop-up: every addon shares
+    // ImGui's pop-up stack, and another window taking focus closed the pop-up before anyone saw
+    // it (in game, 2026-11-28). It has no close button, so it stays until it's answered.
     void DrawWelcomeWindow()
     {
         if (!s_WelcomeOpen || s_TourOn) return; // the tour (from the options page) goes first
@@ -4367,10 +4368,13 @@ namespace
         ImGui::TextWrapped(T("Chat Messages keeps your chat macros: one or more lines, each typed into its own chat "
                            "channel, sorted into folders."));
         ImGui::Spacing();
-        ImGui::TextWrapped(T("Your library starts with an Examples folder: macros with several lines, channels, a whisper, "
-                             "placeholders and filters, and no hotkeys. Try them, change them or delete them. The "
-                             "addon's options page can add them again."));
-        ImGui::Spacing();
+        if (s_WelcomeExamples) // not if adding them failed, or they were deleted before this
+        {
+            ImGui::TextWrapped(T("Your library starts with an Examples folder: macros with several lines, channels, a whisper, "
+                                 "placeholders and filters, and no hotkeys. Try them, change them or delete them. The "
+                                 "addon's options page can add them again."));
+            ImGui::Spacing();
+        }
         ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "
                            "(%zu steps). You can stop at any time, and take it again from the addon's options page."),
                            Welcome::Steps().size());
@@ -5597,6 +5601,7 @@ void Ui::Render()
         s_WelcomePending = false;
         s_ShowMainWindow = true;
         s_WelcomeOpen    = true;
+        s_WelcomeExamples = Examples::Find(s_Tree) != nullptr; // once, not every frame
     }
     if (s_NotesPending && InGameplay())
     {
