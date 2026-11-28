@@ -2,13 +2,21 @@
 
 #include "Localization.h"
 
-Welcome::Start Welcome::Decide(bool aExamplesAdded, bool aWelcomeShown, bool aNoLibrary, bool aTreeEmpty)
+Welcome::Start Welcome::Decide(bool aExamplesAdded, bool aWelcomeShown, bool aWelcomePending, bool aNoLibrary,
+                               bool aTreeEmpty)
 {
     Start s;
-    if (aWelcomeShown) return s; // answered before ("Start empty" leaves "examples_added" unset)
+    if (aWelcomeShown) return s; // answered before
+    if (aWelcomePending)
+    {
+        s.ShowWelcome = true; // the examples were added last time: just the tour offer again
+        return s;
+    }
     if (!aExamplesAdded && aNoLibrary && aTreeEmpty)
     {
-        s.ShowWelcome = true; // both settings are saved when the user answers
+        s.ShowWelcome = true; // "welcome_shown" is saved when the user answers
+        s.AddExamples = true; // "examples_added" is saved when they're added
+        s.MarkPending = true;
         return s;
     }
     s.MarkShown         = true;

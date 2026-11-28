@@ -14,18 +14,18 @@ new folder or macro inside it.
 
 ## The welcome and the tour
 
-The first time the addon starts (with no library yet), the library window opens by itself once
-you're in game, with a welcome in front of it. The welcome stays until you answer it (closing the
-library leaves it open), and if you close the game first, it asks again next time:
+The first time the addon starts (with no library yet), your library starts with the
+[Examples folder](#the-examples-folder), and the library window opens by itself once you're in
+game, with a welcome in front of it. The welcome asks **Take a short tour of the library
+window?** It stays until you answer it (closing the library leaves it open), and if you close
+the game first, it asks again next time.
 
-1. **Add some example folders and macros to start with?** **Add the examples** puts the
-   [Examples folder](#the-examples-folder) in your library; **Start empty** adds nothing (you can
-   add them later).
-2. **Take a short tour of the library window?** The tour has eight steps. Each one outlines a
-   part of the window in yellow (the tree, New folder and New macro, the search box, a macro's
-   **Send now** and **Preview**, its lines and its folding sections) with a box beside it; the
-   last two tell you about the quick menu and the options page. **Back** and **Next** move
-   between the steps, and **Skip the tour** stops it. Closing the library window stops it too.
+The tour has eight steps. Each one outlines a part of the window in yellow (the tree, New
+folder and New macro, the search box, a macro's **Send now** and **Preview**, its lines and its
+folding sections) with a box beside it; the last two tell you about the quick menu and the
+options page. It opens the Examples folder and shows you one of its macros (**Two channels**).
+**Back** and **Next** move between the steps, and **Skip the tour** stops it. Closing the
+library window stops it too.
 
 To take the tour again, click **Take the tour** on the addon's page in Nexus options. If you
 update from an older version and already have macros, you don't get the welcome.
@@ -38,7 +38,7 @@ update from an older version and already have macros, you don't get the welcome.
 
 ## The Examples folder
 
-If you say yes in the welcome, an **Examples** folder shows what a macro can do. Select a macro to see how it's made, try **Preview** or **Send now**, and change or
+A new library starts with an **Examples** folder that shows what a macro can do. None of them has a hotkey, so nothing is sent until you choose to. Select a macro to see how it's made, try **Preview** or **Send now**, and change or
 delete anything you like. It's an ordinary folder.
 
 ```

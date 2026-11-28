@@ -474,11 +474,7 @@
     "%zu macro(s) active here": "%zu Makro(s) hier aktiv",
     "Your library is empty. Create a folder or a macro to get started.": "Deine Bibliothek ist leer. Erstelle einen Ordner oder ein Makro, um loszulegen.",
     "Chat Messages keeps your chat macros: one or more lines, each typed into its own chat channel, sorted into folders.": "Chat Messages verwaltet deine Chat-Makros: eine oder mehrere Zeilen, jede in ihren eigenen Chat-Kanal getippt, in Ordnern sortiert.",
-    "Add some example folders and macros to start with? They show several lines, channels, a whisper, placeholders and filters, and have no hotkeys. You can change or delete them, and add them again later from the addon's options page.": "Zum Start ein paar Beispielordner und -makros hinzufügen? Sie zeigen mehrere Zeilen, Kanäle, ein Flüstern, Platzhalter und Filter und haben keine Tastenkürzel. Du kannst sie ändern oder löschen und später auf der Optionsseite des Addons erneut hinzufügen.",
-    "Add the examples": "Beispiele hinzufügen",
-    "Clicked \"Add the examples\" in the welcome": "Im Willkommensfenster auf „Beispiele hinzufügen“ geklickt",
-    "The example macros couldn't be added.": "Die Beispielmakros konnten nicht hinzugefügt werden.",
-    "Start empty": "Leer beginnen",
+    "Your library starts with an Examples folder: macros with several lines, channels, a whisper, placeholders and filters, and no hotkeys. Try them, change them or delete them. The addon's options page can add them again.": "Deine Bibliothek beginnt mit einem Ordner „Beispiele“: Makros mit mehreren Zeilen, Kanälen, einem Flüstern, Platzhaltern und Filtern, ohne Tastenkürzel. Probiere sie aus, ändere oder lösche sie. Die Optionsseite des Addons kann sie erneut hinzufügen.",
     "Take a short tour of the library window? It points at each part, one step at a time (%zu steps). You can stop at any time, and take it again from the addon's options page.": "Eine kurze Tour durch das Bibliotheksfenster machen? Sie zeigt Schritt für Schritt auf jeden Teil (%zu Schritte). Du kannst jederzeit aufhören und sie auf der Optionsseite des Addons wiederholen.",
     "Take the tour": "Tour starten",
     "Not now": "Nicht jetzt",
@@ -935,5 +931,12 @@
     "The quick menu": "Das Schnellmenü",
     "Click the speech bubble with the lightning bolt in the Nexus bar to open this library. Right-click it for the quick menu: your favourites and recent macros, ready to send. You can set keys for both in Nexus > Options > Keybinds.": "Klicke auf die Sprechblase mit dem Blitz in der Nexus-Leiste, um diese Bibliothek zu öffnen. Ein Rechtsklick darauf öffnet das Schnellmenü: deine Favoriten und zuletzt gesendeten Makros, bereit zum Senden. Tasten für beides legst du unter Nexus > Optionen > Tastenbelegung fest.",
     "The addon's options are in Nexus > Options, under Chat Messages: text size, language, the trash bin, backups and more. Features for experienced players are behind the Advanced options box there. You can run this tour again from that page too.": "Die Optionen des Addons findest du unter Nexus > Optionen bei Chat Messages: Textgröße, Sprache, Papierkorb, Sicherungen und mehr. Funktionen für erfahrene Spieler liegen dort hinter dem Kästchen „Erweiterte Optionen“. Auf dieser Seite kannst du auch die Tour wiederholen."
+  },
+  "Unused": {
+    "Add some example folders and macros to start with? They show several lines, channels, a whisper, placeholders and filters, and have no hotkeys. You can change or delete them, and add them again later from the addon's options page.": "Zum Start ein paar Beispielordner und -makros hinzufügen? Sie zeigen mehrere Zeilen, Kanäle, ein Flüstern, Platzhalter und Filter und haben keine Tastenkürzel. Du kannst sie ändern oder löschen und später auf der Optionsseite des Addons erneut hinzufügen.",
+    "Add the examples": "Beispiele hinzufügen",
+    "Clicked \"Add the examples\" in the welcome": "Im Willkommensfenster auf „Beispiele hinzufügen“ geklickt",
+    "Start empty": "Leer beginnen",
+    "The example macros couldn't be added.": "Die Beispielmakros konnten nicht hinzugefügt werden."
   }
 }

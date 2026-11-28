@@ -11,28 +11,35 @@
 
 static void TestDecideWelcome()
 {
-    // A real first run: no library, nothing remembered.
-    Welcome::Start s = Welcome::Decide(false, false, true, true);
-    CHECK(s.ShowWelcome && !s.MarkShown && !s.MarkExamplesAdded);
+    // A real first run: no library, nothing remembered. The examples are added unasked.
+    Welcome::Start s = Welcome::Decide(false, false, false, true, true);
+    CHECK(s.ShowWelcome && s.AddExamples && s.MarkPending && !s.MarkShown && !s.MarkExamplesAdded);
+
+    // The first run's welcome wasn't answered (the game closed): the tour offer again, and
+    // nothing added again, whatever the library holds now.
+    s = Welcome::Decide(true, false, true, false, false);
+    CHECK(s.ShowWelcome && !s.AddExamples && !s.MarkPending && !s.MarkShown && !s.MarkExamplesAdded);
+    s = Welcome::Decide(true, false, true, true, true); // the examples deleted, macros.json removed
+    CHECK(s.ShowWelcome && !s.AddExamples);
 
     // An upgrade with a library: no welcome, both settings saved.
-    s = Welcome::Decide(false, false, false, false);
-    CHECK(!s.ShowWelcome && s.MarkShown && s.MarkExamplesAdded);
+    s = Welcome::Decide(false, false, false, false, false);
+    CHECK(!s.ShowWelcome && !s.AddExamples && s.MarkShown && s.MarkExamplesAdded);
     // An upgrade where the examples were added before.
-    s = Welcome::Decide(true, false, false, false);
+    s = Welcome::Decide(true, false, false, false, false);
     CHECK(!s.ShowWelcome && s.MarkShown && !s.MarkExamplesAdded);
     // macros.json removed on purpose after the examples were added: no welcome.
-    s = Welcome::Decide(true, false, true, true);
-    CHECK(!s.ShowWelcome && s.MarkShown);
+    s = Welcome::Decide(true, false, false, true, true);
+    CHECK(!s.ShowWelcome && !s.AddExamples && s.MarkShown);
     // macros.json gone but its .bak there (not a first run).
-    s = Welcome::Decide(false, false, false, true);
-    CHECK(!s.ShowWelcome && s.MarkShown && s.MarkExamplesAdded);
+    s = Welcome::Decide(false, false, false, false, true);
+    CHECK(!s.ShowWelcome && !s.AddExamples && s.MarkShown && s.MarkExamplesAdded);
 
-    // Welcome answered with "Start empty", then the game restarted with still no library.
-    s = Welcome::Decide(false, true, true, true);
-    CHECK(!s.ShowWelcome && !s.MarkShown && !s.MarkExamplesAdded);
-    s = Welcome::Decide(true, true, false, false);
-    CHECK(!s.ShowWelcome && !s.MarkShown && !s.MarkExamplesAdded);
+    // Welcome answered, then the game restarted with no library: nothing, pending or not.
+    s = Welcome::Decide(false, true, false, true, true);
+    CHECK(!s.ShowWelcome && !s.AddExamples && !s.MarkShown && !s.MarkExamplesAdded);
+    s = Welcome::Decide(true, true, true, false, false);
+    CHECK(!s.ShowWelcome && !s.AddExamples && !s.MarkShown && !s.MarkExamplesAdded);
 }
 
 static void TestTourSteps()

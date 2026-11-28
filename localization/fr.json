@@ -474,11 +474,7 @@
     "%zu macro(s) active here": "%zu macro(s) active(s) ici",
     "Your library is empty. Create a folder or a macro to get started.": "Votre bibliothèque est vide. Créez un dossier ou une macro pour commencer.",
     "Chat Messages keeps your chat macros: one or more lines, each typed into its own chat channel, sorted into folders.": "Chat Messages garde vos macros de chat : une ou plusieurs lignes, chacune tapée dans son propre canal, rangées dans des dossiers.",
-    "Add some example folders and macros to start with? They show several lines, channels, a whisper, placeholders and filters, and have no hotkeys. You can change or delete them, and add them again later from the addon's options page.": "Ajouter quelques dossiers et macros d'exemple pour commencer ? Ils montrent plusieurs lignes, des canaux, un chuchotement, des variables et des filtres, et n'ont aucun raccourci. Vous pouvez les modifier ou les supprimer, et les rajouter plus tard depuis la page d'options de l'addon.",
-    "Add the examples": "Ajouter les exemples",
-    "Clicked \"Add the examples\" in the welcome": "Clic sur « Ajouter les exemples » dans l'accueil",
-    "The example macros couldn't be added.": "Les macros d'exemple n'ont pas pu être ajoutées.",
-    "Start empty": "Commencer à vide",
+    "Your library starts with an Examples folder: macros with several lines, channels, a whisper, placeholders and filters, and no hotkeys. Try them, change them or delete them. The addon's options page can add them again.": "Votre bibliothèque commence avec un dossier « Exemples » : des macros avec plusieurs lignes, des canaux, un chuchotement, des variables et des filtres, sans raccourci. Essayez-les, modifiez-les ou supprimez-les. La page d'options de l'addon peut les rajouter.",
     "Take a short tour of the library window? It points at each part, one step at a time (%zu steps). You can stop at any time, and take it again from the addon's options page.": "Faire une courte visite de la fenêtre de la bibliothèque ? Elle montre chaque partie, une étape à la fois (%zu étapes). Vous pouvez l'arrêter à tout moment et la refaire depuis la page d'options de l'addon.",
     "Take the tour": "Faire la visite",
     "Not now": "Pas maintenant",
@@ -935,5 +931,12 @@
     "The quick menu": "Le menu rapide",
     "Click the speech bubble with the lightning bolt in the Nexus bar to open this library. Right-click it for the quick menu: your favourites and recent macros, ready to send. You can set keys for both in Nexus > Options > Keybinds.": "Cliquez sur la bulle avec l'éclair dans la barre Nexus pour ouvrir cette bibliothèque. Un clic droit dessus ouvre le menu rapide : vos favoris et vos macros récentes, prêtes à envoyer. Vous pouvez définir des touches pour les deux dans Nexus > Options > Raccourcis.",
     "The addon's options are in Nexus > Options, under Chat Messages: text size, language, the trash bin, backups and more. Features for experienced players are behind the Advanced options box there. You can run this tour again from that page too.": "Les options de l'addon sont dans Nexus > Options, sous Chat Messages : taille du texte, langue, corbeille, sauvegardes et plus. Les fonctions pour joueurs expérimentés sont derrière la case « Options avancées ». Vous pouvez aussi refaire cette visite depuis cette page."
+  },
+  "Unused": {
+    "Add some example folders and macros to start with? They show several lines, channels, a whisper, placeholders and filters, and have no hotkeys. You can change or delete them, and add them again later from the addon's options page.": "Ajouter quelques dossiers et macros d'exemple pour commencer ? Ils montrent plusieurs lignes, des canaux, un chuchotement, des variables et des filtres, et n'ont aucun raccourci. Vous pouvez les modifier ou les supprimer, et les rajouter plus tard depuis la page d'options de l'addon.",
+    "Add the examples": "Ajouter les exemples",
+    "Clicked \"Add the examples\" in the welcome": "Clic sur « Ajouter les exemples » dans l'accueil",
+    "Start empty": "Commencer à vide",
+    "The example macros couldn't be added.": "Les macros d'exemple n'ont pas pu être ajoutées."
   }
 }
