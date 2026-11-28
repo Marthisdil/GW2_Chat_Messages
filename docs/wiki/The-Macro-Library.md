@@ -15,7 +15,8 @@ new folder or macro inside it.
 ## The welcome and the tour
 
 The first time the addon starts (with no library yet), the library window opens by itself once
-you're in game, with a welcome:
+you're in game, with a welcome in front of it. The welcome stays until you answer it (closing the
+library leaves it open), and if you close the game first, it asks again next time:
 
 1. **Add some example folders and macros to start with?** **Add the examples** puts the
    [Examples folder](#the-examples-folder) in your library; **Start empty** adds nothing (you can

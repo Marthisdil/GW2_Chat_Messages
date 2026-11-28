@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Fixed
+- **Welcome on a first run:** it now shows. It's a window of its own in front of the library and
+  stays until you answer it. Before, it was a pop-up that another window could close as soon as
+  it opened, so a new install got no question about the example macros and no tour offer.
 - **Whispers:** the message is typed again. The addon typed it right after Tab, before the game
   had moved to the message box, so the message was lost and nothing was sent. It now waits a
   moment after `/w` and after Tab.

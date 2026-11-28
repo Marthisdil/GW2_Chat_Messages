@@ -74,7 +74,7 @@ namespace
     constexpr char kPurgePopup[]   = TX("Delete permanently?###chatmsg_purge");
     constexpr char kExamplesReplacePopup[] = TX("Replace the examples?###chatmsg_examples_replace");
     constexpr char kExamplesAgainPopup[]   = TX("Add the examples again?###chatmsg_examples_again");
-    constexpr char kWelcomePopup[]         = TX("Welcome to Chat Messages###chatmsg_welcome");
+    constexpr char kWelcomeWindow[]        = TX("Welcome to Chat Messages###chatmsg_welcome");
     constexpr const char* kTrashSetting    = "trash_bin";
     // settings.json "examples_added": the starter library was added (or a library already
     // existed), so a macros.json removed later on purpose doesn't bring the examples back.
@@ -490,7 +490,8 @@ namespace
         if (ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup)) return false;
         const ImGuiWindow* ours[] = {ImGui::FindWindowByName(Ui::kMainWindowName),
                                      ImGui::FindWindowByName("###chatmsg_import"),
-                                     ImGui::FindWindowByName("###chatmsg_export")};
+                                     ImGui::FindWindowByName("###chatmsg_export"),
+                                     ImGui::FindWindowByName("###chatmsg_welcome")};
         bool pastError = false;
         for (const ImGuiWindow* w : GImGui->Windows) // back to front
         {
@@ -974,7 +975,7 @@ namespace
     bool   s_TourOn           = false;
     size_t s_TourStep         = 0;
     bool   s_TourEntered      = false; // the step's setup (selecting a macro) is still to do
-    bool   s_TourStartRequest = false; // the options page's "Take the tour"
+    bool   s_TourStartRequest = false; // "Take the tour" on the options page or in the welcome
     ImVec2 s_TourMin[kTourTargets];
     ImVec2 s_TourMax[kTourTargets];
     bool   s_TourSeen[kTourTargets] = {};
@@ -1006,8 +1007,6 @@ namespace
         s_TourEntered = true;
     }
 
-    void HandleWelcomeRequest(); // the first-run welcome, below with the tour's box
-    void DrawWelcomePopup();
 
     // --- Folding sections of the details pane (docs/design.md, "Macro editor layout") --------------
 
@@ -4320,8 +4319,6 @@ namespace
         HandleExamplesRequest();
         DrawExamplesReplacePopup();
         DrawExamplesAgainPopup();
-        HandleWelcomeRequest();
-        DrawWelcomePopup();
 
         ImGui::PopTextWrapPos();
         ImGui::End();
@@ -4334,7 +4331,7 @@ namespace
 
     bool s_WelcomeShown   = false; // settings.json "welcome_shown"
     bool s_WelcomePending = false; // a first run: open the library and the welcome once in gameplay
-    bool s_WelcomeRequest = false; // open the pop-up (at the library window's ID level)
+    bool s_WelcomeOpen    = false; // the welcome window is up (until it's answered)
     int  s_WelcomePage    = 0;     // 0: the examples question, 1: the tour
 
     void NoteWelcomeShown()
@@ -4344,20 +4341,27 @@ namespace
         if (!Storage::SaveSetting(Welcome::kShownSetting, true)) LogF(LOGL_WARNING, "The \"welcome shown\" setting couldn't be saved.");
     }
 
-    void HandleWelcomeRequest()
-    {
-        if (!s_WelcomeRequest) return;
-        s_WelcomeRequest = false;
-        s_WelcomePage    = 0;
-        ImGui::OpenPopup(kWelcomePopup);
-    }
-
     // Two pages: the example macros (Add / Start empty), then the tour (Take the tour / Not now).
     // "welcome_shown" is saved with the first answer; closing the game before it asks again.
-    void DrawWelcomePopup()
+    // A window of its own, not a pop-up: every addon shares ImGui's pop-up stack, and another
+    // window taking focus closed the pop-up before anyone saw it (in game, 2026-11-28). It has
+    // no close button, so it stays until it's answered.
+    void DrawWelcomeWindow()
     {
-        ImGui::SetNextWindowSize(ImVec2(Px(460.0f), 0.0f), ImGuiCond_Always);
-        if (!ImGui::BeginPopupModal(T(kWelcomePopup), nullptr, ImGuiWindowFlags_NoResize)) return;
+        if (!s_WelcomeOpen) return;
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        ImGui::SetNextWindowPos(ImVec2(screen.x * 0.5f, screen.y * 0.5f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+        const float width = std::min(Px(460.0f), screen.x);
+        ImGui::SetNextWindowSizeConstraints(ImVec2(width, 0.0f), ImVec2(width, FLT_MAX));
+        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize |
+                                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize;
+        if (!ImGui::Begin(T(kWelcomeWindow), nullptr, flags))
+        {
+            ImGui::End();
+            return;
+        }
+        // In front of the library, as the error window and the tour's box are.
+        if (OurWindowAboveError(ImGui::GetCurrentWindow())) ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
         ImGui::PushTextWrapPos(0.0f);
         if (s_WelcomePage == 0)
         {
@@ -4375,6 +4379,7 @@ namespace
                 if (Node* ex = Examples::Add(s_Tree))
                 {
                     ShowNewExamples(*ex, T("Added the example macros in a new Examples folder."));
+                    s_ShowMainWindow = true; // to show them, if the library was closed meanwhile
                     LogF(LOGL_INFO, "First run: added the example macros.");
                 }
                 else ShowError(T("Clicked \"Add the examples\" in the welcome"), T("The example macros couldn't be added."));
@@ -4396,14 +4401,14 @@ namespace
             UiFont::Row row;
             if (ImGui::Button(T("Take the tour")))
             {
-                StartTour();
-                ImGui::CloseCurrentPopup();
+                s_WelcomeOpen      = false;
+                s_TourStartRequest = true; // opens the library if it was closed
             }
             row.Next(UiFont::ButtonWidth(T("Not now")));
-            if (ImGui::Button(T("Not now"))) ImGui::CloseCurrentPopup();
+            if (ImGui::Button(T("Not now"))) s_WelcomeOpen = false;
         }
         ImGui::PopTextWrapPos();
-        ImGui::EndPopup();
+        ImGui::End();
     }
 
     // The first macro in a folder (depth first) that the search box lets the tree show, for the
@@ -5444,7 +5449,7 @@ void Ui::Init()
     // later starts empty, as before (docs/design.md, "First-run welcome and tour").
     s_ExamplesRequest = false;
     s_WelcomePending  = false;
-    s_WelcomeRequest  = false;
+    s_WelcomeOpen     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     Welcome::Start start;
@@ -5532,7 +5537,7 @@ void Ui::Shutdown()
     s_Recent.Clear();
     s_ExamplesRequest = false;
     s_WelcomePending  = false;
-    s_WelcomeRequest  = false;
+    s_WelcomeOpen     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_NotesPending    = false;
@@ -5564,7 +5569,8 @@ void Ui::Render()
     {
         s_WelcomePending = false;
         s_ShowMainWindow = true;
-        s_WelcomeRequest = true;
+        s_WelcomeOpen    = true;
+        s_WelcomePage    = 0;
     }
     if (s_NotesPending && InGameplay())
     {
@@ -5584,6 +5590,7 @@ void Ui::Render()
     }
     {
         const PerfRec::Scope perf(Perf::Section::Windows);
+        DrawWelcomeWindow();
         DrawTour();
         DrawNotesWindow();
         DrawImportWindow();

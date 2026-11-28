@@ -375,7 +375,10 @@ Run W1 to W4 with **Advanced options** off (the default on a new install), then 
 **W1. The welcome.** Rename the addon folder to `GW2_Chat_Messages.keep` (a real first run).
 Start the game and load a character:
 - on the loading screen and at character select nothing opens; once in game, the library opens
-  by itself with **Welcome to Chat Messages** in it;
+  by itself with the **Welcome to Chat Messages** window in front of it, in the middle of the
+  screen (it was a pop-up that never showed, 2026-11-28);
+- before answering: click the library, open and click another addon's window or Nexus' menu,
+  and close the library: the welcome stays in front and open (it has no close button);
 - **Start empty**: the second page asks about the tour; **Not now**: an empty library. Close the
   game: `settings.json` has `"welcome_shown": true`, no `"examples_added"`, and `"notes_seen"`
   is this version. Start again: no welcome;
@@ -1134,7 +1137,7 @@ back to about the same size.
 
 **M2. Everything follows.** At the biggest size, check: the tree, the macro editor (the header and its **...** menu, lines,
 Where it's active, Hotkey and favourite, Note, and Advanced with Raw text and the text file link), the Rename and Delete pop-ups, the Import window, the
-quick menu pop-up, the Quick Access right-click menu, the welcome pop-up and What's new (session
+quick menu pop-up, the Quick Access right-click menu, the welcome window and What's new (session
 W), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
 
 **M3. Nothing cut off.** At the biggest size, make the library window narrow:
