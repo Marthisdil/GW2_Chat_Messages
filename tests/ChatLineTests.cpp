@@ -253,6 +253,124 @@ static void TestColors()
     CHECK(ChannelColor(EChannel::Whisper) == ChannelColor(EChannel::Reply));
 }
 
+// "Split a long line" (docs/design.md): ChatLine::SplitLong.
+static void TestSplitLong()
+{
+    const size_t max = kMaxChatLength;
+    Line a, b;
+
+    // A line that fits isn't split; neither is a newer version's channel.
+    Line l = ParseLine("/s short");
+    CHECK(!SplitLong(l, a, b));
+    l.Message = std::string(max, 'x');
+    l.UnknownChannel = "future";
+    CHECK(!SplitLong(l, a, b));
+
+    // Words of 9 letters + a space: the break is at the last space that fits, with the channel
+    // command counted ("/s " is 3), and the spaces at the break are dropped.
+    std::string words;
+    for (int i = 0; i < 30; i++) words += (i ? " " : "") + std::string(9, static_cast<char>('a' + i % 26));
+    l = ParseLine("/s " + words);
+    CHECK(SplitLong(l, a, b));
+    CHECK(a.Channel == EChannel::Say && b.Channel == EChannel::Say);
+    CHECK(Utf16Length(TypedText(a)) <= max);
+    CHECK(a.Message.size() == 189 && a.Message.back() != ' ');  // 19 words: 19 * 10 - 1
+    CHECK(b.Message.front() != ' ' && a.Message + " " + b.Message == words);
+    CHECK(Utf16Length(TypedText(b)) <= max);
+    // Current channel: no command, so all 199 units are the message: exactly 20 words fit.
+    l = ParseLine(words);
+    CHECK(SplitLong(l, a, b) && a.Message.size() == 199 && a.Channel == EChannel::Current);
+
+    // Whisper and Squad keep their recipient and Broadcast box on the second line.
+    l = ParseLine("/w [Some Name] " + words);
+    CHECK(SplitLong(l, a, b));
+    CHECK(a.WhisperTo == "Some Name" && b.WhisperTo == "Some Name" && b.Channel == EChannel::Whisper);
+    l = ParseLine("/d ! " + words);
+    CHECK(SplitLong(l, a, b) && a.SquadBroadcast && b.SquadBroadcast && b.Channel == EChannel::Squad);
+
+    // No space at all: cut after the last character that fits, never in the middle of one.
+    l = ParseLine("/s " + std::string(250, 'z'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(196, 'z') && b.Message == std::string(54, 'z'));
+    std::string emoji;
+    for (int i = 0; i < 120; i++) emoji += "\xF0\x9F\x98\x80"; // 2 units each
+    l = ParseLine(emoji);
+    CHECK(SplitLong(l, a, b) && Utf16Length(a.Message) == 198 && a.Message + b.Message == emoji);
+
+    // Never inside { } or [ ]: the break moves to before it.
+    const std::string head = std::string(185, 'h') + " ";
+    l = ParseLine(head + "{map} and more words after it here");      // "{map}" fits: the break is after it
+    CHECK(SplitLong(l, a, b) && a.Message.size() > head.size());
+    l = ParseLine(head + "[&BDAEAAA=BDAEAAA=] after the link");       // a link that goes past the limit
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(185, 'h') && b.Message.rfind("[&BDAEAAA=BDAEAAA=]", 0) == 0);
+    l = ParseLine(head + "{random 1 100} then the rest of it");       // spaces inside { } aren't breaks
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(185, 'h') && b.Message.rfind("{random 1 100}", 0) == 0);
+    l = ParseLine(std::string(190, 'h') + "{" + std::string(30, 'x')); // never closed: an ordinary character
+    CHECK(SplitLong(l, a, b) && Utf16Length(a.Message) == max);
+
+    // The second line never starts with "/": the break moves back a word.
+    l = ParseLine(std::string(185, 'w') + " xx /" + std::string(30, 'c')); // the last space that fits is before "/"
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(185, 'w') && b.Message == "xx /" + std::string(30, 'c'));
+    l = ParseLine(std::string(190, 'w') + " /wave " + std::string(30, 'q'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(190, 'w') + " /wave");
+    // Nowhere to break: one long chat link.
+    l = ParseLine("[&" + std::string(250, 'A') + "]");
+    CHECK(!SplitLong(l, a, b));
+    // Only a "/" could start the rest: no split.
+    l = ParseLine("x" + std::string(250, '/'));
+    CHECK(!SplitLong(l, a, b));
+
+    // Invisible or other spaces before a "/" count as spaces (code review): a zero-width space,
+    // a no-break space and an ideographic space never start the second line before a "/".
+    for (const char* sp : { "\xE2\x80\x8B", "\xC2\xA0", "\xE3\x80\x80" })
+    {
+        l = ParseLine(std::string(190, 'w') + sp + "/w Name " + std::string(30, 'q'));
+        CHECK(SplitLong(l, a, b));
+        uint32_t cp = 0;
+        size_t at = 0;
+        while (at < b.Message.size())
+        {
+            const size_t n = CodePointAt(b.Message, at, cp);
+            if (!IsSpaceLike(cp)) break;
+            at += n;
+        }
+        CHECK(at < b.Message.size() && b.Message[at] != '/');
+        CHECK(a.Message + " " + b.Message == l.Message); // it breaks at the space after "Name"
+    }
+
+    // The hard cut never splits a letter from its accent, an emoji sequence, or a flag.
+    const std::string accent = "e\xCC\x81"; // e + U+0301
+    l = ParseLine(std::string(198, 'e') + accent + std::string(20, 'z'));
+    CHECK(SplitLong(l, a, b));
+    CHECK(a.Message == std::string(198, 'e') && b.Message == accent + std::string(20, 'z'));
+    const std::string family = "\xF0\x9F\x91\xA9\xE2\x80\x8D\xF0\x9F\x91\xA7"; // woman, ZWJ, girl: 5 units
+    l = ParseLine(std::string(196, 'x') + family + std::string(20, 'z'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(196, 'x') && b.Message.rfind(family, 0) == 0);
+    const std::string flag = "\xF0\x9F\x87\xA9\xF0\x9F\x87\xAA"; // D + E regional indicators: 4 units
+    l = ParseLine(std::string(197, 'x') + flag + flag + std::string(20, 'z'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(197, 'x') && b.Message.rfind(flag + flag, 0) == 0);
+    l = ParseLine(std::string(193, 'x') + flag + flag + std::string(20, 'z')); // the first flag fits
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(193, 'x') + flag && b.Message.rfind(flag, 0) == 0);
+    // England's flag: a black flag and tag characters, 14 units; never cut inside.
+    const std::string england = "\xF0\x9F\x8F\xB4\xF3\xA0\x81\xA7\xF3\xA0\x81\xA2\xF3\xA0\x81\xA5"
+                                "\xF3\xA0\x81\xAE\xF3\xA0\x81\xA7\xF3\xA0\x81\xBF";
+    l = ParseLine(std::string(190, 'x') + england + std::string(20, 'z'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(190, 'x') && b.Message.rfind(england, 0) == 0);
+
+    // Long text in brackets is ordinary text (code review): it splits at a space inside.
+    std::string note = "[note:";
+    for (int i = 0; i < 30; i++) note += " word" + std::to_string(i);
+    note += "]";
+    l = ParseLine("/s " + note);
+    CHECK(SplitLong(l, a, b) && a.Message.size() > 150 && Utf16Length(TypedText(a)) <= max);
+    l = ParseLine("/s {" + std::string(70, 'x') + " " + std::string(150, 'y') + "}"); // a { } over 64 bytes
+    CHECK(SplitLong(l, a, b) && a.Message == "{" + std::string(70, 'x'));
+
+    // The count matches Utf16Length byte for byte, even for bytes that aren't UTF-8.
+    l.Channel = EChannel::Current;
+    l.Message = std::string(100, '\xFF') + std::string(50, 'z'); // each 0xFF counts 2 units
+    CHECK(SplitLong(l, a, b) && Utf16Length(a.Message) <= max && a.Message + b.Message == l.Message);
+}
+
 void RunChatLineTests()
 {
     TestParseBasic();
@@ -265,4 +383,5 @@ void RunChatLineTests()
     TestLengthLevels();
     TestCutRecipient();
     TestRepairUtf8();
+    TestSplitLong();
 }

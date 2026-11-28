@@ -9,6 +9,8 @@ namespace SendPlan
 {
     using MacroTree::EChannel;
     using MacroTree::Line;
+    using ChatLine::CodePointAt;
+    using ChatLine::IsSpaceLike;
 
     namespace
     {
@@ -24,36 +26,6 @@ namespace SendPlan
         }
 
         bool HasControlChar(const std::string& s) { return ChatLine::ControlsToSpaces(s) != s; }
-
-        // The UTF-8 code point at s[i] and its length in bytes. A byte that doesn't start a valid
-        // sequence counts as one character U+FFFD (what the game gets), never as a space or "/".
-        size_t CodePointAt(const std::string& s, size_t i, uint32_t& aCp)
-        {
-            const unsigned char c = static_cast<unsigned char>(s[i]);
-            size_t len = 0;
-            if (c < 0x80)                { aCp = c;        len = 1; }
-            else if ((c & 0xE0) == 0xC0) { aCp = c & 0x1F; len = 2; }
-            else if ((c & 0xF0) == 0xE0) { aCp = c & 0x0F; len = 3; }
-            else if ((c & 0xF8) == 0xF0) { aCp = c & 0x07; len = 4; }
-            else { aCp = 0xFFFD; return 1; }
-            if (i + len > s.size()) { aCp = 0xFFFD; return 1; }
-            for (size_t k = 1; k < len; k++)
-            {
-                const unsigned char cc = static_cast<unsigned char>(s[i + k]);
-                if ((cc & 0xC0) != 0x80) { aCp = 0xFFFD; return 1; }
-                aCp = (aCp << 6) | (cc & 0x3F);
-            }
-            return len;
-        }
-
-        // Spaces the game might skip before a command: ASCII and Unicode white space and the
-        // invisible spaces and joiners (on purpose more than Unicode's White_Space list).
-        bool IsSpaceLike(uint32_t cp)
-        {
-            return cp == ' ' || (cp >= 0x09 && cp <= 0x0D) || cp == 0x85 || cp == 0xA0 || cp == 0x1680 ||
-                   cp == 0x180E || (cp >= 0x2000 && cp <= 0x200D) || cp == 0x2028 || cp == 0x2029 ||
-                   cp == 0x202F || cp == 0x205F || cp == 0x2060 || cp == 0x3000 || cp == 0xFEFF;
-        }
 
         // Whether a "/" chat could read as a command came from a placeholder value. aText is what's
         // typed into one box (from its start); aFromValue marks the bytes that came from a value

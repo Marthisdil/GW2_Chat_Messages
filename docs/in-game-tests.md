@@ -51,7 +51,7 @@ current build.
 | 6 | X. Frame recorder | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. | Not run yet |
+| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6 (new): nothing more. | Not run yet |
 | 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
 | 11 | P. Search box | 2 | A3, F1. | Not run yet |
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
@@ -436,7 +436,7 @@ steps; none points at the Advanced section; step 8 names the box.
 
 ### V. The macro editor layout
 
-The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 with
+The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 with
 **Advanced options** off, then V5 with it on.
 
 **V1. The header.** Select `Two`:
@@ -478,6 +478,19 @@ favourite: no hotkey** (or `Ctrl+F1`, `Ctrl+F1, favourite`), **Note: none**:
 
 **V4. Big text.** Pick the biggest text size: the header, rows and sections fit and wrap; nothing
 is cut off.
+
+**V6. Split a long line.** On a new macro (Advanced options still off):
+- one Say line of 250 characters with spaces in it (paste a sentence a few times): the count is
+  red, "Over 199 characters: this line won't be sent." is under it, with **Split into two
+  lines** (hover it: the tooltip); click it: two Say lines, the first ending on a whole word,
+  both counts 199 or under, nothing lost or doubled at the break;
+- a Whisper line with a recipient, and a Squad line with **Broadcast** ticked: the new line has
+  the same recipient, and **Broadcast** ticked;
+- put `{random 1 100}` or a chat link `[&BDAEAAA=]` right where the break would be: it stays
+  whole on one of the two lines; a 300-character line: split it twice;
+- **Send now** the split macro in game: every line arrives, in order, as written;
+- add lines until **Add line** is gone, then make one too long: "To split it, make room..."
+  shows instead of the button; delete the macro.
 
 **V5. Advanced on.** Tick **Advanced options**:
 - an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
@@ -1214,7 +1227,7 @@ E1
 X1  X2  X3  X4  X5 (addon average and maximum):
 L1  L2  L3
 W1  W2  W3  W4  W5
-V1  V2  V3  V4  V5
+V1  V2  V3  V4  V6  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
 P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P9
 T1  T2  T3  T4  T5  T6

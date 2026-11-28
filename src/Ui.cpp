@@ -2367,7 +2367,7 @@ namespace
     void DrawLinesEditor(Node& aMacro)
     {
         auto& lines = aMacro.Lines;
-        int moveFrom = -1, moveTo = -1, removeAt = -1;
+        int moveFrom = -1, moveTo = -1, removeAt = -1, splitAt = -1;
         const float sp     = ImGui::GetStyle().ItemSpacing.x;
         const float frame  = ImGui::GetFrameHeight();
         const float countW = UiFont::TextWidth("~000/000");
@@ -2423,7 +2423,25 @@ namespace
 
             const size_t len = ChatLine::Utf16Length(ChatLine::TypedText(l));
             if (ChatLine::LengthLevel(len) == ChatLine::ELengthLevel::Over)
+            {
                 ImGui::TextColored(kErrorColor, T("Over %zu characters: this line won't be sent."), ChatLine::kMaxChatLength);
+                // Offer to split it at a word break (ChatLine::SplitLong; applied after the loop).
+                Line first, second;
+                if (ChatLine::SplitLong(l, first, second))
+                {
+                    if (lines.size() < kMaxLinesPerMacro)
+                    {
+                        if (ImGui::Button(T("Split into two lines"))) splitAt = i;
+                        if (ImGui::IsItemHovered())
+                            ImGui::SetTooltip(T("Moves the end of the message to a new line under this one, on the same channel.\n"
+                                              "It breaks at a space, never inside { } or [ ]."));
+                    }
+                    else
+                    {
+                        ImGui::TextDisabled(T("To split it, make room: a macro can have at most %zu lines."), kMaxLinesPerMacro);
+                    }
+                }
+            }
             LineWarnings(l);
             ImGui::PopID();
         }
@@ -2431,6 +2449,16 @@ namespace
         // Apply after the loop so the vector isn't changed while it's being drawn.
         if (removeAt >= 0) { lines.erase(lines.begin() + removeAt); MarkDirty(); }
         else if (moveFrom >= 0) { std::swap(lines[static_cast<size_t>(moveFrom)], lines[static_cast<size_t>(moveTo)]); MarkDirty(); }
+        else if (splitAt >= 0 && lines.size() < kMaxLinesPerMacro)
+        {
+            Line first, second;
+            if (ChatLine::SplitLong(lines[static_cast<size_t>(splitAt)], first, second))
+            {
+                lines[static_cast<size_t>(splitAt)] = std::move(first);
+                lines.insert(lines.begin() + splitAt + 1, std::move(second));
+                MarkDirty();
+            }
+        }
 
         if (lines.size() < kMaxLinesPerMacro)
         {

@@ -758,6 +758,36 @@ its own box.
 - Colours: grey; **yellow from 150**; **bright red from 180** ("nearly at the limit"); over 199
   stays bright red with "too long, this line won't be sent". With placeholders it starts with "~".
 
+## Split a long line
+
+*(Built 2026-11-28 from the todo item; the rule is `ChatLine::SplitLong`, tested in
+`tests/ChatLineTests.cpp`; the button is in `Ui.cpp`'s Lines editor.)*
+
+- A line over 199 characters shows **Split into two lines** under its red "Over 199
+  characters" message. A click replaces it with two lines: the first keeps as much of the
+  message as fits with its channel command, and the new line under it gets the rest, on the same
+  channel with the same whisper recipient and **Broadcast** box. If the rest is still too long,
+  it gets the button too.
+- **Where it breaks:** at the last space that fits; the spaces at the break are dropped. Never
+  inside `{ }` (a placeholder, even one with spaces like `{random 1 100}`) or `[ ]` (a chat
+  link), and never so the new line starts with `/`, which would type a command (a channel
+  command empties the box, so the next `/` starts a new one), even after invisible or other
+  spaces (`ChatLine::IsSpaceLike`, SEC-038). With no such space it cuts after the last whole
+  character that fits, never before an accent or other combining mark, next to a zero-width
+  joiner (emoji sequences) or inside a flag. Only what could be a placeholder or a link is kept
+  whole: a `{ }` of at most 64 bytes, a `[ ]` with no space in it; an unclosed `{` or `[` and
+  longer text in brackets are ordinary text. No place to break (one long chat link): no button.
+- **Emotes on Current:** a Current line that starts with a command such as `/e` keeps it on the
+  first line only; the new line is plain text in the active chat tab. The editor shows it, so
+  you can add the command to it yourself.
+- **Placeholders:** the length is counted on the raw text, as the counter does; what they're
+  filled in with is only known when sending.
+- A macro already at its line limit shows "To split it, make room..." instead of the button.
+  A newer version's channel (`Line::UnknownChannel`) is never split. The second line doesn't
+  take the first one's `Extra` fields from a newer version.
+- Only in the Lines editor: in Raw text, a row is split by typing a new row.
+- **Advanced option?** No (2026-11-26): it only fixes a line that can't be sent as it is.
+
 ## Error window
 
 *(Built 2026-11-21, from in-game testing; `src/ErrorReport.*` (queue and clipboard text, unit
