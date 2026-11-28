@@ -11,6 +11,16 @@ priority order too.
 
 ## 1. Before a first public release
 
+### A gear button in the library window for the settings (added 2026-11-28, owner: priority)
+
+A gear icon in the library window that opens the addon's settings with one click, so players don't
+have to find them under Nexus > Options. Nexus has no "open my options" API (as of API v6), so the
+gear may have to open a settings window of our own, drawn by the same code as the options page,
+rather than Nexus' page. To settle: where it sits (the toolbar's right end?), and whether the
+options page keeps everything or just points to the new window.
+
+**Advanced option:** no. Everyone needs the settings, and it changes nothing about what's sent.
+
 ### In-game testing
 
 Work through `docs/in-game-tests.md` (A1 passed, A2 mostly; the rest is still to do). Session B,
