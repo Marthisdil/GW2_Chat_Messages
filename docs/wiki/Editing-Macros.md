@@ -131,6 +131,10 @@ would read as a command. A message with no space where it's needed is cut after 
 character that fits. If the new line is still too long, split it again. A macro already at its
 line limit says so instead. In Raw text, just start a new row.
 
+On the **Current** channel, a command at the start of the line (like `/e` for an emote) stays on
+the first line only: the new line is plain chat in whichever tab is open. Add the command to it
+yourself if you want both lines as emotes.
+
 <!-- screenshot: split-long-line.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a line over 199 characters with its Split into two lines button.*
 

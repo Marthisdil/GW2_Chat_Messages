@@ -265,7 +265,7 @@ namespace ChatLine
     {
         const unsigned char c = static_cast<unsigned char>(s[i]);
         size_t len = 0;
-        if (c < 0x80)        { aCp = c;    len = 1; }
+        if (c < 0x80)                { aCp = c;        len = 1; }
         else if ((c & 0xE0) == 0xC0) { aCp = c & 0x1F; len = 2; }
         else if ((c & 0xF0) == 0xE0) { aCp = c & 0x0F; len = 3; }
         else if ((c & 0xF8) == 0xF0) { aCp = c & 0x07; len = 4; }
@@ -273,9 +273,9 @@ namespace ChatLine
         if (i + len > s.size()) { aCp = 0xFFFD; return 1; }
         for (size_t k = 1; k < len; k++)
         {
-        const unsigned char cc = static_cast<unsigned char>(s[i + k]);
-        if ((cc & 0xC0) != 0x80) { aCp = 0xFFFD; return 1; }
-        aCp = (aCp << 6) | (cc & 0x3F);
+            const unsigned char cc = static_cast<unsigned char>(s[i + k]);
+            if ((cc & 0xC0) != 0x80) { aCp = 0xFFFD; return 1; }
+            aCp = (aCp << 6) | (cc & 0x3F);
         }
         return len;
     }
@@ -285,19 +285,19 @@ namespace ChatLine
     bool IsSpaceLike(uint32_t cp)
     {
         return cp == ' ' || (cp >= 0x09 && cp <= 0x0D) || cp == 0x85 || cp == 0xA0 || cp == 0x1680 ||
-           cp == 0x180E || (cp >= 0x2000 && cp <= 0x200D) || cp == 0x2028 || cp == 0x2029 ||
-           cp == 0x202F || cp == 0x205F || cp == 0x2060 || cp == 0x3000 || cp == 0xFEFF;
+               cp == 0x180E || (cp >= 0x2000 && cp <= 0x200D) || cp == 0x2028 || cp == 0x2029 ||
+               cp == 0x202F || cp == 0x205F || cp == 0x2060 || cp == 0x3000 || cp == 0xFEFF;
     }
 
     namespace
     {
         // Marks that join the character before them: accents and other combining marks,
-        // variation selectors and emoji skin tones.
+        // variation selectors, emoji skin tones and emoji tags (the flags of England, Scotland...).
         bool IsCombining(uint32_t cp)
         {
             return (cp >= 0x0300 && cp <= 0x036F) || (cp >= 0x1AB0 && cp <= 0x1AFF) || (cp >= 0x1DC0 && cp <= 0x1DFF) ||
                    (cp >= 0x20D0 && cp <= 0x20FF) || (cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0xFE20 && cp <= 0xFE2F) ||
-                   (cp >= 0x1F3FB && cp <= 0x1F3FF) || (cp >= 0xE0100 && cp <= 0xE01EF);
+                   (cp >= 0x1F3FB && cp <= 0x1F3FF) || (cp >= 0xE0020 && cp <= 0xE007F) || (cp >= 0xE0100 && cp <= 0xE01EF);
         }
     }
 
@@ -311,7 +311,10 @@ namespace ChatLine
         if (prefix >= kMaxChatLength) return false;
         const size_t budget = kMaxChatLength - prefix;  // units of the message that fit
 
-        // inside[k]: a cut just before byte k would break a { } or [ ] in two.
+        // inside[k]: a cut just before byte k would break a placeholder { } or a chat link [ ] in
+        // two. Only what could be one is kept whole: a { } of at most kMaxKeptWhole bytes, a [ ]
+        // with no space in it. Longer text in brackets is ordinary text.
+        constexpr size_t kMaxKeptWhole = 64;
         std::vector<bool> inside(msg.size() + 1, false);
         for (size_t i = 0; i < msg.size(); i++)
         {
@@ -319,6 +322,9 @@ namespace ChatLine
             if (close == '\0') continue;
             const size_t end = msg.find(close, i + 1);
             if (end == std::string::npos) continue; // never closed: not a placeholder or link
+            const bool keep = close == '}' ? end - i < kMaxKeptWhole
+                                           : msg.find(' ', i + 1) > end;
+            if (!keep) continue;
             for (size_t k = i + 1; k <= end; k++) inside[k] = true;
             i = end;
         }
@@ -358,7 +364,7 @@ namespace ChatLine
                 if (msg[i] == ' ' || msg[i - 1] == ' ') atSpace = i;
                 anyCut = i;
             }
-            units += (cp >= 0x10000) ? 2 : 1;
+            units += Utf16Length(msg.substr(i, len)); // as the counter and SendPlan count
             flagLetters = isFlagLetter ? flagLetters + 1 : 0;
             prev = cp;
             i += len;

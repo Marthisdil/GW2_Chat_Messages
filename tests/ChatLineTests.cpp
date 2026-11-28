@@ -350,6 +350,25 @@ static void TestSplitLong()
     CHECK(SplitLong(l, a, b) && a.Message == std::string(197, 'x') && b.Message.rfind(flag + flag, 0) == 0);
     l = ParseLine(std::string(193, 'x') + flag + flag + std::string(20, 'z')); // the first flag fits
     CHECK(SplitLong(l, a, b) && a.Message == std::string(193, 'x') + flag && b.Message.rfind(flag, 0) == 0);
+    // England's flag: a black flag and tag characters, 14 units; never cut inside.
+    const std::string england = "\xF0\x9F\x8F\xB4\xF3\xA0\x81\xA7\xF3\xA0\x81\xA2\xF3\xA0\x81\xA5"
+                                "\xF3\xA0\x81\xAE\xF3\xA0\x81\xA7\xF3\xA0\x81\xBF";
+    l = ParseLine(std::string(190, 'x') + england + std::string(20, 'z'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(190, 'x') && b.Message.rfind(england, 0) == 0);
+
+    // Long text in brackets is ordinary text (code review): it splits at a space inside.
+    std::string note = "[note:";
+    for (int i = 0; i < 30; i++) note += " word" + std::to_string(i);
+    note += "]";
+    l = ParseLine("/s " + note);
+    CHECK(SplitLong(l, a, b) && a.Message.size() > 150 && Utf16Length(TypedText(a)) <= max);
+    l = ParseLine("/s {" + std::string(70, 'x') + " " + std::string(150, 'y') + "}"); // a { } over 64 bytes
+    CHECK(SplitLong(l, a, b) && a.Message == "{" + std::string(70, 'x'));
+
+    // The count matches Utf16Length byte for byte, even for bytes that aren't UTF-8.
+    l.Channel = EChannel::Current;
+    l.Message = std::string(100, '\xFF') + std::string(50, 'z'); // each 0xFF counts 2 units
+    CHECK(SplitLong(l, a, b) && Utf16Length(a.Message) <= max && a.Message + b.Message == l.Message);
 }
 
 void RunChatLineTests()

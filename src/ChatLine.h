@@ -70,9 +70,9 @@ namespace ChatLine
     // Splits a line that's too long for chat into two lines (docs/design.md, "Split a long line"):
     // the first keeps as much of the message as fits with its channel command, the second gets
     // the rest, on the same channel with the same recipient and Broadcast box (not the original's
-    // Extra fields). It breaks at the last space that fits; never inside { } (a placeholder) or
-    // [ ] (a chat link), and never so the second line starts with "/", even after spaces or
-    // invisible characters (IsSpaceLike): that would type a command. With no such space it cuts
+    // Extra fields). It breaks at the last space that fits; never inside { } (a placeholder, up to
+    // 64 bytes) or [ ] (a chat link: no spaces), and never so the second line starts with "/",
+    // even after spaces or invisible characters (IsSpaceLike): that would type a command. With no such space it cuts
     // after the last whole character that fits, never before an accent or other combining mark,
     // next to a zero-width joiner, or inside a flag's pair of letters. Counted on the raw
     // text: placeholders are filled in later. Returns false, leaving the outputs alone, when the

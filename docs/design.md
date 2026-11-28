@@ -771,9 +771,15 @@ its own box.
 - **Where it breaks:** at the last space that fits; the spaces at the break are dropped. Never
   inside `{ }` (a placeholder, even one with spaces like `{random 1 100}`) or `[ ]` (a chat
   link), and never so the new line starts with `/`, which would type a command (a channel
-  command empties the box, so the next `/` starts a new one). With no such space it cuts after
-  the last whole character that fits (never half a character). An unclosed `{` or `[` is an
-  ordinary character. No place to break (one long chat link): no button.
+  command empties the box, so the next `/` starts a new one), even after invisible or other
+  spaces (`ChatLine::IsSpaceLike`, SEC-038). With no such space it cuts after the last whole
+  character that fits, never before an accent or other combining mark, next to a zero-width
+  joiner (emoji sequences) or inside a flag. Only what could be a placeholder or a link is kept
+  whole: a `{ }` of at most 64 bytes, a `[ ]` with no space in it; an unclosed `{` or `[` and
+  longer text in brackets are ordinary text. No place to break (one long chat link): no button.
+- **Emotes on Current:** a Current line that starts with a command such as `/e` keeps it on the
+  first line only; the new line is plain text in the active chat tab. The editor shows it, so
+  you can add the command to it yourself.
 - **Placeholders:** the length is counted on the raw text, as the counter does; what they're
   filled in with is only known when sending.
 - A macro already at its line limit shows "To split it, make room..." instead of the button.
