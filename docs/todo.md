@@ -11,20 +11,15 @@ priority order too.
 
 ## 1. Before a first public release
 
-### Frame rate: a README section and a wiki page (added 2026-11-28, owner: priority)
+### Frame rate: the results on the wiki page (added 2026-11-28, owner: priority)
 
-Tell players what's been done so the addon has little effect on the game's frame rate.
-- **README:** a short section near the bottom (above "AI Disclosure", which stays last). It covers
-  the rules: nothing on the render thread touches the disk or the network, saves go to a writer
-  thread, and library-wide work is cached. It also says how it was checked (the frame recorder)
-  and links the wiki page.
-- **Wiki:** a new page (into `_Sidebar.md`, linked from `Home.md`) with the detail:
-  - the render-thread budget and the caches, from `docs/performance.md`;
-  - the frame recorder (local builds only, never in a release) and the sample library;
-  - the X6 method (10 minutes, Mark before each step) and what `perf_report.ps1` sums up;
-  - the results: per-frame cost, percentiles, a big library against a small one.
-- To settle: which recording's numbers to publish (one from X6 with the sample library), and
-  whether a chart goes in (a screenshot row in `docs/screenshots.md` if so).
+The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29; the page's
+**Results** section waits for in-game check X6. When it has run:
+- publish one X6 recording's numbers (with the sample library), against a small library: the
+  per-frame cost with the library closed, open and while sending, the 99th percentile, the
+  slowest frames (`tools\perf_report.ps1`);
+- decide whether a chart goes in (a screenshot row in `docs/screenshots.md` if so);
+- take the "Early development" note off the page.
 
 **Advanced option:** no. It's documentation.
 

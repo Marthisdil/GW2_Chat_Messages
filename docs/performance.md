@@ -112,4 +112,7 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   game and addon averages and maxima, the addon's share of the frame, frames over 2 ms, the
   sections, the same by what the player was doing, the slowest frames with the events around
   them, and the marks.
-- Not in the wiki, the changelog or the screenshots: players never get it.
+- Not in the changelog or the screenshots: players never get it. The wiki's **Frame rate** page
+  (`docs/wiki/Frame-Rate.md`, owner, 2026-11-28) describes it as how the addon is measured,
+  with the method (in-game check X6) and, once X6 has run, the results. Keep that page in step
+  when the recorder, the sample library or the rules above change.
