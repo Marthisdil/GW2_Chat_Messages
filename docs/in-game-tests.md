@@ -57,15 +57,16 @@ current build.
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
 | 13 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet |
 | 14 | O. Trash bin | 2 | Nothing. | Not run yet |
-| 15 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
-| 16 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
-| 17 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 18 | U. Duplicate, notes, and the map list after a game update | 3 | A3. | Not run yet |
-| 19 | N. The error window | 3 | A3. | Not run yet |
-| 20 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
-| 21 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
-| 22 | M. Text size | 4 | Nothing. | Not run yet |
-| 23 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
+| 15 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5: Advanced options off, then on. | Not run yet |
+| 16 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
+| 17 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
+| 18 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
+| 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. | Not run yet |
+| 20 | N. The error window | 3 | A3. | Not run yet |
+| 21 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
+| 22 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
+| 23 | M. Text size | 4 | Nothing. | Not run yet |
+| 24 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
 
 ## How to report
@@ -415,7 +416,8 @@ Start the game and load a character:
 - on the loading screen and at character select nothing opens; once in game, the library opens
   by itself with the **Examples** folder already in it (selected and open), and the **Welcome to
   Chat Messages** window in front of it, in the middle of the screen. It has one page: what the
-  addon keeps, the Examples folder, and "Take a short tour...?" with **Take the tour** and **Not
+  addon keeps, the Examples folder, "Take a short tour...?", a line saying the settings are under
+  the gear or the chat bubble's right-click menu (new), and **Take the tour** and **Not
   now** (2026-11-28: the examples are no longer asked about, and the welcome is no longer a
   pop-up, which never showed);
 - before answering: click the library, open and click another addon's window or Nexus' menu,
@@ -781,6 +783,47 @@ the bin stay, and the bin still shows until emptied. Tick it again. Delete `Bin 
 ## Priority 3: everyday features
 
 Features many players use, and the Advanced options box with it off (the default).
+
+### Y. The Settings window
+
+The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
+Options. Start with **Advanced options** off.
+
+**Y1. Three ways in.** In the library, the last thing in the toolbar is a gear: its tooltip says
+"Settings: the same as this addon's page in Nexus > Options.". Click it: **Chat Messages
+settings** opens, with the version, the links and the **General / Backups / Restore** tabs; click
+the gear again: it closes. Close the library, right-click the chat bubble icon: **Settings** is
+at the end of the menu (under a line) and opens the window. In Nexus > Options > Keybinds, set a
+key for **Show/hide Chat Messages settings**: it opens and closes the window, also while chat is
+closed, and does nothing else in game. Clear the key afterwards.
+
+**Y2. The same settings.** Open the window and the addon's page in Nexus > Options side by side:
+- the page has a grey line "These settings are also under the gear in the library's toolbar.";
+  the window doesn't;
+- in the window, untick **Use a trash bin for deleted items**: the page shows it unticked at
+  once; tick it on the page: the window follows. Do the same with **Recently sent** and the
+  **Language**;
+- **Text size**: the window's note says "this one included" and the window's text changes size
+  with it; the page's note says "(not this page)" and the page keeps Nexus' font.
+
+**Y3. Buttons.** In the window, **Open macro library** opens the library; **Take the tour**
+starts the tour (Skip it); **Add the example macros** asks "Add the examples again?" (or
+"Replace the examples?") in the library window: answer **Cancel**.
+
+**Y4. Pop-ups in both places.** Restore tab, click **Restore...** on a backup, in the window:
+the confirmation opens and stays open until you click **Cancel** (it doesn't close by itself).
+Do the same on the Nexus page. With both open side by side, click **Restore...** in each in
+turn: the confirmation opens in the one you clicked, never in the other. Click into the game world, then into another addon's window,
+while each one is up: report whether it closes.
+
+**Y5. Advanced options.** With the box off, the window's General tab ends with **Advanced
+options** unticked and no map list; tick it in the window: the map list shows in the window and
+on the page, and the library's editor gets its **Advanced** section. Untick it again.
+
+**Y6. Window.** Resize and move the window, close it, restart the game and open it again: it
+comes back where it was, at the same size (it's closed at start). Make it narrow: text and the
+Backups tab's rows wrap, nothing runs off the edge. Open the error window (as in N1) while the
+Settings window is in front: the error stays in front.
 
 ### H. Filters (where a macro is active)
 
@@ -1182,7 +1225,7 @@ back to about the same size.
 **M2. Everything follows.** At the biggest size, check: the tree, the macro editor (the header and its **...** menu, lines,
 Where it's active, Hotkey and favourite, Note, and Advanced with Raw text and the text file link), the Rename and Delete pop-ups, the Import window, the
 quick menu pop-up, the Quick Access right-click menu, the welcome window and What's new (session
-W), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
+W), the Settings window (session Y), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
 
 **M3. Nothing cut off.** At the biggest size, make the library window narrow:
 - toolbar buttons that don't fit move to a second row;
@@ -1280,6 +1323,7 @@ P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at characte
 T1  T2  T3  T4  T5  T6
 R1  R2  R3  R4  R5  R6  R7  R8
 O1  O2  O3 (long name too)  O4  O5
+Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):

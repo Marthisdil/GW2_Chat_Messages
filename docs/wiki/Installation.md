@@ -46,8 +46,9 @@ In **Nexus > Options > Keybinds** you can set keys for:
 
 - **Show/hide Chat Messages library**
 - **Open Chat Messages quick menu**
+- **Show/hide Chat Messages settings** (the addon's [Settings window](The-Macro-Library#settings))
 
-Neither has a key by default. Your macro hotkeys are set in the addon itself (see
+None has a key by default. Your macro hotkeys are set in the addon itself (see
 [Sending macros](Sending-Macros)), not here.
 
 ## Updating and removing

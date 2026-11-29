@@ -191,12 +191,30 @@ item with the same name. The window tells you why.
 - **Sort A-Z**: sorts every folder, folders first and then macros, each alphabetically.
 - **Import...**, **Export all** and **Export some...** (see [Import and export](Import-and-Export)).
 - **Text size**: see below.
+- **The gear** (last): opens and closes the [Settings window](#settings).
+
+## Settings
+
+The addon's settings are on its page in **Nexus > Options > Addons > Chat Messages**, and also in
+a **Chat Messages settings** window of its own, so you don't have to go through Nexus. Open it with:
+
+- **the gear** at the end of the library's toolbar;
+- the Quick Access menu: right-click the chat bubble icon and pick **Settings**;
+- a key, if you set one for **Show/hide Chat Messages settings** in Nexus > Options > Keybinds
+  (none by default).
+
+Both show the same settings (the **General**, **Backups** and **Restore** tabs): a change in one
+shows in the other at once. The window uses the addon's text size; Nexus' page keeps Nexus' font.
+The window remembers where you put it and how big it was.
+
+<!-- screenshot: settings-window.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the gear in the toolbar and the Settings window.*
 
 ## Text size
 
-The **Text size** dropdown (at the end of the toolbar, and on the addon's page in Nexus options)
+The **Text size** dropdown (in the toolbar, and in the settings' General tab)
 sets how big the text is in all of this addon's windows: the library, the Import window, the
-quick menu and their tooltips. Nexus' own options page isn't changed.
+quick menu, the Settings window and their tooltips. Nexus' own options page isn't changed.
 
 - The sizes are the fonts Nexus provides, shown with their size in pixels, for example
   "Default (13 px)" and "Nexus large font (24 px)". How many there are depends on Nexus.

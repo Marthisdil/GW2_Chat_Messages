@@ -492,6 +492,39 @@ its own box.
   untrusted input; `"notes_seen"` is read as a string and anything that isn't a version counts
   as none.
 
+## Settings window
+
+*(Built 2026-11-28; in `Ui.cpp`: `DrawSettings`, `DrawSettingsWindow`, `GearButton`.)*
+
+Nexus has no "open my options" API (as of API v6), so the addon has a **Settings window** of its
+own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Options.
+- **One function for both places:** `DrawSettings(bool aOwnWindow)` draws the settings (the
+  version and links, then the General, Backups and Restore tabs). `Ui::RenderOptions` calls it
+  for Nexus' page and `DrawSettingsWindow` for ours, so both always show the same settings and
+  read and write the same values; a setting added later appears in both, and a change in one
+  shows in the other at once (ImGui keeps each window's widgets apart). Nexus' page keeps the
+  full settings, since players go there for every addon. The only differences: a grey line on
+  Nexus' page ("These settings are also under the gear..."), and the Text size note (ours uses
+  the addon's text size, Nexus' page Nexus' font).
+- **Pop-ups** opened from the settings (the Restore tab's confirmation) open and draw inside
+  the same function, so they're at the calling window's ID level in both places. "Add the
+  example macros" and "Take the tour" only set requests that the library window handles.
+- **Ways to open it** (each toggles the window): a **gear** at the end of the library's toolbar
+  (drawn with ImDrawList, the frame's height; tooltip "Settings: the same as this addon's page in
+  Nexus > Options."), **Settings** at the end of the Quick Access right-click menu, and the Nexus
+  keybind **Show/hide Chat Messages settings** (`KB_CHATMSG_SETTINGS`, `"(null)"`, no default
+  key; the handler only sets an atomic). The welcome has a line pointing to the gear and the
+  right-click menu.
+- **The window:** resizable, remembers its place (`UiFont::WindowFit`, starts at 620 x 640),
+  no collapse, our text size, text wraps at its edge; it's one of our windows the error window
+  stays in front of. It's closed at each start.
+- **Not done (docs/todo.md had them):** links that open it at the right tab where a setting
+  matters (later), a Settings view in the details pane, and a gear in the quick menu (both
+  skipped).
+- **Advanced options:** not behind the box (everyone needs the settings). It shows the box
+  itself, so it works with the box off and on. **Render-thread budget:** the options page's own;
+  nothing runs while the window is closed.
+
 ## Text size
 
 *(Built 2026-11-21; `src/TextSize.*` (rules, unit tested in `tests/TextSizeTests.cpp`) and
@@ -502,8 +535,8 @@ its own box.
   `FontUI` and `FontBig`. Each entry shows its size in pixels, smallest first; one font offered
   under two names is listed once. The choice is saved as `text_size` in `settings.json`.
 - The chosen font is pushed around our own windows, popups, menus and tooltips (the library, the
-  Import window, the quick menu pop-up and our part of the Quick Access menu). Nexus' options page
-  keeps Nexus' font. Fonts are read from NexusLink every time and never kept; while Nexus rebuilds
+  Import window, the quick menu pop-up, our part of the Quick Access menu and the Settings
+  window). Nexus' options page keeps Nexus' font. Fonts are read from NexusLink every time and never kept; while Nexus rebuilds
   its fonts (null pointers) the default font is drawn and the last scale is kept.
 - **Scale** = chosen size / default size. Fixed widths and window sizes were laid out for the
   default font and are multiplied by it (`UiFont::Px`); widths next to text (the length label,

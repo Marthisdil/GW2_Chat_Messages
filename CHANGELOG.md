@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Settings, one click away:** a gear at the end of the library's toolbar opens a **Chat
+  Messages settings** window with everything from the addon's page in Nexus > Options (General,
+  Backups, Restore). You can also right-click the chat bubble icon and pick **Settings**, or set a
+  key for **Show/hide Chat Messages settings** in Nexus > Options > Keybinds (no key by default).
+  Both places show the same settings: a change in one shows in the other at once. The window uses
+  the addon's text size; Nexus' page keeps Nexus' font.
+
 ### Changed
 - **First run:** your library starts with the Examples folder, without a question first (they
   have no hotkeys, and you can delete them). The welcome now just offers the tour, and the tour
