@@ -325,12 +325,30 @@ box. `docs/performance.md`, "The frame recorder", explains the file.
 **X1. Hidden while the box is off.** With Advanced options off, the options page shows no
 frame recorder. Turn the box on: it appears under it.
 
-**X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**. The live line
+**X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**: no recording
+starts yet. It asks "Add the sample library first?" with **Add it, then start**, **Start without
+it** and **Cancel**. Click **Cancel**: nothing recorded, no file. Click **Start recording** again,
+then **Start without it**: the recording starts. The live line
 shows the time, the game's ms a frame and fps, and this addon's average and maximum, and
 changes every second. Click **Mark** twice. Open the library, send `Long`, close the library,
 open the quick menu and close it. Click **Stop recording**: "Last recording" names the file and
 says "stopped by you". **Open the perf folder** opens `<addon>\perf\` with that
 `perf_..._UTC.csv`.
+
+**X7. The sample library.** *(new, 2026-11-28)* Stopped, click **Start recording** and then
+**Add it, then start**:
+- "the recording starts in a moment" shows; about 2 seconds later the live line starts;
+- the library has a new top-level folder **Perf sample library** with Area 01 to Area 10, Area 01
+  open down to Group A > Set 1 > Deeper > Deepest;
+- the Nexus log says `added the sample library (1046 macros)`, and `macros.json` has it after
+  the save;
+- the first second of the file has no `save macros` event, and its addon time is like the rest.
+Stop it. Click **Start recording** again: it now says the sample library is in your library,
+with **Start recording** and **Cancel** only, and adds nothing more. Send one sample macro with a
+hotkey (Ctrl+Alt+Shift+F1): it goes to party (or "not in a party"), never to say or map. Delete
+the folder afterwards (or keep it for X6). Also click **Add it, then start** and at once
+**Cancel**: no recording and nothing added; turn Advanced options off while it waits: nothing
+starts.
 
 **X3. No input disturbed while recording.** During X2 and X4, play normally: movement, skills,
 Tab targeting, chat, and a macro hotkey all work as usual, and `Long` arrives complete.
@@ -348,14 +366,16 @@ both marks.
 
 **X6. A recording of real use.** The recording to keep, for how much the addon costs while it's
 used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
-which says nothing about the library or the quick menu). Have the Examples folder plus a bigger
-library: import someone's `macros.json` or your Blish HUD macros, at least 50 macros, a few with
-hotkeys. Start a **10 minutes** recording and, clicking **Mark** before each step:
+which says nothing about the library or the quick menu). Use the sample library: pick **10
+minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
+there from X7). It's about 1,050 macros in 163 folders with 22 hotkeys, five to ten times a big
+real library, so if it passes, a real one does. Clicking **Mark** before each step:
 1. Two minutes of normal play with everything closed.
 2. Open the library, click through a few folders and macros, type in the search box, then clear
    it. Leave it open for a minute while you play.
 3. Open the quick menu (pop-up key and Quick Access icon) a few times; search in it once.
-4. Send five macros: from the library, the quick menu and a hotkey; `Long` once.
+4. Send five macros: from the library, the quick menu and a hotkey (a sample one,
+   Ctrl+Alt+Shift+F1); `Long` once.
 5. Change a macro (a line's text) so it saves; open the options page for a moment.
 6. Close everything and play until it stops.
 Then run `tools\perf_report.ps1` on the file and keep its output with the results. Passes when:
@@ -1251,7 +1271,7 @@ B1  B2  B3  B3b  B4 (what arrived):  B5 (any line missing?):
 D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
 E1
-X1  X2  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V5

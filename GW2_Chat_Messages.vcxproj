@@ -132,6 +132,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\WorkQueue.cpp" />
     <ClCompile Include="src\Perf.cpp" />
     <ClCompile Include="src\PerfRecorder.cpp" />
+    <ClCompile Include="src\PerfSample.cpp" />
     <ClCompile Include="src\Advanced.cpp" />
     <ClCompile Include="src\Placeholders.cpp" />
     <ClCompile Include="src\Sender.cpp" />
@@ -171,6 +172,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\WorkQueue.h" />
     <ClInclude Include="src\Perf.h" />
     <ClInclude Include="src\PerfRecorder.h" />
+    <ClInclude Include="src\PerfSample.h" />
     <ClInclude Include="src\Advanced.h" />
     <ClInclude Include="src\Placeholders.h" />
     <ClInclude Include="src\resource.h" />

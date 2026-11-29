@@ -90,6 +90,23 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
 - **Stops by itself** at the chosen length (5, 10, 30 or 60 minutes), at 50 MB, when the addon
   unloads, or when Advanced options are turned off. The options page shows a live line while it
   runs and the last file's name and how it stopped.
+- **Asks about the sample library first.** **Start recording** doesn't start yet: it asks
+  whether to add the sample library (**Add it, then start**, **Start without it**, **Cancel**),
+  or, if it's there, just whether to start. Nothing is recorded until it's answered, so the
+  question's frames aren't in the file. With **Add it, then start** the sample is added before
+  the next library draw, saved at once, and the recording starts once that save is done plus
+  2 seconds (`PerfSampleStep` in `Ui.cpp`), so neither the save nor the caches being rebuilt
+  are in it. Turning Advanced options off while it waits starts nothing.
+- **The sample library** (`src/PerfSample.*`, tested by `tests/PerfSampleTests.cpp`): a
+  made-up top-level folder **Perf sample library**, 1,046 macros in 163 folders, every level
+  down to 6 (Area 01 open all the way, so the tree has many rows to draw). 1-5 lines a macro and
+  some with 20, long lines near the limit, `{time}`, `{random 1 100}` and `{map}`, notes, game
+  mode and map filters on folders and macros, and 22 hotkeys (Ctrl+Alt+Shift with F1-F12 and
+  Num 0-9). Its lines only go to party, squad without the broadcast, or a whisper to "Perf
+  Nobody 1" (no such character can exist), so a send never reaches public chat. It's found by
+  its name, added only once, and it's an ordinary folder after that: delete it when done. Like
+  the recorder it's only compiled in with `CHATMSG_PERF_RECORDER` (and in the unit tests,
+  `CHATMSG_UNIT_TESTS`); its texts are translated like the recorder's.
 - **The summary:** `tools\perf_report.ps1 -Dir <addon>\perf` (the last one written) or `-File`:
   game and addon averages and maxima, the addon's share of the frame, frames over 2 ms, the
   sections, the same by what the player was doing, the slowest frames with the events around

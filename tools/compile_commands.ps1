@@ -52,8 +52,9 @@ try {
         $entries[$file] = $projArgs + @("/c", $file)
     }
 
-    # The unit tests: the same flags as tools\run_tests.ps1 (src, tests and json includes, /utf-8).
-    $testArgs = $common + @("/utf-8", "/I$root\src", "/I$root\tests", "/I$root\vendor\json\single_include")
+    # The unit tests: the same flags as tools\run_tests.ps1 (src, tests and json includes, /utf-8,
+    # CHATMSG_UNIT_TESTS).
+    $testArgs = $common + @("/utf-8", "/DCHATMSG_UNIT_TESTS", "/I$root\src", "/I$root\tests", "/I$root\vendor\json\single_include")
     foreach ($m in [regex]::Matches((Get-Content -Raw $tests), '"(tests\\[^"]+\.cpp)"')) {
         $file = Join-Path $root $m.Groups[1].Value
         if (-not $entries.Contains($file)) { $entries[$file] = $testArgs + @("/c", $file) }

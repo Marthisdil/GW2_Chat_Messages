@@ -56,6 +56,7 @@
 #include "PathText.h"
 #include "Perf.h"
 #include "PerfRecorder.h"
+#include "PerfSample.h"
 #include "Storage.h"
 #include "UiFont.h"
 #include "Welcome.h"
@@ -4690,6 +4691,25 @@ namespace
     // Advanced options on. Not in any published release, so it's not in the wiki.
     int s_PerfMinutes = 10;
 
+    // Start recording first asks about the sample library (PerfSample.h), and the recording only
+    // starts once that's answered, so the file has none of the question's frames. With "Add it,
+    // then start", it waits until the sample is added and saved, plus kPerfSettleSec, so the
+    // save and the library's caches being rebuilt aren't in the recording either.
+    enum class EPerfAsk : uint8_t { None, Asking, Starting };
+    EPerfAsk s_PerfAsk = EPerfAsk::None;
+#ifdef CHATMSG_PERF_RECORDER
+    bool   s_PerfSampleRequest = false; // add the sample before the next library draw
+    double s_PerfStartAt       = 0.0;   // EPerfAsk::Starting: not before this time
+    constexpr double kPerfSettleSec = 2.0;
+#endif
+
+    void StartPerfRecording()
+    {
+        s_PerfAsk = EPerfAsk::None;
+        std::string error;
+        if (!PerfRec::Start(s_PerfMinutes, error)) ShowError(T("Clicked Start recording in the addon's options"), error);
+    }
+
     const char* PerfStopText(PerfRec::EStop aWhy)
     {
         switch (aWhy)
@@ -4710,6 +4730,92 @@ namespace
         char buf[24];
         std::snprintf(buf, sizeof(buf), "%d:%02d", s / 60, s % 60);
         return buf;
+    }
+
+    // Below Start recording: the question about the sample library, or "starts in a moment".
+    // Not a pop-up: every addon shares ImGui's pop-up stack, and a focus change closes one.
+    void DrawPerfSampleQuestion()
+    {
+#ifdef CHATMSG_PERF_RECORDER
+        ImGui::PushID("perf_sample"); // its buttons share labels with the ones above
+        if (s_PerfAsk == EPerfAsk::Starting)
+        {
+            ImGui::TextColored(kWarnColor, T("Adding the sample library and saving it: the recording starts in a moment."));
+            if (ImGui::Button(T("Cancel")))
+            {
+                s_PerfAsk = EPerfAsk::None;
+                s_PerfSampleRequest = false;
+            }
+            ImGui::PopID();
+            return;
+        }
+        UiFont::Row row;
+        if (PerfSample::Find(s_Tree)) // a top-level lookup, not a library walk
+        {
+            ImGui::TextWrapped(T("The sample library (the \"%s\" folder) is in your library. Start recording?"), PerfSample::kFolderName);
+            if (ImGui::Button(T("Start recording"))) StartPerfRecording();
+        }
+        else
+        {
+            ImGui::TextWrapped(T("Add the sample library first? %zu macros in %zu folders, made for this test, in a new top-level "
+                               "folder \"%s\". A bigger library shows more of what the addon costs. Its lines only go to "
+                               "party, squad (never a broadcast) or a whisper to a made-up name, and its hotkeys are "
+                               "Ctrl+Alt+Shift with F1-F12 or Num 0-9. Delete the folder when you're done with it."),
+                               PerfSample::MacroCount(), PerfSample::FolderCount(), PerfSample::kFolderName);
+            if (ImGui::Button(T("Add it, then start")))
+            {
+                if (s_Tree.FromNewerVersion())
+                    ShowError(T("Clicked \"Add it, then start\" in the addon's options"),
+                              T("Your macros were saved by a newer version of the addon, so they're read-only: the sample "
+                                "library can't be added. Start without it, or use the newer version."));
+                else
+                {
+                    s_PerfSampleRequest = true;
+                    s_PerfAsk           = EPerfAsk::Starting;
+                }
+            }
+            row.Next(UiFont::ButtonWidth(T("Start without it")));
+            if (ImGui::Button(T("Start without it"))) StartPerfRecording();
+        }
+        row.Next(UiFont::ButtonWidth(T("Cancel")));
+        if (ImGui::Button(T("Cancel"))) s_PerfAsk = EPerfAsk::None;
+        ImGui::PopID();
+#else
+        if (s_PerfAsk != EPerfAsk::None) StartPerfRecording(); // no sample without the recorder
+#endif
+    }
+
+    // Once a frame, before the library is drawn: adds the sample library when asked, then starts
+    // the recording once it's saved. Cheap while nothing's asked (one compare).
+    void PerfSampleStep()
+    {
+#ifdef CHATMSG_PERF_RECORDER
+        if (s_PerfAsk != EPerfAsk::Starting) return;
+        if (!s_AdvancedOn || PerfRec::Recording()) // the recorder is behind Advanced options
+        {
+            s_PerfAsk = EPerfAsk::None;
+            s_PerfSampleRequest = false;
+            return;
+        }
+        const double now = ImGui::GetTime();
+        if (s_PerfSampleRequest)
+        {
+            s_PerfSampleRequest = false;
+            if (!PerfSample::Find(s_Tree) && !PerfSample::Add(s_Tree))
+            {
+                s_PerfAsk = EPerfAsk::None;
+                ShowError(T("Clicked \"Add it, then start\" in the addon's options"), T("The sample library couldn't be added."));
+                return;
+            }
+            LogF(LOGL_INFO, "Frame recorder: added the sample library (%zu macros).", PerfSample::MacroCount());
+            MarkDirty();
+            s_SaveAt     = now; // saved at the end of this frame, not after the usual delay
+            s_PerfStartAt = now + kPerfSettleSec;
+            return;
+        }
+        // Saved (or a save that failed is retrying: wait for it), then a moment to settle.
+        if (now >= s_PerfStartAt && !s_Dirty && s_SaveSeq == 0) StartPerfRecording();
+#endif
     }
 
     void DrawFrameRecorder()
@@ -4736,13 +4842,12 @@ namespace
                     if (ImGui::Selectable(Fmt(T("%d minutes"), m).c_str(), m == s_PerfMinutes)) s_PerfMinutes = m;
                 ImGui::EndCombo();
             }
-            row.Next(UiFont::ButtonWidth(T("Start recording")));
-            if (ImGui::Button(T("Start recording")))
+            if (s_PerfAsk == EPerfAsk::None)
             {
-                std::string error;
-                if (!PerfRec::Start(s_PerfMinutes, error))
-                    ShowError(T("Clicked Start recording in the addon's options"), error);
+                row.Next(UiFont::ButtonWidth(T("Start recording")));
+                if (ImGui::Button(T("Start recording"))) s_PerfAsk = EPerfAsk::Asking;
             }
+            else DrawPerfSampleQuestion();
         }
         else
         {
@@ -5608,6 +5713,7 @@ void Ui::Render()
         s_NotesPending = false;
         s_NotesOpen    = true;
     }
+    PerfSampleStep(); // the frame recorder's sample library (only in builds made on the owner's PC)
     if (s_TourStartRequest)
     {
         s_TourStartRequest = false;
