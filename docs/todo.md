@@ -19,6 +19,46 @@ gear may have to open a settings window of our own, drawn by the same code as th
 rather than Nexus' page. To settle: where it sits (the toolbar's right end?), and whether the
 options page keeps everything or just points to the new window.
 
+**Brainstorm (2026-11-28): ways to get to the settings.** Each opens a **Settings window** of our
+own (`###chatmsg_settings`). It has the options page's tabs (General, Backups, Restore) and
+remembers its position.
+1. **Gear button in the library toolbar**, at its right end, tooltip "Settings"; toggles the
+   window. The most discoverable: the library is where players already are.
+2. **"Settings" in the Quick Access right-click menu** (`RenderQuickAccessMenu`): right-click
+   the chat bubble, Settings. Works without opening the library.
+3. **A keybind for Settings:** a Nexus InputBind like the library toggle, registered with
+   `"(null)"` (no default key). Costs nothing for players who never set it.
+4. **Links where a setting matters:** for example "Change this in Settings" by the Advanced options
+   note in the macro editor, a text size hint, the backups warning. Each opens the window at the
+   right tab.
+5. **A Settings view in the library's details pane** instead of a window: one window less, but
+   the pane is narrow for the Backups and Restore tabs.
+6. **A gear in the quick menu:** handy, but the quick menu is for sending while playing, so it
+   may be clutter.
+7. **A first-run hint:** the welcome or the tour's last step says "Settings are under the gear
+   (or right-click the chat bubble)".
+
+**Suggested (2026-11-28):** 1 and 2 together, plus 3 (nearly free) and 7 (one line in the
+welcome). Skip 5 and 6 and leave 4 for later.
+
+**One settings function for both places.** The options page's drawing becomes one function,
+called by `Ui::RenderOptions` (inside Nexus' page) and by our window. Both then show the same
+settings and read and write the same values through `Storage::SaveSetting`. A setting added
+later appears in both, and a change in one shows in the other at once, even with both open (ImGui
+keeps each window's widgets apart). Nexus' page keeps the full settings, since players go there
+for every addon. A page with only an **Open settings** button would cost them a click.
+What can still differ:
+- **Text size:** our window uses the addon's text size; Nexus' page uses Nexus' font (check M2).
+- **Width:** Nexus sets its page's width; ours can be resized. The rows already wrap
+  (`UiFont::Row`).
+- **Open tab:** each place remembers its own, unless it's shared.
+- **Confirmation pop-ups** (Replace the examples, Restore...) must open at each window's own ID
+  level, or they close at once. The main thing to get right, with in-game checks for both places.
+
+Settings window rules: it works with the Advanced options box off and on (it shows the box
+itself). The render-thread budget is the options page's own, and nothing runs while the window
+is closed.
+
 **Advanced option:** no. Everyone needs the settings, and it changes nothing about what's sent.
 
 ### Frame rate: a README section and a wiki page (added 2026-11-28, owner: priority)
