@@ -78,6 +78,28 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - Rules and how to check a change: `docs/performance.md`. A PR that changes code says
   "Render-thread budget: ..." in its body (what runs per frame, or "no change").
 
+## Which model for which task (owner, 2026-11-29, a trial)
+
+To make the usage limits last, a task runs on the cheapest model that does it well. The owner
+switches the model in the app. Claude can't do it unasked.
+- **Opus:**
+  - the input path (`Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`);
+  - code reviews and security reviews or scans;
+  - new features or bigger changes in `Ui.cpp`;
+  - design decisions and anything about saved-file formats.
+- **Sonnet:**
+  - merge cleanups, publishing the wiki, restore zips;
+  - todo and docs-only PRs, translations;
+  - screenshot and in-game-test list updates, small fixes outside the input path.
+- **Ask before starting, only at a break:** at the start of a new session or a big new task,
+  the first reply names the model the task needs. If the session is on another one, it stops
+  until the owner has switched and says go. Don't suggest a switch in the middle of a long
+  session for a small task: the cache is per model, so re-reading the conversation costs more
+  than the switch saves. Say "stay on <model>" instead. If a task turns into the other kind
+  halfway through (a docs PR that needs code in the input path), stop and say so.
+- **Undo:** if the owner says to stop this (for example "drop the model rule"), remove this
+  section in a docs-only PR and delete the `model-per-task` memory note.
+
 ## Nexus references
 
 - Nexus addon manager: https://raidcore.gg/Nexus
