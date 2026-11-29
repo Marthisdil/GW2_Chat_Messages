@@ -492,7 +492,8 @@ namespace
         const ImGuiWindow* ours[] = {ImGui::FindWindowByName(Ui::kMainWindowName),
                                      ImGui::FindWindowByName("###chatmsg_import"),
                                      ImGui::FindWindowByName("###chatmsg_export"),
-                                     ImGui::FindWindowByName("###chatmsg_welcome")};
+                                     ImGui::FindWindowByName("###chatmsg_welcome"),
+                                     ImGui::FindWindowByName("###chatmsg_settings")};
         bool pastError = false;
         for (const ImGuiWindow* w : GImGui->Windows) // back to front
         {
@@ -1377,6 +1378,17 @@ namespace
     UiFont::WindowFit s_MainFit;
     UiFont::WindowFit s_ImportFit;
     UiFont::WindowFit s_ExportFit;
+    UiFont::WindowFit s_SettingsFit;
+    // Our own Settings window (docs/design.md, "Settings window"): the gear in the library's
+    // toolbar, "Settings" in the Quick Access right-click menu, or its keybind.
+    bool s_ShowSettings = false;
+    bool s_SettingsFocus = false; // bring it to the front on the next frame (it was just opened)
+
+    void OpenSettingsWindow(bool aOpen)
+    {
+        if (aOpen && !s_ShowSettings) s_SettingsFocus = true;
+        s_ShowSettings = aOpen;
+    }
 
     void OpenNamePopup(ENameMode aMode, uint64_t aTargetId)
     {
@@ -4088,6 +4100,37 @@ namespace
         ImGui::Separator();
     }
 
+    // A gear drawn as a button the height of a frame (no font has a gear we can count on).
+    bool GearButton(const char* aId)
+    {
+        const float h = ImGui::GetFrameHeight();
+        const bool clicked = ImGui::InvisibleButton(aId, ImVec2(h, h));
+        const ImVec2 min = ImGui::GetItemRectMin();
+        const ImVec2 max = ImGui::GetItemRectMax();
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        const ImU32 bg = ImGui::GetColorU32(ImGui::IsItemActive() ? ImGuiCol_ButtonActive
+                                            : ImGui::IsItemHovered() ? ImGuiCol_ButtonHovered : ImGuiCol_Button);
+        const ImU32 fg = ImGui::GetColorU32(ImGuiCol_Text);
+        dl->AddRectFilled(min, max, bg, ImGui::GetStyle().FrameRounding);
+        const ImVec2 c((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f);
+        const float outer = h * 0.40f, body = h * 0.28f, hole = h * 0.12f;
+        constexpr int   kTeeth = 8;
+        constexpr float kPi    = 3.14159265f;
+        for (int i = 0; i < kTeeth; ++i)
+        {
+            const float a = 2.0f * kPi * static_cast<float>(i) / kTeeth;
+            const float w = kPi / kTeeth * 0.45f; // half the tooth's angle
+            const ImVec2 p1(c.x + std::cos(a - w) * body, c.y + std::sin(a - w) * body);
+            const ImVec2 p2(c.x + std::cos(a - w * 0.7f) * outer, c.y + std::sin(a - w * 0.7f) * outer);
+            const ImVec2 p3(c.x + std::cos(a + w * 0.7f) * outer, c.y + std::sin(a + w * 0.7f) * outer);
+            const ImVec2 p4(c.x + std::cos(a + w) * body, c.y + std::sin(a + w) * body);
+            dl->AddQuadFilled(p1, p2, p3, p4, fg);
+        }
+        dl->AddCircleFilled(c, body, fg, 20);
+        dl->AddCircleFilled(c, hole, bg, 12);
+        return clicked;
+    }
+
     void DrawToolbar()
     {
         Node& into = InsertFolder();
@@ -4145,6 +4188,9 @@ namespace
         UiFont::DrawCombo(T("Text size"));
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("The size of the text in this addon's windows.\nThe sizes are the fonts Nexus provides."));
+        row.Next(ImGui::GetFrameHeight());
+        if (GearButton("##settings_gear")) OpenSettingsWindow(!s_ShowSettings);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Settings: the same as this addon's page in Nexus > Options."));
         ImGui::TextDisabled(T("New items go into: %s"), into.Parent ? into.Name.c_str() : T("Top level"));
     }
 
@@ -4379,6 +4425,9 @@ namespace
         ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "
                            "(%zu steps). You can stop at any time, and take it again from the addon's options page."),
                            Welcome::Steps().size());
+        ImGui::Spacing();
+        ImGui::TextWrapped(T("Settings are under the gear at the end of the library's toolbar, or right-click the chat "
+                             "bubble icon and pick Settings."));
         ImGui::Spacing();
         UiFont::Row row;
         if (ImGui::Button(T("Take the tour")))
@@ -5053,6 +5102,10 @@ namespace
     std::map<std::string, BackupInfo> s_BackupInfos;
     std::string s_RestoreName;          // the backup the Restore? popup is about
     bool        s_RestoreOpenRequest = false;
+    // The settings are drawn in two places (Nexus' page and our Settings window): the Restore
+    // confirmation opens in the one whose button was clicked, never in the other.
+    bool        s_SettingsInOwnWindow = false; // which one is drawing now
+    bool        s_RestoreRequestOwn   = false; // which one asked
 
     enum class EBackup { Made, Unchanged, Failed };
 
@@ -5383,7 +5436,7 @@ namespace
 
     void DrawRestoreBackupPopup()
     {
-        if (s_RestoreOpenRequest)
+        if (s_RestoreOpenRequest && s_RestoreRequestOwn == s_SettingsInOwnWindow)
         {
             ImGui::OpenPopup(Localization::Lookup(kRestoreBackupPopup));
             s_RestoreOpenRequest = false;
@@ -5510,11 +5563,141 @@ namespace
                 {
                     s_RestoreName = r.Name;
                     s_RestoreOpenRequest = true; // opened below, outside the table's ID level
+                    s_RestoreRequestOwn  = s_SettingsInOwnWindow;
                 }
                 ImGui::PopID();
             }
             ImGui::EndTable();
         }
+    }
+}
+
+namespace
+{
+    // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
+    // window (docs/design.md, "Settings window"). One function, so both always show the same
+    // settings: they read and write the same values, and a change in one shows in the other at
+    // once. Pop-ups opened here open and draw at the calling window's own ID level.
+    void DrawSettings(bool aOwnWindow)
+    {
+        s_SettingsInOwnWindow = aOwnWindow;
+        ImGui::Text(T("Chat Messages %s"), kVersionText);
+        ImGui::TextDisabled(T("Build %s"), BuildStamp::Text());
+        DrawLink(T("Chat Messages on GitHub"), kRepositoryUrl);
+        DrawLink(T("ArenaNet's macro policy"), kMacroPolicyUrl);
+        ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
+        if (aOwnWindow) ImGui::Spacing();
+        else ImGui::TextDisabled(T("These settings are also under the gear in the library's toolbar."));
+        if (!ImGui::BeginTabBar("##chatmsg_options")) return;
+        if (ImGui::BeginTabItem(T("General###chatmsg_tab_general")))
+        {
+            ImGui::TextDisabled(T("Your macros are saved in <GW2>\\addons\\GW2_Chat_Messages\\macros.json."));
+            if (ImGui::Button(T("Open macro library"))) s_ShowMainWindow = true;
+            ImGui::SameLine();
+            if (ImGui::Button(T("Add the example macros")))
+            {
+                s_ShowMainWindow  = true; // the library asks first (replace, or add again) and shows them
+                s_ExamplesRequest = true;
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip(T("Adds an \"Examples\" folder to the library, with macros that show several lines,\n"
+                                  "channels, a whisper, placeholders and filters. If you already have it, the library\n"
+                                  "asks whether to replace it with a fresh copy. Your own macros aren't changed.\n"
+                                  "The examples have no hotkeys."));
+            ImGui::SameLine();
+            if (ImGui::Button(T("Take the tour"))) s_TourStartRequest = true;
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the library and shows its parts, one step at a time."));
+            if (ImGui::Checkbox(T("Show what's new after each update"), &s_ShowNotes)) SaveShowNotes();
+            ImGui::TextDisabled(T("Once after each update, a window lists what changed (in English)."));
+            ImGui::Spacing();
+            UiFont::DrawCombo(T("Text size"));
+            if (aOwnWindow) ImGui::TextDisabled(T("The size of the text in this addon's windows, this one included."));
+            else ImGui::TextDisabled(T("The size of the text in this addon's windows (not this page)."));
+            ImGui::Spacing();
+            DrawLanguageOptions();
+            ImGui::Spacing();
+            if (ImGui::Checkbox(T("Use a trash bin for deleted folders and macros"), &s_TrashOn))
+            {
+                if (!Storage::SaveSetting(kTrashSetting, s_TrashOn)) LogF(LOGL_WARNING, "The trash bin setting couldn't be saved.");
+            }
+            ImGui::TextWrapped(T("On: Delete moves a folder or macro to the Trash bin at the bottom of the library, "
+                               "with no question asked. From there you can restore it (back where it was, or at the top "
+                               "level if its folder is gone) or delete it for good. Items in the bin can't be sent or "
+                               "used by a hotkey. They stay until you empty the bin. "
+                               "Off: Delete asks first and removes the item for good. Items already in the bin stay "
+                               "there, and the bin stays visible, until you empty it."));
+            if (!s_Tree.Trash().empty()) ImGui::TextDisabled(T("The trash bin holds %zu item(s)."), s_Tree.Trash().size());
+            ImGui::Spacing();
+            DrawMapListOptions();
+            ImGui::Spacing();
+            ImGui::TextWrapped(T("Quick menu: right-click the chat bubble icon in the Nexus bar, or set a key for "
+                               "\"Open Chat Messages quick menu\" in Nexus > Options > Keybinds."));
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("Recently sent in the quick menu:"));
+            ImGui::SameLine();
+            ImGui::SetNextItemWidth(Px(90.0f));
+            int count = s_RecentCount;
+            if (ImGui::InputInt("##recent_count", &count, 1, 1))
+            {
+                count = std::clamp(count, 0, QuickLists::kMaxRecent);
+                if (count != s_RecentCount)
+                {
+                    s_RecentCount = count;
+                    if (!Storage::SaveSetting(kRecentCountSetting, s_RecentCount))
+                        LogF(LOGL_WARNING, "The recently sent setting couldn't be saved.");
+                }
+            }
+            if (!s_Recent.Ids().empty())
+            {
+                ImGui::SameLine();
+                if (ImGui::SmallButton(T("Clear the list")))
+                {
+                    s_Recent.Clear();
+                    SaveRecent();
+                }
+            }
+            ImGui::TextWrapped(T("How many of the macros you sent last are listed at the top of the quick menu, under your "
+                               "favourites (0 to 10; 0 = none). Mark a favourite in the macro's editor, or right-click it "
+                               "in the library."));
+            ImGui::Spacing();
+            DrawAdvancedOption();
+            ImGui::EndTabItem();
+        }
+        if (ImGui::BeginTabItem(T("Backups###chatmsg_tab_backups")))
+        {
+            DrawBackupOptions();
+            ImGui::EndTabItem();
+        }
+        if (ImGui::BeginTabItem(T("Restore###chatmsg_tab_restore")))
+        {
+            DrawRestoreOptions();
+            ImGui::EndTabItem();
+        }
+        ImGui::EndTabBar();
+        DrawRestoreBackupPopup();
+    }
+
+    void DrawSettingsWindow()
+    {
+        if (!s_ShowSettings) return;
+        UiFont::BeforeBegin(s_SettingsFit, ImVec2(620.0f, 640.0f), ImVec2(420.0f, 320.0f));
+        if (s_SettingsFocus)
+        {
+            ImGui::SetNextWindowFocus(); // opened by the gear, the menu or the keybind: in front
+            s_SettingsFocus = false;
+        }
+        const bool shown = ImGui::Begin(T("Chat Messages settings###chatmsg_settings"), &s_ShowSettings,
+                                        ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_SettingsFit);
+        if (!shown)
+        {
+            ImGui::End();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        DrawSettings(true);
+        ImGui::PopTextWrapPos();
+        ImGui::End();
     }
 }
 
@@ -5568,6 +5751,8 @@ void Ui::Init()
     s_ExamplesRequest = false;
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
+    s_ShowSettings    = false;
+    s_SettingsFocus   = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
@@ -5678,6 +5863,8 @@ void Ui::Shutdown()
     s_ExamplesRequest = false;
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
+    s_ShowSettings    = false;
+    s_SettingsFocus   = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None;
@@ -5740,6 +5927,7 @@ void Ui::Render()
         DrawNotesWindow();
         DrawImportWindow();
         DrawExportWindow();
+        DrawSettingsWindow();
     }
     {
         const PerfRec::Scope perf(Perf::Section::QuickMenu);
@@ -5763,105 +5951,19 @@ void Ui::Render()
 
 void Ui::RenderOptions()
 {
-    ImGui::Text(T("Chat Messages %s"), kVersionText);
-    ImGui::TextDisabled(T("Build %s"), BuildStamp::Text());
-    DrawLink(T("Chat Messages on GitHub"), kRepositoryUrl);
-    DrawLink(T("ArenaNet's macro policy"), kMacroPolicyUrl);
-    ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
-    if (!ImGui::BeginTabBar("##chatmsg_options")) return;
-    if (ImGui::BeginTabItem(T("General###chatmsg_tab_general")))
-    {
-        ImGui::TextDisabled(T("Your macros are saved in <GW2>\\addons\\GW2_Chat_Messages\\macros.json."));
-        if (ImGui::Button(T("Open macro library"))) s_ShowMainWindow = true;
-        ImGui::SameLine();
-        if (ImGui::Button(T("Add the example macros")))
-        {
-            s_ShowMainWindow  = true; // the library asks first (replace, or add again) and shows them
-            s_ExamplesRequest = true;
-        }
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Adds an \"Examples\" folder to the library, with macros that show several lines,\n"
-                              "channels, a whisper, placeholders and filters. If you already have it, the library\n"
-                              "asks whether to replace it with a fresh copy. Your own macros aren't changed.\n"
-                              "The examples have no hotkeys."));
-        ImGui::SameLine();
-        if (ImGui::Button(T("Take the tour"))) s_TourStartRequest = true;
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the library and shows its parts, one step at a time."));
-        if (ImGui::Checkbox(T("Show what's new after each update"), &s_ShowNotes)) SaveShowNotes();
-        ImGui::TextDisabled(T("Once after each update, a window lists what changed (in English)."));
-        ImGui::Spacing();
-        UiFont::DrawCombo(T("Text size"));
-        ImGui::TextDisabled(T("The size of the text in this addon's windows (not this page)."));
-        ImGui::Spacing();
-        DrawLanguageOptions();
-        ImGui::Spacing();
-        if (ImGui::Checkbox(T("Use a trash bin for deleted folders and macros"), &s_TrashOn))
-        {
-            if (!Storage::SaveSetting(kTrashSetting, s_TrashOn)) LogF(LOGL_WARNING, "The trash bin setting couldn't be saved.");
-        }
-        ImGui::TextWrapped(T("On: Delete moves a folder or macro to the Trash bin at the bottom of the library, "
-                           "with no question asked. From there you can restore it (back where it was, or at the top "
-                           "level if its folder is gone) or delete it for good. Items in the bin can't be sent or "
-                           "used by a hotkey. They stay until you empty the bin. "
-                           "Off: Delete asks first and removes the item for good. Items already in the bin stay "
-                           "there, and the bin stays visible, until you empty it."));
-        if (!s_Tree.Trash().empty()) ImGui::TextDisabled(T("The trash bin holds %zu item(s)."), s_Tree.Trash().size());
-        ImGui::Spacing();
-        DrawMapListOptions();
-        ImGui::Spacing();
-        ImGui::TextWrapped(T("Quick menu: right-click the chat bubble icon in the Nexus bar, or set a key for "
-                           "\"Open Chat Messages quick menu\" in Nexus > Options > Keybinds."));
-        ImGui::AlignTextToFramePadding();
-        ImGui::TextUnformatted(T("Recently sent in the quick menu:"));
-        ImGui::SameLine();
-        ImGui::SetNextItemWidth(Px(90.0f));
-        int count = s_RecentCount;
-        if (ImGui::InputInt("##recent_count", &count, 1, 1))
-        {
-            count = std::clamp(count, 0, QuickLists::kMaxRecent);
-            if (count != s_RecentCount)
-            {
-                s_RecentCount = count;
-                if (!Storage::SaveSetting(kRecentCountSetting, s_RecentCount))
-                    LogF(LOGL_WARNING, "The recently sent setting couldn't be saved.");
-            }
-        }
-        if (!s_Recent.Ids().empty())
-        {
-            ImGui::SameLine();
-            if (ImGui::SmallButton(T("Clear the list")))
-            {
-                s_Recent.Clear();
-                SaveRecent();
-            }
-        }
-        ImGui::TextWrapped(T("How many of the macros you sent last are listed at the top of the quick menu, under your "
-                           "favourites (0 to 10; 0 = none). Mark a favourite in the macro's editor, or right-click it "
-                           "in the library."));
-        ImGui::Spacing();
-        DrawAdvancedOption();
-        ImGui::EndTabItem();
-    }
-    if (ImGui::BeginTabItem(T("Backups###chatmsg_tab_backups")))
-    {
-        DrawBackupOptions();
-        ImGui::EndTabItem();
-    }
-    if (ImGui::BeginTabItem(T("Restore###chatmsg_tab_restore")))
-    {
-        DrawRestoreOptions();
-        ImGui::EndTabItem();
-    }
-    ImGui::EndTabBar();
-    DrawRestoreBackupPopup();
+    DrawSettings(false);
 }
 
 void Ui::ToggleMainWindow() { s_ShowMainWindow = !s_ShowMainWindow; }
+
+void Ui::ToggleSettingsWindow() { OpenSettingsWindow(!s_ShowSettings); }
 
 void Ui::RenderQuickAccessMenu()
 {
     UiFont::Push();
     DrawQuickMenu(s_QaSearch); // no keyboard focus here: click the box to type
+    ImGui::Separator();
+    if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
     UiFont::Pop();
 }
 
