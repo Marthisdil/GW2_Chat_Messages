@@ -13,4 +13,5 @@
 - [Backups and restore](Backups-and-Restore)
 - [Advanced options](Advanced-Options)
 - [Safety and troubleshooting](Safety-and-Troubleshooting)
+- [Frame rate](Frame-Rate)
 - [ArenaNet's policies](ArenaNet-Policies)

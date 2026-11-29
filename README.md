@@ -100,7 +100,7 @@ your own risk and are responsible for following ArenaNet's rules. More in the wi
 
 Full usage documentation is in the [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki): installation, the macro
 library, editing and sending macros, filters, placeholders, import and export, languages, files, backups,
-troubleshooting and ArenaNet's policies.
+troubleshooting, frame rate and ArenaNet's policies.
 
 ## Building from source
 
@@ -135,6 +135,22 @@ Translations, bug reports, ideas and code are all welcome. [CONTRIBUTING.md](CON
 explains how, including how to translate the addon into your language with the files in
 [localization/](localization/). The German, French and Spanish translations were made by AI, so
 corrections from native speakers would help a lot.
+
+## Frame rate
+
+The addon is drawn inside the game's frame, so I built it to cost no frames you can notice, with
+the library open or closed, while sending, and with a big library:
+
+- Nothing it does in a frame touches the disk or the network. Saving your macros, settings and
+  backups goes to a background thread of its own, and so do the GW2 API lookups for map names.
+- The frame never waits for that background work: it only picks up results that are ready.
+- Nothing walks the whole library every frame. The tree, the search results and the quick
+  menu's list are worked out once and kept until something they depend on changes.
+
+To check this in game instead of guessing, my own builds have a frame recorder that times every
+frame and the addon's part of it, with a sample library of over 1,000 macros. It's never in a
+published release. The [Frame rate](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Frame-Rate)
+wiki page has the details, the test method and, once they're measured, the results.
 
 ## Credits
 
