@@ -126,8 +126,8 @@ check they're created).
 
 **A1b. Example macros.** Close the game. In the addon folder, rename `macros.json` to
 `macros.keep.json` and `macros.json.bak` to `macros.keep.bak` (if you have them), and in `settings.json` delete the lines
-`"examples_added": true` and `"welcome_shown": true` (keep the file valid JSON). Start the game:
-the welcome asks about the examples (session W); **Add the examples**, then **Not now**: the library has an
+`"examples_added": true`, `"welcome_shown": true` and `"welcome_pending"` (keep the file valid JSON). Start the game:
+the examples are added without asking and the welcome offers the tour (session W); **Not now**: the library has an
 **Examples** folder with Hello, Basics, Placeholders and Filters (Filters has In WvW and In
 Lion's Arch inside), in the addon's language, and no macro has a hotkey. Preview `Two channels`
 and `Roll a die`. In PvE, `Stack on tag` is dimmed (WvW only) and `Meet at the bank` too unless
@@ -325,12 +325,30 @@ box. `docs/performance.md`, "The frame recorder", explains the file.
 **X1. Hidden while the box is off.** With Advanced options off, the options page shows no
 frame recorder. Turn the box on: it appears under it.
 
-**X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**. The live line
+**X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**: no recording
+starts yet. It asks "Add the sample library first?" with **Add it, then start**, **Start without
+it** and **Cancel**. Click **Cancel**: nothing recorded, no file. Click **Start recording** again,
+then **Start without it**: the recording starts. The live line
 shows the time, the game's ms a frame and fps, and this addon's average and maximum, and
 changes every second. Click **Mark** twice. Open the library, send `Long`, close the library,
 open the quick menu and close it. Click **Stop recording**: "Last recording" names the file and
 says "stopped by you". **Open the perf folder** opens `<addon>\perf\` with that
 `perf_..._UTC.csv`.
+
+**X7. The sample library.** *(new, 2026-11-28)* Stopped, click **Start recording** and then
+**Add it, then start**:
+- "the recording starts in a moment" shows; about 2 seconds later the live line starts;
+- the library has a new top-level folder **Perf sample library** with Area 01 to Area 10, Area 01
+  open down to Group A > Set 1 > Deeper > Deepest;
+- the Nexus log says `added the sample library (1046 macros)`, and `macros.json` has it after
+  the save;
+- the first second of the file has no `save macros` event, and its addon time is like the rest.
+Stop it. Click **Start recording** again: it now says the sample library is in your library,
+with **Start recording** and **Cancel** only, and adds nothing more. Send one sample macro with a
+hotkey (Ctrl+Alt+Shift+F1, on any map; F2 if one of your own macros already has F1): it goes to party (or "not in a party"), never to say or map. Delete
+the folder afterwards (or keep it for X6). Also click **Add it, then start** and at once
+**Cancel**: no recording and nothing added; turn Advanced options off while it waits: nothing
+starts.
 
 **X3. No input disturbed while recording.** During X2 and X4, play normally: movement, skills,
 Tab targeting, chat, and a macro hotkey all work as usual, and `Long` arrives complete.
@@ -345,6 +363,26 @@ addon in Nexus > Addons: the unload finishes at once, and the file ends with a `
 on the X2 file (move the later ones aside, or use `-File`): it shows the game and addon
 numbers, the sections, "By what you were doing" with "library open" and "sending" rows, and
 both marks.
+
+**X6. A recording of real use.** The recording to keep, for how much the addon costs while it's
+used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
+which says nothing about the library or the quick menu). Use the sample library: pick **10
+minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
+there from X7). It's about 1,050 macros in 163 folders with 22 hotkeys, five to ten times a big
+real library, so if it passes, a real one does. Clicking **Mark** before each step:
+1. Two minutes of normal play with everything closed.
+2. Open the library, click through a few folders and macros, type in the search box, then clear
+   it. Leave it open for a minute while you play.
+3. Open the quick menu (pop-up key and Quick Access icon) a few times; search in it once.
+4. Send five macros: from the library, the quick menu and a hotkey (a sample one,
+   Ctrl+Alt+Shift+F1); `Long` once.
+5. Change a macro (a line's text) so it saves; open the options page for a moment.
+6. Close everything and play until it stops.
+Then run `tools\perf_report.ps1` on the file and keep its output with the results. Passes when:
+the addon's average stays under 1% of the frame; no frame over 2 ms in the addon whose sections
+add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
+maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
+`in gameplay`.
 
 ### L. Final checks
 
@@ -375,23 +413,29 @@ Run W1 to W4 with **Advanced options** off (the default on a new install), then 
 **W1. The welcome.** Rename the addon folder to `GW2_Chat_Messages.keep` (a real first run).
 Start the game and load a character:
 - on the loading screen and at character select nothing opens; once in game, the library opens
-  by itself with the **Welcome to Chat Messages** window in front of it, in the middle of the
-  screen (it was a pop-up that never showed, 2026-11-28);
+  by itself with the **Examples** folder already in it (selected and open), and the **Welcome to
+  Chat Messages** window in front of it, in the middle of the screen. It has one page: what the
+  addon keeps, the Examples folder, and "Take a short tour...?" with **Take the tour** and **Not
+  now** (2026-11-28: the examples are no longer asked about, and the welcome is no longer a
+  pop-up, which never showed);
 - before answering: click the library, open and click another addon's window or Nexus' menu,
   and close the library: the welcome stays in front and open (it has no close button);
-- **Start empty**: the second page asks about the tour; **Not now**: an empty library. Close the
-  game: `settings.json` has `"welcome_shown": true`, no `"examples_added"`, and `"notes_seen"`
-  is this version. Start again: no welcome;
-- delete the new folder and start again: the welcome is back. Close the game before answering
-  and start again: it asks again. This time **Add the examples**: the Examples folder is added,
-  selected and opened, with the status line; on the options page **Add the example macros** now
-  asks "Replace the examples?".
+- close the game before answering: `macros.json` has the Examples folder, and `settings.json`
+  has `"examples_added": true` and `"welcome_pending": true`. Start again: the welcome is back,
+  and there's still only one Examples folder;
+- **Not now**: the welcome closes. Close the game: `settings.json` has `"welcome_shown": true`,
+  `"welcome_pending": false`, and `"notes_seen"` is this version. Start again: no welcome. Delete
+  the Examples folder and remove `macros.json`: no welcome and no examples (they were added
+  once); on the options page **Add the example macros** asks "Add the examples again?", and with
+  the folder there it asks "Replace the examples?".
 
-**W2. The tour.** From W1's second page, **Take the tour** (or **Take the tour** on the options
-page, General tab):
-- step 1 outlines the tree in yellow, with a box beside it: title, text, "Step 1 of 8",
-  **Next**, **Skip the tour**; then the toolbar, the search box, the selected macro's header
-  (the tour selected `Hello`), the lines and the folding sections, each outlined, the box never
+**W2. The tour.** Start a first run again (as in W1) and click **Take the tour** in the welcome
+(later, also **Take the tour** on the options page, General tab):
+- step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
+  when you start the tour from the options page: step 1 opens it again), and a box beside it:
+  title, text, "Step 1 of 8", **Next**, **Skip the tour**; then the toolbar, the search box, the
+  selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
+  which has two lines), the lines and the folding sections, each outlined, the box never
   covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
   library, with no outline;
 - **Back** goes back; **Finish** on step 8 ends it; **Skip the tour** ends it at once;
@@ -1227,7 +1271,7 @@ B1  B2  B3  B3b  B4 (what arrived):  B5 (any line missing?):
 D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
 E1
-X1  X2  X3  X4  X5 (addon average and maximum):
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V5

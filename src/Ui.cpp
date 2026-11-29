@@ -56,6 +56,7 @@
 #include "PathText.h"
 #include "Perf.h"
 #include "PerfRecorder.h"
+#include "PerfSample.h"
 #include "Storage.h"
 #include "UiFont.h"
 #include "Welcome.h"
@@ -4331,20 +4332,23 @@ namespace
     bool s_WelcomeShown   = false; // settings.json "welcome_shown"
     bool s_WelcomePending = false; // a first run: open the library and the welcome once in gameplay
     bool s_WelcomeOpen    = false; // the welcome window is up (until it's answered)
-    int  s_WelcomePage    = 0;     // 0: the examples question, 1: the tour
+    bool s_WelcomeExamples = false; // the Examples folder was there when it opened (not looked up per frame)
 
+    // The welcome was answered (or wasn't needed): it never shows again. "welcome_pending" is
+    // cleared with it.
     void NoteWelcomeShown()
     {
         if (s_WelcomeShown) return;
         s_WelcomeShown = true;
         if (!Storage::SaveSetting(Welcome::kShownSetting, true)) LogF(LOGL_WARNING, "The \"welcome shown\" setting couldn't be saved.");
+        if (!Storage::SaveSetting(Welcome::kPendingSetting, false)) LogF(LOGL_WARNING, "The \"welcome pending\" setting couldn't be saved.");
     }
 
-    // Two pages: the example macros (Add / Start empty), then the tour (Take the tour / Not now).
-    // "welcome_shown" is saved with the first answer; closing the game before it asks again.
-    // A window of its own, not a pop-up: every addon shares ImGui's pop-up stack, and another
-    // window taking focus closed the pop-up before anyone saw it (in game, 2026-11-28). It has
-    // no close button, so it stays until it's answered.
+    // One page: the Examples folder (added by Ui::Init on a first run) and the tour offer (Take
+    // the tour / Not now). "welcome_shown" is saved with the answer; closing the game before it
+    // asks again ("welcome_pending"). A window of its own, not a pop-up: every addon shares
+    // ImGui's pop-up stack, and another window taking focus closed the pop-up before anyone saw
+    // it (in game, 2026-11-28). It has no close button, so it stays until it's answered.
     void DrawWelcomeWindow()
     {
         if (!s_WelcomeOpen || s_TourOn) return; // the tour (from the options page) goes first
@@ -4362,58 +4366,32 @@ namespace
         // In front of the library, as the error window and the tour's box are.
         if (OurWindowAboveError(ImGui::GetCurrentWindow())) ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
         ImGui::PushTextWrapPos(0.0f);
-        if (s_WelcomePage == 0)
+        ImGui::TextWrapped(T("Chat Messages keeps your chat macros: one or more lines, each typed into its own chat "
+                           "channel, sorted into folders."));
+        ImGui::Spacing();
+        if (s_WelcomeExamples) // not if adding them failed, or they were deleted before this
         {
-            ImGui::TextWrapped(T("Chat Messages keeps your chat macros: one or more lines, each typed into its own chat "
-                               "channel, sorted into folders."));
+            ImGui::TextWrapped(T("Your library starts with an Examples folder: macros with several lines, channels, a whisper, "
+                                 "placeholders and filters, and no hotkeys. Try them, change them or delete them. The "
+                                 "addon's options page can add them again."));
             ImGui::Spacing();
-            ImGui::TextWrapped(T("Add some example folders and macros to start with? They show several lines, channels, "
-                               "a whisper, placeholders and filters, and have no hotkeys. You can change or delete them, "
-                               "and add them again later from the addon's options page."));
-            ImGui::Spacing();
-            UiFont::Row row;
-            if (ImGui::Button(T("Add the examples")))
-            {
-                NoteWelcomeShown();
-                // The library stays usable while the welcome is up, so the examples may already
-                // be there (the options page's button): show them instead of adding a second copy.
-                if (Node* had = Examples::Find(s_Tree))
-                {
-                    s_SelectedId = had->Id; // selected and shown, as a new one would be
-                    for (Node* p = had->Parent; p; p = p->Parent) p->Expanded = true;
-                    MarkDirty();
-                    s_ShowMainWindow = true;
-                }
-                else if (Node* ex = Examples::Add(s_Tree))
-                {
-                    ShowNewExamples(*ex, T("Added the example macros in a new Examples folder."));
-                    s_ShowMainWindow = true; // to show them, if the library was closed meanwhile
-                    LogF(LOGL_INFO, "First run: added the example macros.");
-                }
-                else ShowError(T("Clicked \"Add the examples\" in the welcome"), T("The example macros couldn't be added."));
-                s_WelcomePage = 1;
-            }
-            row.Next(UiFont::ButtonWidth(T("Start empty")));
-            if (ImGui::Button(T("Start empty")))
-            {
-                NoteWelcomeShown();
-                s_WelcomePage = 1;
-            }
         }
-        else
+        ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "
+                           "(%zu steps). You can stop at any time, and take it again from the addon's options page."),
+                           Welcome::Steps().size());
+        ImGui::Spacing();
+        UiFont::Row row;
+        if (ImGui::Button(T("Take the tour")))
         {
-            ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "
-                               "(%zu steps). You can stop at any time, and take it again from the addon's options page."),
-                               Welcome::Steps().size());
-            ImGui::Spacing();
-            UiFont::Row row;
-            if (ImGui::Button(T("Take the tour")))
-            {
-                s_WelcomeOpen      = false;
-                s_TourStartRequest = true; // opens the library if it was closed
-            }
-            row.Next(UiFont::ButtonWidth(T("Not now")));
-            if (ImGui::Button(T("Not now"))) s_WelcomeOpen = false;
+            NoteWelcomeShown();
+            s_WelcomeOpen      = false;
+            s_TourStartRequest = true; // opens the library if it was closed
+        }
+        row.Next(UiFont::ButtonWidth(T("Not now")));
+        if (ImGui::Button(T("Not now")))
+        {
+            NoteWelcomeShown();
+            s_WelcomeOpen = false;
         }
         ImGui::PopTextWrapPos();
         ImGui::End();
@@ -4434,18 +4412,43 @@ namespace
         return nullptr;
     }
 
-    // A step about the editor selects a macro when none is: the first example ("Hello"), else the
-    // first macro in the library. With none at all, the step explains it in words.
+    // The first macro in a folder (depth first) with more than one line, that the tree shows.
+    Node* FirstMultiLineMacroIn(Node& aFolder)
+    {
+        for (const auto& c : aFolder.Children)
+        {
+            if (c->IsMacro())
+            {
+                if (c->Lines.size() > 1 && (!s_Search.Active || s_Search.Shows(c->Id))) return c.get();
+            }
+            else if (Node* m = FirstMultiLineMacroIn(*c)) return m;
+        }
+        return nullptr;
+    }
+
+    // The tree step opens the Examples folder, so the tour shows what's in it. A step about the
+    // editor selects a macro when none is: an example with several lines ("Two channels"), else
+    // the first example, else the first macro in the library. With none at all, the step
+    // explains it in words.
     void EnterTourStep()
     {
         s_TourEntered = false;
         const Welcome::Step& st = Welcome::Steps()[s_TourStep];
         s_TourScrollTo = st.Target;
+        Node* ex = Examples::Find(s_Tree);
+        if (st.Target == Welcome::ETarget::Tree && ex)
+        {
+            bool expanded = false;
+            for (Node* p = ex; p && p->Parent; p = p->Parent)
+                if (!p->Expanded) { p->Expanded = true; expanded = true; }
+            if (expanded) MarkDirty(); // folders' open state is saved
+        }
         if (!Welcome::NeedsMacro(st.Target)) return;
         const Node* sel = s_Tree.Find(s_SelectedId);
         if (sel && sel->IsMacro()) return;
         Node* m = nullptr;
-        if (Node* ex = Examples::Find(s_Tree)) m = FirstMacroIn(*ex);
+        if (ex) m = FirstMultiLineMacroIn(*ex);
+        if (!m && ex) m = FirstMacroIn(*ex);
         if (!m) m = FirstMacroIn(s_Tree.Root());
         if (!m) return;
         s_SelectedId = m->Id;
@@ -4688,6 +4691,25 @@ namespace
     // Advanced options on. Not in any published release, so it's not in the wiki.
     int s_PerfMinutes = 10;
 
+    // Start recording first asks about the sample library (PerfSample.h), and the recording only
+    // starts once that's answered, so the file has none of the question's frames. With "Add it,
+    // then start", it waits until the sample is added and saved, plus kPerfSettleSec, so the
+    // save and the library's caches being rebuilt aren't in the recording either.
+    enum class EPerfAsk : uint8_t { None, Asking, Starting };
+    EPerfAsk s_PerfAsk = EPerfAsk::None;
+#ifdef CHATMSG_PERF_RECORDER
+    bool   s_PerfSampleRequest = false; // add the sample before the next library draw
+    double s_PerfStartAt       = 0.0;   // EPerfAsk::Starting: not before this time
+    constexpr double kPerfSettleSec = 2.0;
+#endif
+
+    void StartPerfRecording()
+    {
+        s_PerfAsk = EPerfAsk::None;
+        std::string error;
+        if (!PerfRec::Start(s_PerfMinutes, error)) ShowError(T("Clicked Start recording in the addon's options"), error);
+    }
+
     const char* PerfStopText(PerfRec::EStop aWhy)
     {
         switch (aWhy)
@@ -4708,6 +4730,92 @@ namespace
         char buf[24];
         std::snprintf(buf, sizeof(buf), "%d:%02d", s / 60, s % 60);
         return buf;
+    }
+
+    // Below Start recording: the question about the sample library, or "starts in a moment".
+    // Not a pop-up: every addon shares ImGui's pop-up stack, and a focus change closes one.
+    void DrawPerfSampleQuestion()
+    {
+#ifdef CHATMSG_PERF_RECORDER
+        ImGui::PushID("perf_sample"); // its buttons share labels with the ones above
+        if (s_PerfAsk == EPerfAsk::Starting)
+        {
+            ImGui::TextColored(kWarnColor, T("Adding the sample library and saving it: the recording starts in a moment."));
+            if (ImGui::Button(T("Cancel")))
+            {
+                s_PerfAsk = EPerfAsk::None;
+                s_PerfSampleRequest = false;
+            }
+            ImGui::PopID();
+            return;
+        }
+        UiFont::Row row;
+        if (PerfSample::Find(s_Tree)) // a top-level lookup, not a library walk
+        {
+            ImGui::TextWrapped(T("The sample library (the \"%s\" folder) is in your library. Start recording?"), PerfSample::kFolderName);
+            if (ImGui::Button(T("Start recording"))) StartPerfRecording();
+        }
+        else
+        {
+            ImGui::TextWrapped(T("Add the sample library first? %zu macros in %zu folders, made for this test, in a new top-level "
+                               "folder \"%s\". A bigger library shows more of what the addon costs. Its lines only go to "
+                               "party, squad (never a broadcast) or a whisper to a made-up name, and its hotkeys are "
+                               "Ctrl+Alt+Shift with F1-F12 or Num 0-9. Delete the folder when you're done with it."),
+                               PerfSample::MacroCount(), PerfSample::FolderCount(), PerfSample::kFolderName);
+            if (ImGui::Button(T("Add it, then start")))
+            {
+                if (s_Tree.FromNewerVersion())
+                    ShowError(T("Clicked \"Add it, then start\" in the addon's options"),
+                              T("Your macros were saved by a newer version of the addon, so they're read-only: the sample "
+                                "library can't be added. Start without it, or use the newer version."));
+                else
+                {
+                    s_PerfSampleRequest = true;
+                    s_PerfAsk           = EPerfAsk::Starting;
+                }
+            }
+            row.Next(UiFont::ButtonWidth(T("Start without it")));
+            if (ImGui::Button(T("Start without it"))) StartPerfRecording();
+        }
+        row.Next(UiFont::ButtonWidth(T("Cancel")));
+        if (ImGui::Button(T("Cancel"))) s_PerfAsk = EPerfAsk::None;
+        ImGui::PopID();
+#else
+        if (s_PerfAsk != EPerfAsk::None) StartPerfRecording(); // no sample without the recorder
+#endif
+    }
+
+    // Once a frame, before the library is drawn: adds the sample library when asked, then starts
+    // the recording once it's saved. Cheap while nothing's asked (one compare).
+    void PerfSampleStep()
+    {
+#ifdef CHATMSG_PERF_RECORDER
+        if (s_PerfAsk != EPerfAsk::Starting) return;
+        if (!s_AdvancedOn || PerfRec::Recording()) // the recorder is behind Advanced options
+        {
+            s_PerfAsk = EPerfAsk::None;
+            s_PerfSampleRequest = false;
+            return;
+        }
+        const double now = ImGui::GetTime();
+        if (s_PerfSampleRequest)
+        {
+            s_PerfSampleRequest = false;
+            if (!PerfSample::Find(s_Tree) && !PerfSample::Add(s_Tree))
+            {
+                s_PerfAsk = EPerfAsk::None;
+                ShowError(T("Clicked \"Add it, then start\" in the addon's options"), T("The sample library couldn't be added."));
+                return;
+            }
+            LogF(LOGL_INFO, "Frame recorder: added the sample library (%zu macros).", PerfSample::MacroCount());
+            MarkDirty();
+            s_SaveAt     = now; // saved at the end of this frame, not after the usual delay
+            s_PerfStartAt = now + kPerfSettleSec;
+            return;
+        }
+        // Saved (or a save that failed is retrying: wait for it), then a moment to settle.
+        if (now >= s_PerfStartAt && !s_Dirty && s_SaveSeq == 0) StartPerfRecording();
+#endif
     }
 
     void DrawFrameRecorder()
@@ -4734,13 +4842,12 @@ namespace
                     if (ImGui::Selectable(Fmt(T("%d minutes"), m).c_str(), m == s_PerfMinutes)) s_PerfMinutes = m;
                 ImGui::EndCombo();
             }
-            row.Next(UiFont::ButtonWidth(T("Start recording")));
-            if (ImGui::Button(T("Start recording")))
+            if (s_PerfAsk == EPerfAsk::None)
             {
-                std::string error;
-                if (!PerfRec::Start(s_PerfMinutes, error))
-                    ShowError(T("Clicked Start recording in the addon's options"), error);
+                row.Next(UiFont::ButtonWidth(T("Start recording")));
+                if (ImGui::Button(T("Start recording"))) s_PerfAsk = EPerfAsk::Asking;
             }
+            else DrawPerfSampleQuestion();
         }
         else
         {
@@ -5414,7 +5521,8 @@ namespace
 void Ui::Init()
 {
     UiFont::Init();
-    std::string notesSeen; // settings.json "notes_seen"
+    std::string notesSeen;       // settings.json "notes_seen"
+    bool        welcomePending = false; // settings.json "welcome_pending"
     {
         const nlohmann::json settings = Storage::LoadSettings();
         const auto it = settings.find(kTrashSetting);
@@ -5425,6 +5533,8 @@ void Ui::Init()
         s_ExamplesAdded = examples != settings.end() && examples->is_boolean() && examples->get<bool>();
         const auto welcome = settings.find(Welcome::kShownSetting);
         s_WelcomeShown = welcome != settings.end() && welcome->is_boolean() && welcome->get<bool>();
+        const auto pending = settings.find(Welcome::kPendingSetting);
+        welcomePending = pending != settings.end() && pending->is_boolean() && pending->get<bool>();
         s_ShowNotes = ReleaseNotes::ShowFromSettings(settings);
         const auto seen = settings.find(ReleaseNotes::kSeenSetting);
         notesSeen = seen != settings.end() && seen->is_string() ? seen->get<std::string>() : std::string();
@@ -5452,7 +5562,7 @@ void Ui::Init()
     s_NexusLink = static_cast<NexusLinkData_t*>(g_Api->DataLink_Get(DL_NEXUS_LINK));
     s_LoadMessages.clear();
     const bool noLibrary = Storage::LoadMacros(s_Tree, s_LoadMessages);
-    // A first run (no macros.json yet) gets the welcome: it asks about the example macros, then
+    // A first run (no macros.json yet) gets the Examples folder, unasked, and the welcome, which
     // offers the tour. A library that already exists counts as seen, so removing macros.json
     // later starts empty, as before (docs/design.md, "First-run welcome and tour").
     s_ExamplesRequest = false;
@@ -5460,12 +5570,33 @@ void Ui::Init()
     s_WelcomeOpen     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
+    s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
+#ifdef CHATMSG_PERF_RECORDER
+    s_PerfSampleRequest = false;
+#endif
     Welcome::Start start;
+    bool examplesNow = false; // added below: saved soon after load (s_Dirty is set again at the end)
     if (!Storage::AddonDir().empty())
     {
-        start = Welcome::Decide(s_ExamplesAdded, s_WelcomeShown, noLibrary, s_Tree.Root().Children.empty());
+        start = Welcome::Decide(s_ExamplesAdded, s_WelcomeShown, welcomePending, noLibrary, s_Tree.Root().Children.empty());
         s_WelcomePending = start.ShowWelcome;
-        if (start.ShowWelcome) LogF(LOGL_INFO, "First run: the welcome will ask about the example macros.");
+        if (start.AddExamples)
+        {
+            // Selected and its folder open, as the options page's button leaves it. No status
+            // line: it would be gone before the library opens in gameplay.
+            if (Node* ex = Examples::Add(s_Tree))
+            {
+                s_SelectedId = ex->Id;
+                ex->Expanded = true;
+                examplesNow  = true;
+                NoteExamplesAdded();
+                LogF(LOGL_INFO, "First run: added the example macros.");
+            }
+            else LogF(LOGL_WARNING, "First run: the example macros couldn't be added.");
+        }
+        if (start.MarkPending && !Storage::SaveSetting(Welcome::kPendingSetting, true))
+            LogF(LOGL_WARNING, "The \"welcome pending\" setting couldn't be saved.");
+        if (start.ShowWelcome) LogF(LOGL_INFO, "First run: the welcome will offer the tour.");
         if (start.MarkExamplesAdded)
         {
             s_ExamplesAdded = true;
@@ -5496,7 +5627,8 @@ void Ui::Init()
     }
     s_LoadMessages.clear();
     ShowLanguageProblems();
-    s_Dirty = false;
+    s_Dirty  = examplesNow; // the examples just added are saved on the first frame
+    s_SaveAt = 0.0;
 }
 
 void Ui::Shutdown()
@@ -5548,6 +5680,10 @@ void Ui::Shutdown()
     s_WelcomeOpen     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
+    s_PerfAsk          = EPerfAsk::None;
+#ifdef CHATMSG_PERF_RECORDER
+    s_PerfSampleRequest = false;
+#endif
     s_NotesPending    = false;
     s_NotesOpen       = false;
     s_Notes.clear();
@@ -5578,13 +5714,14 @@ void Ui::Render()
         s_WelcomePending = false;
         s_ShowMainWindow = true;
         s_WelcomeOpen    = true;
-        s_WelcomePage    = 0;
+        s_WelcomeExamples = Examples::Find(s_Tree) != nullptr; // once, not every frame
     }
     if (s_NotesPending && InGameplay())
     {
         s_NotesPending = false;
         s_NotesOpen    = true;
     }
+    PerfSampleStep(); // the frame recorder's sample library (only in builds made on the owner's PC)
     if (s_TourStartRequest)
     {
         s_TourStartRequest = false;

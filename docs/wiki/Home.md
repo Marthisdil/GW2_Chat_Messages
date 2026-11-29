@@ -32,9 +32,9 @@ chat macros in folders and types them into chat for you.
 ## In short
 
 1. Open the library by left-clicking the chat bubble icon in the Nexus bar. The first time, it
-   opens by itself with a [welcome](The-Macro-Library#the-welcome-and-the-tour): add the
-   [example macros](The-Macro-Library#the-examples-folder) to look at and try, and take the
-   short tour.
+   opens by itself with the [example macros](The-Macro-Library#the-examples-folder) to look at
+   and try, and a [welcome](The-Macro-Library#the-welcome-and-the-tour) that offers a short
+   tour.
 2. Make a macro: give it one or more lines, each with its own channel and message.
 3. Send it with **Send now**, a hotkey of your own, or the quick menu (right-click the chat
    bubble icon).

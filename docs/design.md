@@ -340,9 +340,11 @@ Defaults (owner, 2026-11-26):
 
 ## Starter library
 
-Built 2026-11-23 (todo section 2). On the **first run** (no `macros.json` yet), the welcome asks
-whether to add an **Examples** folder, with nested folders, so new users see what a macro can do
-(see "First-run welcome and tour"; until 2026-11-26 it was added without asking):
+Built 2026-11-23 (todo section 2). On the **first run** (no `macros.json` yet) an **Examples**
+folder, with nested folders, is added without asking, so new users see what a macro can do and
+the tour has something to show (see "First-run welcome and tour"). From 2026-11-26 to 2026-11-28
+the welcome asked first; the owner chose to add them unasked again (2026-11-28), since they have
+no hotkeys and are easy to delete:
 
 ```
 Examples
@@ -410,25 +412,27 @@ Examples
 
 ## First-run welcome and tour
 
-Built 2026-11-26 (todo section 1, decided by the owner the same day). Not behind Advanced
-options: it's for everyone, and the tour never points at anything behind the box.
+Built 2026-11-26 (todo section 1, decided by the owner the same day); reworked 2026-11-28
+(owner): the examples are added without asking, and the welcome only offers the tour. Not behind
+Advanced options: it's for everyone, and the tour never points at anything behind the box.
 
-- **When:** only on a real first run: no `macros.json`, no `.bak`, nothing loaded, and neither
-  `"examples_added"` nor `"welcome_shown"` saved (`Welcome::Decide`). Anyone updating with a
-  library already gets no welcome; both settings are saved then, so it never shows later. The
-  library window opens by itself once the game is in gameplay (not on the loading screen or
-  character select), with the welcome in front of it.
+- **When:** only on a real first run: no `macros.json`, no `.bak`, nothing loaded, and none of
+  `"examples_added"`, `"welcome_shown"` or `"welcome_pending"` saved (`Welcome::Decide`). Then
+  `Ui::Init` adds the Examples folder (selected, open; saved on the first frame) and saves
+  `"welcome_pending": true`. Anyone updating with a library already gets no welcome and no
+  examples; `"examples_added"` and `"welcome_shown"` are saved then, so it never shows later.
+  The library window opens by itself once the game is in gameplay (not on the loading screen
+  or character select), with the welcome in front of it.
 - **The welcome** (a window of its own, `###chatmsg_welcome`, centred, with no close button: it
-  stays until it's answered), two pages. It was a pop-up until 2026-11-28; in game it never
-  showed, because every addon shares ImGui's pop-up stack and another window taking focus closes
-  an open pop-up. The window stays in front of our other windows, as the error window does, and
-  closing the library leaves it open. Its pages:
-  1. "Add some example folders and macros to start with?" **Add the examples** (the Examples
-     folder, see "Starter library", selected and shown) or **Start empty**. Either answer saves
-     `"welcome_shown": true`; closing the game before answering asks again next time. Start
-     empty leaves `"examples_added"` unset, so the options page's button later adds them
-     without "again?".
-  2. "Take a short tour of the library window?" **Take the tour** or **Not now**.
+  stays until it's answered), one page: what the addon keeps, the Examples folder ("Try them,
+  change them or delete them. The addon's options page can add them again."), and "Take a short
+  tour of the library window?" **Take the tour** or **Not now**. Either answer saves
+  `"welcome_shown": true` and `"welcome_pending": false`. Closing the game before answering
+  shows it again next time (`"welcome_pending"`), without adding the examples again. It was a
+  pop-up until 2026-11-28; in game it never showed, because every addon shares ImGui's pop-up
+  stack and another window taking focus closes an open pop-up. The window stays in front of our
+  other windows, as the error window does, waits while a tour runs, and closing the library
+  leaves it open.
 - **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar (New folder,
   New macro), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
   the folding sections, then two steps in words: the quick bubble icon and the quick menu, and the
@@ -440,9 +444,10 @@ options: it's for everyone, and the tour never points at anything behind the box
     with the title, the text, "Step n of 8", **Back**, **Next** (**Finish** on the last) and
     **Skip the tour**. The box stays in front of our windows without taking the keyboard, as
     the error window does, and hides while a pop-up is open.
-  - The editor steps need a macro: the tour selects the first example ("Hello") if there's no
-    macro selected, else the first macro in the library; with none, the step explains in words
-    ("Make a macro, or select one...").
+  - The tree step opens the Examples folder (and the folders above it), so the tree shows it.
+  - The editor steps need a macro: with none selected, the tour selects the first example with
+    several lines ("Two channels"), else the first example, else the first macro in the
+    library; with none, the step explains in words ("Make a macro, or select one...").
   - Closing the library window ends the tour. The same tour runs with Advanced options on or off.
 - **Again:** **Take the tour** on the options page (General tab) opens the library and starts it.
 - `src/Welcome.*` (no Nexus or ImGui) holds `Decide`, the steps and `NeedsMacro`, tested by

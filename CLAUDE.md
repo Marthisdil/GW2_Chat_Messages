@@ -146,7 +146,10 @@ to the todo list", add it there (don't start building it). Move agreed items int
   PC, never on GitHub Actions, so **no published release has it** (owner, 2026-11-28). CI checks
   every DLL with `tools\check_no_recorder.ps1`; keep `kMarker` and that script's text the same.
   Behind Advanced options. `tools\perf_report.ps1` sums a recording up. `docs/performance.md`,
-  "The frame recorder".
+  "The frame recorder". `src/PerfSample.*`: the recorder's sample library (about 1,050 macros,
+  offered by **Start recording**; lines only to party, squad without broadcast or a made-up
+  whisper), compiled only with `CHATMSG_PERF_RECORDER` or `CHATMSG_UNIT_TESTS` (`run_tests.ps1`
+  defines it). No Nexus or ImGui dependency. Tested by `tests/PerfSampleTests.cpp`.
 - `src/Storage.*`: the addon folder (looked up once in `Storage::Init`), the writer thread
   (`Init`/`Shutdown`, `Post`, `Flush`: `docs/design.md`, "Saving off the render thread"; writer
   jobs only use `Storage`/`Backups` and what they're given, never the tree or ImGui), atomic
@@ -191,7 +194,7 @@ to the todo list", add it there (don't start building it). Move agreed items int
   `"editor_sections"` in `settings.json`) and the note's one-line summary (`ShortNote`). No Nexus
   or ImGui dependency. Tested by `tests/EditorLayoutTests.cpp`. The layout itself is in `Ui.cpp`
   (`docs/design.md`, "Macro editor layout").
-- `src/Welcome.*`: the first-run welcome (`Decide`: a real first run only, `"welcome_shown"`)
+- `src/Welcome.*`: the first-run welcome (`Decide`: a real first run only, which also adds the examples; `"welcome_shown"`, `"welcome_pending"`)
   and the library tour's steps (`Steps`, `TX` texts, `NeedsMacro`). `src/ReleaseNotes.*`: "What's
   new" after an update, from `CHANGELOG.md` built in as resource type `NOTES` (`Parse`, `Since`,
   `Decide`, `ToBlocks`; `"notes_seen"`, `"show_update_notes"`). No Nexus or ImGui dependency.

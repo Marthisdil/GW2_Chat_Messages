@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **First run:** your library starts with the Examples folder, without a question first (they
+  have no hotkeys, and you can delete them). The welcome now just offers the tour, and the tour
+  opens the Examples folder and shows you one of them. **Add the example macros** on the options
+  page still adds them again, and asks first if the folder is there.
+
 ### Fixed
 - **Welcome on a first run:** it now shows. It's a window of its own in front of the library and
   stays until you answer it. Before, it was a pop-up that another window could close as soon as
