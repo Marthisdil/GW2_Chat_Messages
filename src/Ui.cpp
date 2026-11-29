@@ -1382,6 +1382,13 @@ namespace
     // Our own Settings window (docs/design.md, "Settings window"): the gear in the library's
     // toolbar, "Settings" in the Quick Access right-click menu, or its keybind.
     bool s_ShowSettings = false;
+    bool s_SettingsFocus = false; // bring it to the front on the next frame (it was just opened)
+
+    void OpenSettingsWindow(bool aOpen)
+    {
+        if (aOpen && !s_ShowSettings) s_SettingsFocus = true;
+        s_ShowSettings = aOpen;
+    }
 
     void OpenNamePopup(ENameMode aMode, uint64_t aTargetId)
     {
@@ -4182,7 +4189,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("The size of the text in this addon's windows.\nThe sizes are the fonts Nexus provides."));
         row.Next(ImGui::GetFrameHeight());
-        if (GearButton("##settings_gear")) s_ShowSettings = !s_ShowSettings;
+        if (GearButton("##settings_gear")) OpenSettingsWindow(!s_ShowSettings);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Settings: the same as this addon's page in Nexus > Options."));
         ImGui::TextDisabled(T("New items go into: %s"), into.Parent ? into.Name.c_str() : T("Top level"));
     }
@@ -5095,6 +5102,10 @@ namespace
     std::map<std::string, BackupInfo> s_BackupInfos;
     std::string s_RestoreName;          // the backup the Restore? popup is about
     bool        s_RestoreOpenRequest = false;
+    // The settings are drawn in two places (Nexus' page and our Settings window): the Restore
+    // confirmation opens in the one whose button was clicked, never in the other.
+    bool        s_SettingsInOwnWindow = false; // which one is drawing now
+    bool        s_RestoreRequestOwn   = false; // which one asked
 
     enum class EBackup { Made, Unchanged, Failed };
 
@@ -5425,7 +5436,7 @@ namespace
 
     void DrawRestoreBackupPopup()
     {
-        if (s_RestoreOpenRequest)
+        if (s_RestoreOpenRequest && s_RestoreRequestOwn == s_SettingsInOwnWindow)
         {
             ImGui::OpenPopup(Localization::Lookup(kRestoreBackupPopup));
             s_RestoreOpenRequest = false;
@@ -5552,6 +5563,7 @@ namespace
                 {
                     s_RestoreName = r.Name;
                     s_RestoreOpenRequest = true; // opened below, outside the table's ID level
+                    s_RestoreRequestOwn  = s_SettingsInOwnWindow;
                 }
                 ImGui::PopID();
             }
@@ -5568,6 +5580,7 @@ namespace
     // once. Pop-ups opened here open and draw at the calling window's own ID level.
     void DrawSettings(bool aOwnWindow)
     {
+        s_SettingsInOwnWindow = aOwnWindow;
         ImGui::Text(T("Chat Messages %s"), kVersionText);
         ImGui::TextDisabled(T("Build %s"), BuildStamp::Text());
         DrawLink(T("Chat Messages on GitHub"), kRepositoryUrl);
@@ -5668,6 +5681,11 @@ namespace
     {
         if (!s_ShowSettings) return;
         UiFont::BeforeBegin(s_SettingsFit, ImVec2(620.0f, 640.0f), ImVec2(420.0f, 320.0f));
+        if (s_SettingsFocus)
+        {
+            ImGui::SetNextWindowFocus(); // opened by the gear, the menu or the keybind: in front
+            s_SettingsFocus = false;
+        }
         const bool shown = ImGui::Begin(T("Chat Messages settings###chatmsg_settings"), &s_ShowSettings,
                                         ImGuiWindowFlags_NoCollapse);
         UiFont::AfterBegin(s_SettingsFit);
@@ -5734,6 +5752,7 @@ void Ui::Init()
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
     s_ShowSettings    = false;
+    s_SettingsFocus   = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
@@ -5845,6 +5864,7 @@ void Ui::Shutdown()
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
     s_ShowSettings    = false;
+    s_SettingsFocus   = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None;
@@ -5936,14 +5956,14 @@ void Ui::RenderOptions()
 
 void Ui::ToggleMainWindow() { s_ShowMainWindow = !s_ShowMainWindow; }
 
-void Ui::ToggleSettingsWindow() { s_ShowSettings = !s_ShowSettings; }
+void Ui::ToggleSettingsWindow() { OpenSettingsWindow(!s_ShowSettings); }
 
 void Ui::RenderQuickAccessMenu()
 {
     UiFont::Push();
     DrawQuickMenu(s_QaSearch); // no keyboard focus here: click the box to type
     ImGui::Separator();
-    if (ImGui::MenuItem(T("Settings"))) s_ShowSettings = true; // our Settings window
+    if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
     UiFont::Pop();
 }
 

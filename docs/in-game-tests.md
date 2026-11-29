@@ -812,7 +812,8 @@ starts the tour (Skip it); **Add the example macros** asks "Add the examples aga
 
 **Y4. Pop-ups in both places.** Restore tab, click **Restore...** on a backup, in the window:
 the confirmation opens and stays open until you click **Cancel** (it doesn't close by itself).
-Do the same on the Nexus page. Click into the game world, then into another addon's window,
+Do the same on the Nexus page. With both open side by side, click **Restore...** in each in
+turn: the confirmation opens in the one you clicked, never in the other. Click into the game world, then into another addon's window,
 while each one is up: report whether it closes.
 
 **Y5. Advanced options.** With the box off, the window's General tab ends with **Advanced
