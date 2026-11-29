@@ -100,9 +100,19 @@ namespace
             const size_t lines = i % 50 == 49 ? 20 : 1 + i % 5;
             for (size_t n = 0; n < lines; ++n) m->Lines.push_back(MakeLine(i, n));
             if (i % 6 == 0) m->Note = "Perf sample note for " + name + ".\nA second line, never sent.";
-            if (i % 8 == 0) m->GameModes = MacroTree::GM_WvW | MacroTree::GM_PvE;
-            if (i % 10 == 0) m->MapIds = {50, 1315, 18}; // Lion's Arch, Lion's Arch Aerodrome, Divinity's Reach
-            if (i % 47 == 0 && Hotkeys < kHotkeys) m->Hotkey = HotkeyFor(Hotkeys++);
+            // A hotkey that's free: a shared key sends nothing, so taking one of the player's own
+            // would turn their macro off.
+            if (i % 47 == 0)
+                while (Hotkeys < kHotkeys)
+                {
+                    const Hotkey::Combo c = HotkeyFor(Hotkeys++);
+                    if (!T.MacrosWithHotkey(c).empty()) continue;
+                    m->Hotkey = c;
+                    break;
+                }
+            if (!m->Hotkey.Empty()) return; // no filters on these, so the hotkey works on every map
+            if (i % 8 == 1) m->GameModes = MacroTree::GM_WvW | MacroTree::GM_PvE;
+            if (i % 10 == 3) m->MapIds = {50, 1315, 18}; // Lion's Arch, Lion's Arch Aerodrome, Divinity's Reach
         }
     };
 }

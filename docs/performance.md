@@ -102,7 +102,8 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   down to 6 (Area 01 open all the way, so the tree has many rows to draw). 1-5 lines a macro and
   some with 20, long lines near the limit, `{time}`, `{random 1 100}` and `{map}`, notes, game
   mode and map filters on folders and macros, and 22 hotkeys (Ctrl+Alt+Shift with F1-F12 and
-  Num 0-9). Its lines only go to party, squad without the broadcast, or a whisper to "Perf
+  Num 0-9; one the player already uses is skipped, since a shared key sends nothing; the macros
+  with one have no filter of their own, so they work on every map). Its lines only go to party, squad without the broadcast, or a whisper to "Perf
   Nobody 1" (no such character can exist), so a send never reaches public chat. It's found by
   its name, added only once, and it's an ordinary folder after that: delete it when done. Like
   the recorder it's only compiled in with `CHATMSG_PERF_RECORDER` (and in the unit tests,

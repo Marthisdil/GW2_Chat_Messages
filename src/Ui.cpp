@@ -5570,6 +5570,10 @@ void Ui::Init()
     s_WelcomeOpen     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
+    s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
+#ifdef CHATMSG_PERF_RECORDER
+    s_PerfSampleRequest = false;
+#endif
     Welcome::Start start;
     bool examplesNow = false; // added below: saved soon after load (s_Dirty is set again at the end)
     if (!Storage::AddonDir().empty())
@@ -5676,6 +5680,10 @@ void Ui::Shutdown()
     s_WelcomeOpen     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
+    s_PerfAsk          = EPerfAsk::None;
+#ifdef CHATMSG_PERF_RECORDER
+    s_PerfSampleRequest = false;
+#endif
     s_NotesPending    = false;
     s_NotesOpen       = false;
     s_Notes.clear();

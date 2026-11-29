@@ -345,7 +345,7 @@ says "stopped by you". **Open the perf folder** opens `<addon>\perf\` with that
 - the first second of the file has no `save macros` event, and its addon time is like the rest.
 Stop it. Click **Start recording** again: it now says the sample library is in your library,
 with **Start recording** and **Cancel** only, and adds nothing more. Send one sample macro with a
-hotkey (Ctrl+Alt+Shift+F1): it goes to party (or "not in a party"), never to say or map. Delete
+hotkey (Ctrl+Alt+Shift+F1, on any map; F2 if one of your own macros already has F1): it goes to party (or "not in a party"), never to say or map. Delete
 the folder afterwards (or keep it for X6). Also click **Add it, then start** and at once
 **Cancel**: no recording and nothing added; turn Advanced options off while it waits: nothing
 starts.

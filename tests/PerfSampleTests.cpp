@@ -115,6 +115,34 @@ static void TestHotkeysAndFilters()
     });
     CHECK(hotkeys == 22 && keys.size() == hotkeys);
     CHECK(modeFilters > 0 && mapFilters > 0);
+
+    // The first one (Area 01) has no filter of its own: it works on every map.
+    const Node* first = nullptr;
+    Walk(*s, [&](const Node& n) {
+        if (!first && n.IsMacro() && !n.Hotkey.Empty()) first = &n;
+    });
+    CHECK(first && Hotkey::ToString(first->Hotkey) == Hotkey::ToString(Hotkey::FromString("Ctrl+Alt+Shift+F1")));
+    CHECK(first && first->GameModes == GM_All && first->MapIds.empty());
+    for (const Node* p = first ? first->Parent : nullptr; p; p = p->Parent)
+        CHECK(p->GameModes == GM_All && p->MapIds.empty());
+}
+
+// The player's own hotkeys are never taken: a shared key would send neither macro.
+static void TestHotkeysLeftFree()
+{
+    Tree t;
+    Node* mine = t.AddMacro(nullptr, "Mine").Target;
+    CHECK(mine != nullptr);
+    if (!mine) return;
+    mine->Hotkey = Hotkey::FromString("Ctrl+Alt+Shift+F1");
+    mine->Lines.push_back(Line{});
+    CHECK(PerfSample::Add(t) != nullptr);
+    CHECK(t.MacrosWithHotkey(mine->Hotkey).size() == 1);
+    size_t hotkeys = 0;
+    Walk(*PerfSample::Find(t), [&](const Node& n) {
+        if (n.IsMacro() && !n.Hotkey.Empty()) ++hotkeys;
+    });
+    CHECK(hotkeys == 21);
 }
 
 // Found by name; a second Add adds nothing; it survives a save and load unchanged.
@@ -139,5 +167,6 @@ void RunPerfSampleTests()
     TestDepth();
     TestLines();
     TestHotkeysAndFilters();
+    TestHotkeysLeftFree();
     TestFindAndAgain();
 }
