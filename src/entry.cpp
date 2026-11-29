@@ -28,6 +28,7 @@ namespace
 {
     constexpr const char* kToggleKeybind   = "KB_CHATMSG_TOGGLE";
     constexpr const char* kMenuKeybind     = "KB_CHATMSG_QUICKMENU";
+    constexpr const char* kSettingsKeybind = "KB_CHATMSG_SETTINGS";
     constexpr const char* kShortcutId      = "SC_CHATMSG";
     constexpr const char* kShortcutMenuId  = "QAM_CHATMSG";
     constexpr const char* kIconId          = "ICON_CHATMSG";
@@ -37,6 +38,7 @@ namespace
     // Texts Nexus shows for us (Keybinds page, Quick Access tooltip); Languages tells Nexus their translations.
     constexpr const char* kToggleName = TX("Show/hide Chat Messages library");
     constexpr const char* kMenuName   = TX("Open Chat Messages quick menu");
+    constexpr const char* kSettingsName = TX("Show/hide Chat Messages settings");
 
     HMODULE           s_Module = nullptr;
     AddonDefinition_t s_AddonDef{};
@@ -44,6 +46,7 @@ namespace
     // Set by the keybind handler (its own thread), consumed on the render thread.
     std::atomic<bool> s_ToggleRequested{false};
     std::atomic<bool> s_MenuRequested{false};
+    std::atomic<bool> s_SettingsRequested{false};
 
     void AddonLoad(AddonAPI_t* aApi);
     void AddonUnload();
@@ -92,6 +95,7 @@ namespace
         MapNames::Init(); // before Ui and Sender, which ask it for names
         Languages::AddNexusText(kToggleKeybind, kToggleName);
         Languages::AddNexusText(kMenuKeybind, kMenuName);
+        Languages::AddNexusText(kSettingsKeybind, kSettingsName);
         Languages::AddNexusText(kShortcutTooltip, kShortcutTooltip); // in case Nexus translates the tooltip by its text
         Languages::Init(); // before Ui, whose text it translates
         Ui::Init();
@@ -108,6 +112,8 @@ namespace
         g_Api->Localization_Set(kToggleKeybind, "en", kToggleName);
         g_Api->InputBinds_RegisterWithString(kMenuKeybind, OnToggleKeybind, "(null)");
         g_Api->Localization_Set(kMenuKeybind, "en", kMenuName);
+        g_Api->InputBinds_RegisterWithString(kSettingsKeybind, OnToggleKeybind, "(null)");
+        g_Api->Localization_Set(kSettingsKeybind, "en", kSettingsName);
 
         g_Api->QuickAccess_Add(kShortcutId, kIconId, kIconHoverId, kToggleKeybind, kShortcutTooltip);
         g_Api->QuickAccess_AddContextMenu(kShortcutMenuId, kShortcutId, AddonQuickAccessMenu);
@@ -126,6 +132,7 @@ namespace
         g_Api->GUI_Deregister(AddonRender);
         g_Api->QuickAccess_RemoveContextMenu(kShortcutMenuId);
         g_Api->QuickAccess_Remove(kShortcutId);
+        g_Api->InputBinds_Deregister(kSettingsKeybind);
         g_Api->InputBinds_Deregister(kMenuKeybind);
         g_Api->InputBinds_Deregister(kToggleKeybind);
 
@@ -147,6 +154,7 @@ namespace
         PerfRec::FrameBegin(); // the frame recorder (only while recording): the previous frame ends here
         if (s_ToggleRequested.exchange(false)) Ui::ToggleMainWindow();
         if (s_MenuRequested.exchange(false)) Ui::ToggleQuickMenu();
+        if (s_SettingsRequested.exchange(false)) Ui::ToggleSettingsWindow();
         {
             const PerfRec::Scope perf(Perf::Section::Languages);
             Languages::Update(); // a language change or reload takes effect here, before anything is drawn
@@ -172,5 +180,6 @@ namespace
         if (aIsRelease) return;
         if (std::strcmp(aIdentifier, kToggleKeybind) == 0) s_ToggleRequested = true;
         else if (std::strcmp(aIdentifier, kMenuKeybind) == 0) s_MenuRequested = true;
+        else if (std::strcmp(aIdentifier, kSettingsKeybind) == 0) s_SettingsRequested = true;
     }
 }

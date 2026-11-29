@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 46).
+  next one (the last given is 49).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -57,7 +57,7 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Take a short tour...?", **Take the tour** / **Not now**). | The macro library | Needed |
+| 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Needed |
 | 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. | The macro library | Needed |
 | 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): `Hello` selected, its header outlined in yellow, and the step's box beside it with "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Needed |
 | 46 | `whats-new.png` | **What's new in Chat Messages** after an update: a version's title, headings and bullets, the scrollbar, **Show what's new after each update** ticked and **Close**. | Installation | Needed |
@@ -140,7 +140,7 @@ Something to export, and the import setup of in-game check J10. `import-window.p
 
 ### 8. The options page in Nexus
 
-The addon's page in **Nexus > Options**, and Nexus' own Game Keybinds. `options-advanced.png` needs a linked macro and a cooldown (from group 4) with the box off; `options-map-list.png` needs the box ticked; `options-restore.png` needs a few backups.
+The addon's page in **Nexus > Options** (and our own Settings window, for `settings-window.png`, with a few macros in the library), and Nexus' own Game Keybinds. `options-advanced.png` needs a linked macro and a cooldown (from group 4) with the box off; `options-map-list.png` needs the box ticked; `options-restore.png` needs a few backups.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
@@ -151,6 +151,7 @@ The addon's page in **Nexus > Options**, and Nexus' own Game Keybinds. `options-
 | 34 | `options-restore.png` | The **Restore** tab with 3-4 backups and one safety copy listed: the Date (UTC), Time (UTC), Folders, Macros and Type columns and the **Restore...** buttons (the mouse over a date, so the file name shows). | Backups and restore | Needed |
 | 39 | `options-advanced.png` | The addon's page in Nexus > Options, **General** tab, scrolled to the bottom: the **Advanced options** checkbox (unticked) with **[?]** next to it (the mouse over **[?]**, so its tooltip with the wiki address shows), the text under it listing the features behind it, and the two yellow lines "1 macro(s) linked to a text file..." and "1 macro(s) with a cooldown..." (have one of each). | Advanced options | Needed |
 | 27 | `options-map-list.png` | With **Advanced options** ticked (options page, General tab): the addon's page in Nexus > Options, **General** tab, scrolled to the map list: "Map list: 1,5xx maps, from ..." and the **Refresh map list** button. | Filters | Needed |
+| 49 | `settings-window.png` | With **Advanced options** off: the library window with the mouse over the gear at the end of its toolbar (its tooltip showing), and the **Chat Messages settings** window open beside it on the **General** tab. | The macro library | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
 
 ### 9. Another language

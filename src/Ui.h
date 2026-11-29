@@ -17,5 +17,6 @@ namespace Ui
     void  ToggleQuickMenu();       // opens (at the mouse) or closes the same menu as a pop-up
 
     void  ToggleMainWindow();
+    void  ToggleSettingsWindow(); // our own Settings window: the options page's settings, one click away
     bool* MainWindowOpenFlag(); // for GUI_RegisterCloseOnEscape
 }
