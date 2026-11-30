@@ -474,6 +474,16 @@ namespace
         if (aFocus) s_ErrorFocus = true;
     }
 
+    // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
+    // clicked. Its own small window, drawn after the error window and kept in front of it; while the
+    // error is a pop-up inside the Name pop-up (a modal, which blocks other windows) it waits until
+    // that closes. It only opens this built-in address: nothing from the error goes into it, the
+    // user pastes the copied text into the form.
+    constexpr const char* kReportIssueUrl =
+        "https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml";
+    bool s_ReportAsk   = false; // the question is up (until answered or closed)
+    bool s_ReportFocus = false; // bring it forward once, when Copy was clicked
+
     // The first error and its buttons. Returns true when OK was clicked (that error is gone).
     bool DrawErrorBody()
     {
@@ -492,6 +502,8 @@ namespace
         {
             ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() + ")").c_str());
             s_ErrorCopiedUntil = ImGui::GetTime() + 3.0;
+            s_ReportAsk   = true; // then: report it on GitHub?
+            s_ReportFocus = true;
         }
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Copies the error, what you did, the time and where you were in game,\nready to paste into a bug report."));
@@ -549,6 +561,59 @@ namespace
             DrawErrorBody();
         }
         ImGui::End();
+    }
+
+    void DrawReportWindow()
+    {
+        if (!s_ReportAsk || s_ErrorInPopup) return; // a modal is open: after it closes
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        ImGui::SetNextWindowPos(ImVec2(screen.x * 0.5f, screen.y * 0.5f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+        const float width = std::min(Px(420.0f), screen.x);
+        ImGui::SetNextWindowSizeConstraints(ImVec2(width, 0.0f), ImVec2(width, FLT_MAX));
+        if (s_ReportFocus)
+        {
+            ImGui::SetNextWindowFocus();
+            s_ReportFocus = false;
+        }
+        bool open = true;
+        if (ImGui::Begin(T("Report it on GitHub?###chatmsg_report"), &open,
+                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings |
+                         ImGuiWindowFlags_AlwaysAutoResize))
+        {
+            // In front of the error window (which keeps itself in front of our other windows), but
+            // only when the error window is drawn above it: never over another addon's window.
+            ImGuiWindow* self = ImGui::GetCurrentWindow();
+            const ImGuiWindow* error = ImGui::FindWindowByName("###chatmsg_error");
+            if (error && error->Active && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup))
+            {
+                bool errorAbove = false, pastSelf = false;
+                for (const ImGuiWindow* w : GImGui->Windows) // back to front
+                {
+                    if (w == self) pastSelf = true;
+                    else if (w == error && pastSelf) errorAbove = true;
+                }
+                if (errorAbove) ImGui::BringWindowToDisplayFront(self);
+            }
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextUnformatted(T("The error is copied. Report it on GitHub, so it can be fixed?"));
+            ImGui::Spacing();
+            ImGui::TextDisabled("%s", T("This opens the addon's bug report form in your web browser. Paste the error "
+                                        "into it (Ctrl+V) and add what you were doing. You need a GitHub account to send it."));
+            ImGui::TextDisabled("%s", T("In full screen, the browser opens behind the game: switch to it with Alt+Tab."));
+            ImGui::PopTextWrapPos();
+            ImGui::Spacing();
+            UiFont::Row row;
+            if (ImGui::Button(T("Open the bug report form")))
+            {
+                Storage::OpenWebPage(kReportIssueUrl);
+                open = false;
+            }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", kReportIssueUrl);
+            row.Next(UiFont::ButtonWidth(T("Not now")));
+            if (ImGui::Button(T("Not now"))) open = false;
+        }
+        ImGui::End();
+        if (!open) s_ReportAsk = false;
     }
 
     // Inside one of our pop-ups: the error as a pop-up within it. Returns true when it was closed.
@@ -6168,6 +6233,8 @@ void Ui::Shutdown()
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
     s_ShowMoveTo      = false;
+    s_ReportAsk       = false;
+    s_ReportFocus     = false;
     s_MoveToId        = 0;
     s_MoveToCache     = {};
     s_ShowSettings    = false;
@@ -6244,6 +6311,7 @@ void Ui::Render()
     {
         const PerfRec::Scope perf(Perf::Section::Windows);
         DrawErrorWindow();
+        DrawReportWindow(); // after the error window, so it's in front of it
     }
     UiFont::Pop();
     {

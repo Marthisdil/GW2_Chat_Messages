@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to use the addon (the wiki)
+    url: https://github.com/Marthisdil/GW2_Chat_Messages/wiki
+    about: How the library, sending, filters, placeholders and the rest work, and what to check when something goes wrong.
+  - name: Reporting a problem
+    url: https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Reporting-a-Problem
+    about: What to include in a bug report, and how to copy the error from the game.

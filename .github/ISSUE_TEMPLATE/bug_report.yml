@@ -1,0 +1,140 @@
+name: Bug report
+description: Something in Chat Messages went wrong, or didn't do what it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. There are **two ways** to fill this in:
+
+        1. **You saw an error window in game:** click **Copy to clipboard** in it, then paste the
+           text into **Error report** below (Ctrl+V). It already has the version, the build, the
+           time, what you did and the error, so you can skip **Version and build**.
+        2. **No error window, or you can't copy it:** leave **Error report** empty and fill in
+           **Version and build** by hand.
+
+        Please take out anything private before you send it (character names in whispers can be
+        replaced with `Name.1234`). Never paste passwords or API keys.
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Error report
+      description: Paste the text from the error window's **Copy to clipboard** here. Leave it empty if you're filling in the version by hand.
+      placeholder: |
+        Chat Messages 2026.11.30.1412.Dev (build abc1234, 2026-11-30 14:12 UTC) error
+        When: 2026-11-30 15:03:22
+        What I did: ...
+        Error: ...
+        In game: PvE, Lion's Arch (50)
+      render: text
+    validations:
+      required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ### Version and build
+        **Skip these if you pasted the error report above.** You'll find the version and the
+        build at the top of the addon's settings: the gear at the end of the library's toolbar,
+        or Nexus > Options > Chat Messages ("Chat Messages 2026.11.30.1412.Dev" and
+        "Build abc1234, ...").
+
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: The line "Chat Messages ..." in the addon's settings. Skip if you pasted the error report.
+      placeholder: 2026.11.30.1412.Dev
+    validations:
+      required: false
+
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      description: The line "Build ..." under it (the short code and the date). Skip if you pasted the error report.
+      placeholder: abc1234, 2026-11-30 14:12 UTC
+    validations:
+      required: false
+
+  - type: input
+    id: nexus
+    attributes:
+      label: Nexus version
+      description: If you know it. Leave it empty if you can't find it.
+      placeholder: 2026.11.1
+    validations:
+      required: false
+
+  - type: input
+    id: when
+    attributes:
+      label: When it happened
+      description: The date and roughly the time (and your time zone). Skip if you pasted the error report.
+      placeholder: 2026-11-30, around 15:00 CET
+    validations:
+      required: false
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: What did you do, what did the addon do, and what should it have done?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to make it happen again
+      description: The clicks and keys, one per line, from opening the library. Say if you couldn't make it happen again.
+      placeholder: |
+        1. Open the library.
+        2. Right-click the folder "Raids" > Move to...
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often does it happen?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+    validations:
+      required: true
+
+  - type: textarea
+    id: macro
+    attributes:
+      label: The macro's lines (if it's about sending)
+      description: >-
+        Type each line with its channel (for example "Party: Stack on me"), or, with Advanced
+        options on, copy the macro's Raw text. Replace anything private.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your settings
+      description: The text size, the language, whether "Advanced options" is ticked, and any other addons that might be involved.
+      placeholder: |
+        Text size: Nexus font
+        Language: English
+        Advanced options: off
+    validations:
+      required: false
+
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Screenshots or a short video
+      description: Drag them in here. Hide character names and anything else private.
+    validations:
+      required: false

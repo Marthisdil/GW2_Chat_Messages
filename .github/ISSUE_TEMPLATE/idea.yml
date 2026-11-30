@@ -1,0 +1,44 @@
+name: Idea or request
+description: Something new for Chat Messages, or a change to something it does.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Ideas are collected and discussed before anything is built, so it
+        may take a while, and some won't fit (for example anything close to what ArenaNet's
+        macro policy doesn't allow: see the wiki page "ArenaNet's policies").
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe it as you'd use it in game.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: What do you do today instead, and what's hard about it?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: The line "Chat Messages ..." in the addon's settings, if you know it.
+      placeholder: 2026.11.30.1412.Dev
+    validations:
+      required: false
+
+  - type: textarea
+    id: pictures
+    attributes:
+      label: Pictures or examples
+      description: A sketch, a screenshot of something similar, or an example macro. Hide anything private.
+    validations:
+      required: false
