@@ -888,6 +888,18 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
   from hotkeys, the quick menu and failed saves don't (they also keep their Nexus alert).
 - Inside the Name pop-up (a modal, which blocks other windows) the error is a pop-up inside it;
   OK goes back to the name box.
+- **Report it on GitHub?** (built 2026-11-30 from the todo list): every **Copy to clipboard**
+  opens a small window of its own (`###chatmsg_report`, centred, not a pop-up), asked every time
+  (owner: no "Don't ask again", Copy already means they want to report it). **Open the bug report
+  form** opens the built-in address
+  `https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml`
+  (`Storage::OpenWebPage`, https only) and closes it; **Not now** and the x close it. Nothing from
+  the error goes into the address: the user pastes it. It's drawn after the error window and kept
+  in front of it (not over an open pop-up); while the error is a pop-up inside the Name pop-up
+  (a modal), it waits until that closes. The text says a GitHub account is needed and that in
+  full screen the browser opens behind the game (Alt+Tab). Not behind Advanced options: errors
+  are for everyone, and it only opens an address after a click. The issue forms and how reports
+  are handled: `docs/issues.md`.
 - Not errors, so they stay where they are: good news (exported, sent), warnings next to what they
   are about (line length, whisper recipient, hotkey conflicts, link state, import notes), and the
   "couldn't be saved, retrying" line, which stays until a save works.

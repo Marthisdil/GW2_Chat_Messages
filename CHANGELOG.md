@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Report an error on GitHub:** after **Copy to clipboard** in the error window, a small window
+  asks whether to report it. **Open the bug report form** opens the addon's bug report form in
+  your web browser, where you paste the copied error. The repository's issue forms ask for what's
+  needed to look into a problem (paste the error, or fill in the version and build by hand),
+  and there's a form for ideas too.
 - **Settings, one click away:** a gear at the end of the library's toolbar opens a **Chat
   Messages settings** window with everything from the addon's page in Nexus > Options (General,
   Backups, Restore). You can also right-click the chat bubble icon and pick **Settings**, or set a

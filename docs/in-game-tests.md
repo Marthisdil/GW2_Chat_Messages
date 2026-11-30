@@ -62,7 +62,7 @@ current build.
 | 17 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
 | 18 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
 | 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. | Not run yet |
-| 20 | N. The error window | 3 | A3. | Not run yet |
+| 20 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. | Not run yet |
 | 21 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
 | 22 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
 | 23 | M. Text size | 4 | Nothing. | Not run yet |
@@ -1163,6 +1163,22 @@ hotkeys back afterwards.
 **N3. Text size.** At the biggest text size the error window and its text get bigger and nothing
 is cut off.
 
+**N4. Report it on GitHub.** *(new, 2026-11-30)* Make an error (N1's `test` folder). Click **Copy
+to clipboard**: a small **Report it on GitHub?** window opens in front of the error window, in
+the middle of the screen, saying the error is copied, that the form opens in your web browser
+(a GitHub account is needed) and that in full screen the browser opens behind the game. Then:
+- click the error window or the library: the question stays in front; **Not now** closes it,
+  and the error window is still there;
+- **Copy to clipboard** again: it asks again; **Open the bug report form**: the browser opens
+  `github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml` (the **Bug
+  report** form; nothing from the error in the address) and the question closes. Paste with
+  Ctrl+V into **Error report**: the copied text is there. Don't submit it;
+- in windowed full screen and in full screen: the game keeps its keys and mouse after
+  switching back (Alt+Tab); nothing was typed into the game;
+- make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
+  clipboard**: the question waits until you click **OK** in that error, then opens;
+- at the biggest text size: the window and its buttons fit.
+
 ### K. Text file links
 
 Have Notepad ready. "Within a second" means after you save, not after you switch back. Text file
@@ -1379,7 +1395,7 @@ H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
-N1 (pasted text):  N2  N3
+N1 (pasted text):  N2  N3  N4 (browser opened the form?):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5
