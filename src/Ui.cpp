@@ -1381,6 +1381,44 @@ namespace
 
     // The Import window (defined further down).
     bool     s_ShowImport   = false;
+
+    // --- "Move to..." (docs/design.md, "Move to...") ---
+    // A window with the library's folders: pick one and the item goes to the end of it. The list
+    // is cached (s_TreeGen, the item, the search text), so a big library isn't walked every frame.
+    bool        s_ShowMoveTo   = false;
+    uint64_t    s_MoveToId     = 0;     // the folder or macro being moved
+    uint64_t    s_MoveToPick   = 0;     // the folder picked (0: the top level)
+    bool        s_MoveToPicked = false; // something is picked
+    std::string s_MoveToQuery;          // the window's search box
+    struct MoveToRow
+    {
+        uint64_t    Id    = 0; // 0: the top level
+        int         Level = 0; // indent: the top level 0, its folders 1...
+        std::string Label;     // the folder's name, or its whole path while searching
+        bool        Ok    = false;
+        std::string Why;       // why it can't go there
+    };
+    struct MoveToCache
+    {
+        bool        Valid = false;
+        uint64_t    Gen   = 0;
+        uint64_t    Id    = 0;
+        std::string Query;
+        double      At    = 0.0;
+        std::vector<MoveToRow> Rows;
+    };
+    MoveToCache s_MoveToCache;
+
+    void OpenMoveTo(const MacroTree::Node& aNode)
+    {
+        s_ShowMoveTo   = true;
+        s_MoveToId     = aNode.Id;
+        s_MoveToPick   = 0;
+        s_MoveToPicked = false;
+        s_MoveToQuery.clear();
+        s_MoveToCache.Valid = false;
+        ImGui::SetWindowFocus("###chatmsg_moveto"); // in front, if it was already open for another item
+    }
     uint64_t s_ImportTarget = 0; // folder to import into (0 = top level)
 
     // The Export window (defined further down): the folders and macros ticked to export.
@@ -1402,6 +1440,7 @@ namespace
     // Window sizes that follow the text size (UiFont).
     UiFont::WindowFit s_MainFit;
     UiFont::WindowFit s_ImportFit;
+    UiFont::WindowFit s_MoveToFit;
     UiFont::WindowFit s_ExportFit;
     UiFont::WindowFit s_SettingsFit;
     // Our own Settings window (docs/design.md, "Settings window"): the gear in the library's
@@ -1527,9 +1566,23 @@ namespace
         ImGui::Separator();
         if (ImGui::MenuItem(T("Rename")))
             s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::Rename};
-        // Off while searching: the neighbours it would move past may be hidden.
-        if (ImGui::MenuItem(T("Move up"), nullptr, false, !s_Search.Active))   s_Pending = {EAction::Shift, aNode.Id, 0, EDrop::Into, -1};
-        if (ImGui::MenuItem(T("Move down"), nullptr, false, !s_Search.Active)) s_Pending = {EAction::Shift, aNode.Id, 0, EDrop::Into, +1};
+        // Off while searching: the neighbours it would move past may be hidden. First (last) in a
+        // folder, it moves out of it, just above (below) the folder; first (last) at the top
+        // level, there's nowhere to go.
+        {
+            const auto& sib   = aNode.Parent->Children;
+            const bool  top   = aNode.Parent->Parent == nullptr;
+            const bool  first = sib.front().get() == &aNode;
+            const bool  last  = sib.back().get() == &aNode;
+            if (ImGui::MenuItem(T("Move up"), nullptr, false, !s_Search.Active && !(top && first)))
+                s_Pending = {EAction::Shift, aNode.Id, 0, EDrop::Into, -1};
+            if (first && !top && ImGui::IsItemHovered()) ImGui::SetTooltip(T("It's first in its folder: it moves out of it, just above the folder."));
+            if (ImGui::MenuItem(T("Move down"), nullptr, false, !s_Search.Active && !(top && last)))
+                s_Pending = {EAction::Shift, aNode.Id, 0, EDrop::Into, +1};
+            if (last && !top && ImGui::IsItemHovered()) ImGui::SetTooltip(T("It's last in its folder: it moves out of it, just below the folder."));
+        }
+        if (ImGui::MenuItem(T("Move to..."))) OpenMoveTo(aNode); // opens a window; the tree is untouched
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Pick a folder (or the top level) from a list to move it there."));
         if (ImGui::BeginMenu(T("Export")))
         {
             const std::vector<const Node*> one{&aNode};
@@ -1936,6 +1989,20 @@ namespace
         if (avail.y < Px(24.0f)) avail.y = Px(24.0f);
         ImGui::InvisibleButton("##tree_end", ImVec2(avail.x > 1.0f ? avail.x : 1.0f, avail.y));
         if (ImGui::IsItemClicked()) { s_SelectedId = 0; s_TrashSelId = 0; }
+        // Right-click: the library-wide actions. New items go to the top level, whatever is selected.
+        if (ImGui::BeginPopupContextItem("##tree_end_ctx"))
+        {
+            if (ImGui::MenuItem(T("New folder at the top level")))
+                s_Pending = {EAction::OpenName, 0, 0, EDrop::Into, 0, ENameMode::NewFolder};
+            if (ImGui::MenuItem(T("New macro at the top level")))
+                s_Pending = {EAction::OpenName, 0, 0, EDrop::Into, 0, ENameMode::NewMacro};
+            ImGui::Separator();
+            if (ImGui::MenuItem(T("Expand all")))   s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
+            if (ImGui::MenuItem(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
+            if (ImGui::MenuItem(T("Sort A-Z")))     s_Pending = {EAction::Sort, 0};
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
+            ImGui::EndPopup();
+        }
         if (!s_Search.Active && ImGui::BeginDragDropTarget())
         {
             const ImGuiPayload* peek = ImGui::GetDragDropPayload();
@@ -1972,16 +2039,34 @@ namespace
             Node* target = NodeOrRoot(a.Target);
             if (!node || !target) break;
             Result r = s_Tree.Move(*node, *target, a.Drop);
-            if (r.Ok) { s_SelectedId = a.Id; MarkDirty(); }
+            if (r.Ok)
+            {
+                s_SelectedId = a.Id;
+                if (a.Flag) // from Move to...: open the folders down to it, so it shows where it went
+                    for (Node* f = node->Parent; f && f->Parent; f = f->Parent) f->Expanded = true;
+                MarkDirty();
+            }
+            else if (a.Flag) ShowError(Fmt(T("Moved \"%s\" with Move to..."), node->Name.c_str()), r.Error);
             else ShowError(Fmt(T("Moved \"%s\" by dragging it"), node->Name.c_str()), r.Error);
             break;
         }
-        case EAction::Shift:
+        case EAction::Shift: // Move up / Move down: past a neighbour, or out of the folder at its end
             if (Node* node = s_Tree.Find(a.Id))
-                if (s_Tree.Shift(*node, a.Delta)) MarkDirty();
+            {
+                const Result r = s_Tree.Step(*node, a.Delta);
+                if (!r.Ok)
+                    ShowError(Fmt(a.Delta < 0 ? T("Clicked Move up on \"%s\"") : T("Clicked Move down on \"%s\""), node->Name.c_str()),
+                              r.Error);
+                else if (r.Target)
+                {
+                    for (Node* f = node->Parent; f && f->Parent; f = f->Parent) f->Expanded = true;
+                    MarkDirty();
+                }
+            }
             break;
-        case EAction::Sort:
-            if (Node* node = s_Tree.Find(a.Id)) { s_Tree.SortChildren(*node, false); MarkDirty(); }
+        case EAction::Sort: // 0: the whole library (the empty space's menu), as the toolbar's Sort A-Z
+            if (a.Id == 0) { s_Tree.SortChildren(s_Tree.Root(), true); MarkDirty(); }
+            else if (Node* node = s_Tree.Find(a.Id)) { s_Tree.SortChildren(*node, false); MarkDirty(); }
             break;
         case EAction::ExpandAll:
             if (Node* node = NodeOrRoot(a.Id))
@@ -3541,6 +3626,147 @@ namespace
     std::string FolderPath(const Node& aFolder)
     {
         return aFolder.Parent ? PathOf(aFolder) + " > " + aFolder.Name : std::string(T("Top level"));
+    }
+
+    // One row of the Move to... list: can aNode go into aFolder (at its end)?
+    MoveToRow MoveToRowFor(const Node& aNode, const Node& aFolder, int aLevel, std::string aLabel)
+    {
+        MoveToRow row;
+        row.Id    = aFolder.Parent ? aFolder.Id : 0;
+        row.Level = aLevel;
+        row.Label = std::move(aLabel);
+        if (aNode.Parent == &aFolder) row.Why = T("It's in this folder now.");
+        else
+        {
+            const Result can = s_Tree.CanMove(aNode, aFolder, EDrop::Into);
+            row.Ok  = can.Ok;
+            row.Why = can.Error;
+        }
+        return row;
+    }
+
+    void FillMoveTo(const Node& aNode, const Node& aFolder, int aLevel, const std::string& aFolded, std::vector<MoveToRow>& aOut)
+    {
+        for (const auto& c : aFolder.Children)
+        {
+            if (!c->IsFolder()) continue;
+            if (aFolded.empty()) aOut.push_back(MoveToRowFor(aNode, *c, aLevel, c->Name));
+            else if (Search::Fold(c->Name).find(aFolded) != std::string::npos)
+                aOut.push_back(MoveToRowFor(aNode, *c, 0, FolderPath(*c))); // searching: a flat list of paths
+            FillMoveTo(aNode, *c, aLevel + 1, aFolded, aOut);
+        }
+    }
+
+    const std::vector<MoveToRow>& MoveToRows(const Node& aNode)
+    {
+        MoveToCache& c = s_MoveToCache;
+        const double now = ImGui::GetTime();
+        if (c.Valid && c.Gen == s_TreeGen && c.Id == aNode.Id && c.Query == s_MoveToQuery && now >= c.At &&
+            now - c.At < kCacheRefreshSec)
+            return c.Rows;
+        c.Valid = true;
+        c.Gen   = s_TreeGen;
+        c.Id    = aNode.Id;
+        c.Query = s_MoveToQuery;
+        c.At    = now;
+        c.Rows.clear();
+        const std::string folded = Search::Fold(Search::Trim(s_MoveToQuery));
+        c.Rows.push_back(MoveToRowFor(aNode, s_Tree.Root(), 0, T("Top level"))); // always there
+        FillMoveTo(aNode, s_Tree.Root(), 1, folded, c.Rows);
+        return c.Rows;
+    }
+
+    // "Move to...": a list of the folders; the picked one gets the item at its end. The move is an
+    // EAction::Move (Flag: from this window) applied right after this window's End: the library
+    // window, whose ApplyPending runs the queue, may be closed meanwhile, and the tree isn't being
+    // drawn here.
+    void DrawMoveToWindow()
+    {
+        if (!s_ShowMoveTo) return;
+        const Node* node = s_Tree.Find(s_MoveToId);
+        if (!node) // deleted or in the trash bin meanwhile
+        {
+            s_ShowMoveTo = false;
+            s_MoveToCache = {};
+            return;
+        }
+        UiFont::BeforeBegin(s_MoveToFit, ImVec2(420.0f, 460.0f), ImVec2(300.0f, 260.0f));
+        const std::string title = Fmt(T("Move \"%s\" to###chatmsg_moveto"), node->Name.c_str());
+        const bool shown = ImGui::Begin(title.c_str(), &s_ShowMoveTo, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_MoveToFit);
+        if (!shown)
+        {
+            ImGui::End();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextUnformatted(node->IsFolder() ? T("Pick where the folder goes. It's added at the end of that folder, with everything in it.")
+                                                : T("Pick where the macro goes. It's added at the end of that folder."));
+        ImGui::SetNextItemWidth(-1.0f);
+        InputString("##moveto_search", T("Search the folders"), s_MoveToQuery);
+
+        const std::vector<MoveToRow>& rows = MoveToRows(*node);
+        bool pickedOk = false;
+        bool moveNow  = false;
+        bool doMove   = false;
+        const ImGuiStyle& st = ImGui::GetStyle();
+        const float buttons = ImGui::GetFrameHeight() + st.ItemSpacing.y;
+        ImGui::BeginChild("##moveto_list", ImVec2(0.0f, -buttons), true, ImGuiWindowFlags_HorizontalScrollbar);
+        ImGui::PushTextWrapPos(-1.0f); // one line per row: the clipper needs rows of one height
+        if (rows.size() == 1 && !Search::Trim(s_MoveToQuery).empty())
+            ImGui::TextDisabled("%s", T("No folder has that in its name."));
+        ImGuiListClipper clip;
+        clip.Begin(static_cast<int>(rows.size()));
+        while (clip.Step())
+            for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i)
+            {
+                const MoveToRow& r = rows[static_cast<size_t>(i)];
+                const bool picked = s_MoveToPicked && s_MoveToPick == r.Id;
+                ImGui::PushID(i);
+                const float indent = Px(16.0f) * static_cast<float>(r.Level > 0 ? r.Level - 1 : 0);
+                if (indent > 0.0f) ImGui::Indent(indent);
+                ImGuiSelectableFlags flags = ImGuiSelectableFlags_AllowDoubleClick;
+                if (!r.Ok) flags |= ImGuiSelectableFlags_Disabled;
+                // The name is drawn as text, so a "##" in it shows as typed.
+                const ImVec2 at = ImGui::GetCursorPos();
+                if (ImGui::Selectable("##row", picked, flags))
+                {
+                    s_MoveToPick   = r.Id;
+                    s_MoveToPicked = true;
+                    if (ImGui::IsMouseDoubleClicked(0)) moveNow = true;
+                }
+                if (!r.Ok && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !r.Why.empty())
+                    ImGui::SetTooltip("%s", r.Why.c_str());
+                ImGui::SetCursorPos(at);
+                if (r.Ok) ImGui::TextUnformatted(r.Label.c_str());
+                else ImGui::TextDisabled("%s", r.Label.c_str());
+                if (indent > 0.0f) ImGui::Unindent(indent);
+                ImGui::PopID();
+            }
+        ImGui::PopTextWrapPos();
+        ImGui::EndChild();
+        for (const MoveToRow& r : rows)
+            if (s_MoveToPicked && r.Id == s_MoveToPick) { pickedOk = r.Ok; break; }
+
+        const bool canMove = s_MoveToPicked && pickedOk;
+        if (!canMove) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, st.Alpha * 0.5f);
+        if ((ImGui::Button(T("Move")) || moveNow) && canMove)
+        {
+            doMove       = true;
+            s_ShowMoveTo = false;
+        }
+        if (!canMove) ImGui::PopStyleVar();
+        if (!canMove && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Pick a folder in the list first."));
+        ImGui::SameLine();
+        if (ImGui::Button(T("Cancel"))) s_ShowMoveTo = false;
+        ImGui::PopTextWrapPos();
+        ImGui::End();
+        if (!s_ShowMoveTo) s_MoveToCache = {}; // closed: let the list go
+        if (doMove)
+        {
+            s_Pending = {EAction::Move, s_MoveToId, s_MoveToPick, EDrop::Into, 0, ENameMode::NewFolder, true};
+            ApplyPending();
+        }
     }
 
     bool ChoiceCombo(const char* aLabel, Exchange::EChoice& aChoice, bool aFolder)
@@ -5940,6 +6166,9 @@ void Ui::Shutdown()
     s_ExamplesRequest = false;
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
+    s_ShowMoveTo      = false;
+    s_MoveToId        = 0;
+    s_MoveToCache     = {};
     s_ShowSettings    = false;
     s_SettingsFocus   = false;
     s_TourOn          = false;
@@ -6003,6 +6232,7 @@ void Ui::Render()
         DrawTour();
         DrawNotesWindow();
         DrawImportWindow();
+        DrawMoveToWindow();
         DrawExportWindow();
         DrawSettingsWindow();
     }

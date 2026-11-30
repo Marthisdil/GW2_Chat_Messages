@@ -93,6 +93,33 @@ reading a newer one (someone going back a version, or importing a friend's expor
   > "Hello (3)", the next free number. Only a trailing " (n)" with 1 to 6 digits and no leading 0
   counts as a number ("Wing (02)" > "Wing (02) (2)"). Folders can't be duplicated. Not behind
   Advanced options: an everyday edit.
+- **Moving items** (built 2026-11-30 from the todo list; not behind Advanced options: everyday
+  library use). Besides dragging:
+  - **Move up / Move down** (right-click): `Tree::Step` (tested in `tests/MacroTreeTests.cpp`).
+    One place among its siblings; already first (last) in its folder, it leaves the folder and
+    goes just above (below) it, one level per click, so repeated clicks climb to the top level
+    (owner's choice: one folder up at a time, and down mirrors up). First (last) at the top
+    level, the item is greyed out. A name taken one level up is refused with the usual error
+    (`ShowError`), never renamed; leaving a folder can't break the 6-level limit. Off while
+    searching or with "Only active here", as before. The folders above it open so it stays in
+    view.
+  - **Move to...** (right-click): a window of its own (`###chatmsg_moveto`, not a pop-up), the
+    item's name in its title, with **Top level** and the library's folders, indented as a tree
+    (no macros, no collapsing), and a search box (`Search::Fold`, a folder's name; while
+    searching it's a flat list of paths). A place `Tree::CanMove` refuses (the item itself, its
+    own subfolders, too deep, a name taken) and the folder it's in now are greyed out, the
+    reason on hover. **Move** (or a double-click) appends it to the picked folder with
+    `EAction::Move` (`Flag`: from this window, for the error text), applied right after the
+    window's `End` (not through the library's `ApplyPending`: the library may be closed
+    meanwhile); the folders above it open and it's selected. The window closes by itself if the
+    item is deleted. Works while searching the library. The list is cached on `s_TreeGen`, the
+    item and the search text, rebuilt at least every `kCacheRefreshSec`, and drawn with
+    `ImGuiListClipper` (one line per row).
+  - **The empty space under the tree** (`##tree_end`, the top-level drop target) has its own
+    right-click menu, like the items' menus: **New folder at the top level**, **New macro at the
+    top level** (always the top level, whatever is selected: owner, 2026-11-30), **Expand all**,
+    **Collapse all**, **Sort A-Z** (the whole library, as the toolbar's button; `EAction::Sort`
+    with id 0). Every change goes through the `Action` queue.
 - **Notes** (built 2026-11-26 from the todo list): a macro's **Note (never sent)**, a box about 3
   lines tall in the editor, under the link file. It's shown in grey above the lines in the quick
   menu's hover preview, found by the search ("(found in its note)"), copied by Duplicate,
