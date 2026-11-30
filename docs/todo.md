@@ -146,6 +146,49 @@ can't tell apart. Check whether hovering a macro in the tree already names its c
 add a tooltip with its lines as the quick menu's preview shows them ("[Party] I'll wait...").
 **Advanced option?** No: accessibility.
 
+### Use Pie UI's theme for our windows (added 2026-11-29, owner)
+
+[Pie UI](https://github.com/PieOrCake/pie_ui) is a Nexus addon that replaces the game's HUD and
+has themes of its own. When it's installed and loaded, show a checkbox in the settings (General
+tab, next to **Text size**), for example **Use Pie UI's colours in this addon's windows**, so our
+windows match the theme the player picked in Pie UI. While Pie UI isn't loaded, the checkbox
+isn't shown and our windows keep Nexus' look (the setting is kept for next time).
+
+**How (from Pie UI's published API, `PieUiAPI.h` and `INTEGRATION.md`, API version 1):** plain
+Nexus named events, so there's no hard dependency and nothing happens without Pie UI.
+- **Is it there?** Raise `EV_PIE_UI_PING`; Pie UI answers `EV_PIE_UI_READY` (it also raises that
+  when it loads). Show the checkbox only after a `READY` this session.
+- **The colours:** subscribe to `EV_PIEUI_THEME` and raise `EV_PIEUI_REQUEST_THEME` on load. The
+  payload is a `PieUiTheme`: `version` (1), `accent` (not an ImGui colour), `count` and
+  `colors[96]`, `IM_COL32` values indexed by `ImGuiCol_`. Pie UI raises it again whenever the
+  player changes theme or trim colour. The pointer is only valid during the call: copy it.
+- **Our side:** the event handler may run on another thread, so it only copies the struct under a
+  small lock (or into a double buffer); the render thread applies it. Push the colours only around
+  our own windows (`PushStyleColor` for each slot, popped after), never into Nexus' shared
+  `ImGuiStyle`, so Nexus and other addons are untouched. Copy `min(count, ImGuiCol_COUNT)`
+  entries (ImGui 1.80 here); check that Pie UI's indexes match ours (same Nexus ImGui) and
+  ignore a struct with another `version`.
+- **Untrusted input:** the payload comes from another addon. Check for null, the version and the
+  count before reading, and never keep the pointer. Add it to `docs/security-review.md`'s
+  untrusted inputs.
+- **Our own colours** (channel colours, the yellow and red notes, folder colour, dimming) stay as
+  they are, but check that they read well on Pie UI's themes (all dark; Nyan Cat is the loud
+  one). `accent` could outline the tour's target and the drop marker. Fonts aren't shared (only
+  colours), so **Text size** is unchanged.
+- **Licence:** Pie UI is closed source with a proprietary licence; its repository publishes the
+  API for addon authors to use. Write our own few lines for the event names and the struct from
+  the documented contract rather than copying files in, credit Pie UI in the README, and check
+  with its author if unsure.
+- **Unload:** unsubscribe from both events in `AddonUnload`.
+- **Frame rate:** copying about 400 bytes when the theme changes; per frame, about 50
+  `PushStyleColor` calls per window while the box is ticked. No disk or network.
+- Ties in with the "UI review with the frontend-design skill" item above: that keeps Nexus'
+  theme by default, and this is the player's own opt-in exception.
+
+**Advanced option?** No (owner, 2026-11-29): the checkbox only shows when Pie UI is loaded, is its
+own opt-in (off by default), and only changes colours, nothing about what's sent. Like
+**Use language files from the localization folder**, it has its own checkbox instead.
+
 ## 3. Bigger features
 
 ### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
