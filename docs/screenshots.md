@@ -59,7 +59,7 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 |---|---|---|---|---|
 | 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Needed |
 | 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. | The macro library | Needed |
-| 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): `Hello` selected, its header outlined in yellow, and the step's box beside it with "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Needed |
+| 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): `Hello` selected, its header outlined in yellow, and the step's box beside it, with the same yellow border and a solid background, showing "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Needed |
 | 46 | `whats-new.png` | **What's new in Chat Messages** after an update: a version's title, headings and bullets, the scrollbar, **Show what's new after each update** ticked and **Close**. | Installation | Needed |
 
 ### 2. The library window

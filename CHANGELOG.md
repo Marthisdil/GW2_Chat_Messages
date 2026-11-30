@@ -14,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the addon's text size; Nexus' page keeps Nexus' font.
 
 ### Changed
+- **The tour:** each step's box now stands out from the library under it: a thick yellow
+  border like the outline around the part it's about, and a solid background.
 - **Text size:** the addon now starts with Nexus' own font (the **Nexus font** entry, the size
   Nexus uses), not the smaller default font. You can still pick a smaller or bigger size from
   **Text size**, and a size you already picked is kept.

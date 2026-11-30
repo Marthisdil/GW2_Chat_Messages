@@ -22,7 +22,7 @@ the game first, it asks again next time.
 
 The tour has eight steps. Each one outlines a part of the window in yellow (the tree, New
 folder and New macro, the search box, a macro's **Send now** and **Preview**, its lines and its
-folding sections) with a box beside it; the last two tell you about the quick menu and the
+folding sections) with a box beside it, framed in the same yellow; the last two tell you about the quick menu and the
 options page. It opens the Examples folder and shows you one of its macros (**Two channels**).
 **Back** and **Next** move between the steps, and **Skip the tour** stops it. Closing the
 library window stops it too.

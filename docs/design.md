@@ -443,7 +443,9 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   - puts a small box beside it (below, else above, right, left; else in the middle of the window)
     with the title, the text, "Step n of 8", **Back**, **Next** (**Finish** on the last) and
     **Skip the tour**. The box stays in front of our windows without taking the keyboard, as
-    the error window does, and hides while a pop-up is open.
+    the error window does, and hides while a pop-up is open. It has the outline's yellow as a
+    border, as thick, and a solid background (2026-11-30: with Nexus' thin grey border and
+    see-through background it looked like part of the library under it).
   - The tree step opens the Examples folder (and the folders above it), so the tree shows it.
   - The editor steps need a macro: with none selected, the tour selects the first example with
     several lines ("Two channels"), else the first example, else the first macro in the

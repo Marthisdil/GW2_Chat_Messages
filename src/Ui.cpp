@@ -4508,6 +4508,9 @@ namespace
         if (expanded) MarkDirty(); // folders' open state is saved
     }
 
+    // The tour's colour: the outline around the part a step is about, and the border of its box.
+    constexpr ImU32 kTourColor = IM_COL32(255, 200, 60, 255);
+
     // The step's box, and an outline around the part it's about. Drawn after the library window
     // (so the marks are this frame's); hidden while a pop-up is open; closing the library ends it.
     void DrawTour()
@@ -4537,7 +4540,7 @@ namespace
             tMax = ImVec2(std::clamp(s_TourMax[ti].x, wMin.x, wMax.x), std::clamp(s_TourMax[ti].y, wMin.y, wMax.y));
             const float pad = Px(4.0f);
             ImGui::GetForegroundDrawList()->AddRect(ImVec2(tMin.x - pad, tMin.y - pad), ImVec2(tMax.x + pad, tMax.y + pad),
-                                                    IM_COL32(255, 200, 60, 255), Px(4.0f), ImDrawCornerFlags_All, Px(3.0f));
+                                                    kTourColor, Px(4.0f), ImDrawCornerFlags_All, Px(3.0f));
         }
 
         // Below the part, else above, right or left of it; else in the middle of the library.
@@ -4568,7 +4571,20 @@ namespace
         const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
                                        ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings |
                                        ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing;
-        if (ImGui::Begin("###chatmsg_tour", nullptr, flags))
+        // The box stands out from the library under it: the outline's colour and thickness as its
+        // border, a solid background (Nexus' is see-through) and a little more room inside.
+        // Only for this window: popped right after Begin, which has read them.
+        ImVec4 bg = ImGui::GetStyle().Colors[ImGuiCol_WindowBg];
+        bg.w = 1.0f;
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, bg);
+        ImGui::PushStyleColor(ImGuiCol_Border, kTourColor);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, Px(3.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, Px(4.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, Px(12.0f, 10.0f));
+        const bool open = ImGui::Begin("###chatmsg_tour", nullptr, flags);
+        ImGui::PopStyleVar(3);
+        ImGui::PopStyleColor(2);
+        if (open)
         {
             // In front of the library, as the error window is, without taking the keyboard.
             if (OurWindowAboveError(ImGui::GetCurrentWindow())) ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
