@@ -16,7 +16,7 @@ namespace
     constexpr const char* kSettingKey = "text_size";
 
     NexusLinkData_t*  s_Nexus   = nullptr;
-    TextSize::EFont   s_Choice  = TextSize::EFont::Default;
+    TextSize::EFont   s_Choice  = TextSize::kStart;
     nlohmann::json    s_Settings = nlohmann::json::object(); // the whole file, so other keys survive a save
 
     float s_Scale = 1.0f; // chosen size / default size (what the layout was designed for), this frame
@@ -73,7 +73,7 @@ void UiFont::Init()
 {
     s_Nexus    = static_cast<NexusLinkData_t*>(g_Api->DataLink_Get(DL_NEXUS_LINK));
     s_Settings = Storage::LoadSettings();
-    s_Choice   = TextSize::EFont::Default;
+    s_Choice   = TextSize::kStart; // nothing saved yet: Nexus' font (a saved choice is kept)
     const auto it = s_Settings.find(kSettingKey);
     if (it != s_Settings.end() && it->is_string()) TextSize::FromKey(it->get<std::string>(), s_Choice);
     s_PushStack.clear();
@@ -143,7 +143,12 @@ void UiFont::BeforeBegin(WindowFit& aFit, ImVec2 aDesignSize, ImVec2 aDesignMinS
     if (screen.x > 0.0f) minSize.x = std::min(minSize.x, screen.x);
     if (screen.y > 0.0f) minSize.y = std::min(minSize.y, screen.y);
 
-    ImGui::SetNextWindowSize(Px(aDesignSize.x, aDesignSize.y), ImGuiCond_FirstUseEver);
+    // The first size fits the screen too (with a margin), so a big text size on a small screen
+    // never opens a window whose bottom and resize grip are out of reach.
+    ImVec2 firstSize = Px(aDesignSize.x, aDesignSize.y);
+    if (screen.x > 0.0f) firstSize.x = std::min(firstSize.x, screen.x * 0.9f);
+    if (screen.y > 0.0f) firstSize.y = std::min(firstSize.y, screen.y * 0.9f);
+    ImGui::SetNextWindowSize(firstSize, ImGuiCond_FirstUseEver);
     if (aFit.Seen && aFit.Scale > 0.0f && aFit.Scale != s_Scale)
     {
         const TextSize::Box b = TextSize::Rescale({aFit.Pos.x, aFit.Pos.y, aFit.Size.x, aFit.Size.y},

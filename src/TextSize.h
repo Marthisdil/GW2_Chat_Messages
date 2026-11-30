@@ -14,6 +14,10 @@ namespace TextSize
     // NexusLinkData_t::Font, FontUI and FontBig.
     enum class EFont { Default, Nexus, NexusUi, NexusBig };
 
+    // The size the addon starts with when none is saved (owner, 2026-11-29): Nexus' own font, so
+    // our windows match Nexus' text size. Pick falls back to the default font if Nexus has none.
+    constexpr EFont kStart = EFont::Nexus;
+
     // The name stored in settings.json: "default", "nexus", "nexus_ui", "nexus_big".
     const char* Key(EFont aFont);
     // False (aFont unchanged) for an unknown name.

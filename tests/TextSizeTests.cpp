@@ -73,6 +73,13 @@ namespace
         f[0].Id = nullptr;
         CHECK(!Available(Pick(f, EFont::NexusBig)));
 
+        // The start size (nothing saved): Nexus' font, or the default font while Nexus has none.
+        CHECK(kStart == EFont::Nexus);
+        f = Fonts(13, 20, 15, 24);
+        CHECK(Pick(f, kStart).Kind == EFont::Nexus && Pick(f, kStart).Size == 20.0f);
+        f[1].Id = nullptr;
+        CHECK(Pick(f, kStart).Kind == EFont::Default);
+
         // The dropdown shows the merged entry as chosen.
         f = Fonts(16, 16, 15, 24, true);
         const std::vector<Font> c = Choices(f);

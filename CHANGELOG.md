@@ -14,6 +14,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the addon's text size; Nexus' page keeps Nexus' font.
 
 ### Changed
+- **Text size:** the addon now starts with Nexus' own font (the **Nexus font** entry, the size
+  Nexus uses), not the smaller default font. You can still pick a smaller or bigger size from
+  **Text size**, and a size you already picked is kept.
 - **First run:** your library starts with the Examples folder, without a question first (they
   have no hotkeys, and you can delete them). The welcome now just offers the tour, and the tour
   opens the Examples folder and shows you one of them. **Add the example macros** on the options

@@ -1216,7 +1216,12 @@ Text size and the languages. Rare cases inside other sessions (U3 on a patch day
 
 ### M. Text size
 
-**M1. The choices.** Open the **Text size** dropdown at the end of the library's toolbar. Note
+**M1. The choices.** On a first run (no `"text_size"` in `settings.json`; rename the addon folder
+as in W1, or delete that line with the game closed), the library starts with **Nexus font** shown
+in the **Text size** dropdown at the end of the library's toolbar, the same size as Nexus' own
+text (about 20 px), not **Default** (new, 2026-11-29). On a small screen (or a small game
+window), the library, Settings and Import windows open no bigger than the screen, with their
+bottom edge and resize corner on screen. Open the dropdown. Note
 every entry and its size (question: which fonts and sizes does your Nexus offer?). Pick the
 biggest: within a frame the library's text, buttons, title bar and window all get bigger, and the
 window stays on screen. Pick the smallest, then the biggest again: the window shrinks and grows
@@ -1235,7 +1240,8 @@ W), the Settings window (session Y), and tooltips (hover a macro in the quick me
 Report anything that's still cut off, with a screenshot.
 
 **M4. Saved.** Restart the game: the same size is used. `settings.json` in the addon folder has
-`"text_size"`. Change the size from the addon's page in Nexus options: the library follows.
+`"text_size"`. Pick **Default** and restart: it stays on **Default** (a saved choice isn't
+replaced by the start size). Change the size from the addon's page in Nexus options: the library follows.
 
 **M5. Font reload.** Change Nexus' own font or UI settings (if it has any) while the library is
 open: no crash, and the library keeps working (it may show the default size for a moment).

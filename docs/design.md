@@ -534,6 +534,12 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   fonts Nexus gives addons: the default ImGui font as Nexus set it up, and NexusLink's `Font`,
   `FontUI` and `FontBig`. Each entry shows its size in pixels, smallest first; one font offered
   under two names is listed once. The choice is saved as `text_size` in `settings.json`.
+- **Start size (owner, 2026-11-29):** with no `text_size` saved, the addon starts with the
+  **Nexus font** (`TextSize::kStart`, NexusLink's `Font`, about 20 px with Nexus' default
+  settings), so our windows match Nexus' text, not the smaller default ImGui font. While Nexus has
+  no such font, the default one is drawn (`Pick`). A saved choice, `"default"` included, is kept;
+  nothing is written until the player picks a size. Fixed sizes are still designed for the
+  default font and scaled up (`Px`), so the windows start bigger by the same ratio.
 - The chosen font is pushed around our own windows, popups, menus and tooltips (the library, the
   Import window, the quick menu pop-up, our part of the Quick Access menu and the Settings
   window). Nexus' options page keeps Nexus' font. Fonts are read from NexusLink every time and never kept; while Nexus rebuilds
