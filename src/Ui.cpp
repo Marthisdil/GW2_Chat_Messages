@@ -4576,7 +4576,10 @@ namespace
         ImGui::SetNextWindowSizeConstraints(ImVec2(boxW, 0.0f), ImVec2(boxW, FLT_MAX));
         const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
                                        ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings |
-                                       ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing;
+                                       ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing |
+                                       // It fits its text, so it never scrolls; with the thick border a
+                                       // scrollbar showed inside it anyway (in game, 2026-11-30).
+                                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
         // The box stands out from the library under it: the outline's colour and thickness as its
         // border, a solid background (Nexus' is see-through) and a little more room inside.
         // Only for this window: popped right after Begin, which has read them.

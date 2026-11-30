@@ -436,7 +436,8 @@ Start the game and load a character:
 - step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
   when you start the tour from the options page: step 1 opens it again), and a box beside it:
   title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
-  like the outline and a solid background, so it stands out from the library behind it; then the toolbar, the search box, the
+  like the outline and a solid background, so it stands out from the library behind it, and
+  no scrollbar inside it (one showed on 2026-11-30); then the toolbar, the search box, the
   selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
   which has two lines), the lines and the folding sections, each outlined, the box never
   covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
