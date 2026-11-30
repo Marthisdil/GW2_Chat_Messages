@@ -107,6 +107,63 @@ static void TestMoveOrder()
     CHECK(!t.Shift(*t.Root().Children[0], -1));
 }
 
+// Move up / Move down: among siblings, then out of the folder, one level at a time.
+static void TestStep()
+{
+    Tree t;
+    Node* a  = t.AddFolder(nullptr, "A").Target;
+    Node* b  = t.AddFolder(a, "B").Target;
+    Node* m1 = t.AddMacro(b, "One").Target;
+    Node* m2 = t.AddMacro(b, "Two").Target;
+    Node* z  = t.AddMacro(nullptr, "Z").Target;
+
+    // Among siblings first.
+    Result r = t.Step(*m2, -1);
+    CHECK(r.Ok && r.Target == m2);
+    CHECK(b->Children[0].get() == m2);
+    // First in B: out of it, just above B (in A).
+    r = t.Step(*m2, -1);
+    CHECK(r.Ok && r.Target == m2);
+    CHECK(m2->Parent == a);
+    CHECK(a->Children[0].get() == m2 && a->Children[1].get() == b);
+    // First in A: out to the top level, just above A.
+    r = t.Step(*m2, -1);
+    CHECK(r.Ok && m2->Parent == &t.Root());
+    CHECK(t.Root().Children[0].get() == m2 && t.Root().Children[1].get() == a);
+    // First at the top level: nowhere to go, nothing changes.
+    r = t.Step(*m2, -1);
+    CHECK(r.Ok && r.Target == nullptr);
+    CHECK(t.Root().Children[0].get() == m2);
+
+    // Down mirrors it: last in B, out just below B.
+    r = t.Step(*m1, +1);
+    CHECK(r.Ok && m1->Parent == a);
+    CHECK(a->Children.back().get() == m1);
+    r = t.Step(*m1, +1);
+    CHECK(r.Ok && m1->Parent == &t.Root());
+    CHECK(t.Root().Children[2].get() == m1 && t.Root().Children[3].get() == z); // right below A
+    // Last at the top level: nothing.
+    CHECK(t.Step(*z, +1).Ok && t.Step(*z, +1).Target == nullptr);
+
+    // A name taken one folder up: refused, nothing moves.
+    Node* inner = t.AddMacro(b, "Z").Target;
+    r = t.Step(*inner, -1);
+    CHECK(r.Ok && r.Target == inner); // B is empty but for it: first, so out to A (no clash there)
+    CHECK(inner->Parent == a);
+    Node* c = t.AddFolder(a, "C").Target;
+    CHECK(t.Move(*inner, *c, EDrop::Into).Ok);
+    CHECK(t.Move(*a, *z, EDrop::After).Ok); // A last; inner (Z) is in A > C
+    r = t.Step(*inner, -1); // first in C: out to A, fine
+    CHECK(r.Ok && inner->Parent == a);
+    while (a->Children[0].get() != inner) CHECK(t.Step(*inner, -1).Ok);
+    r = t.Step(*inner, -1); // first in A: to the top level, where "Z" is taken
+    CHECK(!r.Ok && !r.Error.empty());
+    CHECK(inner->Parent == a);
+
+    // Folders too, and the depth limit still holds (moving out never nests deeper).
+    CHECK(t.Step(*b, -1).Ok);
+}
+
 static void TestNames()
 {
     Tree t;
@@ -703,6 +760,7 @@ void RunMacroTreeTests()
     TestMoveDepth();
     TestMoveIntoSelf();
     TestMoveOrder();
+    TestStep();
     TestNames();
     TestDeleteAndCount();
     TestSort();

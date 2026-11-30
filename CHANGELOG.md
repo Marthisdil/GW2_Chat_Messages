@@ -13,9 +13,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   Both places show the same settings: a change in one shows in the other at once. The window uses
   the addon's text size; Nexus' page keeps Nexus' font.
 
+- **Move to...:** right-click a folder or macro > **Move to...** opens a list of your folders
+  (with **Top level** first and a search box). Pick one and click **Move** (or double-click it):
+  the item goes to the end of that folder. Places it can't go are greyed out, with the reason when
+  you hover them.
+- **Right-click the empty space** under the library's tree for **New folder at the top level**,
+  **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
+
 ### Changed
-- **The tour:** each step's box now stands out from the library under it: a thick yellow
-  border like the outline around the part it's about, and a solid background.
+- **Move up / Move down** (right-click menu): on the first item in a folder, **Move up** now
+  takes it out of the folder, just above it; click again to keep climbing to the top level.
+  **Move down** on the last item does the same below the folder. A name that's already taken
+  where it would go is refused with a message, as when dragging.
+- **The tour and the welcome:** the tour's step box and the welcome window now stand out from the
+  library under them: a thick yellow border (like the outline around the part a step is about)
+  and a solid background.
 - **Text size:** the addon now starts with Nexus' own font (the **Nexus font** entry, the size
   Nexus uses), not the smaller default font. You can still pick a smaller or bigger size from
   **Text size**, and a size you already picked is kept.

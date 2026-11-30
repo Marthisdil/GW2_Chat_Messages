@@ -297,7 +297,7 @@ switches the model in the app. Claude can't do it unasked.
   and apply it after. Open popups at the main window's ID level, not from inside a child window.
 - `src/resource.h` + `src/GW2_Chat_Messages.rc`: Quick Access icons embedded as resource type
   `PNG`, the built-in language files (`localization/en|de|fr|es.json`) as type `LOCALE`, and
-  `CHANGELOG.md` as type `NOTES` (for "What's new"). The icon is a speech bubble with a lightning bolt (the "quick bubble"); regenerate it with `tools/draw_chat_icon.ps1 -OutDir resources\icons`.
+  `CHANGELOG.md` as type `NOTES` (for "What's new"). The icon is a speech bubble with a lightning bolt (the "quick bubble"); regenerate it with `tools/draw_chat_icon.ps1 -OutDir resources\icons`. The toolbar's settings gear is `IDB_GEAR` (`resources/icons/gear.png`, white, tinted when drawn); regenerate it with `tools/draw_gear_icon.ps1 -OutDir resources\icons`.
   The other icon concepts that were considered are in `docs/icon-suggestions/` (README + SVGs).
 - `vendor/`: submodules `nexus`, `mumble`, `imgui` (tag v1.80) and `json` (nlohmann v3.11.3,
   shallow). Include json as `<nlohmann/json.hpp>`.

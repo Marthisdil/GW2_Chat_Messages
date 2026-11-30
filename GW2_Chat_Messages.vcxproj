@@ -186,6 +186,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ResourceCompile Include="src\GW2_Chat_Messages.rc" />
     <Image Include="resources\icons\icon.png" />
     <Image Include="resources\icons\icon_hover.png" />
+    <Image Include="resources\icons\gear.png" />
     <None Include="localization\en.json" />
     <None Include="localization\de.json" />
     <None Include="localization\fr.json" />

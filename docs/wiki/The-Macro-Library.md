@@ -16,7 +16,7 @@ new folder or macro inside it.
 
 The first time the addon starts (with no library yet), your library starts with the
 [Examples folder](#the-examples-folder), and the library window opens by itself once you're in
-game, with a welcome in front of it. The welcome asks **Take a short tour of the library
+game, with a welcome in front of it (framed in yellow, like the tour). The welcome asks **Take a short tour of the library
 window?** It stays until you answer it (closing the library leaves it open), and if you close
 the game first, it asks again next time.
 
@@ -134,7 +134,13 @@ Right-click any item in the tree for:
   [Editing macros](Editing-Macros#duplicate)
 - **Favourite**: ticks or unticks it (folders and macros, up to 10), see [Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)
 - **Rename**
-- **Move up** / **Move down** (not while [searching](#search))
+- **Move up** / **Move down** (not while [searching](#search)): one place up or down. On the
+  first item in a folder, **Move up** takes it out of the folder, just above it (click again to
+  keep climbing to the top level); **Move down** on the last item takes it out just below it.
+- **Move to...**: a window lists **Top level** and all your folders, with a search box. Pick
+  one and click **Move** (or double-click it): the item goes to the end of that folder. Places
+  it can't go (inside itself, too deep, a name already used there, where it is now) are greyed
+  out; hover one to see why.
 - **Export**: save as a .json or .txt file, or copy to the clipboard (see
   [Import and export](Import-and-Export))
 - **Import into this folder...** (folders)
@@ -144,6 +150,13 @@ Right-click any item in the tree for:
   says how many folders and macros are inside, and can't be undone.
 
 ![The right-click menu of a folder](../images/tree-context-menu.png)
+
+<!-- screenshot: move-to.png (docs/screenshots.md) -->
+*Screenshot to come: the Move to... window.*
+
+Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
+at the top level**, **Expand all**, **Collapse all** and **Sort A-Z** (the same as the toolbar's
+buttons, but new items always go to the top level).
 
 ## Trash bin
 

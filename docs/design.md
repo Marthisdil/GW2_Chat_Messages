@@ -93,6 +93,33 @@ reading a newer one (someone going back a version, or importing a friend's expor
   > "Hello (3)", the next free number. Only a trailing " (n)" with 1 to 6 digits and no leading 0
   counts as a number ("Wing (02)" > "Wing (02) (2)"). Folders can't be duplicated. Not behind
   Advanced options: an everyday edit.
+- **Moving items** (built 2026-11-30 from the todo list; not behind Advanced options: everyday
+  library use). Besides dragging:
+  - **Move up / Move down** (right-click): `Tree::Step` (tested in `tests/MacroTreeTests.cpp`).
+    One place among its siblings; already first (last) in its folder, it leaves the folder and
+    goes just above (below) it, one level per click, so repeated clicks climb to the top level
+    (owner's choice: one folder up at a time, and down mirrors up). First (last) at the top
+    level, the item is greyed out. A name taken one level up is refused with the usual error
+    (`ShowError`), never renamed; leaving a folder can't break the 6-level limit. Off while
+    searching or with "Only active here", as before. The folders above it open so it stays in
+    view.
+  - **Move to...** (right-click): a window of its own (`###chatmsg_moveto`, not a pop-up), the
+    item's name in the text at the top (not the title: ImGui cuts a title at "##"), with **Top level** and the library's folders, indented as a tree
+    (no macros, no collapsing), and a search box (`Search::Fold`, a folder's name; while
+    searching it's a flat list of paths). A place `Tree::CanMove` refuses (the item itself, its
+    own subfolders, too deep, a name taken) and the folder it's in now are greyed out, the
+    reason on hover. **Move** (or a double-click) appends it to the picked folder with
+    `EAction::Move` (`Flag`: from this window, for the error text), applied right after the
+    window's `End` (not through the library's `ApplyPending`: the library may be closed
+    meanwhile); the folders above it open and it's selected. The window closes by itself if the
+    item is deleted. Works while searching the library. The list is cached on `s_TreeGen`, the
+    item and the search text, rebuilt at least every `kCacheRefreshSec`, and drawn with
+    `ImGuiListClipper` (one line per row).
+  - **The empty space under the tree** (`##tree_end`, the top-level drop target) has its own
+    right-click menu, like the items' menus: **New folder at the top level**, **New macro at the
+    top level** (always the top level, whatever is selected: owner, 2026-11-30), **Expand all**,
+    **Collapse all**, **Sort A-Z** (the whole library, as the toolbar's button; `EAction::Sort`
+    with id 0). Every change goes through the `Action` queue.
 - **Notes** (built 2026-11-26 from the todo list): a macro's **Note (never sent)**, a box about 3
   lines tall in the editor, under the link file. It's shown in grey above the lines in the quick
   menu's hover preview, found by the search ("(found in its note)"), copied by Duplicate,
@@ -431,7 +458,9 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   shows it again next time (`"welcome_pending"`), without adding the examples again. It was a
   pop-up until 2026-11-28; in game it never showed, because every addon shares ImGui's pop-up
   stack and another window taking focus closes an open pop-up. The window stays in front of our
-  other windows, as the error window does, waits while a tour runs, and closing the library
+  other windows, as the error window does, waits while a tour runs, and has the tour's look (a
+  solid background and the yellow border, `PushStandOut`; it blended into the library in game,
+  2026-11-30), and closing the library
   leaves it open.
 - **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar (New folder,
   New macro), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
@@ -512,7 +541,11 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   the same function, so they're at the calling window's ID level in both places. "Add the
   example macros" and "Take the tour" only set requests that the library window handles.
 - **Ways to open it** (each toggles the window): a **gear** at the end of the library's toolbar
-  (drawn with ImDrawList, the frame's height; tooltip "Settings: the same as this addon's page in
+  (a button the frame's height with the gear picture `resources/icons/gear.png`, made by
+  `tools/draw_gear_icon.ps1`: white, tinted with the text colour, built in as `IDB_GEAR` and
+  loaded with `Textures_LoadFromResource` in `AddonLoad`. The toolbar looks it up with
+  `Textures_Get` at most twice a second until it's there, and draws a gear from shapes until
+  then; that drawn gear alone looked like a sun in game, 2026-11-30; tooltip "Settings: the same as this addon's page in
   Nexus > Options."), **Settings** at the end of the Quick Access right-click menu, and the Nexus
   keybind **Show/hide Chat Messages settings** (`KB_CHATMSG_SETTINGS`, `"(null)"`, no default
   key; the handler only sets an atomic). The welcome has a line pointing to the gear and the
