@@ -580,8 +580,20 @@ namespace
                          ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoSavedSettings |
                          ImGuiWindowFlags_AlwaysAutoResize))
         {
-            // In front of the error window, which keeps itself in front of our other windows.
-            if (!ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup)) ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
+            // In front of the error window (which keeps itself in front of our other windows), but
+            // only when the error window is drawn above it: never over another addon's window.
+            ImGuiWindow* self = ImGui::GetCurrentWindow();
+            const ImGuiWindow* error = ImGui::FindWindowByName("###chatmsg_error");
+            if (error && error->Active && !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup))
+            {
+                bool errorAbove = false, pastSelf = false;
+                for (const ImGuiWindow* w : GImGui->Windows) // back to front
+                {
+                    if (w == self) pastSelf = true;
+                    else if (w == error && pastSelf) errorAbove = true;
+                }
+                if (errorAbove) ImGui::BringWindowToDisplayFront(self);
+            }
             ImGui::PushTextWrapPos(0.0f);
             ImGui::TextUnformatted(T("The error is copied. Report it on GitHub, so it can be fixed?"));
             ImGui::Spacing();
