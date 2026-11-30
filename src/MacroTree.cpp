@@ -943,6 +943,17 @@ namespace MacroTree
         return true;
     }
 
+    Result Tree::Step(Node& aNode, int aDelta)
+    {
+        if (!aNode.Parent || (aDelta != -1 && aDelta != 1)) return {};
+        if (Shift(aNode, aDelta)) { Result r; r.Target = &aNode; return r; }
+        Node& folder = *aNode.Parent;
+        if (!folder.Parent) return {}; // first or last at the top level: nowhere to go
+        Result r = Move(aNode, folder, aDelta < 0 ? EDrop::Before : EDrop::After);
+        if (r.Ok) r.Target = &aNode;
+        return r;
+    }
+
     void Tree::SortChildren(Node& aFolder, bool aRecursive)
     {
         std::stable_sort(aFolder.Children.begin(), aFolder.Children.end(),

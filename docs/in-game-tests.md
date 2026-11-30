@@ -61,7 +61,7 @@ current build.
 | 16 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
 | 17 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
 | 18 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. | Not run yet |
+| 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. | Not run yet |
 | 20 | N. The error window | 3 | A3. | Not run yet |
 | 21 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
 | 22 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
@@ -1070,7 +1070,8 @@ click **Load from Blish HUD**: the error window names the path it looked in. Put
 the folder back. Keys and Tab still work in the game afterwards.
 ### U. Duplicate, notes, and the map list after a game update
 
-Run U1 and U2 with **Advanced options** off, then once more with it on.
+Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6
+(moving items) run after U2, before U3 (which waits for a game update).
 
 **U1. Duplicate.** Give `Say` a hotkey, tick **Favourite**, and add a game mode filter (untick
 PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn't copied):
@@ -1098,6 +1099,41 @@ PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn'
 - Fold the section: its header shows "Note: Before each boss..." (the first line, cut, with
   "...").
 - With a big text size (Text size, the largest): the box and the warning fit the pane.
+
+**U4. Move up and down out of a folder.** *(new, 2026-11-30)* In `Test`, make a folder `Sub`
+with two macros `S1` and `S2`. Right-click `S1` (first in `Sub`) and hover **Move up**: the
+tooltip says it moves out of the folder. Click it: `S1` is now in `Test`, just above `Sub`.
+**Move up** again: `S1` is at the top level, just above `Test`. Hover a top-level item that's
+first: **Move up** is greyed out. Do the same downwards with `S2` (last in `Sub`): just below
+`Sub`, then below `Test`; on the last top-level item **Move down** is greyed out. Make a
+macro `Say` at the top level and another `Say` in `Sub`, first: **Move up** twice: the second
+click shows an error that the name is taken, and nothing moves. Search something: **Move up**
+and **Move down** are greyed out. Tidy up afterwards (Move to... does it quickly).
+
+**U5. The empty space's menu.** *(new, 2026-11-30)* Select a macro inside a folder, then
+right-click the empty space under the tree: a menu with **New folder at the top level**, **New
+macro at the top level**, **Expand all**, **Collapse all**, **Sort A-Z**. Both **New** items
+make the item at the top level (not in the selected folder). **Collapse all** and **Expand
+all** do what the toolbar's buttons do; **Sort A-Z** sorts every folder (hover: the tooltip).
+Right-clicking an item still opens the item's menu; dragging onto the empty space still moves
+to the top level.
+
+**U6. Move to...** *(new, 2026-11-30)* Right-click `S1` > **Move to...**: a window **Move to...**
+(its text names `S1`) with **Top level** and every folder, indented; the folder it's in is greyed out (hover:
+"It's in this folder now."; for a top-level item, **Top level** says "It's at the top level
+now."). Pick `Sub` and click **Move**: `S1` is at the end of `Sub`, which
+opens, and `S1` is selected. Again with a double-click on a folder: it moves at once. Then:
+- right-click the `Test` folder > **Move to...**: `Test` itself and the folders inside it are
+  greyed out with the reason; a folder 6 levels deep is greyed out for a folder with
+  subfolders ("more than 6 levels"); a folder holding a macro of the same name is greyed out;
+- type part of a folder's name in the window's search box: a flat list of matching folders
+  with their paths; type nonsense: "No folder has that in its name.", **Top level** stays;
+- with nothing picked, **Move** is faint and does nothing (hover: "Pick a folder in the list
+  first."); **Cancel** and the window's x close it, nothing moves;
+- open it, then delete `S1` (to the trash bin): the window closes by itself;
+- open it, close the library window, click **Move**: it moves (open the library to see);
+- with a search typed in the library, **Move to...** still works;
+- at the biggest text size: the window and its rows fit; with Advanced options on: the same.
 
 **U3. The map list after a game update** (only on a patch day, or skip). Before the update, note
 the map list's time on the options page. After the game updates and you're in a map for a
@@ -1342,7 +1378,7 @@ Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
-U1  U2  U3
+U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 N1 (pasted text):  N2  N3
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4

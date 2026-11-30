@@ -226,6 +226,11 @@ namespace MacroTree
         Result CanMove(const Node& aNode, const Node& aTarget, EDrop aDrop) const;
         // Move one place up or down among its siblings. Returns false at either end.
         bool   Shift(Node& aNode, int aDelta);
+        // "Move up" / "Move down" (aDelta -1 / +1): one place among its siblings, or, already first
+        // (last) in a folder, out of it, just above (below) that folder. Ok with Target = aNode when
+        // it moved; Ok with no Target when there's nowhere to go (first or last at the top level);
+        // a failure (a name taken one folder up, say) says why.
+        Result Step(Node& aNode, int aDelta);
         // Sorts a folder's children: folders first, then macros, each A-Z (case-insensitive).
         void   SortChildren(Node& aFolder, bool aRecursive);
         // --- Trash bin ---
