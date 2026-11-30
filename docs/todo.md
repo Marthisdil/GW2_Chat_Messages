@@ -177,8 +177,14 @@ Nexus named events, so there's no hard dependency and nothing happens without Pi
   colours), so **Text size** is unchanged.
 - **Licence:** Pie UI is closed source with a proprietary licence; its repository publishes the
   API for addon authors to use. Write our own few lines for the event names and the struct from
-  the documented contract rather than copying files in, credit Pie UI in the README, and check
-  with its author if unsure.
+  the documented contract rather than copying files in, and check with its author if unsure.
+- **Credit (owner, 2026-11-29), in the same PR as the feature:** add a line to the README's
+  **Credits** section (and the wiki's `Home.md` Credits, which mirrors it) attributing Pie UI to
+  its author, PieOrCake, with a link to the repository, for example: "To match
+  [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-addon API that its
+  author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
+  making it available." First person, like the rest of the README. "AI Disclosure" stays the last
+  section.
 - **Unload:** unsubscribe from both events in `AddonUnload`.
 - **Frame rate:** copying about 400 bytes when the theme changes; per frame, about 50
   `PushStyleColor` calls per window while the box is ticked. No disk or network.
