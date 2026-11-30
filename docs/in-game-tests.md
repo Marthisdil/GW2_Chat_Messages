@@ -1219,7 +1219,9 @@ Text size and the languages. Rare cases inside other sessions (U3 on a patch day
 **M1. The choices.** On a first run (no `"text_size"` in `settings.json`; rename the addon folder
 as in W1, or delete that line with the game closed), the library starts with **Nexus font** shown
 in the **Text size** dropdown at the end of the library's toolbar, the same size as Nexus' own
-text (about 20 px), not **Default** (new, 2026-11-29). Open the dropdown. Note
+text (about 20 px), not **Default** (new, 2026-11-29). On a small screen (or a small game
+window), the library, Settings and Import windows open no bigger than the screen, with their
+bottom edge and resize corner on screen. Open the dropdown. Note
 every entry and its size (question: which fonts and sizes does your Nexus offer?). Pick the
 biggest: within a frame the library's text, buttons, title bar and window all get bigger, and the
 window stays on screen. Pick the smallest, then the biggest again: the window shrinks and grows

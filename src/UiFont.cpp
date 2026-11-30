@@ -143,7 +143,12 @@ void UiFont::BeforeBegin(WindowFit& aFit, ImVec2 aDesignSize, ImVec2 aDesignMinS
     if (screen.x > 0.0f) minSize.x = std::min(minSize.x, screen.x);
     if (screen.y > 0.0f) minSize.y = std::min(minSize.y, screen.y);
 
-    ImGui::SetNextWindowSize(Px(aDesignSize.x, aDesignSize.y), ImGuiCond_FirstUseEver);
+    // The first size fits the screen too (with a margin), so a big text size on a small screen
+    // never opens a window whose bottom and resize grip are out of reach.
+    ImVec2 firstSize = Px(aDesignSize.x, aDesignSize.y);
+    if (screen.x > 0.0f) firstSize.x = std::min(firstSize.x, screen.x * 0.9f);
+    if (screen.y > 0.0f) firstSize.y = std::min(firstSize.y, screen.y * 0.9f);
+    ImGui::SetNextWindowSize(firstSize, ImGuiCond_FirstUseEver);
     if (aFit.Seen && aFit.Scale > 0.0f && aFit.Scale != s_Scale)
     {
         const TextSize::Box b = TextSize::Rescale({aFit.Pos.x, aFit.Pos.y, aFit.Size.x, aFit.Size.y},
