@@ -84,6 +84,50 @@ translations beyond what the toolbar has).
 
 **Advanced option?** No: everyday library use, nothing to do with what's sent.
 
+### Move up out of a folder (added 2026-11-30, owner)
+
+Today **Move up** (right-click a folder or macro) only swaps it with the item above it
+(`Tree::Shift`), so at the top of its folder it does nothing. The owner's rule: clicking **Move
+up** again on an item that's already first in its folder moves it out to the **top level** of the
+library (the same level as the Examples folder).
+- **To decide when building:** straight to the top level (as asked), or one folder up at a time
+  (placed just above the folder it came out of, so repeated clicks climb to the top level). Ask
+  the owner; one level at a time is the usual pattern in tree editors and never jumps far.
+  Where it lands at the top level: just above the top-level folder it came from is the closest
+  match to "up".
+- **Move down** at the bottom of its folder: the same rule mirrored (out of the folder, just
+  below it), or leave as it is. Ask the owner.
+- **Rules:** the move goes through `Tree::CanMove` (a name already used at the target level is
+  refused with the usual error, never renamed silently); leaving a folder only makes things
+  shallower, so the 6-level limit can't be broken. Still off while searching or with "Only
+  active here" on, as Move up/down are today. A tree rule change needs a test
+  (`tests/MacroTreeTests.cpp`).
+- **Docs:** the wiki's The-Macro-Library (moving items), an in-game check in the library session.
+
+**Advanced option?** No: everyday library use.
+
+### "Move to..." in the right-click menu (added 2026-11-30, owner)
+
+A **Move to...** item in the right-click menu of a folder or macro opens a window with the
+library's folders as a tree (folders only, no macros) and a **Top level** entry at the top. Pick
+the place and click **Move** (or **Cancel**); the item goes to the end of that folder (or of the
+top level), the folder opens and the item stays selected.
+- **What can't be picked** is shown dimmed with the reason on hover, using `Tree::CanMove`: the
+  item itself and the folders inside it (a folder can't go into itself), a folder whose depth
+  would pass 6 levels, a place where a sibling has the same name, and the folder it's already in.
+- **The window:** its own window (`###chatmsg_moveto`), not a pop-up from inside the tree's child
+  window (`CLAUDE.md`: pop-ups at the main window's ID level), with the folders' open state of its
+  own, a search box for big libraries (`Search.*` rules), and the move applied through the
+  `Action` queue. Works while the library is being searched (it doesn't depend on order), and not
+  for items in the Trash bin (they have **Restore**).
+- **Frame rate:** the folder list is cached on `s_TreeGen` (`docs/performance.md`), not rebuilt
+  every frame.
+- **Docs and tests:** `T("...")` texts translated (de, fr, es), the wiki's The-Macro-Library, an
+  in-game check and a screenshot row (`move-to.png`, next free id) in `docs/screenshots.md`.
+
+**Advanced option?** No: everyday library use, and dragging can already do the same thing (this
+is the easier way for a big library or a long move).
+
 ### In-game testing
 
 Work through `docs/in-game-tests.md` (A1 passed, A2 mostly; the rest is still to do). Session B,
