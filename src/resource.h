@@ -3,6 +3,7 @@
 // Embedded PNGs (resource type "PNG", as required by Nexus' Textures_*FromResource).
 #define IDB_ICON        101
 #define IDB_ICON_HOVER  102
+#define IDB_GEAR        103 // the settings gear on the library's toolbar (white, tinted when drawn)
 
 // Built-in language files (resource type "LOCALE"), from localization\ (docs/design.md, "Languages").
 // en.json is the list of every English text: only its keys are accepted from other files.

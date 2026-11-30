@@ -57,6 +57,7 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Captured (2026-11-30), retake |
 | 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): `Hello` selected, its header outlined in yellow, and the step's box beside it, with the same yellow border and a solid background, showing "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Captured (2026-11-30), retake |
 | 46 | `whats-new.png` | **What's new in Chat Messages** after an update: a version's title, headings and bullets, the scrollbar, **Show what's new after each update** ticked and **Close**. | Installation | Needed |
 
@@ -66,6 +67,7 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 1 | `library-window.png` | The whole library window: a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*) with one expanded, and a macro selected so the editor shows on the right in the new layout (2026-11-26: the name with **Send now** / **Preview** / **...**, the grey path line, **Lines (n)** with one row per line, then the folded **Where it's active**, **Hotkey and favourite** and **Note** sections; with **Advanced options** off, so no **Advanced** section). The empty **Search (Ctrl+F)** box and the unticked **Only active in ...** checkbox show above the tree. | README, wiki Home, The macro library | Captured (2026-11-25), retake |
 
 ### 3. The macro editor
 
@@ -163,6 +165,8 @@ its row in the list moves to Done.
 | `chat-result.png` | The middle line is the game's red "No one hears you." because nobody was near for the **Say** line. Retake with someone nearby, or with a macro whose lines go to Party and Squad, so every line shows as sent. | 2026-11-25 |
 | `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint is also cut off ("Search (Enter sends the f..."); retake after that's fixed. | 2026-11-25 |
 | `tour-step.png` | A thin scrollbar shows inside the step's box, at its right edge (fixed in #124: the box's padding is rounded and its scrollbar is off). Retake the same view with a build from #124 or later. | 2026-11-30 |
+| `welcome.png` | The welcome now has the tour's look: a thick yellow border and a solid background (2026-11-30). Retake the same first-run view. | 2026-11-30 |
+| `library-window.png` | The settings gear at the end of the toolbar is now a gear picture (it was drawn from shapes and looked like a sun, 2026-11-30). Retake the same view. | 2026-11-30 |
 
 ## Done
 
@@ -171,9 +175,7 @@ its row goes back to **Needed** in the list above.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 1 | `library-window.png` | The whole library window: a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*) with one expanded, and a macro selected so the editor shows on the right in the new layout (2026-11-26: the name with **Send now** / **Preview** / **...**, the grey path line, **Lines (n)** with one row per line, then the folded **Where it's active**, **Hotkey and favourite** and **Note** sections; with **Advanced options** off, so no **Advanced** section). The empty **Search (Ctrl+F)** box and the unticked **Only active in ...** checkbox show above the tree. | README, wiki Home, The macro library | Captured (2026-11-25), retaken (2026-11-30) |
 | 4 | `nexus-quick-access.png` | The Nexus Quick Access bar with the chat bubble icon (the quick bubble, since 2026-11-25), mouse over it so the tooltip shows. A small crop is fine. | Installation | Captured (2026-11-25) |
-| 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Captured (2026-11-30) |
 | 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. | The macro library | Captured (2026-11-30) |
 | 6 | `tree-context-menu.png` | Right-click menu on a folder in the library tree (shows Export, Import into this folder, Sort...). | The macro library | Captured (2026-11-30) |
 | 13 | `export-menu.png` | Right-click a macro > **Export** submenu open. | Import and export | Captured (2026-11-30) |

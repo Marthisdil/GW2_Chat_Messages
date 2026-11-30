@@ -90,6 +90,31 @@ namespace
     const ImVec4 kFolderColor{0.88f, 0.86f, 0.70f, 1.0f};
     const ImVec4 kTrashColor {0.62f, 0.62f, 0.62f, 1.0f};
     const ImVec4 kCountNearColor {1.00f, 0.92f, 0.15f, 1.0f}; // character counter, 150+: yellow
+    // The first-run colour: the tour's outline around the part a step is about, and the border of
+    // the tour's box and the welcome window.
+    constexpr ImU32 kTourColor = IM_COL32(255, 200, 60, 255);
+
+    // The look of the first-run windows (the tour's box, the welcome), so they stand out from the
+    // library under them: the tour's yellow as a thick border, a solid background (Nexus' is
+    // see-through) and a little more room inside, in whole pixels (a fraction made ImGui add a
+    // scrollbar to a box that fits its text, 2026-11-30). Push right before Begin and pop right
+    // after it: Begin has read them by then, and nothing drawn inside should get them.
+    void PushStandOut()
+    {
+        ImVec4 bg = ImGui::GetStyle().Colors[ImGuiCol_WindowBg];
+        bg.w = 1.0f;
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, bg);
+        ImGui::PushStyleColor(ImGuiCol_Border, kTourColor);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, Px(3.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, Px(4.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(std::floor(Px(12.0f)), std::floor(Px(10.0f))));
+    }
+
+    void PopStandOut()
+    {
+        ImGui::PopStyleVar(3);
+        ImGui::PopStyleColor(2);
+    }
     const ImVec4 kCountCloseColor{1.00f, 0.20f, 0.20f, 1.0f}; // 180+ and over: bright red
 
     ImVec4 ChannelColorVec(EChannel aChannel); // defined with the macro editor
@@ -4106,7 +4131,28 @@ namespace
         ImGui::Separator();
     }
 
-    // A gear drawn as a button the height of a frame (no font has a gear we can count on).
+    // The gear picture (IDB_GEAR, white), which Nexus loads in the background after AddonLoad.
+    // Looked up at most twice a second and only until it's there (about 30 s at most), so the
+    // render thread doesn't ask Nexus' texture list every frame (docs/performance.md).
+    Texture_t* s_GearTexture  = nullptr;
+    double     s_GearNextTry  = 0.0;
+    int        s_GearTries    = 0;
+    constexpr int kGearMaxTries = 60;
+
+    const Texture_t* GearTexture()
+    {
+        if (!s_GearTexture && s_GearTries < kGearMaxTries && ImGui::GetTime() >= s_GearNextTry)
+        {
+            ++s_GearTries;
+            s_GearNextTry = ImGui::GetTime() + 0.5;
+            s_GearTexture = g_Api->Textures_Get(Ui::kGearTextureId);
+        }
+        return s_GearTexture && s_GearTexture->Resource ? s_GearTexture : nullptr;
+    }
+
+    // The settings gear, a button the height of a frame: the gear picture tinted with the text
+    // colour. Until Nexus has loaded it (or if it couldn't), a gear drawn from shapes instead, so
+    // the button is never missing (the drawn one looked like a sun in game, 2026-11-30).
     bool GearButton(const char* aId)
     {
         const float h = ImGui::GetFrameHeight();
@@ -4118,6 +4164,13 @@ namespace
                                             : ImGui::IsItemHovered() ? ImGuiCol_ButtonHovered : ImGuiCol_Button);
         const ImU32 fg = ImGui::GetColorU32(ImGuiCol_Text);
         dl->AddRectFilled(min, max, bg, ImGui::GetStyle().FrameRounding);
+        if (const Texture_t* tex = GearTexture())
+        {
+            const float pad = std::floor(h * 0.12f);
+            dl->AddImage(tex->Resource, ImVec2(min.x + pad, min.y + pad), ImVec2(max.x - pad, max.y - pad),
+                         ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f), fg);
+            return clicked;
+        }
         const ImVec2 c((min.x + max.x) * 0.5f, (min.y + max.y) * 0.5f);
         const float outer = h * 0.40f, body = h * 0.28f, hole = h * 0.12f;
         constexpr int   kTeeth = 8;
@@ -4410,7 +4463,12 @@ namespace
         ImGui::SetNextWindowSizeConstraints(ImVec2(width, 0.0f), ImVec2(width, FLT_MAX));
         const ImGuiWindowFlags flags = ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize |
                                        ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize;
-        if (!ImGui::Begin(T(kWelcomeWindow), nullptr, flags))
+        // The tour's look, so it stands out from the library behind it (in game it blended in,
+        // 2026-11-30).
+        PushStandOut();
+        const bool open = ImGui::Begin(T(kWelcomeWindow), nullptr, flags);
+        PopStandOut();
+        if (!open)
         {
             ImGui::End();
             return;
@@ -4514,9 +4572,6 @@ namespace
         if (expanded) MarkDirty(); // folders' open state is saved
     }
 
-    // The tour's colour: the outline around the part a step is about, and the border of its box.
-    constexpr ImU32 kTourColor = IM_COL32(255, 200, 60, 255);
-
     // The step's box, and an outline around the part it's about. Drawn after the library window
     // (so the marks are this frame's); hidden while a pop-up is open; closing the library ends it.
     void DrawTour()
@@ -4584,19 +4639,9 @@ namespace
         const float screenLimit = screen.y - ImGui::GetStyle().DisplaySafeAreaPadding.y * 2.0f;
         if (s_TourBoxSize.y <= 0.0f || s_TourBoxSize.y + 1.0f < screenLimit)
             flags |= ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
-        // The box stands out from the library under it: the outline's colour and thickness as its
-        // border, a solid background (Nexus' is see-through) and a little more room inside.
-        // Only for this window: popped right after Begin, which has read them.
-        ImVec4 bg = ImGui::GetStyle().Colors[ImGuiCol_WindowBg];
-        bg.w = 1.0f;
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, bg);
-        ImGui::PushStyleColor(ImGuiCol_Border, kTourColor);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, Px(3.0f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, Px(4.0f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(std::floor(Px(12.0f)), std::floor(Px(10.0f))));
+        PushStandOut(); // stands out from the library under it
         const bool open = ImGui::Begin("###chatmsg_tour", nullptr, flags);
-        ImGui::PopStyleVar(3);
-        ImGui::PopStyleColor(2);
+        PopStandOut();
         if (open)
         {
             // In front of the library, as the error window is, without taking the keyboard.
@@ -5847,6 +5892,9 @@ void Ui::Init()
 
 void Ui::Shutdown()
 {
+    s_GearTexture = nullptr; // looked up again after a reload
+    s_GearTries   = 0;
+    s_GearNextTry = 0.0;
     SyncLinks(true); // last edits to linked macros reach their files
     s_StopBackupReads = true; // Restore tab reads still waiting are skipped: the unload doesn't wait for them
     Storage::Flush();         // every job of ours (saves, backups) has finished

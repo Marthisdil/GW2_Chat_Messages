@@ -431,7 +431,9 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   shows it again next time (`"welcome_pending"`), without adding the examples again. It was a
   pop-up until 2026-11-28; in game it never showed, because every addon shares ImGui's pop-up
   stack and another window taking focus closes an open pop-up. The window stays in front of our
-  other windows, as the error window does, waits while a tour runs, and closing the library
+  other windows, as the error window does, waits while a tour runs, and has the tour's look (a
+  solid background and the yellow border, `PushStandOut`; it blended into the library in game,
+  2026-11-30), and closing the library
   leaves it open.
 - **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar (New folder,
   New macro), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
@@ -512,7 +514,11 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   the same function, so they're at the calling window's ID level in both places. "Add the
   example macros" and "Take the tour" only set requests that the library window handles.
 - **Ways to open it** (each toggles the window): a **gear** at the end of the library's toolbar
-  (drawn with ImDrawList, the frame's height; tooltip "Settings: the same as this addon's page in
+  (a button the frame's height with the gear picture `resources/icons/gear.png`, made by
+  `tools/draw_gear_icon.ps1`: white, tinted with the text colour, built in as `IDB_GEAR` and
+  loaded with `Textures_LoadFromResource` in `AddonLoad`. The toolbar looks it up with
+  `Textures_Get` at most twice a second until it's there, and draws a gear from shapes until
+  then; that drawn gear alone looked like a sun in game, 2026-11-30; tooltip "Settings: the same as this addon's page in
   Nexus > Options."), **Settings** at the end of the Quick Access right-click menu, and the Nexus
   keybind **Show/hide Chat Messages settings** (`KB_CHATMSG_SETTINGS`, `"(null)"`, no default
   key; the handler only sets an atomic). The welcome has a line pointing to the gear and the

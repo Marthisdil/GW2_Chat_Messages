@@ -7,6 +7,9 @@
 IDB_ICON        PNG "..\\resources\\icons\\icon.png"
 IDB_ICON_HOVER  PNG "..\\resources\\icons\\icon_hover.png"
 
+// The settings gear on the library's toolbar. Regenerate with tools\draw_gear_icon.ps1.
+IDB_GEAR        PNG "..\\resources\\icons\\gear.png"
+
 // Built-in languages (localization\*.json; en.json is written by tools\localization.ps1).
 IDR_LANG_EN     LOCALE "..\\localization\\en.json"
 IDR_LANG_DE     LOCALE "..\\localization\\de.json"

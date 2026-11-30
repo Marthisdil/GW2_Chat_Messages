@@ -415,7 +415,8 @@ Run W1 to W4 with **Advanced options** off (the default on a new install), then 
 Start the game and load a character:
 - on the loading screen and at character select nothing opens; once in game, the library opens
   by itself with the **Examples** folder already in it (selected and open), and the **Welcome to
-  Chat Messages** window in front of it, in the middle of the screen. It has one page: what the
+  Chat Messages** window in front of it, in the middle of the screen, with the tour's look (a
+  thick yellow border and a solid background, so it stands out from the library). It has one page: what the
   addon keeps, the Examples folder, "Take a short tour...?", a line saying the settings are under
   the gear or the chat bubble's right-click menu (new), and **Take the tour** and **Not
   now** (2026-11-28: the examples are no longer asked about, and the welcome is no longer a
@@ -792,7 +793,8 @@ Features many players use, and the Advanced options box with it off (the default
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
 
-**Y1. Three ways in.** In the library, the last thing in the toolbar is a gear: its tooltip says
+**Y1. Three ways in.** In the library, the last thing in the toolbar is a gear (a clear cog with
+ six teeth and a hole, in the text colour, at every text size; not a sun-like shape): its tooltip says
 "Settings: the same as this addon's page in Nexus > Options.". Click it: **Chat Messages
 settings** opens, with the version, the links and the **General / Backups / Restore** tabs; click
 the gear again: it closes. Close the library, right-click the chat bubble icon: **Settings** is

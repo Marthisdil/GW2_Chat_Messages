@@ -106,6 +106,8 @@ namespace
         // Quick Access textures must exist before the shortcut is added.
         g_Api->Textures_LoadFromResource(kIconId, IDB_ICON, s_Module, nullptr);
         g_Api->Textures_LoadFromResource(kIconHoverId, IDB_ICON_HOVER, s_Module, nullptr);
+        // No callback (it could arrive after an unload): the toolbar looks the gear up itself.
+        g_Api->Textures_LoadFromResource(Ui::kGearTextureId, IDB_GEAR, s_Module, nullptr);
 
         // No default key: the addon never claims a key the user didn't choose (docs/design.md).
         g_Api->InputBinds_RegisterWithString(kToggleKeybind, OnToggleKeybind, "(null)");

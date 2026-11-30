@@ -16,7 +16,7 @@ new folder or macro inside it.
 
 The first time the addon starts (with no library yet), your library starts with the
 [Examples folder](#the-examples-folder), and the library window opens by itself once you're in
-game, with a welcome in front of it. The welcome asks **Take a short tour of the library
+game, with a welcome in front of it (framed in yellow, like the tour). The welcome asks **Take a short tour of the library
 window?** It stays until you answer it (closing the library leaves it open), and if you close
 the game first, it asks again next time.
 

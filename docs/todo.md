@@ -23,46 +23,6 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 
 **Advanced option:** no. It's documentation.
 
-### A gear that looks like a gear (added 2026-11-30, owner)
-
-In game the settings gear at the end of the library's toolbar (after **Text size**) isn't
-recognised: it's drawn from shapes (`GearButton` in `src/Ui.cpp`: eight thin teeth and a small
-hole), and at the toolbar's size it looks like a sun, so the welcome's "the gear at the end of
-the library's toolbar" points at something players don't see. Replace the drawing with a gear
-**image** of our own:
-- **The picture:** a new gear PNG made for this (a bold, simple cog: about six wide teeth and a
-  clear centre hole, readable at 16 px), white on transparent so it can be tinted with the text
-  colour (`ImGuiCol_Text`, and the disabled colour when it's dimmed). Draw it at a large size
-  (for example 64 px) so it stays sharp at every text size. Make it with a script, as the Quick
-  Access icon is (`tools/draw_chat_icon.ps1`), and keep the source with it.
-- **Built in:** the GitHub updater ships only the DLL, so the PNG goes into the `.rc` as resource
-  type `PNG` (like `IDB_ICON`), loaded with `Textures_LoadFromResource` in `AddonLoad` and drawn
-  with `Textures_Get` as an image button the height of a frame. Nexus loads textures in the
-  background: until it's there (or if it fails), keep drawing today's gear, so the button is
-  never missing.
-- **Clearer place:** check with it in game whether it still reads as part of the Text size
-  dropdown next to it; if so, a little space before it, or the word **Settings** beside the gear.
-  Reword the welcome's hint if the button changes ("the **Settings** gear at the end of the
-  toolbar").
-- **Tests and pictures:** in-game Y1 (the gear opens the Settings window) and the toolbar
-  screenshots (`docs/screenshots.md`: `settings-window.png`, `welcome.png`, the library ones that
-  show the toolbar) go back to "Needed"; check it at the smallest and biggest text size and with
-  **Advanced options** off and on.
-- **Frame rate:** one texture lookup per frame (no disk: the resource is loaded once).
-
-**Advanced option?** No: it's how everyone reaches the settings.
-
-### The welcome window stands out like the tour's box (added 2026-11-30, owner)
-
-The welcome (`DrawWelcomeWindow` in `src/Ui.cpp`) has Nexus' thin grey border and see-through
-background, so in game it blends into the library behind it, as the tour's box did before #121.
-Give it the same look: a solid background and a coloured border, as thick as the tour's (the
-tour's yellow, `kTourColor`, so the first-run windows match), with the style pushed only around
-its `Begin`. Update in-game W1 and screenshot #44 `welcome.png` (back to "Needed"; the one taken
-on 2026-11-30 shows the old look), and the wiki if it describes the window's look.
-
-**Advanced option?** No: looks only, and the welcome is for everyone.
-
 ### Right-click the tree's empty space for a menu (added 2026-11-30, owner)
 
 Right-clicking a folder or macro in the library's tree already opens its menu; right-clicking
