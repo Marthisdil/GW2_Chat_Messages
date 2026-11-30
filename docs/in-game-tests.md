@@ -436,7 +436,8 @@ Start the game and load a character:
 - step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
   when you start the tour from the options page: step 1 opens it again), and a box beside it:
   title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
-  like the outline and a solid background, so it stands out from the library behind it; then the toolbar, the search box, the
+  like the outline and a solid background, so it stands out from the library behind it, and
+  no scrollbar inside it (one showed on 2026-11-30); then the toolbar, the search box, the
   selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
   which has two lines), the lines and the folding sections, each outlined, the box never
   covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
@@ -453,7 +454,8 @@ Start the game and load a character:
   scrolls up to the header, and no outline ever spills outside its pane;
 - type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
   **Next**: step 4 selects a macro the search shows;
-- biggest text size: the box and the outline fit and wrap.
+- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
+  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
 
 **W3. An update.** Put your own folder back (`GW2_Chat_Messages.keep` to `GW2_Chat_Messages`;
 no `"welcome_shown"` in it yet). Start the game: no welcome (you have a library), and

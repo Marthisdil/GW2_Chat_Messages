@@ -4574,9 +4574,16 @@ namespace
 
         ImGui::SetNextWindowPos(pos, ImGuiCond_Always);
         ImGui::SetNextWindowSizeConstraints(ImVec2(boxW, 0.0f), ImVec2(boxW, FLT_MAX));
-        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
-                                       ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings |
-                                       ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing;
+        ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                                 ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings |
+                                 ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing;
+        // It fits its text, so it doesn't scroll: a scrollbar showed inside it in game (2026-11-30),
+        // most likely from the padding below being a fraction of a pixel (now rounded). Only when
+        // ImGui has cut it to the screen's height (a short screen, big text) can it scroll, so its
+        // buttons stay reachable.
+        const float screenLimit = screen.y - ImGui::GetStyle().DisplaySafeAreaPadding.y * 2.0f;
+        if (s_TourBoxSize.y <= 0.0f || s_TourBoxSize.y + 1.0f < screenLimit)
+            flags |= ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
         // The box stands out from the library under it: the outline's colour and thickness as its
         // border, a solid background (Nexus' is see-through) and a little more room inside.
         // Only for this window: popped right after Begin, which has read them.
@@ -4586,7 +4593,7 @@ namespace
         ImGui::PushStyleColor(ImGuiCol_Border, kTourColor);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, Px(3.0f));
         ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, Px(4.0f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, Px(12.0f, 10.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(std::floor(Px(12.0f)), std::floor(Px(10.0f))));
         const bool open = ImGui::Begin("###chatmsg_tour", nullptr, flags);
         ImGui::PopStyleVar(3);
         ImGui::PopStyleColor(2);
