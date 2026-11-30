@@ -1118,9 +1118,10 @@ all** do what the toolbar's buttons do; **Sort A-Z** sorts every folder (hover: 
 Right-clicking an item still opens the item's menu; dragging onto the empty space still moves
 to the top level.
 
-**U6. Move to...** *(new, 2026-11-30)* Right-click `S1` > **Move to...**: a window **Move "S1"
-to** with **Top level** and every folder, indented; the folder it's in is greyed out (hover:
-"It's in this folder now."). Pick `Sub` and click **Move**: `S1` is at the end of `Sub`, which
+**U6. Move to...** *(new, 2026-11-30)* Right-click `S1` > **Move to...**: a window **Move to...**
+(its text names `S1`) with **Top level** and every folder, indented; the folder it's in is greyed out (hover:
+"It's in this folder now."; for a top-level item, **Top level** says "It's at the top level
+now."). Pick `Sub` and click **Move**: `S1` is at the end of `Sub`, which
 opens, and `S1` is selected. Again with a double-click on a folder: it moves at once. Then:
 - right-click the `Test` folder > **Move to...**: `Test` itself and the folders inside it are
   greyed out with the reason; a folder 6 levels deep is greyed out for a folder with

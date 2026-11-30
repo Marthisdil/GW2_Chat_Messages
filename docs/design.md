@@ -104,7 +104,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
     searching or with "Only active here", as before. The folders above it open so it stays in
     view.
   - **Move to...** (right-click): a window of its own (`###chatmsg_moveto`, not a pop-up), the
-    item's name in its title, with **Top level** and the library's folders, indented as a tree
+    item's name in the text at the top (not the title: ImGui cuts a title at "##"), with **Top level** and the library's folders, indented as a tree
     (no macros, no collapsing), and a search box (`Search::Fold`, a folder's name; while
     searching it's a flat list of paths). A place `Tree::CanMove` refuses (the item itself, its
     own subfolders, too deep, a name taken) and the folder it's in now are greyed out, the

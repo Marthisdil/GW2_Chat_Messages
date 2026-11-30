@@ -3635,7 +3635,7 @@ namespace
         row.Id    = aFolder.Parent ? aFolder.Id : 0;
         row.Level = aLevel;
         row.Label = std::move(aLabel);
-        if (aNode.Parent == &aFolder) row.Why = T("It's in this folder now.");
+        if (aNode.Parent == &aFolder) row.Why = aFolder.Parent ? T("It's in this folder now.") : T("It's at the top level now.");
         else
         {
             const Result can = s_Tree.CanMove(aNode, aFolder, EDrop::Into);
@@ -3691,8 +3691,8 @@ namespace
             return;
         }
         UiFont::BeforeBegin(s_MoveToFit, ImVec2(420.0f, 460.0f), ImVec2(300.0f, 260.0f));
-        const std::string title = Fmt(T("Move \"%s\" to###chatmsg_moveto"), node->Name.c_str());
-        const bool shown = ImGui::Begin(title.c_str(), &s_ShowMoveTo, ImGuiWindowFlags_NoCollapse);
+        // The item's name is in the text below, not the title: ImGui would cut a title at a "##".
+        const bool shown = ImGui::Begin(T("Move to...###chatmsg_moveto"), &s_ShowMoveTo, ImGuiWindowFlags_NoCollapse);
         UiFont::AfterBegin(s_MoveToFit);
         if (!shown)
         {
@@ -3700,8 +3700,9 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(node->IsFolder() ? T("Pick where the folder goes. It's added at the end of that folder, with everything in it.")
-                                                : T("Pick where the macro goes. It's added at the end of that folder."));
+        ImGui::TextUnformatted(Fmt(node->IsFolder() ? T("Pick where the folder \"%s\" goes. It's added at the end of that folder, with everything in it.")
+                                                    : T("Pick where the macro \"%s\" goes. It's added at the end of that folder."),
+                                   node->Name.c_str()).c_str());
         ImGui::SetNextItemWidth(-1.0f);
         InputString("##moveto_search", T("Search the folders"), s_MoveToQuery);
 
