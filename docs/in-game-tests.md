@@ -454,7 +454,8 @@ Start the game and load a character:
   scrolls up to the header, and no outline ever spills outside its pane;
 - type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
   **Next**: step 4 selects a macro the search shows;
-- biggest text size: the box and the outline fit and wrap.
+- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
+  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
 
 **W3. An update.** Put your own folder back (`GW2_Chat_Messages.keep` to `GW2_Chat_Messages`;
 no `"welcome_shown"` in it yet). Start the game: no welcome (you have a library), and
