@@ -16,7 +16,7 @@ namespace
     constexpr const char* kSettingKey = "text_size";
 
     NexusLinkData_t*  s_Nexus   = nullptr;
-    TextSize::EFont   s_Choice  = TextSize::EFont::Default;
+    TextSize::EFont   s_Choice  = TextSize::kStart;
     nlohmann::json    s_Settings = nlohmann::json::object(); // the whole file, so other keys survive a save
 
     float s_Scale = 1.0f; // chosen size / default size (what the layout was designed for), this frame
@@ -73,7 +73,7 @@ void UiFont::Init()
 {
     s_Nexus    = static_cast<NexusLinkData_t*>(g_Api->DataLink_Get(DL_NEXUS_LINK));
     s_Settings = Storage::LoadSettings();
-    s_Choice   = TextSize::EFont::Default;
+    s_Choice   = TextSize::kStart; // nothing saved yet: Nexus' font (a saved choice is kept)
     const auto it = s_Settings.find(kSettingKey);
     if (it != s_Settings.end() && it->is_string()) TextSize::FromKey(it->get<std::string>(), s_Choice);
     s_PushStack.clear();

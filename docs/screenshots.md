@@ -28,8 +28,8 @@ The list is kept up to date with every change, in the order described in
 - Use made-up example macros (like the ones suggested below), not private ones.
 - **Advanced options** (options page, General tab) is off on a new install, and most pictures
   are taken that way. A row that needs it ticked says so.
-- Keep the game's default UI size, the Nexus default font, the addon's **Text size** on Default
-  (except for `text-size.png`) and its **Language** on English (except for `library-german.png`),
+- Keep the game's default UI size, the Nexus default font, the addon's **Text size** on Nexus font,
+  the size it starts with (except for `text-size.png`) and its **Language** on English (except for `library-german.png`),
   so the pictures match what most players see.
 - Take a whole group in one sitting: its first line says what to set up.
 - PNG, ideally under 1 MB each.
@@ -64,7 +64,7 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 
 ### 2. The library window
 
-Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. Take `text-size.png` last, then set the text size back to Default.
+Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. Take `text-size.png` last, then set the text size back to Nexus font.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|

@@ -217,7 +217,10 @@ sets how big the text is in all of this addon's windows: the library, the Import
 quick menu, the Settings window and their tooltips. Nexus' own options page isn't changed.
 
 - The sizes are the fonts Nexus provides, shown with their size in pixels, for example
-  "Default (13 px)" and "Nexus large font (24 px)". How many there are depends on Nexus.
+  "Default (15 px)", "Nexus font (20 px)" and "Nexus large font (24 px)". How many there are
+  depends on Nexus.
+- The addon starts with **Nexus font**, the size Nexus' own text uses. Pick **Default** for
+  smaller text, or a bigger one.
 - Open windows grow or shrink to match, and stay on screen.
 - Long text wraps at the edge of the window. Buttons that don't fit move to the next line. If a
   name is too long for the tree, scroll it sideways.
