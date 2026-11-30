@@ -1236,7 +1236,11 @@ W), the Settings window (session Y), and tooltips (hover a macro in the quick me
 - toolbar buttons that don't fit move to a second row;
 - status messages, long hints and the error window's text wrap instead of running off the edge;
 - a macro with 6+ maps in its filter shows the map buttons over several rows;
-- a long macro name deep in the tree can be reached with the tree's sideways scrollbar.
+- a long macro name deep in the tree can be reached with the tree's sideways scrollbar;
+- with **Advanced options** on, select `Two channels` and open its Hotkey and Note sections,
+  then slowly make the library window taller and shorter: when the scrollbar of the macro
+  editor comes or goes, the pane stays still (it jiggled every frame, 2026-11-30), and
+  **Placeholders (?)** stays on one line.
 Report anything that's still cut off, with a screenshot.
 
 **M4. Saved.** Restart the game: the same size is used. `settings.json` in the addon folder has

@@ -2347,8 +2347,14 @@ namespace
         const float help = UiFont::TextWidth(T("Placeholders (?)"));
         const float right = ImGui::GetWindowContentRegionMax().x - help; // window coordinates
         const float after = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + ImGui::GetStyle().ItemSpacing.x;
-        if (right > after) ImGui::SameLine(right);
+        const bool  sameLine = right > after;
+        if (sameLine) ImGui::SameLine(right);
+        // On the same line it ends exactly at the wrap edge, and rounding could wrap its last
+        // ")": one line taller, so the pane's scrollbar came and went every frame (in game,
+        // 2026-11-30). It never wraps there; on its own line it still may.
+        if (sameLine) ImGui::PushTextWrapPos(-1.0f);
         ImGui::TextDisabled(T("Placeholders (?)"));
+        if (sameLine) ImGui::PopTextWrapPos();
         if (ImGui::IsItemHovered())
         {
             ImGui::BeginTooltip();
