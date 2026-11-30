@@ -63,6 +63,27 @@ on 2026-11-30 shows the old look), and the wiki if it describes the window's loo
 
 **Advanced option?** No: looks only, and the welcome is for everyone.
 
+### Right-click the tree's empty space for a menu (added 2026-11-30, owner)
+
+Right-clicking a folder or macro in the library's tree already opens its menu; right-clicking
+the empty space under them (or between them) does nothing. Open a small menu there with:
+**New folder**, **New macro**, **Expand all**, **Collapse all** and **Sort A-Z**, the same
+actions as the toolbar buttons of those names (one shared code path, same texts, so no new
+translations beyond what the toolbar has).
+- **Where new items go:** empty space means "not on a folder", so **New folder** and **New
+  macro** go to the **top level** there, not into the selected folder (say so in the menu, for
+  example "New folder at the top level", if it's unclear in game). Decide when building.
+- **How:** only when the right-click is in the tree pane and on no item (an item keeps its own
+  menu); not on the Trash bin row. Per `CLAUDE.md`, pop-ups open at the main window's ID level,
+  not from inside the tree's child window: note the click in the tree and open the menu after.
+  Changes to the tree go through the `Action` queue, as the toolbar's do.
+- **Also:** works while the search box filters the tree (Expand/Collapse all as the toolbar
+  does then), and the tour is unaffected. A new in-game check (session for the library tree) and
+  the wiki's The-Macro-Library page (right-click menus).
+- **Frame rate:** one hover test per frame on the tree pane.
+
+**Advanced option?** No: everyday library use, nothing to do with what's sent.
+
 ### In-game testing
 
 Work through `docs/in-game-tests.md` (A1 passed, A2 mostly; the rest is still to do). Session B,
