@@ -25,6 +25,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   page still adds them again, and asks first if the folder is there.
 
 ### Fixed
+- **Macro editor:** it no longer jiggles. When a macro's settings were just about the height of
+  the pane (for example with **Advanced options** on), the scrollbar came and went every frame
+  and the text jumped with it.
 - **Welcome on a first run:** it now shows. It's a window of its own in front of the library and
   stays until you answer it. Before, it was a pop-up that another window could close as soon as
   it opened, so a new install got no question about the example macros and no tour offer.
