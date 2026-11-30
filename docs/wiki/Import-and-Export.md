@@ -50,8 +50,7 @@ starts with the item you had selected (or right-clicked) ticked.
 own PC. The [trash bin](The-Macro-Library) isn't exported either: while it holds anything, the
 export message and the Export menu remind you.
 
-<!-- screenshot: export-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Export submenu.*
+![The Export submenu](../images/export-menu.png)
 
 ## Import
 

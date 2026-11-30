@@ -94,8 +94,7 @@ its sub-folders.
 - Exports carry a folder's filter, and an imported folder brings it along (see
   [Import and export](Import-and-Export)).
 
-<!-- screenshot: folder-filters.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: folders with filter tags in the library, one dimmed, with its "Where it's active".*
+![Folders with filter tags in the library, one dimmed, with its "Where it's active"](../images/folder-filters.png)
 
 ## Sharing a hotkey
 

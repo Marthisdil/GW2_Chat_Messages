@@ -23,6 +23,111 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 
 **Advanced option:** no. It's documentation.
 
+### A gear that looks like a gear (added 2026-11-30, owner)
+
+In game the settings gear at the end of the library's toolbar (after **Text size**) isn't
+recognised: it's drawn from shapes (`GearButton` in `src/Ui.cpp`: eight thin teeth and a small
+hole), and at the toolbar's size it looks like a sun, so the welcome's "the gear at the end of
+the library's toolbar" points at something players don't see. Replace the drawing with a gear
+**image** of our own:
+- **The picture:** a new gear PNG made for this (a bold, simple cog: about six wide teeth and a
+  clear centre hole, readable at 16 px), white on transparent so it can be tinted with the text
+  colour (`ImGuiCol_Text`, and the disabled colour when it's dimmed). Draw it at a large size
+  (for example 64 px) so it stays sharp at every text size. Make it with a script, as the Quick
+  Access icon is (`tools/draw_chat_icon.ps1`), and keep the source with it.
+- **Built in:** the GitHub updater ships only the DLL, so the PNG goes into the `.rc` as resource
+  type `PNG` (like `IDB_ICON`), loaded with `Textures_LoadFromResource` in `AddonLoad` and drawn
+  with `Textures_Get` as an image button the height of a frame. Nexus loads textures in the
+  background: until it's there (or if it fails), keep drawing today's gear, so the button is
+  never missing.
+- **Clearer place:** check with it in game whether it still reads as part of the Text size
+  dropdown next to it; if so, a little space before it, or the word **Settings** beside the gear.
+  Reword the welcome's hint if the button changes ("the **Settings** gear at the end of the
+  toolbar").
+- **Tests and pictures:** in-game Y1 (the gear opens the Settings window) and the toolbar
+  screenshots (`docs/screenshots.md`: `settings-window.png`, `welcome.png`, the library ones that
+  show the toolbar) go back to "Needed"; check it at the smallest and biggest text size and with
+  **Advanced options** off and on.
+- **Frame rate:** one texture lookup per frame (no disk: the resource is loaded once).
+
+**Advanced option?** No: it's how everyone reaches the settings.
+
+### The welcome window stands out like the tour's box (added 2026-11-30, owner)
+
+The welcome (`DrawWelcomeWindow` in `src/Ui.cpp`) has Nexus' thin grey border and see-through
+background, so in game it blends into the library behind it, as the tour's box did before #121.
+Give it the same look: a solid background and a coloured border, as thick as the tour's (the
+tour's yellow, `kTourColor`, so the first-run windows match), with the style pushed only around
+its `Begin`. Update in-game W1 and screenshot #44 `welcome.png` (back to "Needed"; the one taken
+on 2026-11-30 shows the old look), and the wiki if it describes the window's look.
+
+**Advanced option?** No: looks only, and the welcome is for everyone.
+
+### Right-click the tree's empty space for a menu (added 2026-11-30, owner)
+
+Right-clicking a folder or macro in the library's tree already opens its menu; right-clicking
+the empty space under them (or between them) does nothing. Open a small menu there with:
+**New folder**, **New macro**, **Expand all**, **Collapse all** and **Sort A-Z**, the same
+actions as the toolbar buttons of those names (one shared code path, same texts, so no new
+translations beyond what the toolbar has).
+- **Where new items go:** empty space means "not on a folder", so **New folder** and **New
+  macro** go to the **top level** there, not into the selected folder (say so in the menu, for
+  example "New folder at the top level", if it's unclear in game). Decide when building.
+- **How:** only when the right-click is in the tree pane and on no item (an item keeps its own
+  menu); not on the Trash bin row. Per `CLAUDE.md`, pop-ups open at the main window's ID level,
+  not from inside the tree's child window: note the click in the tree and open the menu after.
+  Changes to the tree go through the `Action` queue, as the toolbar's do.
+- **Also:** works while the search box filters the tree (Expand/Collapse all as the toolbar
+  does then), and the tour is unaffected. A new in-game check (session for the library tree) and
+  the wiki's The-Macro-Library page (right-click menus).
+- **Frame rate:** one hover test per frame on the tree pane.
+
+**Advanced option?** No: everyday library use, nothing to do with what's sent.
+
+### Move up out of a folder (added 2026-11-30, owner)
+
+Today **Move up** (right-click a folder or macro) only swaps it with the item above it
+(`Tree::Shift`), so at the top of its folder it does nothing. The owner's rule: clicking **Move
+up** again on an item that's already first in its folder moves it out to the **top level** of the
+library (the same level as the Examples folder).
+- **To decide when building:** straight to the top level (as asked), or one folder up at a time
+  (placed just above the folder it came out of, so repeated clicks climb to the top level). Ask
+  the owner; one level at a time is the usual pattern in tree editors and never jumps far.
+  Where it lands at the top level: just above the top-level folder it came from is the closest
+  match to "up".
+- **Move down** at the bottom of its folder: the same rule mirrored (out of the folder, just
+  below it), or leave as it is. Ask the owner.
+- **Rules:** the move goes through `Tree::CanMove` (a name already used at the target level is
+  refused with the usual error, never renamed silently); leaving a folder only makes things
+  shallower, so the 6-level limit can't be broken. Still off while searching or with "Only
+  active here" on, as Move up/down are today. A tree rule change needs a test
+  (`tests/MacroTreeTests.cpp`).
+- **Docs:** the wiki's The-Macro-Library (moving items), an in-game check in the library session.
+
+**Advanced option?** No: everyday library use.
+
+### "Move to..." in the right-click menu (added 2026-11-30, owner)
+
+A **Move to...** item in the right-click menu of a folder or macro opens a window with the
+library's folders as a tree (folders only, no macros) and a **Top level** entry at the top. Pick
+the place and click **Move** (or **Cancel**); the item goes to the end of that folder (or of the
+top level), the folder opens and the item stays selected.
+- **What can't be picked** is shown dimmed with the reason on hover, using `Tree::CanMove`: the
+  item itself and the folders inside it (a folder can't go into itself), a folder whose depth
+  would pass 6 levels, a place where a sibling has the same name, and the folder it's already in.
+- **The window:** its own window (`###chatmsg_moveto`), not a pop-up from inside the tree's child
+  window (`CLAUDE.md`: pop-ups at the main window's ID level), with the folders' open state of its
+  own, a search box for big libraries (`Search.*` rules), and the move applied through the
+  `Action` queue. Works while the library is being searched (it doesn't depend on order), and not
+  for items in the Trash bin (they have **Restore**).
+- **Frame rate:** the folder list is cached on `s_TreeGen` (`docs/performance.md`), not rebuilt
+  every frame.
+- **Docs and tests:** `T("...")` texts translated (de, fr, es), the wiki's The-Macro-Library, an
+  in-game check and a screenshot row (`move-to.png`, next free id) in `docs/screenshots.md`.
+
+**Advanced option?** No: everyday library use, and dragging can already do the same thing (this
+is the easier way for a big library or a long move).
+
 ### In-game testing
 
 Work through `docs/in-game-tests.md` (A1 passed, A2 mostly; the rest is still to do). Session B,
