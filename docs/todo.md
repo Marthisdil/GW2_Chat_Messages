@@ -31,31 +31,6 @@ whether the game takes the addon's keys and text, matters most: everything else 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
 
-### Grab handles and drop markers: the lines and the library tree (moved from section 2, 2026-12-01, owner)
-
-One way of dragging for both lists, built together:
-- **The macro editor's lines** (added 2026-11-26): a grab handle at the end of each line row
-  ("Macro editor layout" in `docs/design.md`) to drag a line to another place, as the Blish HUD
-  module does, next to (or instead of) the up/down arrows. A drag never starts from a click in the
-  message box. Only reorders lines within the macro.
-- **The library tree** (owner, 2026-12-01): the same grab handle on folder and macro rows.
-  Dragging the row itself keeps working as today (onto a folder to put it inside, between rows to
-  place it there), and so do its rules (6 levels, a name taken, no drag while searching or with
-  "Only active here").
-- **Drop markers** for both: a clear line between rows where the item will land, and a highlight
-  on a folder it will go into, the same look in both lists. While dragging, a short hint says
-  what the drop will do ("Into Raids", "Above Stack"), as the drag tooltip does today for errors.
-
-Points to settle: whether the up/down arrows stay (they work with big text sizes and small
-windows, where dragging is fiddly; Move up/down and Move to... stay in the tree's menu either
-way), the handle's look (a few dots or lines, from `Px()`, readable at every text size), and
-where it sits when a row's name is long (the tree scrolls sideways). Each drop still goes
-through the `Action` queue. In-game checks and screenshots for both lists, with Advanced
-options off and on (Raw text has no rows to drag).
-
-**Advanced option?** No (2026-11-26 for lines, 2026-12-01 for the tree): plain editing, nothing
-surprising.
-
 ### Settings: sections and more tabs (added 2026-12-01, owner)
 
 The settings' **General** tab (the Settings window and the addon's page in Nexus > Options, both

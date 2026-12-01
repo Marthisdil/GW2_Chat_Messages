@@ -51,7 +51,7 @@ current build.
 | 6 | X. Frame recorder | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. | Not run yet |
+| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. | Not run yet |
 | 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
 | 11 | P. Search box | 2 | A3, F1. | Not run yet |
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
@@ -61,7 +61,7 @@ current build.
 | 16 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
 | 17 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
 | 18 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. | Not run yet |
+| 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on. | Not run yet |
 | 20 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. | Not run yet |
 | 21 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
 | 22 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
@@ -156,7 +156,8 @@ under their old names, and start again: your own library, no examples added.
 - Rename (right-click > Rename), Move up / Move down, **Sort contents A-Z**, Expand all / Collapse
   all: each does what it says.
 - Drag a macro into another folder, and drag a folder into a folder: both move. Dragging a folder
-  into its own sub-folder, or so that it would end up more than 6 deep, is refused.
+  into its own sub-folder, or so that it would end up more than 6 deep, is refused. (Dragging by
+  the grab handle: U7.)
 - Delete a folder with macros in it: with the trash bin on (the default) it goes straight to
   the **Trash bin** at the bottom of the tree (session O tests the bin). *Re-check the old
   pop-up:* untick the trash bin in the addon's Nexus options, delete another folder with macros
@@ -489,7 +490,7 @@ steps; none points at the Advanced section; step 8 names the box.
 
 ### V. The macro editor layout
 
-The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4, V6 and V7 with
+The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V8 with
 **Advanced options** off, then V5 with it on.
 
 **V1. The header.** Select `Two`:
@@ -509,7 +510,8 @@ The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V
 
 **V2. Line rows.** On `Two`:
 - under **Lines (2)** (with **Placeholders (?)** on the right; hover it: the list), each line is
-  one row: its number, the channel, the message, the count, up/down arrows and **X**;
+  one row: a grab handle (dots), its number, the channel, the message, the count, up/down arrows
+  and **X** (handle new 2026-12-01: V8);
 - hover the arrows and **X**: they say what they do; move line 2 up and back; **X** removes a
   line (add it back);
 - change a line to **Whisper**: a **Recipient** box appears in the row; to **Squad**: a
@@ -566,6 +568,20 @@ options** off:
   them from the trash bin;
 - at the biggest text size, make the library narrow: a group that doesn't fit moves to the next
   row, with no gap in front of it.
+
+**V8. Dragging lines.** *(new, 2026-12-01)* On a macro with 3 lines (Advanced options off):
+- each row starts with a dotted handle; hover it: it lights up and says "Drag to move this line";
+- drag line 1 by its handle over line 3: a line shows between the rows where it will go, and the
+  tooltip shows "Line 1:", the line with its channel, and "Below line 3" (or "Above line 3" over
+  its top half). Drop it: it's now the last line, nothing else changed. Drag it back to the top;
+- over the line itself, or just under it, no marker shows and dropping changes nothing;
+- dragging from the message box selects text and never moves a line; the arrows still work;
+- a macro with one line: its handle is faded and doesn't drag;
+- drop a line on the library tree or outside the editor: nothing changes;
+- at the biggest text size and in a narrow window: the handle sits before the number, nothing
+  overlaps, and dragging still works;
+- with **Advanced options** on and **Raw text** chosen: no rows, no handles; back on **Lines**:
+  the handles are back.
 
 **V5. Advanced on.** Tick **Advanced options**:
 - an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
@@ -1157,6 +1173,23 @@ opens, and `S1` is selected. Again with a double-click on a folder: it moves at 
 - with a search typed in the library, **Move to...** still works;
 - at the biggest text size: the window and its rows fit; with Advanced options on: the same.
 
+**U7. Grab handles in the tree.** *(new, 2026-12-01)* In the `Test` folder:
+- every row has a dotted handle at the tree's left edge, in one column whatever the depth;
+  hover it: it lights up and says "Drag to move it"; clicking it selects the row;
+- drag a macro by its handle over a folder's middle: the folder is framed and lightly filled,
+  and the tooltip says "Into <folder>"; over the top or bottom of a row: a line between the rows
+  and "Above <name>" / "Below <name>". Drop: it moves there. Dragging by the name still works
+  the same way;
+- drag a folder by its handle into its own sub-folder: no marker, the tooltip says why in red,
+  and dropping does nothing;
+- drag onto the empty space under the tree: a line under the last row, "At the end of the top
+  level"; onto the **Trash bin** (bin on): it's framed, "Into the trash bin", and the item goes
+  to the bin (restore it);
+- type a search, or tick **Only active...**: the handles are faded, don't drag, and hovering one
+  says to clear the search or untick the box;
+- with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
+  and stay lined up; at the biggest text size the handles grow with the text.
+
 **U3. The map list after a game update** (only on a patch day, or skip). Before the update, note
 the map list's time on the options page. After the game updates and you're in a map for a
 minute or two: the Nexus log (Advanced options on: **Nexus > Log**, filter "Chat Messages") says
@@ -1408,7 +1441,7 @@ E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):
 L1  L2  L3
 W1  W2  W3  W4  W5
-V1  V2  V3  V4  V6  V7  V5
+V1  V2  V3  V4  V6  V7  V8  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
 P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P9
 T1  T2  T3  T4  T5  T6
@@ -1418,7 +1451,7 @@ Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
-U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
+U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
 N1 (pasted text):  N2  N3  N4 (browser opened the form?):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4

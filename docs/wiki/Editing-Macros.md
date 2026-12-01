@@ -59,9 +59,11 @@ There are two ways to edit lines. Switching between them loses nothing.
 
 ### The "Lines" tab
 
-Each line is one row: its number, a channel dropdown, the message box, its
+Each line is one row: a grab handle, its number, a channel dropdown, the message box, its
 [character count](#the-199-character-limit), arrows to move it up or down, and **X** to remove
-it. A whisper line has its **Recipient** box in the row, and a squad line its **Broadcast** box.
+it. Drag a line by its handle (the dots at the start of the row) to move it: a line shows where
+it will go, and the tooltip says "Above line 2" or "Below line 3". The arrows do the same one
+step at a time. A whisper line has its **Recipient** box in the row, and a squad line its **Broadcast** box.
 In a narrow window the message box gets a row of its own. **Add line** adds one at the end, on
 the same channel as the last line.
 

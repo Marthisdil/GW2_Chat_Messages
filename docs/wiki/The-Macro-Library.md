@@ -182,13 +182,23 @@ The trash bin is never exported, and isn't imported from someone else's `macros.
 
 ## Drag and drop
 
-Drag an item to move it:
+Every row has a small dotted **grab handle** at the left edge of the tree. Drag an item by its
+handle, or by its name, to move it:
 
 - Drop it on the **middle of a folder** to put it inside that folder.
 - Drop it **above or below an item** to place it next to that item.
 
-A move is refused if it would put a folder deeper than level 6, or if the target already has an
-item with the same name. The window tells you why.
+While you drag, a line shows where the item will land, or a frame shows the folder it will go
+into, and the tooltip says what the drop will do ("Into Raids", "Above Stack", "At the end of the
+top level"). A move is refused if it would put a folder deeper than level 6, or if the target
+already has an item with the same name: the tooltip tells you why. Drop an item on the **Trash
+bin** to delete it (with the bin on).
+
+Dragging is off while you [search](#search) or have **Only active...** ticked: the handles are
+faded, and hovering one says what to clear.
+
+<!-- screenshot: tree-grab-handles.png (docs/screenshots.md) -->
+*Screenshot to come: dragging a macro by its handle, with the drop line and the tooltip.*
 
 ## Toolbar
 
