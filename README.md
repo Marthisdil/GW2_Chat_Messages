@@ -162,8 +162,8 @@ and Spanish clients, the chat channels' colours, and the length limit on names. 
 copied: the module is written in C# for Blish HUD, and this addon was written from scratch in C++
 for Nexus. Thank you for the module and the ideas.
 
-Thank you to Delta and the RaidCore team for the excellent
-[Nexus](https://raidcore.gg/gw2/nexus), the addon loader this addon runs in, and its API
+Thank you to Delta and the RaidCore team for [Nexus](https://raidcore.gg/gw2/nexus), the addon
+loader this addon runs in, and for the excellent Nexus API documentation
 ([Nexus on GitHub](https://github.com/RaidcoreGG/Nexus)).
 
 ## AI Disclosure

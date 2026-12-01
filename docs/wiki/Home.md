@@ -50,6 +50,6 @@ The addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-mac
 (the chat commands in each game language, the channel colours, the name length limit). No code
 was copied; this addon was written from scratch in C++ for Nexus.
 
-Thank you to Delta and the RaidCore team for the excellent
-[Nexus](https://raidcore.gg/gw2/nexus), the addon loader this addon runs in, and its API
+Thank you to Delta and the RaidCore team for [Nexus](https://raidcore.gg/gw2/nexus), the addon
+loader this addon runs in, and for the excellent Nexus API documentation
 ([Nexus on GitHub](https://github.com/RaidcoreGG/Nexus)).
