@@ -235,7 +235,8 @@ namespace
         ImDrawList* dl = ImGui::GetWindowDrawList();
         for (int c = 1; c <= 2; c++)
             for (int rr = 0; rr < 3; rr++)
-                dl->AddCircleFilled(ImVec2(pos.x + dx * c, y0 + dy * rr), r, ImGui::GetColorU32(col), 6);
+                dl->AddCircleFilled(ImVec2(pos.x + dx * static_cast<float>(c), y0 + dy * static_cast<float>(rr)), r,
+                                    ImGui::GetColorU32(col), 6);
         if (hot) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
         return clicked;
     }
@@ -2816,7 +2817,7 @@ namespace
                 peek && peek->IsDataType(kLinePayload) && peek->DataSize == sizeof(LineDrag) &&
                 ImGui::BeginDragDropTargetCustom(ImRect(left, rowTop, right, rowBottom), ImGui::GetID("##linedrop")))
             {
-                LineDrag d;
+                LineDrag d{};
                 std::memcpy(&d, peek->Data, sizeof(d));
                 const bool above = ImGui::GetMousePos().y < (rowTop + rowBottom) * 0.5f;
                 const int  to    = above ? i : i + 1;
