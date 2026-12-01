@@ -368,17 +368,22 @@ namespace
         }
     }
 
+    // A node's game modes as a list ("WvW", "PvE, PvP"), or "" when it allows all of them.
+    std::string ModesText(const Node& aNode)
+    {
+        std::string modes;
+        const uint8_t m = aNode.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aNode.GameModes;
+        if (m == GM_All) return modes;
+        const uint8_t bits[] = {GM_PvE, GM_WvW, GM_PvP};
+        for (uint8_t b : bits)
+            if (m & b) modes += (modes.empty() ? "" : ", ") + std::string(ModeName(b));
+        return modes;
+    }
+
     // "Everywhere", "WvW", "PvE, PvP", "PvE on 2 maps"...
     std::string FilterSummary(const Node& aMacro)
     {
-        std::string modes;
-        const uint8_t m = aMacro.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aMacro.GameModes;
-        if (m != GM_All)
-        {
-            const uint8_t bits[] = {GM_PvE, GM_WvW, GM_PvP};
-            for (uint8_t b : bits)
-                if (m & b) modes += (modes.empty() ? "" : ", ") + std::string(ModeName(b));
-        }
+        const std::string modes = ModesText(aMacro);
         if (aMacro.MapIds.empty()) return modes.empty() ? std::string(T("Everywhere")) : modes;
         const std::string maps = aMacro.MapIds.size() == 1 ? std::string(T("1 map")) : Fmt(T("%zu maps"), aMacro.MapIds.size());
         return modes.empty() ? Fmt(T("On %s"), maps.c_str()) : Fmt(T("%s on %s"), modes.c_str(), maps.c_str());
@@ -388,14 +393,7 @@ namespace
     // "Active on 2 maps.", "Active in PvE, PvP on 1 map."
     std::string ActiveSentence(const Node& aNode)
     {
-        std::string modes;
-        const uint8_t m = aNode.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aNode.GameModes;
-        if (m != GM_All)
-        {
-            const uint8_t bits[] = {GM_PvE, GM_WvW, GM_PvP};
-            for (uint8_t b : bits)
-                if (m & b) modes += (modes.empty() ? "" : ", ") + std::string(ModeName(b));
-        }
+        const std::string modes = ModesText(aNode);
         if (aNode.MapIds.empty()) return modes.empty() ? std::string(T("Active everywhere.")) : Fmt(T("Active in %s."), modes.c_str());
         const std::string maps = aNode.MapIds.size() == 1 ? std::string(T("1 map")) : Fmt(T("%zu maps"), aNode.MapIds.size());
         return modes.empty() ? Fmt(T("Active on %s."), maps.c_str()) : Fmt(T("Active in %s on %s."), modes.c_str(), maps.c_str());
@@ -405,14 +403,7 @@ namespace
     std::string FolderTag(const Node& aFolder)
     {
         if (!aFolder.IsFolder() || !HasFilter(aFolder)) return std::string();
-        std::string tag;
-        const uint8_t m = aFolder.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aFolder.GameModes;
-        if (m != GM_All)
-        {
-            const uint8_t bits[] = {GM_PvE, GM_WvW, GM_PvP};
-            for (uint8_t b : bits)
-                if (m & b) tag += (tag.empty() ? "" : ", ") + std::string(ModeName(b));
-        }
+        std::string tag = ModesText(aFolder);
         if (!aFolder.MapIds.empty())
             tag += (tag.empty() ? "" : ", ") + (aFolder.MapIds.size() == 1 ? std::string(T("1 map"))
                                                                           : Fmt(T("%zu maps"), aFolder.MapIds.size()));
@@ -1374,25 +1365,28 @@ namespace
         return sel->IsFolder() ? *sel : *sel->Parent;
     }
 
-    std::string PathOf(const Node& aNode)
+    // The folders a node is in, top first, joined by " > " ("Examples > Basics"), or "" at the top level.
+    std::string FoldersAbove(const Node& aNode)
     {
         std::vector<const Node*> chain;
         for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent) chain.push_back(n);
-        std::string path = T("Top level");
-        for (auto it = chain.rbegin(); it != chain.rend(); ++it) path += " > " + (*it)->Name;
+        std::string path;
+        for (auto it = chain.rbegin(); it != chain.rend(); ++it) path += (path.empty() ? "" : " > ") + (*it)->Name;
         return path;
+    }
+
+    std::string PathOf(const Node& aNode)
+    {
+        const std::string folders = FoldersAbove(aNode);
+        return folders.empty() ? std::string(T("Top level")) : std::string(T("Top level")) + " > " + folders;
     }
 
     // Where a node is, as a sentence for the editor's header: "At the top level." or
     // "In Examples > Basics."
     std::string HeaderWhere(const Node& aNode)
     {
-        std::vector<const Node*> chain;
-        for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent) chain.push_back(n);
-        if (chain.empty()) return T("At the top level.");
-        std::string path;
-        for (auto it = chain.rbegin(); it != chain.rend(); ++it) path += (path.empty() ? "" : " > ") + (*it)->Name;
-        return Fmt(T("In %s."), path.c_str());
+        const std::string folders = FoldersAbove(aNode);
+        return folders.empty() ? std::string(T("At the top level.")) : Fmt(T("In %s."), folders.c_str());
     }
 
     // --- Export -----------------------------------------------------------------------------------
@@ -1810,11 +1804,17 @@ namespace
             ImGui::PopStyleColor();
             if (IsBlocked(aNode)) // why it's dimmed, in grey after the name (only blocked rows measure text)
             {
+                // Drawn, not an item, so the row stays the last item for the click, drag and menu below.
                 const ImVec2 min = ImGui::GetItemRectMin();
+                const ImVec2 max = ImGui::GetItemRectMax();
+                const char* note = T("(advanced option)");
                 const float x = min.x + ImGui::GetTreeNodeToLabelSpacing() + ImGui::CalcTextSize(label.Text.c_str()).x +
                                 ImGui::GetStyle().ItemSpacing.x;
-                ImGui::GetWindowDrawList()->AddText(ImVec2(x, min.y + ImGui::GetStyle().FramePadding.y),
-                                                    ImGui::GetColorU32(ImGuiCol_TextDisabled), T("(advanced option)"));
+                const ImVec2 size = ImGui::CalcTextSize(note);
+                ImGui::GetWindowDrawList()->AddText(ImVec2(x, (min.y + max.y - size.y) * 0.5f),
+                                                    ImGui::GetColorU32(ImGuiCol_TextDisabled), note);
+                ImGuiWindow* tree = ImGui::GetCurrentWindow(); // the sideways scrollbar reaches it
+                tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, x + size.x);
             }
         }
         HighlightSearch(aNode, label);
@@ -1823,7 +1823,8 @@ namespace
 
         // A macro's lines on hover (after a short wait), so its channels aren't shown by colour
         // alone. Only the hovered row builds it; not while dragging.
-        if (aNode.IsMacro() && !ImGui::GetDragDropPayload() && ImGui::IsItemHovered() && GImGui->HoveredIdTimer > 0.4f)
+        if (aNode.IsMacro() && !ImGui::GetDragDropPayload() && !ImGui::IsMouseDragging(ImGuiMouseButton_Left) &&
+            ImGui::IsItemHovered() && GImGui->HoveredIdTimer > 0.4f)
         {
             if (IsBlocked(aNode))
                 ImGui::SetTooltip("%s", T("Linked to a text file, an advanced option that's off:\n"
@@ -3313,7 +3314,8 @@ namespace
     bool s_QuickMenuOpenRequest  = false;
     bool s_QuickMenuCloseRequest = false;
 
-    // Whether a folder has any macro active here, at any depth (folders without one aren't listed).
+    // A macro's hover preview: its note (grey), then up to kPreviewLines lines with their channels.
+    // aInactive adds the line saying it isn't set for this map (the quick menu; clicking sends it).
     void MacroPreviewTooltip(const Node& aMacro, bool aInactive)
     {
         ImGui::BeginTooltip();
