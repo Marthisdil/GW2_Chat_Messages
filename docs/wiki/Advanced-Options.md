@@ -18,7 +18,8 @@ Messages page, **General** tab). The **[?]** next to it opens this page.
 A macro linked to a text file can't be sent at all while the box is off:
 - its hotkey does nothing (a Nexus alert says why), it's faded and can't be clicked in the quick
   menu, and **Send now** explains instead of sending;
-- it's dimmed in the library, and its editor says why it can't be sent;
+- it's dimmed in the library and the quick menu, with "(advanced option)" in grey after its
+  name, and its editor says why it can't be sent;
 - it keeps all its settings. Its hotkey is kept too, and still counts as in use: if another macro
   active in the same place has the same key, the key sends nothing there (as the editor warns).
 

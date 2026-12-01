@@ -9,13 +9,20 @@ Exports go to `<GW2>\addons\GW2_Chat_Messages\exports\`. The addon creates this 
 `imports\`) when it loads, so you never have to make it. An existing file is never overwritten: a
 second export of the same name is saved as `Name (2).json`.
 
-- **Exports folder** (in the library's toolbar) opens the exports folder in Windows Explorer.
+The library's toolbar has an **Import and export** menu with **Import...**, **Export all**,
+**Export some...** and **Exports folder**.
+
+<!-- screenshot: import-export-menu.png (docs/screenshots.md) -->
+*Screenshot to come: the toolbar's Import and export menu.*
+
+- **Exports folder** (in the toolbar's **Import and export** menu) opens the exports folder in
+  Windows Explorer.
 - After an export, the message under the toolbar ("Exported to ...") has an **Open exports
   folder** button.
 
-- **Export all** (in the library's toolbar) saves your whole library as
+- **Export all** (in the **Import and export** menu) saves your whole library as
   `Chat Messages library.json`.
-- **Export some...** (in the library's toolbar) opens the **Export** window, to pick several
+- **Export some...** (in the **Import and export** menu) opens the **Export** window, to pick several
   folders and macros for one file. See [Export a selection](#export-a-selection) below.
 - **Right-click a folder or macro > Export** for just that item:
   - **Save as a .json file**: the folder with everything inside it, or the macro, with its lines,
@@ -54,7 +61,7 @@ export message and the Export menu remind you.
 
 ## Import
 
-Click **Import...** in the toolbar, or right-click a folder and choose **Import into this
+Click **Import and export** > **Import...** in the toolbar, or right-click a folder and choose **Import into this
 folder...**. The Import window has three steps.
 
 ### 1. Choose what to import

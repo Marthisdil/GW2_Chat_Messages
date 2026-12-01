@@ -51,7 +51,7 @@ current build.
 | 6 | X. Frame recorder | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6 (new): nothing more. | Not run yet |
+| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. | Not run yet |
 | 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
 | 11 | P. Search box | 2 | A3, F1. | Not run yet |
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
@@ -489,16 +489,18 @@ steps; none points at the Advanced section; step 8 names the box.
 
 ### V. The macro editor layout
 
-The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 with
+The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4, V6 and V7 with
 **Advanced options** off, then V5 with it on.
 
 **V1. The header.** Select `Two`:
-- the name is at the top, with **Send now**, **Preview** and **...** on its row; under it in grey
-  "Top level > ... · Everywhere" (the folder path, the hotkey if it has one, where it's active);
+- the name is at the top, with **Send now**, **Preview** and **...** on its row; under it in grey,
+  as sentences with no dots (changed 2026-11-30): "At the top level." or "In Test." (the
+  folders), "Hotkey Ctrl+F1." if it has one, and "Active everywhere." (or "Active in WvW.",
+  "Active on 2 maps."...);
 - **...** opens a small menu: **Rename** and **Delete** open their usual pop-ups, **Duplicate**
   makes `Two (2)`; delete the copy;
 - **Send now** sends both lines; **Preview** shows the preview under the header; sending shows
-  "Sending line 1 of 2..." under the header;
+  "Sending line 1 of 2..." under the header, in normal text, not yellow (changed 2026-11-30);
 - select a folder: the same header with only **...** (Rename, Delete), the grey path and where
   it's active, then the folder level, what it contains, **Favourite**, **Where it's active** and
   the New folder/macro buttons;
@@ -544,6 +546,26 @@ is cut off.
 - **Send now** the split macro in game: every line arrives, in order, as written;
 - add lines until **Add line** is gone, then make one too long: "To split it, make room..."
   shows instead of the button; delete the macro.
+
+**V7. Toolbar, hover preview and empty texts.** *(new, 2026-11-30)* Still with **Advanced
+options** off:
+- the toolbar is in groups with a wider gap between them: **New folder**, **New macro** | **Expand
+  all**, **Collapse all**, **Sort A-Z** | **Import and export** | the gear. There's no **Text
+  size** dropdown in it any more (it's in the gear's General tab);
+- **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
+  **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
+  (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
+  opens the Export window, Exports folder opens Explorer). Escape or a click elsewhere closes it;
+- hover a macro in the tree: after a moment its lines show, each with its channel (and its note
+  in grey above them, if it has one), as in the quick menu. Not while dragging it;
+- click the empty space under the tree: nothing is selected, and the details pane says "Select a
+  folder or macro, or make one with New macro.";
+- delete every top-level item (to the trash bin): the tree says "No macros yet. Click New macro,
+  or add the example macros in Settings.", and the quick menu (right-click the chat bubble) says
+  "No macros yet: open the library to make one." with **Open macro library** under it. Restore
+  them from the trash bin;
+- at the biggest text size, make the library narrow: a group that doesn't fit moves to the next
+  row, with no gap in front of it.
 
 **V5. Advanced on.** Tick **Advanced options**:
 - an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
@@ -934,12 +956,12 @@ the number after `"format":` to `"x"` (with the quotes) and save. Start the game
 
 **J1. Export.** Right-click `Say` > Export > **Save as a .json file**, twice: `exports\Say.json`
 and `exports\Say (2).json` appear and the status names the file, with an **Open exports folder**
-button under it that opens the folder (it goes away with the message). The toolbar's **Exports
-folder** opens it too. **Save as a .txt file** and
+button under it that opens the folder (it goes away with the message). The toolbar's **Import
+and export** > **Exports folder** opens it too. **Save as a .txt file** and
 **Copy the lines as text** give the raw lines, one per row (paste into Notepad to check).
 
 **J2. Import with conflicts.** *(advanced option: Keep hotkeys)* Right-click the `Test` folder > Export > **Copy to the clipboard**.
-Then toolbar **Import...** > **Paste from clipboard**, with `Test`'s parent as the target. The
+Then the toolbar's **Import and export** > **Import...** > **Paste from clipboard**, with `Test`'s parent as the target. The
 preview shows `Test` as "goes into the existing folder" and the macros as conflicts. **Keep
 hotkeys** is unticked and the preview shows no hotkeys. Tick it: each macro with a hotkey shows it
 after its name (`Name  [Ctrl+F1]`). Click **Paste from clipboard** again: **Keep hotkeys** is
@@ -1037,8 +1059,8 @@ from clipboard** with `Test`'s parent as the target, and set macros to **Replace
   (it keeps it if imported). Close the window without importing. Delete `Old`, `Key` and `Plain`
   if they're still there.
 
-**J11. Export a selection.** Select the `Test` folder and click **Export some...** in the
-toolbar: the **Export** window opens with `Test` and everything in it ticked, and the count says
+**J11. Export a selection.** Select the `Test` folder and pick **Import and export** > **Export
+some...** in the toolbar: the **Export** window opens with `Test` and everything in it ticked, and the count says
 how many. Untick one macro inside `Test`: `Test` shows **[some]**. Tick `Say` (outside `Test`) and
 a macro inside a sub-folder somewhere else: its folders tick too. Type `My pick` as the file
 name and **Save as a .json file**: the window and the library say `Exported to ...My pick.json`;
@@ -1222,7 +1244,8 @@ The checkbox at the bottom of the options page's **General** tab. Have K's `test
 same one. Untick **Advanced options**:
 - the options page shows two yellow lines: 1 macro linked to a text file, 1 macro with a cooldown;
 - no macro's editor has the **Advanced** section any more (no text file link, cooldown or Raw text);
-- `Two` is dimmed in the library; its editor shows the yellow note that it's linked to a text
+- `Two` is dimmed in the library, with "(advanced option)" in grey after its name (new,
+  2026-11-30); hovering it says why it can't be sent; its editor shows the yellow note that it's linked to a text
   file and can't be sent, and **Send now** is faded. Click it: the error window explains, nothing
   is sent;
 - `Two`'s **Hotkey and favourite** header still shows Ctrl+F7, and `Emote`'s says "(the hotkey is
@@ -1231,7 +1254,7 @@ same one. Untick **Advanced options**:
   macros (`Two` still counts, as the warning says). Clear `Emote`'s hotkey and press Ctrl+F7
   again: nothing is sent, and a Nexus alert says `Two` is linked to a text file. Press it a few
   more times quickly: no new alert for 5 seconds;
-- in the quick menu `Two` is faded and can't be clicked; hovering it says why. Search for `Two`
+- in the quick menu `Two` is faded, reads `Two (advanced option)` and can't be clicked; hovering it says why. Search for `Two`
   in the quick menu and press Enter: nothing is sent, and the menu stays open;
 - edit `test.txt` in Notepad and save: `Two` doesn't change. Edit `Two` in the addon: the file
   doesn't change.
@@ -1275,7 +1298,8 @@ Text size and the languages. Rare cases inside other sessions (U3 on a patch day
 
 **M1. The choices.** On a first run (no `"text_size"` in `settings.json`; rename the addon folder
 as in W1, or delete that line with the game closed), the library starts with **Nexus font** shown
-in the **Text size** dropdown at the end of the library's toolbar, the same size as Nexus' own
+in the **Text size** dropdown (the gear at the end of the library's toolbar > General tab; it
+left the toolbar on 2026-11-30), the same size as Nexus' own
 text (about 20 px), not **Default** (new, 2026-11-29). On a small screen (or a small game
 window), the library, Settings and Import windows open no bigger than the screen, with their
 bottom edge and resize corner on screen. Open the dropdown. Note
@@ -1290,7 +1314,7 @@ quick menu pop-up, the Quick Access right-click menu, the welcome window and Wha
 W), the Settings window (session Y), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
 
 **M3. Nothing cut off.** At the biggest size, make the library window narrow:
-- toolbar buttons that don't fit move to a second row;
+- toolbar buttons that don't fit move to a second row (fewer now: four groups, 2026-11-30);
 - status messages, long hints and the error window's text wrap instead of running off the edge;
 - a macro with 6+ maps in its filter shows the map buttons over several rows;
 - a long macro name deep in the tree can be reached with the tree's sideways scrollbar;
@@ -1384,7 +1408,7 @@ E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):
 L1  L2  L3
 W1  W2  W3  W4  W5
-V1  V2  V3  V4  V6  V5
+V1  V2  V3  V4  V6  V7  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
 P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P9
 T1  T2  T3  T4  T5  T6

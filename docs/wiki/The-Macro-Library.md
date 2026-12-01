@@ -192,11 +192,18 @@ item with the same name. The window tells you why.
 
 ## Toolbar
 
-- **Expand all** / **Collapse all**
-- **Sort A-Z**: sorts every folder, folders first and then macros, each alphabetically.
-- **Import...**, **Export all** and **Export some...** (see [Import and export](Import-and-Export)).
-- **Text size**: see below.
+The buttons are in groups:
+
+- **New folder** / **New macro**: they go into the selected folder (the line under the toolbar
+  says which).
+- **Expand all** / **Collapse all**, and **Sort A-Z**: sorts every folder, folders first and then
+  macros, each alphabetically.
+- **Import and export**: a menu with **Import...**, **Export all**, **Export some...** and
+  **Exports folder** (see [Import and export](Import-and-Export)).
 - **The gear** (last): opens and closes the [Settings window](#settings).
+
+With nothing in the library yet, the tree says so and points to **New macro**, and to the
+example macros in the settings (**Add the example macros**, General tab).
 
 ## Settings
 
@@ -217,7 +224,7 @@ The window remembers where you put it and how big it was.
 
 ## Text size
 
-The **Text size** dropdown (in the toolbar, and in the settings' General tab)
+The **Text size** dropdown (in the settings' General tab: the gear at the end of the toolbar)
 sets how big the text is in all of this addon's windows: the library, the Import window, the
 quick menu, the Settings window and their tooltips. Nexus' own options page isn't changed.
 
@@ -231,11 +238,19 @@ quick menu, the Settings window and their tooltips. Nexus' own options page isn'
   name is too long for the tree, scroll it sideways.
 - Your choice is saved in `settings.json` and used again next time.
 
-![The library at a large text size, with the Text size dropdown open](../images/text-size.png)
+![The library at a large text size, with the Text size dropdown open in the settings](../images/text-size.png)
 
 ## Dimmed macros
 
 Macros that aren't active where you are right now (see [Filters](Filters)) are shown dimmed.
-They still work with **Send now**. A folder whose own filter (or a folder above it) is off here
+They still work with **Send now**. A macro that's dimmed with "(advanced option)" in grey after
+its name is linked to a text file while [Advanced options](Advanced-Options) are off: it can't be
+sent anywhere until you turn them on.
+
+Hover over a macro for a moment to see its lines, each with its channel (and its note, in grey,
+above them), the same preview as in the [quick menu](Sending-Macros#quick-menu).
+
+<!-- screenshot: tree-preview.png (docs/screenshots.md) -->
+*Screenshot to come: a macro's lines shown on hover in the library.* A folder whose own filter (or a folder above it) is off here
 is dimmed too, with everything inside it. A folder with a filter shows it after its name, like
 `Roaming  [WvW, 2 maps]`.

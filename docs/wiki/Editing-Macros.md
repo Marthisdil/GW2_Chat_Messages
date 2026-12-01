@@ -13,8 +13,9 @@ From top to bottom:
 
 - **The header:** the macro's name, with **Send now**, **Preview** (see
   [Sending macros](Sending-Macros)) and **...** on the same row. **...** has **Rename**,
-  **Duplicate** and **Delete**. Under the name, in grey: the folder it's in, its hotkey and where
-  it's active.
+  **Duplicate** and **Delete**. Under the name, in grey, in a few words: the folder it's in, its
+  hotkey and where it's active, for example "In Examples > Basics. Hotkey Ctrl+F1. Active
+  everywhere."
 - **Lines (n):** one row per line (see [Lines](#lines)), and **Add line** under them.
 - Three sections that fold open and closed, each showing a summary when closed:
   **Where it's active** (see [Filters](Filters)), **Hotkey and favourite**, and **Note**. A

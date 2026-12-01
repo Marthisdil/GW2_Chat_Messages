@@ -365,6 +365,44 @@ Defaults (owner, 2026-11-26):
 - When built: new screenshots of the pane with the box off, and with it on where it differs;
   the in-game checks for the screens it changes.
 
+## Library look (UI review, built 2026-11-30)
+
+From the frontend-design skill's review of the UI (owner, 2026-11-29: build them all; todo
+section 2 until 2026-11-30). Looks and wording only: nothing behind Advanced options, and each
+works with the box off and on.
+
+- **Kept as they are, on purpose:** Nexus' ImGui theme (every addon shares it, so a palette of
+  our own would look foreign; Pie UI's theme is an opt-in idea in `docs/todo.md`), Nexus' fonts
+  (until a font of our own, `docs/todo.md` section 4), and no animation (it would cost frames).
+  The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 3).
+- **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
+  than the item spacing, none at the start of a wrapped row): **New folder**, **New macro** |
+  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | the gear. **Import and
+  export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
+  **Export all**, **Export some...**, **Exports folder**, each with its old tooltip. The **Text
+  size** dropdown left the toolbar (it's in Settings > General). The tour's toolbar step says
+  "Import and export shares macros with other players."
+- **Blocked macros** (linked to a file while Advanced options are off) stay dimmed like inactive
+  ones, and say why: "(advanced option)" in `ImGuiCol_TextDisabled` after the row's label in the
+  tree (drawn on the window's draw list, measured only for blocked rows), and
+  `"%s (advanced option)"` as the quick menu entry's label (built only for blocked entries).
+  Not part of the cached row label, so it needs no cache rule for the checkbox.
+- **Hover preview in the tree:** a macro row shows `MacroPreviewTooltip` (note, then up to 8
+  lines with their channels) after 0.4 s of hovering (`HoveredIdTimer`), not while dragging; a
+  blocked macro shows why instead, as in the quick menu. No "not set for this map" line: the
+  tree's dimming says so, and clicking a row selects it instead of sending. Only the hovered row
+  builds a tooltip.
+- **Send progress** ("Preparing...", "Sending line %zu of %zu...") is in the normal text colour;
+  `kWarnColor` is for warnings only.
+- **Empty states:** library "No macros yet. Click New macro, or add the example macros in
+  Settings."; quick menu "No macros yet: open the library to make one." (its **Open macro
+  library** item is right under it); details pane "Select a folder or macro, or make one with New
+  macro.".
+- **Header line** (grey, under the name): whole sentences, no middle dots. `HeaderWhere`: "At the
+  top level." or "In %s." (the folders, joined by " > "); "Hotkey %s." for a macro with a hotkey;
+  `ActiveSentence`: "Active everywhere.", "Active in %s." (modes), "Active on %s." (maps), "Active
+  in %s on %s.". Each is a `T()` sentence; they're joined with a space.
+
 ## Starter library
 
 Built 2026-11-23 (todo section 2). On the **first run** (no `macros.json` yet) an **Examples**
@@ -565,7 +603,8 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
 *(Built 2026-11-21; `src/TextSize.*` (rules, unit tested in `tests/TextSizeTests.cpp`) and
 `src/UiFont.*` (ImGui side).)*
 
-- A **Text size** dropdown in the library toolbar and on the addon's Nexus options page lists the
+- A **Text size** dropdown in the settings' General tab (the Settings window and the addon's
+  Nexus options page; it left the library toolbar on 2026-11-30) lists the
   fonts Nexus gives addons: the default ImGui font as Nexus set it up, and NexusLink's `Font`,
   `FontUI` and `FontBig`. Each entry shows its size in pixels, smallest first; one font offered
   under two names is listed once. The choice is saved as `text_size` in `settings.json`.
@@ -916,7 +955,8 @@ import, each time a source is loaded (changed 2026-11-22, security review: a sha
 hotkey would send its macro on an ordinary key press). While it's ticked, the preview shows
 each macro's hotkey as `Name  [key]`. Link files are never exported or imported. A Replace
 keeps the existing item's id and place. Since 2026-11-23 the addon creates `imports\` and
-`exports\` when it loads (`Ui::Init`), the toolbar has **Exports folder**, and the "Exported to
+`exports\` when it loads (`Ui::Init`), the toolbar has **Exports folder** (in its **Import and
+export** menu since 2026-11-30), and the "Exported to
 ..." message has **Open exports folder**; the Import window already had **Open imports
 folder**.)*
 
@@ -924,7 +964,8 @@ folder**.)*
   `ChatMessages.export.json` (`{ "format": 1, "saved_by": ..., "kind": "export", "root": Node }`;
   see "Saved files"). A single macro can also be
   exported as raw `.txt`.
-  - **A selection** (built 2026-11-24 from the todo list): **Export some...** in the toolbar, or
+  - **A selection** (built 2026-11-24 from the todo list): **Export some...** in the toolbar's
+    **Import and export** menu, or
     right-click > Export > **Choose more to export...**, opens the **Export** window (it starts
     with the selected or right-clicked item ticked). It shows the library as a tree with a tick
     box per folder and macro, **Select all** / **Deselect all**, "N folder(s) and M macro(s)

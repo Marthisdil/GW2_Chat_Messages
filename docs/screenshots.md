@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 51).
+  next one (the last given is 53).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -67,9 +67,12 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 1 | `library-window.png` | The whole library window: a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*) with one expanded, and a macro selected so the editor shows on the right in the new layout (2026-11-26: the name with **Send now** / **Preview** / **...**, the grey path line, **Lines (n)** with one row per line, then the folded **Where it's active**, **Hotkey and favourite** and **Note** sections; with **Advanced options** off, so no **Advanced** section). The empty **Search (Ctrl+F)** box and the unticked **Only active in ...** checkbox show above the tree. | README, wiki Home, The macro library | Captured (2026-11-25), retake |
+| 1 | `library-window.png` | The whole library window: a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*) with one expanded, and a macro selected so the editor shows on the right in the new layout (2026-11-26: the name with **Send now** / **Preview** / **...**, the grey line in sentences ("In Raids > Wing 3. Active everywhere."), **Lines (n)** with one row per line, then the folded **Where it's active**, **Hotkey and favourite** and **Note** sections; with **Advanced options** off, so no **Advanced** section). The empty **Search (Ctrl+F)** box and the unticked **Only active in ...** checkbox show above the tree. | README, wiki Home, The macro library | Captured (2026-11-25), retake |
 | 6 | `tree-context-menu.png` | Right-click menu on a folder in the library tree (shows **Move up** / **Move down**, the new **Move to...**, Export, Import into this folder, Sort...). The menu has a new item (2026-11-30). | The macro library | Captured (2026-11-30), retake |
 | 50 | `move-to.png` | Right-click a macro inside a folder > **Move to...**: the **Move to...** window (its first line names the macro) with **Top level** and the folders indented as a tree, one folder picked (highlighted), the folder it's in now greyed out (hover it so the tooltip "It's in this folder now." shows), and **Move** / **Cancel** at the bottom. | The macro library | Needed |
+| 52 | `import-export-menu.png` | The toolbar's **Import and export** menu open (**Import...**, **Export all**, **Export some...**, **Exports folder**), the mouse over one so its tooltip shows, with the toolbar's groups visible behind it. | Import and export | Needed |
+| 53 | `tree-preview.png` | The mouse resting on a macro in the library tree (one with two channels and a short note, e.g. **Two channels**): its preview tooltip with the note in grey and each line with its channel. Crop to the tree and the tooltip. | The macro library | Needed |
+| 17 | `text-size.png` | The library window at the biggest text size, with the Settings window's **Text size** dropdown (gear > General tab) open in front of it. The dropdown left the toolbar (2026-11-30). | The macro library | Needed |
 
 ### 3. The macro editor
 
@@ -81,7 +84,7 @@ One macro selected, with 3-4 lines (a say line, a whisper, a squad line with **B
 | 48 | `split-long-line.png` | With **Advanced options** off: a macro's **Lines (n)** rows with one line over 199 characters: its red count, the red "Over 199 characters: this line won't be sent." under it and the **Split into two lines** button, ideally with its tooltip showing. | Editing macros | Needed |
 | 12 | `placeholders-tooltip.png` | The tooltip from hovering **Placeholders (?)** in the editor: `{time}` to `{nexus}`, with the line about other `{ }` text under it (no `{txt}` or `{json}` any more). | Placeholders | Needed |
 | 29 | `send-preview.png` | The macro editor after **Preview** on a 2-3 line macro with a whisper and a placeholder: each line's channel and typed text under the buttons, the whisper's "then Tab, then:" row, the note about placeholders, and **Close preview**. | Sending macros | Needed |
-| 9 | `send-status.png` | The editor after **Send now**, with the status line ("Sent 3 lines." or "Sending line 2 of 3...") under the header with the **Send now** and **Preview** buttons. A successful send: errors now show in the error window instead. | Sending macros | Needed |
+| 9 | `send-status.png` | The editor after **Send now**, with the status line ("Sent 3 lines." or "Sending line 2 of 3...") under the header with the **Send now** and **Preview** buttons, in normal text (not yellow, 2026-11-30). A successful send: errors now show in the error window instead. | Sending macros | Needed |
 | 11 | `filters.png` | **Where it's active** opened: game modes ticked, two or three maps listed by name, and the "Active here" line. | Filters | Needed |
 | 25 | `filter-map-search.png` | **Where it's active** opened with `lion` typed in **Find a map by name or id**: the list of matches ("Lion's Arch - Kryta (50)", one marked "(been there)"), and the **Maps you've been to** dropdown next to it. | Filters | Needed |
 | 10 | `hotkey-set.png` | The open **Hotkey and favourite** section of a macro: its **Hotkey:** row with a hotkey set (e.g. Ctrl+F1) and its **Change...** / **Clear** buttons, ideally with the "Also set on: ... Where both are active, this hotkey sends nothing." warning (two macros active in the same place with the same hotkey). | Sending macros | Needed |
@@ -98,7 +101,7 @@ Tick **Advanced options** (options page, General tab). The same macro, linked to
 | 8 | `macro-editor-raw.png` | With **Advanced options** ticked (options page, General tab): the same macro edited as **Raw text** (chosen in the **Advanced** section), with the **Will send:** list under it. | Editing macros | Needed |
 | 30 | `hotkey-cooldown.png` | With **Advanced options** ticked (options page, General tab): the macro editor's **Advanced** section open with the **Cooldown:** row showing a value (e.g. 10 seconds) and the yellow "(N s left)" just after a hotkey send, and the **Hotkey and favourite** header above showing the hotkey. | Sending macros | Needed |
 | 16 | `link-file.png` | With **Advanced options** ticked on the options page: a macro's **Advanced** section opened at the bottom, its **Text file link** part with a file linked ("In step") and the Open file / Open folder / Unlink buttons. | Advanced options | Needed |
-| 40 | `advanced-off-macro.png` | With **Advanced options** off: a macro linked to a text file selected in the library, dimmed in the tree, its header with a faded **Send now** and the yellow "This macro is linked to a text file, which is an advanced option..." note under it, and no **Advanced** section at the bottom. | Advanced options | Needed |
+| 40 | `advanced-off-macro.png` | With **Advanced options** off: a macro linked to a text file selected in the library, dimmed in the tree with "(advanced option)" in grey after its name, its header with a faded **Send now** and the yellow "This macro is linked to a text file, which is an advanced option..." note under it, and no **Advanced** section at the bottom. | Advanced options | Needed |
 
 ### 5. Sending in game
 
@@ -169,7 +172,7 @@ its row in the list moves to Done.
 | `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint is also cut off ("Search (Enter sends the f..."); retake after that's fixed. | 2026-11-25 |
 | `tour-step.png` | A thin scrollbar shows inside the step's box, at its right edge (fixed in #124: the box's padding is rounded and its scrollbar is off). Retake the same view with a build from #124 or later. | 2026-11-30 |
 | `welcome.png` | The welcome now has the tour's look: a thick yellow border and a solid background (2026-11-30). Retake the same first-run view. | 2026-11-30 |
-| `library-window.png` | The settings gear at the end of the toolbar is now a gear picture (it was drawn from shapes and looked like a sun, 2026-11-30). Retake the same view. | 2026-11-30 |
+| `library-window.png` | The settings gear at the end of the toolbar is now a gear picture (it was drawn from shapes and looked like a sun, 2026-11-30), the toolbar is in groups with an **Import and export** menu and no Text size, and the grey line under the macro's name reads as sentences ("In Raids > Wing 3. Active everywhere.", 2026-11-30). Retake the same view. | 2026-11-30 |
 | `tree-context-menu.png` | The item menu has a new **Move to...** entry (2026-11-30). Retake the same folder menu with a build from this PR or later. | 2026-11-30 |
 
 ## Done
@@ -187,4 +190,3 @@ its row goes back to **Needed** in the list above.
 | 20 | `search.png` | The library tree while searching: a word typed in the **Search** box (e.g. `stack`), the "Found: ..." line, an opened folder path with a highlighted match, and one macro marked "(found in its lines)". Crop to the tree pane. | The macro library | Captured (2026-11-30) |
 | 19 | `trash-bin.png` | The library with the **Trash bin (F/M)** opened at the bottom of the tree (two or three items, one a folder), one item selected so the details pane shows **Restore** / **Delete permanently...**. | The macro library | Captured (2026-11-30) |
 | 32 | `examples-replace.png` | The "Replace the examples?" prompt in the library after **Add the example macros** on the options page, with the trash bin on: the folder's current name, the yellow count of folders and macros that go to the trash bin, "can't be merged", and **Replace** / **Cancel**. | The macro library | Captured (2026-11-30) |
-| 17 | `text-size.png` | The library window at the biggest text size, with the **Text size** dropdown (end of the toolbar) open. | The macro library | Captured (2026-11-30) |
