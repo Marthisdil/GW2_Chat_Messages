@@ -44,7 +44,12 @@ chat macros in folders and types them into chat for you.
 
 ## Credits
 
-The addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), a Blish
-HUD module by Nekres (agaertner on GitHub): its feature set, and a few facts from it (the chat
-commands in each game language, the channel colours, the name length limit). No code was
-copied; this addon was written from scratch in C++ for Nexus.
+The addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), a
+[Blish HUD](https://www.blishhud.com) module by Nekres
+([agaertner on GitHub](https://github.com/agaertner)): its feature set, and a few facts from it
+(the chat commands in each game language, the channel colours, the name length limit). No code
+was copied; this addon was written from scratch in C++ for Nexus.
+
+Thank you to Delta and the RaidCore team for [Nexus](https://raidcore.gg/gw2/nexus), the addon
+loader this addon runs in, and for the excellent Nexus API documentation
+([Nexus on GitHub](https://github.com/RaidcoreGG/Nexus)).

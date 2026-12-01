@@ -154,12 +154,17 @@ wiki page has the details, the test method and, once they're measured, the resul
 
 ## Credits
 
-This addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), a Blish
-HUD module by Nekres (agaertner on GitHub). I took its feature set as the starting point, along
-with a few facts I learnt from it: the chat commands in the English, German, French and Spanish
-clients, the chat channels' colours, and the length limit on names. No code was copied: the
-module is written in C# for Blish HUD, and this addon was written from scratch in C++ for
-Nexus. Thank you for the module and the ideas.
+This addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), a
+[Blish HUD](https://www.blishhud.com) module by Nekres
+([agaertner on GitHub](https://github.com/agaertner)). I took its feature set as the starting
+point, along with a few facts I learnt from it: the chat commands in the English, German, French
+and Spanish clients, the chat channels' colours, and the length limit on names. No code was
+copied: the module is written in C# for Blish HUD, and this addon was written from scratch in C++
+for Nexus. Thank you for the module and the ideas.
+
+Thank you to Delta and the RaidCore team for [Nexus](https://raidcore.gg/gw2/nexus), the addon
+loader this addon runs in, and for the excellent Nexus API documentation
+([Nexus on GitHub](https://github.com/RaidcoreGG/Nexus)).
 
 ## AI Disclosure
 
