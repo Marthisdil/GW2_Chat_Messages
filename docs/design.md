@@ -357,7 +357,7 @@ Defaults (owner, 2026-11-26):
 - **Folding:** each section's open or closed state is remembered between macros (one state per
   section for the whole library, not per macro), saved in `settings.json`.
 - **Send now and Preview** stay in the header only (no second copy under the lines).
-- **Moving lines:** the up/down arrows, as now. A drag handle is in `docs/todo.md` (section 2).
+- **Moving lines:** the up/down arrows, as now. A drag handle (for the lines and the library tree) is in `docs/todo.md` (section 1).
 - **Folders:** the same header (name, **...** menu, path and summary) plus **Where it's active**
   and the folder's other settings; a folder has no lines, hotkey or note.
 - Works at small window sizes and big text sizes: one column, rows wrap (`UiFont::Row`), sizes
