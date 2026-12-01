@@ -384,6 +384,23 @@ namespace
         return modes.empty() ? Fmt(T("On %s"), maps.c_str()) : Fmt(T("%s on %s"), modes.c_str(), maps.c_str());
     }
 
+    // The same as a sentence for the editor's header: "Active everywhere.", "Active in WvW.",
+    // "Active on 2 maps.", "Active in PvE, PvP on 1 map."
+    std::string ActiveSentence(const Node& aNode)
+    {
+        std::string modes;
+        const uint8_t m = aNode.GameModes == GM_None ? static_cast<uint8_t>(GM_All) : aNode.GameModes;
+        if (m != GM_All)
+        {
+            const uint8_t bits[] = {GM_PvE, GM_WvW, GM_PvP};
+            for (uint8_t b : bits)
+                if (m & b) modes += (modes.empty() ? "" : ", ") + std::string(ModeName(b));
+        }
+        if (aNode.MapIds.empty()) return modes.empty() ? std::string(T("Active everywhere.")) : Fmt(T("Active in %s."), modes.c_str());
+        const std::string maps = aNode.MapIds.size() == 1 ? std::string(T("1 map")) : Fmt(T("%zu maps"), aNode.MapIds.size());
+        return modes.empty() ? Fmt(T("Active on %s."), maps.c_str()) : Fmt(T("Active in %s on %s."), modes.c_str(), maps.c_str());
+    }
+
     // A folder's filter as a short tag after its name in the tree ("  [WvW, 2 maps]"), or "".
     std::string FolderTag(const Node& aFolder)
     {
@@ -1333,8 +1350,9 @@ namespace
         const Sender::Status st = Sender::GetStatus();
         if (st.State == Sender::EState::Sending)
         {
-            if (st.Line == 0) ImGui::TextColored(kWarnColor, T("Preparing...")); // filling in placeholders
-            else ImGui::TextColored(kWarnColor, T("Sending line %zu of %zu..."), st.Line, st.Lines);
+            // Normal text: sending is progress, not a warning.
+            if (st.Line == 0) ImGui::TextUnformatted(T("Preparing...")); // filling in placeholders
+            else ImGui::Text(T("Sending line %zu of %zu..."), st.Line, st.Lines);
         }
         else if (!s_SendNote.empty() && ImGui::GetTime() < s_SendNoteUntil)
         {
@@ -1363,6 +1381,18 @@ namespace
         std::string path = T("Top level");
         for (auto it = chain.rbegin(); it != chain.rend(); ++it) path += " > " + (*it)->Name;
         return path;
+    }
+
+    // Where a node is, as a sentence for the editor's header: "At the top level." or
+    // "In Examples > Basics."
+    std::string HeaderWhere(const Node& aNode)
+    {
+        std::vector<const Node*> chain;
+        for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent) chain.push_back(n);
+        if (chain.empty()) return T("At the top level.");
+        std::string path;
+        for (auto it = chain.rbegin(); it != chain.rend(); ++it) path += (path.empty() ? "" : " > ") + (*it)->Name;
+        return Fmt(T("In %s."), path.c_str());
     }
 
     // --- Export -----------------------------------------------------------------------------------
@@ -1716,6 +1746,8 @@ namespace
         ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(x0, min.y), ImVec2(x1, max.y), kSearchHighlight, 2.0f);
     }
 
+    void MacroPreviewTooltip(const Node& aMacro, bool aInactive); // the quick menu's preview, below
+
     // The row's text: its name, the hotkey (macros), what the search found, the folder's own
     // filter and the favourite mark.
     const RowLabel& LabelOf(const Node& aNode)
@@ -1776,10 +1808,28 @@ namespace
             ImGui::PushStyleColor(ImGuiCol_Text, color);
             ImGui::TreeNodeEx("##node", flags, "%s", label.Text.c_str());
             ImGui::PopStyleColor();
+            if (IsBlocked(aNode)) // why it's dimmed, in grey after the name (only blocked rows measure text)
+            {
+                const ImVec2 min = ImGui::GetItemRectMin();
+                const float x = min.x + ImGui::GetTreeNodeToLabelSpacing() + ImGui::CalcTextSize(label.Text.c_str()).x +
+                                ImGui::GetStyle().ItemSpacing.x;
+                ImGui::GetWindowDrawList()->AddText(ImVec2(x, min.y + ImGui::GetStyle().FramePadding.y),
+                                                    ImGui::GetColorU32(ImGuiCol_TextDisabled), T("(advanced option)"));
+            }
         }
         HighlightSearch(aNode, label);
 
         if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) s_SelectedId = aNode.Id;
+
+        // A macro's lines on hover (after a short wait), so its channels aren't shown by colour
+        // alone. Only the hovered row builds it; not while dragging.
+        if (aNode.IsMacro() && !ImGui::GetDragDropPayload() && ImGui::IsItemHovered() && GImGui->HoveredIdTimer > 0.4f)
+        {
+            if (IsBlocked(aNode))
+                ImGui::SetTooltip("%s", T("Linked to a text file, an advanced option that's off:\n"
+                                        "turn on \"Advanced options\" on the addon's options page to send it."));
+            else MacroPreviewTooltip(aNode, false); // the tree's dimming already shows it isn't active here
+        }
 
         // While searching the tree isn't complete, so nothing can be dragged or dropped.
         if (!s_Search.Active && ImGui::BeginDragDropSource())
@@ -3185,9 +3235,10 @@ namespace
             ImGui::EndPopup();
         }
 
-        std::string summary = PathOf(aNode);
-        if (macro && !aNode.Hotkey.Empty()) summary += "  \xC2\xB7  " + Hotkey::Display(aNode.Hotkey);
-        summary += "  \xC2\xB7  " + FilterSummary(aNode);
+        // Whole sentences: "In Examples > Basics. Hotkey Ctrl+F1. Active everywhere."
+        std::string summary = HeaderWhere(aNode);
+        if (macro && !aNode.Hotkey.Empty()) summary += " " + Fmt(T("Hotkey %s."), Hotkey::Display(aNode.Hotkey).c_str());
+        summary += " " + ActiveSentence(aNode);
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
         ImGui::TextWrapped("%s", summary.c_str());
         ImGui::PopStyleColor();
@@ -3219,7 +3270,7 @@ namespace
                 DrawTrashDetails(s_Tree.Trash()[static_cast<size_t>(ti)]);
                 return;
             }
-            ImGui::TextDisabled(T("Select a folder or macro."));
+            ImGui::TextDisabled(T("Select a folder or macro, or make one with New macro."));
             ImGui::Spacing();
             ImGui::TextWrapped(T("Right-click an item for more options. Drag items to move them: drop on the middle "
                                "of a folder to put them inside it, or above or below an item to place them next to it."));
@@ -3263,7 +3314,7 @@ namespace
     bool s_QuickMenuCloseRequest = false;
 
     // Whether a folder has any macro active here, at any depth (folders without one aren't listed).
-    void MacroPreviewTooltip(const Node& aMacro, bool aInactive = false)
+    void MacroPreviewTooltip(const Node& aMacro, bool aInactive)
     {
         ImGui::BeginTooltip();
         UiFont::PushTooltipWrap(); // a chat line can be 199 characters long
@@ -3298,7 +3349,10 @@ namespace
         ImVec4 color = ChannelColorVec(first);
         if (aDim || blocked) color.w *= kDimAlpha;
         ImGui::PushStyleColor(ImGuiCol_Text, color);
-        const bool clicked = ImGui::MenuItem(aLabel, keys.empty() ? nullptr : keys.c_str(), false, !aBusy && !blocked);
+        // A blocked one says why it's greyed out ("Name (advanced option)"); only blocked entries build a string.
+        const std::string blockedLabel = blocked ? Fmt(T("%s (advanced option)"), aLabel) : std::string();
+        const bool clicked = ImGui::MenuItem(blocked ? blockedLabel.c_str() : aLabel, keys.empty() ? nullptr : keys.c_str(), false,
+                                             !aBusy && !blocked);
         ImGui::PopStyleColor();
         if (blocked && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", T("Linked to a text file, an advanced option that's off:\n"
@@ -3524,7 +3578,8 @@ namespace
         const Here here = WhereAmI();
         // Favourites show on every map, so the menu has something to list whenever one is marked.
         if (!HasActiveMacros(s_Tree.Root(), here) && QuickLists::CountFavourites(s_Tree) == 0)
-            ImGui::TextDisabled("%s", s_Tree.Root().Children.empty() ? T("No macros yet.") : T("No macros for this map."));
+            ImGui::TextDisabled("%s", s_Tree.Root().Children.empty() ? T("No macros yet: open the library to make one.")
+                                                                      : T("No macros for this map."));
         else
         {
             if (aSearch.Focus)
@@ -4495,7 +4550,15 @@ namespace
         }
         row.Next(UiFont::ButtonWidth(T("New macro")));
         if (ImGui::Button(T("New macro"))) OpenNamePopup(ENameMode::NewMacro, into.Id);
-        row.Next(UiFont::ButtonWidth(T("Expand all")));
+        // A wider gap starts the next group (making, the view, sharing, settings), unless it wraps.
+        const auto nextGroup = [&row](float aWidth)
+        {
+            const float gap = UiFont::Px(10.0f);
+            row.Next(aWidth + gap);
+            if (ImGui::GetCursorPosX() > ImGui::GetStyle().WindowPadding.x + 1.0f)
+                ImGui::SameLine(0.0f, ImGui::GetStyle().ItemSpacing.x + gap);
+        };
+        nextGroup(UiFont::ButtonWidth(T("Expand all")));
         if (ImGui::Button(T("Expand all")))   s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
         row.Next(UiFont::ButtonWidth(T("Collapse all")));
         if (ImGui::Button(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
@@ -4506,40 +4569,40 @@ namespace
             MarkDirty();
         }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
-        row.Next(UiFont::ButtonWidth(T("Import...")));
-        if (ImGui::Button(T("Import...")))
+        // Import and export share one menu (the text size is in Settings > General).
+        nextGroup(UiFont::ButtonWidth(T("Import and export")));
+        if (ImGui::Button(T("Import and export"))) ImGui::OpenPopup("##import_export");
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Share macros with other players, or bring theirs in."));
+        if (ImGui::BeginPopup("##import_export"))
         {
-            s_ImportTarget = InsertFolder().Parent ? InsertFolder().Id : 0;
-            s_ShowImport   = true;
+            if (ImGui::MenuItem(T("Import...")))
+            {
+                s_ImportTarget = InsertFolder().Parent ? InsertFolder().Id : 0;
+                s_ShowImport   = true;
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip(T("Import exported macros or .txt files,\nor a whole library (macros.json) someone sent you."));
+            if (ImGui::MenuItem(T("Export all")))
+            {
+                if (s_Tree.Root().Children.empty()) ShowError(T("Clicked Export all"), T("There's nothing to export yet."));
+                else ExportToFile(TopLevelNodes(), "Chat Messages library", false);
+            }
+            if (ImGui::IsItemHovered())
+            {
+                const std::string note = TrashNotExportedText();
+                ImGui::SetTooltip(T("Saves your whole library to the exports folder.\nRight-click a folder or macro to export just that.%s%s"),
+                                  note.empty() ? "" : "\n", note.c_str());
+            }
+            if (ImGui::MenuItem(T("Export some...")))
+                OpenExport(s_SelectedId ? s_Tree.Find(s_SelectedId) : nullptr); // the selected item starts ticked
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip(T("Tick the folders and macros you want, and save them in one file."));
+            if (ImGui::MenuItem(T("Exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip(T("Opens <GW2>\\addons\\GW2_Chat_Messages\\exports\\, where exports are saved."));
+            ImGui::EndPopup();
         }
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Import exported macros or .txt files,\nor a whole library (macros.json) someone sent you."));
-        row.Next(UiFont::ButtonWidth(T("Export all")));
-        if (ImGui::Button(T("Export all")))
-        {
-            if (s_Tree.Root().Children.empty()) ShowError(T("Clicked Export all"), T("There's nothing to export yet."));
-            else ExportToFile(TopLevelNodes(), "Chat Messages library", false);
-        }
-        if (ImGui::IsItemHovered())
-        {
-            const std::string note = TrashNotExportedText();
-            ImGui::SetTooltip(T("Saves your whole library to the exports folder.\nRight-click a folder or macro to export just that.%s%s"),
-                              note.empty() ? "" : "\n", note.c_str());
-        }
-        row.Next(UiFont::ButtonWidth(T("Export some...")));
-        if (ImGui::Button(T("Export some...")))
-            OpenExport(s_SelectedId ? s_Tree.Find(s_SelectedId) : nullptr); // the selected item starts ticked
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Tick the folders and macros you want, and save them in one file."));
-        row.Next(UiFont::ButtonWidth(T("Exports folder")));
-        if (ImGui::Button(T("Exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Opens <GW2>\\addons\\GW2_Chat_Messages\\exports\\, where exports are saved."));
-        row.Next(UiFont::ComboWidth(T("Text size")));
-        UiFont::DrawCombo(T("Text size"));
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("The size of the text in this addon's windows.\nThe sizes are the fonts Nexus provides."));
-        row.Next(ImGui::GetFrameHeight());
+        nextGroup(ImGui::GetFrameHeight());
         if (GearButton("##settings_gear")) OpenSettingsWindow(!s_ShowSettings);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Settings: the same as this addon's page in Nexus > Options."));
         ImGui::TextDisabled(T("New items go into: %s"), into.Parent ? into.Name.c_str() : T("Top level"));
@@ -4693,7 +4756,7 @@ namespace
         DrawSearchSummary();
         if (s_Tree.Root().Children.empty())
         {
-            ImGui::TextWrapped(T("Your library is empty. Create a folder or a macro to get started."));
+            ImGui::TextWrapped(T("No macros yet. Click New macro, or add the example macros in Settings."));
         }
         DrawTree();
         ImGui::PopTextWrapPos();

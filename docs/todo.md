@@ -81,71 +81,6 @@ drag and drop is unchanged.
 
 **Advanced option?** No (2026-11-26): plain editing, nothing surprising.
 
-### UI review with the frontend-design skill (added 2026-11-29, owner: do them all)
-
-The owner ran the frontend-design skill's rules over the addon's UI (2026-11-29) and wants all
-of its suggestions built at some point. The skill is written for web pages; what carries over to
-an ImGui addon inside Nexus is below. Kept as they are, on purpose: Nexus' ImGui theme (every
-addon shares it, so a palette of our own would look foreign), the fonts (only Nexus' fonts until
-"More text sizes from a font of our own" in section 4; pick that font deliberately, ideally one
-with GW2's chat characters), and no animation (it would cost frames). Already in line: no
-all-caps labels, buttons named for what they do, errors that say what happened. The biggest one,
-Preview in the game's chat look, is in section 3. Each item must work with Advanced options off
-and on; none goes behind the box (looks and wording only, nothing about what's sent).
-
-#### Group and trim the library toolbar
-
-Today it's nine buttons of the same weight, plus Text size and the gear, and it wraps onto
-several rows at big text sizes (in-game check M3). Group it by what the buttons do: making
-things (New folder, New macro), the view (Expand all, Collapse all, Sort A-Z), import and
-export, and Settings (the gear, last). Fold the four import and export buttons (Import...,
-Export all, Export some..., Exports folder) into one **Import and export** menu button, since
-they're used rarely. Text size is now in the settings (General tab), so it can leave the
-toolbar. To settle: the menu's name and order, whether groups get a gap or a separator, and the
-tour's toolbar step (`Welcome::Steps`) and the wiki's toolbar list, which must follow.
-**Advanced option?** No: layout only.
-
-#### A blocked macro looks different from one that isn't active here
-
-Both are dimmed the same way today (45% opacity, `kDimAlpha`), but they mean different things:
-"not active on this map" (it'll work elsewhere) and "blocked because Advanced options are off"
-(it won't send anywhere until the box is ticked). Give a blocked macro a small grey "(advanced
-option)" after its name, in the tree and the quick menu, and keep the dimming for both.
-**Advanced option?** No: it's what shows while the box is off.
-
-#### Sending progress in normal text, not the warning colour
-
-"Preparing..." and "Sending line 2 of 3..." are drawn in `kWarnColor`, the yellow every warning
-uses, so a normal send looks like a problem. Use the normal text colour (or the line's channel
-colour), and keep yellow for warnings only.
-**Advanced option?** No.
-
-#### Empty states that say what to do
-
-An empty screen should invite the next step instead of just saying it's empty:
-- library with no macros: "No macros yet. Click New macro, or add the example macros in
-  Settings.";
-- quick menu with no macros: "No macros yet: open the library to make one." (maybe with an
-  **Open macro library** item);
-- details pane with nothing selected: "Select a folder or macro, or make one with New macro.".
-New `T()` texts, so `localization.ps1 -Write` and the three translations.
-**Advanced option?** No.
-
-#### The editor header's grey line in plain words
-
-Today it's built with middle dots: "Examples > Basics · Ctrl+F1 · Everywhere" (a look the skill
-lists as templated). Write it as short sentences instead: "In Examples > Basics. Hotkey Ctrl+F1.
-Active everywhere." Whole sentences with `%s` codes (`TR`/`T` rules in `CLAUDE.md`), not English
-pieces glued together.
-**Advanced option?** No.
-
-#### Don't show a macro's channel by colour alone
-
-In the tree a macro's channel is shown only by the colour of its dot, which colour-blind players
-can't tell apart. Check whether hovering a macro in the tree already names its channels; if not,
-add a tooltip with its lines as the quick menu's preview shows them ("[Party] I'll wait...").
-**Advanced option?** No: accessibility.
-
 ### Use Pie UI's theme for our windows (added 2026-11-29, owner)
 
 [Pie UI](https://github.com/PieOrCake/pie_ui) is a Nexus addon that replaces the game's HUD and
@@ -188,8 +123,8 @@ Nexus named events, so there's no hard dependency and nothing happens without Pi
 - **Unload:** unsubscribe from both events in `AddonUnload`.
 - **Frame rate:** copying about 400 bytes when the theme changes; per frame, about 50
   `PushStyleColor` calls per window while the box is ticked. No disk or network.
-- Ties in with the "UI review with the frontend-design skill" item above: that keeps Nexus'
-  theme by default, and this is the player's own opt-in exception.
+- Ties in with the UI review (`docs/design.md`, "Library look"): that keeps Nexus' theme by
+  default, and this is the player's own opt-in exception.
 
 **Advanced option?** No (owner, 2026-11-29): the checkbox only shows when Pie UI is loaded, is its
 own opt-in (off by default), and only changes colours, nothing about what's sent. Like
@@ -199,7 +134,7 @@ own opt-in (off by default), and only changes colours, nothing about what's sent
 
 ### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
 
-From the frontend-design review (see "UI review with the frontend-design skill" in section 2):
+From the frontend-design review (the rest of it is built: `docs/design.md`, "Library look"):
 spend the UI's one bold touch on the thing at the heart of the addon, the chat line in GW2's own
 channel colours. Today **Preview** shows the command that gets typed (`/p I'll wait for you...`,
 `DrawLinePreview`). Show each line the way it will appear in the game's chat, in its channel's

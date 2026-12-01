@@ -26,6 +26,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
 
 ### Changed
+- **The library's toolbar is tidier:** its buttons are in groups (New folder and New macro; Expand
+  all, Collapse all and Sort A-Z; then sharing; the settings gear last). **Import...**, **Export
+  all**, **Export some...** and **Exports folder** are now in one **Import and export** menu. The
+  **Text size** dropdown left the toolbar: it's in the settings (the gear), on the General tab.
+- **A macro that can't be sent because Advanced options are off** now says "(advanced option)" in
+  grey after its name, in the library and the quick menu, so it no longer looks like a macro that
+  just isn't active where you are.
+- **Hover a macro in the library** to see its lines, each with its channel, as in the quick menu.
+  A channel is no longer shown by colour alone.
+- **The line under a macro's name** reads as sentences, for example "In Examples > Basics.
+  Hotkey Ctrl+F1. Active everywhere."
+- **Sending progress** ("Preparing...", "Sending line 2 of 3...") is in normal text, not the
+  yellow of warnings.
+- **Empty screens say what to do:** an empty library points to **New macro** and the example
+  macros in the settings, the quick menu to the library, and the details pane to **New macro**.
 - **Move up / Move down** (right-click menu): on the first item in a folder, **Move up** now
   takes it out of the folder, just above it; click again to keep climbing to the top level.
   **Move down** on the last item does the same below the folder. A name that's already taken

@@ -36,7 +36,7 @@ const std::vector<Welcome::Step>& Welcome::Steps()
          TX("Your folders and macros. Folders can hold folders, up to 6 levels. Drag a macro or folder to move it, "
             "and right-click one for more: rename, duplicate, delete, favourite.")},
         {ETarget::Toolbar, TX("New folder and New macro"),
-         TX("Make a folder or a macro here. It goes into the folder that's selected. Import and Export share "
+         TX("Make a folder or a macro here. It goes into the folder that's selected. Import and export shares "
             "macros with other players.")},
         {ETarget::Search, TX("Search"),
          TX("Finds macros by name, text, whisper recipient, hotkey or note. Tick \"Only active...\" next to it to see "
