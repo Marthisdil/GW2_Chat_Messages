@@ -256,8 +256,8 @@ namespace
         ImDrawList* dl = ImGui::GetWindowDrawList();
         ImVec4 fill = ImGui::GetStyleColorVec4(ImGuiCol_DragDropTarget);
         fill.w *= 0.18f;
-        dl->AddRectFilled(aMin, aMax, ImGui::GetColorU32(fill), 2.0f);
-        dl->AddRect(aMin, aMax, ImGui::GetColorU32(ImGuiCol_DragDropTarget), 2.0f, ImDrawCornerFlags_All,
+        dl->AddRectFilled(aMin, aMax, ImGui::GetColorU32(fill), Px(2.0f));
+        dl->AddRect(aMin, aMax, ImGui::GetColorU32(ImGuiCol_DragDropTarget), Px(2.0f), ImDrawCornerFlags_All,
                     std::max(2.0f, std::floor(ImGui::GetFontSize() * 0.12f)));
     }
 
@@ -2223,7 +2223,7 @@ namespace
                     {
                         // The marker goes where it will land: under the last row of the tree.
                         const ImVec2 min = ImGui::GetItemRectMin();
-                        DrawDropLine(min.x, ImGui::GetItemRectMax().x, min.y - ImGui::GetStyle().ItemSpacing.y * 0.5f);
+                        DrawDropLine(min.x + gripIndent, ImGui::GetItemRectMax().x, min.y - ImGui::GetStyle().ItemSpacing.y * 0.5f);
                         s_DragHintNext = T("At the end of the top level");
                         if (p->IsDelivery()) s_Pending = {EAction::Move, draggedId, 0, EDrop::Into};
                     }
@@ -2704,14 +2704,14 @@ namespace
         ImGui::Separator();
     }
 
-    // One row per line: number, channel (a Whisper's recipient or a Squad line's Broadcast box
-    // next to it), message, character count, up/down and remove. The message box takes what's
-    // left of the row; on a narrow pane (or with big text) it gets a row of its own.
     // Dragging a line by its handle: which macro and which line (only dropped in the same macro).
     constexpr const char* kLinePayload = "CHATMSG_LINE";
     struct LineDrag { uint64_t Macro; int Index; };
     std::string s_LineHint, s_LineHintNext; // "Above line 3", as s_DragHint for the tree
 
+    // One row per line: grab handle, number, channel (a Whisper's recipient or a Squad line's
+    // Broadcast box next to it), message, character count, up/down and remove. The message box
+    // takes what's left of the row; on a narrow pane (or with big text) it gets a row of its own.
     void DrawLinesEditor(Node& aMacro)
     {
         auto& lines = aMacro.Lines;
