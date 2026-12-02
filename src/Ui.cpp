@@ -5737,6 +5737,7 @@ namespace
         }
         if (s_ChkLoad != EChkLoad::NotLoaded) return;
         s_ChkLoad = EChkLoad::Loading;
+        s_ChkLoadError.clear();
         Storage::Post([] {
             ChkLoaded r;
             std::string text;
@@ -5744,15 +5745,33 @@ namespace
             if (Storage::ReadAddonFile(Checklist::kResultsFile, Checklist::kMaxFile, text, missing))
                 r.Ok = Checklist::ParseResults(text, r.Results, r.Error);
             else if (missing) r.Ok = true; // nothing marked yet
-            else r.Error = "it couldn't be read, or it's bigger than 1 MB";
+            else r.Error = TR("it couldn't be read, or it's bigger than 1 MB");
             r.Done = true;
             std::lock_guard<std::mutex> lock(s_ChkLoadMutex);
             s_ChkLoaded = std::move(r);
         });
     }
 
+    // The file's marks in use; marks made while it loaded win over the file's.
+    void UseLoadedMarks(Checklist::Results& aFile)
+    {
+        for (auto& [id, m] : s_ChkResults.Checks) aFile.Checks[id] = m;
+        for (auto& [file, m] : s_ChkResults.Shots) aFile.Shots[file] = m;
+        s_ChkResults = std::move(aFile);
+        s_ChkLoad    = EChkLoad::Ready;
+    }
+
+    // A window opened from a button or the Quick Access menu; a file that failed to load is read
+    // again (the window told the player to fix or delete it).
+    void OpenChecklistWindow(bool& aOpen)
+    {
+        aOpen = true;
+        if (s_ChkLoad == EChkLoad::Failed) s_ChkLoad = EChkLoad::NotLoaded;
+    }
+
     void SaveChecklistNow()
     {
+        if (s_ChkLoad == EChkLoad::Loading) return; // still dirty: saved once the file is in
         s_ChkDirty = false;
         if (s_ChkLoad != EChkLoad::Ready) return; // never over a file that wasn't read
         auto text = std::make_shared<const std::string>(Checklist::ResultsJson(s_ChkResults));
@@ -5783,11 +5802,8 @@ namespace
             }
             if (r.Ok)
             {
-                // Marks made while it loaded win over the file's.
-                for (auto& [id, m] : s_ChkResults.Checks) r.Results.Checks[id] = m;
-                for (auto& [file, m] : s_ChkResults.Shots) r.Results.Shots[file] = m;
-                s_ChkResults = std::move(r.Results);
-                s_ChkLoad    = EChkLoad::Ready;
+                UseLoadedMarks(r.Results);
+                if (s_ChkDirty) s_ChkSaveAt = ImGui::GetTime(); // marks made while it loaded: saved now
             }
             else
             {
@@ -5995,9 +6011,9 @@ namespace
                              "built. Mark each check and tick each picture; your marks are kept in checklist.json in "
                              "the addon folder, with the build they were made with."));
         UiFont::Row row;
-        if (ImGui::Button(T("In-game tests"))) s_TestsOpen = true;
+        if (ImGui::Button(T("In-game tests"))) OpenChecklistWindow(s_TestsOpen);
         row.Next(UiFont::ButtonWidth(T("Screenshots needed")));
-        if (ImGui::Button(T("Screenshots needed"))) s_ShotsOpen = true;
+        if (ImGui::Button(T("Screenshots needed"))) OpenChecklistWindow(s_ShotsOpen);
 #endif
     }
 
@@ -6943,6 +6959,12 @@ void Ui::Shutdown()
     SyncLinks(true); // last edits to linked macros reach their files
     s_StopBackupReads = true; // Restore tab reads still waiting are skipped: the unload doesn't wait for them
 #ifdef CHATMSG_PERF_RECORDER
+    if (s_ChkDirty && s_ChkLoad == EChkLoad::Loading)
+    {
+        Storage::Flush(); // the load job (it's ahead in the queue) finishes first
+        std::lock_guard<std::mutex> lock(s_ChkLoadMutex);
+        if (s_ChkLoaded.Done && s_ChkLoaded.Ok) UseLoadedMarks(s_ChkLoaded.Results);
+    }
     if (s_ChkDirty) SaveChecklistNow(); // the test checklists' last marks
 #endif
     Storage::Flush();         // every job of ours (saves, backups) has finished
@@ -7112,8 +7134,8 @@ void Ui::RenderQuickAccessMenu()
 #ifdef CHATMSG_PERF_RECORDER
     if (s_AdvancedOn) // the test checklists: local builds only, behind Advanced options
     {
-        if (ImGui::MenuItem(T("In-game tests"))) s_TestsOpen = true;
-        if (ImGui::MenuItem(T("Screenshots needed"))) s_ShotsOpen = true;
+        if (ImGui::MenuItem(T("In-game tests"))) OpenChecklistWindow(s_TestsOpen);
+        if (ImGui::MenuItem(T("Screenshots needed"))) OpenChecklistWindow(s_ShotsOpen);
     }
 #endif
     UiFont::Pop();

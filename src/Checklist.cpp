@@ -11,6 +11,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include "Localization.h"
+
 namespace Checklist
 {
     const char kMarker[] = "CHATMSG-TEST-CHECKLIST: built locally";
@@ -170,6 +172,19 @@ namespace Checklist
             for (const char c : aHash)
                 if (!std::isxdigit(static_cast<unsigned char>(c))) return false;
             return true;
+        }
+
+        // A field of an object, only when it has the expected type (value() throws on another).
+        std::string StringField(const nlohmann::json& aObject, const char* aKey)
+        {
+            const auto f = aObject.find(aKey);
+            return f != aObject.end() && f->is_string() ? f->get<std::string>() : std::string();
+        }
+
+        bool BoolField(const nlohmann::json& aObject, const char* aKey)
+        {
+            const auto f = aObject.find(aKey);
+            return f != aObject.end() && f->is_boolean() && f->get<bool>();
         }
 
         std::string CleanBuild(const std::string& aBuild)
@@ -418,13 +433,13 @@ namespace Checklist
         aOut = {};
         if (aJson.size() > kMaxFile)
         {
-            aError = "the file is bigger than 1 MB";
+            aError = TR("the file is bigger than 1 MB");
             return false;
         }
         const nlohmann::json j = nlohmann::json::parse(aJson, nullptr, false);
         if (j.is_discarded() || !j.is_object())
         {
-            aError = "it isn't valid JSON";
+            aError = TR("it isn't valid JSON");
             return false;
         }
         const auto checks = j.find("checks");
@@ -433,13 +448,13 @@ namespace Checklist
             {
                 if (!ValidId(it.key()) || !it->is_object()) continue;
                 Mark m;
-                const std::string r = it->value("result", std::string());
+                const std::string r = StringField(*it, "result");
                 if (r == "pass") m.Result = EResult::Pass;
                 else if (r == "fail") m.Result = EResult::Fail;
                 else if (r == "skip") m.Result = EResult::Skip;
-                m.Note  = CleanNote(it->value("note", std::string()));
-                m.Build = CleanBuild(it->value("build", std::string()));
-                m.Hash  = it->value("hash", std::string());
+                m.Note  = CleanNote(StringField(*it, "note"));
+                m.Build = CleanBuild(StringField(*it, "build"));
+                m.Hash  = StringField(*it, "hash");
                 if (!ValidHash(m.Hash)) m.Hash.clear();
                 if (m.Result == EResult::None && m.Note.empty()) continue;
                 aOut.Checks[it.key()] = m;
@@ -450,9 +465,9 @@ namespace Checklist
             {
                 if (!ValidFileName(it.key()) || !it->is_object()) continue;
                 ShotMark m;
-                m.Taken = it->value("taken", false);
-                m.Build = CleanBuild(it->value("build", std::string()));
-                m.Hash  = it->value("hash", std::string());
+                m.Taken = BoolField(*it, "taken");
+                m.Build = CleanBuild(StringField(*it, "build"));
+                m.Hash  = StringField(*it, "hash");
                 if (!ValidHash(m.Hash)) m.Hash.clear();
                 if (m.Taken) aOut.Shots[it.key()] = m;
             }

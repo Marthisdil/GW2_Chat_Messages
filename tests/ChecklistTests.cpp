@@ -195,6 +195,12 @@ namespace
         CHECK(!ParseResults("[1,2]", back, err));
         CHECK(!ParseResults(std::string(kMaxFile + 1, ' '), back, err));
         CHECK(ParseResults("{}", back, err) && back.Checks.empty());
+
+        // A field of the wrong type is ignored, never thrown on (the load would never finish).
+        CHECK(ParseResults(R"({"checks":{"A1":{"result":1,"note":5,"build":[],"hash":{}},"A2":{"result":"fail","note":"x"}},
+                              "shots":{"a.png":{"taken":"yes"},"b.png":{"taken":true,"build":7}}})", back, err));
+        CHECK(back.Checks.size() == 1 && back.Checks["A2"].Result == EResult::Fail && back.Checks["A2"].Note == "x");
+        CHECK(back.Shots.size() == 1 && back.Shots["b.png"].Taken && back.Shots["b.png"].Build.empty());
     }
 
     void TestNotesAndPlain()
