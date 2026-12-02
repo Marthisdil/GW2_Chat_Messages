@@ -18,10 +18,12 @@ namespace ErrorReport
         std::string Message; // the error itself
         std::string When;    // local time, "2026-11-21 14:03:22"
         std::string Where;   // where in game, e.g. "PvE, Lion's Arch (50)" ("" if unknown)
+        bool        SetupHint = false; // a send failed: the window offers "Check my setup"
     };
 
-    // The text copied to the clipboard: addon and version, time, what was done, the error, where.
-    std::string ToText(const Report& aReport, const std::string& aAddonVersion);
+    // The text copied to the clipboard: addon and version, time, what was done, the error, where,
+    // and "Check my setup"'s list when one is given (SetupCheck::ToText, CRLF lines).
+    std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup = std::string());
 
     // Adds a report to the end of the queue, unless it's the same action and message as the last
     // one (a repeated click). Keeps at most kMaxQueued, dropping the oldest.

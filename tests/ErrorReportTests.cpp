@@ -28,6 +28,11 @@ namespace
         Report bare;
         bare.Message = "Oops.";
         CHECK(ToText(bare, "v1") == "Chat Messages v1 error\r\nError: Oops.\r\n");
+
+        // "Check my setup"'s list goes at the end when given.
+        CHECK(ToText(bare, "v1", "OK: Chat key: set in Nexus\r\n") ==
+              "Chat Messages v1 error\r\nError: Oops.\r\nSetup check:\r\nOK: Chat key: set in Nexus\r\n");
+        CHECK(!bare.SetupHint);
     }
 
     void TestQueue()

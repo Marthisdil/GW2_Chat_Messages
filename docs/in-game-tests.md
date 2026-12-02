@@ -57,12 +57,12 @@ current build.
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
 | 13 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet |
 | 14 | O. Trash bin | 2 | Nothing. | Not run yet |
-| 15 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. | Not run yet |
+| 15 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). | Not run yet |
 | 16 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
 | 17 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
 | 18 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
 | 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on. | Not run yet |
-| 20 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. | Not run yet |
+| 20 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new): your Chat key noted (it's cleared and put back). | Not run yet |
 | 21 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
 | 22 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
 | 23 | M. Text size | 4 | Nothing. | Not run yet |
@@ -873,8 +873,8 @@ Settings window is in front: the error stays in front.
 **Y7. Tabs and sections** (new, 2026-12-01). With **Advanced options** off, then on, in the
 window and on the Nexus page:
 - **General:** sections *Your library* (where the macros are saved, **Open macro library**,
-  **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**), and
-  *Advanced options* last;
+  **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
+  *Check my setup* (Y8), and *Advanced options* last;
 - **Text and language:** *Text size* (the dropdown and its note), *Language* (the dropdown), and
   *Your own language files* (the checkbox; ticked, its buttons and the folder text);
 - **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
@@ -888,6 +888,25 @@ window and on the Nexus page:
   cutting tabs off, and nothing runs off the edge;
 - pick the Library tab, close the window and open it again: it's still on Library (until the
   game restarts).
+
+**Y8. Check my setup** (new, 2026-12-02). In the window's General tab, *Check my setup* shows a
+grey line and **Check now**, and no list yet. Then:
+- in game, click **Check now**: "Checked at <time>." and seven lines, each with a coloured word
+  (OK green, Note yellow, Problem red, Later grey): Chat key, Squad Broadcast key, Game data
+  ("You're in <this map>."), Addon folder (it may say "checking..." for a moment, then OK), Your
+  library, Map list (with the count); the Nexus log has "Check my setup: OK". In the addon
+  folder no `setup_check.tmp` is left;
+- in Nexus > Options > Game Keybinds, clear **Chat** (note your key first), click **Check now**:
+  the Chat key line is a red Problem saying where to set it. Put the key back, check again: OK;
+- clear **Squad Broadcast**: with no squad broadcast lines in your macros it stays OK (with a
+  grey line saying it's only for broadcast lines); add a squad line with **Broadcast** ticked to
+  a macro and check again: a yellow Note naming 1 macro. Undo both;
+- with **Advanced options** off and a macro linked to a text file (session K), a yellow
+  "Advanced options: off" line names how many; with the box on it's gone;
+- at character select, click **Check now** on the Nexus page: Game data says Later ("check again
+  in game"); nothing is typed and no key is pressed;
+- at the biggest text size, in a narrow window: the lines and their grey details wrap, nothing
+  runs off the edge.
 
 ### H. Filters (where a macro is active)
 
@@ -1255,6 +1274,17 @@ the middle of the screen, saying the error is copied, that the form opens in you
   clipboard**: the question waits until you click **OK** in that error, then opens;
 - at the biggest text size: the window and its buttons fit.
 
+**N5. Check my setup from a failed send.** *(new, 2026-12-02)* Clear **Chat** in Nexus > Options
+> Game Keybinds (note your key first) and send a macro from the library:
+- the error window has a grey line about Check my setup and a **Check my setup** button (an
+  error that isn't a send, like N1's `test` folder, has neither);
+- **Copy to clipboard**, paste into Notepad: after "In game: ..." comes "Setup check:" and the
+  list, one line each, with "Problem: Chat key: not set in Nexus - ...";
+- close the Settings window, click **Check my setup**: it opens in front at the **General** tab,
+  scrolled to *Check my setup*, with the list just checked (Chat key: Problem). With the window
+  already open on another tab, the button switches it to General;
+- put the Chat key back, send again: it works.
+
 ### K. Text file links
 
 Have Notepad ready. "Within a second" means after you save, not after you switch back. Text file
@@ -1468,12 +1498,12 @@ P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at characte
 T1  T2  T3  T4  T5  T6
 R1  R2  R3  R4  R5  R6  R7  R8
 O1  O2  O3 (long name too)  O4  O5
-Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6  Y7
+Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6  Y7  Y8 (any line wrong?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
-N1 (pasted text):  N2  N3  N4 (browser opened the form?):
+N1 (pasted text):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup lines):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5

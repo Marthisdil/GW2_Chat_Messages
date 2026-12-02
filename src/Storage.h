@@ -79,6 +79,19 @@ namespace Storage
         bool     Ok  = true; // false: the file couldn't be written (the reason is logged)
     };
     SaveResult LastMacrosSave();
+
+    // "Check my setup" (docs/design.md, "Check my setup"): on the writer thread, a small test file
+    // is written in the addon folder and deleted again. Returns the check's number; LastFolderCheck
+    // says how the newest finished one went (Seq 0: none yet). Error is a translated sentence
+    // without a full stop (the system's reason goes to the Nexus log).
+    uint64_t CheckFolderLater();
+    struct FolderCheck
+    {
+        uint64_t    Seq = 0;
+        bool        Ok  = false;
+        std::string Error;
+    };
+    FolderCheck LastFolderCheck();
     // SaveMacrosLater, then waits for it (at unload). False if it couldn't be written.
     bool SaveMacros(const MacroTree::Tree& aTree);
 

@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Check my setup:** a new section in the settings' **General** tab. Click **Check now** for a
+  list of what the addon needs to send your macros and save them: your Chat and Squad Broadcast
+  keys in Nexus, the game's data (MumbleLink), the addon folder, your library and the map list.
+  Each line says OK, Note, Problem or Later, and what to do. When a macro can't be sent, the error
+  window has a **Check my setup** button that opens it, and **Copy to clipboard** adds the list
+  to the copied error. It only checks: it never presses a key.
 - **Grab handles:** each row in the library and each line in the macro editor has a small dotted
   handle at its left. Drag it to move the folder, macro or line. While you drag, a line shows
   where it will land (or a frame around the folder it goes into), and the tooltip says what the

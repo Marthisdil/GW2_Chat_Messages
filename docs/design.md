@@ -632,8 +632,8 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
 - **Settings tabs** (2026-12-01; before, one long General tab held everything but Backups and
   Restore). By what they're about, in this order:
   - **General** (`###chatmsg_tab_general`): *Your library* (where it's saved, **Open macro
-    library**, **Take the tour**), *Updates* (**Show what's new after each update**), and
-    *Advanced options* last, since it changes what the other tabs show (with the frame recorder
+    library**, **Take the tour**), *Updates* (**Show what's new after each update**), *Check my
+    setup* (see "Check my setup"), and *Advanced options* last, since it changes what the other tabs show (with the frame recorder
     in builds that have it);
   - **Text and language** (`###chatmsg_tab_text`): *Text size*, *Language*, and *Your own
     language files* (the opt-in and its buttons);
@@ -979,6 +979,8 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
   from hotkeys, the quick menu and failed saves don't (they also keep their Nexus alert).
 - Inside the Name pop-up (a modal, which blocks other windows) the error is a pop-up inside it;
   OK goes back to the name box.
+- **Check my setup** (2026-12-02): on a send failure the window adds a line and a **Check my
+  setup** button, and Copy to clipboard adds the setup list (see "Check my setup").
 - **Report it on GitHub?** (built 2026-11-30 from the todo list): every **Copy to clipboard**
   opens a small window of its own (`###chatmsg_report`, centred, not a pop-up), asked every time
   (owner: no "Don't ask again", Copy already means they want to report it). **Open the bug report
@@ -994,6 +996,53 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
 - Not errors, so they stay where they are: good news (exported, sent), warnings next to what they
   are about (line length, whisper recipient, hotkey conflicts, link state, import notes), and the
   "couldn't be saved, retrying" line, which stays until a save works.
+
+## Check my setup
+
+*(Built 2026-12-02 from the todo list (2.2); `src/SetupCheck.*` (the list, unit tested in
+`tests/SetupCheckTests.cpp`), `Storage::CheckFolderLater` (the test write), the section and the
+error window's button in `Ui.cpp`.)*
+
+"Why doesn't it type?" answered in the addon, without the wiki: a list of what sending and saving
+need, each with a plain-word state and what to do.
+- **Where:** a *Check my setup* section in the settings' **General** tab (between *Updates* and
+  *Advanced options*): a grey line, a **Check now** button, then the last check's list and "Checked
+  at <time>". Nothing runs until it's clicked. When a **send fails** (the sender refused to start,
+  or failed on the way), the error window adds a line and a **Check my setup** button: it opens
+  our Settings window in front at the General tab, scrolled to the section, and runs the check.
+  On Nexus' page the section works the same, without the jump.
+- **The checks, in order** (`SetupCheck::Build`, what sending needs first):
+  1. the **Chat key** set in Nexus (`GameBinds_IsBound(GB_UiChatFocus)`): Problem when not;
+  2. the **Squad Broadcast key**: a Note when not set and some macros have a squad broadcast line
+     (`CountBroadcastMacros`, the trash bin not counted, with how many), OK otherwise (with a
+     word that it's only for broadcast lines);
+  3. **game data (MumbleLink)**: Problem when Nexus doesn't share it, Later on a loading screen or
+     at character select, Problem when its tick hasn't moved for 3 seconds in gameplay (tracked
+     each frame: one compare), OK with "You're in <map>";
+  4. the **addon folder**: a test file (`setup_check.tmp`) written, its size read back and
+     deleted on the writer thread; "checking..." (Later) until it's back, then OK or Problem with
+     a translated reason (the system's own text goes to the Nexus log only, since it's in the
+     system's code page);
+  5. **your library**: a Note when it's read-only (from a newer version), a Problem when the
+     last save failed, OK otherwise;
+  6. **Advanced options off**: a Note with how many linked macros can't be sent (only listed
+     then);
+  7. the **map list**: OK with how many maps, a Note when it isn't loaded (with the last error).
+- **States:** OK (green), Note (yellow), Problem (red), Later (grey). `Worst` gives the list's
+  worst, which the Nexus log gets one line of ("Check my setup: Problem").
+- **In the error report:** **Copy to clipboard** on a send failure adds "Setup check:" and the
+  list, one item per line ("Problem: Chat key: not set in Nexus - Set ..."), gathered at that
+  moment (no disk work; the folder line is the newest test write's result).
+- **Read-only:** it never presses a key, opens chat or changes a setting. (The test write
+  creates the addon folder when it's missing, as the first save would.)
+- **Advanced options:** not behind the box. It's for everyone, most of all new players whose
+  first send fails, and it only reads. It works the same with the box off and on (with the box
+  off it adds the linked-macros line when there are any).
+- **Render-thread budget:** nothing per frame but the MumbleLink tick compare and, while a test
+  write is out, one look at its result (`LastFolderCheck`: a mutex the writer only
+  holds to store the result, never during file work). Gathering the facts on click walks the tree
+  twice (broadcast macros, linked macros): only on a click or a Copy. **Saved files:** no change
+  (the test file is deleted at once).
 
 ## Import / export
 

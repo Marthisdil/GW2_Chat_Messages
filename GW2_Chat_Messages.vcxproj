@@ -114,6 +114,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\Http.cpp" />
     <ClCompile Include="src\LinkSync.cpp" />
     <ClCompile Include="src\ErrorReport.cpp" />
+    <ClCompile Include="src\SetupCheck.cpp" />
     <ClCompile Include="src\Languages.cpp" />
     <ClCompile Include="src\Localization.cpp" />
     <ClCompile Include="src\Search.cpp" />
@@ -154,6 +155,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\Http.h" />
     <ClInclude Include="src\LinkSync.h" />
     <ClInclude Include="src\ErrorReport.h" />
+    <ClInclude Include="src\SetupCheck.h" />
     <ClInclude Include="src\Languages.h" />
     <ClInclude Include="src\Localization.h" />
     <ClInclude Include="src\Search.h" />
