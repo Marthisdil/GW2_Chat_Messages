@@ -381,7 +381,7 @@ works with the box off and on.
   **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | the gear. **Import and
   export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
   **Export all**, **Export some...**, **Exports folder**, each with its old tooltip. The **Text
-  size** dropdown left the toolbar (it's in Settings > General). The tour's toolbar step says
+  size** dropdown left the toolbar (it's in Settings > Text and language). The tour's toolbar step says
   "Import and export shares macros with other players."
 - **Blocked macros** (linked to a file while Advanced options are off) stay dimmed like inactive
   ones, and say why: "(advanced option)" in `ImGuiCol_TextDisabled` after the row's label in the
@@ -600,7 +600,7 @@ its own box.
 Nexus has no "open my options" API (as of API v6), so the addon has a **Settings window** of its
 own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Options.
 - **One function for both places:** `DrawSettings(bool aOwnWindow)` draws the settings (the
-  version and links, then the General, Backups and Restore tabs). `Ui::RenderOptions` calls it
+  version and links, then the tabs: see "Settings tabs" below). `Ui::RenderOptions` calls it
   for Nexus' page and `DrawSettingsWindow` for ours, so both always show the same settings and
   read and write the same values; a setting added later appears in both, and a change in one
   shows in the other at once (ImGui keeps each window's widgets apart). Nexus' page keeps the
@@ -629,13 +629,32 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
 - **Advanced options:** not behind the box (everyone needs the settings). It shows the box
   itself, so it works with the box off and on. **Render-thread budget:** the options page's own;
   nothing runs while the window is closed.
+- **Settings tabs** (2026-12-01; before, one long General tab held everything but Backups and
+  Restore). By what they're about, in this order:
+  - **General** (`###chatmsg_tab_general`): *Your library* (where it's saved, **Open macro
+    library**, **Take the tour**), *Updates* (**Show what's new after each update**), and
+    *Advanced options* last, since it changes what the other tabs show (with the frame recorder
+    in builds that have it);
+  - **Text and language** (`###chatmsg_tab_text`): *Text size*, *Language*, and *Your own
+    language files* (the opt-in and its buttons);
+  - **Library** (`###chatmsg_tab_library`): *Trash bin*, *Example macros* (**Add the example
+    macros**), *Quick menu* (how to open it, Recently sent, **Clear the list**), *Map list*
+    (with **Refresh map list** while Advanced options is on);
+  - **Backups** and **Restore**, as before.
+
+  Each group has a title in the folder colour with a line under it (`SettingsHeading`; ImGui
+  1.80 has no `SeparatorText`). Long explanations (the trash bin's, Recently sent's, the map
+  list's, What's new's) are a grey **(?)** after the setting with the text in a tooltip
+  (`HelpMarker`); a one-line summary stays where it helps. The tab bar scrolls when the tabs
+  don't fit (`ImGuiTabBarFlags_FittingPolicyScroll`), and ImGui remembers the chosen tab per
+  window while the game runs. Nothing opens a tab by name.
 
 ## Text size
 
 *(Built 2026-11-21; `src/TextSize.*` (rules, unit tested in `tests/TextSizeTests.cpp`) and
 `src/UiFont.*` (ImGui side).)*
 
-- A **Text size** dropdown in the settings' General tab (the Settings window and the addon's
+- A **Text size** dropdown in the settings' Text and language tab (the Settings window and the addon's
   Nexus options page; it left the library toolbar on 2026-11-30) lists the
   fonts Nexus gives addons: the default ImGui font as Nexus set it up, and NexusLink's `Font`,
   `FontUI` and `FontBig`. Each entry shows its size in pixels, smallest first; one font offered
@@ -796,7 +815,8 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
 `tests/BackupsTests.cpp`; files in `Storage` (`BackupNames`, `WriteBackup`, `DeleteBackup`,
 `ReadBackup`); UI in `Ui.cpp`.)*
 
-- **Options page tabs:** **General** (everything from before), **Backups**, **Restore**.
+- **Options page tabs:** **Backups** and **Restore**, next to the other settings tabs (see
+  "Settings window").
 - **Setting** (`settings.json` `"backups"`: `enabled`, `unit` `hours|days|weeks|months`,
   `every`, `keep`). Off by default; when turned on: every 1 day, keep 7. `every` is 1-48 hours,
   1-30 days, 1-8 weeks or 1-12 months; `keep` 1-50. Anything out of range is brought into range,
@@ -889,7 +909,7 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
     imports never set it (a replaced macro keeps its own).
   - **Recently sent:** every send that starts (hotkey, quick menu, Send now) moves the macro to
     the front; at most 10 ids are kept, in `settings.json` `"recently_sent"` (16-digit hex ids,
-    like `macros.json`). Ids that are gone or in the trash bin are skipped. The General tab's
+    like `macros.json`). Ids that are gone or in the trash bin are skipped. The Library tab's
     **Recently sent in the quick menu** sets how many show, 0-10 (`"recent_count"`, 5 by
     default), with **Clear the list**.
 - **Quick menu search** (added 2026-11-22): a search box at the top of the quick menu (the pop-up

@@ -31,6 +31,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
 
 ### Changed
+- **Settings in five tabs:** the settings (the gear's window and the addon's page in Nexus >
+  Options) now have **General** (Open macro library, Take the tour, What's new, Advanced
+  options), **Text and language** (Text size, Language, your own language files), **Library**
+  (trash bin, example macros, quick menu, map list), **Backups** and **Restore**. Each tab has
+  titled sections, and the long explanations moved into a **(?)** you can hover.
 - **The library's toolbar is tidier:** its buttons are in groups (New folder and New macro; Expand
   all, Collapse all and Sort A-Z; then sharing; the settings gear last). **Import...**, **Export
   all**, **Export some...** and **Exports folder** are now in one **Import and export** menu. The

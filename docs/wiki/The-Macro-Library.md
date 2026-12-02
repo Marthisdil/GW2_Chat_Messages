@@ -174,7 +174,7 @@ The trash bin is never exported, and isn't imported from someone else's `macros.
 - **Delete permanently...** removes one item for good. Right-click the bin > **Empty trash
   bin...** removes everything in it. Both ask first and can't be undone.
 - Items stay in the bin until you restore them or empty it.
-- To turn the bin off: Nexus > Options > Addons > Chat Messages, **General** tab, untick **Use a trash bin for
+- To turn the bin off: the settings' **Library** tab (Trash bin), untick **Use a trash bin for
   deleted folders and macros**. Delete then asks first and removes items for good. Anything
   already in the bin stays there until you empty it.
 
@@ -213,7 +213,7 @@ The buttons are in groups:
 - **The gear** (last): opens and closes the [Settings window](#settings).
 
 With nothing in the library yet, the tree says so and points to **New macro**, and to the
-example macros in the settings (**Add the example macros**, General tab).
+example macros in the settings (**Add the example macros**, Library tab).
 
 ## Settings
 
@@ -225,8 +225,19 @@ a **Chat Messages settings** window of its own, so you don't have to go through 
 - a key, if you set one for **Show/hide Chat Messages settings** in Nexus > Options > Keybinds
   (none by default).
 
-Both show the same settings (the **General**, **Backups** and **Restore** tabs): a change in one
-shows in the other at once. The window uses the addon's text size; Nexus' page keeps Nexus' font.
+Both show the same settings, in five tabs: a change in one shows in the other at once.
+
+- **General:** **Open macro library**, **Take the tour**, **Show what's new after each update**,
+  and the [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
+  show).
+- **Text and language:** [Text size](#text-size), the [Language](Languages), and your own
+  language files.
+- **Library:** the [trash bin](#trash-bin), **Add the example macros**, the quick menu
+  (**Recently sent**), and the map list the filters use.
+- **Backups** and **Restore:** see [Backups and Restore](Backups-and-Restore).
+
+Each tab is split into titled sections. Where a setting has a longer explanation, hover the grey
+**(?)** after it. The window uses the addon's text size; Nexus' page keeps Nexus' font.
 The window remembers where you put it and how big it was.
 
 <!-- screenshot: settings-window.png (docs/screenshots.md) -->
@@ -234,7 +245,7 @@ The window remembers where you put it and how big it was.
 
 ## Text size
 
-The **Text size** dropdown (in the settings' General tab: the gear at the end of the toolbar)
+The **Text size** dropdown (in the settings' **Text and language** tab: the gear at the end of the toolbar)
 sets how big the text is in all of this addon's windows: the library, the Import window, the
 quick menu, the Settings window and their tooltips. Nexus' own options page isn't changed.
 
