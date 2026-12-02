@@ -81,6 +81,8 @@ Examples
 - Names are up to 100 characters. Two items in the same folder can't have the same name.
 - **New folder** and **New macro** at the top create the item in the folder shown as "New items
   go into: ..." (the selected folder, or the top level).
+- A new macro starts with one empty line to **Current** (the chat tab that's open), with the
+  cursor in its message box: type the message, or pick another channel first.
 - **New folder** is refused where the folder would go past level 6.
 - When you create or rename a folder, the name box also has **Active in:** PvE, WvW, PvP: the
   game modes everything in the folder is limited to (see

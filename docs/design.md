@@ -344,6 +344,8 @@ The details pane for a selected macro, top to bottom:
   character count, move up/down arrows and a delete **x**. A Whisper line has a narrow
   **Recipient** box in the same row, a Squad line its **Broadcast** tick box. A line over 199
   characters gets a red count and one red sentence under the row. A wide **+ Add line** below.
+  A macro made with **New macro** starts with one empty line to Current, its message box focused
+  (owner, 2026-12-02; only there: imports, the examples and Duplicate keep their own lines).
   Today each line takes three rows (arrows, channel and Remove; the text; the count).
 - **Three folding sections**, each showing a summary in its header when closed:
   **Where it's active:** Everywhere / PvE, 3 maps ...; **Hotkey and favourite:** Ctrl+F1;

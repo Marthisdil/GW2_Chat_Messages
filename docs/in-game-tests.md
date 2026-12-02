@@ -59,7 +59,7 @@ current build.
 | 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V7's toolbar has a **Send log** button now (2026-12-02). | Not run yet |
+| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | Not run yet |
 | 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
 | 11 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet |
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
@@ -503,7 +503,7 @@ steps; none points at the Advanced section; step 8 names the box.
 
 ### V. The macro editor layout
 
-The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V8 with
+The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V9 with
 **Advanced options** off, then V5 with it on.
 
 **V1. The header.** Select `Two`:
@@ -595,6 +595,18 @@ options** off:
   overlaps, and dragging still works;
 - with **Advanced options** on and **Raw text** chosen: no rows, no handles; back on **Lines**:
   the handles are back.
+
+**V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
+- **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
+  message, and the cursor is already in that message box: type `hello` without clicking first;
+- **Send now** with an empty first line (make another new macro and send it straight away): it's
+  refused with "There's nothing to send: every line is empty.", and nothing is typed in chat;
+- the same from the tree's right-click **New macro inside** and the empty-space **New macro at
+  the top level**: each starts with one empty Current line;
+- **Duplicate** a macro, and add the example macros again: they keep their own lines (no extra
+  empty line);
+- while the cursor is in the new line's box, a macro hotkey does nothing (text box focused);
+  click elsewhere and it works again.
 
 **V5. Advanced on.** Tick **Advanced options**:
 - an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
@@ -1611,7 +1623,7 @@ E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X8  X9
 L1  L2  L3
 W1  W2  W3  W4  W5
-V1  V2  V3  V4  V6  V7  V8  V5
+V1  V2  V3  V4  V6  V7  V8  V9  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
 P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P10 (did the arrows or Enter reach the game?):  P9
 T1  T2  T3  T4  T5  T6
