@@ -4728,7 +4728,7 @@ namespace
             MarkDirty();
         }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
-        // Import and export share one menu (the text size is in Settings > General).
+        // Import and export share one menu (the text size is in Settings > Text and language).
         nextGroup(UiFont::ButtonWidth(T("Import and export")));
         if (ImGui::Button(T("Import and export"))) ImGui::OpenPopup("##import_export");
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Share macros with other players, or bring theirs in."));
@@ -5548,10 +5548,12 @@ namespace
         ImGui::Separator();
     }
 
-    // "(?)" after the last item: the longer explanation shows when it's hovered.
+    // "(?)" after the last item (under it when it doesn't fit): the longer explanation shows when
+    // it's hovered.
     void HelpMarker(const char* aText)
     {
-        ImGui::SameLine();
+        const float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
+        if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + UiFont::TextWidth("(?)") <= right) ImGui::SameLine();
         ImGui::TextDisabled("(?)");
         if (ImGui::IsItemHovered())
         {
@@ -6251,7 +6253,7 @@ namespace
                          "used by a hotkey. They stay until you empty the bin. "
                          "Off: Delete asks first and removes the item for good. Items already in the bin stay "
                          "there, and the bin stays visible, until you empty it."));
-            ImGui::TextDisabled(T("Deleted items wait in a bin at the bottom of the library until you empty it."));
+            if (s_TrashOn) ImGui::TextDisabled(T("Deleted items wait in a bin at the bottom of the library until you empty it."));
             if (!s_Tree.Trash().empty()) ImGui::TextDisabled(T("The trash bin holds %zu item(s)."), s_Tree.Trash().size());
 
             SettingsHeading(T("Example macros"));

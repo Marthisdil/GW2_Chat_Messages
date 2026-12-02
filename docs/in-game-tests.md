@@ -877,12 +877,13 @@ window and on the Nexus page:
   *Advanced options* last;
 - **Text and language:** *Text size* (the dropdown and its note), *Language* (the dropdown), and
   *Your own language files* (the checkbox; ticked, its buttons and the folder text);
-- **Library:** *Trash bin* (the checkbox, **(?)**, one grey line, and how many items it holds
-  when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
+- **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
+  off), and how many items it holds when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
   it, **Recently sent** with **(?)** and **Clear the list** when it isn't empty), *Map list* (the
   count and date, **(?)**; **Refresh map list** only with the box on);
 - each section has a title in the folder colour with a line under it, and some space above;
 - hover each **(?)**: its tooltip has the long explanation and wraps (no text off the screen);
+  in a narrow window a **(?)** that doesn't fit goes under its setting instead of off the edge;
 - at the biggest text size, make the window narrow: the tab bar scrolls (arrows) instead of
   cutting tabs off, and nothing runs off the edge;
 - pick the Library tab, close the window and open it again: it's still on Library (until the
