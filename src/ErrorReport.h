@@ -22,8 +22,10 @@ namespace ErrorReport
     };
 
     // The text copied to the clipboard: addon and version, time, what was done, the error, where,
-    // and "Check my setup"'s list when one is given (SetupCheck::ToText, CRLF lines).
-    std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup = std::string());
+    // "Check my setup"'s list when one is given (SetupCheck::ToText, CRLF lines), and the send
+    // log's last entries when given (SendLog::ToText).
+    std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup = std::string(),
+                       const std::string& aSendLog = std::string());
 
     // Adds a report to the end of the queue, unless it's the same action and message as the last
     // one (a repeated click). Keeps at most kMaxQueued, dropping the oldest.

@@ -15,7 +15,8 @@ chat for you, from a hotkey, a menu or a button.
 
 - **Folders:** keep macros in folders nested up to 6 levels deep (for example
   expansion › map › event), or at the top level. Drag and drop to rearrange, or sort A–Z.
-  A search box finds macros by name, line text or hotkey.
+  A search box finds macros by name, line text or hotkey. A macro shows its channel by colour,
+  and in words too if you like (`[Party + Say]`).
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
@@ -31,6 +32,8 @@ chat for you, from a hotkey, a menu or a button.
     pick a macro from nested menus, with your favourites and the macros you sent last at the top.
   - **Send now** in the library. **Preview**, next to it, shows exactly what would be typed
     (placeholders filled in, channel commands added) without sending anything.
+  - A **send log** lists your last sends and what happened to each (sent, or why not), so "did
+    my hotkey fire?" has an answer. It's kept only until the game closes, without your text.
 - **Filters:** limit a macro, or a whole folder, to PvE, WvW or PvP, and to certain maps. A
   folder's filter applies to everything inside it, on top of each macro's own. Hotkeys and the
   quick menu only use macros that are active where you are, so one key can do different things

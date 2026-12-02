@@ -51,22 +51,23 @@ current build.
 | 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. | Not run yet |
+| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V7's toolbar has a **Send log** button now (2026-12-02). | Not run yet |
 | 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
-| 11 | P. Search box | 2 | A3, F1. | Not run yet |
+| 11 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet |
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
 | 13 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet |
 | 14 | O. Trash bin | 2 | Nothing. | Not run yet |
-| 15 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). | Not run yet |
-| 16 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
-| 17 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
-| 18 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 19 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on. | Not run yet |
-| 20 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new): your Chat key noted (it's cleared and put back). | Not run yet |
-| 21 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
-| 22 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
-| 23 | M. Text size | 4 | Nothing. | Not run yet |
-| 24 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
+| 15 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Not run yet |
+| 16 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet |
+| 17 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
+| 18 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
+| 19 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
+| 20 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on. | Not run yet |
+| 21 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet |
+| 22 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
+| 23 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
+| 24 | M. Text size | 4 | Nothing. | Not run yet |
+| 25 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
 
 ## How to report
@@ -575,8 +576,8 @@ is cut off.
 **V7. Toolbar, hover preview and empty texts.** *(new, 2026-11-30)* Still with **Advanced
 options** off:
 - the toolbar is in groups with a wider gap between them: **New folder**, **New macro** | **Expand
-  all**, **Collapse all**, **Sort A-Z** | **Import and export** | the gear. There's no **Text
-  size** dropdown in it any more (it's in the gear's Text and language tab);
+  all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** and the gear. There's
+  no **Text size** dropdown in it any more (it's in the gear's Text and language tab);
 - **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
   **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
   (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
@@ -689,8 +690,9 @@ here. Go into WvW (or the Edge of the Mists): the label changes to **Only active
 label says.
 
 **P7. Search in the quick menu (pop-up).** Open the quick menu with its key: the cursor is
-already in the search box at the top. Type `say`: the menu becomes a flat list, `Say  (Test)`,
-coloured by channel, with its hotkey on the right and the line preview on hover. Press **Enter**:
+already in the search box at the top, whose hint says "Search (arrows pick, Enter sends)". Type
+`say`: the menu becomes a flat list, `Say  (Test)`, coloured by channel, with its hotkey on the
+right and the line preview on hover; it's highlighted (the only result). Press **Enter**:
 `Say` is sent and the menu closes. Open it again: the box is empty and the folders are back. Type
 `zzz`: "No macro active here matches". **(question)** While typing in the box, did any letter, or
 the Enter, also reach the game (chat opening, a skill, movement)?
@@ -699,6 +701,26 @@ the Enter, also reach the game (chat opening, a skill, movement)?
 not focused. Click it and type `say`: the same flat list. Click `Say` to send it. Close and reopen
 the menu: the box is empty. A macro that isn't active here (P6's `Emote` in WvW) never shows in the
 results.
+
+**P10. Arrow keys in the quick menu's search.** *(new, 2026-12-02)* Open the quick menu with
+its key and type `t` (so `Test`'s macros all match: several results):
+- the first result is highlighted (a filled box behind it, its text still readable); press
+  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
+  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
+  which one arrives in chat) and the menu closes;
+- type a different text: the highlight starts on the first result again;
+- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
+  the hovered one; clicking sends the clicked one;
+- with **Advanced options** off and a macro linked to a text file among the results (session K):
+  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
+  is highlighted and Enter does nothing;
+- with a few hundred matches (P9's library), arrow down past the bottom of the menu: the menu
+  scrolls to keep the highlight in view (only the first 30 are listed);
+- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
+  the same;
+- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
+  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
+  arrow keys for movement.
 
 **P9. Searching a big library.** Import or make a library with a few hundred macros (copy a
 folder several times with Duplicate). Type in the library's search box: the tree follows each
@@ -734,7 +756,9 @@ game:
 - that line's channel box shows **? guild_hall** in red, with an error under it: it won't be
   sent;
 - **Send now**: nothing is sent, and the error window names the line and the channel; the
-  hotkey and the quick menu send nothing either;
+  hotkey and the quick menu send nothing either; the Send log (session Z) lists the try as
+  **Failed** with the same reason;
+- with the channel names on (Y9), `Two`'s grey text shows `guild_hall` as it was written;
 - Advanced options on: the **Raw text** tab shows a note instead of the text; right-click >
   Export > as .txt is refused with its own message; if `Two` is linked to a file, the link
   section says it isn't kept in step (the file doesn't change); linking another macro with such
@@ -930,6 +954,81 @@ grey line and **Check now**, and no list yet. Then:
   in game"); nothing is typed and no key is pressed;
 - at the biggest text size, in a narrow window: the lines and their grey details wrap, nothing
   runs off the edge.
+
+**Y9. Channel names after macros.** *(new, 2026-12-02)* In the Library tab, the first section is
+*How macros look* with **Show each macro's channels after its name** (unticked) and a **(?)**
+whose tooltip explains it. Before ticking it, the tree and the quick menu look as before. Tick it:
+- in the tree, each macro has its channels in grey after its name (and hotkey): `Say  [Ctrl+F1]
+  [Say]`, `Two  [Say + Party]` (or whatever its two channels are), `Whisper  [W: <your name>]`;
+  folders have none. Add a squad line with **Broadcast** ticked to a macro: `[... + Squad
+  broadcast]`. Give a macro lines in five different channels: three are named, then "+ 2 more";
+- the grey text sits right after the name, on the same baseline, at every text size (M1);
+  change the text size with the box ticked: it moves with the name, never overlapping it;
+- a favourite (`*`), a search match (yellow highlight on the name, "(found in its lines)"),
+  and a macro whose hotkey is off ("needs Ctrl/Alt/Shift", F7) all still read right, with the
+  channels after them;
+- with **Advanced options** off, a macro linked to a text file (session K) shows the channels,
+  then "(advanced option)";
+- make the library narrow: the tree's sideways scrollbar reaches the end of the longest grey
+  text;
+- dragging a row, clicking it, right-clicking it and the hover preview all work as before;
+- edit a macro's line channel: its grey text changes within half a second;
+- open the quick menu: each macro shows its channels after its name too (in its colour), in the
+  folders, Favourites, Recently sent and the search results;
+- untick the box: the grey text is gone in both places. Tick it and restart the game: still on.
+
+### Z. Send log
+
+All new (2026-12-02). The **Send log** lists your last 50 sends and what happened to each. Use
+the `Test` folder from A3 (`Say` on Ctrl+F1 from F1, `Two`, `Whisper`).
+
+**Z1. Opening it.** In the library's toolbar, **Send log** sits just before the gear; its tooltip
+says "Your last sends and what happened to each: sent, or why not." Click it: the **Send log**
+window opens in front, with a grey line saying what it lists and that it's kept until the game
+closes without what your lines say, **Copy to clipboard**, **Clear**, and (before any send)
+"Nothing sent yet." with a grey note about hotkeys pressed while a text box is open. Close it
+with its x. Right-click the chat bubble icon: **Send log** is under **Settings** and opens it
+too. Move and resize it, close it and open it again: it keeps its place and size. At the biggest
+text size its text and buttons fit, and the window grows to match.
+
+**Z2. Sends listed.** With the Send log open, send `Say` with **Send now**, `Two` from the quick
+menu, and `Say` with Ctrl+F1. Newest first, each row has:
+- the time (your clock, `14:03:22`), the macro's name, **Send now** / **Quick menu** /
+  **Hotkey** with `Ctrl+F1` in grey under it, the channels (`Say`; `Two`'s two), and **Sent** in
+  green with "Sent 1 line." or "Sent 2 lines.";
+- while `Two` is going out, its row says **Sending** in grey, then turns into **Sent**;
+- `Whisper` (send it): its channels say "Whisper", without the name;
+- the game keeps its input while the window is open: move, turn the camera, use skills.
+
+**Z3. Refused, failed and ignored.**
+- Hold Shift and click **Send now** on `Say` (as in D2): a **Refused** row in yellow with the
+  "Shift, Ctrl, Alt or Windows key is held down" reason (and the error window, as before);
+- send `Two` and press Escape while it's going out (as in D5): its row becomes **Failed** in red,
+  with the reason;
+- send `Two` from the library and press Ctrl+F1 while it's still going out: a grey **Ignored**
+  row for `Say` (Hotkey), "Another macro was still sending.";
+- press Ctrl+F1 three times quickly: one **Sent** row, then one **Ignored x2** row ("Pressed again
+  within a second of its last send."), not two rows;
+- *(advanced option)* with **Cooldown:** 10 on `Say` (F9), press Ctrl+F1 twice: **Sent**, then
+  **Ignored** "Its cooldown wasn't over yet."; set it back to 0;
+- open chat and press Ctrl+F1 while typing: nothing is sent and nothing is listed (the hotkey
+  went to the chat box).
+
+**Z4. Copy, clear and privacy.** Click **Copy to clipboard** ("Copied." shows) and paste into
+Notepad: one line per row, newest first, like `14:03:22  Sent  "Say" (Hotkey Ctrl+F1, Say): Sent 1
+line.`; the text of your lines (`test 1`...) and the whisper's name appear nowhere. Click
+**Clear**: "Nothing sent yet." again. Fill it again, then restart the game (or reload the addon in
+Nexus): it's empty. In the addon folder, no new file holds the log.
+
+**Z5. From a failed send.** *(Advanced options off)* **Send now** on a macro linked to a text file
+(session K): a **Refused** row with the "advanced option" reason. Then do N5's failed send: the
+error window's **Send log** opens the window in front of the library (or brings it forward if
+it's open behind), and the error window stays in front of it until you click **OK**.
+
+**Z6. Many sends.** Send macros (or press a hotkey) until the log has more than 50 rows' worth:
+it shows 50, the oldest dropped, and the window scrolls with the column titles staying at the
+top. With 50 rows shown, the game doesn't stutter while the window is open (watch the frame rate,
+or use the frame recorder, session X).
 
 ### H. Filters (where a macro is active)
 
@@ -1299,10 +1398,13 @@ the middle of the screen, saying the error is copied, that the form opens in you
 
 **N5. Check my setup from a failed send.** *(new, 2026-12-02)* Clear **Chat** in Nexus > Options
 > Game Keybinds (note your key first) and send a macro from the library:
-- the error window has a grey line about Check my setup and a **Check my setup** button (an
-  error that isn't a send, like N1's `test` folder, has neither);
+- the error window has a grey line about Check my setup and the send log, and the **Check my
+  setup** and **Send log** buttons (an error that isn't a send, like N1's `test` folder, has
+  none of them);
 - **Copy to clipboard**, paste into Notepad: after "In game: ..." comes "Setup check:" and the
-  list, one line each, with "Problem: Chat key: not set in Nexus - ...";
+  list, one line each, with "Problem: Chat key: not set in Nexus - ...", then "Last sends (newest
+  first):" with this send as "Failed" (or "Refused") and the reason, and up to 9 earlier sends;
+- **Send log** opens the Send log window in front (session Z), with this send at the top;
 - close the Settings window, click **Check my setup**: it opens in front at the **General** tab,
   scrolled to *Check my setup*, with the list just checked (Chat key: Problem). With the window
   already open on another tab, the button switches it to General;
@@ -1418,7 +1520,7 @@ back to about the same size.
 **M2. Everything follows.** At the biggest size, check: the tree, the macro editor (the header and its **...** menu, lines,
 Where it's active, Hotkey and favourite, Note, and Advanced with Raw text and the text file link), the Rename and Delete pop-ups, the Import window, the
 quick menu pop-up, the Quick Access right-click menu, the welcome window and What's new (session
-W), the Settings window (session Y), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
+W), the Settings window (session Y), the Send log window (session Z; new 2026-12-02), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
 
 **M3. Nothing cut off.** At the biggest size, make the library window narrow:
 - toolbar buttons that don't fit move to a second row (fewer now: four groups, 2026-11-30);
@@ -1453,8 +1555,10 @@ Italiano): the addon stays in English, the dropdown shows **Follow Nexus (it)**,
 Nexus stays in English. Restart the game: still French. Pick **Follow Nexus** again afterwards.
 
 **Q3. German in the windows.** With German on, open the library, the macro editor, the Import
-window, the trash bin's pop-ups, the error window (e.g. a duplicate name) and the tour (options
-page, **Take the tour**). Note anything cut
+window, the trash bin's pop-ups, the error window (e.g. a duplicate name), the tour (options
+page, **Take the tour**) and the Send log (new 2026-12-02: its column titles, results and
+reasons, after a send or two). With the channel names on (Y9), the tree shows German channel
+names, and a whisper as `[F: Name]`. Note anything cut
 off, overlapping or running out of a window, at the default and the biggest text size.
 
 **Q4. Accented letters.** In French and German, letters like é, è, à, ç, ö, ü and ß show
@@ -1517,16 +1621,17 @@ L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
-P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P9
+P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P10 (did the arrows or Enter reach the game?):  P9
 T1  T2  T3  T4  T5  T6
 R1  R2  R3  R4  R5  R6  R7  R8
 O1  O2  O3 (long name too)  O4  O5
-Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6  Y7  Y8 (any line wrong?):
+Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6  Y7  Y8 (any line wrong?):  Y9
+Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
-N1 (pasted text):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup lines):
+N1 (pasted text):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup and last-send lines):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5

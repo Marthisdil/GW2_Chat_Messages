@@ -33,6 +33,12 @@ namespace
         CHECK(ToText(bare, "v1", "OK: Chat key: set in Nexus\r\n") ==
               "Chat Messages v1 error\r\nError: Oops.\r\nSetup check:\r\nOK: Chat key: set in Nexus\r\n");
         CHECK(!bare.SetupHint);
+
+        // The send log's last entries go after it.
+        CHECK(ToText(bare, "v1", "OK: x\r\n", "12:00:00  Sent  \"A\" (Hotkey): Sent 1 line.\r\n") ==
+              "Chat Messages v1 error\r\nError: Oops.\r\nSetup check:\r\nOK: x\r\n"
+              "Last sends (newest first):\r\n12:00:00  Sent  \"A\" (Hotkey): Sent 1 line.\r\n");
+        CHECK(ToText(bare, "v1", "", "L\r\n") == "Chat Messages v1 error\r\nError: Oops.\r\nLast sends (newest first):\r\nL\r\n");
     }
 
     void TestQueue()

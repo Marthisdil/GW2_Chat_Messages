@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 55).
+  next one (the last given is 58).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -64,14 +64,15 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 
 ### 2. The library window
 
-Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. Take `text-size.png` last, then set the text size back to Nexus font.
+Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. For `channel-tags.png` tick **Show each macro's channels after its name** (gear > Library), and untick it afterwards: the other pictures are taken without it. Take `text-size.png` last, then set the text size back to Nexus font.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 1 | `library-window.png` | The whole library window: a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*) with one expanded, and a macro selected so the editor shows on the right in the new layout (2026-11-26: the name with **Send now** / **Preview** / **...**, the grey line in sentences ("In Raids > Wing 3. Active everywhere."), **Lines (n)** with one row per line, then the folded **Where it's active**, **Hotkey and favourite** and **Note** sections; with **Advanced options** off, so no **Advanced** section). The empty **Search (Ctrl+F)** box and the unticked **Only active in ...** checkbox show above the tree. | README, wiki Home, The macro library | Captured (2026-11-25), retake |
 | 6 | `tree-context-menu.png` | Right-click menu on a folder in the library tree (shows **Move up** / **Move down**, the new **Move to...**, Export, Import into this folder, Sort...). The menu has a new item (2026-11-30). | The macro library | Captured (2026-11-30), retake |
 | 50 | `move-to.png` | Right-click a macro inside a folder > **Move to...**: the **Move to...** window (its first line names the macro) with **Top level** and the folders indented as a tree, one folder picked (highlighted), the folder it's in now greyed out (hover it so the tooltip "It's in this folder now." shows), and **Move** / **Cancel** at the bottom. | The macro library | Needed |
-| 52 | `import-export-menu.png` | The toolbar's **Import and export** menu open (**Import...**, **Export all**, **Export some...**, **Exports folder**), the mouse over one so its tooltip shows, with the toolbar's groups visible behind it. | Import and export | Needed |
+| 52 | `import-export-menu.png` | The toolbar's **Import and export** menu open (**Import...**, **Export all**, **Export some...**, **Exports folder**), the mouse over one so its tooltip shows, with the toolbar's groups visible behind it (since 2026-12-02 the last group is **Send log** and the gear). | Import and export | Needed |
+| 58 | `channel-tags.png` | With **Show each macro's channels after its name** ticked (gear > Library tab): the library tree with four or five macros showing their channels in grey after the name, e.g. `[Squad broadcast]`, `[Party + Say]`, `[Map]`, `[W: Name]` (blur the name, or use a made-up one), one with a hotkey and one favourite (`*`) so the order shows. Crop to the tree. | The macro library | Needed |
 | 53 | `tree-preview.png` | The mouse resting on a macro in the library tree (one with two channels and a short note, e.g. **Two channels**): its preview tooltip with the note in grey and each line with its channel. Crop to the tree and the tooltip. | The macro library | Needed |
 | 17 | `text-size.png` | The library window at the biggest text size, with the Settings window's **Text size** dropdown (gear > Text and language tab) open in front of it. The dropdown left the toolbar (2026-11-30). | The macro library | Captured (2026-11-30), retake |
 | 54 | `tree-grab-handles.png` | Dragging a macro by its grab handle (the dotted column at the tree's left edge): the drop line between two rows, or a folder framed for "into", and the drag tooltip showing the macro's name and "Above ..." / "Into ...". Crop to the tree. | The macro library | Needed |
@@ -111,13 +112,14 @@ Tick **Advanced options** (options page, General tab). The same macro, linked to
 
 ### 5. Sending in game
 
-Chat visible, in a party or squad if you can (so every line shows), and the library closed for `send-alert.png`.
+Chat visible, in a party or squad if you can (so every line shows), and the library closed for `send-alert.png`. For `send-log.png`, send a few macros first (Send now, a hotkey, the quick menu), one refused or stopped, and a hotkey pressed twice quickly.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 2 | `chat-result.png` | The game's chat box right after sending a multi-line macro, showing two or three lines in different channels (e.g. squad, party, map). | README | Captured (2026-11-25), retake |
 | 15 | `send-alert.png` | A Nexus alert on screen from a hotkey that couldn't send, with the error window it also opens. Easiest: give two macros that are both active here the same hotkey, then press it with the library closed. | Safety and troubleshooting | Needed |
 | 18 | `error-window.png` | The error window with "What you did" and the OK / Copy to clipboard buttons. Easiest: toolbar **Export all** with an empty library, or select a folder 6 levels deep and click **New folder**. (A duplicate name shows it as a pop-up over the name box, which works too.) | Safety and troubleshooting | Needed |
+| 57 | `send-log.png` | The **Send log** window after a few sends: rows newest first with the time, macro, **Send now** / **Hotkey** (its key in grey) / **Quick menu**, the channels, and the results: two or three **Sent** (green), one **Refused** or **Failed** (yellow or red, with its reason, e.g. Escape pressed while sending), and one **Ignored x2** (grey, a hotkey pressed twice quickly). The library's toolbar with its **Send log** button behind it, if it fits. | Sending macros | Needed |
 | 51 | `report-github.png` | The **Report it on GitHub?** window in front of the error window, right after **Copy to clipboard** (the error window's "Copied." showing behind it), with **Open the bug report form** / **Not now**. | Reporting a problem | Needed |
 
 ### 6. The quick menu
@@ -127,7 +129,7 @@ A few favourites (one a folder), a few macros sent recently, and a macro with a 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 3 | `quick-menu.png` | The quick menu open from right-clicking the chat bubble icon: the empty search box at the top, nested folders under it, and the mouse over a macro (one with a note) so its note and line preview show. | README, Sending macros | Captured (2026-11-25), retake |
-| 22 | `quick-menu-search.png` | The quick menu pop-up (opened by its key) with `say` or another word typed in its search box: the flat result list with each macro's folders in brackets, the mouse over one so its preview shows. | Sending macros | Needed |
+| 22 | `quick-menu-search.png` | The quick menu pop-up (opened by its key) with a word typed in its search box that finds three or more macros: the flat result list with each macro's folders in brackets, the second result highlighted with the down arrow (since 2026-12-02), and the mouse over another so its preview shows. | Sending macros | Needed |
 | 35 | `quick-menu-favourites.png` | The quick menu with 2-3 **Favourites** (one a folder opened as a sub-menu, one faded because it isn't active on this map) and 2-3 **Recently sent** macros above the folders (each with its folders in brackets), and the library behind it showing a favourite with `*` after its name. | Sending macros | Needed |
 
 ### 7. Import and export
@@ -176,10 +178,10 @@ its row in the list moves to Done.
 | Image | What to change | Noted |
 |---|---|---|
 | `chat-result.png` | The middle line is the game's red "No one hears you." because nobody was near for the **Say** line. Retake with someone nearby, or with a macro whose lines go to Party and Squad, so every line shows as sent. | 2026-11-25 |
-| `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint is also cut off ("Search (Enter sends the f..."); retake after that's fixed. | 2026-11-25 |
+| `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint was also cut off ("Search (Enter sends the f..."); since 2026-12-02 it reads "Search (arrows pick, Enter sends)" and the box is as wide as the hint, so retake with a build from then on. | 2026-11-25 |
 | `tour-step.png` | A thin scrollbar shows inside the step's box, at its right edge (fixed in #124: the box's padding is rounded and its scrollbar is off). Retake the same view with a build from #124 or later. | 2026-11-30 |
 | `welcome.png` | The welcome now has the tour's look: a thick yellow border and a solid background (2026-11-30). Retake the same first-run view. | 2026-11-30 |
-| `library-window.png` | The settings gear at the end of the toolbar is now a gear picture (it was drawn from shapes and looked like a sun, 2026-11-30), the toolbar is in groups with an **Import and export** menu and no Text size, and the grey line under the macro's name reads as sentences ("In Raids > Wing 3. Active everywhere.", 2026-11-30). The tree also has a column of grab handles (2026-12-01). Retake the same view. | 2026-11-30 |
+| `library-window.png` | The settings gear at the end of the toolbar is now a gear picture (it was drawn from shapes and looked like a sun, 2026-11-30), the toolbar is in groups with an **Import and export** menu and no Text size, and the grey line under the macro's name reads as sentences ("In Raids > Wing 3. Active everywhere.", 2026-11-30). The tree also has a column of grab handles (2026-12-01), and the toolbar a **Send log** button before the gear (2026-12-02). Retake the same view. | 2026-11-30 |
 | `tree-context-menu.png` | The item menu has a new **Move to...** entry (2026-11-30). Retake the same folder menu with a build from this PR or later. | 2026-11-30 |
 | `starter-library.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |
 | `folder-filters.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |

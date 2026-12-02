@@ -307,6 +307,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   gathers the facts and draws it; `Storage::CheckFolderLater` does the test write on the writer
   thread. Read-only: it never presses a key. No Nexus or ImGui dependency. Tested by
   `tests/SetupCheckTests.cpp`.
+- `src/SendLog.*`: the send log's rules (the last 50 sends in memory, `Log::Add`/`Finish`,
+  repeated ignored presses counted up, `ToText` for the clipboard and a send failure's report)
+  and `ChannelSummary` (a macro's channels in words: the log, and the library's and quick menu's
+  channel tags). Never holds a line's text. `Ui.cpp` adds the entries on the render thread (from
+  `SendMacro` and the sender's status in `PollSender`; the sender itself doesn't know about it)
+  and draws the window. No Nexus or ImGui dependency. Tested by `tests/SendLogTests.cpp`.
 - `src/SendPlan.*`: turns a macro's lines into the exact send steps (open chat, wait, type, Tab
   for whispers, Enter, wait) and validates them. No Nexus or ImGui dependency. Tested by
   `tests/SendPlanTests.cpp`.

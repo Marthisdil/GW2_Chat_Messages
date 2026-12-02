@@ -19,12 +19,16 @@ In full screen, the browser opens behind the game: switch to it with Alt+Tab.
 *Screenshot to come: the Report it on GitHub? window.*
 
 The copied error already has the addon's version and build, the time, what you did, the error
-and where you were in game. Nothing is sent anywhere until you send the form yourself.
+and where you were in game. When a macro couldn't be sent, it also has the setup check and your
+last 10 sends (from the [send log](Sending-Macros#send-log): macro names and channels, never
+what the lines say). Nothing is sent anywhere until you send the form yourself.
 
 ## Without an error window
 
 Open the [bug report form](https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml)
-and leave **Error report** empty. Fill in **Addon version** and **Build** by hand instead: they're
+and leave **Error report** empty, or paste the [send log](Sending-Macros#send-log) there (its
+**Copy to clipboard**) when a hotkey or a send didn't do what you expected. Fill in **Addon
+version** and **Build** by hand instead: they're
 at the top of the addon's settings (the gear at the end of the library's toolbar, or Nexus >
 Options > Chat Messages), for example "Chat Messages 2026.11.30.1412.Dev" and "Build abc1234,
 2026-11-30 14:12 UTC".

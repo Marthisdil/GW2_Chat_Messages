@@ -70,6 +70,9 @@ the same channel as the last line.
 <!-- screenshot: macro-editor-lines.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Lines tab.*
 
+<!-- screenshot: line-drag.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: dragging a line by its handle, with the drop line and the tooltip.*
+
 | Channel | Command | Notes |
 |---|---|---|
 | Current | (none) | Whichever channel chat opens on. Game commands like `/wave` go here. |

@@ -210,6 +210,8 @@ The buttons are in groups:
   macros, each alphabetically.
 - **Import and export**: a menu with **Import...**, **Export all**, **Export some...** and
   **Exports folder** (see [Import and export](Import-and-Export)).
+- **Send log**: your last sends and what happened to each (see
+  [Sending macros](Sending-Macros#send-log)).
 - **The gear** (last): opens and closes the [Settings window](#settings).
 
 With nothing in the library yet, the tree says so and points to **New macro**, and to the
@@ -233,8 +235,9 @@ Both show the same settings, in five tabs: a change in one shows in the other at
   show).
 - **Text and language:** [Text size](#text-size), the [Language](Languages), and your own
   language files.
-- **Library:** the [trash bin](#trash-bin), **Add the example macros**, the quick menu
-  (**Recently sent**), and the map list the filters use.
+- **Library:** [channel names after macros](#channel-names), the [trash bin](#trash-bin),
+  **Add the example macros**, the quick menu (**Recently sent**), and the map list the filters
+  use.
 - **Backups** and **Restore:** see [Backups and Restore](Backups-and-Restore).
 
 Each tab is split into titled sections. Where a setting has a longer explanation, hover the grey
@@ -276,3 +279,14 @@ above them), the same preview as in the [quick menu](Sending-Macros#quick-menu).
 *Screenshot to come: a macro's lines shown on hover in the library.* A folder whose own filter (or a folder above it) is off here
 is dimmed too, with everything inside it. A folder with a filter shows it after its name, like
 `Roaming  [WvW, 2 maps]`.
+
+## Channel names
+
+A macro takes the colour of its first line's channel. To see its channels in words too, tick
+**Show each macro's channels after its name** in the settings' **Library** tab. Each macro then
+shows them in grey after its name, in line order and each once, for example `[Squad]`,
+`[Party + Say]`, `[Squad broadcast]` or `[W: Name]` (after three, "+ 2 more"). The quick menu
+shows them after the name too. It's off by default.
+
+<!-- screenshot: channel-tags.png (docs/screenshots.md) -->
+*Screenshot to come: the library with channel names after the macros.*
