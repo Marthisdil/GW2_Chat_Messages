@@ -553,6 +553,29 @@ bool Storage::ReadBackupText(const std::string& aName, std::string& aText)
     return !in.bad();
 }
 
+bool Storage::ReadAddonFile(const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing)
+{
+    aText.clear();
+    aMissing = false;
+    const fs::path dir = AddonDir();
+    if (dir.empty() || !aName) return false;
+    const fs::path file = dir / aName;
+    std::error_code ec;
+    if (!fs::exists(file, ec))
+    {
+        aMissing = !ec;
+        return false;
+    }
+    const auto size = fs::file_size(file, ec);
+    if (ec || size > aMaxBytes) return false;
+    std::ifstream in(file, std::ios::binary);
+    if (!in) return false;
+    aText.resize(static_cast<size_t>(size));
+    in.read(aText.data(), static_cast<std::streamsize>(aText.size()));
+    aText.resize(static_cast<size_t>(in.gcount()));
+    return !in.bad();
+}
+
 bool Storage::ReadBackup(const std::string& aName, MacroTree::Tree& aTree, std::string& aError)
 {
     std::string text;

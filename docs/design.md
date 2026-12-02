@@ -303,6 +303,9 @@ reading a newer one (someone going back a version, or importing a friend's expor
     - the **frame recorder** (2026-11-28), only in builds made on the owner's PC: hidden, and a
       recording stops when the box is turned off. Not per-macro; behind the box because it's a
       developer's tool (`docs/performance.md`, "The frame recorder").
+    - the **test checklists** (2026-12-02), in the same local builds only: the buttons on the
+      options page and the two Quick Access menu items are hidden, and the windows close. A tool
+      for testing, not a feature (see "Test checklists").
     The options page counts the macros that use one (linked, with a cooldown) while it's off.
   - Your own language files were behind it from 2026-11-25 to 2026-11-26; they now have their
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file
@@ -1043,6 +1046,37 @@ need, each with a plain-word state and what to do.
   holds to store the result, never during file work). Gathering the facts on click walks the tree
   twice (broadcast macros, linked macros): only on a click or a Copy. **Saved files:** no change
   (the test file is deleted at once).
+
+## Test checklists
+
+Owner, 2026-12-02 (todo 3.1). Two windows for working through `docs/in-game-tests.md` and
+`docs/screenshots.md` without tabbing out of the game. *(`src/Checklist.*`, the rules, tested
+by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
+
+- **Only in builds made on the owner's PC,** like the frame recorder: the same
+  `CHATMSG_PERF_RECORDER` define (also passed to the resource compiler), so no published release
+  has them. `tools\check_no_recorder.ps1` also looks for `Checklist::kMarker` and the resource
+  types `TESTLIST` and `SHOTLIST` in every DLL CI builds.
+- **The lists are the docs as they were at build time:** the `.rc` builds both files in (types
+  `TESTLIST` and `SHOTLIST`), parsed once when a window first opens. Tests: the sessions under
+  the "Priority" headings up to "Report template", each check's id, title and text, a session's
+  "needs" from the Progress table, and the template. Screenshots: the rows not yet "Captured",
+  plus the retakes with their reason, in their groups. The unit tests parse the real files, so
+  a change that breaks the format fails `run_tests.ps1`.
+- **Behind Advanced options:** buttons under the frame recorder (General tab) and two items in
+  the Quick Access right-click menu, only while the box is on.
+- **In-game tests:** one folding header per session; per check Pass / Fail / Skip, Clear and an
+  optional note (500 bytes). **Hide marked checks**. **Copy report** fills in the report template:
+  the Build line gets this build's stamp, each id gets " ok", " FAIL", " skip" or " changed",
+  and the notes follow as `[id: note]`.
+- **Screenshots needed:** a "taken" tick per picture, and a copy of the taken pictures' list.
+- **Saved in `<addon>\checklist.json`** (`"format"` 1, local builds only, never in a release):
+  per check id its result, note, the build stamp it was marked with and a hash of the check's
+  text; per picture file name the same for its row. A mark whose hash no longer matches the
+  built-in text shows as changed (check it again); marks for ids that are gone are kept. Read and
+  written on the writer thread (`Storage::ReadAddonFile`, `Storage::Post` with a key), never on
+  the render thread; a change is saved a second later, and on unload. A file that can't be read
+  is never overwritten: the window says so and nothing is saved until it's fixed or deleted.
 
 ## Import / export
 

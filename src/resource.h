@@ -14,3 +14,8 @@
 
 // CHANGELOG.md (resource type "NOTES"), for "What's new" after an update (docs/design.md, "Update notes").
 #define IDR_CHANGELOG   301
+
+// The test checklists' lists (resource types "TESTLIST" and "SHOTLIST"): docs\in-game-tests.md
+// and docs\screenshots.md, only in builds made on the owner's PC (CHATMSG_PERF_RECORDER).
+#define IDR_TESTLIST    401
+#define IDR_SHOTLIST    402
