@@ -170,24 +170,8 @@ own opt-in (off by default), and only changes colours, nothing about what's sent
 Re-ranked 2026-12-02 (owner): six ideas came up from section 5, rated medium or large (each says
 why), and the step-by-step macros are new. Order: what helps the first release (the test
 checklist), then what most players see or use, then the bigger pickers, then the items that
-need more brainstorming and sit closest to ArenaNet's macro policy.
-
-### An in-game test checklist window (local builds only) (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **medium**. A script turns `docs/in-game-tests.md` into a built-in resource at build time, a window lists the checks with pass/fail/skip and notes, and a result file in the report template's format; plus the local-build define and the CI check that keeps it out of releases, as for the frame recorder.
-
-`docs/in-game-tests.md` has well over a hundred checks, done by hand with a text file beside
-the game. A window in builds made on the owner's PC (like the frame recorder,
-`CHATMSG_PERF_RECORDER`-style define, never in a published release) lists the checks for this
-build's session order, with pass / fail / skip and a note per check, and saves a result file in
-the addon folder in the report template's format, ready to paste back.
-- **Developer:** faster testing and no lost notes; section 1's biggest job. **Player:** none
-  directly, which is why it's never shipped.
-- Points to settle: built from `docs/in-game-tests.md` at build time (a script turns it into a
-  resource) or typed in; CI's `check_no_recorder.ps1` check extended to it.
-
-**Advanced option?** Yes, as the frame recorder is: local builds only, and hidden behind the box
-there too, since it's a tool, not a feature.
+need more brainstorming and sit closest to ArenaNet's macro policy. The test checklist was
+built on 2026-12-02 ("Test checklists" in `docs/design.md`).
 
 ### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
 

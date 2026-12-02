@@ -111,6 +111,9 @@ namespace Storage
     bool DeleteBackup(const std::string& aName);
     // The file's text (at most kMaxBackupBytes). False if it can't be read.
     bool ReadBackupText(const std::string& aName, std::string& aText);
+    // A file directly in the addon folder (a fixed name, never a path), at most aMaxBytes.
+    // aMissing: it isn't there (that's not an error). Writer jobs only, never the render thread.
+    bool ReadAddonFile(const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing);
     // Reads a backup into aTree; aTree is only changed on success. aError says why not.
     bool ReadBackup(const std::string& aName, MacroTree::Tree& aTree, std::string& aError);
 

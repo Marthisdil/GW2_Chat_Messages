@@ -13,6 +13,7 @@ void RunLinkSyncTests();
 void RunTextSizeTests();
 void RunErrorReportTests();
 void RunSetupCheckTests();
+void RunChecklistTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunLocalizationTests();
@@ -46,6 +47,7 @@ int main()
     RunTextSizeTests();
     RunErrorReportTests();
     RunSetupCheckTests();
+    RunChecklistTests();
     RunTrashTests();
     RunSearchTests();
     RunLocalizationTests();

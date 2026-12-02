@@ -181,6 +181,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   offered by **Start recording**; lines only to party, squad without broadcast or a made-up
   whisper), compiled only with `CHATMSG_PERF_RECORDER` or `CHATMSG_UNIT_TESTS` (`run_tests.ps1`
   defines it). No Nexus or ImGui dependency. Tested by `tests/PerfSampleTests.cpp`.
+  `src/Checklist.*`: the test checklists' rules (parsing `docs/in-game-tests.md` and
+  `docs/screenshots.md`, built into local DLLs as resource types `TESTLIST`/`SHOTLIST`; the
+  marks in `checklist.json`; the filled-in report), compiled like `PerfSample.*`. No Nexus or
+  ImGui dependency. Tested by `tests/ChecklistTests.cpp`, which also parses the real docs: keep
+  their format. `check_no_recorder.ps1` looks for its `kMarker` too (`docs/design.md`, "Test
+  checklists").
 - `src/Storage.*`: the addon folder (looked up once in `Storage::Init`), the writer thread
   (`Init`/`Shutdown`, `Post`, `Flush`: `docs/design.md`, "Saving off the render thread"; writer
   jobs only use `Storage`/`Backups` and what they're given, never the tree or ImGui), atomic

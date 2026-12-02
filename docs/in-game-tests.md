@@ -48,7 +48,7 @@ current build.
 | 3 | D. Refusals and recovery | 1 | A3. | Not run yet |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 6 | X. Frame recorder | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
+| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
 | 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. | Not run yet |
@@ -318,11 +318,12 @@ cooldown is still set (and the hotkey works at once). Set it back to `0`.
 **E1.** Add a Squad line with **Broadcast** ticked. As commander it goes out as a squad broadcast;
 when you're not commander, the same macro is sent as normal squad chat.
 
-### X. Frame recorder
+### X. Frame recorder and test checklists
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
-have it. Turn **Advanced options** on (options page, General tab). The recorder sits under the
-box. `docs/performance.md`, "The frame recorder", explains the file.
+have them. Turn **Advanced options** on (options page, General tab). The recorder and the test
+checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
+the file; `docs/design.md`, "Test checklists", the checklists.
 
 **X1. Hidden while the box is off.** With Advanced options off, the options page shows no
 frame recorder. Turn the box on: it appears under it.
@@ -385,6 +386,27 @@ the addon's average stays under 1% of the frame; no frame over 2 ms in the addon
 add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
 maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
 `in gameplay`.
+
+**X8. The In-game tests window.** *(new, 2026-12-02)* With Advanced options off, the options
+page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
+or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
+- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
+  with its letter, title, priority and "n of m marked", and inside it what the session needs;
+- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change; **Clear**
+  takes a mark off; **Hide marked checks** hides the marked ones;
+- **Copy report** and paste it into a text file: the report template, the Build line with this
+  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
+- close it, unload and load the addon, open it again: the marks and the note are still there
+  (`checklist.json` in the addon folder);
+- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
+  check says its text changed and shows " changed" in the report; the others keep their marks.
+
+**X9. The Screenshots needed window.** *(new, 2026-12-02)* Open **Screenshots needed** (from
+the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
+group by group with what to set up first, each with its number, file name and what it shows (and
+the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
+pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
+Turn Advanced options off: both windows close and the buttons are gone.
 
 ### L. Final checks
 
@@ -1489,7 +1511,7 @@ B1  B2  B3  B3b  B4 (what arrived):  B5 (any line missing?):
 D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
 E1
-X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X8  X9
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5

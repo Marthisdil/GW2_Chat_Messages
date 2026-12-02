@@ -1,0 +1,273 @@
+// Tests for Checklist (the in-game test and screenshot checklists, local builds only). They also
+// read the real docs/in-game-tests.md and docs/screenshots.md, so a change to their format that
+// the checklists can't read fails here.
+
+#include <fstream>
+#include <iterator>
+#include <set>
+#include <string>
+
+#include "Checklist.h"
+#include "TestCheck.h"
+
+using namespace Checklist;
+
+namespace
+{
+    std::string ReadFile(const char* aPath)
+    {
+        std::ifstream in(aPath, std::ios::binary);
+        return std::string(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
+    }
+
+    const char* kTests =
+        "# In-game tests\r\n"
+        "\r\n"
+        "## Progress\r\n"
+        "\r\n"
+        "| # | Session | Priority | Needs | State |\r\n"
+        "|---|---|---|---|---|\r\n"
+        "| 1 | A. Loading | 1 | A **fresh** folder. | Not run yet |\r\n"
+        "\r\n"
+        "## How to report\r\n"
+        "\r\n"
+        "**Z9. Not a check.** It's before the priorities.\r\n"
+        "\r\n"
+        "## Priority 1: game input\r\n"
+        "\r\n"
+        "Run these first.\r\n"
+        "\r\n"
+        "### A. Loading\r\n"
+        "\r\n"
+        "Start with a `fresh` folder.\r\n"
+        "\r\n"
+        "**A1. Loading.** Start the game.\r\n"
+        "In the log: `Loaded`.\r\n"
+        "\r\n"
+        "**A1b. Examples** *(new, 2026-12-02)* The examples\r\n"
+        "- are **there**;\r\n"
+        "\r\n"
+        "## Priority 3: everyday\r\n"
+        "\r\n"
+        "### AA. Two letters\r\n"
+        "\r\n"
+        "**AA12. Big.** Text.\r\n"
+        "\r\n"
+        "**AA13.** No title.\r\n"
+        "\r\n"
+        "## Report template\r\n"
+        "\r\n"
+        "```\r\n"
+        "Build: (stamp from the log)   Nexus version:\r\n"
+        "A1  A1b (did it?):  AA12  B7\r\n"
+        "Nexus log warnings:\r\n"
+        "```\r\n"
+        "\r\n"
+        "## Done (passed checks)\r\n"
+        "\r\n"
+        "**A2. Done.** Passed.\r\n";
+
+    void TestParseTests()
+    {
+        const Tests t = ParseTests(kTests);
+        CHECK(t.Sessions.size() == 2);
+        if (t.Sessions.size() != 2) return;
+        const Session& a = t.Sessions[0];
+        CHECK(a.Letter == "A" && a.Title == "Loading" && a.Priority == 1);
+        CHECK(a.Intro == "Start with a fresh folder.");
+        CHECK(a.Needs == "A fresh folder.");
+        CHECK(a.Checks.size() == 2);
+        if (a.Checks.size() == 2)
+        {
+            CHECK(a.Checks[0].Id == "A1" && a.Checks[0].Title == "Loading");
+            CHECK(a.Checks[0].Text == "Start the game.\nIn the log: Loaded.");
+            CHECK(a.Checks[1].Id == "A1b" && a.Checks[1].Title == "Examples");
+            CHECK(a.Checks[1].Text == "(new, 2026-12-02) The examples\n- are there;");
+            CHECK(a.Checks[0].Hash.size() == 16 && a.Checks[0].Hash != a.Checks[1].Hash);
+        }
+        const Session& aa = t.Sessions[1];
+        CHECK(aa.Letter == "AA" && aa.Priority == 3 && aa.Checks.size() == 2 && aa.Checks[0].Id == "AA12");
+        CHECK(aa.Checks.size() == 2 && aa.Checks[1].Id == "AA13" && aa.Checks[1].Title.empty() && aa.Checks[1].Text == "No title.");
+        CHECK(aa.Needs.empty());
+        CHECK(t.Template.size() == 3 && t.Template[1] == "A1  A1b (did it?):  AA12  B7");
+
+        // A changed text changes the hash; the same text keeps it (marks stay).
+        std::string changed = kTests;
+        changed.replace(changed.find("Start the game."), 15, "Start the game!");
+        const Tests t2 = ParseTests(changed);
+        CHECK(t2.Sessions[0].Checks[0].Hash != a.Checks[0].Hash);
+        CHECK(t2.Sessions[0].Checks[1].Hash == a.Checks[1].Hash);
+        CHECK(ParseTests(std::string(kTests)).Sessions[0].Checks[0].Hash == a.Checks[0].Hash);
+        // LF files read the same as CRLF ones.
+        std::string lf;
+        for (const char c : std::string(kTests))
+            if (c != '\r') lf += c;
+        CHECK(ParseTests(lf).Sessions[0].Checks[0].Hash == a.Checks[0].Hash);
+        CHECK(ParseTests("").Sessions.empty());
+    }
+
+    void TestReport()
+    {
+        const Tests t = ParseTests(kTests);
+        Results r;
+        r.Checks["A1"]   = {EResult::Pass, "", "abc", t.Sessions[0].Checks[0].Hash};
+        r.Checks["A1b"]  = {EResult::Fail, "no Filters folder", "abc", t.Sessions[0].Checks[1].Hash};
+        r.Checks["AA12"] = {EResult::Skip, "", "abc", "0000000000000000"}; // marked against older text
+        const std::string rep = Report(t, r, "b4d140a, 2026-12-02 07:53 UTC");
+        CHECK(rep == "Build: b4d140a, 2026-12-02 07:53 UTC   Nexus version:\r\n"
+                     "A1 ok  A1b FAIL (did it?):  AA12 changed  B7  [A1b: no Filters folder]\r\n"
+                     "Nexus log warnings:\r\n");
+        CHECK(Done(r, t.Sessions[0].Checks[0]) && Done(r, t.Sessions[0].Checks[1]));
+        CHECK(!Done(r, t.Sessions[1].Checks[0])); // stale
+        CHECK(Stale(r.Checks["AA12"], t.Sessions[1].Checks[0]));
+    }
+
+    const char* kShots =
+        "# Screenshots\n"
+        "\n"
+        "## The list\n"
+        "\n"
+        "### 1. First run\n"
+        "\n"
+        "A **fresh** folder.\n"
+        "\n"
+        "| # | File name | What to capture | Used in | Status |\n"
+        "|---|---|---|---|---|\n"
+        "| 44 | `welcome.png` | The **welcome**. | The macro library | Captured (2026-11-30), retake |\n"
+        "| 46 | `whats-new.png` | What's new. | Installation | Needed |\n"
+        "| 47 | `done.png` | Done. | Home | Captured (2026-11-20) |\n"
+        "\n"
+        "### 2. All done\n"
+        "\n"
+        "| # | File name | What to capture | Used in | Status |\n"
+        "|---|---|---|---|---|\n"
+        "| 9 | `old.png` | Old. | Home | Captured |\n"
+        "\n"
+        "## Retakes\n"
+        "\n"
+        "| Image | What to change | Noted |\n"
+        "|---|---|---|\n"
+        "| `welcome.png` | The new look. | 2026-11-30 |\n"
+        "\n"
+        "## Done\n"
+        "\n"
+        "| 1 | `x.png` | x | x | Captured |\n";
+
+    void TestParseShots()
+    {
+        const std::vector<ShotGroup> g = ParseShots(kShots);
+        CHECK(g.size() == 1); // group 2 has nothing left to take
+        if (g.size() != 1) return;
+        CHECK(g[0].Title == "1. First run" && g[0].Setup == "A fresh folder.");
+        CHECK(g[0].Shots.size() == 2);
+        if (g[0].Shots.size() != 2) return;
+        CHECK(g[0].Shots[0].Number == 44 && g[0].Shots[0].File == "welcome.png" && g[0].Shots[0].What == "The welcome.");
+        CHECK(g[0].Shots[0].Retake == "The new look.");
+        CHECK(g[0].Shots[1].File == "whats-new.png" && g[0].Shots[1].Retake.empty() && g[0].Shots[1].Status == "Needed");
+
+        Results r;
+        r.Shots["whats-new.png"] = {true, "abc", g[0].Shots[1].Hash};
+        CHECK(!Stale(r.Shots["whats-new.png"], g[0].Shots[1]));
+        CHECK(ShotsReport(g, r, "abc") == "Screenshots taken (build abc):\r\n- #46 whats-new.png\r\n");
+        CHECK(ShotsReport(g, Results{}, "abc") == "Screenshots taken (build abc):\r\n(none yet)\r\n");
+    }
+
+    void TestResultsJson()
+    {
+        Results r;
+        r.Checks["A1"]  = {EResult::Pass, "fine", "b4d140a, 2026-12-02", "0123456789abcdef"};
+        r.Checks["J3b"] = {EResult::Skip, "", "x", "0123456789abcdef"};
+        r.Checks["B1"]  = {EResult::None, "", "", ""}; // nothing to keep
+        r.Shots["welcome.png"] = {true, "x", "0123456789abcdef"};
+        Results back;
+        std::string err;
+        CHECK(ParseResults(ResultsJson(r), back, err));
+        CHECK(back.Checks.size() == 2 && back.Checks["A1"].Note == "fine" && back.Checks["A1"].Result == EResult::Pass);
+        CHECK(back.Checks["J3b"].Result == EResult::Skip && back.Checks["A1"].Hash == "0123456789abcdef");
+        CHECK(back.Shots.size() == 1 && back.Shots["welcome.png"].Taken);
+
+        // Bad entries are left out; a bad file is refused.
+        CHECK(ParseResults(R"({"checks":{"../x":{"result":"pass"},"A1":{"result":"pass","hash":"zz","note":"a\u0001b"},
+                              "B2":"pass"},"shots":{"..\\a.png":{"taken":true},"b.png":{"taken":false}}})", back, err));
+        CHECK(back.Checks.size() == 1 && back.Checks["A1"].Hash.empty() && back.Checks["A1"].Note == "ab");
+        CHECK(back.Shots.empty());
+        CHECK(!ParseResults("{not json", back, err) && !err.empty());
+        CHECK(!ParseResults("[1,2]", back, err));
+        CHECK(!ParseResults(std::string(kMaxFile + 1, ' '), back, err));
+        CHECK(ParseResults("{}", back, err) && back.Checks.empty());
+    }
+
+    void TestNotesAndPlain()
+    {
+        CHECK(CleanNote("a\tb\nc") == "abc");
+        CHECK(CleanNote(std::string(600, 'x')).size() == kMaxNote);
+        std::string umlauts;
+        for (int i = 0; i < 300; i++) umlauts += "\xC3\xA4"; // 600 bytes of a two-byte character
+        const std::string cut = CleanNote(umlauts);
+        CHECK(cut.size() == kMaxNote && (static_cast<unsigned char>(cut.back()) & 0xC0) == 0x80);
+        CHECK(Plain("**A** `b` *(new)* c") == "A b (new) c");
+        CHECK(HashOf("a") != HashOf("b") && HashOf("").size() == 16);
+    }
+
+    // The real lists: everything to do parses, ids are unique and match their session, and the
+    // report template names exactly the checks still to do.
+    void TestRealFiles()
+    {
+        const std::string md = ReadFile("docs/in-game-tests.md");
+        CHECK(!md.empty());
+        const Tests t = ParseTests(md);
+        CHECK(t.Sessions.size() >= 10);
+        CHECK(!t.Template.empty());
+        std::set<std::string> ids, inTemplate;
+        for (const Session& s : t.Sessions)
+        {
+            CHECK(s.Priority >= 1 && s.Priority <= 4);
+            CHECK(!s.Checks.empty() || !s.Intro.empty()); // a session with all done says so
+            for (const Check& c : s.Checks)
+            {
+                CHECK(c.Id.rfind(s.Letter, 0) == 0 && c.Id.size() > s.Letter.size() &&
+                      c.Id[s.Letter.size()] >= '0' && c.Id[s.Letter.size()] <= '9');
+                CHECK(!c.Text.empty()); // the title may be empty ("**E1.** Add a Squad line...")
+                const bool fresh = ids.insert(c.Id).second;
+                CHECK(fresh);
+                if (!fresh) std::printf("  duplicate check id %s\n", c.Id.c_str());
+            }
+        }
+        for (const std::string& line : t.Template)
+        {
+            std::string word;
+            for (size_t i = 0; i <= line.size(); i++)
+            {
+                const char c = i < line.size() ? line[i] : ' ';
+                if (std::isalnum(static_cast<unsigned char>(c))) word += c;
+                else
+                {
+                    if (ids.count(word)) inTemplate.insert(word);
+                    word.clear();
+                }
+            }
+        }
+        for (const std::string& id : ids)
+            if (!inTemplate.count(id)) { std::printf("  %s isn't in the report template\n", id.c_str()); CHECK(false); }
+
+        const std::vector<ShotGroup> g = ParseShots(ReadFile("docs/screenshots.md"));
+        CHECK(!g.empty());
+        std::set<std::string> files;
+        for (const ShotGroup& grp : g)
+            for (const Shot& s : grp.Shots)
+            {
+                CHECK(s.Number > 0 && s.File.size() > 4 && s.File.compare(s.File.size() - 4, 4, ".png") == 0);
+                CHECK(!s.What.empty() && files.insert(s.File).second);
+            }
+    }
+}
+
+void RunChecklistTests()
+{
+    TestParseTests();
+    TestReport();
+    TestParseShots();
+    TestResultsJson();
+    TestNotesAndPlain();
+    TestRealFiles();
+}

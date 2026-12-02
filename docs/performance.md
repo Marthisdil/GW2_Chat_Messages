@@ -116,3 +116,11 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   (`docs/wiki/Frame-Rate.md`, owner, 2026-11-28) describes it as how the addon is measured,
   with the method (in-game check X6) and, once X6 has run, the results. Keep that page in step
   when the recorder, the sample library or the rules above change.
+
+## The test checklists
+
+The In-game tests and Screenshots needed windows (`docs/design.md`, "Test checklists") use the
+same local-only define as the recorder, so no published release has them. While both windows
+are closed the only per-frame cost is one compare (`ChecklistStep`, for a waiting save). The
+lists come from the DLL's resources, parsed once; the marks are read and written on the writer
+thread.
