@@ -6282,10 +6282,6 @@ namespace
 
 namespace
 {
-    // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
-    // window (docs/design.md, "Settings window"). One function, so both always show the same
-    // settings: they read and write the same values, and a change in one shows in the other at
-    // once. Pop-ups opened here open and draw at the calling window's own ID level.
     // The General tab's "Check my setup": a button and the last check's list.
     void DrawSetupCheck(bool aScrollHere)
     {
@@ -6317,6 +6313,10 @@ namespace
         ImGui::PopTextWrapPos();
     }
 
+    // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
+    // window (docs/design.md, "Settings window"). One function, so both always show the same
+    // settings: they read and write the same values, and a change in one shows in the other at
+    // once. Pop-ups opened here open and draw at the calling window's own ID level.
     void DrawSettings(bool aOwnWindow)
     {
         s_SettingsInOwnWindow = aOwnWindow;
@@ -6330,8 +6330,8 @@ namespace
         // Tabs by what they're about; the tab bar scrolls when they don't fit (big text, narrow window).
         if (!ImGui::BeginTabBar("##chatmsg_options", ImGuiTabBarFlags_FittingPolicyScroll)) return;
         // "Check my setup" from the error window: our own window opens at the General tab, at the check.
+        // ImGui switches tabs a frame after SetSelected, so the request stays until the tab is drawn.
         const bool setupHere = aOwnWindow && s_SetupTabRequest;
-        if (setupHere) s_SetupTabRequest = false;
         if (ImGui::BeginTabItem(T("General###chatmsg_tab_general"), nullptr, setupHere ? ImGuiTabItemFlags_SetSelected : 0))
         {
             SettingsHeading(T("Your library"), true);
@@ -6347,6 +6347,7 @@ namespace
 
             SettingsHeading(T("Check my setup"));
             DrawSetupCheck(setupHere);
+            if (setupHere) s_SetupTabRequest = false; // scrolled there: done
 
             // Last on the first tab: it changes what the other tabs show.
             SettingsHeading(T("Advanced options"));

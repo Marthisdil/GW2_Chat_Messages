@@ -1033,7 +1033,8 @@ need, each with a plain-word state and what to do.
 - **In the error report:** **Copy to clipboard** on a send failure adds "Setup check:" and the
   list, one item per line ("Problem: Chat key: not set in Nexus - Set ..."), gathered at that
   moment (no disk work; the folder line is the newest test write's result).
-- **Read-only:** it never presses a key, opens chat or changes a setting.
+- **Read-only:** it never presses a key, opens chat or changes a setting. (The test write
+  creates the addon folder when it's missing, as the first save would.)
 - **Advanced options:** not behind the box. It's for everyone, most of all new players whose
   first send fails, and it only reads. It works the same with the box off and on (with the box
   off it adds the linked-macros line when there are any).
