@@ -1153,7 +1153,11 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
 - **Behind Advanced options:** buttons under the frame recorder (General tab) and two items in
   the Quick Access right-click menu, only while the box is on.
 - **In-game tests:** one folding header per session; per check Pass / Fail / Skip, Clear and an
-  optional note (500 bytes). **Hide marked checks**. **Copy report** fills in the report template:
+  optional note (500 bytes). A check marked **Pass** is hidden at once (and a session whose
+  checks all passed): it moves to Done in the doc with the next update. **Show passed checks**
+  shows them again (to clear a mistaken Pass); **Hide marked checks** also hides Fail and Skip
+  (owner, 2026-12-02). A check moved back from Done starts with `*(re-test, date: why)*` after
+  its title (`Check::Retest`) and shows a yellow **Re-test** tag. **Copy report** fills in the report template:
   the Build line gets this build's stamp, each id gets " ok", " FAIL", " skip" or " changed",
   and the notes follow as `[id: note]`.
 - **Screenshots needed:** a "taken" tick per picture, and a copy of the taken pictures' list.

@@ -120,6 +120,26 @@ namespace
         CHECK(Done(r, t.Sessions[0].Checks[0]) && Done(r, t.Sessions[0].Checks[1]));
         CHECK(!Done(r, t.Sessions[1].Checks[0])); // stale
         CHECK(Stale(r.Checks["AA12"], t.Sessions[1].Checks[0]));
+        // Passed: a Pass that isn't stale (the window hides those).
+        CHECK(Passed(r, t.Sessions[0].Checks[0]));
+        CHECK(!Passed(r, t.Sessions[0].Checks[1]));  // Fail
+        CHECK(!Passed(r, t.Sessions[1].Checks[1]));  // not marked
+        r.Checks["AA12"].Result = EResult::Pass;
+        CHECK(!Passed(r, t.Sessions[1].Checks[0]));  // a Pass on older text: shown again
+    }
+
+    void TestRetest()
+    {
+        const Tests t = ParseTests("## Priority 1: x\n\n### A. Loading\n\n"
+                                   "**A1. Loading.** *(re-test, 2026-12-03: the icon changed)* Start the game.\n\n"
+                                   "**A2. Tree.** *(new, 2026-12-01)* Build it; a *(re-test* later in the text doesn't count.\n\n"
+                                   "**A3. Plain.** Text.\n\n## Report template\n\n```\nA1  A2  A3\n```\n");
+        CHECK(t.Sessions.size() == 1);
+        if (t.Sessions.size() != 1 || t.Sessions[0].Checks.size() != 3) { CHECK(false); return; }
+        CHECK(t.Sessions[0].Checks[0].Retest);
+        CHECK(t.Sessions[0].Checks[0].Text == "(re-test, 2026-12-03: the icon changed) Start the game.");
+        CHECK(!t.Sessions[0].Checks[1].Retest);
+        CHECK(!t.Sessions[0].Checks[2].Retest);
     }
 
     const char* kShots =
@@ -281,6 +301,7 @@ void RunChecklistTests()
 {
     TestParseTests();
     TestReport();
+    TestRetest();
     TestParseShots();
     TestResultsJson();
     TestNotesAndPlain();

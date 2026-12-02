@@ -260,6 +260,9 @@ namespace Checklist
                 const std::string raw = Join(body);
                 check->Text = Plain(raw);
                 check->Hash = HashOf(check->Id + "\n" + check->Title + "\n" + raw);
+                // "**A1. Loading.** *(re-test, 2026-12-03: why)* ...": moved back from Done.
+                const size_t first = raw.find_first_not_of(" \t");
+                check->Retest = first != std::string::npos && raw.compare(first, 9, "*(re-test") == 0;
             }
             else if (session) session->Intro = Plain(Join(body));
             body.clear();
@@ -507,6 +510,12 @@ namespace Checklist
     {
         const auto m = aResults.Checks.find(aCheck.Id);
         return m != aResults.Checks.end() && m->second.Result != EResult::None && !Stale(m->second, aCheck);
+    }
+
+    bool Passed(const Results& aResults, const Check& aCheck)
+    {
+        const auto m = aResults.Checks.find(aCheck.Id);
+        return m != aResults.Checks.end() && m->second.Result == EResult::Pass && !Stale(m->second, aCheck);
     }
 
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild)

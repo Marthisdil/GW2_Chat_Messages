@@ -31,6 +31,14 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
   the report template lists its checks in the same order.
 - A check that passes moves to [Done](#done-passed-checks); one a change makes due again moves
   back to its session and the Progress table.
+- **Passed, then due again (owner, 2026-12-02):** a check that moves back from Done is labelled
+  right after its title: `**A1. Loading.** *(re-test, YYYY-MM-DD: what changed)* ...`. The
+  In-game tests window shows it with a yellow **Re-test** tag, and its old Pass shows as changed.
+  Its Done table row goes, and its Progress row says what to re-test. When it passes again, the
+  label goes with it back into Done.
+- **The In-game tests window** (local builds) hides a check as soon as it's marked **Pass**: it
+  moves to Done here with the next update, from the pasted report. **Show passed checks** brings
+  them back, to clear a Pass made by mistake.
 
 ## Progress
 
@@ -43,7 +51,7 @@ current build.
 
 | # | Session | Priority | Needs | State |
 |---|---|---|---|---|
-| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A2 passed (PR #15 build); re-check A1's last part and A2's two *Re-check* points; A1b to A6 not run yet |
+| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`, in Done). A2 passed except dragging by the grab handles (fixed 2026-12-02: re-check that part). A3 to A6 not run yet |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. B3b's last point: a line too long once filled in (I4). | Not run yet |
 | 3 | D. Refusals and recovery | 1 | A3. | Not run yet |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
@@ -62,7 +70,7 @@ current build.
 | 17 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
 | 18 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
 | 19 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 20 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on. | Not run yet |
+| 20 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | Not run yet |
 | 21 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet |
 | 22 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
 | 23 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
@@ -110,42 +118,6 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 
 ### A. Loading and the library
 
-**A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
-(the build's version and stamp; `+changes` after the commit if it was built with uncommitted
-edits) and no warnings. Right-click the DLL > Properties > Details: File version and Product
-version show the version, Comments shows the same stamp.
-The chat bubble icon (a speech bubble with a lightning bolt, since 2026-11-25; re-check it with
-a build from then on) is in the Nexus bar, sharp at the bar's size, and turns cream while the
-mouse is over it. Clicking it opens and closes the library; so does your
-library key. Nexus > Options > Addons > Chat Messages shows the version, the build stamp under it
-("Build abc1234, ..."), and an **Open macro library** button that works.
-Under the build stamp: **Chat Messages on GitHub** and **ArenaNet's macro policy** in the link
-colour, underlined. Hovering one shows the hand cursor and its address; clicking it opens that
-page in your browser (the repository; ArenaNet's "Policy: Macros and Macro Use"). Back in the
-game, keys and Tab work. The line under them says the addon only sends messages you start.
-In the addon folder, `imports\` and `exports\` exist (delete both before starting the game to
-check they're created).
-
-**A1b. Example macros.** Close the game. In the addon folder, rename `macros.json` to
-`macros.keep.json` and `macros.json.bak` to `macros.keep.bak` (if you have them), and in `settings.json` delete the lines
-`"examples_added": true`, `"welcome_shown": true` and `"welcome_pending"` (keep the file valid JSON). Start the game:
-the examples are added without asking and the welcome offers the tour (session W); **Not now**: the library has an
-**Examples** folder with Hello, Basics, Placeholders and Filters (Filters has In WvW and In
-Lion's Arch inside), in the addon's language, and no macro has a hotkey. Preview `Two channels`
-and `Roll a die`. In PvE, `Stack on tag` is dimmed (WvW only) and `Meet at the bank` too unless
-you're in Lion's Arch. Delete the Examples folder and restart: it doesn't come back. On the
-addon's page in Nexus options, click **Add the example macros**: the library opens and asks "Add
-the examples again?" (they were added before); **Add**: a new Examples folder, selected. Rename it
-to `Mine`, move it into another folder, and add a macro of your own inside it. Click the button
-again: "Replace the examples?" names `Mine`, counts its folders and macros (yours included) and
-says the old one goes to the trash bin. **Cancel**: nothing changes. Again, **Replace**: a fresh
-Examples folder in `Mine`'s place (same folder), and `Mine` with your macro is in the trash bin.
-No "Examples (2)" anywhere. Restore `Mine` from the bin: it comes back beside the new one; click
-the button: the prompt names the new Examples folder, not `Mine`. Turn the trash bin off in the
-options: the prompt says the old folder is deleted for good. Then close the game, delete
-the new `macros.json` and `macros.json.bak`, put `macros.keep.json` and `macros.keep.bak` back
-under their old names, and start again: your own library, no examples added.
-
 **A2. Building the tree.** In the library:
 - **New folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
   next, so the deepest is 6 folders deep. A 7th folder inside the deepest one is refused with a
@@ -158,7 +130,12 @@ under their old names, and start again: your own library, no examples added.
   all: each does what it says.
 - Drag a macro into another folder, and drag a folder into a folder: both move. Dragging a folder
   into its own sub-folder, or so that it would end up more than 6 deep, is refused. (Dragging by
-  the grab handle: U7.)
+  the grab handle: U7.) *Re-check (2026-12-02):* with the `fe94522` build everything in A2
+  passed except dragging by the grab handles at the tree's left: the handle said "Drag to move
+  it", but nothing moved. Only a row's name took the drop, not the handle column or the indent
+  before a deeper row's name, so a drag down the handles was let go over nothing. Every row
+  now takes the drop from the handle column on. Drag a macro by its handle straight down the
+  handle column and let go next to another row: it moves there (U7 checks the rest).
 - Delete a folder with macros in it: with the trash bin on (the default) it goes straight to
   the **Trash bin** at the bottom of the tree (session O tests the bin). *Re-check the old
   pop-up:* untick the trash bin in the addon's Nexus options, delete another folder with macros
@@ -394,8 +371,13 @@ page shows no checklist buttons and the Quick Access right-click menu has no **I
 or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
 - it lists this file's sessions as it was when the DLL was built, tier by tier, each header
   with its letter, title, priority and "n of m marked", and inside it what the session needs;
-- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change; **Clear**
-  takes a mark off; **Hide marked checks** hides the marked ones;
+- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
+  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
+  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
+  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
+- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
+  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
+  says it passed before); without the label no tag shows;
 - **Copy report** and paste it into a text file: the report template, the Build line with this
   build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
 - close it, unload and load the addon, open it again: the marks and the note are still there
@@ -1349,6 +1331,9 @@ opens, and `S1` is selected. Again with a double-click on a folder: it moves at 
   and the tooltip says "Into <folder>"; over the top or bottom of a row: a line between the rows
   and "Above <name>" / "Below <name>". Drop: it moves there. Dragging by the name still works
   the same way;
+- *(re-check, 2026-12-02)* drag a handle straight down the handle column and let go over
+  another row's handle, and over the empty indent left of a deep row's name: the marker shows
+  there too, and the item moves (this failed in A2 with the `fe94522` build);
 - drag a folder by its handle into its own sub-folder: no marker, the tooltip says why in red,
   and dropping does nothing;
 - drag onto the empty space under the tree: a line under the last row, "At the end of the top
@@ -1618,7 +1603,7 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version:   Game language:
-A1  A1b  A2 (both re-checks)  A3  A4 (yellow/red easy to see?):  A5  A6
+A2 (drag by the handles)  A3  A4 (yellow/red easy to see?):  A5  A6
 B1  B2  B3  B3b  B4 (what arrived):  B5 (any line missing?):
 D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
@@ -1654,10 +1639,48 @@ Progress table.
 
 | Check | Result | Build | Notes |
 |---|---|---|---|
+| A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
+| A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
 | C1 | Passed after a fix | PR #83 (`7a24eb6`) | Failed with the PR #81 build (the message after Tab was lost); fixed in PR #82 with pauses after `/w ` and Tab. Whispers send properly (ping 65-68 ms). |
 | C2 | Answered | PR #81 | The game needs Tab for whispers: a space or a pasted `/w Name message` doesn't move to the message box. |
 | C3 | Passed | PR #83 (`7a24eb6`) | The error window stays in front of the library. |
 | D1 | Passed | PR #83 (`7a24eb6`) | Refused with the error, shown in front of the library. |
+
+**A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
+(the build's version and stamp; `+changes` after the commit if it was built with uncommitted
+edits) and no warnings. Right-click the DLL > Properties > Details: File version and Product
+version show the version, Comments shows the same stamp.
+The chat bubble icon (a speech bubble with a lightning bolt, since 2026-11-25; re-check it with
+a build from then on) is in the Nexus bar, sharp at the bar's size, and turns cream while the
+mouse is over it. Clicking it opens and closes the library; so does your
+library key. Nexus > Options > Addons > Chat Messages shows the version, the build stamp under it
+("Build abc1234, ..."), and an **Open macro library** button that works.
+Under the build stamp: **Chat Messages on GitHub** and **ArenaNet's macro policy** in the link
+colour, underlined. Hovering one shows the hand cursor and its address; clicking it opens that
+page in your browser (the repository; ArenaNet's "Policy: Macros and Macro Use"). Back in the
+game, keys and Tab work. The line under them says the addon only sends messages you start.
+In the addon folder, `imports\` and `exports\` exist (delete both before starting the game to
+check they're created).
+
+**A1b. Example macros.** Close the game. In the addon folder, rename `macros.json` to
+`macros.keep.json` and `macros.json.bak` to `macros.keep.bak` (if you have them), and in `settings.json` delete the lines
+`"examples_added": true`, `"welcome_shown": true` and `"welcome_pending"` (keep the file valid JSON). Start the game:
+the examples are added without asking and the welcome offers the tour (session W); **Not now**: the library has an
+**Examples** folder with Hello, Basics, Placeholders and Filters (Filters has In WvW and In
+Lion's Arch inside), in the addon's language, and no macro has a hotkey. Preview `Two channels`
+and `Roll a die`. In PvE, `Stack on tag` is dimmed (WvW only) and `Meet at the bank` too unless
+you're in Lion's Arch. Delete the Examples folder and restart: it doesn't come back. On the
+addon's page in Nexus options, click **Add the example macros**: the library opens and asks "Add
+the examples again?" (they were added before); **Add**: a new Examples folder, selected. Rename it
+to `Mine`, move it into another folder, and add a macro of your own inside it. Click the button
+again: "Replace the examples?" names `Mine`, counts its folders and macros (yours included) and
+says the old one goes to the trash bin. **Cancel**: nothing changes. Again, **Replace**: a fresh
+Examples folder in `Mine`'s place (same folder), and `Mine` with your macro is in the trash bin.
+No "Examples (2)" anywhere. Restore `Mine` from the bin: it comes back beside the new one; click
+the button: the prompt names the new Examples folder, not `Mine`. Turn the trash bin off in the
+options: the prompt says the old folder is deleted for good. Then close the game, delete
+the new `macros.json` and `macros.json.bak`, put `macros.keep.json` and `macros.keep.bak` back
+under their old names, and start again: your own library, no examples added.
 
 **C2. Whisper without Tab (answered 2026-11-25).** Typing `/w YourName test` by hand opens the
 recipient and message boxes after `/w `, but a space after the name stays in the name box, and

@@ -40,6 +40,7 @@ namespace Checklist
         std::string Title; // "Loading"
         std::string Text;  // the check's text, ready to show (markdown marks removed)
         std::string Hash;  // of its id, title and text as written
+        bool        Retest = false; // its text starts with "*(re-test": it passed before and is due again
     };
 
     struct Session
@@ -121,6 +122,8 @@ namespace Checklist
     bool Stale(const ShotMark& aMark, const Shot& aShot);
     // Marked, and not stale.
     bool Done(const Results& aResults, const Check& aCheck);
+    // Marked Pass, and not stale: the window hides it (it moves to Done in the docs with the next update).
+    bool Passed(const Results& aResults, const Check& aCheck);
 
     // The report template filled in: "Build:" gets aBuild, each check id gets "ok", "FAIL",
     // "skip" or "changed" after it, and each line ends with its notes.

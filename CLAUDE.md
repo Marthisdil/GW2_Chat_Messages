@@ -400,7 +400,11 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   picture with no retake pending is in the "Done" table at the bottom of `docs/screenshots.md`
   (under "Retakes"); one waiting on a retake stays in the list as "Captured, retake". When a
   change means a done check must run again or a done picture is out of date, move it back up
-  (the check into its session and the Progress table; the picture's row to "Needed").
+  (the check into its session and the Progress table; the picture's row to "Needed"). A check
+  moved back is labelled `*(re-test, YYYY-MM-DD: why)*` right after its title (owner,
+  2026-12-02: the In-game tests window tags it **Re-test**); put it in the PR that causes it,
+  and ask the owner to review that PR again. The window hides a check as soon as it's marked
+  Pass, so moving passed checks to Done after each pasted report keeps the two in step.
 - The repo is in Dropbox. Compile-time PDB writes (`/Zi`) fail under `C:\Dropbox` with
   `C1090 PDB API call failed`. Use `DebugInformationFormat=OldStyle` (`/Z7`) for Debug.
 - Locally only the VS 2026 v145 toolset is installed; CI (windows-2022) uses v143. Build locally with
