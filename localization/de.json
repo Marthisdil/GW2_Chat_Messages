@@ -958,7 +958,6 @@
     "the GW2 API sent an unexpected answer.": "die GW2-API hat eine unerwartete Antwort geschickt.",
     "you're not on a map right now.": "du bist gerade auf keiner Karte.",
     "the GW2 API has no name for map %u.": "die GW2-API hat keinen Namen für Karte %u.",
-    "The frame recorder is only in Dev builds made on your own PC.": "Den Frame-Rekorder gibt es nur in Dev-Builds, die auf deinem eigenen PC erstellt wurden.",
     "\"%s\" isn't a whole number.": "\"%s\" ist keine ganze Zahl.",
     "use {random}, {random max} or {random min max}.": "verwende {random}, {random max} oder {random min max}.",
     "random numbers aren't available.": "Zufallszahlen sind nicht verfügbar.",
@@ -1075,6 +1074,7 @@
     "Add the examples": "Beispiele hinzufügen",
     "Clicked \"Add the examples\" in the welcome": "Im Willkommensfenster auf „Beispiele hinzufügen“ geklickt",
     "Start empty": "Leer beginnen",
-    "The example macros couldn't be added.": "Die Beispielmakros konnten nicht hinzugefügt werden."
+    "The example macros couldn't be added.": "Die Beispielmakros konnten nicht hinzugefügt werden.",
+    "The frame recorder is only in Dev builds made on your own PC.": "Den Frame-Rekorder gibt es nur in Dev-Builds, die auf deinem eigenen PC erstellt wurden."
   }
 }

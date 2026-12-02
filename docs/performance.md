@@ -64,8 +64,9 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   is passed (CI passes it too). So no published release has it: not Rel, not Beta, and not the
   Dev pre-releases (owner, 2026-11-28). `tools\check_no_recorder.ps1` looks for its marker text
   in every DLL CI builds, and the Release workflow runs it before publishing. Without the define
-  `PerfRecorder.h` is empty inline functions and nothing of it is in the DLL. It also needs a Dev
-  version (`Version.h`).
+  `PerfRecorder.h` is empty inline functions and nothing of it is in the DLL. Any version
+  channel works: a local build keeps it when `Version.h` says Beta or Rel (owner, 2026-12-02;
+  it needed a Dev version before), like the test checklists.
 - **Behind Advanced options:** on the options page (General tab, under the Advanced options
   box), only while the box is on. Turning the box off stops a recording.
 - **What it measures, every frame while recording:** the game's frame (from one `AddonRender`

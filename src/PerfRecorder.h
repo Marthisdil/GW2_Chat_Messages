@@ -44,7 +44,7 @@ namespace PerfRec
     };
 
 #ifdef CHATMSG_PERF_RECORDER
-    bool Available(); // compiled in, and a Dev version
+    bool Available(); // compiled in (a build made on the owner's PC), any version channel
     void Init();      // AddonLoad: says in the log that the recorder is in this build
     void Shutdown();  // AddonUnload, before Storage::Shutdown: stops a recording
 
