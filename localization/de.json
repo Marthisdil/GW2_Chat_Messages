@@ -584,7 +584,7 @@
     "Skip": "Überspringen",
     "%s as it was when this DLL was built (build %s).": "%s so, wie es beim Erstellen dieser DLL war (Build %s).",
     "Loading your marks...": "Deine Markierungen werden geladen...",
-    "checklist.json in the addon folder wasn't read (%s). Your marks aren't saved until you fix or delete it.": "checklist.json im Addon-Ordner wurde nicht gelesen (%s). Deine Markierungen werden erst gespeichert, wenn du sie reparierst oder löschst.",
+    "checklist.json in the addon folder wasn't read (%s). Your marks aren't saved there until you fix or delete it; checklist_report.txt keeps a copy of the ones you make now.": "checklist.json im Addon-Ordner wurde nicht gelesen (%s). Deine Markierungen werden dort erst gespeichert, wenn du die Datei reparierst oder löschst; checklist_report.txt behält eine Kopie der Markierungen, die du jetzt setzt.",
     "Its text changed since you marked it \"%s\" (build %s): check it again.": "Sein Text hat sich geändert, seit du ihn als \"%s\" markiert hast (Build %s): prüfe ihn erneut.",
     "Note (optional)": "Notiz (optional)",
     "In-game tests": "Tests im Spiel",
@@ -602,7 +602,7 @@
     "Retake: %s": "Neu aufnehmen: %s",
     "%s. Used in: %s.": "%s. Verwendet in: %s.",
     "Test checklists (only in builds made on your own PC)": "Test-Checklisten (nur in Builds, die auf deinem eigenen PC erstellt wurden)",
-    "The in-game tests and the screenshots still needed, as the docs were when this DLL was built. Mark each check and tick each picture; your marks are kept in checklist.json in the addon folder, with the build they were made with.": "Die Tests im Spiel und die noch benötigten Screenshots, so wie die Dokumente beim Erstellen dieser DLL waren. Markiere jede Prüfung und hake jedes Bild ab; deine Markierungen werden mit dem Build, in dem du sie gesetzt hast, in checklist.json im Addon-Ordner gespeichert.",
+    "The in-game tests and the screenshots still needed, as the docs were when this DLL was built. Mark each check and tick each picture; your marks are kept in checklist.json in the addon folder, with the build they were made with. checklist_report.txt next to it has the report as Copy report gives it, updated with each mark, in case the game closes.": "Die Tests im Spiel und die noch benötigten Screenshots, so wie die Dokumente beim Erstellen dieser DLL waren. Markiere jede Prüfung und hake jedes Bild ab; deine Markierungen werden mit dem Build, in dem du sie gesetzt hast, in checklist.json im Addon-Ordner gespeichert. checklist_report.txt daneben enthält den Bericht so, wie ihn „Bericht kopieren“ liefert, nach jeder Markierung aktualisiert, falls das Spiel sich schließt.",
     "Advanced options": "Erweiterte Optionen",
     "Opens the wiki page about advanced options:\n%s": "Öffnet die Wiki-Seite über die erweiterten Optionen:\n%s",
     "Shows extra features most players never need: text file links, hotkey cooldowns, the Raw text tab, importing a whole library, Keep hotkeys on import and Refresh map list. Off: they're hidden and don't work, but nothing you set is deleted.": "Zeigt zusätzliche Funktionen, die die meisten Spieler nie brauchen: Textdatei-Verknüpfungen, Abklingzeiten für Tastenkürzel, den Rohtext-Reiter, das Importieren einer ganzen Bibliothek, Tastenkürzel behalten beim Import und Kartenliste aktualisieren. Aus: Sie sind ausgeblendet und funktionieren nicht, aber nichts, was du eingestellt hast, wird gelöscht.",
@@ -1103,6 +1103,8 @@
     "Search (Enter sends the first)": "Suchen (Enter sendet das erste)",
     "Start empty": "Leer beginnen",
     "The example macros couldn't be added.": "Die Beispielmakros konnten nicht hinzugefügt werden.",
-    "The frame recorder is only in Dev builds made on your own PC.": "Den Frame-Rekorder gibt es nur in Dev-Builds, die auf deinem eigenen PC erstellt wurden."
+    "The frame recorder is only in Dev builds made on your own PC.": "Den Frame-Rekorder gibt es nur in Dev-Builds, die auf deinem eigenen PC erstellt wurden.",
+    "The in-game tests and the screenshots still needed, as the docs were when this DLL was built. Mark each check and tick each picture; your marks are kept in checklist.json in the addon folder, with the build they were made with.": "Die Tests im Spiel und die noch benötigten Screenshots, so wie die Dokumente beim Erstellen dieser DLL waren. Markiere jede Prüfung und hake jedes Bild ab; deine Markierungen werden mit dem Build, in dem du sie gesetzt hast, in checklist.json im Addon-Ordner gespeichert.",
+    "checklist.json in the addon folder wasn't read (%s). Your marks aren't saved until you fix or delete it.": "checklist.json im Addon-Ordner wurde nicht gelesen (%s). Deine Markierungen werden erst gespeichert, wenn du sie reparierst oder löschst."
   }
 }

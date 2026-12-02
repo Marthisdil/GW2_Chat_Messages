@@ -170,6 +170,15 @@ namespace
         CHECK(!Stale(r.Shots["whats-new.png"], g[0].Shots[1]));
         CHECK(ShotsReport(g, r, "abc") == "Screenshots taken (build abc):\r\n- #46 whats-new.png\r\n");
         CHECK(ShotsReport(g, Results{}, "abc") == "Screenshots taken (build abc):\r\n(none yet)\r\n");
+
+        // The report file: when, the test report, a blank line, the pictures.
+        const Tests t = ParseTests(kTests);
+        Results both = r;
+        both.Checks["A1"] = {EResult::Pass, "", "abc", t.Sessions[0].Checks[0].Hash};
+        const std::string file = ReportFile(t, g, both, "abc", "2026-12-02 19:30 UTC");
+        CHECK(file == "In-game test marks, written 2026-12-02 19:30 UTC (a copy: the addon reads checklist.json).\r\n\r\n" +
+                          Report(t, both, "abc") + "\r\n" + ShotsReport(g, both, "abc"));
+        CHECK(file.find("A1 ok") != std::string::npos && file.find("- #46 whats-new.png") != std::string::npos);
     }
 
     void TestResultsJson()

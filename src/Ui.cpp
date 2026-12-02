@@ -6053,11 +6053,28 @@ namespace
     {
         if (s_ChkLoad == EChkLoad::Loading) return; // still dirty: saved once the file is in
         s_ChkDirty = false;
-        if (s_ChkLoad != EChkLoad::Ready) return; // never over a file that wasn't read
-        auto text = std::make_shared<const std::string>(Checklist::ResultsJson(s_ChkResults));
-        Storage::Post([text] {
-            if (!Storage::WriteText(Storage::AddonDir() / Checklist::kResultsFile, *text))
+        if (s_ChkLoad != EChkLoad::Ready && s_ChkLoad != EChkLoad::Failed) return;
+        // checklist.json only when it was read: never over a file that wasn't (Failed).
+        const bool json = s_ChkLoad == EChkLoad::Ready;
+        auto text = std::make_shared<const std::string>(json ? Checklist::ResultsJson(s_ChkResults) : std::string());
+        // And checklist_report.txt, the report as Copy report gives it plus the pictures taken:
+        // a copy to read or paste if the game crashes (built here, once per save, not per frame).
+        // Written even when checklist.json wasn't read: then it's the only copy of this session's marks.
+        const std::time_t now = std::time(nullptr);
+        std::tm utc{};
+        gmtime_s(&utc, &now);
+        char when[32];
+        std::strftime(when, sizeof(when), "%Y-%m-%d %H:%M:%S UTC", &utc);
+        std::string report = Checklist::ReportFile(s_ChkTests, s_ChkShots, s_ChkResults, BuildStamp::Text(), when);
+        if (!json)
+            report = "checklist.json wasn't read, so this has only the marks made since the game started, "
+                     "not the ones in that file.\r\n" + report;
+        auto reportText = std::make_shared<const std::string>(std::move(report));
+        Storage::Post([text, reportText, json] {
+            if (json && !Storage::WriteText(Storage::AddonDir() / Checklist::kResultsFile, *text))
                 LogF(LOGL_WARNING, "Test checklists: %s couldn't be saved.", Checklist::kResultsFile);
+            if (!Storage::WriteText(Storage::AddonDir() / Checklist::kReportFile, *reportText))
+                LogF(LOGL_WARNING, "Test checklists: %s couldn't be saved.", Checklist::kReportFile);
         }, "checklist");
     }
 
@@ -6123,7 +6140,8 @@ namespace
         if (s_ChkLoad == EChkLoad::Loading) ImGui::TextDisabled(T("Loading your marks..."));
         else if (s_ChkLoad == EChkLoad::Failed)
             ImGui::TextColored(kErrorColor, T("checklist.json in the addon folder wasn't read (%s). Your marks aren't saved "
-                                              "until you fix or delete it."), s_ChkLoadError.c_str());
+                                              "there until you fix or delete it; checklist_report.txt keeps a copy "
+                                              "of the ones you make now."), s_ChkLoadError.c_str());
     }
 
     void DrawCheck(const Checklist::Check& aCheck)
@@ -6289,7 +6307,8 @@ namespace
         ImGui::TextUnformatted(T("Test checklists (only in builds made on your own PC)"));
         ImGui::TextWrapped(T("The in-game tests and the screenshots still needed, as the docs were when this DLL was "
                              "built. Mark each check and tick each picture; your marks are kept in checklist.json in "
-                             "the addon folder, with the build they were made with."));
+                             "the addon folder, with the build they were made with. checklist_report.txt next to it "
+                             "has the report as Copy report gives it, updated with each mark, in case the game closes."));
         UiFont::Row row;
         if (ImGui::Button(T("In-game tests"))) OpenChecklistWindow(s_TestsOpen);
         row.Next(UiFont::ButtonWidth(T("Screenshots needed")));

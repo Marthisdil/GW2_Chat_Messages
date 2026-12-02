@@ -400,6 +400,13 @@ or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (f
   build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
 - close it, unload and load the addon, open it again: the marks and the note are still there
   (`checklist.json` in the addon folder);
+- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
+  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
+  another check and open it again: it has that mark too, with a newer time; then unload, put a
+  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
+  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
+  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
+  `{` out again afterwards);
 - change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
   check says its text changed and shows " changed" in the report; the others keep their marks.
 
