@@ -4728,7 +4728,7 @@ namespace
             MarkDirty();
         }
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
-        // Import and export share one menu (the text size is in Settings > General).
+        // Import and export share one menu (the text size is in Settings > Text and language).
         nextGroup(UiFont::ButtonWidth(T("Import and export")));
         if (ImGui::Button(T("Import and export"))) ImGui::OpenPopup("##import_export");
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Share macros with other players, or bring theirs in."));
@@ -5533,6 +5533,38 @@ namespace
         PerfRec::SetContext(c);
     }
 
+    // --- The settings' look (docs/design.md, "Settings window") ------------------------------------
+
+    // A group's title inside a settings tab: some space above (not for the tab's first group), the
+    // title in the folder colour, and a line under it.
+    void SettingsHeading(const char* aTitle, bool aFirst = false)
+    {
+        if (!aFirst)
+        {
+            ImGui::Spacing();
+            ImGui::Spacing();
+        }
+        ImGui::TextColored(kFolderColor, "%s", aTitle);
+        ImGui::Separator();
+    }
+
+    // "(?)" after the last item (under it when it doesn't fit): the longer explanation shows when
+    // it's hovered.
+    void HelpMarker(const char* aText)
+    {
+        const float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
+        if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + UiFont::TextWidth("(?)") <= right) ImGui::SameLine();
+        ImGui::TextDisabled("(?)");
+        if (ImGui::IsItemHovered())
+        {
+            ImGui::BeginTooltip();
+            UiFont::PushTooltipWrap();
+            ImGui::TextUnformatted(aText);
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
+        }
+    }
+
     // "Advanced options": one box for the features most players never need (Advanced.h). [?] opens
     // the wiki page that explains it.
     void DrawAdvancedOption()
@@ -5585,9 +5617,9 @@ namespace
             row.Next(UiFont::ButtonWidth(T("Refresh map list")));
             if (ImGui::SmallButton(T("Refresh map list"))) MapNames::RefreshNow();
         }
+        HelpMarker(T("Map names for the filters' map search and {map}, in your language where the GW2 API has "
+                     "it. It's fetched on the first run, once a week, and when you change the language."));
         if (!st.LastError.empty()) ImGui::TextColored(kWarnColor, T("The last refresh failed: %s"), st.LastError.c_str());
-        ImGui::TextWrapped(T("Map names for the filters' map search and {map}, in your language where the GW2 API has "
-                           "it. It's fetched on the first run, once a week, and when you change the language."));
     }
 
     void DrawLanguageOptions()
@@ -5628,6 +5660,7 @@ namespace
             ImGui::TextDisabled("%s", T("This addon has no translation for that language yet, so it's shown in English."));
         // Your own language files: their own small opt-in (not Advanced options), since they're an
         // untrusted input and the folder isn't read at all while it's off (docs/design.md, "Languages").
+        SettingsHeading(T("Your own language files"));
         bool own = Languages::UsesFolder();
         if (ImGui::Checkbox(T("Use language files from the localization folder"), &own)) Languages::UseFolder(own);
         if (!own)
@@ -6176,12 +6209,54 @@ namespace
         ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
         if (aOwnWindow) ImGui::Spacing();
         else ImGui::TextDisabled(T("These settings are also under the gear in the library's toolbar."));
-        if (!ImGui::BeginTabBar("##chatmsg_options")) return;
+        // Tabs by what they're about; the tab bar scrolls when they don't fit (big text, narrow window).
+        if (!ImGui::BeginTabBar("##chatmsg_options", ImGuiTabBarFlags_FittingPolicyScroll)) return;
         if (ImGui::BeginTabItem(T("General###chatmsg_tab_general")))
         {
+            SettingsHeading(T("Your library"), true);
             ImGui::TextDisabled(T("Your macros are saved in <GW2>\\addons\\GW2_Chat_Messages\\macros.json."));
             if (ImGui::Button(T("Open macro library"))) s_ShowMainWindow = true;
             ImGui::SameLine();
+            if (ImGui::Button(T("Take the tour"))) s_TourStartRequest = true;
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the library and shows its parts, one step at a time."));
+
+            SettingsHeading(T("Updates"));
+            if (ImGui::Checkbox(T("Show what's new after each update"), &s_ShowNotes)) SaveShowNotes();
+            HelpMarker(T("Once after each update, a window lists what changed (in English)."));
+
+            // Last on the first tab: it changes what the other tabs show.
+            SettingsHeading(T("Advanced options"));
+            DrawAdvancedOption();
+            ImGui::EndTabItem();
+        }
+        if (ImGui::BeginTabItem(T("Text and language###chatmsg_tab_text")))
+        {
+            SettingsHeading(T("Text size"), true);
+            UiFont::DrawCombo(T("Text size"));
+            if (aOwnWindow) ImGui::TextDisabled(T("The size of the text in this addon's windows, this one included."));
+            else ImGui::TextDisabled(T("The size of the text in this addon's windows (not this page)."));
+
+            SettingsHeading(T("Language"));
+            DrawLanguageOptions();
+            ImGui::EndTabItem();
+        }
+        if (ImGui::BeginTabItem(T("Library###chatmsg_tab_library")))
+        {
+            SettingsHeading(T("Trash bin"), true);
+            if (ImGui::Checkbox(T("Use a trash bin for deleted folders and macros"), &s_TrashOn))
+            {
+                if (!Storage::SaveSetting(kTrashSetting, s_TrashOn)) LogF(LOGL_WARNING, "The trash bin setting couldn't be saved.");
+            }
+            HelpMarker(T("On: Delete moves a folder or macro to the Trash bin at the bottom of the library, "
+                         "with no question asked. From there you can restore it (back where it was, or at the top "
+                         "level if its folder is gone) or delete it for good. Items in the bin can't be sent or "
+                         "used by a hotkey. They stay until you empty the bin. "
+                         "Off: Delete asks first and removes the item for good. Items already in the bin stay "
+                         "there, and the bin stays visible, until you empty it."));
+            if (s_TrashOn) ImGui::TextDisabled(T("Deleted items wait in a bin at the bottom of the library until you empty it."));
+            if (!s_Tree.Trash().empty()) ImGui::TextDisabled(T("The trash bin holds %zu item(s)."), s_Tree.Trash().size());
+
+            SettingsHeading(T("Example macros"));
             if (ImGui::Button(T("Add the example macros")))
             {
                 s_ShowMainWindow  = true; // the library asks first (replace, or add again) and shows them
@@ -6192,32 +6267,8 @@ namespace
                                   "channels, a whisper, placeholders and filters. If you already have it, the library\n"
                                   "asks whether to replace it with a fresh copy. Your own macros aren't changed.\n"
                                   "The examples have no hotkeys."));
-            ImGui::SameLine();
-            if (ImGui::Button(T("Take the tour"))) s_TourStartRequest = true;
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the library and shows its parts, one step at a time."));
-            if (ImGui::Checkbox(T("Show what's new after each update"), &s_ShowNotes)) SaveShowNotes();
-            ImGui::TextDisabled(T("Once after each update, a window lists what changed (in English)."));
-            ImGui::Spacing();
-            UiFont::DrawCombo(T("Text size"));
-            if (aOwnWindow) ImGui::TextDisabled(T("The size of the text in this addon's windows, this one included."));
-            else ImGui::TextDisabled(T("The size of the text in this addon's windows (not this page)."));
-            ImGui::Spacing();
-            DrawLanguageOptions();
-            ImGui::Spacing();
-            if (ImGui::Checkbox(T("Use a trash bin for deleted folders and macros"), &s_TrashOn))
-            {
-                if (!Storage::SaveSetting(kTrashSetting, s_TrashOn)) LogF(LOGL_WARNING, "The trash bin setting couldn't be saved.");
-            }
-            ImGui::TextWrapped(T("On: Delete moves a folder or macro to the Trash bin at the bottom of the library, "
-                               "with no question asked. From there you can restore it (back where it was, or at the top "
-                               "level if its folder is gone) or delete it for good. Items in the bin can't be sent or "
-                               "used by a hotkey. They stay until you empty the bin. "
-                               "Off: Delete asks first and removes the item for good. Items already in the bin stay "
-                               "there, and the bin stays visible, until you empty it."));
-            if (!s_Tree.Trash().empty()) ImGui::TextDisabled(T("The trash bin holds %zu item(s)."), s_Tree.Trash().size());
-            ImGui::Spacing();
-            DrawMapListOptions();
-            ImGui::Spacing();
+
+            SettingsHeading(T("Quick menu"));
             ImGui::TextWrapped(T("Quick menu: right-click the chat bubble icon in the Nexus bar, or set a key for "
                                "\"Open Chat Messages quick menu\" in Nexus > Options > Keybinds."));
             ImGui::AlignTextToFramePadding();
@@ -6235,6 +6286,9 @@ namespace
                         LogF(LOGL_WARNING, "The recently sent setting couldn't be saved.");
                 }
             }
+            HelpMarker(T("How many of the macros you sent last are listed at the top of the quick menu, under your "
+                         "favourites (0 to 10; 0 = none). Mark a favourite in the macro's editor, or right-click it "
+                         "in the library."));
             if (!s_Recent.Ids().empty())
             {
                 ImGui::SameLine();
@@ -6244,11 +6298,9 @@ namespace
                     SaveRecent();
                 }
             }
-            ImGui::TextWrapped(T("How many of the macros you sent last are listed at the top of the quick menu, under your "
-                               "favourites (0 to 10; 0 = none). Mark a favourite in the macro's editor, or right-click it "
-                               "in the library."));
-            ImGui::Spacing();
-            DrawAdvancedOption();
+
+            SettingsHeading(T("Map list"));
+            DrawMapListOptions();
             ImGui::EndTabItem();
         }
         if (ImGui::BeginTabItem(T("Backups###chatmsg_tab_backups")))

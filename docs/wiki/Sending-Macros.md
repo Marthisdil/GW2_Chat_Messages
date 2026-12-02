@@ -131,8 +131,8 @@ Above the folders, the quick menu lists:
     untick one first: the addon tells you if you try.
 - **Recently sent:** the macros you sent last, newest first, from anywhere (a hotkey, the quick
   menu or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
-  **Clear the list**, on the addon's options page (General tab), under **Recently sent in the quick
-  menu**. The list is kept when you restart the game.
+  **Clear the list**, in the settings' **Library** tab, under **Quick menu** (**Recently sent in the quick
+  menu**). The list is kept when you restart the game.
 
 Recently sent only shows macros that are active where you are. Both lists show each item with
 its folders in brackets, and deleted macros drop out. A macro you export or import isn't a favourite on the other side:

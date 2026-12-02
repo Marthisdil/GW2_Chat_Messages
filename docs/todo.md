@@ -31,45 +31,6 @@ whether the game takes the addon's keys and text, matters most: everything else 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
 
-### Settings: sections and more tabs (added 2026-12-01, owner)
-
-The settings' **General** tab (the Settings window and the addon's page in Nexus > Options, both
-drawn by `DrawSettings`) reads as one long block of text with settings in it. Today, in order:
-the version, build and links above the tabs; then in General: Open macro library, Add the
-example macros, Take the tour, Show what's new, Text size, the Language section (with **Use
-language files from the localization folder** and its buttons), the trash bin (with a long
-explanation), the map list (and **Refresh map list** with Advanced options on), the quick menu's
-Recently sent count with Clear the list, and the Advanced options box with its counts. Backups
-and Restore have their own tabs.
-
-Proposal, to settle before building:
-- **More tabs**, by what they're about:
-  - **General:** Open macro library, Take the tour, Show what's new, and **Advanced options**
-    (it changes what the other tabs show, so it stays on the first one);
-  - **Text and language:** Text size, Language, and the language files from the localization
-    folder;
-  - **Library:** the trash bin, Add the example macros, the quick menu's Recently sent, and the
-    map list used by filters;
-  - **Backups** and **Restore**, as now.
-- **Sections inside each tab:** a heading line per group (a short title and a separator; ImGui
-  1.80 has no `SeparatorText`, so `TextUnformatted` + `Separator`, or a coloured title), with
-  space between groups.
-- **Shorter texts:** long explanations (the trash bin's) become one line plus a tooltip or a
-  **(?)** marker, as **Placeholders (?)** does in the editor.
-- The tab bar remembers the last tab while the game runs; the tour's options step and anything
-  that opens a tab by name follow the new names.
-
-Both places keep showing the same thing (one function), and everything must fit at the biggest
-text size and in a narrow window (tabs wrap or scroll: `ImGuiTabBarFlags_FittingPolicyScroll`).
-Updates: new `T()` texts and translations, the tab ids (`###chatmsg_tab_...`, new ones for new
-tabs), the wiki's Settings section and every page that says "General tab", in-game session Y and
-the other checks that open the settings, and the `settings-window.png` screenshot (with
-Advanced options off and on).
-
-**Advanced option?** No: layout only. With the box off, nothing behind it shows in any tab;
-with it on, **Refresh map list** and the other advanced settings show in their own tab's
-section.
-
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
 **Reminder (owner):** once every session in `docs/in-game-tests.md` has been run and passed,

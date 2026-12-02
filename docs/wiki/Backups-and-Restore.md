@@ -2,7 +2,7 @@
 
 The addon can keep copies of your library on a schedule you choose. You can put any copy back
 with one click. Both are on the addon's page in **Nexus > Options**, on the **Backups** and
-**Restore** tabs. Everything that was on that page before is now on the **General** tab.
+**Restore** tabs (also in the settings window: the gear at the end of the library's toolbar).
 
 ## The Backups tab
 
