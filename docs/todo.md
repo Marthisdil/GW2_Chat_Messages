@@ -63,12 +63,74 @@ Duplicate a macro, notes on a macro and refreshing the map list after a game upd
 on 2026-11-26 ("Features" and "Map names", in `docs/design.md`). Splitting a long line was
 built on 2026-11-28 ("Split a long line").
 
+Moved up 2026-12-02 (owner): four ideas from section 5, rated small or tiny (each says why). The
+section is re-ranked smallest and safest first: the channel tags, the setup check, folder
+colours, the quick menu keys, the send log (it touches the sender), then the Pie UI theme (an
+untrusted input from another addon).
+
+### Channel names next to macros, not only colours (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **tiny**. One setting and a few words added to the row label, which is already built and cached per row (`LabelOf`); the hover preview already knows each line's channel. No saved-file change beyond the setting, no input path.
+
+The tree shows a macro's channel by colour alone (the hover preview helps). A setting adds a
+small grey tag after the name (`[Squad]`, `[Party+Say]`, `[W: Name]`), for colour-blind players
+and for macros whose first line isn't the whole story.
+- **Player:** readable at a glance. **Developer:** tiny; the label is already cached
+  (`LabelOf`).
+
+**Advanced option?** No: a display preference for everyone.
+
+### A "Check my setup" panel (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **small**. The checks exist (`GameBinds_IsBound`, MumbleLink, the addon folder); this lists them in a settings section with plain-word results and adds them to the error report text. Read-only: it never presses a key.
+
+What a new player hits first when nothing happens: the game's **Chat** key isn't bound in Nexus'
+game binds, the Squad Broadcast key isn't either, MumbleLink is off, or the addon folder can't
+be written. A button in the settings (and a link from the error window) runs the checks the
+sender already makes before a send (`GameBinds_IsBound`, MumbleLink, the folder) and lists each
+as passed or what to do, in plain words. Its result goes into the error report's clipboard text,
+so an issue comes with it.
+- **Player:** "why doesn't it type?" answered without the wiki. **Developer:** fewer issue
+  round trips; the same checks feed `docs/issues.md`.
+- Points to settle: which checks need the game focused or in gameplay (show "check again in
+  game"), and that it never presses a key (reading binds only).
+
+**Advanced option?** No: it helps everyone, most of all new players, and sends nothing.
+
+### Folder colours (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **small**. One optional field on folders (`macros.json`, additive, so `kFormatVersion` stays), kept in exports and imports, a palette in the folder's editor, and the tree row drawn in it. Needs format tests and a sample.
+
+Pick a colour for a folder (a small palette, not free RGB) so *Raids*, *WvW* and *Guild* stand
+out; macros keep their channel colour. Saved in `macros.json` (additive) and kept in exports.
+- **Player:** a large tree reads faster. **Developer:** small; one field, one picker in the
+  folder's editor.
+
+**Advanced option?** No: looks only.
+
 ### Keyboard use of the quick menu pop-up (suggested 2026-11-23)
 
 Up/down arrows to move through the search results and Enter to send the highlighted one (today
 Enter sends the first). Must never let the keys reach the game.
 
 **Advanced option?** No (2026-11-26): plain menu navigation.
+
+### A send log (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **small to medium**. A window and a ring buffer of 50 entries on the render thread are easy; the care is in the sender (`Sender`, the input path), which must post one small record per step result without waiting on anything. An Opus task with a high review.
+
+A small window (or a tab in the library) with the last 50 sends: the time, the macro, how it was
+started (hotkey, quick menu, Send now), each line's channel, and the result: sent, or why it was
+refused or stopped (chat already open, game not focused, a step that timed out). Kept in memory
+only, cleared at the game's start; never the message text in a file.
+- **Player:** "did my hotkey fire?" and "why didn't it send?" in one place, instead of a toast
+  that's gone. **Developer:** in-game testing (session B) and issue reports get the sender's real
+  steps; **Copy** puts the log into the clipboard for a report.
+- Points to settle: whether it records the typed text (privacy: off by default, or the macro's
+  name only), and that writing it never slows the sender (the sender thread posts a small record
+  to the render thread).
+
+**Advanced option?** No: a read-only list; with nothing behind it that sends.
 
 ### Use Pie UI's theme for our windows (added 2026-11-29, owner)
 
@@ -121,6 +183,28 @@ own opt-in (off by default), and only changes colours, nothing about what's sent
 
 ## 3. Bigger features
 
+Re-ranked 2026-12-02 (owner): six ideas came up from section 5, rated medium or large (each says
+why), and the step-by-step macros are new. Order: what helps the first release (the test
+checklist), then what most players see or use, then the bigger pickers, then the items that
+need more brainstorming and sit closest to ArenaNet's macro policy.
+
+### An in-game test checklist window (local builds only) (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **medium**. A script turns `docs/in-game-tests.md` into a built-in resource at build time, a window lists the checks with pass/fail/skip and notes, and a result file in the report template's format; plus the local-build define and the CI check that keeps it out of releases, as for the frame recorder.
+
+`docs/in-game-tests.md` has well over a hundred checks, done by hand with a text file beside
+the game. A window in builds made on the owner's PC (like the frame recorder,
+`CHATMSG_PERF_RECORDER`-style define, never in a published release) lists the checks for this
+build's session order, with pass / fail / skip and a note per check, and saves a result file in
+the addon folder in the report template's format, ready to paste back.
+- **Developer:** faster testing and no lost notes; section 1's biggest job. **Player:** none
+  directly, which is why it's never shipped.
+- Points to settle: built from `docs/in-game-tests.md` at build time (a script turns it into a
+  resource) or typed in; CI's `check_no_recorder.ps1` check extended to it.
+
+**Advanced option?** Yes, as the frame recorder is: local builds only, and hidden behind the box
+there too, since it's a tool, not a feature.
+
 ### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
 
 From the frontend-design review (the rest of it is built: `docs/design.md`, "Library look"):
@@ -133,6 +217,47 @@ chat first: how each channel's lines read (tags, name, whisper "To"), with a scr
 reference in `docs/reference/`, and what to show for the player's own name (the character name
 from MumbleLink, or "You"). A new screenshot row and in-game check when built.
 **Advanced option?** No: it's how Preview looks, for everyone.
+
+### Share a macro as a short text (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact text (a prefix, a version, base64, a size cap), a paste box in the Import window and its checks. The pasted text is a new untrusted input: tests, `docs/security-review.md`, and a quick audit.
+
+**Copy share text** on a macro (or a folder) puts a compact, versioned text on the clipboard
+(for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord or a guild
+note. The Import window gets **Paste shared text**: a box to paste it into, then the usual
+preview. Today sharing means files in the exports folder.
+- **Player:** guilds and raid groups hand out their callouts in a message. **Developer:** reuses
+  the export format and `Exchange::BuildPlan`; the pasted text is an untrusted input (size cap,
+  same checks as an import file; add it to `docs/security-review.md`).
+- Points to settle: a length limit that fits a Discord message, and no hotkeys in shared text
+  (as with an export).
+
+**Advanced option?** No: the same as export and import, in a handier form. (Clipboard use here is
+the player's own copy and paste, never the sender.)
+
+### Starter packs for roles (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **medium**, mostly content: each pack's macros written, filters set, and every name and line translated into German, French and Spanish; the code reuses `Examples` (one reserved id per pack, or plain copies with none).
+
+Next to **Add the example macros**: optional packs a player picks from, for example *Commander
+(WvW and squads)*, *Raids and strikes*, *Fractals*, *Trading and LFG*, each a folder of ready
+lines with filters set (squad broadcasts for commanders, map-filtered callouts). Built in and
+translated like the examples.
+- **Player:** useful macros on day one. **Developer:** content work and translations; reuses
+  `Examples` (each pack needs its own reserved id, or none and a plain copy).
+
+**Advanced option?** No: they're ordinary macros.
+
+### Translator mode (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
+
+With **Use language files from the localization folder** on, a second box shows untranslated
+texts in a marked colour and each text's English key on hover, so a translator sees in game what
+is missing and where. `CONTRIBUTING.md` points to it.
+- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
+
+**Advanced option?** No: it sits under the language files' own opt-in.
 
 ### On-screen icon bar for macros (added 2026-11-20)
 
@@ -161,6 +286,33 @@ Points to settle:
 
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
+
+### A tabbed macro editor, chosen in the settings (added 2026-11-26)
+
+**Difficulty (2026-12-02):** **medium to large**. Layout B's pieces can be shared, but every check and screenshot of the editor then needs both layouts, with Advanced options off and on; the warning marks on tabs and the folder view add design work.
+
+From the layout brainstorm for "Look at the layout of the macro settings" (built 2026-11-26, `docs/design.md`): the owner
+picked layout **B** (one column, most-used first: the lines, then folding sections for where
+it's active, hotkey and favourite, and the note, with one Advanced section at the bottom) as the
+default. Layout **C**, tabs, should be offered too, as a choice on the options page (e.g.
+**Macro editor:** One page / Tabs), saved in `settings.json`.
+
+- **Tabs:** the header keeps the name, **Send now** and **Preview**, and a summary line (folder
+  path, hotkey, where it's active). Under it the tabs **Lines (n)**, **Where**, **Hotkey**,
+  **Note**, and **Advanced** only while the Advanced options box is ticked. The shortest pane:
+  good for small windows and big text sizes.
+- Points to settle: a mark on a tab that holds a warning (a shared hotkey, "can't be active
+  anywhere", a line over 199 characters), so a problem isn't hidden on a tab you're not on;
+  whether the open tab is remembered between macros; what a folder shows (no Lines, Hotkey or
+  Note tabs); and that a macro using an advanced feature while the box is off still shows its
+  note and faded Send now above the tabs.
+- Build it after layout B, sharing B's pieces (the line rows and each section's contents), so
+  both layouts draw the same controls and only the arrangement differs. Every UI check and
+  screenshot then needs both layouts, with the Advanced options box off and on.
+
+**Advanced option?** No (2026-11-26): a display preference on the options page, useful to
+anyone with a small window or a big text size; nothing surprising, and nothing to do with
+sending.
 
 ### Emote list, and which emotes the player has (added 2026-11-21)
 
@@ -232,6 +384,47 @@ be clicked into a message.
 
 **Advanced option?** No (2026-11-26): it only inserts text.
 
+### A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
+
+**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 5).
+
+Waypoint and item links are typed as text today (`[&BDAEAAA=]`), which means finding the code
+somewhere else first. A **Link...** button next to the message box: search the GW2 API's items,
+skills or waypoints by name (in the player's language), and it inserts the chat code at the
+cursor. Cached like `maps.json`, fetched on a worker thread.
+- **Player:** trading, LFG and guild missions ("meet at [waypoint]") in seconds. **Developer:**
+  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data (shared with
+  the location placeholders below).
+- Points to settle: how big the item list is (download on demand by search, not all of it), and
+  that only the API's own codes are inserted (no free-form decoding).
+
+**Advanced option?** No: it inserts ordinary chat text, like typing it.
+
+### Step-by-step macros: the next message each time (added 2026-12-02, owner)
+
+**Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
+further first; the points below are a start, not a design.
+
+A macro type with a list of steps (step 1, step 2, step 3...). The first time it's sent (click,
+quick menu or hotkey) it sends step 1, the next time step 2, and so on: one message per press,
+for raid mechanics called in order, a guided event, or a run of trade or LFG lines.
+- **Player:** one hotkey for a whole sequence instead of one per step. **Developer:** the sender
+  stays the same (each press is a normal one-message send); new are the macro type and where
+  it remembers its next step.
+- Points to settle:
+  - after the last step: start again at step 1, stop until reset, or stay on the last;
+  - a reset: a second hotkey, a right-click **Start over**, after some minutes without a send,
+    on a map change, or at the game's start;
+  - whether the next step is saved (`macros.json` or `settings.json`), so a restart keeps it;
+  - what the editor, the tree, the quick menu and the hover preview show ("next: step 3 of 5"),
+    and whether a step can have several lines;
+  - how it fits the Raw text tab, exports, imports and the Blish HUD import;
+  - ArenaNet's macro policy: each press is still one action the player starts, which keeps it
+    far from timed lines and repeating macros, but say so when registering with Raidcore.
+
+**Advanced option?** Suggested no (each press sends one message the player started), to settle
+in the brainstorm.
+
 ### Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
@@ -246,6 +439,9 @@ press sending chat lines once, but it runs on its own for several seconds, so de
 care (and say so when registering with Raidcore).
 
 ### Scheduled and repeating macros (added 2026-11-24)
+
+**Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
+further first; the points below are a start, not a design.
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
 checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
@@ -356,52 +552,10 @@ then sharing and everyday comfort, then looks, then the Advanced-only and big it
 what touches the input path the most. Earlier history: ranked 2026-11-23 and 2026-11-24;
 Duplicate, the map refresh, own language files, notes, split a long line and the quick menu
 keyboard moved to section 2, and the Blish HUD import to section 1 (2026-11-26); filters by
-character or profession were dropped (not needed), and timed lines moved to section 3.
-
-### A "Check my setup" panel (added 2026-12-02, brainstorm)
-
-What a new player hits first when nothing happens: the game's **Chat** key isn't bound in Nexus'
-game binds, the Squad Broadcast key isn't either, MumbleLink is off, or the addon folder can't
-be written. A button in the settings (and a link from the error window) runs the checks the
-sender already makes before a send (`GameBinds_IsBound`, MumbleLink, the folder) and lists each
-as passed or what to do, in plain words. Its result goes into the error report's clipboard text,
-so an issue comes with it.
-- **Player:** "why doesn't it type?" answered without the wiki. **Developer:** fewer issue
-  round trips; the same checks feed `docs/issues.md`.
-- Points to settle: which checks need the game focused or in gameplay (show "check again in
-  game"), and that it never presses a key (reading binds only).
-
-**Advanced option?** No: it helps everyone, most of all new players, and sends nothing.
-
-### A send log (added 2026-12-02, brainstorm)
-
-A small window (or a tab in the library) with the last 50 sends: the time, the macro, how it was
-started (hotkey, quick menu, Send now), each line's channel, and the result: sent, or why it was
-refused or stopped (chat already open, game not focused, a step that timed out). Kept in memory
-only, cleared at the game's start; never the message text in a file.
-- **Player:** "did my hotkey fire?" and "why didn't it send?" in one place, instead of a toast
-  that's gone. **Developer:** in-game testing (session B) and issue reports get the sender's real
-  steps; **Copy** puts the log into the clipboard for a report.
-- Points to settle: whether it records the typed text (privacy: off by default, or the macro's
-  name only), and that writing it never slows the sender (the sender thread posts a small record
-  to the render thread).
-
-**Advanced option?** No: a read-only list; with nothing behind it that sends.
-
-### An in-game test checklist window (local builds only) (added 2026-12-02, brainstorm)
-
-`docs/in-game-tests.md` has well over a hundred checks, done by hand with a text file beside
-the game. A window in builds made on the owner's PC (like the frame recorder,
-`CHATMSG_PERF_RECORDER`-style define, never in a published release) lists the checks for this
-build's session order, with pass / fail / skip and a note per check, and saves a result file in
-the addon folder in the report template's format, ready to paste back.
-- **Developer:** faster testing and no lost notes; section 1's biggest job. **Player:** none
-  directly, which is why it's never shipped.
-- Points to settle: built from `docs/in-game-tests.md` at build time (a script turns it into a
-  resource) or typed in; CI's `check_no_recorder.ps1` check extended to it.
-
-**Advanced option?** Yes, as the frame recorder is: local builds only, and hidden behind the box
-there too, since it's a tool, not a feature.
+character or profession were dropped (not needed), and timed lines moved to section 3. On
+2026-12-02 (owner) ten ideas were rated for difficulty and moved: the channel tags, the setup
+check, folder colours and the send log to section 2; the test checklist, sharing as text, the
+chat link picker, starter packs, the tabbed editor and translator mode to section 3.
 
 ### Lock the library (added 2026-12-02, brainstorm)
 
@@ -424,21 +578,6 @@ click in the quick menu. Points to settle: whether hotkeys skip it, and where th
 shows (a Nexus alert can't take a click). Advanced option? No (2026-11-26): it's a safety
 feature.
 
-### Share a macro as a short text (added 2026-12-02, brainstorm)
-
-**Copy share text** on a macro (or a folder) puts a compact, versioned text on the clipboard
-(for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord or a guild
-note. The Import window gets **Paste shared text**: a box to paste it into, then the usual
-preview. Today sharing means files in the exports folder.
-- **Player:** guilds and raid groups hand out their callouts in a message. **Developer:** reuses
-  the export format and `Exchange::BuildPlan`; the pasted text is an untrusted input (size cap,
-  same checks as an import file; add it to `docs/security-review.md`).
-- Points to settle: a length limit that fits a Discord message, and no hotkeys in shared text
-  (as with an export).
-
-**Advanced option?** No: the same as export and import, in a handier form. (Clipboard use here is
-the player's own copy and paste, never the sender.)
-
 ### Character placeholders: `{name}`, `{profession}`, `{spec}`
 
 From MumbleLink's identity (already read for the map), e.g. "LF2M, {spec} here".
@@ -448,30 +587,6 @@ From MumbleLink's identity (already read for the map), e.g. "LF2M, {spec} here".
   yet (an error, like an unknown map).
 
 **Advanced option?** No (2026-11-26): like `{map}`, it fills in text from MumbleLink.
-
-### A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
-
-Waypoint and item links are typed as text today (`[&BDAEAAA=]`), which means finding the code
-somewhere else first. A **Link...** button next to the message box: search the GW2 API's items,
-skills or waypoints by name (in the player's language), and it inserts the chat code at the
-cursor. Cached like `maps.json`, fetched on a worker thread.
-- **Player:** trading, LFG and guild missions ("meet at [waypoint]") in seconds. **Developer:**
-  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data (shared with
-  the location placeholders below).
-- Points to settle: how big the item list is (download on demand by search, not all of it), and
-  that only the API's own codes are inserted (no free-form decoding).
-
-**Advanced option?** No: it inserts ordinary chat text, like typing it.
-
-### Channel names next to macros, not only colours (added 2026-12-02, brainstorm)
-
-The tree shows a macro's channel by colour alone (the hover preview helps). A setting adds a
-small grey tag after the name (`[Squad]`, `[Party+Say]`, `[W: Name]`), for colour-blind players
-and for macros whose first line isn't the whole story.
-- **Player:** readable at a glance. **Developer:** tiny; the label is already cached
-  (`LabelOf`).
-
-**Advanced option?** No: a display preference for everyone.
 
 ### Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
 
@@ -494,15 +609,6 @@ the search's filters, to tidy a library that has grown.
 **Advanced option?** No: read-only numbers. (Off switch in the settings for those who'd rather
 not keep them.)
 
-### Folder colours (added 2026-12-02, brainstorm)
-
-Pick a colour for a folder (a small palette, not free RGB) so *Raids*, *WvW* and *Guild* stand
-out; macros keep their channel colour. Saved in `macros.json` (additive) and kept in exports.
-- **Player:** a large tree reads faster. **Developer:** small; one field, one picker in the
-  folder's editor.
-
-**Advanced option?** No: looks only.
-
 ### Send to another channel once (suggested 2026-11-23)
 
 Right-click a macro in the quick menu > "Send to..." with a
@@ -514,51 +620,6 @@ recipient. Advanced option? No (2026-11-26).
 Drag favourites into an order of their own in the quick
 menu, instead of library order (the first version uses library order). Advanced option? No
 (2026-11-26).
-
-### Starter packs for roles (added 2026-12-02, brainstorm)
-
-Next to **Add the example macros**: optional packs a player picks from, for example *Commander
-(WvW and squads)*, *Raids and strikes*, *Fractals*, *Trading and LFG*, each a folder of ready
-lines with filters set (squad broadcasts for commanders, map-filtered callouts). Built in and
-translated like the examples.
-- **Player:** useful macros on day one. **Developer:** content work and translations; reuses
-  `Examples` (each pack needs its own reserved id, or none and a plain copy).
-
-**Advanced option?** No: they're ordinary macros.
-
-### A tabbed macro editor, chosen in the settings (added 2026-11-26)
-
-From the layout brainstorm for "Look at the layout of the macro settings" (built 2026-11-26, `docs/design.md`): the owner
-picked layout **B** (one column, most-used first: the lines, then folding sections for where
-it's active, hotkey and favourite, and the note, with one Advanced section at the bottom) as the
-default. Layout **C**, tabs, should be offered too, as a choice on the options page (e.g.
-**Macro editor:** One page / Tabs), saved in `settings.json`.
-
-- **Tabs:** the header keeps the name, **Send now** and **Preview**, and a summary line (folder
-  path, hotkey, where it's active). Under it the tabs **Lines (n)**, **Where**, **Hotkey**,
-  **Note**, and **Advanced** only while the Advanced options box is ticked. The shortest pane:
-  good for small windows and big text sizes.
-- Points to settle: a mark on a tab that holds a warning (a shared hotkey, "can't be active
-  anywhere", a line over 199 characters), so a problem isn't hidden on a tab you're not on;
-  whether the open tab is remembered between macros; what a folder shows (no Lines, Hotkey or
-  Note tabs); and that a macro using an advanced feature while the box is off still shows its
-  note and faded Send now above the tabs.
-- Build it after layout B, sharing B's pieces (the line rows and each section's contents), so
-  both layouts draw the same controls and only the arrangement differs. Every UI check and
-  screenshot then needs both layouts, with the Advanced options box off and on.
-
-**Advanced option?** No (2026-11-26): a display preference on the options page, useful to
-anyone with a small window or a big text size; nothing surprising, and nothing to do with
-sending.
-
-### Translator mode (added 2026-12-02, brainstorm)
-
-With **Use language files from the localization folder** on, a second box shows untranslated
-texts in a marked colour and each text's English key on hover, so a translator sees in game what
-is missing and where. `CONTRIBUTING.md` points to it.
-- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
-
-**Advanced option?** No: it sits under the language files' own opt-in.
 
 ### Copy to clipboard as a fallback
 
