@@ -183,7 +183,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   defines it). No Nexus or ImGui dependency. Tested by `tests/PerfSampleTests.cpp`.
   `src/Checklist.*`: the test checklists' rules (parsing `docs/in-game-tests.md` and
   `docs/screenshots.md`, built into local DLLs as resource types `TESTLIST`/`SHOTLIST`; the
-  marks in `checklist.json`; the filled-in report), compiled like `PerfSample.*`. No Nexus or
+  marks in `checklist.json`; the filled-in report, also written to `checklist_report.txt`), compiled like `PerfSample.*`. No Nexus or
   ImGui dependency. Tested by `tests/ChecklistTests.cpp`, which also parses the real docs: keep
   their format. `check_no_recorder.ps1` looks for its `kMarker` too (`docs/design.md`, "Test
   checklists").

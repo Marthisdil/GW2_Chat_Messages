@@ -568,6 +568,14 @@ namespace Checklist
         if (n == 0) out += "(none yet)\r\n";
         return out;
     }
+
+    std::string ReportFile(const Tests& aTests, const std::vector<ShotGroup>& aGroups, const Results& aResults,
+                           const std::string& aBuild, const std::string& aWritten)
+    {
+        // English, like the report it wraps: it's pasted into a message, not shown in game.
+        return "In-game test marks, written " + aWritten + " (a copy: the addon reads checklist.json).\r\n\r\n" +
+               Report(aTests, aResults, aBuild) + "\r\n" + ShotsReport(aGroups, aResults, aBuild);
+    }
 }
 
 #endif

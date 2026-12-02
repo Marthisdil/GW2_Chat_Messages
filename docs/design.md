@@ -1164,6 +1164,12 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   written on the writer thread (`Storage::ReadAddonFile`, `Storage::Post` with a key), never on
   the render thread; a change is saved a second later, and on unload. A file that can't be read
   is never overwritten: the window says so and nothing is saved until it's fixed or deleted.
+- **`<addon>\checklist_report.txt`** (owner, 2026-12-02): written by the same save job, after
+  checklist.json: a line with when it was written (UTC), the report as **Copy report** gives it,
+  a blank line and the pictures taken. A copy to read or paste after a crash, never read back
+  (`Checklist::ReportFile`). Built on the render thread once per save (a second after a mark),
+  not per frame. Also written while checklist.json couldn't be read (which is then never
+  written): its first line says it only has the marks made since the game started.
 
 ## Import / export
 

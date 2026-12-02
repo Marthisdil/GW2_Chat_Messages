@@ -27,6 +27,7 @@ namespace Checklist
     extern const char kMarker[];
 
     constexpr const char* kResultsFile = "checklist.json";
+    constexpr const char* kReportFile  = "checklist_report.txt"; // ReportFile, written with each save
     constexpr int         kFormat      = 1;
     constexpr size_t      kMaxNote     = 500;          // bytes in a note
     constexpr size_t      kMaxFile     = 1024 * 1024;  // checklist.json is refused beyond this
@@ -126,6 +127,11 @@ namespace Checklist
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild);
     // The pictures ticked as taken, by file name, for a message or a PR.
     std::string ShotsReport(const std::vector<ShotGroup>& aGroups, const Results& aResults, const std::string& aBuild);
+    // checklist_report.txt: a line saying when it was written (aWritten, e.g. "2026-12-02 19:30
+    // UTC"), then Report, a blank line and ShotsReport. A copy of the marks that can be read or
+    // pasted without the game (after a crash, say); checklist.json stays the one that's read back.
+    std::string ReportFile(const Tests& aTests, const std::vector<ShotGroup>& aGroups, const Results& aResults,
+                           const std::string& aBuild, const std::string& aWritten);
 
     // Markdown made readable as plain text: ** and ` removed, *(...)* unwrapped.
     std::string Plain(const std::string& aMarkdown);
