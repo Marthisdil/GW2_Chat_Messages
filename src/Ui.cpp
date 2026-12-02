@@ -1843,7 +1843,13 @@ namespace
 
     void HandleDropTarget(Node& aNode)
     {
-        if (!ImGui::BeginDragDropTarget()) return;
+        // The whole row, from the grab handle column to its right edge: a drag down the handles
+        // is let go over the column (or the indent before a deeper row's name), not the name.
+        // (In-game A2: dropping there moved nothing.) The row is still the last item, so the
+        // zone and the marker below go by its own rect.
+        if (!ImGui::GetDragDropPayload()) return;
+        const ImRect row(ImVec2(s_TreeGripX, ImGui::GetItemRectMin().y), ImGui::GetItemRectMax());
+        if (!ImGui::BeginDragDropTargetCustom(row, ImGui::GetItemID())) return;
         const ImGuiPayload* peek = ImGui::GetDragDropPayload();
         if (peek && peek->IsDataType(kDragPayload) && peek->DataSize == sizeof(uint64_t))
         {
@@ -2195,7 +2201,10 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("%zu folder(s) / %zu macro(s) in the bin, counting everything inside deleted folders.\n"
                               "Right-click an item to restore it, or right-click the bin to empty it."), binFolders, binMacros);
-        if (s_TrashOn && ImGui::BeginDragDropTarget())
+        // Like the rows (HandleDropTarget): from the grab handle column, so a drag down the handles lands.
+        if (s_TrashOn && ImGui::GetDragDropPayload() &&
+            ImGui::BeginDragDropTargetCustom(ImRect(ImVec2(s_TreeGripX, ImGui::GetItemRectMin().y), ImGui::GetItemRectMax()),
+                                             ImGui::GetItemID()))
         {
             if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, ImGuiDragDropFlags_AcceptBeforeDelivery |
                                                                                    ImGuiDragDropFlags_AcceptNoDrawDefaultRect))
@@ -5951,7 +5960,7 @@ namespace
     Checklist::Tests                  s_ChkTests;
     std::vector<Checklist::ShotGroup> s_ChkShots;
     Checklist::Results                s_ChkResults;
-    size_t s_ChkTotal = 0, s_ChkMarked = 0, s_ShotTotal = 0, s_ShotTaken = 0; // counted when a mark changes
+    size_t s_ChkTotal = 0, s_ChkMarked = 0, s_ChkPassed = 0, s_ShotTotal = 0, s_ShotTaken = 0; // counted when a mark changes
 
     // checklist.json is read on the writer thread; the job leaves its result here.
     enum class EChkLoad { NotLoaded, Loading, Ready, Failed };
@@ -5970,6 +5979,7 @@ namespace
     bool   s_ChkDirty   = false; // marks changed: saved a moment later (a note is typed letter by letter)
     double s_ChkSaveAt  = 0.0;
     bool   s_ChkHideDone = false;
+    bool   s_ChkShowPassed = false; // passed checks are hidden unless this is ticked
     double s_ChkCopiedUntil   = 0.0;
     double s_ShotsCopiedUntil = 0.0;
 
@@ -5987,12 +5997,13 @@ namespace
 
     void CountChecklist()
     {
-        s_ChkTotal = s_ChkMarked = s_ShotTotal = s_ShotTaken = 0;
+        s_ChkTotal = s_ChkMarked = s_ChkPassed = s_ShotTotal = s_ShotTaken = 0;
         for (const Checklist::Session& se : s_ChkTests.Sessions)
             for (const Checklist::Check& c : se.Checks)
             {
                 s_ChkTotal++;
                 if (Checklist::Done(s_ChkResults, c)) s_ChkMarked++;
+                if (Checklist::Passed(s_ChkResults, c)) s_ChkPassed++;
             }
         for (const Checklist::ShotGroup& g : s_ChkShots)
             for (const Checklist::Shot& sh : g.Shots)
@@ -6149,10 +6160,20 @@ namespace
         const auto found = s_ChkResults.Checks.find(aCheck.Id);
         const Checklist::Mark* m = found == s_ChkResults.Checks.end() ? nullptr : &found->second;
         const bool stale = m && Checklist::Stale(*m, aCheck);
+        // A passed check is hidden: it moves to Done in the docs with the next update. "Show
+        // passed checks" brings it back (to clear a Pass made by mistake).
+        if (!s_ChkShowPassed && Checklist::Passed(s_ChkResults, aCheck)) return;
         if (s_ChkHideDone && Checklist::Done(s_ChkResults, aCheck)) return;
         ImGui::PushID(aCheck.Id.c_str());
         ImGui::Separator();
         const std::string head = aCheck.Title.empty() ? aCheck.Id : aCheck.Id + ". " + aCheck.Title;
+        if (aCheck.Retest) // moved back from Done: it passed before, and a change means it's due again
+        {
+            ImGui::TextColored(kWarnColor, "%s", T("Re-test"));
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("This check passed before. A change since means it needs running again."));
+            ImGui::SameLine();
+        }
         ImGui::TextColored(kFolderColor, "%s", head.c_str());
         if (stale)
             ImGui::TextColored(kWarnColor, T("Its text changed since you marked it \"%s\" (build %s): check it again."),
@@ -6198,7 +6219,7 @@ namespace
         }
         ImGui::PushTextWrapPos(0.0f);
         DrawChecklistTop("docs\\in-game-tests.md");
-        ImGui::Text(T("%zu of %zu checks marked."), s_ChkMarked, s_ChkTotal);
+        ImGui::Text(T("%zu of %zu checks marked, %zu of them passed."), s_ChkMarked, s_ChkTotal, s_ChkPassed);
         UiFont::Row row;
         if (ImGui::Button(T("Copy report")))
         {
@@ -6209,6 +6230,13 @@ namespace
             ImGui::SetTooltip(T("Copies the report template with your marks filled in:\nok, FAIL, skip, or changed, and your notes."));
         row.Next(ImGui::GetFrameHeight() + UiFont::TextWidth(T("Hide marked checks")));
         ImGui::Checkbox(T("Hide marked checks"), &s_ChkHideDone);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Also hides the checks marked Fail or Skip."));
+        row.Next(ImGui::GetFrameHeight() + UiFont::TextWidth(T("Show passed checks")));
+        ImGui::Checkbox(T("Show passed checks"), &s_ChkShowPassed);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Passed checks are hidden: they move to the Done section of docs\\in-game-tests.md "
+                                      "with the next update. Tick this to see them again, for example to clear a Pass "
+                                      "made by mistake."));
         if (ImGui::GetTime() < s_ChkCopiedUntil)
         {
             ImGui::SameLine();
@@ -6217,9 +6245,13 @@ namespace
         for (const Checklist::Session& se : s_ChkTests.Sessions)
         {
             if (se.Checks.empty()) continue; // everything in it is done
-            size_t marked = 0;
+            size_t marked = 0, passed = 0;
             for (const Checklist::Check& c : se.Checks)
+            {
                 if (Checklist::Done(s_ChkResults, c)) marked++;
+                if (Checklist::Passed(s_ChkResults, c)) passed++;
+            }
+            if (!s_ChkShowPassed && passed == se.Checks.size()) continue; // all passed: nothing left to do here
             const std::string label = Fmt(T("%s. %s (priority %d): %zu of %zu marked"), se.Letter.c_str(), se.Title.c_str(),
                                           se.Priority, marked, se.Checks.size()) + "###chk_session_" + se.Letter;
             if (!ImGui::CollapsingHeader(label.c_str())) continue;
