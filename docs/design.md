@@ -94,7 +94,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
   counts as a number ("Wing (02)" > "Wing (02) (2)"). Folders can't be duplicated. Not behind
   Advanced options: an everyday edit.
 - **Moving items** (built 2026-11-30 from the todo list; not behind Advanced options: everyday
-  library use). Besides dragging:
+  library use). Besides dragging (by the row or its grab handle, "Grab handles"):
   - **Move up / Move down** (right-click): `Tree::Step` (tested in `tests/MacroTreeTests.cpp`).
     One place among its siblings; already first (last) in its folder, it leaves the folder and
     goes just above (below) it, one level per click, so repeated clicks climb to the top level
@@ -357,7 +357,8 @@ Defaults (owner, 2026-11-26):
 - **Folding:** each section's open or closed state is remembered between macros (one state per
   section for the whole library, not per macro), saved in `settings.json`.
 - **Send now and Preview** stay in the header only (no second copy under the lines).
-- **Moving lines:** the up/down arrows, as now. A drag handle (for the lines and the library tree) is in `docs/todo.md` (section 1).
+- **Moving lines:** the up/down arrows, and a grab handle at the start of each row (built
+  2026-12-01, "Grab handles").
 - **Folders:** the same header (name, **...** menu, path and summary) plus **Where it's active**
   and the folder's other settings; a folder has no lines, hotkey or note.
 - Works at small window sizes and big text sizes: one column, rows wrap (`UiFont::Row`), sizes
@@ -402,6 +403,37 @@ works with the box off and on.
   top level." or "In %s." (the folders, joined by " > "); "Hotkey %s." for a macro with a hotkey;
   `ActiveSentence`: "Active everywhere.", "Active in %s." (modes), "Active on %s." (maps), "Active
   in %s on %s.". Each is a `T()` sentence; they're joined with a space.
+
+## Grab handles (built 2026-12-01)
+
+From the todo list (section 1, owner: the lines and the library tree together). Not behind
+Advanced options: plain editing. Works with the box off and on (Raw text has no rows to drag).
+
+- **One look for both lists** (`GripHandle`, `DrawDropLine`, `DrawDropInto` in `Ui.cpp`): a
+  handle of 2 x 3 dots (`GripWidth()`, from the font size), grey, white while hovered (the hand
+  cursor), faded when dragging is off. A drop shows a line between rows with a dot at its start,
+  or a light fill and a frame on a folder it goes into (`ImGuiCol_DragDropTarget`), sizes from
+  the font size.
+- **The library tree** (owner, 2026-12-01: the handle at the left, in a column of its own): the
+  rows are indented past a handle column at the tree's left edge (`s_TreeGripX`), so the handle
+  stays in view at any depth and while the tree scrolls sideways is the only thing in that
+  column. Dragging the handle and dragging the row start the same drag (`DragSourceFor`), with
+  the same rules (`Tree::CanMove`) and the same `Action` queue. Clicking the handle selects the
+  row. While searching or with "Only active..." ticked, the handle is faded and its tooltip says
+  what to clear. The drag tooltip's second line says what the drop will do ("Into %s", "Above
+  %s", "Below %s", "At the end of the top level", "Into the trash bin") or why it can't
+  (`s_DragHint` / `s_DragError`: the targets set the next frame's text while the tree is drawn,
+  so it shows whichever row the tooltip is drawn on). The empty space under the tree and the
+  trash bin show the same markers.
+- **The editor's lines** (owner, 2026-12-01: the handle at the start of the row, the arrows
+  kept): a handle before the line number; a macro with one line has it faded. Its drag
+  (`kLinePayload`: the macro's id and the line's index) only drops in the same macro: the top
+  half of a row puts it above that row, the bottom half below; no marker where it wouldn't
+  move. A drag never starts from the message box. The move is applied after the rows are drawn.
+  The up/down arrows and **X** stay at the end of the row (they work at big text sizes and in
+  small windows, where dragging is fiddly).
+- **Frame rate:** one more invisible button per tree row and per line; markers and hints only
+  while something is dragged. No new loop over the library.
 
 ## Starter library
 

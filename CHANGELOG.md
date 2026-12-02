@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Grab handles:** each row in the library and each line in the macro editor has a small dotted
+  handle at its left. Drag it to move the folder, macro or line. While you drag, a line shows
+  where it will land (or a frame around the folder it goes into), and the tooltip says what the
+  drop will do, for example "Into Raids", "Above Stack" or "Below line 2". Dragging a row by its
+  name still works, and so do the up/down arrows and **Move up** / **Move down**.
 - **Report an error on GitHub:** after **Copy to clipboard** in the error window, a small window
   asks whether to report it. **Open the bug report form** opens the addon's bug report form in
   your web browser, where you paste the copied error. The repository's issue forms ask for what's

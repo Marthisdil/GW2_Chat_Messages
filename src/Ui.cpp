@@ -206,7 +206,61 @@ namespace
     };
     Action s_Pending;
 
-    std::string s_DragError; // why the current drop target refuses, shown in the drag tooltip
+    // The drag tooltip's second line: why the drop target refuses (s_DragError) or what the drop
+    // will do (s_DragHint). Targets set the *Next ones while the tree is drawn; DrawTree hands them
+    // over at its end, so the tooltip shows them whichever row it's drawn on (one frame later).
+    std::string s_DragError, s_DragErrorNext;
+    std::string s_DragHint, s_DragHintNext;
+    float       s_TreeGripX = 0.0f; // the tree's grab handle column (screen x), set by DrawTree
+
+    // --- Grab handles and drop markers (the library tree and the editor's lines) -----------------
+    // One look for both lists (docs/design.md, "Grab handles"): a dotted handle to drag by, a
+    // line between rows where the item will land, and a highlight on a folder it goes into.
+
+    float GripWidth() { return std::floor(ImGui::GetFontSize() * 0.75f); }
+
+    // A handle of the given height at the cursor: an invisible button with 2 x 3 dots. Returns
+    // whether it was clicked (not dragged). Greyed out (and not draggable) when !aEnabled.
+    bool GripHandle(const char* aId, float aHeight, bool aEnabled)
+    {
+        const ImVec2 pos = ImGui::GetCursorScreenPos();
+        const ImVec2 size(GripWidth(), aHeight);
+        const bool clicked = ImGui::InvisibleButton(aId, size);
+        const bool hot     = aEnabled && (ImGui::IsItemHovered() || ImGui::IsItemActive());
+        ImVec4 col = ImGui::GetStyleColorVec4(hot ? ImGuiCol_Text : ImGuiCol_TextDisabled);
+        if (!aEnabled) col.w *= 0.45f;
+        const float r  = std::max(1.0f, std::floor(ImGui::GetFontSize() * 0.07f));
+        const float dx = size.x / 3.0f, dy = std::min(size.y, ImGui::GetFontSize()) / 4.0f;
+        const float y0 = pos.y + (size.y - dy * 2.0f) * 0.5f;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        for (int c = 1; c <= 2; c++)
+            for (int rr = 0; rr < 3; rr++)
+                dl->AddCircleFilled(ImVec2(pos.x + dx * static_cast<float>(c), y0 + dy * static_cast<float>(rr)), r,
+                                    ImGui::GetColorU32(col), 6);
+        if (hot) ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+        return clicked;
+    }
+
+    // Where a dragged item lands: a line between rows (from aX0 to aX1 at aY), with a dot at its start.
+    void DrawDropLine(float aX0, float aX1, float aY)
+    {
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        const ImU32 col = ImGui::GetColorU32(ImGuiCol_DragDropTarget);
+        const float w = std::max(2.0f, std::floor(ImGui::GetFontSize() * 0.12f));
+        dl->AddLine(ImVec2(aX0, aY), ImVec2(aX1, aY), col, w);
+        dl->AddCircleFilled(ImVec2(aX0, aY), w * 1.8f, col, 8);
+    }
+
+    // A folder the dragged item goes into: a light fill and a frame.
+    void DrawDropInto(const ImVec2& aMin, const ImVec2& aMax)
+    {
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        ImVec4 fill = ImGui::GetStyleColorVec4(ImGuiCol_DragDropTarget);
+        fill.w *= 0.18f;
+        dl->AddRectFilled(aMin, aMax, ImGui::GetColorU32(fill), Px(2.0f));
+        dl->AddRect(aMin, aMax, ImGui::GetColorU32(ImGuiCol_DragDropTarget), Px(2.0f), ImDrawCornerFlags_All,
+                    std::max(2.0f, std::floor(ImGui::GetFontSize() * 0.12f)));
+    }
 
     void MarkDirty()
     {
@@ -1586,13 +1640,11 @@ namespace
     {
         const ImVec2 min = ImGui::GetItemRectMin();
         const ImVec2 max = ImGui::GetItemRectMax();
-        ImDrawList*  dl  = ImGui::GetWindowDrawList();
-        const ImU32  col = ImGui::GetColorU32(ImGuiCol_DragDropTarget);
-        if (aDrop == EDrop::Into) dl->AddRect(min, max, col, 2.0f, ImDrawCornerFlags_All, 2.0f);
+        if (aDrop == EDrop::Into) DrawDropInto(min, max);
         else
         {
-            const float y = aDrop == EDrop::Before ? min.y : max.y;
-            dl->AddLine(ImVec2(min.x, y), ImVec2(max.x, y), col, 2.0f);
+            const float half = ImGui::GetStyle().ItemSpacing.y * 0.5f; // between the rows
+            DrawDropLine(min.x, max.x, aDrop == EDrop::Before ? min.y - half : max.y + half);
         }
     }
 
@@ -1613,6 +1665,8 @@ namespace
                 if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, flags))
                 {
                     DrawDropIndicator(drop);
+                    s_DragHintNext = Fmt(drop == EDrop::Into ? T("Into %s") : drop == EDrop::Before ? T("Above %s") : T("Below %s"),
+                                         aNode.Name.c_str());
                     if (p->IsDelivery())
                     {
                         s_Pending.Type   = EAction::Move;
@@ -1624,7 +1678,7 @@ namespace
             }
             else if (dragged != &aNode)
             {
-                s_DragError = can.Error;
+                s_DragErrorNext = can.Error;
             }
         }
         ImGui::EndDragDropTarget();
@@ -1742,6 +1796,20 @@ namespace
 
     void MacroPreviewTooltip(const Node& aMacro, bool aInactive); // the quick menu's preview, below
 
+    // Starts dragging a tree item from the last item drawn (its row or its grab handle). The
+    // tooltip names it and says what the drop will do, or why it can't go there.
+    void DragSourceFor(const Node& aNode)
+    {
+        if (!ImGui::BeginDragDropSource()) return;
+        ImGui::SetDragDropPayload(kDragPayload, &aNode.Id, sizeof(aNode.Id));
+        UiFont::PushTooltipWrap();
+        ImGui::Text("%s %s", aNode.IsFolder() ? T("Folder:") : T("Macro:"), aNode.Name.c_str());
+        if (!s_DragError.empty()) ImGui::TextColored(kErrorColor, "%s", s_DragError.c_str());
+        else if (!s_DragHint.empty()) ImGui::TextDisabled("%s", s_DragHint.c_str());
+        ImGui::PopTextWrapPos();
+        ImGui::EndDragDropSource();
+    }
+
     // The row's text: its name, the hotkey (macros), what the search found, the folder's own
     // filter and the favourite mark.
     const RowLabel& LabelOf(const Node& aNode)
@@ -1770,6 +1838,25 @@ namespace
         ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth;
         if (aNode.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
         const RowLabel& label = LabelOf(aNode);
+
+        // The grab handle, in its own column at the tree's left edge (always in view, whatever the
+        // depth). Dragging the row itself works too; both start the same drag.
+        {
+            const ImVec2 rowPos = ImGui::GetCursorScreenPos();
+            ImGui::SetCursorScreenPos(ImVec2(s_TreeGripX, rowPos.y));
+            const bool canDrag = !s_Search.Active;
+            if (GripHandle("##grip", ImGui::GetTextLineHeight(), canDrag)) s_SelectedId = aNode.Id;
+            if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload())
+            {
+                if (canDrag) ImGui::SetTooltip("%s", T("Drag to move it"));
+                else ImGui::SetTooltip("%s", Search::Trim(s_SearchBuf).empty()
+                                                 ? T("Untick \"Only active...\" above the tree to drag and drop.")
+                                                 : T("Clear the search to drag and drop."));
+            }
+            if (canDrag) DragSourceFor(aNode);
+            ImGui::SameLine();
+            ImGui::SetCursorScreenPos(rowPos);
+        }
 
         bool open = false;
         if (aNode.IsFolder())
@@ -1833,15 +1920,7 @@ namespace
         }
 
         // While searching the tree isn't complete, so nothing can be dragged or dropped.
-        if (!s_Search.Active && ImGui::BeginDragDropSource())
-        {
-            ImGui::SetDragDropPayload(kDragPayload, &aNode.Id, sizeof(aNode.Id));
-            UiFont::PushTooltipWrap();
-            ImGui::Text("%s %s", aNode.IsFolder() ? T("Folder:") : T("Macro:"), aNode.Name.c_str());
-            if (!s_DragError.empty()) ImGui::TextColored(kErrorColor, "%s", s_DragError.c_str());
-            ImGui::PopTextWrapPos();
-            ImGui::EndDragDropSource();
-        }
+        if (!s_Search.Active) DragSourceFor(aNode);
         if (!s_Search.Active) HandleDropTarget(aNode);
         DrawContextMenu(aNode);
 
@@ -1905,12 +1984,18 @@ namespace
                               "Right-click an item to restore it, or right-click the bin to empty it."), binFolders, binMacros);
         if (s_TrashOn && ImGui::BeginDragDropTarget())
         {
-            if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload))
+            if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, ImGuiDragDropFlags_AcceptBeforeDelivery |
+                                                                                   ImGuiDragDropFlags_AcceptNoDrawDefaultRect))
                 if (p->DataSize == sizeof(uint64_t))
                 {
-                    uint64_t id;
-                    std::memcpy(&id, p->Data, sizeof(id));
-                    s_Pending = {EAction::Trash, id};
+                    DrawDropInto(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
+                    s_DragHintNext = T("Into the trash bin");
+                    if (p->IsDelivery())
+                    {
+                        uint64_t id;
+                        std::memcpy(&id, p->Data, sizeof(id));
+                        s_Pending = {EAction::Trash, id};
+                    }
                 }
             ImGui::EndDragDropTarget();
         }
@@ -2095,9 +2180,13 @@ namespace
 
     void DrawTree()
     {
-        s_DragError.clear();
+        // The grab handle column, then the rows indented past it.
+        s_TreeGripX = ImGui::GetCursorScreenPos().x;
+        const float gripIndent = GripWidth() + ImGui::GetStyle().ItemSpacing.x * 0.5f;
+        ImGui::Indent(gripIndent);
         for (auto& child : s_Tree.Root().Children) DrawNode(*child);
         if (!s_Search.Active) DrawTrashBin(); // the bin isn't searched: its items can't be used
+        ImGui::Unindent(gripIndent);
 
         // The empty space below the tree: drop here to move to the end of the top level,
         // click here to clear the selection.
@@ -2130,13 +2219,25 @@ namespace
                 Result can = dragged ? s_Tree.CanMove(*dragged, s_Tree.Root(), EDrop::Into) : Result::Fail("");
                 if (can.Ok)
                 {
-                    if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, ImGuiDragDropFlags_AcceptBeforeDelivery))
+                    if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, ImGuiDragDropFlags_AcceptBeforeDelivery |
+                                                                                           ImGuiDragDropFlags_AcceptNoDrawDefaultRect))
+                    {
+                        // The marker goes where it will land: under the last row of the tree.
+                        const ImVec2 min = ImGui::GetItemRectMin();
+                        DrawDropLine(min.x + gripIndent, ImGui::GetItemRectMax().x, min.y - ImGui::GetStyle().ItemSpacing.y * 0.5f);
+                        s_DragHintNext = T("At the end of the top level");
                         if (p->IsDelivery()) s_Pending = {EAction::Move, draggedId, 0, EDrop::Into};
+                    }
                 }
-                else s_DragError = can.Error;
+                else s_DragErrorNext = can.Error;
             }
             ImGui::EndDragDropTarget();
         }
+        // This frame's targets speak in the tooltip from the next frame on.
+        s_DragError = std::move(s_DragErrorNext);
+        s_DragHint  = std::move(s_DragHintNext);
+        s_DragErrorNext.clear();
+        s_DragHintNext.clear();
     }
 
     // --- Pending actions and popups -----------------------------------------------------------
@@ -2604,13 +2705,19 @@ namespace
         ImGui::Separator();
     }
 
-    // One row per line: number, channel (a Whisper's recipient or a Squad line's Broadcast box
-    // next to it), message, character count, up/down and remove. The message box takes what's
-    // left of the row; on a narrow pane (or with big text) it gets a row of its own.
+    // Dragging a line by its handle: which macro and which line (only dropped in the same macro).
+    constexpr const char* kLinePayload = "CHATMSG_LINE";
+    struct LineDrag { uint64_t Macro; int Index; };
+    std::string s_LineHint, s_LineHintNext; // "Above line 3", as s_DragHint for the tree
+
+    // One row per line: grab handle, number, channel (a Whisper's recipient or a Squad line's
+    // Broadcast box next to it), message, character count, up/down and remove. The message box
+    // takes what's left of the row; on a narrow pane (or with big text) it gets a row of its own.
     void DrawLinesEditor(Node& aMacro)
     {
         auto& lines = aMacro.Lines;
         int moveFrom = -1, moveTo = -1, removeAt = -1, splitAt = -1;
+        int dragFrom = -1, dragTo = -1; // a line dropped by its handle: taken out at dragFrom, put in before dragTo
         const float sp     = ImGui::GetStyle().ItemSpacing.x;
         const float frame  = ImGui::GetFrameHeight();
         const float countW = UiFont::TextWidth("~000/000");
@@ -2621,11 +2728,27 @@ namespace
         {
             Line& l = lines[static_cast<size_t>(i)];
             ImGui::PushID(i);
-            const float left  = ImGui::GetCursorScreenPos().x;
-            const float right = left + ImGui::GetContentRegionAvail().x;
+            const float left   = ImGui::GetCursorScreenPos().x;
+            const float right  = left + ImGui::GetContentRegionAvail().x;
+            const float rowTop = ImGui::GetCursorScreenPos().y;
 
             UiFont::Row row;
             ImGui::AlignTextToFramePadding();
+            // The grab handle: drag the line to another place (the arrows at the end still work).
+            GripHandle("##grip", frame, count > 1);
+            if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload() && count > 1) ImGui::SetTooltip("%s", T("Drag to move this line"));
+            if (count > 1 && ImGui::BeginDragDropSource())
+            {
+                const LineDrag d{aMacro.Id, i};
+                ImGui::SetDragDropPayload(kLinePayload, &d, sizeof(d));
+                UiFont::PushTooltipWrap();
+                ImGui::Text(T("Line %d:"), i + 1);
+                DrawLinePreview(l);
+                if (!s_LineHint.empty()) ImGui::TextDisabled("%s", s_LineHint.c_str());
+                ImGui::PopTextWrapPos();
+                ImGui::EndDragDropSource();
+            }
+            ImGui::SameLine();
             ImGui::TextDisabled("%d", i + 1);
             row.Next(Px(100.0f));
             ImGui::SetNextItemWidth(Px(100.0f));
@@ -2686,11 +2809,45 @@ namespace
                 }
             }
             LineWarnings(l);
+
+            // The whole row is a drop target: the top half puts the dragged line above it, the
+            // bottom half below it. No marker where it wouldn't move.
+            const float rowBottom = ImGui::GetCursorScreenPos().y;
+            if (const ImGuiPayload* peek = ImGui::GetDragDropPayload();
+                peek && peek->IsDataType(kLinePayload) && peek->DataSize == sizeof(LineDrag) &&
+                ImGui::BeginDragDropTargetCustom(ImRect(left, rowTop, right, rowBottom), ImGui::GetID("##linedrop")))
+            {
+                LineDrag d{};
+                std::memcpy(&d, peek->Data, sizeof(d));
+                const bool above = ImGui::GetMousePos().y < (rowTop + rowBottom) * 0.5f;
+                const int  to    = above ? i : i + 1;
+                if (d.Macro == aMacro.Id && d.Index >= 0 && d.Index < count && to != d.Index && to != d.Index + 1)
+                {
+                    if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kLinePayload, ImGuiDragDropFlags_AcceptBeforeDelivery |
+                                                                                           ImGuiDragDropFlags_AcceptNoDrawDefaultRect))
+                    {
+                        const float half = ImGui::GetStyle().ItemSpacing.y * 0.5f;
+                        DrawDropLine(left, right, above ? rowTop - half : rowBottom - half);
+                        s_LineHintNext = Fmt(above ? T("Above line %d") : T("Below line %d"), i + 1);
+                        if (p->IsDelivery()) { dragFrom = d.Index; dragTo = to; }
+                    }
+                }
+                ImGui::EndDragDropTarget();
+            }
             ImGui::PopID();
         }
+        s_LineHint = std::move(s_LineHintNext);
+        s_LineHintNext.clear();
 
         // Apply after the loop so the vector isn't changed while it's being drawn.
         if (removeAt >= 0) { lines.erase(lines.begin() + removeAt); MarkDirty(); }
+        else if (dragFrom >= 0 && dragFrom < static_cast<int>(lines.size()) && dragTo >= 0 && dragTo <= static_cast<int>(lines.size()))
+        {
+            Line moved = std::move(lines[static_cast<size_t>(dragFrom)]);
+            lines.erase(lines.begin() + dragFrom);
+            lines.insert(lines.begin() + (dragTo > dragFrom ? dragTo - 1 : dragTo), std::move(moved));
+            MarkDirty();
+        }
         else if (moveFrom >= 0) { std::swap(lines[static_cast<size_t>(moveFrom)], lines[static_cast<size_t>(moveTo)]); MarkDirty(); }
         else if (splitAt >= 0 && lines.size() < kMaxLinesPerMacro)
         {
