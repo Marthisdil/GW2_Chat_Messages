@@ -2,13 +2,14 @@
 
 namespace ErrorReport
 {
-    std::string ToText(const Report& aReport, const std::string& aAddonVersion)
+    std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup)
     {
         std::string t = "Chat Messages " + aAddonVersion + " error\r\n";
         if (!aReport.When.empty())   t += "When: " + aReport.When + "\r\n";
         if (!aReport.Action.empty()) t += "What I did: " + aReport.Action + "\r\n";
         t += "Error: " + aReport.Message + "\r\n";
         if (!aReport.Where.empty())  t += "In game: " + aReport.Where + "\r\n";
+        if (!aSetup.empty())         t += "Setup check:\r\n" + aSetup;
         return t;
     }
 

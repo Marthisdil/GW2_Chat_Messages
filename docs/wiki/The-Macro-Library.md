@@ -228,7 +228,8 @@ a **Chat Messages settings** window of its own, so you don't have to go through 
 Both show the same settings, in five tabs: a change in one shows in the other at once.
 
 - **General:** **Open macro library**, **Take the tour**, **Show what's new after each update**,
-  and the [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
+  [Check my setup](Safety-and-Troubleshooting#check-my-setup), and the
+  [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
   show).
 - **Text and language:** [Text size](#text-size), the [Language](Languages), and your own
   language files.

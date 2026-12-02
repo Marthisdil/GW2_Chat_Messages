@@ -66,7 +66,8 @@ built on 2026-11-28 ("Split a long line").
 Moved up 2026-12-02 (owner): four ideas from section 5, rated small or tiny (each says why). The
 section is re-ranked smallest and safest first: the channel tags, the setup check, folder
 colours, the quick menu keys, the send log (it touches the sender), then the Pie UI theme (an
-untrusted input from another addon).
+untrusted input from another addon). The setup check was built on 2026-12-02 ("Check my setup",
+in `docs/design.md`).
 
 ### Channel names next to macros, not only colours (added 2026-12-02, brainstorm)
 
@@ -79,23 +80,6 @@ and for macros whose first line isn't the whole story.
   (`LabelOf`).
 
 **Advanced option?** No: a display preference for everyone.
-
-### A "Check my setup" panel (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **small**. The checks exist (`GameBinds_IsBound`, MumbleLink, the addon folder); this lists them in a settings section with plain-word results and adds them to the error report text. Read-only: it never presses a key.
-
-What a new player hits first when nothing happens: the game's **Chat** key isn't bound in Nexus'
-game binds, the Squad Broadcast key isn't either, MumbleLink is off, or the addon folder can't
-be written. A button in the settings (and a link from the error window) runs the checks the
-sender already makes before a send (`GameBinds_IsBound`, MumbleLink, the folder) and lists each
-as passed or what to do, in plain words. Its result goes into the error report's clipboard text,
-so an issue comes with it.
-- **Player:** "why doesn't it type?" answered without the wiki. **Developer:** fewer issue
-  round trips; the same checks feed `docs/issues.md`.
-- Points to settle: which checks need the game focused or in gameplay (show "check again in
-  game"), and that it never presses a key (reading binds only).
-
-**Advanced option?** No: it helps everyone, most of all new players, and sends nothing.
 
 ### Folder colours (added 2026-12-02, brainstorm)
 
@@ -246,7 +230,50 @@ translated like the examples.
 - **Player:** useful macros on day one. **Developer:** content work and translations; reuses
   `Examples` (each pack needs its own reserved id, or none and a plain copy).
 
-**Advanced option?** No: they're ordinary macros.
+**Brainstorm: a pack library to pick from (owner, 2026-12-02).** How players find and get packs,
+and whether they must be built in. Three ways, which can be combined:
+1. **Built in** (like the examples): the packs are resources in the DLL.
+   - Works offline, nothing new to trust: the packs went through the same release, VirusTotal
+     scan and review as the code. Translated with the rest (`TR`/`TX` texts, the tests require
+     de/fr/es).
+   - But every new or fixed pack needs a release, and the DLL grows with each (small: a pack is
+     a few KB of JSON). A good fit for a handful of packs the project maintains.
+2. **A list in a repository, downloaded on demand:** a `packs/` folder in this repository (or a
+   repository of its own, `GW2_Chat_Messages_Packs`) with an `index.json` (each pack's id, name,
+   description, language(s), version, size, SHA-256) and one export file per pack. A **Get packs**
+   window fetches the index from a built-in address (`raw.githubusercontent.com/...`, the
+   `Http` module, worker thread, as for the map list), lists the packs, and imports the one
+   picked through the import preview (`Exchange::BuildPlan`).
+   - Packs can change between releases, and players could send in packs as pull requests,
+     reviewed before they're merged.
+   - New: a network input and downloaded content, both untrusted (`docs/security-review.md`):
+     the index and each pack get size caps, the pack's hash must match the index, the address is
+     built in (never from the index), and a pack goes through the same checks as any import
+     (what's refused, unknown channels, `{txt}`/`{json}`, control characters). A quick audit
+     and a new area in the security scan.
+   - Trust: anyone with write access to the repository can change what players download. Branch
+     protection and review on `packs/` help; signing the index (a key built into the DLL, as
+     under "Signed language files" in section 4) would make a changed index fail.
+   - Offline or GitHub down: the window says so, and the built-in packs (if any) still show.
+   - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
+     in several languages; the window shows the player's language first, then English.
+3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
+   forum, Discord), imported with the Import window as today, or as a short text (see "Share a
+   macro as a short text" above). No code beyond what's there, but nothing reviewed either.
+- **Versions and updates:** a pack has a version; an import remembers which pack and version a
+  folder came from (an optional field, additive), so the window can say "a newer version of
+  Commander is available" and offer the import preview again (changed lines shown, the player's
+  own edits kept or replaced: their choice).
+- **Size and frame rate:** the index is fetched only when the window opens (and at most once an
+  hour), never at start; the list is cached in memory; nothing runs per frame but drawing.
+- **ArenaNet's macro policy:** packs hold ordinary macros, each line sent by the player; the
+  list's rules would refuse packs that try to automate anything (timed or repeating lines).
+- A start: built-in packs first (1), then the downloaded list (2) once there are more than a
+  few, with the same index format so built-in packs can move there later.
+
+**Advanced option?** No for built-in packs: they're ordinary macros. For the downloaded list,
+to settle in the brainstorm (it fetches from the internet on the player's click, like the map
+list, which isn't behind the box).
 
 ### Translator mode (added 2026-12-02, brainstorm)
 

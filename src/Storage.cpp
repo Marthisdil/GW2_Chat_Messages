@@ -43,6 +43,10 @@ namespace
     std::mutex            s_ResultMutex;
     Storage::SaveResult   s_LastMacros;
 
+    // "Check my setup"'s test write (CheckFolderLater).
+    std::atomic<uint64_t> s_FolderSeq{0};
+    Storage::FolderCheck  s_LastFolder; // guarded by s_ResultMutex
+
     fs::path LookUpAddonDir()
     {
         const char* dir = g_Api ? g_Api->Paths_GetAddonDirectory(kDataFolder) : nullptr;
@@ -386,6 +390,86 @@ Storage::SaveResult Storage::LastMacrosSave()
 {
     std::lock_guard<std::mutex> lock(s_ResultMutex);
     return s_LastMacros;
+}
+
+namespace
+{
+    // The writer thread's half of CheckFolderLater: create the folder if needed, write a test
+    // file, read its size back, delete it. Never throws.
+    void CheckFolder(Storage::FolderCheck& aOut)
+    {
+        aOut.Ok = false;
+        const fs::path dir = Storage::AddonDir();
+        if (dir.empty())
+        {
+            aOut.Error = TR("Nexus didn't give the addon folder's path");
+            return;
+        }
+        std::error_code ec;
+        fs::create_directories(dir, ec);
+        if (!fs::is_directory(dir, ec))
+        {
+            LogF(LOGL_WARNING, "Check my setup: the addon folder %s isn't there and can't be created: %s",
+                 PathText::Utf8(dir).c_str(), ec.message().c_str());
+            aOut.Error = TR("The folder isn't there and can't be created");
+            return;
+        }
+        const fs::path file = dir / "setup_check.tmp";
+        {
+            std::ofstream out(file, std::ios::binary | std::ios::trunc);
+            out << "Chat Messages setup check";
+            out.flush();
+            if (!out)
+            {
+                LogF(LOGL_WARNING, "Check my setup: could not write a test file in %s.", PathText::Utf8(dir).c_str());
+                aOut.Error = TR("A test file couldn't be written there");
+                fs::remove(file, ec);
+                return;
+            }
+        }
+        const uintmax_t size = fs::file_size(file, ec);
+        const bool sizeOk = !ec && size == std::strlen("Chat Messages setup check");
+        fs::remove(file, ec);
+        if (!sizeOk)
+        {
+            aOut.Error = TR("A test file was written but didn't read back the same");
+            return;
+        }
+        if (ec)
+        {
+            LogF(LOGL_WARNING, "Check my setup: could not delete the test file %s: %s", PathText::Utf8(file).c_str(),
+                 ec.message().c_str());
+            aOut.Error = TR("A test file was written but couldn't be deleted");
+            return;
+        }
+        aOut.Error.clear();
+        aOut.Ok = true;
+    }
+}
+
+uint64_t Storage::CheckFolderLater()
+{
+    const uint64_t seq = ++s_FolderSeq;
+    s_Writer.Post([seq] {
+        Storage::FolderCheck r;
+        try { CheckFolder(r); }
+        catch (const std::exception& e)
+        {
+            LogF(LOGL_WARNING, "Check my setup: the folder check failed: %s", e.what());
+            r.Ok    = false;
+            r.Error = TR("The check itself failed (see the Nexus log)");
+        }
+        r.Seq = seq;
+        std::lock_guard<std::mutex> lock(s_ResultMutex);
+        s_LastFolder = r;
+    }, "folder_check");
+    return seq;
+}
+
+Storage::FolderCheck Storage::LastFolderCheck()
+{
+    std::lock_guard<std::mutex> lock(s_ResultMutex);
+    return s_LastFolder;
 }
 
 bool Storage::SaveMacros(const MacroTree::Tree& aTree)

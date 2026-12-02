@@ -51,6 +51,7 @@
 #include "ReleaseNotes.h"
 #include "resource.h"
 #include "Search.h"
+#include "SetupCheck.h"
 #include "SendPlan.h"
 #include "Sender.h"
 #include "PathText.h"
@@ -87,6 +88,7 @@ namespace
 
     const ImVec4 kWarnColor  {1.00f, 0.80f, 0.35f, 1.0f};
     const ImVec4 kErrorColor {1.00f, 0.45f, 0.40f, 1.0f};
+    const ImVec4 kOkColor    {0.55f, 0.85f, 0.50f, 1.0f}; // "Check my setup": OK
     const ImVec4 kFolderColor{0.88f, 0.86f, 0.70f, 1.0f};
     const ImVec4 kTrashColor {0.62f, 0.62f, 0.62f, 1.0f};
     const ImVec4 kCountNearColor {1.00f, 0.92f, 0.15f, 1.0f}; // character counter, 150+: yellow
@@ -272,7 +274,10 @@ namespace
     // Opens the error window: aAction is what the user did, in their words ("Clicked Export all").
     // aFocus brings it to the front; false for errors from hotkeys and the quick menu, which happen
     // while the user is playing. Defined with the error window below.
-    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus = true);
+    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus = true, bool aSetupHint = false);
+    void RunSetupCheck();               // "Check my setup", below with the settings
+    void ShowSetupCheck();              // opens the Settings window at it, and runs it
+    std::string SetupCheckText();       // the list as text, for the error report
 
     uint64_t s_SaveSeq = 0; // the newest save handed to the writer thread, until its result is in (0 = none)
 
@@ -530,9 +535,9 @@ namespace
         return std::string(ModeName(h.Mode)) + ", " + (h.MapId ? MapNames::Label(h.MapId) : std::string(T("no map")));
     }
 
-    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus)
+    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus, bool aSetupHint)
     {
-        ErrorReport::Add(s_Errors, {aAction, aMessage, NowText(), WhereText()});
+        ErrorReport::Add(s_Errors, {aAction, aMessage, NowText(), WhereText(), aSetupHint});
         if (aFocus) s_ErrorFocus = true;
     }
 
@@ -562,7 +567,9 @@ namespace
         ImGui::SameLine();
         if (ImGui::Button(T("Copy to clipboard")))
         {
-            ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() + ")").c_str());
+            // A send failed: "Check my setup"'s list goes with it (gathered now: no disk work).
+            ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() + ")",
+                                                        e.SetupHint ? SetupCheckText() : std::string()).c_str());
             s_ErrorCopiedUntil = ImGui::GetTime() + 3.0;
             s_ReportAsk   = true; // then: report it on GitHub?
             s_ReportFocus = true;
@@ -573,6 +580,14 @@ namespace
         {
             ImGui::SameLine();
             ImGui::TextDisabled(T("Copied."));
+        }
+        if (e.SetupHint) // a send failed: the setup check may say why
+        {
+            ImGui::Spacing();
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextDisabled(T("Check my setup lists what the addon needs to send, and what's missing."));
+            ImGui::PopTextWrapPos();
+            if (ImGui::Button(T("Check my setup"))) ShowSetupCheck();
         }
         if (ok)
         {
@@ -785,7 +800,7 @@ namespace
             return;
         }
         s_SendSeenSeq = Sender::GetStatus().Seq; // already reported here
-        ShowError(action, error, !alert);
+        ShowError(action, error, !alert, true);
         if (alert) Alert(aMacro.Name + ": " + error);
     }
 
@@ -805,7 +820,7 @@ namespace
         else if (st.State == Sender::EState::Failed)
         {
             s_SendNote.clear();
-            ShowError(s_SendAction, st.Message, !s_SendAlertOnFail);
+            ShowError(s_SendAction, st.Message, !s_SendAlertOnFail, true);
             if (s_SendAlertOnFail)
             {
                 const Node* m = s_Tree.Find(st.MacroId);
@@ -5533,6 +5548,78 @@ namespace
         PerfRec::SetContext(c);
     }
 
+    // --- Check my setup (docs/design.md, "Check my setup") ------------------------------------------
+
+    std::vector<SetupCheck::Item> s_SetupItems;  // the last check's list (empty: not run yet)
+    std::string s_SetupWhen;                     // when it ran (local time)
+    uint64_t    s_SetupFolderSeq = 0;            // the folder test write it's waiting for (0: none)
+    SetupCheck::EKnown s_SetupFolder = SetupCheck::EKnown::Unknown; // the newest test write's result
+    std::string s_SetupFolderError;
+    bool        s_SetupTabRequest = false;       // the Settings window opens at the General tab and the check
+    uint32_t    s_MumbleTick   = 0;              // MumbleLink's tick, and when it last moved
+    double      s_MumbleTickAt = -1000.0;
+
+    // Once a frame (cheap): whether MumbleLink's tick moves.
+    void NoteMumbleTick()
+    {
+        if (!s_Mumble || s_Mumble->UITick == s_MumbleTick) return;
+        s_MumbleTick   = s_Mumble->UITick;
+        s_MumbleTickAt = ImGui::GetTime();
+    }
+
+    // The facts, gathered on the render thread without touching the disk (the folder's test write
+    // comes from the writer thread: the newest result, or "checking...").
+    SetupCheck::Facts GatherSetupFacts()
+    {
+        SetupCheck::Facts f;
+        f.ChatBound       = g_Api && g_Api->GameBinds_IsBound(GB_UiChatFocus);
+        f.SquadBound      = g_Api && g_Api->GameBinds_IsBound(GB_UiSquadBroadcastChatFocus);
+        f.BroadcastMacros = SetupCheck::CountBroadcastMacros(s_Tree);
+        f.MumblePresent   = s_Mumble != nullptr;
+        f.MumbleTicking   = s_Mumble && ImGui::GetTime() - s_MumbleTickAt < 3.0;
+        f.InGameplay      = InGameplay();
+        if (s_Mumble && s_Mumble->Context.MapID) f.MapName = MapNames::Label(s_Mumble->Context.MapID);
+        f.FolderWritable  = s_SetupFolderSeq ? SetupCheck::EKnown::Unknown : s_SetupFolder;
+        f.FolderError     = s_SetupFolderError;
+        f.LibraryFromNewer = s_Tree.FromNewerVersion();
+        f.LastSaveFailed  = s_SaveFailed;
+        if (!s_AdvancedOn) f.LinkedBlocked = Advanced::Count(s_Tree).Linked;
+        const MapNames::State maps = MapNames::GetState();
+        f.MapsListed      = maps.Listed;
+        f.MapListError    = maps.LastError;
+        return f;
+    }
+
+    void RunSetupCheck()
+    {
+        s_SetupFolderSeq = Storage::CheckFolderLater();
+        s_SetupItems     = SetupCheck::Build(GatherSetupFacts());
+        s_SetupWhen      = NowText();
+        LogF(LOGL_INFO, "Check my setup: %s", SetupCheck::StateWord(SetupCheck::Worst(s_SetupItems)));
+    }
+
+    void ShowSetupCheck()
+    {
+        OpenSettingsWindow(true);
+        s_SettingsFocus   = true; // in front, even when it was open already
+        s_SetupTabRequest = true;
+        RunSetupCheck();
+    }
+
+    std::string SetupCheckText() { return SetupCheck::ToText(SetupCheck::Build(GatherSetupFacts())); }
+
+    // Once a frame: the folder's test write came back. The list is rebuilt with it.
+    void PollSetupCheck()
+    {
+        if (s_SetupFolderSeq == 0) return;
+        const Storage::FolderCheck r = Storage::LastFolderCheck();
+        if (r.Seq != s_SetupFolderSeq) return;
+        s_SetupFolderSeq   = 0;
+        s_SetupFolder      = r.Ok ? SetupCheck::EKnown::Yes : SetupCheck::EKnown::No;
+        s_SetupFolderError = r.Error;
+        if (!s_SetupItems.empty()) s_SetupItems = SetupCheck::Build(GatherSetupFacts());
+    }
+
     // --- The settings' look (docs/design.md, "Settings window") ------------------------------------
 
     // A group's title inside a settings tab: some space above (not for the tab's first group), the
@@ -6199,6 +6286,37 @@ namespace
     // window (docs/design.md, "Settings window"). One function, so both always show the same
     // settings: they read and write the same values, and a change in one shows in the other at
     // once. Pop-ups opened here open and draw at the calling window's own ID level.
+    // The General tab's "Check my setup": a button and the last check's list.
+    void DrawSetupCheck(bool aScrollHere)
+    {
+        if (aScrollHere) ImGui::SetScrollHereY(0.0f);
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextDisabled(T("Checks what the addon needs to send your macros and save them. It never presses a key."));
+        if (ImGui::Button(T("Check now"))) RunSetupCheck();
+        if (!s_SetupItems.empty())
+        {
+            ImGui::SameLine();
+            ImGui::TextDisabled(T("Checked at %s."), s_SetupWhen.c_str());
+            for (const SetupCheck::Item& i : s_SetupItems)
+            {
+                ImVec4 colour = kOkColor;
+                if (i.State == SetupCheck::EState::Problem) colour = kErrorColor;
+                else if (i.State == SetupCheck::EState::Warn) colour = kWarnColor;
+                else if (i.State == SetupCheck::EState::Later) colour = ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+                ImGui::TextColored(colour, "%s", SetupCheck::StateWord(i.State));
+                ImGui::SameLine();
+                ImGui::TextUnformatted(i.Title.c_str());
+                if (!i.Detail.empty())
+                {
+                    ImGui::Indent();
+                    ImGui::TextDisabled("%s", i.Detail.c_str());
+                    ImGui::Unindent();
+                }
+            }
+        }
+        ImGui::PopTextWrapPos();
+    }
+
     void DrawSettings(bool aOwnWindow)
     {
         s_SettingsInOwnWindow = aOwnWindow;
@@ -6211,7 +6329,10 @@ namespace
         else ImGui::TextDisabled(T("These settings are also under the gear in the library's toolbar."));
         // Tabs by what they're about; the tab bar scrolls when they don't fit (big text, narrow window).
         if (!ImGui::BeginTabBar("##chatmsg_options", ImGuiTabBarFlags_FittingPolicyScroll)) return;
-        if (ImGui::BeginTabItem(T("General###chatmsg_tab_general")))
+        // "Check my setup" from the error window: our own window opens at the General tab, at the check.
+        const bool setupHere = aOwnWindow && s_SetupTabRequest;
+        if (setupHere) s_SetupTabRequest = false;
+        if (ImGui::BeginTabItem(T("General###chatmsg_tab_general"), nullptr, setupHere ? ImGuiTabItemFlags_SetSelected : 0))
         {
             SettingsHeading(T("Your library"), true);
             ImGui::TextDisabled(T("Your macros are saved in <GW2>\\addons\\GW2_Chat_Messages\\macros.json."));
@@ -6223,6 +6344,9 @@ namespace
             SettingsHeading(T("Updates"));
             if (ImGui::Checkbox(T("Show what's new after each update"), &s_ShowNotes)) SaveShowNotes();
             HelpMarker(T("Once after each update, a window lists what changed (in English)."));
+
+            SettingsHeading(T("Check my setup"));
+            DrawSetupCheck(setupHere);
 
             // Last on the first tab: it changes what the other tabs show.
             SettingsHeading(T("Advanced options"));
@@ -6392,6 +6516,10 @@ void Ui::Init()
     s_WelcomePending  = false;
     s_WelcomeOpen     = false;
     s_ShowSettings    = false;
+    s_SetupItems.clear();
+    s_SetupFolderSeq  = 0;
+    s_SetupFolder     = SetupCheck::EKnown::Unknown;
+    s_SetupTabRequest = false;
     s_SettingsFocus   = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
@@ -6512,6 +6640,10 @@ void Ui::Shutdown()
     s_MoveToId        = 0;
     s_MoveToCache     = {};
     s_ShowSettings    = false;
+    s_SetupItems.clear();
+    s_SetupFolderSeq  = 0;
+    s_SetupFolder     = SetupCheck::EKnown::Unknown;
+    s_SetupTabRequest = false;
     s_SettingsFocus   = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
@@ -6538,6 +6670,8 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Poll); // the frame recorder (only while recording)
         ShowLanguageProblems(); // after a reload (Languages::Update ran before this)
         PollSender();
+        NoteMumbleTick();
+        PollSetupCheck();
         WatchMap();
         SyncLinks(false);
         HandleHotkeys();

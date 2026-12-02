@@ -143,7 +143,7 @@ Something to export, and the import setup of in-game check J10. `import-window.p
 
 ### 8. The options page in Nexus
 
-The addon's page in **Nexus > Options** (and our own Settings window, for `settings-window.png`, with a few macros in the library), and Nexus' own Game Keybinds. `options-advanced.png` needs a linked macro and a cooldown (from group 4) with the box off; `options-map-list.png` needs the box ticked; `options-restore.png` needs a few backups.
+The addon's page in **Nexus > Options** (and our own Settings window, for `settings-window.png`, with a few macros in the library), and Nexus' own Game Keybinds. `options-advanced.png` needs a linked macro and a cooldown (from group 4) with the box off; `options-map-list.png` needs the box ticked; `options-restore.png` needs a few backups. `setup-check.png` is taken in game (not at character select), with your keys set as usual.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
@@ -155,6 +155,7 @@ The addon's page in **Nexus > Options** (and our own Settings window, for `setti
 | 39 | `options-advanced.png` | The addon's page in Nexus > Options, **General** tab, its *Advanced options* section (the last one): the **Advanced options** checkbox (unticked) with **[?]** next to it (the mouse over **[?]**, so its tooltip with the wiki address shows), the text under it listing the features behind it, and the two yellow lines "1 macro(s) linked to a text file..." and "1 macro(s) with a cooldown..." (have one of each). | Advanced options | Needed |
 | 27 | `options-map-list.png` | With **Advanced options** ticked (options page, General tab): the addon's page in Nexus > Options, **Library** tab, its *Map list* section (with the *Trash bin*, *Example macros* and *Quick menu* sections above it): "Map list: 1,5xx maps, from ..." and the **Refresh map list** button. | Filters | Needed |
 | 49 | `settings-window.png` | With **Advanced options** off: the library window with the mouse over the gear at the end of its toolbar (its tooltip showing), and the **Chat Messages settings** window open beside it on the **General** tab, showing the five tabs and the titled sections. | The macro library | Needed |
+| 56 | `setup-check.png` | With **Advanced options** off, in game: the **Chat Messages settings** window, **General** tab, scrolled to *Check my setup* after **Check now**: the grey line, the button, "Checked at ...", and the list with its coloured words (all OK is fine; a yellow Note on the map list or Squad Broadcast key shows the colours better). | Safety and troubleshooting | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
 
 ### 9. Another language

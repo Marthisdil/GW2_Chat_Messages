@@ -24,6 +24,10 @@ you did to get it, and two buttons:
 - **Copy to clipboard** copies the error for a bug report: the addon version and build stamp,
   the time, what you did, the error, and where you were in game.
 
+When a macro couldn't be sent, the window also has a **Check my setup** button (see
+[below](#check-my-setup)), and **Copy to clipboard** adds the setup check's list to the copied
+text.
+
 The window stays in front of the library until you click **OK**, even if you click in the
 library meanwhile. Errors from a hotkey or the quick menu also show a Nexus alert, and their
 window opens without taking focus, so you can keep playing and read it later.
@@ -31,11 +35,33 @@ window opens without taking focus, so you can keep playing and read it later.
 <!-- screenshot: error-window.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the error window.*
 
+## Check my setup
+
+In the settings' **General** tab (the gear at the end of the library's toolbar), **Check my
+setup** lists what the addon needs, each line with its state and what to do. Click **Check now**;
+nothing is checked until you do, and it never presses a key.
+
+| Line | OK means | If not |
+|---|---|---|
+| Chat key | Nexus knows the key you open chat with | **Problem:** set "Chat" in Nexus > Options > Game Keybinds. Nothing can be sent without it. |
+| Squad Broadcast key | Nexus knows it, or none of your macros needs it | **Note:** set "Squad Broadcast" there too, if you send squad broadcasts. |
+| Game data (MumbleLink) | The game shares where you are | **Later** on a loading screen or at character select: check again in game. **Problem** if it's missing or not updating: restart the game, and check that no other program uses MumbleLink. |
+| Addon folder | A test file could be written and deleted | **Problem:** your macros and settings can't be saved. Check that the folder isn't read-only and the drive has space. |
+| Your library | It's saved | **Note** when it's read-only (saved by a newer version of the addon), **Problem** when the last save failed (see the Nexus log). |
+| Advanced options | (only listed when off and it matters) | **Note:** macros linked to a text file can't be sent while it's off. See [Advanced options](Advanced-Options). |
+| Map list | It's loaded from the GW2 API | **Note:** map names show as numbers until it loads. |
+
+When a macro can't be sent, the error window's **Check my setup** button opens the settings at
+this section and runs the check.
+
+<!-- screenshot: setup-check.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: Check my setup in the settings' General tab, after Check now.*
+
 ## Messages you may see
 
 | Message | What to do |
 |---|---|
-| Nexus doesn't know your "Chat" key | Set the Chat key in Nexus > Options > Game Keybinds to match the game. |
+| Nexus doesn't know your "Chat" key | Set the Chat key in Nexus > Options > Game Keybinds to match the game. [Check my setup](#check-my-setup) lists what else is missing. |
 | Nexus doesn't know your "Squad Broadcast" chat key | The same, for Squad Broadcast. Only needed for broadcast lines. |
 | Chat didn't open | Check that the Chat key in Nexus matches your game setting. |
 | A text box is open in game | You were typing in chat or another text box. Close it and try again. |

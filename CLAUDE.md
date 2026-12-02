@@ -295,6 +295,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   ignored, and a text this version doesn't use counts as `Unused`, not a problem. Tested by
   `tests/LocalizationTests.cpp` with `tests/samples/language_format1.json`. Language files are an untrusted input
   (`docs/security-review.md`). `CONTRIBUTING.md` is the translators' guide.
+- `src/SetupCheck.*`: "Check my setup": the facts (game binds, MumbleLink, the folder's test
+  write, the library's state, the map list) turned into the list shown in the settings and added
+  to a send failure's error report (`Build`, `Worst`, `ToText`, `CountBroadcastMacros`). `Ui.cpp`
+  gathers the facts and draws it; `Storage::CheckFolderLater` does the test write on the writer
+  thread. Read-only: it never presses a key. No Nexus or ImGui dependency. Tested by
+  `tests/SetupCheckTests.cpp`.
 - `src/SendPlan.*`: turns a macro's lines into the exact send steps (open chat, wait, type, Tab
   for whispers, Enter, wait) and validates them. No Nexus or ImGui dependency. Tested by
   `tests/SendPlanTests.cpp`.
@@ -375,7 +381,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 49).
+  the order to take them; the `#` is a fixed id (next: 57).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured
