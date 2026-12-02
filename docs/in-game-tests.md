@@ -321,8 +321,9 @@ when you're not commander, the same macro is sent as normal squad chat.
 ### X. Frame recorder and test checklists
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
-have them. Turn **Advanced options** on (options page, General tab). The recorder and the test
-checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
+have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
+first Beta version, re-check X1 on a local build. Turn **Advanced options** on (options page,
+General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
 **X1. Hidden while the box is off.** With Advanced options off, the options page shows no

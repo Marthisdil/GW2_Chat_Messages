@@ -8,7 +8,6 @@
 
 #include <algorithm>
 #include <atomic>
-#include <cstring>
 #include <ctime>
 #include <filesystem>
 
@@ -122,7 +121,10 @@ namespace
     }
 }
 
-bool PerfRec::Available() { return std::strcmp(kVersionChannel, "Dev") == 0; }
+// Compiled in means a build made on the owner's PC (CHATMSG_PERF_RECORDER), whatever the
+// version's channel: a Beta or Rel version built there keeps it (owner, 2026-12-02). Builds
+// made on GitHub never have it (tools\check_no_recorder.ps1).
+bool PerfRec::Available() { return true; }
 
 void PerfRec::Init()
 {
@@ -136,7 +138,6 @@ bool PerfRec::Recording() { return s_On; }
 bool PerfRec::Start(int aMinutes, std::string& aError)
 {
     aError.clear();
-    if (!Available()) { aError = TR("The frame recorder is only in Dev builds made on your own PC."); return false; }
     if (s_On) return true;
     // No disk work here (the options page): the writer job makes the folder (AppendText).
     const std::filesystem::path addon = Storage::AddonDir();
