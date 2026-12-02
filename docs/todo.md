@@ -73,8 +73,8 @@ Enter sends the first). Must never let the keys reach the game.
 ### Use Pie UI's theme for our windows (added 2026-11-29, owner)
 
 [Pie UI](https://github.com/PieOrCake/pie_ui) is a Nexus addon that replaces the game's HUD and
-has themes of its own. When it's installed and loaded, show a checkbox in the settings (General
-tab, next to **Text size**), for example **Use Pie UI's colours in this addon's windows**, so our
+has themes of its own. When it's installed and loaded, show a checkbox in the settings (Text
+and language tab, next to **Text size**), for example **Use Pie UI's colours in this addon's windows**, so our
 windows match the theme the player picked in Pie UI. While Pie UI isn't loaded, the checkbox
 isn't shown and our windows keep Nexus' look (the setting is kept for next time).
 
@@ -346,38 +346,98 @@ owner 2026-11-23, documented in the README and the wiki's Sending Macros page). 
 - Depends on in-game check F2: whether mouse buttons reach our hook at all while the pointer is
   over the addon window.
 
-## 5. New ideas to discuss (suggested 2026-11-23)
+## 5. New ideas to discuss
 
-Ranked 2026-11-23: low risk and most use first (re-ranked 2026-11-24: Duplicate first, then
-the clipboard fallback before the character placeholders). Preview, cooldown, favourites, the
-starter library and backups moved up to section 2. Filters by character or profession were
-dropped (not needed), and timed lines moved to section 3 for more discussion (owner,
-2026-11-23). Duplicate, the map refresh after a game update, own language files, notes, split a
-long line and the quick menu keyboard moved up to section 2, and the Blish HUD import to
-section 1 (owner, 2026-11-26).
+Re-ranked 2026-12-02 (brainstorm after #128-#132), most worth doing first. Each idea is weighed
+for players (how many need it, how often) and for development (size, risk to game input, and
+whether it helps finish section 1: testing and the first release). In short: small things that
+help new players and the in-game testing first (setup check, send log, test checklist, lock),
+then sharing and everyday comfort, then looks, then the Advanced-only and big items, and last
+what touches the input path the most. Earlier history: ranked 2026-11-23 and 2026-11-24;
+Duplicate, the map refresh, own language files, notes, split a long line and the quick menu
+keyboard moved to section 2, and the Blish HUD import to section 1 (2026-11-26); filters by
+character or profession were dropped (not needed), and timed lines moved to section 3.
 
-### A random pick inside the macro: `{pick a|b|c}`
+### A "Check my setup" panel (added 2026-12-02, brainstorm)
 
-**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
-checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
-the box is off.
+What a new player hits first when nothing happens: the game's **Chat** key isn't bound in Nexus'
+game binds, the Squad Broadcast key isn't either, MumbleLink is off, or the addon folder can't
+be written. A button in the settings (and a link from the error window) runs the checks the
+sender already makes before a send (`GameBinds_IsBound`, MumbleLink, the folder) and lists each
+as passed or what to do, in plain words. Its result goes into the error report's clipboard text,
+so an issue comes with it.
+- **Player:** "why doesn't it type?" answered without the wiki. **Developer:** fewer issue
+  round trips; the same checks feed `docs/issues.md`.
+- Points to settle: which checks need the game focused or in gameplay (show "check again in
+  game"), and that it never presses a key (reading binds only).
 
-Sends one of the choices at random, e.g. `/s {pick hi|hello|o/}`. It brings back the most-used
-part of `{txt}` (a random line) with no file reading: every choice is written in the macro.
+**Advanced option?** No: it helps everyone, most of all new players, and sends nothing.
 
-- Points to settle: the separator (`|`), how to write a literal `|`, whether empty choices are
-  allowed, and a limit on the number of choices. The chosen text is a value, so the SEC-013
-  mask applies (it can't start a command), and the length check uses the longest choice.
+### A send log (added 2026-12-02, brainstorm)
 
-### Copy to clipboard as a fallback
+A small window (or a tab in the library) with the last 50 sends: the time, the macro, how it was
+started (hotkey, quick menu, Send now), each line's channel, and the result: sent, or why it was
+refused or stopped (chat already open, game not focused, a step that timed out). Kept in memory
+only, cleared at the game's start; never the message text in a file.
+- **Player:** "did my hotkey fire?" and "why didn't it send?" in one place, instead of a toast
+  that's gone. **Developer:** in-game testing (session B) and issue reports get the sender's real
+  steps; **Copy** puts the log into the clipboard for a report.
+- Points to settle: whether it records the typed text (privacy: off by default, or the macro's
+  name only), and that writing it never slows the sender (the sender thread posts a small record
+  to the render thread).
 
-**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
-checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
-the box is off.
+**Advanced option?** No: a read-only list; with nothing behind it that sends.
 
-When a send is refused (game not focused, a text box already open...), offer "Copy the text"
-so the user can paste it themselves. The sender itself still never uses the clipboard; this is
-only a user action, and only for one line at a time (or all lines joined).
+### An in-game test checklist window (local builds only) (added 2026-12-02, brainstorm)
+
+`docs/in-game-tests.md` has well over a hundred checks, done by hand with a text file beside
+the game. A window in builds made on the owner's PC (like the frame recorder,
+`CHATMSG_PERF_RECORDER`-style define, never in a published release) lists the checks for this
+build's session order, with pass / fail / skip and a note per check, and saves a result file in
+the addon folder in the report template's format, ready to paste back.
+- **Developer:** faster testing and no lost notes; section 1's biggest job. **Player:** none
+  directly, which is why it's never shipped.
+- Points to settle: built from `docs/in-game-tests.md` at build time (a script turns it into a
+  resource) or typed in; CI's `check_no_recorder.ps1` check extended to it.
+
+**Advanced option?** Yes, as the frame recorder is: local builds only, and hidden behind the box
+there too, since it's a tool, not a feature.
+
+### Lock the library (added 2026-12-02, brainstorm)
+
+A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
+drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
+sent, searched and previewed. With grab handles on every row, a stray drag in the middle of a
+fight is now easy.
+- **Player:** a library set up once stays as it is. **Developer:** small; one flag checked where
+  actions are queued (`s_Pending`), plus greyed controls.
+- Points to settle: saved in `settings.json` or only for the session; whether the quick menu's
+  right-click Favourite still works while locked.
+
+**Advanced option?** No: a simple, visible safety switch, off by default.
+
+### Ask before sending to a big channel (suggested 2026-11-23)
+
+A per-macro "ask first" box, so a macro for Map,
+Squad broadcast or Guild shows a small Yes/No before it types anything. Guards against a wrong
+click in the quick menu. Points to settle: whether hotkeys skip it, and where the question
+shows (a Nexus alert can't take a click). Advanced option? No (2026-11-26): it's a safety
+feature.
+
+### Share a macro as a short text (added 2026-12-02, brainstorm)
+
+**Copy share text** on a macro (or a folder) puts a compact, versioned text on the clipboard
+(for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord or a guild
+note. The Import window gets **Paste shared text**: a box to paste it into, then the usual
+preview. Today sharing means files in the exports folder.
+- **Player:** guilds and raid groups hand out their callouts in a message. **Developer:** reuses
+  the export format and `Exchange::BuildPlan`; the pasted text is an untrusted input (size cap,
+  same checks as an import file; add it to `docs/security-review.md`).
+- Points to settle: a length limit that fits a Discord message, and no hotkeys in shared text
+  (as with an export).
+
+**Advanced option?** No: the same as export and import, in a handier form. (Clipboard use here is
+the player's own copy and paste, never the sender.)
 
 ### Character placeholders: `{name}`, `{profession}`, `{spec}`
 
@@ -389,24 +449,82 @@ From MumbleLink's identity (already read for the map), e.g. "LF2M, {spec} here".
 
 **Advanced option?** No (2026-11-26): like `{map}`, it fills in text from MumbleLink.
 
-### Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)
+### A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
 
-Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
-link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
-source). Here they're sent as typed, and the Blish HUD import warns about them. This reopens
-the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "Placeholders").
+Waypoint and item links are typed as text today (`[&BDAEAAA=]`), which means finding the code
+somewhere else first. A **Link...** button next to the message box: search the GW2 API's items,
+skills or waypoints by name (in the player's language), and it inserts the chat code at the
+cursor. Cached like `maps.json`, fetched on a worker thread.
+- **Player:** trading, LFG and guild missions ("meet at [waypoint]") in seconds. **Developer:**
+  medium; reuses `Http` and the map cache pattern. Waypoint codes need the map data (shared with
+  the location placeholders below).
+- Points to settle: how big the item list is (download on demand by search, not all of it), and
+  that only the API's own codes are inserted (no free-form decoding).
 
-- Points to settle: where the positions come from (the GW2 API's continent and floor data, much
-  bigger than the map list; fetched how, cached in `maps.json` or a file of its own, refreshed
-  when), how the player's MumbleLink position maps onto those coordinates, what "nearest"
-  means (straight line, same map only), and what to send while the data isn't there yet (an
-  error, like an unknown map). Underwater and instanced maps, and areas the API has no name for.
-- **If/when they're built:** update the Blish HUD import (`src/ChatShorts.cpp`,
-  `FixPlaceholders` and its `kMissing` list) so they come through without the warning, and the
-  tests, `docs/design.md` ("From Blish HUD") and the wiki's Import-and-Export page with it.
+**Advanced option?** No: it inserts ordinary chat text, like typing it.
 
-**Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
-from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.
+### Channel names next to macros, not only colours (added 2026-12-02, brainstorm)
+
+The tree shows a macro's channel by colour alone (the hover preview helps). A setting adds a
+small grey tag after the name (`[Squad]`, `[Party+Say]`, `[W: Name]`), for colour-blind players
+and for macros whose first line isn't the whole story.
+- **Player:** readable at a glance. **Developer:** tiny; the label is already cached
+  (`LabelOf`).
+
+**Advanced option?** No: a display preference for everyone.
+
+### Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
+
+While the library window has focus (never while a text box is open, never reaching the game):
+up/down to move the selection, left/right to fold folders, F2 to rename, Delete to delete (or to
+the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send.
+- **Player:** big libraries without the mouse. **Developer:** small; the actions exist, only
+  the keys are new. ImGui's own focus rules keep them out of the game.
+
+**Advanced option?** No: standard list keys, only in our window.
+
+### How often each macro is used (added 2026-12-02, brainstorm)
+
+Count sends and the last send per macro (in `settings.json`, by id, like Recently sent), show
+them in the editor's header ("Sent 34 times, last 3 days ago"), and add "Not sent in 30 days" to
+the search's filters, to tidy a library that has grown.
+- **Player:** find what's worth a hotkey and what to delete. **Developer:** small; one write
+  per send through the writer thread.
+
+**Advanced option?** No: read-only numbers. (Off switch in the settings for those who'd rather
+not keep them.)
+
+### Folder colours (added 2026-12-02, brainstorm)
+
+Pick a colour for a folder (a small palette, not free RGB) so *Raids*, *WvW* and *Guild* stand
+out; macros keep their channel colour. Saved in `macros.json` (additive) and kept in exports.
+- **Player:** a large tree reads faster. **Developer:** small; one field, one picker in the
+  folder's editor.
+
+**Advanced option?** No: looks only.
+
+### Send to another channel once (suggested 2026-11-23)
+
+Right-click a macro in the quick menu > "Send to..." with a
+channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
+recipient. Advanced option? No (2026-11-26).
+
+### Favourites in your own order (suggested 2026-11-23)
+
+Drag favourites into an order of their own in the quick
+menu, instead of library order (the first version uses library order). Advanced option? No
+(2026-11-26).
+
+### Starter packs for roles (added 2026-12-02, brainstorm)
+
+Next to **Add the example macros**: optional packs a player picks from, for example *Commander
+(WvW and squads)*, *Raids and strikes*, *Fractals*, *Trading and LFG*, each a folder of ready
+lines with filters set (squad broadcasts for commanders, map-filtered callouts). Built in and
+translated like the examples.
+- **Player:** useful macros on day one. **Developer:** content work and translations; reuses
+  `Examples` (each pack needs its own reserved id, or none and a plain copy).
+
+**Advanced option?** No: they're ordinary macros.
 
 ### A tabbed macro editor, chosen in the settings (added 2026-11-26)
 
@@ -433,23 +551,111 @@ default. Layout **C**, tabs, should be offered too, as a choice on the options p
 anyone with a small window or a big text size; nothing surprising, and nothing to do with
 sending.
 
-### More ideas (suggested 2026-11-23, not ranked yet)
+### Translator mode (added 2026-12-02, brainstorm)
 
-- **Ask before sending to a big channel:** a per-macro "ask first" box, so a macro for Map,
-  Squad broadcast or Guild shows a small Yes/No before it types anything. Guards against a wrong
-  click in the quick menu. Points to settle: whether hotkeys skip it, and where the question
-  shows (a Nexus alert can't take a click). Advanced option? No (2026-11-26): it's a safety
-  feature.
-- **Your own text values:** placeholders you define once on the options page, like
-  `{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
-  place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
-  **Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
-- **Send to another channel once:** right-click a macro in the quick menu > "Send to..." with a
-  channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
-  recipient. Advanced option? No (2026-11-26).
-- **Undo for edits:** Ctrl+Z in the library for the last few changes (rename, move, delete, line
-  edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
-  Advanced option? No (2026-11-26).
-- **Favourites in your own order:** drag favourites into an order of their own in the quick
-  menu, instead of library order (the first version uses library order). Advanced option? No
-  (2026-11-26).
+With **Use language files from the localization folder** on, a second box shows untranslated
+texts in a marked colour and each text's English key on hover, so a translator sees in game what
+is missing and where. `CONTRIBUTING.md` points to it.
+- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
+
+**Advanced option?** No: it sits under the language files' own opt-in.
+
+### Copy to clipboard as a fallback
+
+**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
+checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
+the box is off.
+
+When a send is refused (game not focused, a text box already open...), offer "Copy the text"
+so the user can paste it themselves. The sender itself still never uses the clipboard; this is
+only a user action, and only for one line at a time (or all lines joined).
+
+### A random pick inside the macro: `{pick a|b|c}`
+
+**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
+checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
+the box is off.
+
+Sends one of the choices at random, e.g. `/s {pick hi|hello|o/}`. It brings back the most-used
+part of `{txt}` (a random line) with no file reading: every choice is written in the macro.
+
+- Points to settle: the separator (`|`), how to write a literal `|`, whether empty choices are
+  allowed, and a limit on the number of choices. The chosen text is a value, so the SEC-013
+  mask applies (it can't start a command), and the length check uses the longest choice.
+
+### Your own text values (suggested 2026-11-23)
+
+Placeholders you define once on the options page, like
+`{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
+place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
+**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
+
+### Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)
+
+A placeholder that asks for its value at send time: a small box over the game ("Boss:") with
+the last value filled in; Enter sends, Escape cancels. For LFG and callouts that change each
+time ("LFM {ask:Fractal level} T4").
+- **Player:** one macro instead of ten. **Developer:** touches the input path (the prompt is on
+  the render thread before the plan is built; the value gets the SEC-013 mask), so an Opus task
+  with a high review.
+- Points to settle: what a hotkey does (open the box, which takes the keyboard from the game
+  until it's closed), and never more than one box.
+
+**Advanced option?** Yes: it opens a text box from a hotkey, which surprises anyone who doesn't
+expect it, and few players need it.
+
+### Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)
+
+Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
+link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
+source). Here they're sent as typed, and the Blish HUD import warns about them. This reopens
+the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "Placeholders").
+
+- Points to settle: where the positions come from (the GW2 API's continent and floor data, much
+  bigger than the map list; fetched how, cached in `maps.json` or a file of its own, refreshed
+  when), how the player's MumbleLink position maps onto those coordinates, what "nearest"
+  means (straight line, same map only), and what to send while the data isn't there yet (an
+  error, like an unknown map). Underwater and instanced maps, and areas the API has no name for.
+- **If/when they're built:** update the Blish HUD import (`src/ChatShorts.cpp`,
+  `FixPlaceholders` and its `kMissing` list) so they come through without the warning, and the
+  tests, `docs/design.md` ("From Blish HUD") and the wiki's Import-and-Export page with it.
+
+**Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
+from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.
+
+### Undo for edits (suggested 2026-11-23)
+
+Ctrl+Z in the library for the last few changes (rename, move, delete, line
+edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
+Advanced option? No (2026-11-26).
+
+### A published schema for `macros.json` (added 2026-12-02, brainstorm)
+
+A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
+`tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
+format change shows up as a schema change.
+- **Player:** none directly. **Developer:** the saved-file rules ("Saved files") become
+  checkable; the YAML/JSON checker is already in use for the workflows.
+
+**Advanced option?** No: documentation and tests, nothing in game.
+
+### A screenshot mode (local builds only) (added 2026-12-02, brainstorm)
+
+`docs/screenshots.md` asks for 55 pictures in set-ups that take time to arrange. A local-build
+switch (like the frame recorder) that loads the sample library, opens the windows at fixed sizes
+and positions for a chosen screenshot group, and hides the player's own character and account
+names.
+- **Developer:** consistent pictures and quicker retakes. **Player:** none, so never shipped.
+
+**Advanced option?** Yes, as the frame recorder is: local builds only, behind the box.
+
+### A radial quick menu (added 2026-12-02, brainstorm)
+
+Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
+send. Fast for a few callouts in combat.
+- **Player:** the quickest way to send. **Developer:** bigger, and close to the input path: the
+  hold-and-release reading must never block or swallow game input (Nexus InputBind events only),
+  and a release outside a slice must send nothing.
+
+**Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
+expecting the normal menu.
