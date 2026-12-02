@@ -6,6 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Send log:** a window with your last 50 sends since the game started: the time, the macro, how
+  you started it (Send now, a hotkey, the quick menu), its channels, and what happened: sent,
+  failed (and why), refused (and why), or a hotkey press that was ignored (another macro was still
+  sending, or its cooldown wasn't over). Open it with **Send log** in the library's toolbar, in the
+  chat bubble's right-click menu, or in the error window after a send fails. **Copy to clipboard**
+  copies it for a bug report, and a send failure's copied error now ends with your last 10 sends.
+  It's kept only until the game closes, and what your lines say is never kept.
+- **Channel names after macros:** tick **Show each macro's channels after its name** (Settings >
+  Library) to see a macro's channels in words, for example "[Party + Say]" or "[W: Name]", in
+  grey after its name in the library and after it in the quick menu, not only in its colour.
+- **Arrow keys in the quick menu's search:** up and down pick a result and Enter sends the
+  highlighted one (before, Enter always sent the first).
 - **Check my setup:** a new section in the settings' **General** tab. Click **Check now** for a
   list of what the addon needs to send your macros and save them: your Chat and Squad Broadcast
   keys in Nexus, the game's data (MumbleLink), the addon folder, your library and the map list.

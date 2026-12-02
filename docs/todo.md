@@ -68,18 +68,10 @@ section is re-ranked smallest and safest first: the channel tags, the setup chec
 colours, the quick menu keys, the send log (it touches the sender), then the Pie UI theme (an
 untrusted input from another addon). The setup check was built on 2026-12-02 ("Check my setup",
 in `docs/design.md`).
-
-### Channel names next to macros, not only colours (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **tiny**. One setting and a few words added to the row label, which is already built and cached per row (`LabelOf`); the hover preview already knows each line's channel. No saved-file change beyond the setting, no input path.
-
-The tree shows a macro's channel by colour alone (the hover preview helps). A setting adds a
-small grey tag after the name (`[Squad]`, `[Party+Say]`, `[W: Name]`), for colour-blind players
-and for macros whose first line isn't the whole story.
-- **Player:** readable at a glance. **Developer:** tiny; the label is already cached
-  (`LabelOf`).
-
-**Advanced option?** No: a display preference for everyone.
+The channel tags, the quick menu keys and the send log were built on 2026-12-02, before the beta
+("Channel names after macros", "Quick menu search" under "Features", and "Send log", in
+`docs/design.md`). The send log didn't need the sender after all: it's built on the render
+thread from what the UI already learns when a send starts and ends.
 
 ### Folder colours (added 2026-12-02, brainstorm)
 
@@ -91,30 +83,6 @@ out; macros keep their channel colour. Saved in `macros.json` (additive) and kep
   folder's editor.
 
 **Advanced option?** No: looks only.
-
-### Keyboard use of the quick menu pop-up (suggested 2026-11-23)
-
-Up/down arrows to move through the search results and Enter to send the highlighted one (today
-Enter sends the first). Must never let the keys reach the game.
-
-**Advanced option?** No (2026-11-26): plain menu navigation.
-
-### A send log (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **small to medium**. A window and a ring buffer of 50 entries on the render thread are easy; the care is in the sender (`Sender`, the input path), which must post one small record per step result without waiting on anything. An Opus task with a high review.
-
-A small window (or a tab in the library) with the last 50 sends: the time, the macro, how it was
-started (hotkey, quick menu, Send now), each line's channel, and the result: sent, or why it was
-refused or stopped (chat already open, game not focused, a step that timed out). Kept in memory
-only, cleared at the game's start; never the message text in a file.
-- **Player:** "did my hotkey fire?" and "why didn't it send?" in one place, instead of a toast
-  that's gone. **Developer:** in-game testing (session B) and issue reports get the sender's real
-  steps; **Copy** puts the log into the clipboard for a report.
-- Points to settle: whether it records the typed text (privacy: off by default, or the macro's
-  name only), and that writing it never slows the sender (the sender thread posts a small record
-  to the render thread).
-
-**Advanced option?** No: a read-only list; with nothing behind it that sends.
 
 ### Use Pie UI's theme for our windows (added 2026-11-29, owner)
 

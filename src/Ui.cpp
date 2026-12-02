@@ -52,6 +52,7 @@
 #include "resource.h"
 #include "Search.h"
 #include "SetupCheck.h"
+#include "SendLog.h"
 #include "SendPlan.h"
 #include "Sender.h"
 #include "PathText.h"
@@ -173,8 +174,17 @@ namespace
         std::string Text;
         bool        Highlight = false;
         size_t      At = 0, Len = 0; // the match in the name
+        std::string Tag;              // "[Party + Say]": the channels, in grey after the text (setting on)
+        float       TextW = 0.0f;     // Text's and Tag's widths at TextFont (for where Tag goes)
+        float       TagW = 0.0f;
+        float       TextFont = 0.0f;  // the font size they were measured at (0 = not yet)
     };
     std::unordered_map<uint64_t, RowLabel> s_RowLabels;
+
+    // settings.json "channel_tags": a macro's channels in grey after its name in the library tree
+    // and the quick menu, not only its colour (off by default).
+    bool s_ChannelTags = false;
+    constexpr const char* kChannelTagsSetting = "channel_tags";
 
     // Name popup (new folder, new macro, rename).
     enum class ENameMode { NewFolder, NewMacro, Rename };
@@ -279,6 +289,8 @@ namespace
     void RunSetupCheck();               // "Check my setup", below with the settings
     void ShowSetupCheck();              // opens the Settings window at it, and runs it
     std::string SetupCheckText();       // the list as text, for the error report
+    void OpenSendLog();                 // the Send log window, below with sending
+    std::string SendLogReportText();    // its last entries as text, for a send failure's report
 
     uint64_t s_SaveSeq = 0; // the newest save handed to the writer thread, until its result is in (0 = none)
 
@@ -568,9 +580,10 @@ namespace
         ImGui::SameLine();
         if (ImGui::Button(T("Copy to clipboard")))
         {
-            // A send failed: "Check my setup"'s list goes with it (gathered now: no disk work).
+            // A send failed: "Check my setup"'s list and the last sends go with it (gathered now: no disk work).
             ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() + ")",
-                                                        e.SetupHint ? SetupCheckText() : std::string()).c_str());
+                                                        e.SetupHint ? SetupCheckText() : std::string(),
+                                                        e.SetupHint ? SendLogReportText() : std::string()).c_str());
             s_ErrorCopiedUntil = ImGui::GetTime() + 3.0;
             s_ReportAsk   = true; // then: report it on GitHub?
             s_ReportFocus = true;
@@ -586,9 +599,13 @@ namespace
         {
             ImGui::Spacing();
             ImGui::PushTextWrapPos(0.0f);
-            ImGui::TextDisabled(T("Check my setup lists what the addon needs to send, and what's missing."));
+            ImGui::TextDisabled(T("Check my setup lists what the addon needs to send, and what's missing. "
+                                  "The send log lists your last sends and what happened to each."));
             ImGui::PopTextWrapPos();
+            UiFont::Row row;
             if (ImGui::Button(T("Check my setup"))) ShowSetupCheck();
+            row.Next(UiFont::ButtonWidth(T("Send log")));
+            if (ImGui::Button(T("Send log"))) OpenSendLog();
         }
         if (ok)
         {
@@ -609,6 +626,7 @@ namespace
                                      ImGui::FindWindowByName("###chatmsg_export"),
                                      ImGui::FindWindowByName("###chatmsg_welcome"),
                                      ImGui::FindWindowByName("###chatmsg_settings"),
+                                     ImGui::FindWindowByName("###chatmsg_sendlog"),
                                      ImGui::FindWindowByName("###chatmsg_tests"),
                                      ImGui::FindWindowByName("###chatmsg_shots")};
         bool pastError = false;
@@ -763,10 +781,157 @@ namespace
         g_Api->GUI_SendAlert(text.c_str());
     }
 
+    // The send log (SendLog.h; docs/design.md, "Send log"): the last sends, in memory only, built
+    // here on the render thread from what SendMacro knows and the sender's status (PollSender).
+    SendLog::Log s_SendLog;
+    bool         s_ShowSendLog  = false;
+    bool         s_SendLogFocus = false; // bring it to the front next frame (it was just opened)
+    constexpr size_t kSendLogInReport = 10; // entries added to a send failure's copied error
+
+    void OpenSendLog()
+    {
+        if (!s_ShowSendLog) s_SendLogFocus = true;
+        s_ShowSendLog = true;
+    }
+
+    // The local time of day for the log, "14:03:22".
+    std::string ClockText()
+    {
+        const std::time_t now = std::time(nullptr);
+        std::tm local{};
+        localtime_s(&local, &now);
+        char buf[16];
+        std::strftime(buf, sizeof(buf), "%H:%M:%S", &local);
+        return buf;
+    }
+
+    // Adds an entry for aMacro, started from aFrom, with aResult and why.
+    void LogSend(const Node& aMacro, ESendFrom aFrom, SendLog::EResult aResult, const std::string& aDetail)
+    {
+        SendLog::Entry e;
+        e.Time     = ClockText();
+        e.MacroId  = aMacro.Id;
+        e.Macro    = aMacro.Name;
+        e.From     = aFrom == ESendFrom::Hotkey ? SendLog::EFrom::Hotkey
+                   : aFrom == ESendFrom::Menu   ? SendLog::EFrom::QuickMenu
+                                                : SendLog::EFrom::Library;
+        if (aFrom == ESendFrom::Hotkey) e.Hotkey = Hotkey::Display(aMacro.Hotkey);
+        e.Channels = SendLog::ChannelSummary(aMacro.Lines, false); // no whisper names: the log can be copied
+        e.Result   = aResult;
+        e.Detail   = aDetail;
+        s_SendLog.Add(std::move(e));
+    }
+
+    std::string SendLogReportText() { return SendLog::ToText(s_SendLog, kSendLogInReport); }
+
+    ImVec4 SendResultColour(SendLog::EResult aResult)
+    {
+        switch (aResult)
+        {
+        case SendLog::EResult::Sent:    return kOkColor;
+        case SendLog::EResult::Failed:  return kErrorColor;
+        case SendLog::EResult::Refused: return kWarnColor;
+        default:                        return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
+        }
+    }
+
+    UiFont::WindowFit s_SendLogFit;
+    double            s_SendLogCopiedUntil = 0.0;
+
+    // The Send log window: at most kMaxEntries rows, drawn only while it's open.
+    void DrawSendLogWindow()
+    {
+        if (!s_ShowSendLog) return;
+        UiFont::BeforeBegin(s_SendLogFit, ImVec2(640.0f, 380.0f), ImVec2(380.0f, 200.0f));
+        if (s_SendLogFocus)
+        {
+            ImGui::SetNextWindowFocus();
+            s_SendLogFocus = false;
+        }
+        const bool shown = ImGui::Begin(T("Send log###chatmsg_sendlog"), &s_ShowSendLog, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_SendLogFit);
+        if (!shown)
+        {
+            ImGui::End();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextDisabled("%s", T("Your last sends since the game started, newest first: Send now, the quick menu and "
+                                    "hotkeys. It's kept until the game closes, and what your lines say is never kept."));
+        const auto& entries = s_SendLog.Entries();
+        UiFont::Row row;
+        if (ImGui::Button(T("Copy to clipboard##sendlog")))
+        {
+            ImGui::SetClipboardText(SendLog::ToText(s_SendLog).c_str());
+            s_SendLogCopiedUntil = ImGui::GetTime() + 3.0;
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Copies the list, for a bug report."));
+        row.Next(UiFont::ButtonWidth(T("Clear##sendlog")));
+        if (ImGui::Button(T("Clear##sendlog"))) s_SendLog.Clear();
+        if (ImGui::GetTime() < s_SendLogCopiedUntil)
+        {
+            ImGui::SameLine();
+            ImGui::TextDisabled("%s", T("Copied."));
+        }
+        if (entries.empty())
+        {
+            ImGui::TextDisabled("%s", T("Nothing sent yet."));
+            ImGui::TextDisabled("%s", T("A hotkey pressed while a text box is open (chat, or a box in this addon) goes "
+                                        "to that box, so it isn't listed."));
+            ImGui::PopTextWrapPos();
+            ImGui::End();
+            return;
+        }
+        const ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_Resizable |
+                                      ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp;
+        if (ImGui::BeginTable("##sendlog", 5, flags))
+        {
+            ImGui::TableSetupScrollFreeze(0, 1);
+            ImGui::TableSetupColumn(T("Time"), ImGuiTableColumnFlags_WidthFixed);
+            ImGui::TableSetupColumn(T("Macro"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+            ImGui::TableSetupColumn(T("Started by"), ImGuiTableColumnFlags_WidthFixed);
+            ImGui::TableSetupColumn(T("Channels"), ImGuiTableColumnFlags_WidthStretch, 1.0f);
+            ImGui::TableSetupColumn(T("Result"), ImGuiTableColumnFlags_WidthStretch, 2.0f);
+            ImGui::TableHeadersRow();
+            for (auto it = entries.rbegin(); it != entries.rend(); ++it)
+            {
+                const SendLog::Entry& e = *it;
+                ImGui::PushID(static_cast<int>(e.Id & 0x7FFFFFFF));
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(e.Time.c_str());
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(e.Macro.c_str());
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(SendLog::FromWord(e.From));
+                if (!e.Hotkey.empty()) ImGui::TextDisabled("%s", e.Hotkey.c_str());
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(e.Channels.c_str());
+                ImGui::TableNextColumn();
+                if (e.Count > 1) ImGui::TextColored(SendResultColour(e.Result), "%s x%u", SendLog::ResultWord(e.Result), e.Count);
+                else ImGui::TextColored(SendResultColour(e.Result), "%s", SendLog::ResultWord(e.Result));
+                if (!e.Detail.empty()) ImGui::TextUnformatted(e.Detail.c_str());
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::End();
+    }
+
+    void PollSender(); // below
+
     void SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window)
     {
+        // A send that ended since this frame's poll is taken in first, so a new start can't
+        // overwrite its status unseen (its log entry would stay "Sending", its cooldown unended).
+        PollSender();
         const bool alert = aFrom != ESendFrom::Window;
-        if (aFrom == ESendFrom::Hotkey && Sender::IsBusy()) return; // one macro at a time; extra presses are ignored
+        if (aFrom == ESendFrom::Hotkey && Sender::IsBusy()) // one macro at a time; extra presses are ignored
+        {
+            LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
+            return;
+        }
         if (aFrom == ESendFrom::Hotkey)
         {
             // Still cooling down: the 1 s guard alone is silent; a macro's own cooldown shows one
@@ -777,6 +942,9 @@ namespace
             {
                 if (wait.ByCooldown && s_Cooldowns.TakeAlert(aMacro.Id))
                     Alert(Fmt(T("%s: cooldown, wait %d s."), aMacro.Name.c_str(), Cooldown::WholeSeconds(wait.Seconds)));
+                LogSend(aMacro, aFrom, SendLog::EResult::Ignored,
+                        wait.ByCooldown ? std::string(T("Its cooldown wasn't over yet."))
+                                        : std::string(T("Pressed again within a second of its last send.")));
                 return;
             }
         }
@@ -789,12 +957,14 @@ namespace
         {
             error = T("This macro is linked to a text file, which is an advanced option, and advanced options are off. "
                       "Turn on \"Advanced options\" on the addon's options page to send it.");
+            LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert);
             if (alert) Alert(aMacro.Name + ": " + error);
             return;
         }
         if (Sender::Start(aMacro.Id, aMacro.Lines, error))
         {
+            LogSend(aMacro, aFrom, SendLog::EResult::Sending, {});
             s_Cooldowns.Started(aMacro.Id, ImGui::GetTime());
             s_Recent.Sent(aMacro.Id);
             SaveRecent();
@@ -803,6 +973,7 @@ namespace
             return;
         }
         s_SendSeenSeq = Sender::GetStatus().Seq; // already reported here
+        LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
         ShowError(action, error, !alert, true);
         if (alert) Alert(aMacro.Name + ": " + error);
     }
@@ -814,7 +985,11 @@ namespace
         if (st.Seq == s_SendSeenSeq) return;
         s_SendSeenSeq = st.Seq;
         if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed)
+        {
             s_Cooldowns.Ended(st.MacroId, ImGui::GetTime(), st.State == Sender::EState::Done);
+            s_SendLog.Finish(st.MacroId, st.State == Sender::EState::Done ? SendLog::EResult::Sent : SendLog::EResult::Failed,
+                             st.Message);
+        }
         if (st.State == Sender::EState::Done)
         {
             s_SendNote      = st.Message;
@@ -1844,6 +2019,8 @@ namespace
         else l.Text = aNode.Name + "  [" + Hotkey::Display(aNode.Hotkey) + "]" + suffix;
         if (s_Search.Active && s_Search.Matches.count(aNode.Id))
             l.Highlight = Search::FindRange(aNode.Name, s_SearchBuf, l.At, l.Len);
+        if (s_ChannelTags && aNode.IsMacro() && !aNode.Lines.empty())
+            l.Tag = "[" + SendLog::ChannelSummary(aNode.Lines, true) + "]";
         return s_RowLabels.emplace(aNode.Id, std::move(l)).first->second;
     }
 
@@ -1907,19 +2084,37 @@ namespace
             ImGui::PushStyleColor(ImGuiCol_Text, color);
             ImGui::TreeNodeEx("##node", flags, "%s", label.Text.c_str());
             ImGui::PopStyleColor();
-            if (IsBlocked(aNode)) // why it's dimmed, in grey after the name (only blocked rows measure text)
+            // In grey after the name: the channels (setting on) and why a blocked row is dimmed.
+            // Drawn, not items, so the row stays the last item for the click, drag and menu below.
+            // Only these rows measure text, and the label's width is kept with it (RowLabel).
+            const bool blocked = IsBlocked(aNode);
+            if (blocked || !label.Tag.empty())
             {
-                // Drawn, not an item, so the row stays the last item for the click, drag and menu below.
+                RowLabel& l = s_RowLabels[aNode.Id]; // label refers to it: the same entry
+                if (l.TextFont != ImGui::GetFontSize())
+                {
+                    l.TextW    = ImGui::CalcTextSize(l.Text.c_str()).x;
+                    l.TagW     = l.Tag.empty() ? 0.0f : ImGui::CalcTextSize(l.Tag.c_str()).x;
+                    l.TextFont = ImGui::GetFontSize();
+                }
                 const ImVec2 min = ImGui::GetItemRectMin();
                 const ImVec2 max = ImGui::GetItemRectMax();
-                const char* note = T("(advanced option)");
-                const float x = min.x + ImGui::GetTreeNodeToLabelSpacing() + ImGui::CalcTextSize(label.Text.c_str()).x +
-                                ImGui::GetStyle().ItemSpacing.x;
-                const ImVec2 size = ImGui::CalcTextSize(note);
-                ImGui::GetWindowDrawList()->AddText(ImVec2(x, (min.y + max.y - size.y) * 0.5f),
-                                                    ImGui::GetColorU32(ImGuiCol_TextDisabled), note);
+                float x = min.x + ImGui::GetTreeNodeToLabelSpacing() + l.TextW + ImGui::GetStyle().ItemSpacing.x;
+                const ImU32 grey = ImGui::GetColorU32(ImGuiCol_TextDisabled);
+                const float y = (min.y + max.y - ImGui::GetFontSize()) * 0.5f;
+                if (!l.Tag.empty())
+                {
+                    ImGui::GetWindowDrawList()->AddText(ImVec2(x, y), grey, l.Tag.c_str());
+                    x += l.TagW + ImGui::GetStyle().ItemSpacing.x;
+                }
+                if (blocked)
+                {
+                    const char* note = T("(advanced option)");
+                    ImGui::GetWindowDrawList()->AddText(ImVec2(x, y), grey, note);
+                    x += ImGui::CalcTextSize(note).x;
+                }
                 ImGuiWindow* tree = ImGui::GetCurrentWindow(); // the sideways scrollbar reaches it
-                tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, x + size.x);
+                tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, x);
             }
         }
         HighlightSearch(aNode, label);
@@ -3515,6 +3710,25 @@ namespace
 
     constexpr float kDimAlpha = 0.45f; // a favourite that isn't active here (like the library's dimmed macros)
 
+    // The quick menu's channel tags ("[Party + Say]", setting on), kept per macro until the library
+    // or the language changes, so the menu doesn't rebuild them every frame.
+    std::unordered_map<uint64_t, std::string> s_MenuTags;
+    uint64_t                                  s_MenuTagsGen  = ~0ull;
+    const Localization::Catalog*              s_MenuTagsLang = nullptr;
+
+    const std::string& MenuTagOf(const Node& aMacro)
+    {
+        if (s_MenuTagsGen != s_TreeGen || s_MenuTagsLang != Localization::Active())
+        {
+            s_MenuTags.clear();
+            s_MenuTagsGen  = s_TreeGen;
+            s_MenuTagsLang = Localization::Active();
+        }
+        const auto hit = s_MenuTags.find(aMacro.Id);
+        if (hit != s_MenuTags.end()) return hit->second;
+        return s_MenuTags.emplace(aMacro.Id, "  [" + SendLog::ChannelSummary(aMacro.Lines, true) + "]").first->second;
+    }
+
     // One macro entry: coloured by its first line's channel, its hotkey on the right, the preview
     // on hover. Clicking sends it (sending doesn't change the tree). aDim fades a favourite that
     // isn't active here; it still sends.
@@ -3526,9 +3740,12 @@ namespace
         ImVec4 color = ChannelColorVec(first);
         if (aDim || blocked) color.w *= kDimAlpha;
         ImGui::PushStyleColor(ImGuiCol_Text, color);
-        // A blocked one says why it's greyed out ("Name (advanced option)"); only blocked entries build a string.
-        const std::string blockedLabel = blocked ? Fmt(T("%s (advanced option)"), aLabel) : std::string();
-        const bool clicked = ImGui::MenuItem(blocked ? blockedLabel.c_str() : aLabel, keys.empty() ? nullptr : keys.c_str(), false,
+        // The channels after the name (setting on), and a blocked one says why it's greyed out
+        // ("Name (advanced option)"); only those entries build a string.
+        std::string text;
+        if (s_ChannelTags && !n.Lines.empty()) text = aLabel + MenuTagOf(n);
+        if (blocked) text = Fmt(T("%s (advanced option)"), text.empty() ? aLabel : text.c_str());
+        const bool clicked = ImGui::MenuItem(text.empty() ? aLabel : text.c_str(), keys.empty() ? nullptr : keys.c_str(), false,
                                              !aBusy && !blocked);
         ImGui::PopStyleColor();
         if (blocked && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
@@ -3614,6 +3831,11 @@ namespace
         char Buf[128]  = {};
         int  LastFrame = -2;
         bool Focus     = false; // put the cursor in the box (the pop-up, when it opens)
+        // The highlighted search result (up/down move it, Enter sends it), and the text it was
+        // picked for: a new text starts again at the first one that can be sent.
+        int         Pick = -1;
+        uint64_t    PickId = 0; // the macro at Pick, so a change in the results doesn't move the pick
+        std::string PickQuery;
     };
     MenuSearch     s_PopupSearch;
     MenuSearch     s_QaSearch;
@@ -3642,8 +3864,10 @@ namespace
     }
 
     // The search results: a flat list of the macros active here that match, with their folders.
-    // Enter sends the first one.
-    void DrawMenuResults(const Here& aHere, const std::string& aQuery, bool aEnter)
+    // While the search box has the keyboard, up and down move the highlight (skipping macros that
+    // can't be sent) and Enter sends the highlighted one; it starts on the first that can be sent.
+    // The keys never reach the game: the box holds the keyboard (ImGui wants text input).
+    void DrawMenuResults(const Here& aHere, MenuSearch& aSearch, const std::string& aQuery, bool aEnter, bool aBoxActive)
     {
         // Worked out again only when the text, where you are or the library changed (or twice a
         // second anyway), not every frame.
@@ -3676,26 +3900,73 @@ namespace
             return;
         }
         if (busy) ImGui::TextColored(kWarnColor, T("Sending..."));
-        for (size_t i = 0; i < found.size() && i < kMenuResultsMax; i++)
+
+        const int shown = static_cast<int>(std::min(found.size(), kMenuResultsMax));
+        const auto sendable = [&](int i) { return i >= 0 && i < shown && !IsBlocked(*found[static_cast<size_t>(i)]); };
+        const auto idAt     = [&](int i) { return found[static_cast<size_t>(i)]->Id; };
+        if (aSearch.PickQuery == aQuery && aSearch.Pick >= 0 && (!sendable(aSearch.Pick) || idAt(aSearch.Pick) != aSearch.PickId))
         {
-            const Node& n = *found[i];
+            // The results moved (the library or the map changed): follow the picked macro, not its place.
+            aSearch.Pick = -1;
+            for (int i = 0; i < shown && aSearch.Pick < 0; i++)
+                if (idAt(i) == aSearch.PickId && sendable(i)) aSearch.Pick = i;
+        }
+        if (aSearch.PickQuery != aQuery || !sendable(aSearch.Pick))
+        {
+            // A new text (or the highlighted one went): the first that can be sent; none if all are blocked.
+            aSearch.PickQuery = aQuery;
+            aSearch.Pick      = -1;
+            for (int i = 0; i < shown && aSearch.Pick < 0; i++)
+                if (sendable(i)) aSearch.Pick = i;
+        }
+        bool moved = false;
+        if (aBoxActive && aSearch.Pick >= 0)
+        {
+            const int step = ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_DownArrow)) ? 1
+                           : ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_UpArrow))   ? -1
+                                                                                          : 0;
+            for (int k = 1; step != 0 && k <= shown; k++) // round the list, skipping what can't be sent
+            {
+                const int i = ((aSearch.Pick + step * k) % shown + shown) % shown;
+                if (!sendable(i)) continue;
+                moved        = i != aSearch.Pick;
+                aSearch.Pick = i;
+                break;
+            }
+        }
+        aSearch.PickId = aSearch.Pick >= 0 ? idAt(aSearch.Pick) : 0;
+
+        for (int i = 0; i < shown; i++)
+        {
+            const Node& n = *found[static_cast<size_t>(i)];
             const std::string path = MenuPath(n);
             const std::string label = path.empty() ? n.Name : n.Name + "  (" + path + ")";
             ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
+            const bool picked = i == aSearch.Pick;
+            ImDrawList* dl = ImGui::GetWindowDrawList();
+            if (picked) // the highlight goes behind the entry's text
+            {
+                dl->ChannelsSplit(2);
+                dl->ChannelsSetCurrent(1);
+            }
             DrawMenuMacro(n, label.c_str(), busy);
+            if (picked)
+            {
+                dl->ChannelsSetCurrent(0);
+                dl->AddRectFilled(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), ImGui::GetColorU32(ImGuiCol_Header),
+                                  ImGui::GetStyle().FrameRounding);
+                dl->ChannelsMerge();
+                if (moved) ImGui::SetScrollHereY(0.5f); // keep it in view
+            }
             ImGui::PopID();
         }
         if (found.size() > kMenuResultsMax)
             ImGui::TextDisabled(T("...and %zu more: type more to narrow it down."), found.size() - kMenuResultsMax);
-        if (aEnter && !busy)
+        // Enter sends the highlighted one; if none can be sent (all blocked), the menu stays open, faded.
+        if (aEnter && !busy && sendable(aSearch.Pick))
         {
-            // The first one that can be sent; if none can (all blocked), the menu stays open, faded.
-            const auto first = std::find_if(found.begin(), found.end(), [](const Node* n) { return !IsBlocked(*n); });
-            if (first != found.end())
-            {
-                SendMacro(**first, ESendFrom::Menu);
-                ImGui::CloseCurrentPopup();
-            }
+            SendMacro(*found[static_cast<size_t>(aSearch.Pick)], ESendFrom::Menu);
+            ImGui::CloseCurrentPopup();
         }
     }
 
@@ -3764,14 +4035,20 @@ namespace
                 aSearch.Focus = false;
                 ImGui::SetKeyboardFocusHere();
             }
-            ImGui::SetNextItemWidth(UiFont::Px(220.0f));
-            const bool enter = ImGui::InputTextWithHint("##menusearch", T("Search (Enter sends the first)"), aSearch.Buf,
-                                                        sizeof(aSearch.Buf), ImGuiInputTextFlags_EnterReturnsTrue);
+            // As wide as its hint (it was cut off at a fixed width), and at least 220 px at the base size.
+            const char* hint = T("Search (arrows pick, Enter sends)");
+            ImGui::SetNextItemWidth(std::max(UiFont::Px(220.0f), ImGui::CalcTextSize(hint).x + ImGui::GetStyle().FramePadding.x * 2.0f));
+            const bool enter = ImGui::InputTextWithHint("##menusearch", hint, aSearch.Buf, sizeof(aSearch.Buf),
+                                                        ImGuiInputTextFlags_EnterReturnsTrue);
+            const bool boxActive = ImGui::IsItemActive();
+            // Up and down pick a result below, so keyboard navigation (where Nexus turns it on)
+            // mustn't take them and move out of the box.
+            if (boxActive) GImGui->ActiveIdUsingNavDirMask |= (1u << ImGuiDir_Up) | (1u << ImGuiDir_Down);
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Finds the macros active here by name, line text, recipient or hotkey.\n"
-                                  "Enter sends the first one."));
+                                  "Up and down pick one, Enter sends it."));
             const std::string query = aSearch.Buf;
-            if (!Search::Trim(query).empty()) DrawMenuResults(here, query, enter);
+            if (!Search::Trim(query).empty()) DrawMenuResults(here, aSearch, query, enter, boxActive);
             else
             {
                 if (Sender::IsBusy()) ImGui::TextColored(kWarnColor, T("Sending..."));
@@ -4779,7 +5056,10 @@ namespace
                 ImGui::SetTooltip(T("Opens <GW2>\\addons\\GW2_Chat_Messages\\exports\\, where exports are saved."));
             ImGui::EndPopup();
         }
-        nextGroup(ImGui::GetFrameHeight());
+        nextGroup(UiFont::ButtonWidth(T("Send log")));
+        if (ImGui::Button(T("Send log"))) OpenSendLog();
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Your last sends and what happened to each: sent, or why not."));
+        row.Next(ImGui::GetFrameHeight());
         if (GearButton("##settings_gear")) OpenSettingsWindow(!s_ShowSettings);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Settings: the same as this addon's page in Nexus > Options."));
         ImGui::TextDisabled(T("New items go into: %s"), into.Parent ? into.Name.c_str() : T("Top level"));
@@ -6733,7 +7013,17 @@ namespace
         }
         if (ImGui::BeginTabItem(T("Library###chatmsg_tab_library")))
         {
-            SettingsHeading(T("Trash bin"), true);
+            SettingsHeading(T("How macros look"), true);
+            if (ImGui::Checkbox(T("Show each macro's channels after its name"), &s_ChannelTags))
+            {
+                s_RowLabels.clear(); // the tree's rows are labelled again
+                if (!Storage::SaveSetting(kChannelTagsSetting, s_ChannelTags))
+                    LogF(LOGL_WARNING, "The channel names setting couldn't be saved.");
+            }
+            HelpMarker(T("In the library and the quick menu, a macro's channels follow its name in words, "
+                         "for example \"[Party + Say]\" or \"[W: Name]\", not only in its colour."));
+
+            SettingsHeading(T("Trash bin"));
             if (ImGui::Checkbox(T("Use a trash bin for deleted folders and macros"), &s_TrashOn))
             {
                 if (!Storage::SaveSetting(kTrashSetting, s_TrashOn)) LogF(LOGL_WARNING, "The trash bin setting couldn't be saved.");
@@ -6860,6 +7150,8 @@ void Ui::Init()
         const auto backups = settings.find(kBackupsSetting);
         s_Backup = backups != settings.end() ? Backups::FromJson(*backups) : Backups::Settings{};
         s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
+        const auto tags = settings.find(kChannelTagsSetting);
+        s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
         const auto sections = settings.find(EditorLayout::kSetting);
         s_Sections = sections != settings.end() ? EditorLayout::FromJson(*sections) : EditorLayout::Sections{};
     }
@@ -6888,6 +7180,8 @@ void Ui::Init()
     s_SetupFolder     = SetupCheck::EKnown::Unknown;
     s_SetupTabRequest = false;
     s_SettingsFocus   = false;
+    s_SendLog.Clear(); // memory only: a new start begins empty
+    s_ShowSendLog     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
@@ -7021,6 +7315,8 @@ void Ui::Shutdown()
     s_SetupFolder     = SetupCheck::EKnown::Unknown;
     s_SetupTabRequest = false;
     s_SettingsFocus   = false;
+    s_SendLog.Clear(); // memory only: a new start begins empty
+    s_ShowSendLog     = false;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None;
@@ -7087,6 +7383,7 @@ void Ui::Render()
         DrawMoveToWindow();
         DrawExportWindow();
         DrawSettingsWindow();
+        DrawSendLogWindow();
 #ifdef CHATMSG_PERF_RECORDER
         DrawTestsWindow();
         DrawShotsWindow();
@@ -7131,6 +7428,7 @@ void Ui::RenderQuickAccessMenu()
     DrawQuickMenu(s_QaSearch); // no keyboard focus here: click the box to type
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
+    if (ImGui::MenuItem(T("Send log"))) OpenSendLog();
 #ifdef CHATMSG_PERF_RECORDER
     if (s_AdvancedOn) // the test checklists: local builds only, behind Advanced options
     {

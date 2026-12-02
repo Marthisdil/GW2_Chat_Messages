@@ -14,6 +14,7 @@ void RunTextSizeTests();
 void RunErrorReportTests();
 void RunSetupCheckTests();
 void RunChecklistTests();
+void RunSendLogTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunLocalizationTests();
@@ -48,6 +49,7 @@ int main()
     RunErrorReportTests();
     RunSetupCheckTests();
     RunChecklistTests();
+    RunSendLogTests();
     RunTrashTests();
     RunSearchTests();
     RunLocalizationTests();

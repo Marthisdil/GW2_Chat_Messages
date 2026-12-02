@@ -381,14 +381,16 @@ works with the box off and on.
   The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 3).
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
   than the item spacing, none at the start of a wrapped row): **New folder**, **New macro** |
-  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | the gear. **Import and
+  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** (2026-12-02)
+  and the gear. **Import and
   export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
   **Export all**, **Export some...**, **Exports folder**, each with its old tooltip. The **Text
   size** dropdown left the toolbar (it's in Settings > Text and language). The tour's toolbar step says
   "Import and export shares macros with other players."
 - **Blocked macros** (linked to a file while Advanced options are off) stay dimmed like inactive
   ones, and say why: "(advanced option)" in `ImGuiCol_TextDisabled` after the row's label in the
-  tree (drawn on the window's draw list, measured only for blocked rows), and
+  tree (drawn on the window's draw list, after the channel tag when that's on; the label's width
+  is measured once per row and font size and kept with the cached label), and
   `"%s (advanced option)"` as the quick menu entry's label (built only for blocked entries).
   Not part of the cached row label, so it needs no cache rule for the checkbox.
 - **Hover preview in the tree:** a macro row shows `MacroPreviewTooltip` (note, then up to 8
@@ -640,7 +642,8 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
     in builds that have it);
   - **Text and language** (`###chatmsg_tab_text`): *Text size*, *Language*, and *Your own
     language files* (the opt-in and its buttons);
-  - **Library** (`###chatmsg_tab_library`): *Trash bin*, *Example macros* (**Add the example
+  - **Library** (`###chatmsg_tab_library`): *How macros look* (**Show each macro's channels after
+    its name**, see "Channel names after macros"), *Trash bin*, *Example macros* (**Add the example
     macros**), *Quick menu* (how to open it, Recently sent, **Clear the list**), *Map list*
     (with **Refresh map list** while Advanced options is on);
   - **Backups** and **Restore**, as before.
@@ -920,9 +923,19 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   With text, the nested menus are replaced by a flat list of the matching macros **active here**
   (the same matching as the library, always with the filter), each as "Name  (A > B)" with its
   folders, coloured, hotkey and preview as usual, at most 30 ("...and N more"). **Enter** sends
-  the first one and closes the menu. Only the pop-up opened by its key puts the cursor in the box
+  the highlighted one and closes the menu. Only the pop-up opened by its key puts the cursor in the box
   (you can type at once); in the Quick Access menu you click the box first. Hotkeys don't fire
   while typing in it (ImGui text input).
+  - **Arrow keys** (built 2026-12-02 from the todo list, 2.3): while the box has the keyboard, the
+    highlight (a filled `ImGuiCol_Header` box behind the entry, drawn on a split draw-list
+    channel) starts on the first result that can be sent, and **up/down** move it, round the list,
+    skipping blocked macros; the highlighted entry scrolls into view. A new text starts again at
+    the first. With nothing sendable there's no highlight and Enter does nothing (the menu stays
+    open, faded). The box's hint is "Search (arrows pick, Enter sends)". The keys can't reach the
+    game: the box holds the keyboard (ImGui wants text input, so Nexus keeps keys from the game),
+    and the box claims up/down from ImGui's keyboard navigation (`ActiveIdUsingNavDirMask`) so
+    they never move focus out of it. A mouse click still sends the clicked entry. Not behind
+    Advanced options: plain menu keys.
 
 ## Character counter
 
@@ -984,6 +997,8 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
   OK goes back to the name box.
 - **Check my setup** (2026-12-02): on a send failure the window adds a line and a **Check my
   setup** button, and Copy to clipboard adds the setup list (see "Check my setup").
+- **Send log** (2026-12-02): on a send failure the window also has a **Send log** button, and
+  Copy to clipboard adds the log's last 10 entries after the setup list (see "Send log").
 - **Report it on GitHub?** (built 2026-11-30 from the todo list): every **Copy to clipboard**
   opens a small window of its own (`###chatmsg_report`, centred, not a pop-up), asked every time
   (owner: no "Don't ask again", Copy already means they want to report it). **Open the bug report
@@ -1046,6 +1061,78 @@ need, each with a plain-word state and what to do.
   holds to store the result, never during file work). Gathering the facts on click walks the tree
   twice (broadcast macros, linked macros): only on a click or a Copy. **Saved files:** no change
   (the test file is deleted at once).
+
+## Channel names after macros
+
+*(Built 2026-12-02 from the todo list (2.1); `SendLog::ChannelSummary` (unit tested in
+`tests/SendLogTests.cpp`), the setting and the drawing in `Ui.cpp`.)*
+
+A macro's channel was shown by colour alone (its first line's), with the hover preview for the
+rest. **Show each macro's channels after its name** (Settings > Library > *How macros look*,
+`"channel_tags"` in `settings.json`, off by default) adds them in words, for colour-blind
+players and for macros whose first line isn't the whole story.
+- **Text** (`ChannelSummary`): the channels in line order, each once, joined with " + ":
+  `[Squad]`, `[Party + Say]`, `[Squad broadcast]` (a broadcast line counts apart from a plain
+  squad line), `[W: Name]` (each recipient once; "Whisper" when it has none yet), an unknown
+  channel (from a newer version) as it was written; past three, "+ N more". Translated (`TR`),
+  including the `W: %s` abbreviation (German `F:`, French `M :`, Spanish `S:`).
+- **Library tree:** in `ImGuiCol_TextDisabled` after the row's label (name, hotkey, search note,
+  favourite mark), before "(advanced option)" on a blocked row. Built once with the cached row
+  label (`RowLabel::Tag`, so it follows the library's changes, the language and the search like
+  the label); the label's and the tag's widths are measured once per font size and kept with it.
+  Drawn on the window's draw list, so the row stays the item for the click, drag and menu, and
+  the sideways scrollbar reaches the end of the tag. Folders have none. Ticking the box clears
+  the row labels.
+- **Quick menu:** after the entry's name, in its colour (a `MenuItem` has one text colour), e.g.
+  "Pull  [Squad broadcast]", in the folders, Favourites, Recently sent and the search results.
+  Kept per macro (`s_MenuTags`) until the library (`s_TreeGen`) or the language changes.
+- **Advanced options:** not behind the box: a display preference for everyone. **Saved files:**
+  additive (one new boolean in `settings.json`; an older version ignores it). **Render-thread
+  budget:** nothing new per frame while it's off; while on, the tree draws one more text per
+  visible macro row (no measuring after the first frame) and the quick menu one string per entry
+  drawn (as before for its labels).
+
+## Send log
+
+*(Built 2026-12-02 from the todo list (2.4); `src/SendLog.*` (the entries, the text and the
+channel summary, unit tested in `tests/SendLogTests.cpp`), the window and the entries in
+`Ui.cpp`.)*
+
+"Did my hotkey fire?" and "why didn't it send?" in one place, instead of a toast that's gone:
+- **Where:** the **Send log** window (`###chatmsg_sendlog`), opened by the **Send log** button in
+  the library's toolbar (before the gear), **Send log** in the Quick Access right-click menu, and
+  the error window's **Send log** button after a send failure. A normal window (size kept like the
+  others, `UiFont::WindowFit`); the error window stays in front of it.
+- **What's listed** (newest first, at most 50 (`kMaxEntries`), the oldest dropped): the local time
+  (`14:03:22`), the macro's name when sent, how it was started (**Send now**, **Hotkey** with its
+  key, **Quick menu**), its channels (`ChannelSummary` without whisper names, since the log can
+  be copied into a bug report) and the result with its detail:
+  - **Sent** (green) with the sender's message ("Sent 2 lines.");
+  - **Failed** (red): the sender stopped, with its reason ("Line 2: chat didn't open. ...");
+  - **Refused** (yellow): it never started (the game wasn't ready, a text box was open, an
+    advanced option is off), with the reason;
+  - **Ignored** (grey): a hotkey press that started nothing: another macro was still sending,
+    its cooldown wasn't over, or it was pressed again within a second of its last send. The same
+    ignored press repeated (same macro, start and reason, in a row) counts up ("Ignored x3") with
+    the newest time instead of filling the log;
+  - **Sending** while it runs.
+  A hotkey pressed while a text box is open never reaches the addon's matching (`Hotkeys.cpp`
+  ignores it), so it can't be listed; the empty log says so.
+- **How it's built:** on the render thread only, from what `SendMacro` knows when a send starts
+  or is refused or ignored, and from the sender's status when it ends (`PollSender`:
+  `SendLog::Log::Finish` gives the newest *Sending* entry of that macro the result). The sender
+  (`Sender.*`, the input path) is unchanged: it already reported every end through its status.
+- **Never the text:** the message text, placeholders' values and whisper names are never kept,
+  and nothing is written to a file. The log lives in memory until the game closes (cleared on load
+  and unload). **Clear** empties it.
+- **Copy to clipboard** copies the whole log as text, one line per entry
+  (`14:03:22  Sent  "Pull" (Hotkey Ctrl+1, Squad broadcast): Sent 1 line.`), and a send
+  failure's copied error ends with "Last sends (newest first):" and the last 10
+  (`ErrorReport::ToText`'s new `aSendLog`).
+- **Advanced options:** not behind the box: a read-only list for everyone, with nothing behind
+  it that sends. **Saved files:** no change. **Render-thread budget:** an entry is added or
+  finished only when a send starts, is refused or ignored, or ends (a few short strings); the
+  window draws at most 50 table rows, only while it's open.
 
 ## Test checklists
 

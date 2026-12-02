@@ -143,9 +143,11 @@ favourites are your own.
 
 **Searching the menu:** type in the box at the top to swap the folders for a flat list of the
 macros active here that match (by name, line text, whisper recipient or hotkey), each with its
-folders in brackets. Click one, or press **Enter** to send the first. When you open the menu with
-its key, you can type at once; in the right-click menu, click the box first. The box is empty
-again each time the menu opens.
+folders in brackets. Click one, or use the keyboard: the first one you can send is highlighted,
+**up** and **down** move the highlight, and **Enter** sends the highlighted one. When you open the
+menu with its key, you can type at once; in the right-click menu, click the box first. The box is
+empty again each time the menu opens. While you type in it, your keys (arrows and Enter included)
+go to the box, never to the game.
 
 <!-- screenshot: quick-menu-search.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the quick menu with a search typed and its flat result list.*
@@ -155,7 +157,34 @@ again each time the menu opens.
 ## One at a time
 
 Only one macro is sent at a time. A trigger that comes in while a macro is still being sent is
-ignored.
+ignored (the [send log](#send-log) lists it).
+
+## Send log
+
+"Did my hotkey fire?" The **Send log** window lists your last 50 sends since the game started,
+newest first. Open it with **Send log** in the library's toolbar, in the Quick Access menu
+(right-click the chat bubble icon), or in the error window after a macro couldn't be sent.
+
+Each row has the time, the macro, how you started it (**Send now**, **Hotkey** with its key, or
+**Quick menu**), its channels and what happened:
+
+- **Sent** (green): every line went out.
+- **Failed** (red): it stopped part-way, and why (for example "Line 2: chat didn't open").
+- **Refused** (yellow): it never started, and why (a text box was open, the game window wasn't
+  focused, an advanced option is off...).
+- **Ignored** (grey): a hotkey press that didn't start anything, because another macro was still
+  being sent, its cooldown wasn't over, or you pressed it again within a second. The same press
+  repeated shows once, as "Ignored x3".
+
+A hotkey pressed while a text box is open (chat, or a box in the addon) goes to that box, so it
+isn't listed.
+
+**Copy to clipboard** copies the list for a bug report, and **Clear** empties it. It's kept only
+until the game closes, and what your lines say is never kept: only the macro's name and its
+channels (whispers without the name).
+
+<!-- screenshot: send-log.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Send log window with a few sends.*
 
 ## While a macro is sent
 
