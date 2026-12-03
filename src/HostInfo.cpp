@@ -31,7 +31,7 @@ namespace
         std::string windows;
         // RtlGetVersion gives the real version (GetVersionEx answers what the game's manifest allows).
         using RtlGetVersionFn = LONG(WINAPI*)(PRTL_OSVERSIONINFOW);
-        if (const auto get = reinterpret_cast<RtlGetVersionFn>(reinterpret_cast<void*>(GetProcAddress(nt, "RtlGetVersion"))))
+        if (const auto get = reinterpret_cast<RtlGetVersionFn>(GetProcAddress(nt, "RtlGetVersion")))
         {
             RTL_OSVERSIONINFOW v{};
             v.dwOSVersionInfoSize = sizeof(v);
@@ -42,10 +42,10 @@ namespace
         // Wine (and Proton) add these to their ntdll; Windows has neither.
         using WineVersionFn = const char*(CDECL*)();
         using WineHostFn    = void(CDECL*)(const char**, const char**);
-        const auto wine = reinterpret_cast<WineVersionFn>(reinterpret_cast<void*>(GetProcAddress(nt, "wine_get_version")));
+        const auto wine = reinterpret_cast<WineVersionFn>(GetProcAddress(nt, "wine_get_version"));
         if (!wine) return windows;
         std::string out = "Wine " + Clean(wine());
-        if (const auto host = reinterpret_cast<WineHostFn>(reinterpret_cast<void*>(GetProcAddress(nt, "wine_get_host_version"))))
+        if (const auto host = reinterpret_cast<WineHostFn>(GetProcAddress(nt, "wine_get_host_version")))
         {
             const char* sys = nullptr;
             const char* rel = nullptr;
