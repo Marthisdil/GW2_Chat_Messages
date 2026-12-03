@@ -52,14 +52,14 @@ current build.
 | # | Session | Priority | Needs | State |
 |---|---|---|---|---|
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
-| 2 | B. Sending: does the game take our keys? | 1 | A3. | B1, B2, B3, B3b, B5 passed (`95b3a16`, in Done). B4 failed (leftover text was sent first); fixed 2026-12-03: re-test it. |
-| 3 | D. Refusals and recovery | 1 | A3. | Not run yet |
+| 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
+| 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | Not run yet |
+| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`, in Done). The rest not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | Not run yet |
+| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
 | 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
 | 11 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet |
 | 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
@@ -70,7 +70,7 @@ current build.
 | 17 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
 | 18 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
 | 19 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 20 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | Not run yet |
+| 20 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet |
 | 21 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet |
 | 22 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
 | 23 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
@@ -123,25 +123,8 @@ Every A check passed (A2 to A6 with the `95b3a16` build): their text is in
 
 ### B. Sending: does the game take our keys? (most important)
 
-B1 to B3b and B5 passed (their text is in [Done](#done-passed-checks)); B4 is left. Use **Send now**
-in the editor.
-
-**B4. Leftover text.** *(re-test, 2026-12-03: failed with `95b3a16`, `leftover/s test 1` was
-sent; the addon now clears the box with End and Backspace before typing)*
-- Open chat yourself, type `leftover`, press Escape (GW2 keeps the text). Send `Say`: only
-  `test 1` arrives, in Say. Then open chat yourself: the box is empty.
-- Again, but type `leftover`, move the cursor to the middle with the left arrow key, then Escape.
-  Send `Say`: only `test 1` arrives (End moves the cursor to the end first).
-- With an empty box (nothing left over), send `Emote` (a **Current** line, `/wave`): your
-  character waves. Then put chat on another channel yourself (type `/p ` or `/g ` and Escape, or
-  pick it on the chat window's tab) and send a Current line like `Fill` set to Current: it goes to
-  that channel, not Say. (Question: does Backspace in an empty box change the channel?)
-- Type `/w YourName` yourself (the recipient box opens), Escape, then send `Say`: only `test 1`
-  arrives, in Say. Tell what you saw if anything else happens.
-- As a commander (skip if you can't tag up): type `leftover` in the squad broadcast box, Escape,
-  send a broadcast line: only its message is broadcast.
-- Watch for a hitch: sending with leftover text, and with an empty box, never freezes or
-  stutters the game (the clear takes about 4 frames).
+Every B check passed (B4 after the leftover-text fix in PR #142): their text is in
+[Done](#done-passed-checks).
 
 ### C. Whispers and Tab
 
@@ -149,25 +132,7 @@ sent; the addon now clears the box with End and Backspace before typing)*
 
 ### D. Refusals and recovery
 
-Nothing should happen in game for D1-D4: no chat opens, nothing is typed. Each refusal opens
-the error window with the message below; click OK before the next check. (D1 is done: see
-[Done](#done-passed-checks).)
-
-**D2. Modifier held.** Hold Shift, click **Send now**, keep holding for a second: refused with
-the "Shift, Ctrl, Alt or Windows key is held down" message. Repeat with Ctrl.
-
-**D3. Chat key not set.** Clear **Chat** in Nexus Game Keybinds; send `Say`: refused with
-"Nexus doesn't know your "Chat" key". Set it back afterwards.
-
-**D4. Busy.** Click **Send now** on `Two` twice quickly: the second click is ignored ("Already
-sending a macro.") and `Two` arrives once.
-
-**D5. Interrupting.** Send `Two` and, while the first line is going out, press Escape yourself
-(or click into the game). The send stops and the error window says why. The game menu must **not** open (we send
-at most one Escape). Report what you see in chat.
-
-**D6. Not in game.** Log out to character select, open the library from the Nexus bar and send
-`Say`: refused, "Not in game". (If the bar isn't there on character select, mark skipped.)
+Every D check passed (D2 to D6 with `757aa8a`): their text is in [Done](#done-passed-checks).
 
 ### F. Hotkeys
 
@@ -299,32 +264,6 @@ the addon's average stays under 1% of the frame; no frame over 2 ms in the addon
 add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
 maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
 `in gameplay`.
-
-**X8. The In-game tests window.** *(new, 2026-12-02)* With Advanced options off, the options
-page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
-or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
-- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
-  with its letter, title, priority and "n of m marked", and inside it what the session needs;
-- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
-  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
-  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
-  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
-- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
-  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
-  says it passed before); without the label no tag shows;
-- **Copy report** and paste it into a text file: the report template, the Build line with this
-  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
-- close it, unload and load the addon, open it again: the marks and the note are still there
-  (`checklist.json` in the addon folder);
-- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
-  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
-  another check and open it again: it has that mark too, with a newer time; then unload, put a
-  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
-  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
-  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
-  `{` out again afterwards);
-- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
-  check says its text changed and shows " changed" in the report; the others keep their marks.
 
 **X9. The Screenshots needed window.** *(new, 2026-12-02)* Open **Screenshots needed** (from
 the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
@@ -529,18 +468,6 @@ options** off:
   overlaps, and dragging still works;
 - with **Advanced options** on and **Raw text** chosen: no rows, no handles; back on **Lines**:
   the handles are back.
-
-**V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
-- **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
-  message, and the cursor is already in that message box: type `hello` without clicking first;
-- **Send now** with an empty first line (make another new macro and send it straight away): it's
-  refused with "There's nothing to send: every line is empty.", and nothing is typed in chat;
-- the same from the tree's right-click **New macro inside** and the empty-space **New macro at
-  the top level**: each starts with one empty Current line;
-- **Duplicate** a macro, and add the example macros again: they keep their own lines (no extra
-  empty line);
-- while the cursor is in the new line's box, a macro hotkey does nothing (text box focused);
-  click elsewhere and it works again.
 
 **V5. Advanced on.** Tick **Advanced options**:
 - an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
@@ -1270,26 +1197,6 @@ opens, and `S1` is selected. Again with a double-click on a folder: it moves at 
 - with a search typed in the library, **Move to...** still works;
 - at the biggest text size: the window and its rows fit; with Advanced options on: the same.
 
-**U7. Grab handles in the tree.** *(new, 2026-12-01)* In the `Test` folder:
-- every row has a dotted handle at the tree's left edge, in one column whatever the depth;
-  hover it: it lights up and says "Drag to move it"; clicking it selects the row;
-- drag a macro by its handle over a folder's middle: the folder is framed and lightly filled,
-  and the tooltip says "Into <folder>"; over the top or bottom of a row: a line between the rows
-  and "Above <name>" / "Below <name>". Drop: it moves there. Dragging by the name still works
-  the same way;
-- *(re-check, 2026-12-02)* drag a handle straight down the handle column and let go over
-  another row's handle, and over the empty indent left of a deep row's name: the marker shows
-  there too, and the item moves (this failed in A2 with the `fe94522` build);
-- drag a folder by its handle into its own sub-folder: no marker, the tooltip says why in red,
-  and dropping does nothing;
-- drag onto the empty space under the tree: a line under the last row, "At the end of the top
-  level"; onto the **Trash bin** (bin on): it's framed, "Into the trash bin", and the item goes
-  to the bin (restore it);
-- type a search, or tick **Only active...**: the handles are faded, don't drag, and hovering one
-  says to clear the search or untick the box;
-- with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
-  and stay lined up; at the biggest text size the handles grow with the text.
-
 **U3. The map list after a game update** (only on a patch day, or skip). Before the update, note
 the map list's time on the options page. After the game updates and you're in a map for a
 minute or two: the Nexus log (Advanced options on: **Nexus > Log**, filter "Chat Messages") says
@@ -1549,14 +1456,12 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version:   Game language:
-B4 (what arrived; did the channel change?):
-D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
 E1
-X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X8  X9
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
 L1  L2  L3
 W1  W2  W3  W4  W5
-V1  V2  V3  V4  V6  V7  V8  V9  V5
+V1  V2  V3  V4  V6  V7  V8  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
 P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P10 (did the arrows or Enter reach the game?):  P9
 T1  T2  T3  T4  T5  T6
@@ -1567,7 +1472,7 @@ Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
-U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
+U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 N1 (pasted text):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup and last-send lines):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
@@ -1595,11 +1500,20 @@ Progress table.
 | B2 | Passed | `95b3a16` | Two lines in order and channels, an emote, a 196-character line, accents. |
 | B3 | Passed | `95b3a16` | Right-click > Send now. |
 | B3b | Passed | `95b3a16` | Preview: each line's channel and text, placeholders filled in, the too-long error. |
+| B4 | Passed after a fix | `757aa8a` | Leftover chat text is cleared before typing (failed with `95b3a16`: `leftover/s test 1` was sent; fixed in PR #142). |
 | B5 | Passed | `95b3a16` | 4-5 lines to different channels, sent a few times: all arrive in order. |
 | C1 | Passed after a fix | PR #83 (`7a24eb6`) | Failed with the PR #81 build (the message after Tab was lost); fixed in PR #82 with pauses after `/w ` and Tab. Whispers send properly (ping 65-68 ms). |
 | C2 | Answered | PR #81 | The game needs Tab for whispers: a space or a pasted `/w Name message` doesn't move to the message box. |
 | C3 | Passed | PR #83 (`7a24eb6`) | The error window stays in front of the library. |
 | D1 | Passed | PR #83 (`7a24eb6`) | Refused with the error, shown in front of the library. |
+| D2 | Passed | `757aa8a` | A held modifier: refused. |
+| D3 | Passed | `757aa8a` | Chat key not set: refused. |
+| D4 | Passed | `757aa8a` | Busy: the second click is ignored. |
+| D5 | Passed | `757aa8a` | Interrupting with Escape. |
+| D6 | Passed | `757aa8a` | Not in game: refused. |
+| U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
+| V9 | Passed | `757aa8a` | A new macro starts with one empty Current line, its message box focused. |
+| X8 | Passed | `757aa8a` | The In-game tests window: marks, notes, report file, passed checks hidden, Re-test tag. |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted
@@ -1716,6 +1630,23 @@ different channel you can use (for example Party, Squad, and `/g1` to `/g5` for 
 you're in), then send it a few times. Every line arrives, in order, each in its channel. If one
 is ever missing, say which one and where you were: the gap between lines then gets longer.
 
+**B4. Leftover text.** *(failed with `95b3a16`: `leftover/s test 1` was sent; fixed in PR #142, passed
+with `757aa8a`)*
+- Open chat yourself, type `leftover`, press Escape (GW2 keeps the text). Send `Say`: only
+  `test 1` arrives, in Say. Then open chat yourself: the box is empty.
+- Again, but type `leftover`, move the cursor to the middle with the left arrow key, then Escape.
+  Send `Say`: only `test 1` arrives (End moves the cursor to the end first).
+- With an empty box (nothing left over), send `Emote` (a **Current** line, `/wave`): your
+  character waves. Then put chat on another channel yourself (type `/p ` or `/g ` and Escape, or
+  pick it on the chat window's tab) and send a Current line like `Fill` set to Current: it goes to
+  that channel, not Say. (Question: does Backspace in an empty box change the channel?)
+- Type `/w YourName` yourself (the recipient box opens), Escape, then send `Say`: only `test 1`
+  arrives, in Say. Tell what you saw if anything else happens.
+- As a commander (skip if you can't tag up): type `leftover` in the squad broadcast box, Escape,
+  send a broadcast line: only its message is broadcast.
+- Watch for a hitch: sending with leftover text, and with an empty box, never freezes or
+  stutters the game (the clear takes about 4 frames).
+
 **C2. Whisper without Tab (answered 2026-11-25).** Typing `/w YourName test` by hand opens the
 recipient and message boxes after `/w `, but a space after the name stays in the name box, and
 pasting `/w YourName test` puts everything in the name box. So the game needs Tab, and the addon
@@ -1740,3 +1671,77 @@ search box. Click **OK**: it closes. (With the PR #81 build it opened behind the
 **D1. You're typing.** Open chat and type something. Move the mouse to the addon window and click
 **Send now** on `Say` (the click takes focus from chat; if chat closes, say so). Expected: refused,
 "A text box is open in game", and your own text is untouched.
+
+**D2. Modifier held.** Hold Shift, click **Send now**, keep holding for a second: refused with
+the "Shift, Ctrl, Alt or Windows key is held down" message. Repeat with Ctrl.
+
+**D3. Chat key not set.** Clear **Chat** in Nexus Game Keybinds; send `Say`: refused with
+"Nexus doesn't know your "Chat" key". Set it back afterwards.
+
+**D4. Busy.** Click **Send now** on `Two` twice quickly: the second click is ignored ("Already
+sending a macro.") and `Two` arrives once.
+
+**D5. Interrupting.** Send `Two` and, while the first line is going out, press Escape yourself
+(or click into the game). The send stops and the error window says why. The game menu must **not** open (we send
+at most one Escape). Report what you see in chat.
+
+**D6. Not in game.** Log out to character select, open the library from the Nexus bar and send
+`Say`: refused, "Not in game". (If the bar isn't there on character select, mark skipped.)
+
+**X8. The In-game tests window.** *(new, 2026-12-02)* With Advanced options off, the options
+page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
+or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
+- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
+  with its letter, title, priority and "n of m marked", and inside it what the session needs;
+- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
+  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
+  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
+  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
+- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
+  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
+  says it passed before); without the label no tag shows;
+- **Copy report** and paste it into a text file: the report template, the Build line with this
+  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
+- close it, unload and load the addon, open it again: the marks and the note are still there
+  (`checklist.json` in the addon folder);
+- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
+  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
+  another check and open it again: it has that mark too, with a newer time; then unload, put a
+  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
+  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
+  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
+  `{` out again afterwards);
+- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
+  check says its text changed and shows " changed" in the report; the others keep their marks.
+
+**V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
+- **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
+  message, and the cursor is already in that message box: type `hello` without clicking first;
+- **Send now** with an empty first line (make another new macro and send it straight away): it's
+  refused with "There's nothing to send: every line is empty.", and nothing is typed in chat;
+- the same from the tree's right-click **New macro inside** and the empty-space **New macro at
+  the top level**: each starts with one empty Current line;
+- **Duplicate** a macro, and add the example macros again: they keep their own lines (no extra
+  empty line);
+- while the cursor is in the new line's box, a macro hotkey does nothing (text box focused);
+  click elsewhere and it works again.
+
+**U7. Grab handles in the tree.** *(new, 2026-12-01)* In the `Test` folder:
+- every row has a dotted handle at the tree's left edge, in one column whatever the depth;
+  hover it: it lights up and says "Drag to move it"; clicking it selects the row;
+- drag a macro by its handle over a folder's middle: the folder is framed and lightly filled,
+  and the tooltip says "Into <folder>"; over the top or bottom of a row: a line between the rows
+  and "Above <name>" / "Below <name>". Drop: it moves there. Dragging by the name still works
+  the same way;
+- *(re-check, 2026-12-02)* drag a handle straight down the handle column and let go over
+  another row's handle, and over the empty indent left of a deep row's name: the marker shows
+  there too, and the item moves (this failed in A2 with the `fe94522` build);
+- drag a folder by its handle into its own sub-folder: no marker, the tooltip says why in red,
+  and dropping does nothing;
+- drag onto the empty space under the tree: a line under the last row, "At the end of the top
+  level"; onto the **Trash bin** (bin on): it's framed, "Into the trash bin", and the item goes
+  to the bin (restore it);
+- type a search, or tick **Only active...**: the handles are faded, don't drag, and hovering one
+  says to clear the search or untick the box;
+- with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
+  and stay lined up; at the biggest text size the handles grow with the text.
