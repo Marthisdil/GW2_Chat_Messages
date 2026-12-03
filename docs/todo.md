@@ -25,18 +25,20 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md`. As of 2026-12-03 (build `15d8131`), sessions A, B and D
-are done (in its "Done" section), and so are F2 to F9, X8 and X10. F1 waits for a re-test with the
-"never reached this addon" error. The rest is still to do; its "Progress" table has where each
-session stands.
+Work through `docs/in-game-tests.md`. As of 2026-12-03 (build `e9e4f0a`), sessions A, B and D
+are done (in its "Done" section), and so are F2 to F9, X8 and X10. F1 waits for a re-test (Ctrl+F1
+is another program's Windows shortcut on the owner's PC: use Ctrl+Shift+F1), and F10 is new. The
+rest is still to do; its "Progress" table has where each session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
 
-### Read the user's GW2 keybinds for the hotkey warnings (added 2026-12-03, owner: brainstorm)
+### Read the player's GW2 and Nexus keybinds for the hotkey warnings (added 2026-12-03, owner: design)
 
 Merged on 2026-12-03 with "Read the player's real keybinds" (section 4, left from the
-default-key warning on 2026-11-23).
+default-key warning on 2026-11-23). Extended the same day (owner): design a way to read the
+game's and Nexus' keybinds from their files, warn when a hotkey uses one, and compare every
+macro's hotkey against every other source in **Check my setup**.
 
 The hotkey editor only knows GW2's *default* keys (`src/GameKeys.*`), so a key the player has
 rebound in the game gets no warning, or a wrong one. In-game check F1 showed it (Ctrl+F1 never
@@ -53,8 +55,77 @@ ways to read the player's own keybinds and warn with them when a hotkey is set:
 - What the warning says, how stale data is shown, and whether to offer "Import my GW2 keybinds"
   as a button.
 
+**Where the binds are (looked at on the owner's PC, 2026-12-03).** Nexus has to be in the game
+folder, so `Paths_GetGameDirectory`/our addon folder's parent gives the paths:
+- **Nexus' own copy of the game binds:** `<GW2>\addons\Nexus\GameBinds.xml`, in the game's own
+  export format (`<InputBindings><action name="((MoveForward))" id="0" device="Keyboard"
+  button="87" device2="Keyboard" button2="31" />`, about 180 actions, primary and secondary).
+  This is what the player set (or imported) in Nexus > Options > Game Keybinds, the same table
+  `GameBinds_IsBound` reads: the best source, and no export needed. `button` is the game's own
+  key code, not a Windows virtual key: it needs a map (the GW2 wiki and Blish HUD document it),
+  and how modifiers are stored must be checked (a `mod` attribute in the game's exports).
+- **Nexus' addon keybinds:** `<GW2>\addons\Nexus\InputBinds.json`, a list of `Identifier`,
+  `Code`, `Ctrl`, `Alt`, `Shift`, `Type` (keyboard or mouse) and `Passthrough`. Every addon's
+  binds (ours included, by `Identifier`): a hotkey on one of them never reaches us unless
+  `Passthrough` is set. `Code` looks like a scan code: check against Nexus' source/docs.
+- **The game's exports:** `Documents\Guild Wars 2\InputBinds\*.xml`, same format, only the
+  profiles the player saved (can be stale). A fallback when Nexus' file is missing.
+- **The game's live binds:** `%AppData%\Guild Wars 2\Local.dat`, binary and undocumented: not
+  read.
+
+**How it would work:**
+- Read the files on the writer thread: at load, when **Set...** or the editor needs them and
+  they're older than a minute, and on **Check my setup**. Compare file times and only re-parse a
+  changed file. The render thread only reads the parsed table.
+- All three files are untrusted input (hand-edited or damaged): size caps (say 1 MB), a cap on
+  entries, XML read with a tiny attribute-only parser of our own (no XML library, no entities,
+  no DTD), JSON through our usual checks. Add them to `docs/security-review.md`.
+- Map both to `Hotkey::Combo`. Fall back to `GameKeys` (the defaults) when Nexus' file can't be
+  read, and say which source a warning came from.
+- **When a hotkey is set (owner, 2026-12-03): a warning, not a refusal, that the player must
+  acknowledge.** If the new combo is a game bind, a Nexus bind or another program's Windows
+  shortcut, a pop-up says what uses it ("In your game keys, Ctrl+F1 is "Profession skill 1"
+  (from Nexus' Game Keybinds)") and why that's a problem (the key does both, or never reaches the
+  addon), with **Use it anyway** and **Pick another key**. The hotkey is only saved after
+  **Use it anyway**. Kept as a warning because the files can be out of date and the player may
+  know better. The editor's yellow/red line stays under the hotkey afterwards.
+- **Check my setup (owner, 2026-12-03):** a line that compares every macro's hotkey against all
+  the other sources: the game's binds (Nexus' file, or the defaults), Nexus' and other addons'
+  binds, other programs' Windows shortcuts (built in #146), and other macros active in the same
+  place (the shared-hotkey rule). Lists each clash as "Ctrl+F1 (Say hello): game key
+  "Profession skill 1"", worst first; OK when there's none.
+
 **Advanced option (owner, 2026-12-03): no.** It only makes the hotkey warnings right for everyone,
 so it works with the box off. This replaces the 2026-11-25 decision to put it behind the box.
+
+### Wait for the player to finish typing in chat (added 2026-12-03, owner: new feature)
+
+Today a macro started while the game's chat box is open (the player is typing) is refused with an
+error (`IsTextboxFocused`, "Input safety"). New: a checkbox in the settings, **Wait until I've
+finished typing in chat** (off by default), that holds the macro instead and sends it once the
+chat box is closed again, after a delay.
+- **The delay (owner, 2026-12-03):** a number box next to the checkbox, **2 to 10 seconds**,
+  default **2**. The wait starts when the chat box closes (MumbleLink's `IsTextboxFocused` goes
+  false). Maximum 10 s because the wait only starts once chat is free: 10 s after the player's own
+  message is plenty, and longer means they're back in a fight or a jump and a macro that suddenly
+  opens chat is a surprise; the place can change too.
+- **Give up (suggested 2026-12-03):** if chat is still open 60 s after the macro was started, it's
+  dropped with a short alert ("Say hello wasn't sent: chat was open too long"), so nothing waits
+  forever.
+- **What waits:** a macro started by **Send now**, the quick menu or a click, and a macro already
+  waiting to send when chat opens. Hotkeys are still ignored while typing in chat (their keys are
+  letters being typed, by design), so a hotkey is never queued.
+- **One at a time:** one macro may wait; starting another while one waits is refused with the
+  reason, like a press while a macro is sending. The library shows that one is waiting (with a
+  Cancel), and the send log gets a "waiting for chat" entry.
+- **Before it sends:** everything the sender checks today is checked again at that moment (the
+  game in front, gameplay, the macro still active where the player is, the chat box still
+  closed). If the player opens chat again during the delay, the wait starts over.
+- **Input path:** the wait lives on the render thread (no new thread); the sender is only started
+  when it's due, so `Sender`/`SendPlan` don't change. A `settings.json` setting (additive).
+  Opus, and a code review at high.
+
+**Advanced option:** no. It only makes sending safer and is its own opt-in.
 
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
@@ -157,6 +228,28 @@ Nexus named events, so there's no hard dependency and nothing happens without Pi
 **Advanced option?** No (owner, 2026-11-29): the checkbox only shows when Pie UI is loaded, is its
 own opt-in (off by default), and only changes colours, nothing about what's sent. Like
 **Use language files from the localization folder**, it has its own checkbox instead.
+
+### Brainstorm: catch keys that Windows gives to other programs (added 2026-12-03, owner)
+
+#146 warns about another program's Windows global shortcut, but **Set...** can't tell which key
+was pressed: Windows never passes it on, so the editor only shows a hint after 4 seconds.
+Brainstorm a way to find the key and show a message screen saying why that combination can't
+work. **Owner, 2026-12-03:** like the keybinds item, a warning the player must acknowledge, not
+a refusal. Ideas to weigh:
+- **Ask Windows about likely keys when the hint shows:** probe the common combos (F1-F12,
+  letters, digits, Num keys, each with Ctrl/Alt/Shift: a few hundred) with the #146 probe
+  (`RegisterHotKey` for an instant, skipped while keys are held) and list the ones another
+  program holds: "These keys are other programs' Windows shortcuts: Ctrl+F1, ...". Cheap, on the
+  probe thread, no new kind of access. It can't say which one *was* pressed, only which are taken.
+- **Check before Set...:** run the same probe once when the editor opens, so the hint can name
+  the taken keys at once.
+- **A low-level keyboard hook during the capture only** (`WH_KEYBOARD_LL`) sees the key before
+  Windows hands it to the other program. It's a system-wide hook: read-only, passing everything
+  on, only while **Set...** waits, but anti-virus tools and ArenaNet's policy may frown on it,
+  and it breaks the "only the game's window" spirit of "Input safety". Probably not.
+- Which program holds a key: Windows doesn't say. The message can only list the usual suspects.
+
+**Advanced option:** no. It only warns.
 
 ## 3. Bigger features
 
