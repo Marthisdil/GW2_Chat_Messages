@@ -313,7 +313,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   channel tags). Never holds a line's text. `Ui.cpp` adds the entries on the render thread (from
   `SendMacro` and the sender's status in `PollSender`; the sender itself doesn't know about it)
   and draws the window. No Nexus or ImGui dependency. Tested by `tests/SendLogTests.cpp`.
-- `src/SendPlan.*`: turns a macro's lines into the exact send steps (open chat, wait, type, Tab
+- `src/SendPlan.*`: turns a macro's lines into the exact send steps (open chat, wait, clear leftover text with End + Backspace once per box, type, Tab
   for whispers, Enter, wait) and validates them. No Nexus or ImGui dependency. Tested by
   `tests/SendPlanTests.cpp`.
 - `src/Sender.*`: runs a plan on its own thread. Keys and text are executed on the game's window

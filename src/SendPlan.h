@@ -18,6 +18,8 @@ namespace SendPlan
         OpenChat,            // press the user's "Chat focus" game bind
         OpenSquadBroadcast,  // press the user's "Squad broadcast chat focus" game bind
         WaitChatOpen,        // wait until the game reports a focused text box
+        KeyEnd,              // move the cursor to the end of the box (before ClearBox)
+        ClearBox,            // press Backspace Keys times, then wait until Frames more frames are drawn
         Type,                // type Text into the focused box
         KeyTab,              // whisper: move from the recipient box to the message box
         KeyEnter,            // send
@@ -30,7 +32,8 @@ namespace SendPlan
         EStep       Type = EStep::Pause;
         std::string Text;      // Type only
         int         Ms   = 0;  // Pause only
-        int         Frames = 0; // Pause only: also wait until the game has drawn this many frames
+        int         Frames = 0; // Pause, ClearBox: also wait until the game has drawn this many frames
+        int         Keys = 0;   // ClearBox only: how many Backspace presses
         size_t      Line = 0;  // index of the macro line this step belongs to
     };
 
@@ -51,6 +54,16 @@ namespace SendPlan
     constexpr int kFramesAfterWhisperCommand  = 2;
     constexpr int kPauseAfterTabMs            = 200;
     constexpr int kFramesAfterTab             = 3;
+
+    // Leftover text: the game keeps what was typed in a chat box closed with Escape, and our text
+    // went after it, so "/s test" was no longer a command ("leftover/s test 1" was sent to the
+    // channel the box was on: in-game check B4, 2026-12-03). The first time a macro opens each box
+    // (the chat box, the squad broadcast box), End and then Backspace more times than a chat line
+    // can hold empty it. After our own Enter the box is empty, so later lines in that box skip it.
+    // In chunks, one drawn frame apart, so no single frame does all of it. No Ctrl, no clipboard.
+    constexpr int kClearBackspaces     = 200; // more than ChatLine::kMaxChatLength (199)
+    constexpr int kClearChunk          = 50;
+    constexpr int kFramesAfterClearChunk = 1;
 
     // Which bytes of a line's Message and WhisperTo came from placeholder values
     // (Placeholders::Result::FromValue). Empty vectors: all written by the user.

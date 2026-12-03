@@ -1394,6 +1394,15 @@ Rules this addon follows:
   low frame rate still gets enough time. The sender counts frames from the render callback
   (`Sender::FrameRendered`); if none are drawn for 1.5 s it closes chat and stops with an error.
   To be tuned in game.
+- **Leftover text is cleared first.** The game keeps what was typed in a chat box closed with
+  Escape, and our text went after it: `/s test 1` was no longer at the start, so it wasn't a
+  command, and `leftover/s test 1` went to the channel the box was on (in-game check B4,
+  2026-12-03). A whisper would have gone out in the open. So the first time a macro opens each
+  box (chat, squad broadcast), the plan presses **End** and then **Backspace** 200 times (more
+  than a line's 199), in 4 chunks of 50, each followed by a drawn frame (`kClearBackspaces`,
+  `kClearChunk`, `EStep::KeyEnd`, `EStep::ClearBox`). Only while the box is focused; no Ctrl, no
+  clipboard (Ctrl+A was ruled out: a posted Ctrl doesn't reach the game's key state, and we
+  never press modifiers). After our own Enter the box is empty, so later lines skip it.
 - **One macro at a time** runs on a dedicated sender thread. Triggers that arrive while a macro
   is sending are ignored. A 50 ms gap is left between lines (bhm uses 20 ms; to be tuned in game).
   Unload waits for the thread to finish.

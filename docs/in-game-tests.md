@@ -52,7 +52,7 @@ current build.
 | # | Session | Priority | Needs | State |
 |---|---|---|---|---|
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
-| 2 | B. Sending: does the game take our keys? | 1 | A3. B3b's last point: a line too long once filled in (I4). | Not run yet |
+| 2 | B. Sending: does the game take our keys? | 1 | A3. | B1, B2, B3, B3b, B5 passed (`95b3a16`, in Done). B4 failed (leftover text was sent first); fixed 2026-12-03: re-test it. |
 | 3 | D. Refusals and recovery | 1 | A3. | Not run yet |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
@@ -123,37 +123,25 @@ Every A check passed (A2 to A6 with the `95b3a16` build): their text is in
 
 ### B. Sending: does the game take our keys? (most important)
 
-Use **Send now** in the editor for these. If B1 fails, stop and report it: the rest depends on it.
+B1 to B3b and B5 passed (their text is in [Done](#done-passed-checks)); B4 is left. Use **Send now**
+in the editor.
 
-**B1. `Say`.** Click **Send now** with the mouse over the addon window. `test 1` appears in Say
-chat and chat closes again; the status says "Sent 1 line." If it fails, the error window says why;
-copy it, and say which part:
-- chat didn't open at all ("chat didn't open"), or
-- chat opened but stayed empty (the game ignores our typed text: we'd need the clipboard way), or
-- the text was typed but not sent ("the game didn't take the message").
-
-**B2. More lines and kinds.** `Two`: both lines arrive, in order, in the right channels.
-`Emote`: your character waves. `Long`: arrives in full. `Accents`: every character arrives exactly
-as written (including `日本`, if your chat font shows it).
-
-**B3. Right-click.** Right-click `Say` in the tree > **Send now**: same as the button.
-
-**B3b. Preview.** Select `Two` and click **Preview** (next to **Send now**): under the buttons,
-each line with its channel and exactly what would be typed (`/s ...`, `/p ...`); nothing appears
-in chat. Change a line: the preview goes away. Preview a whisper macro: `/w Name`, then "then
-Tab, then:", then the message. Preview `Fill` with `/s {map} {random 1 6}`: the map name and a
-number. Preview a line over the limit once filled in (I4): the error window opens ("Clicked
-Preview for ... (nothing was sent)"), the same message Send now gives. **Close preview** hides
-it. Back in the game, keys and Tab work.
-
-**B4. Leftover text (question).** Open chat yourself, type `leftover`, press Escape (GW2 keeps
-the text). Send `Say`. What arrives: `test 1`, or `leftovertest 1`? We can't clear the box without
-Ctrl+A, so this tells us whether that's needed.
-
-**B5. Many lines in a row (new 2026-11-25).** Make a macro with 4 or 5 lines, each to a
-different channel you can use (for example Party, Squad, and `/g1` to `/g5` for the guilds
-you're in), then send it a few times. Every line arrives, in order, each in its channel. If one
-is ever missing, say which one and where you were: the gap between lines then gets longer.
+**B4. Leftover text.** *(re-test, 2026-12-03: failed with `95b3a16`, `leftover/s test 1` was
+sent; the addon now clears the box with End and Backspace before typing)*
+- Open chat yourself, type `leftover`, press Escape (GW2 keeps the text). Send `Say`: only
+  `test 1` arrives, in Say. Then open chat yourself: the box is empty.
+- Again, but type `leftover`, move the cursor to the middle with the left arrow key, then Escape.
+  Send `Say`: only `test 1` arrives (End moves the cursor to the end first).
+- With an empty box (nothing left over), send `Emote` (a **Current** line, `/wave`): your
+  character waves. Then put chat on another channel yourself (type `/p ` or `/g ` and Escape, or
+  pick it on the chat window's tab) and send a Current line like `Fill` set to Current: it goes to
+  that channel, not Say. (Question: does Backspace in an empty box change the channel?)
+- Type `/w YourName` yourself (the recipient box opens), Escape, then send `Say`: only `test 1`
+  arrives, in Say. Tell what you saw if anything else happens.
+- As a commander (skip if you can't tag up): type `leftover` in the squad broadcast box, Escape,
+  send a broadcast line: only its message is broadcast.
+- Watch for a hitch: sending with leftover text, and with an empty box, never freezes or
+  stutters the game (the clear takes about 4 frames).
 
 ### C. Whispers and Tab
 
@@ -1561,7 +1549,7 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version:   Game language:
-B1  B2  B3  B3b  B4 (what arrived):  B5 (any line missing?):
+B4 (what arrived; did the channel change?):
 D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
 E1
@@ -1603,6 +1591,11 @@ Progress table.
 | A4 | Passed | `95b3a16` | The line editor: raw text, the counter (yellow and red are easy to see), 50 lines at most. |
 | A5 | Passed | `95b3a16` | Saving: the tree, lines, expanded folders and selection after a restart; `macros.json.bak`. |
 | A6 | Passed | `95b3a16` | A broken `macros.json`: restored from the backup, the error shown, the unreadable file kept. |
+| B1 | Passed | `95b3a16` | Send now types `test 1` in Say and chat closes. |
+| B2 | Passed | `95b3a16` | Two lines in order and channels, an emote, a 196-character line, accents. |
+| B3 | Passed | `95b3a16` | Right-click > Send now. |
+| B3b | Passed | `95b3a16` | Preview: each line's channel and text, placeholders filled in, the too-long error. |
+| B5 | Passed | `95b3a16` | 4-5 lines to different channels, sent a few times: all arrive in order. |
 | C1 | Passed after a fix | PR #83 (`7a24eb6`) | Failed with the PR #81 build (the message after Tab was lost); fixed in PR #82 with pauses after `/w ` and Tab. Whispers send properly (ping 65-68 ms). |
 | C2 | Answered | PR #81 | The game needs Tab for whispers: a space or a pasted `/w Name message` doesn't move to the message box. |
 | C3 | Passed | PR #83 (`7a24eb6`) | The error window stays in front of the library. |
@@ -1696,6 +1689,32 @@ save. Start the game: the Nexus log says the file couldn't be read and the macro
 from the backup, and the error window shows the same (What you did: "Started the game"); the
 library shows your macros (maybe missing the very last change); a
 `macros.json.unreadable-<date>` file is in the folder. Nothing is lost.
+
+**B1. `Say`.** Click **Send now** with the mouse over the addon window. `test 1` appears in Say
+chat and chat closes again; the status says "Sent 1 line." If it fails, the error window says why;
+copy it, and say which part:
+- chat didn't open at all ("chat didn't open"), or
+- chat opened but stayed empty (the game ignores our typed text: we'd need the clipboard way), or
+- the text was typed but not sent ("the game didn't take the message").
+
+**B2. More lines and kinds.** `Two`: both lines arrive, in order, in the right channels.
+`Emote`: your character waves. `Long`: arrives in full. `Accents`: every character arrives exactly
+as written (including `日本`, if your chat font shows it).
+
+**B3. Right-click.** Right-click `Say` in the tree > **Send now**: same as the button.
+
+**B3b. Preview.** Select `Two` and click **Preview** (next to **Send now**): under the buttons,
+each line with its channel and exactly what would be typed (`/s ...`, `/p ...`); nothing appears
+in chat. Change a line: the preview goes away. Preview a whisper macro: `/w Name`, then "then
+Tab, then:", then the message. Preview `Fill` with `/s {map} {random 1 6}`: the map name and a
+number. Preview a line over the limit once filled in (I4): the error window opens ("Clicked
+Preview for ... (nothing was sent)"), the same message Send now gives. **Close preview** hides
+it. Back in the game, keys and Tab work.
+
+**B5. Many lines in a row (new 2026-11-25).** Make a macro with 4 or 5 lines, each to a
+different channel you can use (for example Party, Squad, and `/g1` to `/g5` for the guilds
+you're in), then send it a few times. Every line arrives, in order, each in its channel. If one
+is ever missing, say which one and where you were: the gap between lines then gets longer.
 
 **C2. Whisper without Tab (answered 2026-11-25).** Typing `/w YourName test` by hand opens the
 recipient and message boxes after `/w `, but a space after the name stays in the name box, and

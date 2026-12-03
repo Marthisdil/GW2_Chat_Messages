@@ -2,6 +2,7 @@
 
 #include <windows.h>
 
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
@@ -150,7 +151,9 @@ namespace
     // A full key press as the game's message loop would see it: down, char, up.
     void PressKey(HWND h, UINT aVk, wchar_t aChar)
     {
-        const LPARAM scan = static_cast<LPARAM>(MapVirtualKeyW(aVk, MAPVK_VK_TO_VSC)) << 16;
+        LPARAM scan = static_cast<LPARAM>(MapVirtualKeyW(aVk, MAPVK_VK_TO_VSC)) << 16;
+        // End is an extended key: without the flag its scan code is the number pad's 1 key.
+        if (aVk == VK_END) scan |= LPARAM(1) << 24;
         PostToGame(h, WM_KEYDOWN, aVk, 1 | scan);
         if (aChar) PostToGame(h, WM_CHAR, static_cast<WPARAM>(aChar), 1 | scan);
         PostToGame(h, WM_KEYUP, aVk, 1 | scan | (LPARAM(1) << 30) | (LPARAM(1) << 31));
@@ -168,6 +171,14 @@ namespace
     {
         const HWND h = s_Hwnd.load();
         return OnWindowThread([h, aVk, aChar] { PressKey(h, aVk, aChar); });
+    }
+
+    // Backspace aCount times in one window-thread call (a chunk of SendPlan's ClearBox), as real
+    // presses: down, the '\b' character, up.
+    bool Backspaces(int aCount)
+    {
+        const HWND h = s_Hwnd.load();
+        return OnWindowThread([h, aCount] { for (int k = 0; k < aCount; k++) PressKey(h, VK_BACK, L'\b'); });
     }
 
     // --- The worker ----------------------------------------------------------------------------
@@ -263,6 +274,27 @@ namespace
                 if (!WaitUntil(TextboxFocused, kChatOpenTimeoutMs, s_Stop))
                     return where + TR("chat didn't open. Check your chat key in Nexus > Options > Game Keybinds.");
                 break;
+            case EStep::KeyEnd:
+                // Only inside a focused chat box: End and Backspace mean nothing to us outside it.
+                if (!TextboxFocused()) return where + TR("chat closed before typing.");
+                if (!Key(VK_END, 0)) { CloseChatIfOpen(); return where + TR("couldn't reach the game window."); }
+                break;
+            case EStep::ClearBox:
+            {
+                if (!TextboxFocused()) return where + TR("chat closed before typing.");
+                const uint64_t start = s_Frames.load();
+                if (!Backspaces(std::clamp(step.Keys, 0, SendPlan::kClearChunk))) { CloseChatIfOpen(); return where + TR("couldn't reach the game window."); }
+                // A frame between chunks: the game updates the box as it draws, and no frame does it all.
+                if (step.Frames > 0 &&
+                    !WaitUntil([start, n = static_cast<uint64_t>(step.Frames)] { return s_Frames.load() >= start + n; },
+                               kFrameWaitTimeoutMs, s_Stop))
+                {
+                    if (s_Stop) return TR("Stopped.");
+                    CloseChatIfOpen();
+                    return where + TR("the game stopped drawing frames while typing; nothing more was typed and chat was closed.");
+                }
+                break;
+            }
             case EStep::Type:
                 if (!TextboxFocused()) { return where + TR("chat closed while typing."); }
                 if (!Type(step.Text)) { CloseChatIfOpen(); return where + TR("couldn't reach the game window."); }

@@ -11,6 +11,8 @@ is built so that can't happen:
 - Your Shift, Ctrl, Alt and Tab are **never pressed or released for you**. If you're holding a
   modifier when a macro starts, it waits briefly and otherwise doesn't send.
 - Text is typed character by character. Your clipboard is never used.
+- If you left text in the chat box (typed, then closed chat with Escape), the addon clears it with
+  End and Backspace before typing, so your line isn't added to the end of it.
 - Every step is checked (chat opened, line sent, chat closed). If something goes wrong, it stops,
   closes chat with one Escape **only if it opened chat itself**, and sends nothing more.
 - Hotkeys only listen: your key presses always reach the game as normal.
