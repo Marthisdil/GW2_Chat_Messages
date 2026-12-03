@@ -202,8 +202,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   (`kSettingsFormat`). Don't name functions `LoadLibrary` etc.: `windows.h` macros clash.
 - `src/Hotkey.*`: the hotkey combo (key + Ctrl/Alt/Shift), its text form for `macros.json`, and
   which keys are refused (`Refusal`; plain Mouse 3/4/5 are kept on load but never fire:
-  `KeepOnLoad`, `Fires`), and `MissedKey` (a key pressed while setting a hotkey that never
-  reached the hook). `ToString` is the stored (English) form; `Display` is what the user
+  `KeepOnLoad`, `Fires`), `MissedKey` (a key pressed while setting a hotkey that never
+  reached the hook), and `ShortcutArgs`/`ShortcutCache` (another program's Windows shortcut). `ToString` is the stored (English) form; `Display` is what the user
   sees, translated. No Nexus or ImGui dependency. Tested by `tests/HotkeyTests.cpp`.
 - `src/GameKeys.*`: GW2's default keybinds (from the GW2 wiki), so the hotkey editor can warn
   about a shared key. No Nexus or ImGui dependency. Tested by `tests/GameKeysTests.cpp`.
@@ -215,6 +215,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   presses; the render thread (`Ui.cpp`) matches them to macros and starts the sender.
   `PopMissed` (render thread, only during a capture) reads key states with `GetAsyncKeyState`
   to spot a key that Nexus, another addon or another program's shortcut kept from the hook.
+  `WindowsShortcut` (render thread, cached) checks on its own probe thread whether another
+  program holds a combo as a Windows global shortcut (`RegisterHotKey`, let go at once); its
+  thread starts in `Init` and is joined in `Shutdown`.
 - `src/Examples.*`: the starter library (the Examples folder added on the first run and by
   "Add the example macros"); its names and lines are `TR` texts. Its top folder has the reserved
   id `MacroTree::kReservedExamplesId`, which nothing else may ever get: never hand it out
@@ -310,7 +313,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   (`docs/security-review.md`). `CONTRIBUTING.md` is the translators' guide.
 - `src/SetupCheck.*`: "Check my setup": the facts (game binds, MumbleLink, the folder's test
   write, the library's state, the map list) turned into the list shown in the settings and added
-  to a send failure's error report (`Build`, `Worst`, `ToText`, `CountBroadcastMacros`). `Ui.cpp`
+  to a send failure's error report (`Build`, `Worst`, `ToText`, `CountBroadcastMacros`,
+  `KeyboardHotkeyMacros`). `Ui.cpp`
   gathers the facts and draws it; `Storage::CheckFolderLater` does the test write on the writer
   thread. Read-only: it never presses a key. No Nexus or ImGui dependency. Tested by
   `tests/SetupCheckTests.cpp`.

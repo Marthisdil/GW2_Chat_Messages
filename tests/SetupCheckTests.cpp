@@ -135,6 +135,59 @@ namespace
         CHECK(Find(b, "Map list")->Detail.find("HTTP 503") != std::string::npos);
     }
 
+    void TestHotkeys()
+    {
+        Facts f = AllGood();
+        CHECK(!Find(Build(f), "Hotkeys")); // no keyboard hotkeys: not listed
+
+        f.HotkeysChecked = 3;
+        f.HotkeysUnknown = 1;
+        std::vector<Item> a = Build(f);
+        CHECK(Find(a, "Hotkeys")->State == EState::Later);
+
+        f.HotkeysUnknown = 0;
+        std::vector<Item> b = Build(f);
+        CHECK(Find(b, "Hotkeys")->State == EState::Ok && Worst(b) == EState::Ok);
+
+        f.HotkeysUnknown = 1; // a taken one is shown even while others are still checked
+        f.HotkeysTaken = {"Ctrl+F1 (Say hello)", "Ctrl+F1 (Wave)"};
+        std::vector<Item> c = Build(f);
+        const Item* hk = Find(c, "Hotkeys");
+        CHECK(hk && hk->State == EState::Warn && hk->Title.find('2') != std::string::npos);
+        CHECK(hk->Detail.find("Ctrl+F1 (Say hello), Ctrl+F1 (Wave)") != std::string::npos);
+        // Listed after the library, before the map list.
+        size_t lib = 0, hot = 0, maps = 0;
+        for (size_t i = 0; i < c.size(); i++)
+        {
+            if (c[i].Title.rfind("Your library", 0) == 0) lib = i;
+            if (c[i].Title.rfind("Hotkeys", 0) == 0) hot = i;
+            if (c[i].Title.rfind("Map list", 0) == 0) maps = i;
+        }
+        CHECK(lib < hot && hot < maps);
+    }
+
+    void TestKeyboardHotkeyMacros()
+    {
+        using namespace MacroTree;
+        Tree t;
+        Node* f = t.AddFolder(nullptr, "Raid").Target;
+        Node* a = t.AddMacro(f, "Ctrl F1").Target;
+        Node* b = t.AddMacro(nullptr, "Mouse").Target;
+        Node* c = t.AddMacro(f, "None").Target;
+        Node* d = t.AddMacro(nullptr, "Plain mouse").Target;
+        Node* e = t.AddMacro(nullptr, "Ctrl F2").Target;
+        a->Hotkey = Hotkey::FromString("Ctrl+F1");
+        b->Hotkey = Hotkey::FromString("Ctrl+Mouse 4"); // mouse buttons are never Windows shortcuts
+        (void)c;
+        d->Hotkey = Hotkey::FromString("Mouse 4");      // never fires
+        e->Hotkey = Hotkey::FromString("Ctrl+F2");
+        CHECK(!a->Hotkey.Empty() && !b->Hotkey.Empty() && !d->Hotkey.Empty());
+        std::vector<const Node*> got = KeyboardHotkeyMacros(t);
+        CHECK(got.size() == 2 && got[0] == a && got[1] == e);
+        CHECK(t.MoveToTrash(*e, "2026-12-03 10:00").Ok); // the trash bin isn't checked
+        CHECK(KeyboardHotkeyMacros(t).size() == 1);
+    }
+
     void TestWorstAndText()
     {
         CHECK(Worst({}) == EState::Ok);
@@ -177,4 +230,6 @@ void RunSetupCheckTests()
     TestAdvancedAndMaps();
     TestWorstAndText();
     TestCountBroadcast();
+    TestHotkeys();
+    TestKeyboardHotkeyMacros();
 }

@@ -31,4 +31,12 @@ namespace Hotkeys
     // capture but never reached the hook (Nexus or another addon took it). The capture ends and
     // aOut is that key. Only reads key states (GetAsyncKeyState): never presses anything.
     bool PopMissed(double aNow, Hotkey::Combo& aOut);
+
+    // Render thread: whether another program holds aCombo as a Windows global shortcut, so it
+    // never reaches the game (in-game check F1). Answers from a cache; a new combo, or one asked
+    // Hotkey::kShortcutRecheckSec ago, is checked on the probe thread (Unknown until then). The
+    // check asks Windows for the key for an instant and lets it go: it never presses anything.
+    Hotkey::EShortcut WindowsShortcut(const Hotkey::Combo& aCombo, double aNow);
+    // Counts the checks that came back: a list built from WindowsShortcut rebuilds when it changes.
+    uint32_t ShortcutGen();
 }

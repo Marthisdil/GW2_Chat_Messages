@@ -40,6 +40,9 @@ namespace SetupCheck
         bool        LibraryFromNewer = false; // macros.json is from a newer version: read-only
         bool        LastSaveFailed   = false; // the last save of macros.json failed
         size_t      LinkedBlocked    = 0;     // linked macros that can't be sent (Advanced options off)
+        size_t      HotkeysChecked   = 0;     // keyboard hotkeys checked for Windows shortcuts (0: not listed)
+        size_t      HotkeysUnknown   = 0;     // ... still being checked
+        std::vector<std::string> HotkeysTaken; // "Ctrl+F1 (Say hello)": another program's Windows shortcut
         size_t      MapsListed       = 0;     // maps in the GW2 API's list
         std::string MapListError;             // the list's last refresh error
     };
@@ -62,6 +65,10 @@ namespace SetupCheck
 
     // The list as text, one item per line (CRLF) with its detail, for the error report.
     std::string ToText(const std::vector<Item>& aItems);
+
+    // The macros in the library (not the trash bin) with a keyboard hotkey that fires (mouse
+    // buttons are never Windows shortcuts), in tree order, for the Windows shortcut check.
+    std::vector<const MacroTree::Node*> KeyboardHotkeyMacros(const MacroTree::Tree& aTree);
 
     // How many macros in the library (not the trash bin) have a squad broadcast line.
     size_t CountBroadcastMacros(const MacroTree::Tree& aTree);

@@ -232,3 +232,85 @@ void Hotkey::MissedKey::Reset()
     m_Since    = 0;
     m_Reported = false;
 }
+
+bool Hotkey::ShortcutArgs(const Combo& aCombo, uint32_t& aMods, uint32_t& aVk)
+{
+    if (aCombo.Empty() || IsMouseKey(aCombo.Key) || aCombo.Key == 0x01 || aCombo.Key == 0x02 ||
+        IsModifierKey(aCombo.Key))
+        return false;
+    aMods = kModNoRepeat;
+    if (aCombo.Ctrl)  aMods |= kModCtrl;
+    if (aCombo.Alt)   aMods |= kModAlt;
+    if (aCombo.Shift) aMods |= kModShift;
+    aVk = aCombo.Key;
+    return true;
+}
+
+const Hotkey::ShortcutCache::Entry* Hotkey::ShortcutCache::Find(uint32_t aPacked) const
+{
+    for (const Entry& e : m_Entries)
+        if (e.Packed == aPacked) return &e;
+    return nullptr;
+}
+
+Hotkey::ShortcutCache::Entry* Hotkey::ShortcutCache::Find(uint32_t aPacked)
+{
+    for (Entry& e : m_Entries)
+        if (e.Packed == aPacked) return &e;
+    return nullptr;
+}
+
+Hotkey::EShortcut Hotkey::ShortcutCache::Get(const Combo& aCombo, double aNow, bool& aCheckDue) const
+{
+    aCheckDue = false;
+    uint32_t mods = 0, vk = 0;
+    if (!ShortcutArgs(aCombo, mods, vk)) return EShortcut::Free;
+    const Entry* e = Find(aCombo.Pack());
+    if (!e)
+    {
+        aCheckDue = true;
+        return EShortcut::Unknown;
+    }
+    // aNow < Asked: the clock went back (a new ImGui context); ask again.
+    const double every = e->Soon ? kShortcutRetrySec : kShortcutRecheckSec;
+    aCheckDue = !e->Waiting && (aNow < e->Asked || aNow - e->Asked >= every);
+    return e->State;
+}
+
+void Hotkey::ShortcutCache::Checking(const Combo& aCombo, double aNow)
+{
+    const uint32_t packed = aCombo.Pack();
+    Entry* e = Find(packed);
+    if (!e)
+    {
+        if (m_Entries.size() >= kShortcutCacheMax)
+        {
+            // Full: forget the answers, but keep the checks still waiting (their results come back).
+            std::vector<Entry> waiting;
+            for (const Entry& w : m_Entries)
+                if (w.Waiting) waiting.push_back(w);
+            m_Entries.swap(waiting);
+        }
+        m_Entries.push_back(Entry{packed});
+        e = &m_Entries.back();
+    }
+    e->Asked   = aNow;
+    e->Waiting = true;
+    e->Soon    = false;
+}
+
+void Hotkey::ShortcutCache::Set(const Combo& aCombo, bool aTaken)
+{
+    Entry* e = Find(aCombo.Pack());
+    if (!e) return; // forgotten meanwhile
+    e->State   = aTaken ? EShortcut::Taken : EShortcut::Free;
+    e->Waiting = false;
+}
+
+void Hotkey::ShortcutCache::Retry(const Combo& aCombo)
+{
+    Entry* e = Find(aCombo.Pack());
+    if (!e) return;
+    e->Waiting = false;
+    e->Soon    = true;
+}

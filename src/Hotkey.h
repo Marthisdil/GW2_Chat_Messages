@@ -4,8 +4,10 @@
 // No Nexus, ImGui or windows.h dependency, so it can be unit-tested (tests/HotkeyTests.cpp).
 // Keys are Windows virtual-key codes; the mouse buttons use their own codes (Mouse 3/4/5).
 
+#include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace Hotkey
 {
@@ -88,5 +90,54 @@ namespace Hotkey
         Combo  m_Seen;
         double m_Since    = 0;
         bool   m_Reported = false;
+    };
+
+    // Windows global shortcuts (another program's RegisterHotKey): Windows takes the key before
+    // any window sees it, so neither the hook nor MissedKey notices it (in-game check F1: Ctrl+F1
+    // was another program's). Set... shows a hint after kHintAfterSec without a key, and a hotkey
+    // is checked by asking Windows for it for an instant (Hotkeys::WindowsShortcut).
+    constexpr double kHintAfterSec       = 4.0;
+    constexpr double kShortcutRecheckSec = 60.0; // a program can take a key later
+    constexpr double kShortcutRetrySec   = 2.0;  // a check skipped because its keys were held
+    constexpr size_t kShortcutCacheMax   = 512;  // combos remembered (cleared when full)
+    constexpr size_t kShortcutListMax    = 200;  // most combos one list checks (Check my setup), so
+                                                 // the cache never fills while it's built
+    constexpr uint32_t kModAlt      = 0x0001;    // RegisterHotKey's modifier flags
+    constexpr uint32_t kModCtrl     = 0x0002;
+    constexpr uint32_t kModShift    = 0x0004;
+    constexpr uint32_t kModNoRepeat = 0x4000;
+    // What to ask RegisterHotKey for aCombo. False for no hotkey and for mouse buttons (they're
+    // never Windows shortcuts).
+    bool ShortcutArgs(const Combo& aCombo, uint32_t& aMods, uint32_t& aVk);
+
+    enum class EShortcut { Unknown, Free, Taken };
+    // What's known about each combo, and when to ask Windows again. Not thread-safe: the caller
+    // locks it (Hotkeys.cpp).
+    class ShortcutCache
+    {
+    public:
+        // The state known for aCombo (Unknown until a check came back). aCheckDue: ask Windows now
+        // (never asked, or asked kShortcutRecheckSec ago, and no check waiting); the caller then
+        // calls Checking. Never due for a combo ShortcutArgs refuses.
+        EShortcut Get(const Combo& aCombo, double aNow, bool& aCheckDue) const;
+        void      Checking(const Combo& aCombo, double aNow);  // a check was posted
+        void      Set(const Combo& aCombo, bool aTaken);        // a check came back
+        // A check was skipped (the combo's keys were held): ask again kShortcutRetrySec after it
+        // was posted, keeping the last answer meanwhile.
+        void      Retry(const Combo& aCombo);
+        size_t    Size() const { return m_Entries.size(); }
+
+    private:
+        struct Entry
+        {
+            uint32_t  Packed  = 0;
+            EShortcut State   = EShortcut::Unknown;
+            double    Asked   = 0;     // when the last check was posted
+            bool      Waiting = false; // a check is posted and hasn't come back
+            bool      Soon    = false; // the last check was skipped: retry after kShortcutRetrySec
+        };
+        const Entry* Find(uint32_t aPacked) const;
+        Entry*       Find(uint32_t aPacked);
+        std::vector<Entry> m_Entries;
     };
 }

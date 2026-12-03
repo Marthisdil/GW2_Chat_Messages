@@ -9,6 +9,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **A hotkey that never arrives:** if a key you press while setting a hotkey never reaches the
   addon (because Nexus, another addon or another program's shortcut already uses it), the editor
   no longer waits forever: after a second the error window says which key it was and where to look.
+- **Another program's Windows shortcut:** some programs (an overlay, a voice chat, your keyboard's
+  or graphics card's software) take a key for themselves, and Windows never passes it to the game.
+  The addon now warns about it: when **Set...** has waited a few seconds with no key, it says a
+  key may be another program's shortcut; a macro whose hotkey is one gets a red line in the editor
+  ("(another program uses the key)" on the section), and **Check my setup** lists such hotkeys.
 - **More in a copied error:** **Copy to clipboard** in the error window now also gives the Nexus
   version (read from Nexus' own file), your system (the Windows version, or Wine or Proton and
   the Linux or macOS version under it) and Nexus' and the addon's language, so a bug report

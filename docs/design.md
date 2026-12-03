@@ -11,7 +11,7 @@ A Nexus addon that sends pre-written chat messages. It is modelled on the Blish 
 | Tree depth | At most **6 levels of folders** (root → folder 1 → … → folder 6). Macros can sit at the root or in any folder. |
 | Features | Every chat feature from bhm-chat-macros, including raw edit mode and `.txt` import/export. **No voice commands.** |
 | Multi-line | A macro is an ordered list of lines. Each line has its own channel and its own message. One trigger sends the lines in order. |
-| Hotkeys | Each macro can have a hotkey. CTRL, ALT and SHIFT modifiers are allowed, and so are mouse buttons (Mouse 3/4/5 only with a modifier, since 2026-11-21). Built into the addon, set in the macro editor (not Nexus keybinds). While one is being set, a key Windows saw pressed in the game's window that never reached our hook (Nexus, another addon or another program's global shortcut took it: in-game check F1, Ctrl+F1) ends the wait after a second with an error naming it; skipped: keys held since the capture started or since the game was last in front, Windows-key shortcuts, Alt+Tab/Alt+Esc/Ctrl+Esc, mouse buttons with the cursor outside the game's window; a plain Escape cancels (2026-12-03: `Hotkey::MissedKey`, `Hotkeys::PopMissed`; read-only `GetAsyncKeyState`, only during a capture). The user's own GW2 keybinds can't be read (Nexus API v6 has no call for them): `docs/todo.md`. |
+| Hotkeys | Each macro can have a hotkey. CTRL, ALT and SHIFT modifiers are allowed, and so are mouse buttons (Mouse 3/4/5 only with a modifier, since 2026-11-21). Built into the addon, set in the macro editor (not Nexus keybinds). While one is being set, a key Windows saw pressed in the game's window that never reached our hook (Nexus, another addon or another program's global shortcut took it: in-game check F1, Ctrl+F1) ends the wait after a second with an error naming it; skipped: keys held since the capture started or since the game was last in front, Windows-key shortcuts, Alt+Tab/Alt+Esc/Ctrl+Esc, mouse buttons with the cursor outside the game's window; a plain Escape cancels (2026-12-03: `Hotkey::MissedKey`, `Hotkeys::PopMissed`; read-only `GetAsyncKeyState`, only during a capture). Another program's Windows global shortcut (`RegisterHotKey`) is taken before any window or `GetAsyncKeyState` sees the key, so that check can't catch it (F1 again, 2026-12-03: Ctrl+F1 was one on the tester's PC). Instead: **Set...** shows a hint after `Hotkey::kHintAfterSec` (4 s) with no key, and a set hotkey is checked by `Hotkeys::WindowsShortcut`: on its own probe thread, `RegisterHotKey` for the combo and, if Windows gives it, `UnregisterHotKey` at once (`ERROR_HOTKEY_ALREADY_REGISTERED` = taken); answers cached per combo (`Hotkey::ShortcutCache`, rechecked after a minute while shown, mouse buttons never checked). A free combo is ours for that instant, so a press then would be lost: the probe is skipped (`Retry`, after `kShortcutRetrySec`) while the combo's key or one of its modifiers is held. Programs that swallow keys with a low-level keyboard hook can't be detected: only the hint covers them. Taken: a red line under the hotkey, "(another program uses the key)" on the section's title, and a *Hotkeys* line in Check my setup. Not behind Advanced options: it only warns. The user's own GW2 keybinds can't be read (Nexus API v6 has no call for them): `docs/todo.md`. |
 | Import/export | Folder structure is carried along. An import **always shows a preview** (folders created, where each macro goes, conflicts) and changes nothing until the user confirms. |
 | Game usability | Top priority: the addon must never break normal game input. See "Input safety". |
 
@@ -1052,9 +1052,14 @@ need, each with a plain-word state and what to do.
      system's code page);
   5. **your library**: a Note when it's read-only (from a newer version), a Problem when the
      last save failed, OK otherwise;
-  6. **Advanced options off**: a Note with how many linked macros can't be sent (only listed
+  6. **hotkeys** (2026-12-03): the library's keyboard hotkeys that fire
+     (`KeyboardHotkeyMacros`, the trash bin not counted, at most `Hotkey::kShortcutListMax`
+     distinct ones) checked with `Hotkeys::WindowsShortcut`: a Note listing "Ctrl+F1 (macro)" for
+     each that's another program's Windows shortcut, Later while answers are out (the list is
+     rebuilt when one comes back: `Hotkeys::ShortcutGen`), OK otherwise; not listed without any;
+  7. **Advanced options off**: a Note with how many linked macros can't be sent (only listed
      then);
-  7. the **map list**: OK with how many maps, a Note when it isn't loaded (with the last error).
+  8. the **map list**: OK with how many maps, a Note when it isn't loaded (with the last error).
 - **States:** OK (green), Note (yellow), Problem (red), Later (grey). `Worst` gives the list's
   worst, which the Nexus log gets one line of ("Check my setup: Problem").
 - **In the error report:** **Copy to clipboard** on a send failure adds "Setup check:" and the

@@ -54,7 +54,7 @@ current build.
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
-| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed (Ctrl+F1 never reached the addon); re-test with the missed-key warning. |
+| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed twice (Ctrl+F1 is another program's Windows shortcut on the tester's PC); re-test with Ctrl+Shift+F1. F10 new (2026-12-03). |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
 | 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
@@ -136,8 +136,11 @@ Every D check passed (D2 to D6 with `757aa8a`): their text is in [Done](#done-pa
 
 ### F. Hotkeys
 
-**F1. Setting one.** *(re-test, 2026-12-03: Ctrl+F1 never reached the addon with `bd31bfc` and the
-editor kept waiting; a key like that is now reported)* On `Say`, open **Hotkey and favourite**, click **Set...** and press Ctrl+F1: the editor and the tree show
+**F1. Setting one.** *(re-test, 2026-12-03: Ctrl+F1 is another program's Windows shortcut on the
+tester's PC, so it never reached the game with `15d8131`; use Ctrl+Shift+F1, and F10 covers the new
+hint)* First check Ctrl+F1 is free: run `tools\hold_hotkey.ps1 -Key F1 -Ctrl` beside the game. If it
+says "already another program's Windows shortcut", use Ctrl+Shift+F1 wherever this list says
+Ctrl+F1 (and try to find the program: report it); otherwise press Enter in it. On `Say`, open **Hotkey and favourite**, click **Set...** and press Ctrl+F1: the editor and the tree show
 `Ctrl+F1`. **Set...** then Escape: cancelled, `Ctrl+F1` stays. **Set...** then plain Tab, plain
 Enter or Ctrl+Escape: refused, with the reason in the error window. Closing the window while it waits for a key also
 cancels it.
@@ -151,6 +154,20 @@ addon's bind), try **Set...** with it to see the error, then put that bind back.
 Alt+Tab away and back during **Set...** (also holding a key while you come back), a Windows-key
 shortcut, Ctrl+Mouse 4 with the cursor outside the game's window (windowed mode, or over the
 taskbar), and plain Escape (it cancels).
+
+**F10. Another program's Windows shortcut.** *(new, 2026-12-03)* Run
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools\hold_hotkey.ps1 -Key F11 -Ctrl` beside
+the game: it holds Ctrl+F11 the way an overlay does. On `Say`, click **Set...** and press
+Ctrl+F11: nothing is recorded and no error shows, and about 4 seconds after **Set...** a yellow
+line under the prompt says "Pressed a key and nothing happens? Another program may use it as a
+Windows shortcut...". Escape cancels. Press Enter in the script's window, and set Ctrl+F11 on
+`Two` (it's recorded). Start the script again and keep `Two` selected: within a minute the
+**Hotkey and favourite** header says "(another program uses the key)" and a red line under the
+hotkey says another program uses Ctrl+F11. In the settings, **Check my setup** > **Check now**:
+"Hotkeys: 1 used by another program" with "Ctrl+F11 (Two)" (it may say "Hotkeys: checking..." for
+a moment). Press Enter in the script, wait a minute (or reselect `Two` after a minute): the
+warnings go, and **Check now** says "Hotkeys: none used by another program". Then clear `Two`'s
+hotkey. With Advanced options on and off, the same.
 
 ### E. Commander (skip if you can't tag up)
 
@@ -1420,7 +1437,7 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-F1 (what has Ctrl+F1 in Nexus' Keybinds?):
+F1 (which program has Ctrl+F1?):  F10
 E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
 L1  L2  L3
