@@ -207,6 +207,13 @@ bool Hotkey::MissedIgnores(uint16_t aKey)
     return aKey == 0 || aKey == 0x01 || aKey == 0x02 || aKey == 0x2C /* Print Screen */ || IsModifierKey(aKey);
 }
 
+bool Hotkey::MissedIsSystem(const Combo& aCombo)
+{
+    if (aCombo.Key == 0x09) return aCombo.Alt;               // Alt+Tab, Alt+Shift+Tab
+    if (aCombo.Key == kVkEscape) return aCombo.Alt || aCombo.Ctrl; // Alt+Esc, Ctrl+Esc (Start)
+    return false;
+}
+
 Hotkey::Combo Hotkey::MissedKey::Update(const Combo& aDown, double aNow)
 {
     if (!m_Reported && !aDown.Empty() && (m_Seen.Empty() || aDown.Key != m_Seen.Key))

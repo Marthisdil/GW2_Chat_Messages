@@ -143,11 +143,14 @@ Enter or Ctrl+Escape: refused, with the reason in the error window. Closing the 
 cancels it.
 A key that never reaches the addon: if Ctrl+F1 still isn't recorded, about a second after you
 press it the editor stops waiting and the error window says "Ctrl+F1 never reached this addon:
-Nexus or another addon probably uses it...". Then look in Nexus' **Options > Keybinds** for
-Ctrl+F1 (report what has it), and use Ctrl+Shift+F1 wherever this list says Ctrl+F1. If Ctrl+F1
-works now, give it to something in Nexus' Keybinds for a moment instead (any addon's bind), try
-**Set...** with it to see the error, then put that bind back. Pressing a key while another program
-is in front (Alt+Tab away during **Set...**) shows no error.
+Nexus, another addon or another program's shortcut...". Then look for Ctrl+F1 in Nexus'
+**Options > Keybinds** and in programs running beside the game (overlays, voice chat, your
+graphics card's software; report what has it), and use Ctrl+Shift+F1 wherever this list says
+Ctrl+F1. If Ctrl+F1 works now, give it to something in Nexus' Keybinds for a moment instead (any
+addon's bind), try **Set...** with it to see the error, then put that bind back. No error for:
+Alt+Tab away and back during **Set...** (also holding a key while you come back), a Windows-key
+shortcut, Ctrl+Mouse 4 with the cursor outside the game's window (windowed mode, or over the
+taskbar), and plain Escape (it cancels).
 
 ### E. Commander (skip if you can't tag up)
 

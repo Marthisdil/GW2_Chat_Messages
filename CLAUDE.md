@@ -214,7 +214,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
 - `src/Hotkeys.*`: the WndProc hook that reads presses and captures a new hotkey. It only queues
   presses; the render thread (`Ui.cpp`) matches them to macros and starts the sender.
   `PopMissed` (render thread, only during a capture) reads key states with `GetAsyncKeyState`
-  to spot a key that Nexus or another addon kept from the hook.
+  to spot a key that Nexus, another addon or another program's shortcut kept from the hook.
 - `src/Examples.*`: the starter library (the Examples folder added on the first run and by
   "Add the example macros"); its names and lines are `TR` texts. Its top folder has the reserved
   id `MacroTree::kReservedExamplesId`, which nothing else may ever get: never hand it out

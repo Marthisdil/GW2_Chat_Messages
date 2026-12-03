@@ -72,6 +72,9 @@ namespace Hotkey
     // Keys never reported: left/right mouse (clicking Set... and Cancel), Print Screen (Windows
     // sends no key-down message for it).
     bool MissedIgnores(uint16_t aKey);
+    // Windows' own shortcuts that never reach a game window (Alt+Tab, Alt+Esc, Ctrl+Esc): skipped
+    // while held, so switching programs during a capture shows no error.
+    bool MissedIsSystem(const Combo& aCombo);
     class MissedKey
     {
     public:

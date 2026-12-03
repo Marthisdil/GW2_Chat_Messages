@@ -195,6 +195,9 @@ static void TestMissedKey()
 {
     CHECK(MissedIgnores(0x01) && MissedIgnores(0x02) && MissedIgnores(0x2C) && MissedIgnores(0x11) && MissedIgnores(0));
     CHECK(!MissedIgnores(0x70) && !MissedIgnores(kVkXButton1) && !MissedIgnores('A'));
+    CHECK(MissedIsSystem(C(0x09, false, true)) && MissedIsSystem(C(0x09, false, true, true)));
+    CHECK(MissedIsSystem(C(kVkEscape, false, true)) && MissedIsSystem(C(kVkEscape, true)));
+    CHECK(!MissedIsSystem(C(0x09, true)) && !MissedIsSystem(C(kVkEscape)) && !MissedIsSystem(C(0x70, false, true)));
 
     MissedKey m;
     CHECK(m.Update(Combo(), 0.0).Empty()); // nothing pressed
