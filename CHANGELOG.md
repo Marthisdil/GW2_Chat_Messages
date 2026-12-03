@@ -88,6 +88,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   page still adds them again, and asks first if the folder is there.
 
 ### Fixed
+- **Leftover text in chat:** if you had typed something in chat and closed it with Escape, the
+  game kept that text, and a macro's line was typed after it: `leftover/s test 1` went to the
+  channel chat was on instead of Say, and a whisper could have gone out in the open. Now the
+  addon empties the chat box (End, then Backspace) before it types a macro's first line, and the
+  squad broadcast box the first time it's used. No Ctrl and no clipboard.
 - **Macro editor:** it no longer jiggles. When a macro's settings were just about the height of
   the pane (for example with **Advanced options** on), the scrollbar came and went every frame
   and the text jumped with it.

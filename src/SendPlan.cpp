@@ -25,6 +25,24 @@ namespace SendPlan
             p.Steps.push_back(std::move(s));
         }
 
+        static_assert(kClearBackspaces > static_cast<int>(ChatLine::kMaxChatLength), "must empty a full chat box");
+        static_assert(kClearChunk > 0 && kClearBackspaces % kClearChunk == 0, "whole chunks");
+
+        // Empties the box that just opened: End, then Backspace in chunks (see kClearBackspaces).
+        void AddClear(Plan& p, size_t line)
+        {
+            Add(p, EStep::KeyEnd, line);
+            for (int done = 0; done < kClearBackspaces; done += kClearChunk)
+            {
+                Step s;
+                s.Type   = EStep::ClearBox;
+                s.Line   = line;
+                s.Keys   = kClearChunk;
+                s.Frames = kFramesAfterClearChunk;
+                p.Steps.push_back(std::move(s));
+            }
+        }
+
         bool HasControlChar(const std::string& s) { return ChatLine::ControlsToSpaces(s) != s; }
 
         // Whether a "/" chat could read as a command came from a placeholder value. aText is what's
@@ -143,6 +161,7 @@ namespace SendPlan
             }
         }
 
+        bool clearedChat = false, clearedBroadcast = false; // each box is emptied once per macro
         for (size_t i = 0; i < aLines.size(); i++)
         {
             const Line& l = aLines[i];
@@ -154,6 +173,12 @@ namespace SendPlan
             const bool broadcast = l.Channel == EChannel::Squad && l.SquadBroadcast && aIsCommander;
             Add(plan, broadcast ? EStep::OpenSquadBroadcast : EStep::OpenChat, i);
             Add(plan, EStep::WaitChatOpen, i);
+            bool& cleared = broadcast ? clearedBroadcast : clearedChat;
+            if (!cleared)
+            {
+                AddClear(plan, i);
+                cleared = true;
+            }
 
             if (broadcast)
             {

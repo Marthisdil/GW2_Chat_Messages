@@ -21,6 +21,67 @@ static Line L(EChannel c, const std::string& msg, const std::string& to = "", bo
     return l;
 }
 
+// Build without the steps that empty a box (KeyEnd, ClearBox): most tests look at what's typed,
+// and TestClearLeftover checks those steps.
+static Plan Bld(const std::vector<Line>& aLines, bool aIsCommander, const std::vector<Origin>& aOrigins = {})
+{
+    Plan p = SendPlan::Build(aLines, aIsCommander, aOrigins);
+    std::vector<Step> kept;
+    for (Step& st : p.Steps)
+        if (st.Type != EStep::KeyEnd && st.Type != EStep::ClearBox) kept.push_back(std::move(st));
+    p.Steps = std::move(kept);
+    return p;
+}
+
+static void TestClearLeftover()
+{
+    // Leftover text in the box (in-game check B4): End, then Backspace in chunks, right after chat
+    // opens and before anything is typed.
+    Plan p = SendPlan::Build({L(EChannel::Say, "test 1")}, false);
+    CHECK(p.Error.empty());
+    const size_t chunks = static_cast<size_t>(kClearBackspaces / kClearChunk);
+    CHECK(p.Steps.size() == 5 + 1 + chunks);
+    CHECK(p.Steps[0].Type == EStep::OpenChat && p.Steps[1].Type == EStep::WaitChatOpen);
+    CHECK(p.Steps[2].Type == EStep::KeyEnd);
+    int keys = 0;
+    for (size_t k = 0; k < chunks; k++)
+    {
+        const Step& st = p.Steps[3 + k];
+        CHECK(st.Type == EStep::ClearBox && st.Keys == kClearChunk && st.Frames >= 1 && st.Line == 0);
+        keys += st.Keys;
+    }
+    CHECK(keys == kClearBackspaces && keys > static_cast<int>(ChatLine::kMaxChatLength));
+    CHECK(p.Steps[3 + chunks].Type == EStep::Type && p.Steps[3 + chunks].Text == "/s test 1");
+
+    auto clears = [](const Plan& pl, size_t line) {
+        size_t n = 0;
+        for (const Step& st : pl.Steps) if (st.Type == EStep::KeyEnd && st.Line == line) n++;
+        return n;
+    };
+    // Later lines in the same box: our own Enter left it empty, so no clearing.
+    p = SendPlan::Build({L(EChannel::Say, "a"), L(EChannel::Party, "b"), L(EChannel::Whisper, "c", "Some Name")}, false);
+    CHECK(clears(p, 0) == 1 && clears(p, 1) == 0 && clears(p, 2) == 0);
+    // A whisper first: cleared before "/w ".
+    p = SendPlan::Build({L(EChannel::Whisper, "c", "Some Name")}, false);
+    CHECK(p.Steps[2].Type == EStep::KeyEnd && p.Steps[3 + chunks].Text == "/w ");
+    // The squad broadcast box is another box: cleared the first time it opens too.
+    p = SendPlan::Build({L(EChannel::Say, "a"), L(EChannel::Squad, "b", "", true), L(EChannel::Squad, "c", "", true),
+                         L(EChannel::Map, "d")}, true);
+    CHECK(clears(p, 0) == 1 && clears(p, 1) == 1 && clears(p, 2) == 0 && clears(p, 3) == 0);
+    // Not commander: the broadcast line goes in the chat box, already cleared.
+    p = SendPlan::Build({L(EChannel::Say, "a"), L(EChannel::Squad, "b", "", true)}, false);
+    CHECK(clears(p, 0) == 1 && clears(p, 1) == 0);
+    // An empty first line is skipped: the first sent line clears.
+    p = SendPlan::Build({L(EChannel::Say, ""), L(EChannel::Say, "x")}, false);
+    CHECK(clears(p, 0) == 0 && clears(p, 1) == 1);
+    // Nothing to send, or refused: no steps at all.
+    CHECK(SendPlan::Build({L(EChannel::Say, "")}, false).Steps.empty());
+    // The preview shows only what's typed.
+    const std::vector<Line> lines = {L(EChannel::Say, "test 1")};
+    const std::vector<Typed> t = Describe(SendPlan::Build(lines, false), lines);
+    CHECK(t.size() == 1 && t[0].Text == "/s test 1" && !t[0].Tab);
+}
+
 static std::vector<EStep> Types(const Plan& p)
 {
     std::vector<EStep> t;
@@ -30,19 +91,19 @@ static std::vector<EStep> Types(const Plan& p)
 
 static void TestSimpleLine()
 {
-    Plan p = Build({L(EChannel::Say, "hello")}, false);
+    Plan p = Bld({L(EChannel::Say, "hello")}, false);
     CHECK(p.Error.empty());
     CHECK(p.LinesToSend == 1);
     CHECK(Types(p) == (std::vector<EStep>{EStep::OpenChat, EStep::WaitChatOpen, EStep::Type, EStep::KeyEnter, EStep::WaitChatClosed}));
     CHECK(p.Steps[2].Text == "/s hello");
 
-    p = Build({L(EChannel::Current, "/wave")}, false);
+    p = Bld({L(EChannel::Current, "/wave")}, false);
     CHECK(p.Steps[2].Text == "/wave");
 }
 
 static void TestTwoLinesPause()
 {
-    Plan p = Build({L(EChannel::Map, "a"), L(EChannel::Party, "b")}, false);
+    Plan p = Bld({L(EChannel::Map, "a"), L(EChannel::Party, "b")}, false);
     CHECK(p.LinesToSend == 2);
     CHECK(p.Steps.size() == 11);
     CHECK(p.Steps[5].Type == EStep::Pause && p.Steps[5].Ms == kPauseBetweenLinesMs);
@@ -52,7 +113,7 @@ static void TestTwoLinesPause()
 
 static void TestWhisper()
 {
-    Plan p = Build({L(EChannel::Whisper, "hi there", "Some Name")}, false);
+    Plan p = Bld({L(EChannel::Whisper, "hi there", "Some Name")}, false);
     CHECK(p.Error.empty());
     CHECK(Types(p) == (std::vector<EStep>{EStep::OpenChat, EStep::WaitChatOpen, EStep::Type, EStep::Pause,
                                           EStep::Type, EStep::KeyTab, EStep::Pause, EStep::Type,
@@ -68,38 +129,38 @@ static void TestWhisper()
     CHECK(p.Steps[7].Text == "hi there");
     for (const Step& s : p.Steps) CHECK(s.Line == 0);
 
-    p = Build({L(EChannel::Say, "ok"), L(EChannel::Whisper, "hi")}, false);
+    p = Bld({L(EChannel::Say, "ok"), L(EChannel::Whisper, "hi")}, false);
     CHECK(!p.Error.empty() && p.Steps.empty()); // nothing is sent if any line is invalid
     CHECK(p.Error.find("Line 2") == 0);
 }
 
 static void TestBroadcast()
 {
-    Plan p = Build({L(EChannel::Squad, "Stack on tag", "", true)}, true);
+    Plan p = Bld({L(EChannel::Squad, "Stack on tag", "", true)}, true);
     CHECK(p.Steps[0].Type == EStep::OpenSquadBroadcast);
     CHECK(p.Steps[2].Text == "Stack on tag");
 
     // Not commander: a normal squad message.
-    p = Build({L(EChannel::Squad, "Stack on tag", "", true)}, false);
+    p = Bld({L(EChannel::Squad, "Stack on tag", "", true)}, false);
     CHECK(p.Steps[0].Type == EStep::OpenChat);
     CHECK(p.Steps[2].Text == "/d Stack on tag");
 }
 
 static void TestEmptyAndTooLong()
 {
-    Plan p = Build({L(EChannel::Say, ""), L(EChannel::Say, "x")}, false);
+    Plan p = Bld({L(EChannel::Say, ""), L(EChannel::Say, "x")}, false);
     CHECK(p.Error.empty() && p.LinesToSend == 1);
     CHECK(p.Steps[0].Type == EStep::OpenChat); // no pause before the first sent line
     CHECK(p.Steps[2].Line == 1);
 
-    p = Build({L(EChannel::Say, "")}, false);
+    p = Bld({L(EChannel::Say, "")}, false);
     CHECK(!p.Error.empty() && p.Steps.empty());
-    p = Build({}, false);
+    p = Bld({}, false);
     CHECK(!p.Error.empty());
 
-    p = Build({L(EChannel::Say, std::string(196, 'a'))}, false); // "/s " + 196 = 199
+    p = Bld({L(EChannel::Say, std::string(196, 'a'))}, false); // "/s " + 196 = 199
     CHECK(p.Error.empty());
-    p = Build({L(EChannel::Say, std::string(197, 'a'))}, false);
+    p = Bld({L(EChannel::Say, std::string(197, 'a'))}, false);
     CHECK(!p.Error.empty() && p.Steps.empty());
 }
 
@@ -107,20 +168,20 @@ static void TestEmptyAndTooLong()
 static void TestRecipientTooLong()
 {
     const size_t max = ChatLine::kMaxRecipientLength;
-    Plan p = Build({L(EChannel::Whisper, "hi", std::string(max, 'a'))}, false);
+    Plan p = Bld({L(EChannel::Whisper, "hi", std::string(max, 'a'))}, false);
     CHECK(p.Error.empty());
-    p = Build({L(EChannel::Whisper, "hi", std::string(max + 1, 'a'))}, false);
+    p = Bld({L(EChannel::Whisper, "hi", std::string(max + 1, 'a'))}, false);
     CHECK(!p.Error.empty() && p.Steps.empty());
     // Counted in UTF-16 units, like chat: an emoji is two.
     std::string emoji;
     for (size_t i = 0; i < max / 2 + 1; i++) emoji += "\xF0\x9F\x98\x80";
-    p = Build({L(EChannel::Whisper, "hi", emoji)}, false);
+    p = Bld({L(EChannel::Whisper, "hi", emoji)}, false);
     CHECK(!p.Error.empty() && p.Steps.empty());
     // Megabytes from a file: refused, and nothing is planned.
-    p = Build({L(EChannel::Say, "ok"), L(EChannel::Whisper, "hi", "Bob" + std::string(1 << 20, ' '))}, false);
+    p = Bld({L(EChannel::Say, "ok"), L(EChannel::Whisper, "hi", "Bob" + std::string(1 << 20, ' '))}, false);
     CHECK(!p.Error.empty() && p.Steps.empty() && p.Error.find("Line 2") == 0);
     // The recipient of a line that isn't a whisper is never typed, so it isn't checked.
-    p = Build({L(EChannel::Say, "hi", std::string(max + 1, 'a'))}, false);
+    p = Bld({L(EChannel::Say, "hi", std::string(max + 1, 'a'))}, false);
     CHECK(p.Error.empty());
 }
 
@@ -130,17 +191,17 @@ static void TestControlCharacters()
     const char* bad[] = {"a\tb", "a\rb", "a\nb", "a\x08" "b", "\x1B" "a", "a\x7F", "a\xC2\x85" "b", "a\xC2\x9F"};
     for (const char* msg : bad)
     {
-        Plan p = Build({L(EChannel::Say, "ok"), L(EChannel::Current, msg)}, false);
+        Plan p = Bld({L(EChannel::Say, "ok"), L(EChannel::Current, msg)}, false);
         CHECK(!p.Error.empty() && p.Steps.empty());
         CHECK(p.Error.find("Line 2") == 0);
-        p = Build({L(EChannel::Squad, msg, "", true)}, true); // the broadcast box too
+        p = Bld({L(EChannel::Squad, msg, "", true)}, true); // the broadcast box too
         CHECK(!p.Error.empty() && p.Steps.empty());
     }
     // A whisper's recipient is typed too; one left on a non-whisper line isn't.
-    CHECK(!Build({L(EChannel::Whisper, "hi", "Some\tName")}, false).Error.empty());
-    CHECK(Build({L(EChannel::Say, "hi", "Some\tName")}, false).Error.empty());
+    CHECK(!Bld({L(EChannel::Whisper, "hi", "Some\tName")}, false).Error.empty());
+    CHECK(Bld({L(EChannel::Say, "hi", "Some\tName")}, false).Error.empty());
     // Accents, a no-break space (0xC2 0xA0) and other UTF-8 text are fine.
-    Plan p = Build({L(EChannel::Say, "caf\xC3\xA9 \xC2\xA0 \xE2\x82\xAC")}, false);
+    Plan p = Bld({L(EChannel::Say, "caf\xC3\xA9 \xC2\xA0 \xE2\x82\xAC")}, false);
     CHECK(p.Error.empty() && p.Steps[2].Text == "/s caf\xC3\xA9 \xC2\xA0 \xE2\x82\xAC");
 }
 
@@ -165,7 +226,7 @@ static void TestPlaceholderCommand()
 {
     auto refused = [](const Plan& p) { return !p.Error.empty() && p.Steps.empty(); };
     auto line1 = [&](EChannel c, const std::string& msg, size_t from, bool commander = false, bool bc = false) {
-        return Build({L(c, msg, "", bc)}, commander, {O(V(msg, from))});
+        return Bld({L(c, msg, "", bc)}, commander, {O(V(msg, from))});
     };
 
     // A whole value at the start, on any channel (the game reads commands as the text arrives, so
@@ -195,11 +256,11 @@ static void TestPlaceholderCommand()
     CHECK(refused(line1(EChannel::Current, "\xE1\x9A\x80\xE2\x80\xAF\xE2\x81\x9F/g", 0))); // U+1680, U+202F, U+205F
 
     // Whispers: the recipient box (after our "/w ") and the message box (after Tab) both start fresh.
-    Plan p = Build({L(EChannel::Whisper, "hello", "/g")}, false, {O(V("hello", 5), V("/g", 0))});
+    Plan p = Bld({L(EChannel::Whisper, "hello", "/g")}, false, {O(V("hello", 5), V("/g", 0))});
     CHECK(refused(p));
-    p = Build({L(EChannel::Whisper, "/g hello", "Some Name")}, false, {O(V("/g hello", 0), V("Some Name", 9))});
+    p = Bld({L(EChannel::Whisper, "/g hello", "Some Name")}, false, {O(V("/g hello", 0), V("Some Name", 9))});
     CHECK(refused(p));
-    p = Build({L(EChannel::Whisper, "hello", "Some Name")}, false, {O(V("hello", 0), V("Some Name", 0))});
+    p = Bld({L(EChannel::Whisper, "hello", "Some Name")}, false, {O(V("hello", 0), V("Some Name", 0))});
     CHECK(p.Error.empty()); // values without "/" are fine
 
     // Allowed: the user's own commands, values after them that don't start with "/", and a "/"
@@ -215,14 +276,14 @@ static void TestPlaceholderCommand()
     CHECK(line1(EChannel::Current, "/g hi /w x", 6).Error.empty());         // after the message started
     CHECK(line1(EChannel::Current, "/g hi /w x", 3).Error.empty());
     CHECK(line1(EChannel::Current, "  ", 0).Error.empty());                 // no "/" at all
-    p = Build({L(EChannel::Say, "hi", "/g")}, false, {O(V("hi", 2), V("/g", 0))});
+    p = Bld({L(EChannel::Say, "hi", "/g")}, false, {O(V("hi", 2), V("/g", 0))});
     CHECK(p.Error.empty()); // a recipient on a non-whisper line isn't typed
 
     // Every line is checked, and nothing is sent if one fails.
-    p = Build({L(EChannel::Say, "ok"), L(EChannel::Current, "/g hello")}, false, {O(V("ok", 2)), O(V("/g hello", 0))});
+    p = Bld({L(EChannel::Say, "ok"), L(EChannel::Current, "/g hello")}, false, {O(V("ok", 2)), O(V("/g hello", 0))});
     CHECK(refused(p) && p.Error.find("Line 2") == 0);
     // The origins must match the lines.
-    CHECK(refused(Build({L(EChannel::Say, "a"), L(EChannel::Say, "b")}, false, {O(V("a", 1))})));
+    CHECK(refused(Bld({L(EChannel::Say, "a"), L(EChannel::Say, "b")}, false, {O(V("a", 1))})));
 }
 
 static Placeholders::Context PreviewCtx()
@@ -281,6 +342,7 @@ static void TestPrepare()
 
 void RunSendPlanTests()
 {
+    TestClearLeftover();
     TestSimpleLine();
     TestTwoLinesPause();
     TestWhisper();
