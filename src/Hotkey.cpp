@@ -201,3 +201,34 @@ bool Hotkey::Fires(const Combo& aCombo)
 {
     return !aCombo.Empty() && Refusal(aCombo).empty();
 }
+
+bool Hotkey::MissedIgnores(uint16_t aKey)
+{
+    return aKey == 0 || aKey == 0x01 || aKey == 0x02 || aKey == 0x2C /* Print Screen */ || IsModifierKey(aKey);
+}
+
+bool Hotkey::MissedIsSystem(const Combo& aCombo)
+{
+    if (aCombo.Key == 0x09) return aCombo.Alt;               // Alt+Tab, Alt+Shift+Tab
+    if (aCombo.Key == kVkEscape) return aCombo.Alt || aCombo.Ctrl; // Alt+Esc, Ctrl+Esc (Start)
+    return false;
+}
+
+Hotkey::Combo Hotkey::MissedKey::Update(const Combo& aDown, double aNow)
+{
+    if (!m_Reported && !aDown.Empty() && (m_Seen.Empty() || aDown.Key != m_Seen.Key))
+    {
+        m_Seen  = aDown; // a new key: its own wait starts now
+        m_Since = aNow;
+    }
+    if (m_Reported || m_Seen.Empty() || aNow - m_Since < kMissedAfterSec) return {};
+    m_Reported = true;
+    return m_Seen;
+}
+
+void Hotkey::MissedKey::Reset()
+{
+    m_Seen     = Combo();
+    m_Since    = 0;
+    m_Reported = false;
+}

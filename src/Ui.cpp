@@ -1063,6 +1063,21 @@ namespace
                 }
             }
         }
+        // A key Windows saw but our hook never got: something ahead of us took it (in-game check F1).
+        if (s_CaptureFor && Hotkeys::PopMissed(ImGui::GetTime(), combo))
+        {
+            const Node* m = s_Tree.Find(s_CaptureFor);
+            s_CaptureFor = 0;
+            // A plain Escape cancels, as it does when the hook gets it.
+            if (combo.Key != Hotkey::kVkEscape || combo.HasModifier())
+            {
+                const std::string keys = Hotkey::Display(combo);
+                ShowError(Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m ? m->Name.c_str() : "", keys.c_str()),
+                          Fmt(T("%s never reached this addon: Nexus, another addon or another program's shortcut (an "
+                                "overlay, a voice chat, your graphics card's software) probably uses it. Check their "
+                                "keybinds, or pick another key."), keys.c_str()));
+            }
+        }
 
         while (Hotkeys::PopPress(combo))
         {

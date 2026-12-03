@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include <atomic>
+#include <bitset>
 #include <deque>
 #include <mutex>
 
@@ -26,7 +27,37 @@ namespace
     std::atomic<int>      s_CaptureState{0};
     std::atomic<uint32_t> s_Captured{0};
 
+    // Render thread only: keys already down when the capture started, and the missed-key check.
+    std::bitset<256>  s_DownAtStart;
+    Hotkey::MissedKey s_Missed;
+    bool              s_LeftGame = false; // another window was in front during this capture
+
     bool Down(int aVk) { return (GetKeyState(aVk) & 0x8000) != 0; } // state as of this message
+    bool DownNow(int aVk) { return (GetAsyncKeyState(aVk) & 0x8000) != 0; }
+
+    void TakeBaseline()
+    {
+        for (int vk = 1; vk < 256; vk++) s_DownAtStart[vk] = DownNow(vk);
+    }
+
+    // Keys pressed in another program never count (GetAsyncKeyState sees every window).
+    bool GameInFront()
+    {
+        DWORD pid = 0;
+        const HWND fg = GetForegroundWindow();
+        return fg && GetWindowThreadProcessId(fg, &pid) && pid == GetCurrentProcessId();
+    }
+
+    // A mouse button goes to the window under the cursor (another monitor, the taskbar, an overlay
+    // like Blish HUD), which isn't always the one in front.
+    bool CursorOverGame()
+    {
+        POINT pt{};
+        if (!GetCursorPos(&pt)) return false;
+        DWORD pid = 0;
+        const HWND w = WindowFromPoint(pt);
+        return w && GetWindowThreadProcessId(w, &pid) && pid == GetCurrentProcessId();
+    }
 
     uint16_t KeyOf(UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
@@ -116,7 +147,13 @@ bool Hotkeys::PopPress(Hotkey::Combo& aOut)
     return true;
 }
 
-void Hotkeys::StartCapture() { s_CaptureState = 1; }
+void Hotkeys::StartCapture()
+{
+    TakeBaseline();
+    s_Missed.Reset();
+    s_LeftGame = false;
+    s_CaptureState = 1;
+}
 void Hotkeys::CancelCapture() { s_CaptureState = 0; }
 bool Hotkeys::IsCapturing() { return s_CaptureState.load() == 1; }
 
@@ -127,5 +164,59 @@ bool Hotkeys::PopCapture(Hotkey::Combo& aOut, bool& aCancelled)
     if (!s_CaptureState.compare_exchange_strong(state, 0)) return false;
     aCancelled = state == 3;
     aOut = Hotkey::Combo::Unpack(s_Captured.load());
+    return true;
+}
+
+bool Hotkeys::PopMissed(double aNow, Hotkey::Combo& aOut)
+{
+    if (s_CaptureState.load() != 1) return false;
+    if (!GameInFront())
+    {
+        s_Missed.Reset();
+        s_LeftGame = true;
+        return false;
+    }
+    if (s_LeftGame)
+    {
+        // Back in the game: a key still held from the other window only sends auto-repeats
+        // (which the hook skips), so it counts as down at the start.
+        TakeBaseline();
+        s_LeftGame = false;
+    }
+    const bool winDown = DownNow(VK_LWIN) || DownNow(VK_RWIN); // Windows shortcuts go to Windows
+    Hotkey::Combo down;
+    for (int vk = 1; vk < 256; vk++)
+    {
+        const uint16_t key = static_cast<uint16_t>(vk);
+        if (Hotkey::MissedIgnores(key)) continue;
+        if (!DownNow(vk))
+        {
+            s_DownAtStart[vk] = false; // released: pressing it again counts
+            continue;
+        }
+        if (s_DownAtStart[vk] || !down.Empty()) continue;
+        if (winDown || (Hotkey::IsMouseKey(key) && !CursorOverGame()))
+        {
+            s_DownAtStart[vk] = true; // not ours: skipped until released
+            continue;
+        }
+        down.Key = key;
+    }
+    if (!down.Empty())
+    {
+        down.Ctrl  = DownNow(VK_CONTROL);
+        down.Alt   = DownNow(VK_MENU);
+        down.Shift = DownNow(VK_SHIFT);
+        if (Hotkey::MissedIsSystem(down))
+        {
+            s_DownAtStart[down.Key] = true;
+            down = Hotkey::Combo();
+        }
+    }
+    const Hotkey::Combo missed = s_Missed.Update(down, aNow);
+    if (missed.Empty()) return false;
+    int waiting = 1;
+    if (!s_CaptureState.compare_exchange_strong(waiting, 0)) return false; // the hook got a key after all
+    aOut = missed;
     return true;
 }

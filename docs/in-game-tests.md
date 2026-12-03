@@ -54,9 +54,9 @@ current build.
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
-| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
+| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed (Ctrl+F1 never reached the addon); re-test with the missed-key warning. |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`, in Done). X10 new (2026-12-03): the report's first line. The rest not run yet |
+| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
 | 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
@@ -136,59 +136,21 @@ Every D check passed (D2 to D6 with `757aa8a`): their text is in [Done](#done-pa
 
 ### F. Hotkeys
 
-**F1. Setting one.** On `Say`, open **Hotkey and favourite**, click **Set...** and press Ctrl+F1: the editor and the tree show
+**F1. Setting one.** *(re-test, 2026-12-03: Ctrl+F1 never reached the addon with `bd31bfc` and the
+editor kept waiting; a key like that is now reported)* On `Say`, open **Hotkey and favourite**, click **Set...** and press Ctrl+F1: the editor and the tree show
 `Ctrl+F1`. **Set...** then Escape: cancelled, `Ctrl+F1` stays. **Set...** then plain Tab, plain
 Enter or Ctrl+Escape: refused, with the reason in the error window. Closing the window while it waits for a key also
 cancels it.
-
-**F2. Mouse buttons (question).** Mouse buttons need Ctrl, Alt or Shift. On `Emote`, **Set...**
-with the mouse over the addon window and press plain Mouse 4: refused, the error window says it
-needs Ctrl, Alt or Shift. **Set...** again and press **Ctrl+Mouse 4**. Is it recorded? Try
-Shift+Mouse 5 and Alt+Mouse 3 (wheel click) too. Then try with the mouse over the game instead of
-the window. Report which work where. Leave `Emote` on Ctrl+Mouse 4.
-Last, **Set...** and click the left mouse button, then **Set...** and Ctrl+right-click: both are
-refused, and the error window says the left and right buttons can't be hotkeys even with Ctrl,
-Alt or Shift, and why. The click itself still does its normal job.
-
-**F3. Using it.** Close the library and press Ctrl+F1, releasing Ctrl quickly: `Say` is sent. Hold
-Ctrl+F1 down for a few seconds: sent once only. Press it twice quickly: sent once. Press the mouse
-hotkey from F2 (Ctrl+Mouse 4) while moving the camera: `Emote` is sent and the camera isn't
-affected afterwards (no stuck button). Plain Mouse 4 (without Ctrl) does its normal game action
-(e.g. dodge) and sends nothing.
-
-**F4. Not while typing.** Give `Say` the plain key `F2` (or any key you never use) for this check.
-Open chat and press F2: nothing is sent. Click into another addon's text box (or our own message
-box) and press F2: nothing is sent. Set `Say` back to Ctrl+F1.
-
-**F5. Clashes.** Give `Two` the same hotkey as `Say`: both show "Also set on ...". Pressing it
-shows an alert and the error window (without taking focus), and sends nothing. Clear `Two`'s
-hotkey. Then clear the Chat game keybind and press Ctrl+F1: the alert and the error window
-explain why nothing was sent. Set the key back.
-
-**F6. Saved.** Reload the addon (Nexus > Addons, or restart): the hotkeys are still set and work.
-
-**F7. An old plain mouse hotkey.** Builds before this one allowed plain Mouse 3/4/5. Close the
-game, open `macros.json` in Notepad, find `Emote`'s `"hotkey"` and change it to `"Mouse 4"`, save,
-and start the game. Nothing in the log or error window complains. The tree shows `Emote  [Mouse
-4: off, needs Ctrl/Alt/Shift]`; its editor shows `Mouse 4` in red with "This hotkey doesn't work
-any more: mouse buttons need Ctrl, Alt or Shift". Pressing Mouse 4 sends nothing (and does its
-game action); the quick menu lists `Emote` without a key. **Change...** to Ctrl+Mouse 4: the
-warning goes and it works again.
-
-**F8. GW2's default keys.** On `Fill` (or any spare macro), set **F1**: a yellow note under the
-hotkey says `In GW2's default keys, F1 is "Profession skill 1"`. Set **Ctrl+T**: "Call target".
-Set **Alt+1**: a squad location marker. Set **Ctrl+1**: no default-key note. Set a plain letter
-that isn't a default key (for example **K**): the older "plain letters are usually game keys"
-note shows instead. Clear the hotkey afterwards.
-
-**F9. Cooldown.** *(advanced option)* On `Say` (Ctrl+F1), open **Advanced** at the bottom and set **Cooldown:** to `10`. Close the library and press
-Ctrl+F1: `Say` is sent. Press it again at once: nothing is sent and one Nexus alert says
-`Say: cooldown, wait N s.` Press it a few more times: still nothing, and no more alerts. Open the
-library: the row shows `(N s left)`, counting down. During the cooldown, **Send now** and the
-quick menu send `Say` anyway (and start the cooldown again). After 10 seconds Ctrl+F1 works
-again. Set the cooldown to `0`: press Ctrl+F1 twice within a second: sent once only, no alert;
-after a second it sends again. Type `9999` in the box: it becomes `600`. Reload the addon: the
-cooldown is still set (and the hotkey works at once). Set it back to `0`.
+A key that never reaches the addon: if Ctrl+F1 still isn't recorded, about a second after you
+press it the editor stops waiting and the error window says "Ctrl+F1 never reached this addon:
+Nexus, another addon or another program's shortcut...". Then look for Ctrl+F1 in Nexus'
+**Options > Keybinds** and in programs running beside the game (overlays, voice chat, your
+graphics card's software; report what has it), and use Ctrl+Shift+F1 wherever this list says
+Ctrl+F1. If Ctrl+F1 works now, give it to something in Nexus' Keybinds for a moment instead (any
+addon's bind), try **Set...** with it to see the error, then put that bind back. No error for:
+Alt+Tab away and back during **Set...** (also holding a key while you come back), a Windows-key
+shortcut, Ctrl+Mouse 4 with the cursor outside the game's window (windowed mode, or over the
+taskbar), and plain Escape (it cancels).
 
 ### E. Commander (skip if you can't tag up)
 
@@ -271,11 +233,6 @@ group by group with what to set up first, each with its number, file name and wh
 the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
 pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
 Turn Advanced options off: both windows close and the buttons are gone.
-
-**X10. The report's first line.** *(new, 2026-12-03)* In **In-game tests**, click **Copy report**
-and paste it: the first line has the build, "Nexus version:" with a version (the same as Nexus'
-own), "System:" with your Windows version (or Wine and Linux), and "Nexus and addon language:"
-filled in; only "Game language:" is left for you. `checklist_report.txt` has the same line.
 
 ### L. Final checks
 
@@ -1463,9 +1420,9 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
+F1 (what has Ctrl+F1 in Nexus' Keybinds?):
 E1
-X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9  X10 (does the Nexus version match?):
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
@@ -1518,9 +1475,18 @@ Progress table.
 | D4 | Passed | `757aa8a` | Busy: the second click is ignored. |
 | D5 | Passed | `757aa8a` | Interrupting with Escape. |
 | D6 | Passed | `757aa8a` | Not in game: refused. |
+| F2 | Passed | `bd31bfc` | Mouse hotkeys need Ctrl, Alt or Shift; left and right buttons refused. |
+| F3 | Passed | `bd31bfc` | Using a hotkey (tested with Ctrl+Shift+F1): sent once when held or pressed twice; Ctrl+Mouse 4 while moving the camera. |
+| F4 | Passed | `bd31bfc` | Not while typing in chat or a text box. |
+| F5 | Passed | `bd31bfc` | A shared hotkey and a missing Chat key: nothing sent, explained. |
+| F6 | Passed | `bd31bfc` | Hotkeys kept after a reload. |
+| F7 | Passed | `bd31bfc` | An old plain Mouse 4 hotkey: shown in red, never fires. |
+| F8 | Passed | `bd31bfc` | GW2's default keys noted under the hotkey. |
+| F9 | Passed | `bd31bfc` | The hotkey cooldown and the 1-second guard. |
 | U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
 | V9 | Passed | `757aa8a` | A new macro starts with one empty Current line, its message box focused. |
 | X8 | Passed | `757aa8a` | The In-game tests window: marks, notes, report file, passed checks hidden, Re-test tag. |
+| X10 | Passed | `bd31bfc` | The report's first line: Nexus version (matches Nexus), system and languages filled in. |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted

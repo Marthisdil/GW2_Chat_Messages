@@ -61,6 +61,11 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
   target" and Alt+1 a squad marker. Pressing it would do both. The addon can't read your own
   keybinds, so it only knows the defaults (from the GW2 wiki, PC with a US keyboard): if you've
   changed that key in the game, you can ignore the warning.
+- **A key that never arrives:** if **Set...** keeps waiting after you press a key, something
+  ahead of the addon is using that key and doesn't pass it on: Nexus, another addon, or another
+  program's shortcut (an overlay, a voice chat, your graphics card's software). After about a
+  second the error window says so: look for that key in Nexus' **Options > Keybinds**, your other
+  addons' settings and those programs, or pick another one.
 
 <!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the hotkey row with the yellow "In GW2's default keys" note.*

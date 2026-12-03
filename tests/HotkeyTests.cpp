@@ -190,8 +190,41 @@ static void TestDisplay()
     Localization::SetActive(nullptr);
 }
 
+// A key that never reached the hook while setting a hotkey (in-game check F1).
+static void TestMissedKey()
+{
+    CHECK(MissedIgnores(0x01) && MissedIgnores(0x02) && MissedIgnores(0x2C) && MissedIgnores(0x11) && MissedIgnores(0));
+    CHECK(!MissedIgnores(0x70) && !MissedIgnores(kVkXButton1) && !MissedIgnores('A'));
+    CHECK(MissedIsSystem(C(0x09, false, true)) && MissedIsSystem(C(0x09, false, true, true)));
+    CHECK(MissedIsSystem(C(kVkEscape, false, true)) && MissedIsSystem(C(kVkEscape, true)));
+    CHECK(!MissedIsSystem(C(0x09, true)) && !MissedIsSystem(C(kVkEscape)) && !MissedIsSystem(C(0x70, false, true)));
+
+    MissedKey m;
+    CHECK(m.Update(Combo(), 0.0).Empty()); // nothing pressed
+    CHECK(m.Update(C(0x70, true), 1.0).Empty()); // Ctrl+F1 seen: its wait starts
+    CHECK(m.Update(C(0x70, true), 1.5).Empty());
+    CHECK(m.Update(Combo(), 1.9).Empty()); // released: still waiting for the hook
+    CHECK(m.Update(Combo(), 2.0) == C(0x70, true)); // a second later: reported
+    CHECK(m.Update(Combo(), 3.0).Empty()); // only once
+    CHECK(m.Update(C('A'), 3.5).Empty()); // nothing more until Reset
+    CHECK(m.Update(C('A'), 9.0).Empty());
+
+    m.Reset();
+    CHECK(m.Update(C(0x70, true), 10.0).Empty());
+    CHECK(m.Update(C(0x71), 10.5).Empty()); // another key: its own wait
+    CHECK(m.Update(C(0x71), 11.2).Empty());
+    CHECK(m.Update(Combo(), 11.5) == C(0x71));
+
+    // The modifiers are the ones held when the key was first seen.
+    m.Reset();
+    CHECK(m.Update(C(0x70, true), 0.0).Empty());
+    CHECK(m.Update(C(0x70, true, false, true), 0.5).Empty());
+    CHECK(m.Update(Combo(), 1.0) == C(0x70, true));
+}
+
 void RunHotkeyTests()
 {
+    TestMissedKey();
     TestNames();
     TestDisplay();
     TestParse();
