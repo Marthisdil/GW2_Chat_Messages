@@ -125,16 +125,22 @@ namespace Checklist
     // Marked Pass, and not stale: the window hides it (it moves to Done in the docs with the next update).
     bool Passed(const Results& aResults, const Check& aCheck);
 
-    // The report template filled in: "Build:" gets aBuild, each check id gets "ok", "FAIL",
-    // "skip" or "changed" after it, and each line ends with its notes.
-    std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild);
+    // The report template filled in: on the "Build:" line, "(stamp from the log)" gets aBuild,
+    // "(Nexus version)" aNexus, "(languages)" aLanguages and "(system)" aSystem (each only when given: a report
+    // written by hand keeps the placeholder); each check id gets "ok", "FAIL", "skip" or
+    // "changed" after it, and each line ends with its notes.
+    std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
+                       const std::string& aNexus = std::string(), const std::string& aLanguages = std::string(),
+                       const std::string& aSystem = std::string());
     // The pictures ticked as taken, by file name, for a message or a PR.
     std::string ShotsReport(const std::vector<ShotGroup>& aGroups, const Results& aResults, const std::string& aBuild);
     // checklist_report.txt: a line saying when it was written (aWritten, e.g. "2026-12-02 19:30
     // UTC"), then Report, a blank line and ShotsReport. A copy of the marks that can be read or
     // pasted without the game (after a crash, say); checklist.json stays the one that's read back.
     std::string ReportFile(const Tests& aTests, const std::vector<ShotGroup>& aGroups, const Results& aResults,
-                           const std::string& aBuild, const std::string& aWritten);
+                           const std::string& aBuild, const std::string& aWritten,
+                           const std::string& aNexus = std::string(), const std::string& aLanguages = std::string(),
+                           const std::string& aSystem = std::string());
 
     // Markdown made readable as plain text: ** and ` removed, *(...)* unwrapped.
     std::string Plain(const std::string& aMarkdown);

@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     </PreBuildEvent>
     <Link>
       <SubSystem>Windows</SubSystem>
-      <AdditionalDependencies>winhttp.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winhttp.lib;version.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <!-- The frame recorder (src/PerfRecorder.*) and the test checklists (src/Checklist.*, with the
@@ -106,6 +106,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
 
   <ItemGroup>
     <ClCompile Include="src\BuildStamp.cpp" />
+    <ClCompile Include="src\HostInfo.cpp" />
     <ClCompile Include="src\ChatLine.cpp" />
     <ClCompile Include="src\entry.cpp" />
     <ClCompile Include="src\Hotkey.cpp" />
@@ -149,6 +150,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\BuildStamp.h" />
+    <ClInclude Include="src\HostInfo.h" />
     <ClInclude Include="src\ChatLine.h" />
     <ClInclude Include="src\Globals.h" />
     <ClInclude Include="src\Hotkey.h" />

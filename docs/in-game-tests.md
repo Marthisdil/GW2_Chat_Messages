@@ -56,7 +56,7 @@ current build.
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`, in Done). The rest not run yet |
+| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`, in Done). X10 new (2026-12-03): the report's first line. The rest not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
 | 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
@@ -271,6 +271,11 @@ group by group with what to set up first, each with its number, file name and wh
 the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
 pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
 Turn Advanced options off: both windows close and the buttons are gone.
+
+**X10. The report's first line.** *(new, 2026-12-03)* In **In-game tests**, click **Copy report**
+and paste it: the first line has the build, "Nexus version:" with a version (the same as Nexus'
+own), "System:" with your Windows version (or Wine and Linux), and "Nexus and addon language:"
+filled in; only "Game language:" is left for you. `checklist_report.txt` has the same line.
 
 ### L. Final checks
 
@@ -1213,7 +1218,9 @@ note anything odd you saw there too.
 an error pop-up opens over the name box with the error (wrapped, not cut off), "What you did:
 Created a folder named "test" in ...", **OK** and **Copy to clipboard**. Click Copy to
 clipboard ("Copied." shows), paste into Notepad: the version with its build stamp, time, what you did, the error and
-"In game: ..." are there (paste it in your report). OK: back in the name box.
+"In game: ..." are there (paste it in your report). *(new, 2026-12-03)* The first line also has
+"Nexus" and a version (compare with Nexus' own version), and the next line is "System: Windows
+10.0.... ; Nexus language en, addon en" (on Linux: "Wine ... on Linux ..."). OK: back in the name box.
 
 **N2. Queue and the game.** Give macros `Say` and `Two` the hotkey Ctrl+F9, and two other macros
 Ctrl+F10 (all active here). Close the library and press Ctrl+F9 twice, then Ctrl+F10: a Nexus
@@ -1455,10 +1462,10 @@ Delete `nl.json`, reload, and untick the box afterwards.
 ## Report template
 
 ```
-Build: (stamp from the log)   Nexus version:   Game language:
+Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
 E1
-X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9  X10 (does the Nexus version match?):
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
@@ -1473,7 +1480,7 @@ H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
 J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
-N1 (pasted text):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup and last-send lines):
+N1 (pasted text; System line right?):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup and last-send lines):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5

@@ -18,8 +18,10 @@ In full screen, the browser opens behind the game: switch to it with Alt+Tab.
 <!-- screenshot: report-github.png (docs/screenshots.md) -->
 *Screenshot to come: the Report it on GitHub? window.*
 
-The copied error already has the addon's version and build, the time, what you did, the error
-and where you were in game. When a macro couldn't be sent, it also has the setup check and your
+The copied error already has the addon's version and build, the Nexus version, your system
+(Windows, or Wine or Proton and the Linux or macOS version), Nexus' and the addon's language, the
+time, what you did, the error and where you were in game. The addon can't see the game's own
+language, so say it in the report if it isn't the same as Nexus'. When a macro couldn't be sent, it also has the setup check and your
 last 10 sends (from the [send log](Sending-Macros#send-log): macro names and channels, never
 what the lines say). Nothing is sent anywhere until you send the form yourself.
 

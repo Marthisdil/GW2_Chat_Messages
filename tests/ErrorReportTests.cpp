@@ -39,6 +39,9 @@ namespace
               "Chat Messages v1 error\r\nError: Oops.\r\nSetup check:\r\nOK: x\r\n"
               "Last sends (newest first):\r\n12:00:00  Sent  \"A\" (Hotkey): Sent 1 line.\r\n");
         CHECK(ToText(bare, "v1", "", "L\r\n") == "Chat Messages v1 error\r\nError: Oops.\r\nLast sends (newest first):\r\nL\r\n");
+        // The system line goes right under the first.
+        CHECK(ToText(bare, "v1", "", "", "Wine 9.0 on Linux 6.8.0; language de, addon de") ==
+              "Chat Messages v1 error\r\nSystem: Wine 9.0 on Linux 6.8.0; language de, addon de\r\nError: Oops.\r\n");
     }
 
     void TestQueue()

@@ -3,9 +3,10 @@
 namespace ErrorReport
 {
     std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup,
-                       const std::string& aSendLog)
+                       const std::string& aSendLog, const std::string& aSystem)
     {
         std::string t = "Chat Messages " + aAddonVersion + " error\r\n";
+        if (!aSystem.empty())        t += "System: " + aSystem + "\r\n";
         if (!aReport.When.empty())   t += "When: " + aReport.When + "\r\n";
         if (!aReport.Action.empty()) t += "What I did: " + aReport.Action + "\r\n";
         t += "Error: " + aReport.Message + "\r\n";

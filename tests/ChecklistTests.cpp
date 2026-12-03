@@ -8,6 +8,7 @@
 #include <string>
 
 #include "Checklist.h"
+#include "HostInfo.h"
 #include "TestCheck.h"
 
 using namespace Checklist;
@@ -58,7 +59,7 @@ namespace
         "## Report template\r\n"
         "\r\n"
         "```\r\n"
-        "Build: (stamp from the log)   Nexus version:\r\n"
+        "Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:\r\n"
         "A1  A1b (did it?):  AA12  B7\r\n"
         "Nexus log warnings:\r\n"
         "```\r\n"
@@ -114,9 +115,16 @@ namespace
         r.Checks["A1b"]  = {EResult::Fail, "no Filters folder", "abc", t.Sessions[0].Checks[1].Hash};
         r.Checks["AA12"] = {EResult::Skip, "", "abc", "0000000000000000"}; // marked against older text
         const std::string rep = Report(t, r, "b4d140a, 2026-12-02 07:53 UTC");
-        CHECK(rep == "Build: b4d140a, 2026-12-02 07:53 UTC   Nexus version:\r\n"
+        CHECK(rep == "Build: b4d140a, 2026-12-02 07:53 UTC   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:\r\n"
                      "A1 ok  A1b FAIL (did it?):  AA12 changed  B7  [A1b: no Filters folder]\r\n"
                      "Nexus log warnings:\r\n");
+        // The window fills in the Nexus version and the languages; the game's language stays for the tester.
+        const std::string full = Report(t, r, "abc", "0.15.2.0", "de, addon de", "Wine 9.0 on Linux 6.8.0");
+        CHECK(full.find("Build: abc   Nexus version: 0.15.2.0   System: Wine 9.0 on Linux 6.8.0   "
+                        "Nexus and addon language: de, addon de   Game language:\r\n") == 0);
+        CHECK(Report(t, r, "abc", "", "").find("Nexus version: (Nexus version)") != std::string::npos); // not known: kept
+        CHECK(HostInfo::FormatVersion(0x0001000FUL, 0x00020003UL) == "1.15.2.3");
+        CHECK(HostInfo::FormatVersion(0xFFFFFFFFUL, 0UL) == "65535.65535.0.0");
         CHECK(Done(r, t.Sessions[0].Checks[0]) && Done(r, t.Sessions[0].Checks[1]));
         CHECK(!Done(r, t.Sessions[1].Checks[0])); // stale
         CHECK(Stale(r.Checks["AA12"], t.Sessions[1].Checks[0]));
@@ -195,9 +203,9 @@ namespace
         const Tests t = ParseTests(kTests);
         Results both = r;
         both.Checks["A1"] = {EResult::Pass, "", "abc", t.Sessions[0].Checks[0].Hash};
-        const std::string file = ReportFile(t, g, both, "abc", "2026-12-02 19:30 UTC");
+        const std::string file = ReportFile(t, g, both, "abc", "2026-12-02 19:30 UTC", "0.15.2.0", "de, addon de", "Windows 10.0.26100");
         CHECK(file == "In-game test marks, written 2026-12-02 19:30 UTC (a copy: the addon reads checklist.json).\r\n\r\n" +
-                          Report(t, both, "abc") + "\r\n" + ShotsReport(g, both, "abc"));
+                          Report(t, both, "abc", "0.15.2.0", "de, addon de", "Windows 10.0.26100") + "\r\n" + ShotsReport(g, both, "abc"));
         CHECK(file.find("A1 ok") != std::string::npos && file.find("- #46 whats-new.png") != std::string::npos);
     }
 

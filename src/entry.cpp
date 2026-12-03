@@ -11,6 +11,7 @@
 #include "imgui.h"
 
 #include "BuildStamp.h"
+#include "HostInfo.h"
 #include "Globals.h"
 #include "Hotkeys.h"
 #include "Languages.h"
@@ -93,6 +94,7 @@ namespace
         // Initialise state before registering anything that can call back into us.
         Storage::Init();  // first: the addon folder and the writer thread every save goes through
         MapNames::Init(); // before Ui and Sender, which ask it for names
+        HostInfo::Start(); // the Nexus version for reports, read on the writer thread
         Languages::AddNexusText(kToggleKeybind, kToggleName);
         Languages::AddNexusText(kMenuKeybind, kMenuName);
         Languages::AddNexusText(kSettingsKeybind, kSettingsName);

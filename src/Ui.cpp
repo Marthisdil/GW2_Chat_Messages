@@ -32,6 +32,7 @@
 #include "Advanced.h"
 #include "Backups.h"
 #include "BuildStamp.h"
+#include "HostInfo.h"
 #include "ChatLine.h"
 #include "ChatShorts.h"
 #include "Cooldown.h"
@@ -296,6 +297,7 @@ namespace
     std::string SetupCheckText();       // the list as text, for the error report
     void OpenSendLog();                 // the Send log window, below with sending
     std::string SendLogReportText();    // its last entries as text, for a send failure's report
+    std::string ReportLanguages();      // "de, addon de": Nexus' language and ours, for the test report
 
     uint64_t s_SaveSeq = 0; // the newest save handed to the writer thread, until its result is in (0 = none)
 
@@ -586,9 +588,11 @@ namespace
         if (ImGui::Button(T("Copy to clipboard")))
         {
             // A send failed: "Check my setup"'s list and the last sends go with it (gathered now: no disk work).
-            ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() + ")",
+            ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() +
+                                                            ", Nexus " + HostInfo::NexusVersion() + ")",
                                                         e.SetupHint ? SetupCheckText() : std::string(),
-                                                        e.SetupHint ? SendLogReportText() : std::string()).c_str());
+                                                        e.SetupHint ? SendLogReportText() : std::string(),
+                                                        HostInfo::System() + "; Nexus language " + ReportLanguages()).c_str());
             s_ErrorCopiedUntil = ImGui::GetTime() + 3.0;
             s_ReportAsk   = true; // then: report it on GitHub?
             s_ReportFocus = true;
@@ -5916,6 +5920,9 @@ namespace
 
     std::string SetupCheckText() { return SetupCheck::ToText(SetupCheck::Build(GatherSetupFacts())); }
 
+    // The game doesn't tell addons its language: the report gives Nexus' and ours, and the tester adds the game's.
+    std::string ReportLanguages() { return Languages::NexusLanguage() + ", addon " + Languages::ActiveId(); }
+
     // Once a frame: the folder's test write came back. The list is rebuilt with it.
     void PollSetupCheck()
     {
@@ -6092,7 +6099,8 @@ namespace
         gmtime_s(&utc, &now);
         char when[32];
         std::strftime(when, sizeof(when), "%Y-%m-%d %H:%M:%S UTC", &utc);
-        std::string report = Checklist::ReportFile(s_ChkTests, s_ChkShots, s_ChkResults, BuildStamp::Text(), when);
+        std::string report = Checklist::ReportFile(s_ChkTests, s_ChkShots, s_ChkResults, BuildStamp::Text(), when,
+                                                   HostInfo::NexusVersion(), ReportLanguages(), HostInfo::System());
         if (!json)
             report = "checklist.json wasn't read, so this has only the marks made since the game started, "
                      "not the ones in that file.\r\n" + report;
@@ -6239,7 +6247,8 @@ namespace
         UiFont::Row row;
         if (ImGui::Button(T("Copy report")))
         {
-            ImGui::SetClipboardText(Checklist::Report(s_ChkTests, s_ChkResults, BuildStamp::Text()).c_str());
+            ImGui::SetClipboardText(Checklist::Report(s_ChkTests, s_ChkResults, BuildStamp::Text(), HostInfo::NexusVersion(),
+                                                     ReportLanguages(), HostInfo::System()).c_str());
             s_ChkCopiedUntil = ImGui::GetTime() + 3.0;
         }
         if (ImGui::IsItemHovered())
