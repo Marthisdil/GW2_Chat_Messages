@@ -224,6 +224,15 @@ static void TestMissedKey()
         CHECK(cache.Get(C(0x70, true), 61.0, due) == EShortcut::Free && !due);
         CHECK(cache.Get(C(0x70, false, true), 61.0, due) == EShortcut::Unknown && due); // another combo
         CHECK(cache.Get(C(kVkXButton1, true), 0.0, due) == EShortcut::Free && !due); // mouse: never asked
+        // A skipped check (keys held): asked again soon, the last answer kept.
+        cache.Checking(C(0x70, true), 62.0);
+        cache.Retry(C(0x70, true));
+        CHECK(cache.Get(C(0x70, true), 62.0 + kShortcutRetrySec / 2, due) == EShortcut::Free && !due);
+        CHECK(cache.Get(C(0x70, true), 62.0 + kShortcutRetrySec, due) == EShortcut::Free && due);
+        cache.Checking(C(0x70, true), 65.0);
+        cache.Set(C(0x70, true), false);
+        CHECK(cache.Get(C(0x70, true), 65.0 + kShortcutRetrySec, due) == EShortcut::Free && !due); // back to a minute
+        cache.Retry(C('Q', true)); // never asked about: ignored
         cache.Set(C('Q', true), true); // a result for a combo never asked about: ignored
         CHECK(cache.Size() == 1);
 

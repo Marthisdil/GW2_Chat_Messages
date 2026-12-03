@@ -272,7 +272,8 @@ Hotkey::EShortcut Hotkey::ShortcutCache::Get(const Combo& aCombo, double aNow, b
         return EShortcut::Unknown;
     }
     // aNow < Asked: the clock went back (a new ImGui context); ask again.
-    aCheckDue = !e->Waiting && (aNow < e->Asked || aNow - e->Asked >= kShortcutRecheckSec);
+    const double every = e->Soon ? kShortcutRetrySec : kShortcutRecheckSec;
+    aCheckDue = !e->Waiting && (aNow < e->Asked || aNow - e->Asked >= every);
     return e->State;
 }
 
@@ -295,6 +296,7 @@ void Hotkey::ShortcutCache::Checking(const Combo& aCombo, double aNow)
     }
     e->Asked   = aNow;
     e->Waiting = true;
+    e->Soon    = false;
 }
 
 void Hotkey::ShortcutCache::Set(const Combo& aCombo, bool aTaken)
@@ -303,4 +305,12 @@ void Hotkey::ShortcutCache::Set(const Combo& aCombo, bool aTaken)
     if (!e) return; // forgotten meanwhile
     e->State   = aTaken ? EShortcut::Taken : EShortcut::Free;
     e->Waiting = false;
+}
+
+void Hotkey::ShortcutCache::Retry(const Combo& aCombo)
+{
+    Entry* e = Find(aCombo.Pack());
+    if (!e) return;
+    e->Waiting = false;
+    e->Soon    = true;
 }

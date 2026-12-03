@@ -36,6 +36,8 @@ namespace
     Hotkey::ShortcutCache    s_Shortcuts;
     std::atomic<uint32_t>    s_ShortcutGen{0};
 
+    bool KeyHeld(int aVk) { return (GetAsyncKeyState(aVk) & 0x8000) != 0; }
+
     // The probe thread: is aCombo another program's global shortcut? Asks Windows for it; if
     // Windows gives it to us, it's let go at once (nothing is pressed or sent).
     void ProbeShortcut(Hotkey::Combo aCombo)
@@ -44,6 +46,15 @@ namespace
         bool taken = false;
         if (Hotkey::ShortcutArgs(aCombo, mods, vk))
         {
+            // While the combo's key or one of its modifiers is held, a press of it may be on its
+            // way: the instant we hold the key, it would come to us, not the game. Ask later.
+            if (KeyHeld(static_cast<int>(vk)) || (aCombo.Ctrl && KeyHeld(VK_CONTROL)) ||
+                (aCombo.Alt && KeyHeld(VK_MENU)) || (aCombo.Shift && KeyHeld(VK_SHIFT)))
+            {
+                std::lock_guard<std::mutex> lock(s_ShortcutMutex);
+                s_Shortcuts.Retry(aCombo);
+                return;
+            }
             constexpr int kProbeId = 0x4D43; // ids are per thread: this one is only ours
             if (RegisterHotKey(nullptr, kProbeId, mods, vk))
             {

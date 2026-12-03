@@ -5962,10 +5962,12 @@ namespace
     // out, PollSetupCheck builds it again when an answer comes back.
     uint32_t s_SetupShortcutGen    = 0;
     bool     s_SetupHotkeysPending = false;
+    double   s_SetupBuiltAt        = 0; // a skipped check (keys held) is asked again later: rebuild then too
 
     void BuildSetupItems()
     {
         s_SetupShortcutGen = Hotkeys::ShortcutGen(); // before the facts: an answer in between rebuilds
+        s_SetupBuiltAt     = ImGui::GetTime();
         const SetupCheck::Facts f = GatherSetupFacts();
         s_SetupHotkeysPending = f.HotkeysUnknown > 0;
         s_SetupItems = SetupCheck::Build(f);
@@ -5995,7 +5997,8 @@ namespace
     // Once a frame: the folder's test write came back. The list is rebuilt with it.
     void PollSetupCheck()
     {
-        if (!s_SetupItems.empty() && s_SetupHotkeysPending && Hotkeys::ShortcutGen() != s_SetupShortcutGen)
+        if (!s_SetupItems.empty() && s_SetupHotkeysPending &&
+            (Hotkeys::ShortcutGen() != s_SetupShortcutGen || ImGui::GetTime() - s_SetupBuiltAt >= 1.0))
             BuildSetupItems();
         if (s_SetupFolderSeq == 0) return;
         const Storage::FolderCheck r = Storage::LastFolderCheck();

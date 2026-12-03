@@ -73,8 +73,9 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
   card's software) and change its shortcut, or try another key. A hotkey that's already set and
   becomes another program's shortcut gets a red line under it ("(another program uses the key)"
   on the section's title), and [Check my setup](Safety-and-Troubleshooting#check-my-setup) lists
-  it. The addon checks this by asking Windows for the key for an instant, then letting it go; it
-  never presses anything.
+  it. The addon checks this by asking Windows for the key for an instant (never while you hold
+  that key or its Ctrl, Alt or Shift), then letting it go; it never presses anything. Some
+  programs take keys in a way Windows can't report: then only the **Set...** hint shows.
 
 <!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the hotkey row with the yellow "In GW2's default keys" note.*

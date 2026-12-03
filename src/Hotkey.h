@@ -98,6 +98,7 @@ namespace Hotkey
     // is checked by asking Windows for it for an instant (Hotkeys::WindowsShortcut).
     constexpr double kHintAfterSec       = 4.0;
     constexpr double kShortcutRecheckSec = 60.0; // a program can take a key later
+    constexpr double kShortcutRetrySec   = 2.0;  // a check skipped because its keys were held
     constexpr size_t kShortcutCacheMax   = 512;  // combos remembered (cleared when full)
     constexpr size_t kShortcutListMax    = 200;  // most combos one list checks (Check my setup), so
                                                  // the cache never fills while it's built
@@ -121,6 +122,9 @@ namespace Hotkey
         EShortcut Get(const Combo& aCombo, double aNow, bool& aCheckDue) const;
         void      Checking(const Combo& aCombo, double aNow);  // a check was posted
         void      Set(const Combo& aCombo, bool aTaken);        // a check came back
+        // A check was skipped (the combo's keys were held): ask again kShortcutRetrySec after it
+        // was posted, keeping the last answer meanwhile.
+        void      Retry(const Combo& aCombo);
         size_t    Size() const { return m_Entries.size(); }
 
     private:
@@ -130,6 +134,7 @@ namespace Hotkey
             EShortcut State   = EShortcut::Unknown;
             double    Asked   = 0;     // when the last check was posted
             bool      Waiting = false; // a check is posted and hasn't come back
+            bool      Soon    = false; // the last check was skipped: retry after kShortcutRetrySec
         };
         const Entry* Find(uint32_t aPacked) const;
         Entry*       Find(uint32_t aPacked);
