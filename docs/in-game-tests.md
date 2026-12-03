@@ -51,7 +51,7 @@ current build.
 
 | # | Session | Priority | Needs | State |
 |---|---|---|---|---|
-| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`, in Done). A2 passed except dragging by the grab handles (fixed 2026-12-02: re-check that part). A3 to A6 not run yet |
+| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. B3b's last point: a line too long once filled in (I4). | Not run yet |
 | 3 | D. Refusals and recovery | 1 | A3. | Not run yet |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Not run yet |
@@ -118,62 +118,8 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 
 ### A. Loading and the library
 
-**A2. Building the tree.** In the library:
-- **New folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
-  next, so the deepest is 6 folders deep. A 7th folder inside the deepest one is refused with a
-  "levels deep" message: "New folder inside" isn't offered there, so select the deepest folder
-  and click **New folder** in the toolbar. A macro inside the deepest folder is allowed.
-- A second folder or macro called `test` (any case) in the same folder is refused ("There is
-  already a ..."). *Re-check: the error opens in a window and isn't cut off* (N1 looks at that
-  window in detail).
-- Rename (right-click > Rename), Move up / Move down, **Sort contents A-Z**, Expand all / Collapse
-  all: each does what it says.
-- Drag a macro into another folder, and drag a folder into a folder: both move. Dragging a folder
-  into its own sub-folder, or so that it would end up more than 6 deep, is refused. (Dragging by
-  the grab handle: U7.) *Re-check (2026-12-02):* with the `fe94522` build everything in A2
-  passed except dragging by the grab handles at the tree's left: the handle said "Drag to move
-  it", but nothing moved. Only a row's name took the drop, not the handle column or the indent
-  before a deeper row's name, so a drag down the handles was let go over nothing. Every row
-  now takes the drop from the handle column on. Drag a macro by its handle straight down the
-  handle column and let go next to another row: it moves there (U7 checks the rest).
-- Delete a folder with macros in it: with the trash bin on (the default) it goes straight to
-  the **Trash bin** at the bottom of the tree (session O tests the bin). *Re-check the old
-  pop-up:* untick the trash bin in the addon's Nexus options, delete another folder with macros
-  in it: it asks first, its text about what's inside wraps and can be read in full, then it's
-  removed. Tick the trash bin again.
-
-**A3. The test macros.** In `Test`, create these (you'll use them in later sessions):
-
-| Name | Lines |
-|---|---|
-| `Say` | Say: `test 1` |
-| `Two` | Map: `test map`, then Party: `test party` (Say twice if you're not in a party) |
-| `Whisper` | Whisper to **your own character name**: `test whisper` |
-| `Emote` | Current channel: `/wave` |
-| `Long` | Say: 196 characters (paste `1234567890` 20 times and delete 4) |
-| `Accents` | Say: `héllo wörld ñ ü – “quotes” 日本` |
-| `Fill` | Say: `fill` (B3b, F8 and session I change its line) |
-
-**A4. The line editor.** On `Two`:
-- *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
-  shows `/m test map` and `/p test party`. Add a row `/sagen hallo` (German) and a row
-  `/dire salut` (French); back in **Lines** they show as Say lines.
-- The counter is **right of** each message box: `23/199`. On `Long` it shows 199/199 (196 plus
-  `/s `) in bright red. Delete characters: it's yellow from 150 to 179 and grey below 150
-  (question: are yellow and red easy to see in game?). Type one more than 199: the count is red
-  and a red line under the row says "Over 199 characters: this line won't be sent." Put `Long`
-  back to 196 characters.
-- **Add line** stops at 50 lines (try on a scratch macro, then delete it).
-
-**A5. Saving.** Close the game normally (or unload the addon in Nexus > Addons), start it again:
-the whole tree, every line, expanded folders and selection are as you left them.
-`<GW2>\addons\GW2_Chat_Messages\` has `macros.json` and `macros.json.bak`.
-
-**A6. A broken file.** Close the game. Open `macros.json` in Notepad, delete the first `{` and
-save. Start the game: the Nexus log says the file couldn't be read and the macros were restored
-from the backup, and the error window shows the same (What you did: "Started the game"); the
-library shows your macros (maybe missing the very last change); a
-`macros.json.unreadable-<date>` file is in the folder. Nothing is lost.
+Every A check passed (A2 to A6 with the `95b3a16` build): their text is in
+[Done](#done-passed-checks). A2 and A3 made the `Test` folder and macros the other sessions use.
 
 ### B. Sending: does the game take our keys? (most important)
 
@@ -1615,7 +1561,6 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version:   Game language:
-A2 (drag by the handles)  A3  A4 (yellow/red easy to see?):  A5  A6
 B1  B2  B3  B3b  B4 (what arrived):  B5 (any line missing?):
 D2  D3  D4  D5  D6
 F1  F2 (which mouse buttons, where):  F3  F4  F5  F6  F7  F8  F9
@@ -1653,6 +1598,11 @@ Progress table.
 |---|---|---|---|
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
+| A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |
+| A3 | Passed | `95b3a16` | The test macros in `Test`. |
+| A4 | Passed | `95b3a16` | The line editor: raw text, the counter (yellow and red are easy to see), 50 lines at most. |
+| A5 | Passed | `95b3a16` | Saving: the tree, lines, expanded folders and selection after a restart; `macros.json.bak`. |
+| A6 | Passed | `95b3a16` | A broken `macros.json`: restored from the backup, the error shown, the unreadable file kept. |
 | C1 | Passed after a fix | PR #83 (`7a24eb6`) | Failed with the PR #81 build (the message after Tab was lost); fixed in PR #82 with pauses after `/w ` and Tab. Whispers send properly (ping 65-68 ms). |
 | C2 | Answered | PR #81 | The game needs Tab for whispers: a space or a pasted `/w Name message` doesn't move to the message box. |
 | C3 | Passed | PR #83 (`7a24eb6`) | The error window stays in front of the library. |
@@ -1693,6 +1643,59 @@ the button: the prompt names the new Examples folder, not `Mine`. Turn the trash
 options: the prompt says the old folder is deleted for good. Then close the game, delete
 the new `macros.json` and `macros.json.bak`, put `macros.keep.json` and `macros.keep.bak` back
 under their old names, and start again: your own library, no examples added.
+
+**A2. Building the tree.** In the library:
+- **New folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
+  next, so the deepest is 6 folders deep. A 7th folder inside the deepest one is refused with a
+  "levels deep" message: "New folder inside" isn't offered there, so select the deepest folder
+  and click **New folder** in the toolbar. A macro inside the deepest folder is allowed.
+- A second folder or macro called `test` (any case) in the same folder is refused ("There is
+  already a ..."). *Re-check: the error opens in a window and isn't cut off* (N1 looks at that
+  window in detail).
+- Rename (right-click > Rename), Move up / Move down, **Sort contents A-Z**, Expand all / Collapse
+  all: each does what it says.
+- Drag a macro into another folder, and drag a folder into a folder: both move. Dragging a folder
+  into its own sub-folder, or so that it would end up more than 6 deep, is refused. (Dragging by
+  the grab handle: U7.) With the `fe94522` build, dragging by the handles moved nothing (only a
+  row's name took the drop); fixed in PR #140, passed with `95b3a16`.
+- Delete a folder with macros in it: with the trash bin on (the default) it goes straight to
+  the **Trash bin** at the bottom of the tree (session O tests the bin). *Re-check the old
+  pop-up:* untick the trash bin in the addon's Nexus options, delete another folder with macros
+  in it: it asks first, its text about what's inside wraps and can be read in full, then it's
+  removed. Tick the trash bin again.
+
+**A3. The test macros.** In `Test`, create these (you'll use them in later sessions):
+
+| Name | Lines |
+|---|---|
+| `Say` | Say: `test 1` |
+| `Two` | Map: `test map`, then Party: `test party` (Say twice if you're not in a party) |
+| `Whisper` | Whisper to **your own character name**: `test whisper` |
+| `Emote` | Current channel: `/wave` |
+| `Long` | Say: 196 characters (paste `1234567890` 20 times and delete 4) |
+| `Accents` | Say: `héllo wörld ñ ü – “quotes” 日本` |
+| `Fill` | Say: `fill` (B3b, F8 and session I change its line) |
+
+**A4. The line editor.** On `Two`:
+- *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
+  shows `/m test map` and `/p test party`. Add a row `/sagen hallo` (German) and a row
+  `/dire salut` (French); back in **Lines** they show as Say lines.
+- The counter is **right of** each message box: `23/199`. On `Long` it shows 199/199 (196 plus
+  `/s `) in bright red. Delete characters: it's yellow from 150 to 179 and grey below 150
+  (question: are yellow and red easy to see in game?). Type one more than 199: the count is red
+  and a red line under the row says "Over 199 characters: this line won't be sent." Put `Long`
+  back to 196 characters.
+- **Add line** stops at 50 lines (try on a scratch macro, then delete it).
+
+**A5. Saving.** Close the game normally (or unload the addon in Nexus > Addons), start it again:
+the whole tree, every line, expanded folders and selection are as you left them.
+`<GW2>\addons\GW2_Chat_Messages\` has `macros.json` and `macros.json.bak`.
+
+**A6. A broken file.** Close the game. Open `macros.json` in Notepad, delete the first `{` and
+save. Start the game: the Nexus log says the file couldn't be read and the macros were restored
+from the backup, and the error window shows the same (What you did: "Started the game"); the
+library shows your macros (maybe missing the very last change); a
+`macros.json.unreadable-<date>` file is in the folder. Nothing is lost.
 
 **C2. Whisper without Tab (answered 2026-11-25).** Typing `/w YourName test` by hand opens the
 recipient and message boxes after `/w `, but a space after the name stays in the name box, and
