@@ -11,7 +11,7 @@ A Nexus addon that sends pre-written chat messages. It is modelled on the Blish 
 | Tree depth | At most **6 levels of folders** (root → folder 1 → … → folder 6). Macros can sit at the root or in any folder. |
 | Features | Every chat feature from bhm-chat-macros, including raw edit mode and `.txt` import/export. **No voice commands.** |
 | Multi-line | A macro is an ordered list of lines. Each line has its own channel and its own message. One trigger sends the lines in order. |
-| Hotkeys | Each macro can have a hotkey. CTRL, ALT and SHIFT modifiers are allowed, and so are mouse buttons (Mouse 3/4/5 only with a modifier, since 2026-11-21). Built into the addon, set in the macro editor (not Nexus keybinds). While one is being set, a key Windows saw pressed in the game's window that never reached our hook (Nexus, another addon or another program's global shortcut took it: in-game check F1, Ctrl+F1) ends the wait after a second with an error naming it; skipped: keys held since the capture started or since the game was last in front, Windows-key shortcuts, Alt+Tab/Alt+Esc/Ctrl+Esc, mouse buttons with the cursor outside the game's window; a plain Escape cancels (2026-12-03: `Hotkey::MissedKey`, `Hotkeys::PopMissed`; read-only `GetAsyncKeyState`, only during a capture). Another program's Windows global shortcut (`RegisterHotKey`) is taken before any window or `GetAsyncKeyState` sees the key, so that check can't catch it (F1 again, 2026-12-03: Ctrl+F1 was one on the tester's PC). Instead: **Set...** shows a hint after `Hotkey::kHintAfterSec` (4 s) with no key, and a set hotkey is checked by `Hotkeys::WindowsShortcut`: on its own probe thread, `RegisterHotKey` for the combo and, if Windows gives it, `UnregisterHotKey` at once (`ERROR_HOTKEY_ALREADY_REGISTERED` = taken); answers cached per combo (`Hotkey::ShortcutCache`, rechecked after a minute while shown, mouse buttons never checked). A free combo is ours for that instant, so a press then would be lost: the probe is skipped (`Retry`, after `kShortcutRetrySec`) while the combo's key or one of its modifiers is held. Programs that swallow keys with a low-level keyboard hook can't be detected: only the hint covers them. Taken: a red line under the hotkey, "(another program uses the key)" on the section's title, and a *Hotkeys* line in Check my setup. Not behind Advanced options: it only warns. The user's own GW2 keybinds can't be read (Nexus API v6 has no call for them): `docs/todo.md`. |
+| Hotkeys | Each macro can have a hotkey. CTRL, ALT and SHIFT modifiers are allowed, and so are mouse buttons (Mouse 3/4/5 only with a modifier, since 2026-11-21). Built into the addon, set in the macro editor (not Nexus keybinds). While one is being set, a key Windows saw pressed in the game's window that never reached our hook (Nexus, another addon or another program's global shortcut took it: in-game check F1, Ctrl+F1) ends the wait after a second with an error naming it; skipped: keys held since the capture started or since the game was last in front, Windows-key shortcuts, Alt+Tab/Alt+Esc/Ctrl+Esc, mouse buttons with the cursor outside the game's window; a plain Escape cancels (2026-12-03: `Hotkey::MissedKey`, `Hotkeys::PopMissed`; read-only `GetAsyncKeyState`, only during a capture). Another program's Windows global shortcut (`RegisterHotKey`) is taken before any window or `GetAsyncKeyState` sees the key, so that check can't catch it (F1 again, 2026-12-03: Ctrl+F1 was one on the tester's PC). Instead: **Set...** shows a hint after `Hotkey::kHintAfterSec` (4 s) with no key, and a set hotkey is checked by `Hotkeys::WindowsShortcut`: on its own probe thread, `RegisterHotKey` for the combo and, if Windows gives it, `UnregisterHotKey` at once (`ERROR_HOTKEY_ALREADY_REGISTERED` = taken); answers cached per combo (`Hotkey::ShortcutCache`, rechecked after a minute while shown, mouse buttons never checked). A free combo is ours for that instant, so a press then would be lost: the probe is skipped (`Retry`, after `kShortcutRetrySec`) while the combo's key or one of its modifiers is held. Programs that swallow keys with a low-level keyboard hook can't be detected: only the hint covers them. Taken: a red line under the hotkey, "(another program uses the key)" on the section's title, and a *Hotkeys* line in Check my setup. Not behind Advanced options: it only warns. The player's own game keys and Nexus keybinds come from their files since 2026-12-03 (see "Game keys"). |
 | Import/export | Folder structure is carried along. An import **always shows a preview** (folders created, where each macro goes, conflicts) and changes nothing until the user confirms. |
 | Game usability | Top priority: the addon must never break normal game input. See "Input safety". |
 
@@ -1054,9 +1054,18 @@ need, each with a plain-word state and what to do.
      last save failed, OK otherwise;
   6. **hotkeys** (2026-12-03): the library's keyboard hotkeys that fire
      (`KeyboardHotkeyMacros`, the trash bin not counted, at most `Hotkey::kShortcutListMax`
-     distinct ones) checked with `Hotkeys::WindowsShortcut`: a Note listing "Ctrl+F1 (macro)" for
-     each that's another program's Windows shortcut, Later while answers are out (the list is
-     rebuilt when one comes back: `Hotkeys::ShortcutGen`), OK otherwise; not listed without any;
+     distinct ones) checked with `Hotkeys::WindowsShortcut`, and (since "Game keys") every one
+     against the game keys, the Nexus keybinds and the other macros active in the same place
+     (`Facts::HotkeyClashes`). A Note "Hotkeys: N clash(es)" lists each as "Ctrl+F1 (macro): ...",
+     the ones that never fire first (another program's Windows shortcut, a Nexus keybind that
+     keeps the key, a shared hotkey), then the ones that do both (a game key with its source and
+     date, a Nexus keybind that lets the key through). Later while Windows answers are out and
+     there's no clash yet (rebuilt when one comes back: `Hotkeys::ShortcutGen`, or when new key
+     files arrive: `KeyFiles::Gen`), OK otherwise; not listed without any keyboard hotkey;
+  6b. **game keys** (2026-12-03): where they come from ("from your saved bindings (date)", "from
+     Nexus (date)") and a Note when only GW2's defaults are known, when the file is older than
+     30 days (`GameBinds::Stale`), or when a key file can't be used (named, with why), with the
+     steps to save the bindings;
   7. **Advanced options off**: a Note with how many linked macros can't be sent (only listed
      then);
   8. the **map list**: OK with how many maps, a Note when it isn't loaded (with the last error).
@@ -1075,6 +1084,92 @@ need, each with a plain-word state and what to do.
   holds to store the result, never during file work). Gathering the facts on click walks the tree
   twice (broadcast macros, linked macros): only on a click or a Copy. **Saved files:** no change
   (the test file is deleted at once).
+
+## Game keys
+
+*(Built 2026-12-03 from the todo list (1.3, design agreed with the owner the same day);
+`src/GameBinds.*` (the parsers and the table, unit tested in `tests/GameBindsTests.cpp` with
+made-up samples), `src/KeyFiles.*` (the reads on the writer thread), the warnings, pop-ups,
+settings section and Check my setup lines in `Ui.cpp` and `src/SetupCheck.*`. Wiki: Game-Keys.)*
+
+The hotkey warnings used to know only GW2's default keys (`GameKeys`), so a key the player had
+rebound got no warning (or a wrong one), and a key that a Nexus keybind keeps never reached us.
+The game can't be asked (no API, MumbleLink has no binds, Nexus API v6 has `GameBinds_IsBound`
+but no getter), so the keys are read from files:
+- **Sources, newest wins** (`GameBinds::Pick`, by the file's last change; a tie goes to the
+  game's file; a file that can't be used never wins):
+  1. the game's **saved bindings**, the newest `*.xml` in `Documents\Guild Wars 2\InputBinds`
+     (the Known Folder, so a moved Documents folder is followed; at most `kMaxSavedFiles` names
+     looked at), written by Options > Control Options > **Save Bindings**. It lists only the
+     actions changed from the defaults, each slot (primary, secondary) only when changed, names
+     in the game's language: applied by id on top of `GameBinds::Defaults` (`FromSaved`);
+  2. **Nexus' copy**, `<GW2>\addons\Nexus\GameBinds.xml` (`Paths_GetGameDirectory`): every
+     action, Nexus' internal names (`FromFull`);
+  3. **GW2's defaults** (`GameKeys::DefaultUse`, as before) when neither can be used.
+  - **Other addons' keys:** `<GW2>\addons\Nexus\InputBinds.json`, each keybind's `Identifier`,
+    `Code` (a keyboard scan code: `MapVirtualKeyW(..., MAPVK_VSC_TO_VK_EX)`, a code above 0xFF
+    taken as an extended key), Ctrl/Alt/Shift, `Type` (1 = keyboard; others skipped) and
+    `Passthrough`. One that doesn't let the key through keeps it from us: the hotkey never fires.
+  - **Never read:** `%AppData%\Guild Wars 2\Local.dat` (binary, undocumented, changes with
+    patches, open while the game runs, holds account data) and the game's memory.
+- **The XML format:** `<action name=".." id="N" device="Keyboard|Mouse|None" button="N"
+  mod="N" device2=".." button2=".." mod2=".."/>`. `mod` is Shift 1, Ctrl 2, Alt 4 (checked
+  against the defaults: Shift+T Alert target is 84 mod 1, Ctrl+Shift+H 72 mod 3, Alt+Shift+1 49
+  mod 5). `button` is the game's own key code: letters and digits are ASCII, F1-F12 32-43, and a
+  table of the others each checked against a real GameBinds.xml (`KeyToVk`). An unknown code is
+  left out, never guessed; mouse buttons aren't mapped until checked (`MouseToVk`).
+- **Names:** ours (TX, translated) by action id where `Defaults` has one, else the file's: the
+  game's name from the saved bindings, Nexus' internal name made readable from its copy
+  (`((UiFoo))` -> "Ui Foo", the mounts named). Spectator-mode actions (ids 102-113, 121-127) and
+  keys a hotkey can't be (`Hotkey::Fires`) are left out.
+- **Untrusted input** (`docs/security-review.md`): each file at most `kMaxFileBytes` (1 MB, the
+  size checked before reading), at most `kMaxActions` / `kMaxAddonBinds` entries, names cut at
+  `kMaxNameBytes` with control characters dropped. The XML is read by our own attribute-only
+  parser: only `<action>` elements inside `<InputBindings>`, comments and `<?...?>` skipped, any
+  other `<!` (DOCTYPE, ENTITY, CDATA) refuses the file, only the five named entities decoded,
+  numbers at most 6 digits. The JSON is depth-checked (`kMaxJsonDepth`) before nlohmann parses it
+  without exceptions.
+- **Read only (owner):** opened with `std::ifstream` for reading, never written, moved, renamed,
+  deleted or copied; nothing from them is saved or sent.
+- **When they're read** (on the writer thread, `Storage::Post` keyed "game_keys"): at load, on
+  **Read them again** and **Done, read them now**, on **Check now**, and when **Set...** is
+  clicked or a hotkey is on screen and the last read started over `KeyFiles::kMaxAgeSec` (60 s)
+  ago. A file whose time and size didn't change isn't read again, and a new table (with
+  `KeyFiles::Gen`) only comes when something changed. A request made while a read runs makes it
+  read once more (a just-saved file is never missed). The Documents folder is looked up once at
+  load, never per frame. The render thread only swaps a
+  `shared_ptr` to the finished table (a mutex never held during file work) and reads it.
+- **Every warning names its source and date:** `Ctrl+F1 is "Profession skill 1" in your game
+  keys (from Nexus, 2026-02-24)`; with only the defaults, the old "In GW2's default keys..." text.
+  Dates are local, `YYYY-MM-DD`.
+- **Setting a hotkey (owner): a warning the player must acknowledge, never a refusal.** When the
+  captured combo is a game key or a Nexus keybind (`OtherUses`), the pop-up "This key is already
+  used" lists what uses it, with **Use it anyway** (saves it) and **Pick another key** (starts the
+  capture again). Nothing is saved before **Use it anyway**. Another program's Windows shortcut
+  can't be in it: such a key never reaches **Set...** (the hint covers it), and neither does a
+  Nexus keybind that keeps the key: that one ends in the missed-key error, which now names the
+  keybind. The editor's line stays under the hotkey afterwards (yellow; red when it never
+  fires), and the section title says "(it's a game key)", "(a Nexus keybind keeps the key)" or
+  "(it's a Nexus keybind too)".
+- **The first Set... (owner):** a pop-up "Your game keys" with the steps to save the bindings,
+  **Done, read them now** and **Not now**; shown once (`settings.json` `"game_keys_asked"`,
+  additive), then that capture starts (if the macro is still on screen). Not in the welcome
+  (owner).
+- **Settings > General > Game keys** (after Check my setup): the source and date (or "Only GW2's
+  default keys are known"), a yellow line when over 30 days old, how many Nexus keybinds were
+  read, each file that can't be used and why, **How to save them...** (the same steps pop-up),
+  **Read them again** and **Open the folder** (the InputBinds folder once a file is in it, else
+  `Documents\Guild Wars 2`: the folder is never created).
+- **Advanced options (owner, 2026-12-03): no.** It only makes the hotkey warnings right for
+  everyone; the same with the box off and on.
+- **Render-thread budget:** per frame, only while a hotkey is on screen: one `shared_ptr` copy
+  under a mutex, a look at the time for `Refresh`, and a linear search of about 200 game keys and
+  the Nexus keybinds for that one combo. Check my setup's clash list groups the hotkeys once per
+  build (no tree walk per macro). **Saved files:** `"game_keys_asked"` in `settings.json`
+  (additive).
+- **Later:** ask RaidCore for a Nexus API call that returns a game bind's key; check the
+  remaining key codes (number pad, Insert/Delete/Home/End, punctuation) and the mouse buttons
+  against a saved file, and add them to `KeyToVk`/`MouseToVk`.
 
 ## Channel names after macros
 
@@ -1439,8 +1534,8 @@ Rules this addon follows:
     \"Profession skill 1\"...") and that the user's own keys may differ. Exact matches only
     (Ctrl+1 isn't Weapon skill 1). Plain Tab, Enter, Space and Backspace aren't listed: they're
     refused anyway. It replaces the plain-letters warning for those keys; other plain letters and
-    numbers still get it. Not done: reading the user's real binds (Nexus API v6 has no getter;
-    the game's saved XML profiles can be out of date).
+    numbers still get it. Since 2026-12-03 it's only the fallback: the player's own keys come
+    from their files when they can be read (see "Game keys").
   - Keyboard keys plus Mouse 3, 4 and 5, with Ctrl, Alt and Shift. Refused: left/right mouse,
     Escape, modifier keys alone, and plain Tab, Enter, Space and Backspace.
   - **Mouse 3/4/5 need Ctrl, Alt or Shift** (decided 2026-11-21, from the todo list): plain mouse

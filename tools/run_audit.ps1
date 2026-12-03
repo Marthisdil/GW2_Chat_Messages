@@ -31,6 +31,7 @@ $dirs = @("src") + $(if ($Tests) { @("tests") } else { @() })
 if ($Changed) {
     $names = & git -C $root diff --name-only "$Base...HEAD" -- $dirs
     $names += & git -C $root diff --name-only -- $dirs   # uncommitted edits too
+    $names += & git -C $root ls-files --others --exclude-standard -- $dirs   # and new files not added yet
     $files = $names | Where-Object { $_ -match '\.cpp$' } | Sort-Object -Unique |
              ForEach-Object { Join-Path $root $_ } | Where-Object { Test-Path $_ }
     # A changed header: audit the .cpp next to it.

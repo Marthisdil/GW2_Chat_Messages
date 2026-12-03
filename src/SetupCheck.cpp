@@ -114,22 +114,66 @@ namespace SetupCheck
         else
             items.push_back({EState::Ok, TR("Your library: saved"), {}});
 
-        // Hotkeys that another program holds as a Windows shortcut never reach the game.
-        if (!f.HotkeysTaken.empty())
+        // Every macro hotkey against every other key (docs/design.md, "Game keys"): another
+        // program's Windows shortcut, a Nexus keybind, a game key, another macro. The ones that
+        // never fire first.
         {
-            std::string list;
-            for (const std::string& t : f.HotkeysTaken) list += (list.empty() ? "" : ", ") + t;
-            items.push_back({EState::Warn, Fmt(TR("Hotkeys: %zu used by another program"), f.HotkeysTaken.size()),
-                             Fmt(TR("Another program uses these keys as Windows shortcuts, so they never reach the "
-                                    "game and these hotkeys do nothing: %s. Change that program's shortcut (an "
-                                    "overlay, a voice chat, your keyboard's or graphics card's software), or give the "
-                                    "macro another hotkey."),
-                                 list.c_str())});
+            std::vector<std::string> never, both;
+            for (const std::string& t : f.HotkeysTaken)
+                never.push_back(Fmt(TR("%s: another program's Windows shortcut"), t.c_str()));
+            for (const Facts::Clash& c : f.HotkeyClashes) (c.Never ? never : both).push_back(c.Text);
+            const size_t n = never.size() + both.size();
+            if (n > 0)
+            {
+                std::string list;
+                for (const auto* group : {&never, &both})
+                    for (const std::string& t : *group) list += (list.empty() ? "" : "; ") + t;
+                items.push_back({EState::Warn, Fmt(TR("Hotkeys: %zu clash(es)"), n),
+                                 Fmt(TR("%s. A key that another program or a Nexus keybind keeps never reaches the "
+                                        "addon, and a hotkey shared by macros active in the same place sends "
+                                        "nothing. A game key, or a Nexus keybind that lets the key through, does "
+                                        "both. Give the macro another hotkey, or change the other key."),
+                                     list.c_str())});
+            }
+            else if (f.HotkeysUnknown > 0)
+                items.push_back({EState::Later, TR("Hotkeys: checking..."), {}});
+            else if (f.HotkeysChecked > 0)
+                items.push_back({EState::Ok, TR("Hotkeys: no clashes"), {}});
         }
-        else if (f.HotkeysUnknown > 0)
-            items.push_back({EState::Later, TR("Hotkeys: checking..."), {}});
-        else if (f.HotkeysChecked > 0)
-            items.push_back({EState::Ok, TR("Hotkeys: none used by another program"), {}});
+
+        // Where the game keys in those warnings come from.
+        if (f.GameKeysListed)
+        {
+            std::string problems;
+            for (const std::string& p : f.GameKeysProblems) problems += (problems.empty() ? "" : " ") + p;
+            const char* steps = TR("To update them, save your bindings in the game: Options > Control Options > "
+                                   "Save Bindings, then Read them again in the settings (General tab, Game keys).");
+            std::string detail;
+            EState state = EState::Ok;
+            std::string title;
+            if (f.GameKeysFrom == 0)
+            {
+                state  = EState::Warn;
+                title  = TR("Game keys: only GW2's defaults known");
+                detail = Fmt(TR("Hotkey warnings use GW2's default keys, which may not be yours. %s"), steps);
+            }
+            else
+            {
+                title = Fmt(f.GameKeysFrom == 2 ? TR("Game keys: from your saved bindings (%s)") : TR("Game keys: from Nexus (%s)"),
+                            f.GameKeysDate.c_str());
+                if (f.GameKeysOld)
+                {
+                    state  = EState::Warn;
+                    detail = Fmt(TR("Over 30 days old: if you've changed keys since, the warnings may be wrong. %s"), steps);
+                }
+            }
+            if (!problems.empty())
+            {
+                state  = EState::Warn;
+                detail = detail.empty() ? problems : detail + " " + problems;
+            }
+            items.push_back({state, title, detail});
+        }
 
         // Linked macros while Advanced options is off.
         if (f.LinkedBlocked > 0)

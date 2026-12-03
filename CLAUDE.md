@@ -206,7 +206,18 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   reached the hook), and `ShortcutArgs`/`ShortcutCache` (another program's Windows shortcut). `ToString` is the stored (English) form; `Display` is what the user
   sees, translated. No Nexus or ImGui dependency. Tested by `tests/HotkeyTests.cpp`.
 - `src/GameKeys.*`: GW2's default keybinds (from the GW2 wiki), so the hotkey editor can warn
-  about a shared key. No Nexus or ImGui dependency. Tested by `tests/GameKeysTests.cpp`.
+  about a shared key (the fallback when no key file can be read). No Nexus or ImGui dependency.
+  Tested by `tests/GameKeysTests.cpp`.
+- `src/GameBinds.*`: the player's own keys from their files (`docs/design.md`, "Game keys"): our
+  attribute-only parser for the game's saved bindings and Nexus' `GameBinds.xml` (`ParseXml`),
+  Nexus' `InputBinds.json` (`ParseAddonBinds`), the game's key codes (`KeyToVk`: only codes
+  checked against a real file, never guessed), the defaults by action id (`Defaults`, for the
+  saved file's changes), newest wins (`Pick`), `FindGame`/`FindAddon`, `Stale`. Untrusted input
+  (`docs/security-review.md`). No Nexus, ImGui or windows.h dependency. Tested by
+  `tests/GameBindsTests.cpp` with made-up samples (never a player's real file).
+  `src/KeyFiles.*`: reads the three files on the writer thread (read only: never written, moved
+  or copied; unchanged files not read again) and hands the table to the render thread
+  (`Current`, `Gen`, `Refresh`). Never read `Local.dat` or the game's memory.
 - `src/Search.*`: the library's search box: what matches (names, line text, whisper recipients,
   hotkeys, notes; case and accents ignored) and which tree nodes show, plus the "only active here" filter (`Where`), also used by the
   quick menu search. No Nexus or ImGui dependency.
@@ -404,7 +415,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 57).
+  the order to take them; the `#` is a fixed id (next: 62).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured

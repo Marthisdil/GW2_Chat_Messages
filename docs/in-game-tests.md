@@ -54,7 +54,7 @@ current build.
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
-| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed twice (Ctrl+F1 is another program's Windows shortcut on the tester's PC); re-test with Ctrl+Shift+F1. F10 new (2026-12-03). |
+| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed twice (Ctrl+F1 is another program's Windows shortcut on the tester's PC); re-test with Ctrl+Shift+F1. F10 new (2026-12-03). F11 to F15 new (2026-12-03, game keys): the game's Control Options and Nexus' Keybinds (changes put back at the end). F15: F13's `Two`. |
 | 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
 | 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
 | 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
@@ -164,10 +164,71 @@ program as a shortcut...". Escape cancels. Press Enter in the script's window, a
 `Two` (it's recorded). Start the script again and keep `Two` selected: within a minute the
 **Hotkey and favourite** header says "(another program uses the key)" and a red line under the
 hotkey says another program uses Ctrl+F11. In the settings, **Check my setup** > **Check now**:
-"Hotkeys: 1 used by another program" with "Ctrl+F11 (Two)" (it may say "Hotkeys: checking..." for
-a moment). Press Enter in the script, wait a minute (or reselect `Two` after a minute): the
-warnings go, and **Check now** says "Hotkeys: none used by another program". Then clear `Two`'s
+"Hotkeys: 1 clash(es)" with "Ctrl+F11 (Two): another program's Windows shortcut" (it may say
+"Hotkeys: checking..." for a moment). Press Enter in the script, wait a minute (or reselect `Two` after a minute): the
+warnings go, and **Check now** says "Hotkeys: no clashes". Then clear `Two`'s
 hotkey. With Advanced options on and off, the same.
+
+The game-keys checks (F11 to F15, new 2026-12-03) need the game's **Options > Control Options**
+and Nexus' **Options > Keybinds**. Note anything you change there and put it back at the end.
+`docs/wiki/Game-Keys.md` explains the files.
+
+**F11. The steps pop-up on the first Set...** *(new, 2026-12-03)* The first time you click
+**Set...** with this build, a pop-up "Your game keys" lists the three steps (Options (F11) >
+Control Options, **Save Bindings**, then **Done, read them now**), with **Done, read them now** and
+**Not now**. Click **Not now**: it closes and the editor waits for a key; press Escape. Click
+**Set...** again: no pop-up this time, it waits for a key at once (Escape). `settings.json` has
+`"game_keys_asked": true`; after a game restart it still doesn't show. In the settings (**General**
+tab, **Game keys**), **How to save them...** shows the same pop-up; **Done, read them now** closes
+it. Did any key you pressed while it was open reach the game?
+
+**F12. The Game keys section.** *(new, 2026-12-03)* In the settings' **General** tab, under
+**Check my setup**, **Game keys** says where the keys come from: "From Nexus' copy of your game
+keys (date)", "From your saved bindings (name.xml, date)" or "Only GW2's default keys are known...".
+Note which, and the "Nexus keybinds: N read." count. Hover the (?): it names the three files. Then
+in the game: **Options > Control Options > Save Bindings**, name it `Test keys`. Click **Read them
+again**: within a second it says "From your saved bindings (Test keys.xml, today's date)". **Open
+the folder** opens `Documents\Guild Wars 2\InputBinds` with `Test keys.xml` in it. The addon never
+changed that file (its date stays the time you saved it). If the section showed a yellow "Over 30
+days old" line before you saved, it's gone now.
+
+**F13. A game key: the clash pop-up.** *(new, 2026-12-03)* In the game's Control Options, give an
+action you rarely use the **secondary** key Ctrl+Shift+F3 (note which action), **Save Bindings**
+(over `Test keys`), and **Read them again** in the settings. On `Two`, **Set...** and press
+Ctrl+Shift+F3: nothing is saved yet; a pop-up "This key is already used" says "You pressed
+Ctrl+Shift+F3 for "Two"..." and, in yellow, `Ctrl+Shift+F3 is "<the action>" in your game keys (from
+your saved bindings, date), so pressing it does both`. Click **Pick another key**: the editor waits
+for a key again; press Escape: `Two` still has no hotkey. **Set...**, Ctrl+Shift+F3 again, **Use it
+anyway**: saved. The editor shows the same yellow line under the hotkey, and the folded **Hotkey and
+favourite** header says "(it's a game key)". Press Ctrl+Shift+F3 in the game: `Two` is sent and the
+game action happens too. Also: **Set...** on a macro and press plain `F` (Interact): the pop-up names
+"Interact" (or what F is for you); **Pick another key**, Escape. Then in the game remove the
+Ctrl+Shift+F3 binding again, **Save Bindings**, **Read them again**: the yellow line goes. Keep
+`Two` on Ctrl+Shift+F3 for F15.
+
+**F14. Nexus keybinds.** *(new, 2026-12-03)* In Nexus' **Options > Keybinds**, give any addon's
+keybind (note which, and its old key) Ctrl+Shift+F4. Within a minute (or **Read them again**):
+- on `Say`, **Set...** and press Ctrl+Shift+F4: the key doesn't reach the addon, and about a second
+  later the error window says `Ctrl+Shift+F4 is the Nexus keybind "<its name>", which keeps the
+  key...` (not the general "never reached this addon" text);
+- with that keybind on the key, a macro that already has Ctrl+Shift+F4 (set it before you give it
+  to Nexus) shows a red line under the hotkey, "is the Nexus keybind ... so this hotkey never fires",
+  and the header says "(a Nexus keybind keeps the key)"; pressing it doesn't send the macro.
+Put the Nexus keybind back as it was, then clear the macro's hotkey.
+
+**F15. Check my setup: clashes and game keys.** *(new, 2026-12-03)* With `Two` on Ctrl+Shift+F3
+(F13) and the Ctrl+Shift+F3 game binding back for a moment (save and **Read them again**), give
+`Emote` the same hotkey as `Say` (both active everywhere), then **Check my setup > Check now**:
+- "Hotkeys: N clash(es)" lists "Ctrl+F1 (Say): also on Emote (Ctrl+Shift+F1 if F1 uses it), active in the same place" (and the
+  same for `Emote`) before `Ctrl+Shift+F3 (Two): game key "<the action>" (from your saved bindings,
+  date)`;
+- "Game keys: from your saved bindings (date)" is OK (green).
+Remove the game binding again, **Save Bindings**, **Read them again**, clear `Emote`'s and `Two`'s
+hotkeys, **Check now**: "Hotkeys: no clashes" (or only F10's line if its script runs). To see the
+Note: rename `Test keys.xml` to `.txt` for a moment (and if Nexus' `GameBinds.xml` exists, skip
+this part), **Read them again**: the section says where it now comes from, and Check my setup's
+Game keys line follows it ("only GW2's defaults known" is a **Note** with the steps). Rename it
+back. With Advanced options on and off, F11 to F15 look the same.
 
 ### E. Commander (skip if you can't tag up)
 
@@ -390,8 +451,9 @@ favourite: no hotkey** (or `Ctrl+F1`, `Ctrl+F1, favourite`), **Note: none**:
 - each opens and closes with a click; select another macro: the same sections are open; close
   the game and start it again: still the same (`settings.json` has `"editor_sections"`);
 - give `Emote` the same hotkey as `Say` and fold **Hotkey and favourite**: its header still says
-  "(the hotkey is shared)" in yellow; clear it again; give a macro plain `F` (a game key): the
-  folded header says "(it may be a game key)"; give it Ctrl+F1 again;
+  "(the hotkey is shared)" in yellow; clear it again; give a macro plain `F` (a game key): a pop-up
+  says what F does in the game, **Use it anyway**; the folded header says "(it's a game key)" ("(it
+  may be a game key)" when only GW2's default keys are known); give it Ctrl+F1 again;
 - give a macro the map list of another game mode so it can't be active anywhere (e.g. PvP only in
   a WvW-only folder): the folded **Where it's active** header says "(can't be active anywhere)";
   a macro that's only inactive on this map says "(not here)";
@@ -1437,7 +1499,7 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-F1 (which program has Ctrl+F1?):  F10
+F1 (which program has Ctrl+F1?):  F10  F11 (did a key reach the game?):  F12 (where from, before saving?):  F13  F14 (which Nexus keybind?):  F15
 E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
 L1  L2  L3

@@ -20,6 +20,7 @@ void RunSearchTests();
 void RunLocalizationTests();
 void RunPathTextTests();
 void RunGameKeysTests();
+void RunGameBindsTests();
 void RunMapCatalogTests();
 void RunCooldownTests();
 void RunExamplesTests();
@@ -55,6 +56,7 @@ int main()
     RunLocalizationTests();
     RunPathTextTests();
     RunGameKeysTests();
+    RunGameBindsTests();
     RunMapCatalogTests();
     RunCooldownTests();
     RunExamplesTests();

@@ -62,7 +62,14 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    `Format` or unknown fields never loosen a check: every text still goes through the same
    rules, and fields other than `Identifier`, `DisplayName`, `AddonVersion`, `Format` and
    `Texts` are never read.
-6. **Our own files** (`macros.json`, `settings.json`, `.bak`, `backups\*.json`): may be hand-edited
+6. **Key files** (`src/GameBinds.*`, `src/KeyFiles.*`, since 2026-12-03): the game's saved
+   bindings (`Documents\Guild Wars 2\InputBinds\*.xml`), Nexus' `GameBinds.xml` and
+   `InputBinds.json` in `<GW2>\addons\Nexus\`, which anyone can edit. Only read (never written,
+   moved or copied), and nothing from them is sent or saved. Check the size cap (checked before
+   reading), the entry and name caps in `GameBinds.h`, our attribute-only XML parser (no
+   DOCTYPE/ENTITY, only the five named entities, values without `<`, numbers at most 6 digits),
+   the JSON depth check before nlohmann, and that names reach ImGui only as `%s` arguments.
+7. **Our own files** (`macros.json`, `settings.json`, `.bak`, `backups\*.json`): may be hand-edited
    or damaged; an unreadable file is renamed aside, never overwritten. Backups are read (capped at
    32 MB) only under names `Backups::ParseFileName` accepts, and a restore checks the whole file
    before the library changes.

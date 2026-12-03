@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 58).
+  next one (the last given is 61).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -82,7 +82,7 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 
 ### 3. The macro editor
 
-One macro selected, with 3-4 lines (a say line, a whisper, a squad line with **Broadcast**), a placeholder, a filter and a hotkey. **Advanced options** off.
+One macro selected, with 3-4 lines (a say line, a whisper, a squad line with **Broadcast**), a placeholder, a filter and a hotkey. **Advanced options** off. For `key-steps.png`, remove `"game_keys_asked"` from `settings.json` first (game closed); for `key-clash.png` and `hotkey-game-key.png`, saved bindings (Options > Control Options > **Save Bindings**) read by the addon.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
@@ -95,7 +95,9 @@ One macro selected, with 3-4 lines (a say line, a whisper, a squad line with **B
 | 11 | `filters.png` | **Where it's active** opened: game modes ticked, two or three maps listed by name, and the "Active here" line. | Filters | Needed |
 | 25 | `filter-map-search.png` | **Where it's active** opened with `lion` typed in **Find a map by name or id**: the list of matches ("Lion's Arch - Kryta (50)", one marked "(been there)"), and the **Maps you've been to** dropdown next to it. | Filters | Needed |
 | 10 | `hotkey-set.png` | The open **Hotkey and favourite** section of a macro: its **Hotkey:** row with a hotkey set (e.g. Ctrl+F1) and its **Change...** / **Clear** buttons, ideally with the "Also set on: ... Where both are active, this hotkey sends nothing." warning (two macros active in the same place with the same hotkey). | Sending macros | Needed |
-| 26 | `hotkey-game-key.png` | The open **Hotkey and favourite** section of a macro: its **Hotkey:** row set to a GW2 default key (e.g. F1 or Ctrl+T), with the yellow note "In GW2's default keys, F1 is "Profession skill 1"..." under it. | Sending macros | Needed |
+| 59 | `key-steps.png` | The "Your game keys" pop-up from the first **Set...**: the line about reading the game keys (never changing them), the three steps (Options (F11) > Control Options, **Save Bindings**, **Done, read them now**), the grey line under them and the **Done, read them now** / **Not now** buttons. | Game keys | Needed |
+| 60 | `key-clash.png` | The "This key is already used" pop-up after pressing a key that's a game key for **Set...** (e.g. F1 or Ctrl+T): "You pressed ... for "<macro>"...", the yellow line `... is "<action>" in your game keys (from your saved bindings, date), so pressing it does both.`, the grey line about it being only a warning, and **Use it anyway** / **Pick another key**. | Game keys | Needed |
+| 26 | `hotkey-game-key.png` | The open **Hotkey and favourite** section of a macro (header ending "(it's a game key)"): its **Hotkey:** row set to one of your game keys (e.g. F1 or Ctrl+T), with the yellow note `F1 is "Profession skill 1" in your game keys (from your saved bindings, date)...` under it (2026-12-03: it used to say "In GW2's default keys"). | Sending macros | Needed |
 | 42 | `editor-note.png` | A macro selected in the library, its **Note** section open (under **Where it's active** and **Hotkey and favourite**) with the grey "What it's for..." line and a two-line note in the box (e.g. "Before each boss" / "Needs commander tag"). | Editing macros | Needed |
 
 ### 4. The macro editor with Advanced options on
@@ -145,7 +147,7 @@ Something to export, and the import setup of in-game check J10. `import-window.p
 
 ### 8. The options page in Nexus
 
-The addon's page in **Nexus > Options** (and our own Settings window, for `settings-window.png`, with a few macros in the library), and Nexus' own Game Keybinds. `options-advanced.png` needs a linked macro and a cooldown (from group 4) with the box off; `options-map-list.png` needs the box ticked; `options-restore.png` needs a few backups. `setup-check.png` is taken in game (not at character select), with your keys set as usual.
+The addon's page in **Nexus > Options** (and our own Settings window, for `settings-window.png`, with a few macros in the library), and Nexus' own Game Keybinds. `options-advanced.png` needs a linked macro and a cooldown (from group 4) with the box off; `options-map-list.png` needs the box ticked; `options-restore.png` needs a few backups. `setup-check.png` is taken in game (not at character select), with your keys set as usual. `game-keys-settings.png` needs saved bindings (Options > Control Options > **Save Bindings**).
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
@@ -158,6 +160,7 @@ The addon's page in **Nexus > Options** (and our own Settings window, for `setti
 | 27 | `options-map-list.png` | With **Advanced options** ticked (options page, General tab): the addon's page in Nexus > Options, **Library** tab, its *Map list* section (with the *Trash bin*, *Example macros* and *Quick menu* sections above it): "Map list: 1,5xx maps, from ..." and the **Refresh map list** button. | Filters | Needed |
 | 49 | `settings-window.png` | With **Advanced options** off: the library window with the mouse over the gear at the end of its toolbar (its tooltip showing), and the **Chat Messages settings** window open beside it on the **General** tab, showing the five tabs and the titled sections. | The macro library | Needed |
 | 56 | `setup-check.png` | With **Advanced options** off, in game: the **Chat Messages settings** window, **General** tab, scrolled to *Check my setup* after **Check now**: the grey line, the button, "Checked at ...", and the list with its coloured words (all OK is fine; a yellow Note on the map list or Squad Broadcast key shows the colours better). | Safety and troubleshooting | Needed |
+| 61 | `game-keys-settings.png` | With **Advanced options** off: the **Chat Messages settings** window, **General** tab, its *Game keys* section (under *Check my setup*): "From your saved bindings (<name>.xml, date).", the (?) with its tooltip showing (the three files), "Nexus keybinds: N read." and the **How to save them...** / **Read them again** / **Open the folder** buttons. | Game keys | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
 
 ### 9. Another language

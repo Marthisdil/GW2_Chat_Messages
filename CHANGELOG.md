@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Your own game keys in the hotkey warnings:** the addon now reads your game keys from your
+  saved bindings (Options > Control Options > **Save Bindings**) or Nexus' copy of them, whichever
+  is newer, and the keybinds of Nexus and its addons, instead of knowing only GW2's defaults. It
+  only reads these files and never changes them. When the key you press for a hotkey is a game key
+  or a Nexus keybind, a pop-up says what uses it, and the hotkey is only saved after **Use it
+  anyway**. Every warning says where the keys came from and how old they are. The first **Set...**
+  shows how to save your bindings, the settings' **General** tab has a new **Game keys** section,
+  and **Check my setup** now lists every hotkey clash (game keys, Nexus keybinds, other programs'
+  shortcuts, other macros) and where the game keys come from. See the new wiki page *Game keys*.
 - **A hotkey that never arrives:** if a key you press while setting a hotkey never reaches the
   addon (because Nexus, another addon or another program's shortcut already uses it), the editor
   no longer waits forever: after a second the error window says which key it was and where to look.

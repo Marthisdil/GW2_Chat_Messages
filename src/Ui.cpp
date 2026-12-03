@@ -40,9 +40,10 @@
 #include "ErrorReport.h"
 #include "Examples.h"
 #include "Exchange.h"
-#include "GameKeys.h"
+#include "GameBinds.h"
 #include "Globals.h"
 #include "Hotkeys.h"
+#include "KeyFiles.h"
 #include "LinkSync.h"
 #include "MapNames.h"
 #include "MacroTree.h"
@@ -79,6 +80,8 @@ namespace
     constexpr char kPurgePopup[]   = TX("Delete permanently?###chatmsg_purge");
     constexpr char kExamplesReplacePopup[] = TX("Replace the examples?###chatmsg_examples_replace");
     constexpr char kExamplesAgainPopup[]   = TX("Add the examples again?###chatmsg_examples_again");
+    constexpr char kKeyClashPopup[]        = TX("This key is already used###chatmsg_key_clash");
+    constexpr char kKeyStepsPopup[]        = TX("Your game keys###chatmsg_key_steps");
     constexpr char kWelcomeWindow[]        = TX("Welcome to Chat Messages###chatmsg_welcome");
     constexpr const char* kTrashSetting    = "trash_bin";
     // settings.json "examples_added": the starter library was added (or a library already
@@ -1028,6 +1031,108 @@ namespace
         s_CaptureFor = 0;
     }
 
+    void StartCaptureFor(uint64_t aId)
+    {
+        s_CaptureFor       = aId;
+        s_CaptureStartedAt = ImGui::GetTime();
+        Hotkeys::StartCapture();
+    }
+
+    // --- Game keys (docs/design.md, "Game keys") ----------------------------------------------
+    // The player's game and Nexus keys come from their files (KeyFiles reads them on the writer
+    // thread, read only); these say what else a hotkey's key does.
+
+    // settings.json "game_keys_asked": the steps pop-up was shown on a first Set... (once).
+    constexpr const char* kKeysAskedSetting = "game_keys_asked";
+    bool s_KeysAsked = false;
+
+    // A file's date, local time ("2026-02-24").
+    std::string KeysDate(int64_t aUnix)
+    {
+        const std::time_t t = static_cast<std::time_t>(aUnix);
+        std::tm local{};
+        char buf[16] = "";
+        if (aUnix > 0 && localtime_s(&local, &t) == 0) std::strftime(buf, sizeof(buf), "%Y-%m-%d", &local);
+        return buf;
+    }
+
+    // Where the game keys come from, inside a sentence: "your saved bindings, 2026-12-03".
+    std::string KeysSource(const GameBinds::Table& aTable)
+    {
+        switch (aTable.Source)
+        {
+        case GameBinds::ESource::Saved: return Fmt(T("your saved bindings, %s"), KeysDate(aTable.SourceTime).c_str());
+        case GameBinds::ESource::Nexus: return Fmt(T("Nexus, %s"), KeysDate(aTable.SourceTime).c_str());
+        default:                        return T("GW2's defaults");
+        }
+    }
+
+    // What a game key's action is called, in the active language when it's one of ours.
+    std::string ActionName(const std::string& aName, bool aTranslated)
+    {
+        return aTranslated ? Localization::LookupText(aName) : aName;
+    }
+
+    // Every game action on a key, named ("Dodge", "Mount ability 1"), or empty: not a game key.
+    std::string GameActions(const GameBinds::Table& aTable, const Hotkey::Combo& aCombo)
+    {
+        std::string out;
+        for (const GameBinds::Use& u : GameBinds::FindGames(aTable, aCombo))
+            out += (out.empty() ? "\"" : ", \"") + ActionName(u.Name, u.Translated) + "\"";
+        return out;
+    }
+
+    // What else uses a key: the editor's lines under the hotkey, and the pop-up before a new
+    // hotkey is saved. Nexus keybinds first (one that keeps the key means the hotkey never fires).
+    struct KeyUse
+    {
+        std::string Text;
+        bool        Never = false; // the hotkey never fires
+        bool        Game  = false; // a game key
+    };
+    std::vector<KeyUse> OtherUses(const GameBinds::Table& aTable, const Hotkey::Combo& aCombo)
+    {
+        std::vector<KeyUse> out;
+        if (aCombo.Empty()) return out;
+        const std::string keys = Hotkey::Display(aCombo);
+        if (const GameBinds::AddonBind* a = GameBinds::FindAddon(aTable, aCombo))
+        {
+            if (a->Passthrough)
+                out.push_back({Fmt(T("%s is also the Nexus keybind \"%s\", which lets the key through, so pressing it "
+                                     "does both."), keys.c_str(), a->Identifier.c_str())});
+            else
+                out.push_back({Fmt(T("%s is the Nexus keybind \"%s\", which keeps the key, so this hotkey never fires. "
+                                     "Change it in Nexus > Options > Keybinds, or pick another key."),
+                                   keys.c_str(), a->Identifier.c_str()),
+                               true});
+        }
+        const std::string what = GameActions(aTable, aCombo); // quoted: "Dodge", "Mount ability 1"
+        if (!what.empty())
+        {
+            if (aTable.Source == GameBinds::ESource::Defaults)
+                out.push_back({Fmt(T("In GW2's default keys, %s is %s. If it's still a game key for you, pressing it "
+                                     "does both. Your own keys may differ."), keys.c_str(), what.c_str()),
+                               false, true});
+            else
+                out.push_back({Fmt(T("%s is %s in your game keys (from %s), so pressing it does both."), keys.c_str(),
+                                   what.c_str(), KeysSource(aTable).c_str()),
+                               false, true});
+        }
+        return out;
+    }
+
+    // A new hotkey that's already used waits here for "Use it anyway" (kKeyClashPopup).
+    struct PendingKey
+    {
+        uint64_t             Id = 0;
+        Hotkey::Combo        Combo;
+        std::vector<KeyUse>  Uses;
+    };
+    PendingKey s_PendingKey;
+    bool       s_PendingKeyOpen = false; // open the pop-up (at the library window's ID level)
+    uint64_t   s_StepsFor       = 0;     // the macro whose first Set... opened the steps pop-up
+    bool       s_StepsOpen      = false; // open the steps pop-up in the library window
+
     // Looks up the current map's name in the background whenever the map changes, so {map} and
     // the filter editor rarely have to wait for it.
     uint32_t s_LastMapId = 0;
@@ -1057,10 +1162,21 @@ namespace
             {
                 const std::string why = Hotkey::Refusal(combo);
                 if (!why.empty()) ShowError(Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m->Name.c_str(), Hotkey::Display(combo).c_str()), why);
-                else
+                else if (combo != m->Hotkey)
                 {
-                    m->Hotkey = combo;
-                    MarkDirty();
+                    // A game key or a Nexus keybind: a warning the player confirms, never a refusal
+                    // (the files can be out of date). Saved only after "Use it anyway".
+                    std::vector<KeyUse> uses = OtherUses(*KeyFiles::Current(), combo);
+                    if (uses.empty())
+                    {
+                        m->Hotkey = combo;
+                        MarkDirty();
+                    }
+                    else
+                    {
+                        s_PendingKey     = {m->Id, combo, std::move(uses)};
+                        s_PendingKeyOpen = true;
+                    }
                 }
             }
         }
@@ -1073,10 +1189,16 @@ namespace
             if (combo.Key != Hotkey::kVkEscape || combo.HasModifier())
             {
                 const std::string keys = Hotkey::Display(combo);
-                ShowError(Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m ? m->Name.c_str() : "", keys.c_str()),
-                          Fmt(T("%s never reached this addon: Nexus, another addon or another program's shortcut (an "
-                                "overlay, a voice chat, your graphics card's software) probably uses it. Check their "
-                                "keybinds, or pick another key."), keys.c_str()));
+                const std::string action = Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m ? m->Name.c_str() : "", keys.c_str());
+                const GameBinds::AddonBind* nexus = GameBinds::FindAddon(*KeyFiles::Current(), combo);
+                if (nexus && !nexus->Passthrough)
+                    ShowError(action, Fmt(T("%s is the Nexus keybind \"%s\", which keeps the key, so it never reached this "
+                                            "addon. Change it in Nexus > Options > Keybinds, or pick another key."),
+                                          keys.c_str(), nexus->Identifier.c_str()));
+                else
+                    ShowError(action, Fmt(T("%s never reached this addon: Nexus, another addon or another program's shortcut (an "
+                                            "overlay, a voice chat, your graphics card's software) probably uses it. Check their "
+                                            "keybinds, or pick another key."), keys.c_str()));
             }
         }
 
@@ -1148,9 +1270,15 @@ namespace
         row.Next(UiFont::ButtonWidth(setLabel));
         if (ImGui::SmallButton(setLabel))
         {
-            s_CaptureFor       = aMacro.Id;
-            s_CaptureStartedAt = ImGui::GetTime();
-            Hotkeys::StartCapture();
+            KeyFiles::Refresh(ImGui::GetTime(), KeyFiles::kMaxAgeSec); // the warnings use the newest keys
+            if (s_KeysAsked) StartCaptureFor(aMacro.Id);
+            else
+            {
+                // The first time: how to save the game keys, so the warnings can be right. The
+                // capture starts when it's closed.
+                s_StepsFor  = aMacro.Id;
+                s_StepsOpen = true;
+            }
         }
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Then press the key you want, with Ctrl, Alt or Shift if you like.\n"
@@ -1201,14 +1329,15 @@ namespace
                 ImGui::TextColored(kWarnColor, T("Also set on: %s. Where both are active, this hotkey sends nothing."),
                                    names.c_str());
             }
-            // GW2's default keys (GameKeys): the user's own binds may differ, so it's a hint.
-            if (const char* use = GameKeys::DefaultUse(aMacro.Hotkey))
+            // A Nexus keybind or a game key on it (the player's files, else GW2's defaults).
+            KeyFiles::Refresh(now, KeyFiles::kMaxAgeSec);
+            bool gameKey = false;
+            for (const KeyUse& u : OtherUses(*KeyFiles::Current(), aMacro.Hotkey))
             {
-                ImGui::TextColored(kWarnColor, T("In GW2's default keys, %s is \"%s\". If it's still a game key for "
-                                               "you, pressing it does both. Your own keys may differ."),
-                                   keys.c_str(), Localization::Lookup(use));
+                ImGui::TextColored(u.Never ? kErrorColor : kWarnColor, "%s", u.Text.c_str());
+                gameKey = gameKey || u.Game;
             }
-            else if (!aMacro.Hotkey.HasModifier() && aMacro.Hotkey.Key < 0x60 && aMacro.Hotkey.Key > Hotkey::kVkXButton2)
+            if (!gameKey && !aMacro.Hotkey.HasModifier() && aMacro.Hotkey.Key < 0x60 && aMacro.Hotkey.Key > Hotkey::kVkXButton2)
             {
                 ImGui::TextColored(kWarnColor, T("Plain letters, numbers and keys like Space are usually game keys. "
                                                "Adding Ctrl, Alt or Shift is safer."));
@@ -2690,6 +2819,94 @@ namespace
         ImGui::EndPopup();
     }
 
+    // A new hotkey that's a game key or a Nexus keybind: saved only after "Use it anyway".
+    void DrawKeyClashPopup()
+    {
+        if (s_PendingKeyOpen)
+        {
+            s_PendingKeyOpen = false;
+            ImGui::OpenPopup(kKeyClashPopup);
+        }
+        ImGui::SetNextWindowSize(ImVec2(Px(460.0f), 0.0f), ImGuiCond_Always);
+        if (!ImGui::BeginPopupModal(T(kKeyClashPopup), nullptr, ImGuiWindowFlags_NoResize)) return;
+        Node* m = s_Tree.Find(s_PendingKey.Id);
+        if (!m || !m->IsMacro())
+        {
+            s_PendingKey = {};
+            ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextWrapped(T("You pressed %s for \"%s\", but something else uses that key:"),
+                           Hotkey::Display(s_PendingKey.Combo).c_str(), m->Name.c_str());
+        for (const KeyUse& u : s_PendingKey.Uses) ImGui::TextColored(u.Never ? kErrorColor : kWarnColor, "%s", u.Text.c_str());
+        ImGui::TextDisabled(T("This is only a warning: your key files may be out of date, and you may know better. The "
+                            "hotkey is saved only if you choose Use it anyway."));
+        UiFont::Row row;
+        if (ImGui::Button(T("Use it anyway")))
+        {
+            m->Hotkey = s_PendingKey.Combo;
+            MarkDirty();
+            s_PendingKey = {};
+            ImGui::CloseCurrentPopup();
+        }
+        row.Next(UiFont::ButtonWidth(T("Pick another key")));
+        if (ImGui::Button(T("Pick another key")))
+        {
+            const uint64_t id = s_PendingKey.Id;
+            s_PendingKey = {};
+            ImGui::CloseCurrentPopup();
+            StartCaptureFor(id);
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+    }
+
+    // How to save the game keys (the first Set..., and the settings' "How to save them...").
+    // aOpen: open it now. Closing it after a first Set... starts that capture.
+    void DrawKeyStepsPopup(bool& aOpen)
+    {
+        if (aOpen)
+        {
+            aOpen = false;
+            ImGui::OpenPopup(kKeyStepsPopup);
+        }
+        ImGui::SetNextWindowSize(ImVec2(Px(460.0f), 0.0f), ImGuiCond_Always);
+        if (!ImGui::BeginPopupModal(T(kKeyStepsPopup), nullptr, ImGuiWindowFlags_NoResize)) return;
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextWrapped(T("To warn you about keys the game already uses, the addon reads your game keys from their "
+                           "files (it never changes them). To give it your current keys:"));
+        ImGui::TextWrapped(T("1. In the game, open Options (F11) > Control Options."));
+        ImGui::TextWrapped(T("2. At the bottom, click Save Bindings and save them under any name."));
+        ImGui::TextWrapped(T("3. Come back here and click Done, read them now."));
+        ImGui::TextDisabled(T("Do it again after you change your keys. Until then the addon uses Nexus' copy of your "
+                            "game keys, or GW2's defaults. Settings > General > Game keys shows which."));
+        bool close = false;
+        UiFont::Row row;
+        if (ImGui::Button(T("Done, read them now")))
+        {
+            KeyFiles::Refresh(ImGui::GetTime(), 0.0);
+            close = true;
+        }
+        row.Next(UiFont::ButtonWidth(T("Not now")));
+        if (ImGui::Button(T("Not now"))) close = true;
+        if (close)
+        {
+            ImGui::CloseCurrentPopup();
+            if (!s_KeysAsked)
+            {
+                s_KeysAsked = true;
+                if (!Storage::SaveSetting(kKeysAskedSetting, true)) LogF(LOGL_WARNING, "The game keys setting couldn't be saved.");
+            }
+            // A first Set...: its capture starts now, if that macro is still the one on screen.
+            if (s_StepsFor && s_StepsFor == s_SelectedId && s_ShowMainWindow) StartCaptureFor(s_StepsFor);
+            s_StepsFor = 0;
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+    }
+
     void DrawDeletePopup()
     {
         ImGui::SetNextWindowSize(ImVec2(Px(380.0f), 0.0f), ImGuiCond_Always);
@@ -3550,11 +3767,18 @@ namespace
         if (Hotkey::NeedsModifier(aMacro.Hotkey)) return T("(the hotkey doesn't work)");
         if (Hotkeys::WindowsShortcut(aMacro.Hotkey, ImGui::GetTime()) == Hotkey::EShortcut::Taken)
             return T("(another program uses the key)");
+        const auto keys = KeyFiles::Current();
+        const GameBinds::AddonBind* nexus = GameBinds::FindAddon(*keys, aMacro.Hotkey);
+        if (nexus && !nexus->Passthrough) return T("(a Nexus keybind keeps the key)");
         for (const Node* n : s_Tree.MacrosWithHotkey(aMacro.Hotkey))
             if (n != &aMacro && FiltersOverlap(aMacro, *n)) return T("(the hotkey is shared)");
-        // The same hints as DrawHotkeyRow: a GW2 default key, or a plain letter or number.
-        if (GameKeys::DefaultUse(aMacro.Hotkey) ||
-            (!aMacro.Hotkey.HasModifier() && aMacro.Hotkey.Key < 0x60 && aMacro.Hotkey.Key > Hotkey::kVkXButton2))
+        // The same hints as DrawHotkeyRow: a game key, a Nexus keybind, or a plain letter or number.
+        std::string name;
+        bool translated = false;
+        if (GameBinds::FindGame(*keys, aMacro.Hotkey, name, translated))
+            return keys->Source == GameBinds::ESource::Defaults ? T("(it may be a game key)") : T("(it's a game key)");
+        if (nexus) return T("(it's a Nexus keybind too)");
+        if (!aMacro.Hotkey.HasModifier() && aMacro.Hotkey.Key < 0x60 && aMacro.Hotkey.Key > Hotkey::kVkXButton2)
             return T("(it may be a game key)");
         return nullptr;
     }
@@ -5300,6 +5524,8 @@ namespace
         HandleExamplesRequest();
         DrawExamplesReplacePopup();
         DrawExamplesAgainPopup();
+        DrawKeyClashPopup();
+        DrawKeyStepsPopup(s_StepsOpen);
 
         ImGui::PopTextWrapPos();
         ImGui::End();
@@ -5953,6 +6179,41 @@ namespace
                 }
             }
         }
+        // Every macro hotkey against the game keys, Nexus' keybinds and the other macros active in
+        // the same place (only while a check is drawn: once, or again when an answer comes back).
+        {
+            const auto keys = KeyFiles::Current();
+            f.GameKeysListed = true;
+            f.GameKeysFrom   = keys->Source == GameBinds::ESource::Saved ? 2 : keys->Source == GameBinds::ESource::Nexus ? 1 : 0;
+            f.GameKeysDate   = KeysDate(keys->SourceTime);
+            f.GameKeysOld    = keys->Source != GameBinds::ESource::Defaults &&
+                               GameBinds::Stale(*keys, static_cast<int64_t>(std::time(nullptr)));
+            for (const GameBinds::Table::Problem& p : keys->Problems)
+                f.GameKeysProblems.push_back(Fmt(T("%s can't be used: %s"), p.File.c_str(), Localization::Lookup(p.Error)));
+            const std::string source = KeysSource(*keys);
+            const std::vector<const Node*> withKeys = SetupCheck::KeyboardHotkeyMacros(s_Tree);
+            std::unordered_map<uint32_t, std::vector<const Node*>> byKey; // one walk, not one per macro
+            for (const Node* m : withKeys) byKey[m->Hotkey.Pack()].push_back(m);
+            for (const Node* m : withKeys)
+            {
+                const std::string who = Hotkey::Display(m->Hotkey) + " (" + m->Name + ")";
+                if (const GameBinds::AddonBind* a = GameBinds::FindAddon(*keys, m->Hotkey))
+                {
+                    if (a->Passthrough)
+                        f.HotkeyClashes.push_back({Fmt(T("%s: Nexus keybind \"%s\" (it lets the key through)"), who.c_str(), a->Identifier.c_str()), false});
+                    else
+                        f.HotkeyClashes.push_back({Fmt(T("%s: Nexus keybind \"%s\", which keeps the key"), who.c_str(), a->Identifier.c_str()), true});
+                }
+                const std::string what = GameActions(*keys, m->Hotkey);
+                if (!what.empty())
+                    f.HotkeyClashes.push_back({Fmt(T("%s: game key %s (from %s)"), who.c_str(), what.c_str(), source.c_str()), false});
+                std::string shared;
+                for (const Node* n : byKey[m->Hotkey.Pack()])
+                    if (n != m && FiltersOverlap(*m, *n)) shared += (shared.empty() ? "" : ", ") + n->Name;
+                if (!shared.empty())
+                    f.HotkeyClashes.push_back({Fmt(T("%s: also on %s, active in the same place"), who.c_str(), shared.c_str()), true});
+            }
+        }
         const MapNames::State maps = MapNames::GetState();
         f.MapsListed      = maps.Listed;
         f.MapListError    = maps.LastError;
@@ -5962,12 +6223,14 @@ namespace
     // The list from the facts as they are now. While a hotkey's Windows shortcut check is still
     // out, PollSetupCheck builds it again when an answer comes back.
     uint32_t s_SetupShortcutGen    = 0;
+    uint32_t s_SetupKeysGen        = 0; // KeyFiles::Gen the list was built with
     bool     s_SetupHotkeysPending = false;
     double   s_SetupBuiltAt        = 0; // a skipped check (keys held) is asked again later: rebuild then too
 
     void BuildSetupItems()
     {
         s_SetupShortcutGen = Hotkeys::ShortcutGen(); // before the facts: an answer in between rebuilds
+        s_SetupKeysGen     = KeyFiles::Gen();
         s_SetupBuiltAt     = ImGui::GetTime();
         const SetupCheck::Facts f = GatherSetupFacts();
         s_SetupHotkeysPending = f.HotkeysUnknown > 0;
@@ -5977,6 +6240,7 @@ namespace
     void RunSetupCheck()
     {
         s_SetupFolderSeq = Storage::CheckFolderLater();
+        KeyFiles::Refresh(ImGui::GetTime(), 0.0); // the list is built again when they're back
         BuildSetupItems();
         s_SetupWhen      = NowText();
         LogF(LOGL_INFO, "Check my setup: %s", SetupCheck::StateWord(SetupCheck::Worst(s_SetupItems)));
@@ -5998,8 +6262,10 @@ namespace
     // Once a frame: the folder's test write came back. The list is rebuilt with it.
     void PollSetupCheck()
     {
-        if (!s_SetupItems.empty() && s_SetupHotkeysPending &&
-            (Hotkeys::ShortcutGen() != s_SetupShortcutGen || ImGui::GetTime() - s_SetupBuiltAt >= 1.0))
+        // A Windows shortcut answer came back, or new key files arrived: the list again.
+        const bool shortcutsBack = s_SetupHotkeysPending &&
+            (Hotkeys::ShortcutGen() != s_SetupShortcutGen || ImGui::GetTime() - s_SetupBuiltAt >= 1.0);
+        if (!s_SetupItems.empty() && (shortcutsBack || KeyFiles::Gen() != s_SetupKeysGen))
             BuildSetupItems();
         if (s_SetupFolderSeq == 0) return;
         const Storage::FolderCheck r = Storage::LastFolderCheck();
@@ -7080,6 +7346,52 @@ namespace
 namespace
 {
     // The General tab's "Check my setup": a button and the last check's list.
+    // Settings > General > Game keys: where the hotkey warnings' game keys come from.
+    void DrawGameKeysOptions()
+    {
+        const auto t = KeyFiles::Current();
+        ImGui::PushTextWrapPos(0.0f);
+        switch (t->Source)
+        {
+        case GameBinds::ESource::Saved:
+            ImGui::TextWrapped(T("From your saved bindings (%s, %s)."), t->SavedName.c_str(), KeysDate(t->SourceTime).c_str());
+            break;
+        case GameBinds::ESource::Nexus:
+            ImGui::TextWrapped(T("From Nexus' copy of your game keys (%s)."), KeysDate(t->SourceTime).c_str());
+            break;
+        default:
+            ImGui::TextWrapped(T("Only GW2's default keys are known: no saved bindings and no copy in Nexus were found."));
+            break;
+        }
+        HelpMarker(T("The hotkey editor warns when a hotkey is also a game key or a Nexus keybind. It reads the game "
+                     "keys from the newer of your saved bindings (Documents\\Guild Wars 2\\InputBinds) and Nexus' "
+                     "copy (<GW2>\\addons\\Nexus\\GameBinds.xml), and the keybinds of Nexus and its addons from "
+                     "<GW2>\\addons\\Nexus\\InputBinds.json. These files are only read, never changed."));
+        if (t->Source != GameBinds::ESource::Defaults && GameBinds::Stale(*t, static_cast<int64_t>(std::time(nullptr))))
+            ImGui::TextColored(kWarnColor, T("Over 30 days old: save your bindings again if you've changed keys since."));
+        if (t->AddonsRead) ImGui::TextDisabled(T("Nexus keybinds: %zu read."), t->Addons.size());
+        for (const GameBinds::Table::Problem& p : t->Problems)
+            ImGui::TextColored(kWarnColor, T("%s can't be used: %s"), p.File.c_str(), Localization::Lookup(p.Error));
+        static bool s_StepsFromSettings = false;
+        UiFont::Row row;
+        if (ImGui::Button(T("How to save them..."))) s_StepsFromSettings = true;
+        row.Next(UiFont::ButtonWidth(T("Read them again")));
+        if (ImGui::Button(T("Read them again"))) KeyFiles::Refresh(ImGui::GetTime(), 0.0);
+        row.Next(UiFont::ButtonWidth(T("Open the folder")));
+        // The saved bindings' folder once there's a file in it, else the game's Documents folder
+        // (the InputBinds folder only exists after a first Save Bindings).
+        const std::filesystem::path folder = t->SavedDirFound ? KeyFiles::SavedFolder() : KeyFiles::SavedFolder().parent_path();
+        if (ImGui::Button(T("Open the folder"))) Storage::OpenFolder(folder);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", PathText::Utf8(folder).c_str());
+        if (KeyFiles::Reading())
+        {
+            ImGui::SameLine();
+            ImGui::TextDisabled(T("Reading..."));
+        }
+        ImGui::PopTextWrapPos();
+        DrawKeyStepsPopup(s_StepsFromSettings);
+    }
+
     void DrawSetupCheck(bool aScrollHere)
     {
         if (aScrollHere) ImGui::SetScrollHereY(0.0f);
@@ -7145,6 +7457,9 @@ namespace
             SettingsHeading(T("Check my setup"));
             DrawSetupCheck(setupHere);
             if (setupHere) s_SetupTabRequest = false; // scrolled there: done
+
+            SettingsHeading(T("Game keys"));
+            DrawGameKeysOptions();
 
             // Last on the first tab: it changes what the other tabs show.
             SettingsHeading(T("Advanced options"));
@@ -7303,6 +7618,8 @@ void Ui::Init()
         s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
+        const auto asked = settings.find(kKeysAskedSetting);
+        s_KeysAsked = asked != settings.end() && asked->is_boolean() && asked->get<bool>();
         const auto sections = settings.find(EditorLayout::kSetting);
         s_Sections = sections != settings.end() ? EditorLayout::FromJson(*sections) : EditorLayout::Sections{};
     }
