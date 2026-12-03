@@ -72,6 +72,7 @@
     "Sent %s from the library (Send now)": "",
     "This macro is linked to a text file, which is an advanced option, and advanced options are off. Turn on \"Advanced options\" on the addon's options page to send it.": "",
     "Set a hotkey for \"%s\" and pressed %s": "",
+    "%s never reached this addon: Nexus or another addon probably uses it. Check the keybinds in Nexus' options (and in your other addons), or pick another key.": "",
     "%s is linked to a text file, an advanced option that's off, so its hotkey does nothing.": "",
     "%s is set on %zu macros, so nothing was sent. Give each macro its own hotkey.": "",
     "Pressed the hotkey %s": "",

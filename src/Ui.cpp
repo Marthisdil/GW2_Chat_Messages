@@ -1063,6 +1063,16 @@ namespace
                 }
             }
         }
+        // A key Windows saw but our hook never got: something ahead of us took it (in-game check F1).
+        if (s_CaptureFor && Hotkeys::PopMissed(ImGui::GetTime(), combo))
+        {
+            const Node* m = s_Tree.Find(s_CaptureFor);
+            s_CaptureFor = 0;
+            const std::string keys = Hotkey::Display(combo);
+            ShowError(Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m ? m->Name.c_str() : "", keys.c_str()),
+                      Fmt(T("%s never reached this addon: Nexus or another addon probably uses it. Check the keybinds in "
+                            "Nexus' options (and in your other addons), or pick another key."), keys.c_str()));
+        }
 
         while (Hotkeys::PopPress(combo))
         {

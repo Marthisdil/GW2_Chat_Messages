@@ -202,7 +202,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   (`kSettingsFormat`). Don't name functions `LoadLibrary` etc.: `windows.h` macros clash.
 - `src/Hotkey.*`: the hotkey combo (key + Ctrl/Alt/Shift), its text form for `macros.json`, and
   which keys are refused (`Refusal`; plain Mouse 3/4/5 are kept on load but never fire:
-  `KeepOnLoad`, `Fires`). `ToString` is the stored (English) form; `Display` is what the user
+  `KeepOnLoad`, `Fires`), and `MissedKey` (a key pressed while setting a hotkey that never
+  reached the hook). `ToString` is the stored (English) form; `Display` is what the user
   sees, translated. No Nexus or ImGui dependency. Tested by `tests/HotkeyTests.cpp`.
 - `src/GameKeys.*`: GW2's default keybinds (from the GW2 wiki), so the hotkey editor can warn
   about a shared key. No Nexus or ImGui dependency. Tested by `tests/GameKeysTests.cpp`.
@@ -212,6 +213,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   Tested by `tests/SearchTests.cpp`.
 - `src/Hotkeys.*`: the WndProc hook that reads presses and captures a new hotkey. It only queues
   presses; the render thread (`Ui.cpp`) matches them to macros and starts the sender.
+  `PopMissed` (render thread, only during a capture) reads key states with `GetAsyncKeyState`
+  to spot a key that Nexus or another addon kept from the hook.
 - `src/Examples.*`: the starter library (the Examples folder added on the first run and by
   "Add the example macros"); its names and lines are `TR` texts. Its top folder has the reserved
   id `MacroTree::kReservedExamplesId`, which nothing else may ever get: never hand it out

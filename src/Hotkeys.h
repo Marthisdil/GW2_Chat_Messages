@@ -27,4 +27,8 @@ namespace Hotkeys
     bool IsCapturing();
     // Render thread: true once the capture ended; aCancelled says if Escape cancelled it.
     bool PopCapture(Hotkey::Combo& aOut, bool& aCancelled);
+    // Render thread, every frame: true when a key was pressed in the game's window during the
+    // capture but never reached the hook (Nexus or another addon took it). The capture ends and
+    // aOut is that key. Only reads key states (GetAsyncKeyState): never presses anything.
+    bool PopMissed(double aNow, Hotkey::Combo& aOut);
 }

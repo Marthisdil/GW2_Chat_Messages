@@ -66,6 +66,7 @@
     "Sent %s from the library (Send now)": "%s enviada desde la biblioteca (Enviar ahora)",
     "This macro is linked to a text file, which is an advanced option, and advanced options are off. Turn on \"Advanced options\" on the addon's options page to send it.": "Esta macro está vinculada a un archivo de texto, que es una opción avanzada, y las opciones avanzadas están desactivadas. Activa \"Opciones avanzadas\" en la página de opciones del addon para enviarla.",
     "Set a hotkey for \"%s\" and pressed %s": "Atajo asignado a \"%s\" y pulsado %s",
+    "%s never reached this addon: Nexus or another addon probably uses it. Check the keybinds in Nexus' options (and in your other addons), or pick another key.": "%s nunca llegó a este addon: probablemente Nexus u otro addon la usa. Revisa las teclas en las opciones de Nexus (y en tus otros addons) o elige otra tecla.",
     "%s is linked to a text file, an advanced option that's off, so its hotkey does nothing.": "%s está vinculada a un archivo de texto, una opción avanzada desactivada, así que su atajo no hace nada.",
     "%s is set on %zu macros, so nothing was sent. Give each macro its own hotkey.": "%s está asignado a %zu macros, así que no se envió nada. Da a cada macro su propio atajo.",
     "Pressed the hotkey %s": "Pulsaste el atajo %s",

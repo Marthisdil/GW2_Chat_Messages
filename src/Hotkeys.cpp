@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include <atomic>
+#include <bitset>
 #include <deque>
 #include <mutex>
 
@@ -26,7 +27,20 @@ namespace
     std::atomic<int>      s_CaptureState{0};
     std::atomic<uint32_t> s_Captured{0};
 
+    // Render thread only: keys already down when the capture started, and the missed-key check.
+    std::bitset<256>  s_DownAtStart;
+    Hotkey::MissedKey s_Missed;
+
     bool Down(int aVk) { return (GetKeyState(aVk) & 0x8000) != 0; } // state as of this message
+    bool DownNow(int aVk) { return (GetAsyncKeyState(aVk) & 0x8000) != 0; }
+
+    // Keys pressed in another program never count (GetAsyncKeyState sees every window).
+    bool GameInFront()
+    {
+        DWORD pid = 0;
+        const HWND fg = GetForegroundWindow();
+        return fg && GetWindowThreadProcessId(fg, &pid) && pid == GetCurrentProcessId();
+    }
 
     uint16_t KeyOf(UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
@@ -116,7 +130,12 @@ bool Hotkeys::PopPress(Hotkey::Combo& aOut)
     return true;
 }
 
-void Hotkeys::StartCapture() { s_CaptureState = 1; }
+void Hotkeys::StartCapture()
+{
+    for (int vk = 1; vk < 256; vk++) s_DownAtStart[vk] = DownNow(vk);
+    s_Missed.Reset();
+    s_CaptureState = 1;
+}
 void Hotkeys::CancelCapture() { s_CaptureState = 0; }
 bool Hotkeys::IsCapturing() { return s_CaptureState.load() == 1; }
 
@@ -127,5 +146,38 @@ bool Hotkeys::PopCapture(Hotkey::Combo& aOut, bool& aCancelled)
     if (!s_CaptureState.compare_exchange_strong(state, 0)) return false;
     aCancelled = state == 3;
     aOut = Hotkey::Combo::Unpack(s_Captured.load());
+    return true;
+}
+
+bool Hotkeys::PopMissed(double aNow, Hotkey::Combo& aOut)
+{
+    if (s_CaptureState.load() != 1 || !GameInFront())
+    {
+        s_Missed.Reset();
+        return false;
+    }
+    Hotkey::Combo down;
+    for (int vk = 1; vk < 256; vk++)
+    {
+        if (Hotkey::MissedIgnores(static_cast<uint16_t>(vk))) continue;
+        if (!DownNow(vk))
+        {
+            s_DownAtStart[vk] = false; // released: pressing it again counts
+            continue;
+        }
+        if (s_DownAtStart[vk] || !down.Empty()) continue;
+        down.Key = static_cast<uint16_t>(vk);
+    }
+    if (!down.Empty())
+    {
+        down.Ctrl  = DownNow(VK_CONTROL);
+        down.Alt   = DownNow(VK_MENU);
+        down.Shift = DownNow(VK_SHIFT);
+    }
+    const Hotkey::Combo missed = s_Missed.Update(down, aNow);
+    if (missed.Empty()) return false;
+    int waiting = 1;
+    if (!s_CaptureState.compare_exchange_strong(waiting, 0)) return false; // the hook got a key after all
+    aOut = missed;
     return true;
 }

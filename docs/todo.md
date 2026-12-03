@@ -31,6 +31,24 @@ whether the game takes the addon's keys and text, matters most: everything else 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
 
+### Read the user's GW2 keybinds for the hotkey warnings (added 2026-12-03, owner: brainstorm)
+
+The hotkey editor only knows GW2's *default* keys (`src/GameKeys.*`), so a key the player has
+rebound in the game gets no warning, or a wrong one. In-game check F1 showed it (Ctrl+F1 never
+reached the addon; that part is now caught by the "never reached this addon" error). Brainstorm
+ways to read the player's own keybinds and warn with them when a hotkey is set:
+- Nexus API v6 has `GameBinds_IsBound` but no call that returns a bind's key. Ask RaidCore
+  whether a getter is planned, or whether Nexus keeps the game binds it knows somewhere readable.
+- GW2 writes a keybind file only when the player exports one (Options > Control Options > Save
+  bindings: an XML in `Documents\Guild Wars 2\InputBinds\`). Reading it would need the player to
+  export (and re-export after changes), and it's an untrusted input (size caps,
+  `docs/security-review.md`). The live binds are in `Local.dat`, which is not documented.
+- Read the files on the writer thread only, never per frame (`docs/performance.md`).
+- What the warning says, how stale data is shown, and whether to offer "Import my GW2 keybinds"
+  as a button.
+
+**Advanced option:** decide while brainstorming. Probably not: it only adds warnings.
+
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
 **Reminder (owner):** once every session in `docs/in-game-tests.md` has been run and passed,

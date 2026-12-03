@@ -64,4 +64,26 @@ namespace Hotkey
 
     // Whether a press of aCombo may send a macro (Refusal allows it).
     bool Fires(const Combo& aCombo);
+
+    // While a new hotkey is being set, a key that Windows says was pressed in the game's window
+    // but that never reached our WndProc hook: Nexus or another addon took it first (in-game
+    // check F1: Ctrl+F1 never arrived). Hotkeys::PopMissed feeds it every frame of the capture.
+    constexpr double kMissedAfterSec = 1.0; // the hook normally gets a key within a frame
+    // Keys never reported: left/right mouse (clicking Set... and Cancel), Print Screen (Windows
+    // sends no key-down message for it).
+    bool MissedIgnores(uint16_t aKey);
+    class MissedKey
+    {
+    public:
+        // aDown: a key Windows says is down that wasn't down when the capture started, with the
+        // modifiers held (empty when there's none). Returns the key once it was first seen
+        // kMissedAfterSec ago, held or not; empty otherwise. Only reports a key once.
+        Combo Update(const Combo& aDown, double aNow);
+        void  Reset();
+
+    private:
+        Combo  m_Seen;
+        double m_Since    = 0;
+        bool   m_Reported = false;
+    };
 }

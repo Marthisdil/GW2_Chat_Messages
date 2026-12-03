@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **A hotkey that never arrives:** if a key you press while setting a hotkey never reaches the
+  addon (because Nexus or another addon already uses it), the editor no longer waits forever: after
+  a second the error window says which key it was and where to look.
 - **More in a copied error:** **Copy to clipboard** in the error window now also gives the Nexus
   version (read from Nexus' own file), your system (the Windows version, or Wine or Proton and
   the Linux or macOS version under it) and Nexus' and the addon's language, so a bug report
