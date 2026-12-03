@@ -52,6 +52,7 @@ nothing is checked until you do, and it never presses a key.
 | Game data (MumbleLink) | The game shares where you are | **Later** on a loading screen or at character select: check again in game. **Problem** if it's missing or not updating: restart the game, and check that no other program uses MumbleLink. |
 | Addon folder | A test file could be written and deleted | **Problem:** your macros and settings can't be saved. Check that the folder isn't read-only and the drive has space. |
 | Your library | It's saved | **Note** when it's read-only (saved by a newer version of the addon), **Problem** when the last save failed (see the Nexus log). |
+| Hotkeys | None of your hotkeys is another program's Windows shortcut (only listed when you have keyboard hotkeys) | **Note:** the hotkeys listed (with their macros) never reach the game. Change the other program's shortcut, or give the macro another hotkey. **Later** for a moment while they're checked. |
 | Advanced options | (only listed when off and it matters) | **Note:** macros linked to a text file can't be sent while it's off. See [Advanced options](Advanced-Options). |
 | Map list | It's loaded from the GW2 API | **Note:** map names show as numbers until it loads. |
 

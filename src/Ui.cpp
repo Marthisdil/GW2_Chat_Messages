@@ -1019,7 +1019,8 @@ namespace
     // --- Hotkeys ------------------------------------------------------------------------------
     // Presses are read on the window thread (Hotkeys.cpp) and handled here, on the render thread.
 
-    uint64_t s_CaptureFor = 0; // macro getting a new hotkey (0 = none)
+    uint64_t s_CaptureFor = 0;       // macro getting a new hotkey (0 = none)
+    double   s_CaptureStartedAt = 0; // when Set... was clicked (ImGui time), for the hint
 
     void CancelCapture()
     {
@@ -1128,6 +1129,12 @@ namespace
             ImGui::TextColored(kWarnColor, T("Press a key or mouse button (Escape cancels)..."));
             row.Next(UiFont::ButtonWidth(T("Cancel")));
             if (ImGui::SmallButton(T("Cancel"))) CancelCapture();
+            // A Windows shortcut of another program never reaches the game, and nothing can
+            // tell which key was pressed (in-game check F1): a hint after a while.
+            if (ImGui::GetTime() - s_CaptureStartedAt >= Hotkey::kHintAfterSec)
+                ImGui::TextColored(kWarnColor, T("Pressed a key and nothing happens? Another program may use it as a "
+                                               "Windows shortcut (an overlay, a voice chat, your keyboard's or graphics "
+                                               "card's software), so it never reaches the game. Try another key."));
             return;
         }
 
@@ -1140,7 +1147,8 @@ namespace
         row.Next(UiFont::ButtonWidth(setLabel));
         if (ImGui::SmallButton(setLabel))
         {
-            s_CaptureFor = aMacro.Id;
+            s_CaptureFor       = aMacro.Id;
+            s_CaptureStartedAt = ImGui::GetTime();
             Hotkeys::StartCapture();
         }
         if (ImGui::IsItemHovered())
@@ -1176,6 +1184,15 @@ namespace
                 shared.Names.clear();
                 for (const Node* n : s_Tree.MacrosWithHotkey(aMacro.Hotkey))
                     if (n != &aMacro && FiltersOverlap(aMacro, *n)) shared.Names += (shared.Names.empty() ? "" : ", ") + n->Name;
+            }
+            // Another program's Windows shortcut: the key never reaches the game (in-game check F1).
+            if (Hotkeys::WindowsShortcut(aMacro.Hotkey, now) == Hotkey::EShortcut::Taken)
+            {
+                ImGui::TextColored(kErrorColor, T("Another program uses %s as a Windows shortcut, so the key never "
+                                                "reaches the game and this hotkey does nothing. Change that program's "
+                                                "shortcut (an overlay, a voice chat, your keyboard's or graphics card's "
+                                                "software), or pick another key."),
+                                   keys.c_str());
             }
             const std::string& names = shared.Names;
             if (!names.empty())
@@ -3530,6 +3547,8 @@ namespace
     {
         if (aMacro.Hotkey.Empty()) return nullptr;
         if (Hotkey::NeedsModifier(aMacro.Hotkey)) return T("(the hotkey doesn't work)");
+        if (Hotkeys::WindowsShortcut(aMacro.Hotkey, ImGui::GetTime()) == Hotkey::EShortcut::Taken)
+            return T("(another program uses the key)");
         for (const Node* n : s_Tree.MacrosWithHotkey(aMacro.Hotkey))
             if (n != &aMacro && FiltersOverlap(aMacro, *n)) return T("(the hotkey is shared)");
         // The same hints as DrawHotkeyRow: a GW2 default key, or a plain letter or number.
@@ -5911,16 +5930,51 @@ namespace
         f.LibraryFromNewer = s_Tree.FromNewerVersion();
         f.LastSaveFailed  = s_SaveFailed;
         if (!s_AdvancedOn) f.LinkedBlocked = Advanced::Count(s_Tree).Linked;
+        // Hotkeys held as another program's Windows shortcut (checked on the probe thread: Unknown
+        // until the answer is back; PollSetupCheck rebuilds the list then).
+        {
+            const double now = ImGui::GetTime();
+            std::vector<uint32_t> combos; // distinct ones, at most Hotkey::kShortcutListMax
+            for (const Node* m : SetupCheck::KeyboardHotkeyMacros(s_Tree))
+            {
+                const uint32_t packed = m->Hotkey.Pack();
+                if (std::find(combos.begin(), combos.end(), packed) == combos.end())
+                {
+                    if (combos.size() >= Hotkey::kShortcutListMax) continue;
+                    combos.push_back(packed);
+                }
+                f.HotkeysChecked++;
+                switch (Hotkeys::WindowsShortcut(m->Hotkey, now))
+                {
+                case Hotkey::EShortcut::Taken:   f.HotkeysTaken.push_back(Hotkey::Display(m->Hotkey) + " (" + m->Name + ")"); break;
+                case Hotkey::EShortcut::Unknown: f.HotkeysUnknown++; break;
+                case Hotkey::EShortcut::Free:    break;
+                }
+            }
+        }
         const MapNames::State maps = MapNames::GetState();
         f.MapsListed      = maps.Listed;
         f.MapListError    = maps.LastError;
         return f;
     }
 
+    // The list from the facts as they are now. While a hotkey's Windows shortcut check is still
+    // out, PollSetupCheck builds it again when an answer comes back.
+    uint32_t s_SetupShortcutGen    = 0;
+    bool     s_SetupHotkeysPending = false;
+
+    void BuildSetupItems()
+    {
+        s_SetupShortcutGen = Hotkeys::ShortcutGen(); // before the facts: an answer in between rebuilds
+        const SetupCheck::Facts f = GatherSetupFacts();
+        s_SetupHotkeysPending = f.HotkeysUnknown > 0;
+        s_SetupItems = SetupCheck::Build(f);
+    }
+
     void RunSetupCheck()
     {
         s_SetupFolderSeq = Storage::CheckFolderLater();
-        s_SetupItems     = SetupCheck::Build(GatherSetupFacts());
+        BuildSetupItems();
         s_SetupWhen      = NowText();
         LogF(LOGL_INFO, "Check my setup: %s", SetupCheck::StateWord(SetupCheck::Worst(s_SetupItems)));
     }
@@ -5941,13 +5995,15 @@ namespace
     // Once a frame: the folder's test write came back. The list is rebuilt with it.
     void PollSetupCheck()
     {
+        if (!s_SetupItems.empty() && s_SetupHotkeysPending && Hotkeys::ShortcutGen() != s_SetupShortcutGen)
+            BuildSetupItems();
         if (s_SetupFolderSeq == 0) return;
         const Storage::FolderCheck r = Storage::LastFolderCheck();
         if (r.Seq != s_SetupFolderSeq) return;
         s_SetupFolderSeq   = 0;
         s_SetupFolder      = r.Ok ? SetupCheck::EKnown::Yes : SetupCheck::EKnown::No;
         s_SetupFolderError = r.Error;
-        if (!s_SetupItems.empty()) s_SetupItems = SetupCheck::Build(GatherSetupFacts());
+        if (!s_SetupItems.empty()) BuildSetupItems();
     }
 
     // --- The settings' look (docs/design.md, "Settings window") ------------------------------------

@@ -1,5 +1,6 @@
 #include "SetupCheck.h"
 
+#include "Hotkey.h"
 #include "Localization.h"
 
 namespace SetupCheck
@@ -21,6 +22,16 @@ namespace SetupCheck
                 return;
             }
             for (const auto& child : aNode.Children) CountIn(*child, aCount);
+        }
+
+        void HotkeysIn(const MacroTree::Node& aNode, std::vector<const MacroTree::Node*>& aOut)
+        {
+            if (aNode.IsMacro())
+            {
+                if (Hotkey::Fires(aNode.Hotkey) && !Hotkey::IsMouseKey(aNode.Hotkey.Key)) aOut.push_back(&aNode);
+                return;
+            }
+            for (const auto& child : aNode.Children) HotkeysIn(*child, aOut);
         }
 
         int Rank(EState aState)
@@ -103,6 +114,23 @@ namespace SetupCheck
         else
             items.push_back({EState::Ok, TR("Your library: saved"), {}});
 
+        // Hotkeys that another program holds as a Windows shortcut never reach the game.
+        if (!f.HotkeysTaken.empty())
+        {
+            std::string list;
+            for (const std::string& t : f.HotkeysTaken) list += (list.empty() ? "" : ", ") + t;
+            items.push_back({EState::Warn, Fmt(TR("Hotkeys: %zu used by another program"), f.HotkeysTaken.size()),
+                             Fmt(TR("Another program uses these keys as Windows shortcuts, so they never reach the "
+                                    "game and these hotkeys do nothing: %s. Change that program's shortcut (an "
+                                    "overlay, a voice chat, your keyboard's or graphics card's software), or give the "
+                                    "macro another hotkey."),
+                                 list.c_str())});
+        }
+        else if (f.HotkeysUnknown > 0)
+            items.push_back({EState::Later, TR("Hotkeys: checking..."), {}});
+        else if (f.HotkeysChecked > 0)
+            items.push_back({EState::Ok, TR("Hotkeys: none used by another program"), {}});
+
         // Linked macros while Advanced options is off.
         if (f.LinkedBlocked > 0)
             items.push_back({EState::Warn, TR("Advanced options: off"),
@@ -156,6 +184,13 @@ namespace SetupCheck
             }
             out += "\r\n";
         }
+        return out;
+    }
+
+    std::vector<const MacroTree::Node*> KeyboardHotkeyMacros(const MacroTree::Tree& aTree)
+    {
+        std::vector<const MacroTree::Node*> out;
+        HotkeysIn(aTree.Root(), out);
         return out;
     }
 

@@ -66,6 +66,15 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
   program's shortcut (an overlay, a voice chat, your graphics card's software). After about a
   second the error window says so: look for that key in Nexus' **Options > Keybinds**, your other
   addons' settings and those programs, or pick another one.
+- **Another program's Windows shortcut:** some programs take a key for themselves as a Windows
+  shortcut, and then Windows never passes it to the game at all, so the addon can't tell which
+  key you pressed. If **Set...** still waits a few seconds after you pressed a key, a yellow line
+  says so: find the program that uses it (an overlay, a voice chat, your keyboard's or graphics
+  card's software) and change its shortcut, or try another key. A hotkey that's already set and
+  becomes another program's shortcut gets a red line under it ("(another program uses the key)"
+  on the section's title), and [Check my setup](Safety-and-Troubleshooting#check-my-setup) lists
+  it. The addon checks this by asking Windows for the key for an instant, then letting it go; it
+  never presses anything.
 
 <!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the hotkey row with the yellow "In GW2's default keys" note.*

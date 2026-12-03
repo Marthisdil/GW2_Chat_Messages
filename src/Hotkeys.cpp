@@ -10,6 +10,7 @@
 #include "Globals.h"
 #include "Mumble.h"
 #include "PerfRecorder.h"
+#include "WorkQueue.h"
 
 namespace
 {
@@ -26,6 +27,39 @@ namespace
     // Capture: 0 idle, 1 waiting for a key, 2 got one (s_Captured), 3 cancelled.
     std::atomic<int>      s_CaptureState{0};
     std::atomic<uint32_t> s_Captured{0};
+
+    // Windows global shortcuts: checked on their own thread (RegisterHotKey for an instant), the
+    // answers kept in s_Shortcuts. s_ShortcutGen counts the answers, so a list built from them
+    // knows when to rebuild.
+    WorkQueue                s_Probes;
+    std::mutex               s_ShortcutMutex;
+    Hotkey::ShortcutCache    s_Shortcuts;
+    std::atomic<uint32_t>    s_ShortcutGen{0};
+
+    // The probe thread: is aCombo another program's global shortcut? Asks Windows for it; if
+    // Windows gives it to us, it's let go at once (nothing is pressed or sent).
+    void ProbeShortcut(Hotkey::Combo aCombo)
+    {
+        uint32_t mods = 0, vk = 0;
+        bool taken = false;
+        if (Hotkey::ShortcutArgs(aCombo, mods, vk))
+        {
+            constexpr int kProbeId = 0x4D43; // ids are per thread: this one is only ours
+            if (RegisterHotKey(nullptr, kProbeId, mods, vk))
+            {
+                UnregisterHotKey(nullptr, kProbeId);
+                // A press in that instant was posted to this thread: drop it.
+                MSG msg;
+                while (PeekMessageW(&msg, nullptr, WM_HOTKEY, WM_HOTKEY, PM_REMOVE)) {}
+            }
+            else taken = GetLastError() == ERROR_HOTKEY_ALREADY_REGISTERED;
+        }
+        {
+            std::lock_guard<std::mutex> lock(s_ShortcutMutex);
+            s_Shortcuts.Set(aCombo, taken);
+        }
+        s_ShortcutGen++;
+    }
 
     // Render thread only: keys already down when the capture started, and the missed-key check.
     std::bitset<256>  s_DownAtStart;
@@ -121,12 +155,14 @@ void Hotkeys::Init()
         std::lock_guard<std::mutex> lock(s_QueueMutex);
         s_Queue.clear();
     }
+    s_Probes.Start();
     g_Api->WndProc_Register(OnWndProc);
 }
 
 void Hotkeys::Shutdown()
 {
     g_Api->WndProc_Deregister(OnWndProc);
+    s_Probes.Stop(); // joins the probe thread
     s_CaptureState = 0;
     {
         std::lock_guard<std::mutex> lock(s_QueueMutex);
@@ -220,3 +256,19 @@ bool Hotkeys::PopMissed(double aNow, Hotkey::Combo& aOut)
     aOut = missed;
     return true;
 }
+
+Hotkey::EShortcut Hotkeys::WindowsShortcut(const Hotkey::Combo& aCombo, double aNow)
+{
+    bool due = false;
+    Hotkey::EShortcut state;
+    {
+        std::lock_guard<std::mutex> lock(s_ShortcutMutex);
+        state = s_Shortcuts.Get(aCombo, aNow, due);
+        if (due && s_Probes.Running()) s_Shortcuts.Checking(aCombo, aNow);
+        else due = false;
+    }
+    if (due) s_Probes.Post([aCombo] { ProbeShortcut(aCombo); });
+    return state;
+}
+
+uint32_t Hotkeys::ShortcutGen() { return s_ShortcutGen.load(); }

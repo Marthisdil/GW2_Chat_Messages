@@ -199,6 +199,51 @@ static void TestMissedKey()
     CHECK(MissedIsSystem(C(kVkEscape, false, true)) && MissedIsSystem(C(kVkEscape, true)));
     CHECK(!MissedIsSystem(C(0x09, true)) && !MissedIsSystem(C(kVkEscape)) && !MissedIsSystem(C(0x70, false, true)));
 
+    // Windows global shortcuts: what RegisterHotKey is asked for.
+    {
+        uint32_t mods = 0, vk = 0;
+        CHECK(ShortcutArgs(C(0x70, true), mods, vk) && mods == (kModCtrl | kModNoRepeat) && vk == 0x70);
+        CHECK(ShortcutArgs(C('K', true, true, true), mods, vk) && mods == (kModCtrl | kModAlt | kModShift | kModNoRepeat) && vk == 'K');
+        CHECK(ShortcutArgs(C(0x70), mods, vk) && mods == kModNoRepeat);
+        CHECK(!ShortcutArgs(Combo(), mods, vk));
+        CHECK(!ShortcutArgs(C(kVkXButton1, true), mods, vk) && !ShortcutArgs(C(kVkMButton, false, true), mods, vk));
+        CHECK(!ShortcutArgs(C(0x10), mods, vk)); // Shift alone
+    }
+    {
+        ShortcutCache cache;
+        bool due = false;
+        CHECK(cache.Get(C(0x70, true), 0.0, due) == EShortcut::Unknown && due); // never asked
+        cache.Checking(C(0x70, true), 0.0);
+        CHECK(cache.Get(C(0x70, true), 1.0, due) == EShortcut::Unknown && !due); // waiting
+        cache.Set(C(0x70, true), true);
+        CHECK(cache.Get(C(0x70, true), 2.0, due) == EShortcut::Taken && !due);
+        CHECK(cache.Get(C(0x70, true), kShortcutRecheckSec, due) == EShortcut::Taken && due); // asked again later
+        CHECK(cache.Get(C(0x70, true), -1.0, due) == EShortcut::Taken && due); // the clock went back
+        cache.Checking(C(0x70, true), 60.0);
+        cache.Set(C(0x70, true), false);
+        CHECK(cache.Get(C(0x70, true), 61.0, due) == EShortcut::Free && !due);
+        CHECK(cache.Get(C(0x70, false, true), 61.0, due) == EShortcut::Unknown && due); // another combo
+        CHECK(cache.Get(C(kVkXButton1, true), 0.0, due) == EShortcut::Free && !due); // mouse: never asked
+        cache.Set(C('Q', true), true); // a result for a combo never asked about: ignored
+        CHECK(cache.Size() == 1);
+
+        // Full: the answers are forgotten, the checks still waiting are kept.
+        cache.Checking(C(0x71, true), 70.0); // waiting
+        for (uint32_t i = 0; cache.Size() < kShortcutCacheMax; i++)
+        {
+            // Always with Alt: never one of the combos above.
+            const Combo c = C(static_cast<uint16_t>(0x30 + i % 200), (i / 200) % 2 != 0, true, (i / 400) % 2 != 0);
+            cache.Checking(c, 70.0);
+            cache.Set(c, false);
+        }
+        cache.Checking(C(0x7A, true), 71.0);
+        CHECK(cache.Size() == 2);
+        CHECK(cache.Get(C(0x71, true), 72.0, due) == EShortcut::Unknown && !due);
+        CHECK(cache.Get(C(0x70, true), 72.0, due) == EShortcut::Unknown && due);
+        cache.Set(C(0x71, true), true);
+        CHECK(cache.Get(C(0x71, true), 72.0, due) == EShortcut::Taken);
+    }
+
     MissedKey m;
     CHECK(m.Update(Combo(), 0.0).Empty()); // nothing pressed
     CHECK(m.Update(C(0x70, true), 1.0).Empty()); // Ctrl+F1 seen: its wait starts
