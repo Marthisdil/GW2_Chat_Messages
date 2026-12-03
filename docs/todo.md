@@ -25,13 +25,18 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md` (A1 passed, A2 mostly; the rest is still to do). Session B,
-whether the game takes the addon's keys and text, matters most: everything else depends on it.
+Work through `docs/in-game-tests.md`. As of 2026-12-03 (build `15d8131`), sessions A, B and D
+are done (in its "Done" section), and so are F2 to F9, X8 and X10. F1 waits for a re-test with the
+"never reached this addon" error. The rest is still to do; its "Progress" table has where each
+session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
 
 ### Read the user's GW2 keybinds for the hotkey warnings (added 2026-12-03, owner: brainstorm)
+
+Merged on 2026-12-03 with "Read the player's real keybinds" (section 4, left from the
+default-key warning on 2026-11-23).
 
 The hotkey editor only knows GW2's *default* keys (`src/GameKeys.*`), so a key the player has
 rebound in the game gets no warning, or a wrong one. In-game check F1 showed it (Ctrl+F1 never
@@ -44,10 +49,12 @@ ways to read the player's own keybinds and warn with them when a hotkey is set:
   export (and re-export after changes), and it's an untrusted input (size caps,
   `docs/security-review.md`). The live binds are in `Local.dat`, which is not documented.
 - Read the files on the writer thread only, never per frame (`docs/performance.md`).
+- Secondary binds (each game action has two), and mouse buttons in the game's binds.
 - What the warning says, how stale data is shown, and whether to offer "Import my GW2 keybinds"
   as a button.
 
-**Advanced option:** decide while brainstorming. Probably not: it only adds warnings.
+**Advanced option (owner, 2026-12-03): no.** It only makes the hotkey warnings right for everyone,
+so it works with the box off. This replaces the 2026-11-25 decision to put it behind the box.
 
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
@@ -511,17 +518,6 @@ doesn't pass the test).
   the DLL) versus a list of checksums built into each release (which only covers files that
   existed at release time); what happens to a translator's own file while they test it (an
   "unsigned, use anyway" switch?); and how the release workflow signs the files.
-
-### Read the player's real keybinds (left from the default-key warning, 2026-11-23)
-
-**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
-checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
-the box is off.
-
-The hotkey editor only knows GW2's default keys. Reading the player's own binds: a newer Nexus
-API with a getter for its game-bind table (API v6 has none; ask Raidcore?), or the newest saved
-profile in `Documents\Guild Wars 2\InputBinds\` (can be out of date). Also: secondary binds,
-and mouse buttons in the game's binds.
 
 ### The GW2 wiki as a map fallback (left from the map picker, 2026-11-23)
 
