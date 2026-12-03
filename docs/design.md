@@ -988,8 +988,13 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
 - Every error the addon shows opens the **error window**: the error in red, "What you did: ..."
   (written at the place the error happens, e.g. `Created a folder named "test" in "Raids"`), an
   **OK** button and **Copy to clipboard**.
-- The copied text has the addon name and version, the local time, what was done, the error and
-  where in game (mode and map), one per line. Unknown parts are left out.
+- The copied text has the addon name and version (with the build stamp and the Nexus version),
+  a "System:" line (Windows or Wine, Nexus' and the addon's language; 2026-12-03), the local
+  time, what was done, the error and where in game (mode and map), one per line. Unknown parts
+  are left out. `src/HostInfo.*` finds the Nexus version (the file version of the DLL that holds
+  Nexus' API functions, read once on the writer thread: Nexus has no version call) and the
+  system (ntdll's `RtlGetVersion`, and Wine's `wine_get_version` / `wine_get_host_version`
+  exports, at load, no disk). The game's own language isn't known to addons.
 - Errors queue (oldest first, at most 20; the same action and error twice in a row is kept once).
   OK removes the one shown; "Error 1 of N" shows when more wait.
 - It's a normal window, not an ImGui pop-up: an open pop-up takes every mouse click, which would
@@ -1160,7 +1165,8 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   shows them again (to clear a mistaken Pass); **Hide marked checks** also hides Fail and Skip
   (owner, 2026-12-02). A check moved back from Done starts with `*(re-test, date: why)*` after
   its title (`Check::Retest`) and shows a yellow **Re-test** tag. **Copy report** fills in the report template:
-  the Build line gets this build's stamp, each id gets " ok", " FAIL", " skip" or " changed",
+  the Build line gets this build's stamp, the Nexus version, the system and Nexus' and the
+  addon's language (only "Game language:" is left for the tester), each id gets " ok", " FAIL", " skip" or " changed",
   and the notes follow as `[id: note]`.
 - **Screenshots needed:** a "taken" tick per picture, and a copy of the taken pictures' list.
 - **Saved in `<addon>\checklist.json`** (`"format"` 1, local builds only, never in a release):

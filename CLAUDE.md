@@ -144,6 +144,10 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   before every build (a pre-build step in the `.vcxproj`; never committed). Shown in the Nexus log,
   the options page, error reports and the DLL's Properties (Comments). Only `BuildStamp.cpp` and the
   `.rc` include the generated header.
+- `src/HostInfo.*`: the Nexus version (the file version of the DLL holding Nexus' API, read on
+  the writer thread) and the system (Windows, or Wine/Proton and its host, from ntdll at load),
+  for the error report's and the test report's first lines. `FormatVersion` is inline and tested
+  in `tests/ChecklistTests.cpp`.
 - `src/Globals.h`: `g_Api`, the addon name, the version constants (from `Version.h`),
   and `LogF`.
 - `src/MacroTree.*`: the library data model (`Tree`, `Node` folder/macro, `Line`, channels) with the

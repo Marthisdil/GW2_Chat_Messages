@@ -63,7 +63,7 @@ body:
     id: nexus
     attributes:
       label: Nexus version
-      description: If you know it. Leave it empty if you can't find it.
+      description: A copied error has it on its first line ("Nexus ..."). Leave it empty if you can't find it.
       placeholder: 2026.11.1
     validations:
       required: false

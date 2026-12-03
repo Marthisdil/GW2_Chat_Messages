@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **More in a copied error:** **Copy to clipboard** in the error window now also gives the Nexus
+  version (read from Nexus' own file), your system (the Windows version, or Wine or Proton and
+  the Linux or macOS version under it) and Nexus' and the addon's language, so a bug report
+  says where it happened without you looking it up.
 - **Send log:** a window with your last 50 sends since the game started: the time, the macro, how
   you started it (Send now, a hotkey, the quick menu), its channels, and what happened: sent,
   failed (and why), refused (and why), or a hotkey press that was ignored (another macro was still

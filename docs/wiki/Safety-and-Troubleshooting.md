@@ -24,7 +24,8 @@ you did to get it, and two buttons:
 
 - **OK** closes it. If more errors are waiting it says "Error 1 of 3", and OK shows the next.
 - **Copy to clipboard** copies the error for a bug report: the addon version and build stamp,
-  the time, what you did, the error, and where you were in game.
+  the Nexus version, your system (Windows, or Wine or Proton) and the languages, the time, what
+  you did, the error, and where you were in game.
 
 When a macro couldn't be sent, the window also has a **Check my setup** button (see
 [below](#check-my-setup)) and a **Send log** button (your last sends and what happened to each:

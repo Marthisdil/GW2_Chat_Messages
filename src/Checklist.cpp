@@ -518,7 +518,8 @@ namespace Checklist
         return m != aResults.Checks.end() && m->second.Result == EResult::Pass && !Stale(m->second, aCheck);
     }
 
-    std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild)
+    std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
+                       const std::string& aNexus, const std::string& aLanguages, const std::string& aSystem)
     {
         std::map<std::string, const Check*> byId;
         for (const Session& s : aTests.Sessions)
@@ -553,8 +554,14 @@ namespace Checklist
             }
             if (StartsWith(filled, "Build:"))
             {
-                const size_t p = filled.find("(stamp from the log)");
-                if (p != std::string::npos) filled.replace(p, 20, aBuild);
+                const auto fill = [&filled](const std::string& aPlaceholder, const std::string& aValue) {
+                    const size_t p = filled.find(aPlaceholder);
+                    if (p != std::string::npos && !aValue.empty()) filled.replace(p, aPlaceholder.size(), aValue);
+                };
+                fill("(stamp from the log)", aBuild);
+                fill("(Nexus version)", aNexus);
+                fill("(languages)", aLanguages);
+                fill("(system)", aSystem);
             }
             for (const std::string& n : notes) filled += "  [" + n + "]";
             out += filled + "\r\n";
@@ -579,11 +586,12 @@ namespace Checklist
     }
 
     std::string ReportFile(const Tests& aTests, const std::vector<ShotGroup>& aGroups, const Results& aResults,
-                           const std::string& aBuild, const std::string& aWritten)
+                           const std::string& aBuild, const std::string& aWritten,
+                           const std::string& aNexus, const std::string& aLanguages, const std::string& aSystem)
     {
         // English, like the report it wraps: it's pasted into a message, not shown in game.
         return "In-game test marks, written " + aWritten + " (a copy: the addon reads checklist.json).\r\n\r\n" +
-               Report(aTests, aResults, aBuild) + "\r\n" + ShotsReport(aGroups, aResults, aBuild);
+               Report(aTests, aResults, aBuild, aNexus, aLanguages, aSystem) + "\r\n" + ShotsReport(aGroups, aResults, aBuild);
     }
 }
 
