@@ -164,6 +164,13 @@ section is re-ranked smallest and safest first: the channel tags, the setup chec
 colours, the quick menu keys, the send log (it touches the sender), then the Pie UI theme (an
 untrusted input from another addon). The setup check was built on 2026-12-02 ("Check my setup",
 in `docs/design.md`).
+Dropped 2026-12-03 (owner): "Brainstorm: catch keys that Windows gives to other programs" (find
+which key another program's Windows shortcut took during **Set...**). Not worth it: Windows never
+passes such a key on, so a sweep of about 500 combos could only list the taken keys, not the one
+pressed, and still miss programs that use keyboard hooks; a system-wide hook looks like a
+keylogger to anti-virus tools, and raw input would replace the game's own. The **Set...** hint
+(#146, reworded the same day) already tells the player to pick a different key, and a set hotkey
+that's taken still gets the editor's red line and the Check my setup line.
 The channel tags, the quick menu keys and the send log were built on 2026-12-02, before the beta
 ("Channel names after macros", "Quick menu search" under "Features", and "Send log", in
 `docs/design.md`). The send log didn't need the sender after all: it's built on the render
@@ -228,28 +235,6 @@ Nexus named events, so there's no hard dependency and nothing happens without Pi
 **Advanced option?** No (owner, 2026-11-29): the checkbox only shows when Pie UI is loaded, is its
 own opt-in (off by default), and only changes colours, nothing about what's sent. Like
 **Use language files from the localization folder**, it has its own checkbox instead.
-
-### Brainstorm: catch keys that Windows gives to other programs (added 2026-12-03, owner)
-
-#146 warns about another program's Windows global shortcut, but **Set...** can't tell which key
-was pressed: Windows never passes it on, so the editor only shows a hint after 4 seconds.
-Brainstorm a way to find the key and show a message screen saying why that combination can't
-work. **Owner, 2026-12-03:** like the keybinds item, a warning the player must acknowledge, not
-a refusal. Ideas to weigh:
-- **Ask Windows about likely keys when the hint shows:** probe the common combos (F1-F12,
-  letters, digits, Num keys, each with Ctrl/Alt/Shift: a few hundred) with the #146 probe
-  (`RegisterHotKey` for an instant, skipped while keys are held) and list the ones another
-  program holds: "These keys are other programs' Windows shortcuts: Ctrl+F1, ...". Cheap, on the
-  probe thread, no new kind of access. It can't say which one *was* pressed, only which are taken.
-- **Check before Set...:** run the same probe once when the editor opens, so the hint can name
-  the taken keys at once.
-- **A low-level keyboard hook during the capture only** (`WH_KEYBOARD_LL`) sees the key before
-  Windows hands it to the other program. It's a system-wide hook: read-only, passing everything
-  on, only while **Set...** waits, but anti-virus tools and ArenaNet's policy may frown on it,
-  and it breaks the "only the game's window" spirit of "Input safety". Probably not.
-- Which program holds a key: Windows doesn't say. The message can only list the usual suspects.
-
-**Advanced option:** no. It only warns.
 
 ## 3. Bigger features
 

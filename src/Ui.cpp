@@ -1132,9 +1132,10 @@ namespace
             // A Windows shortcut of another program never reaches the game, and nothing can
             // tell which key was pressed (in-game check F1): a hint after a while.
             if (ImGui::GetTime() - s_CaptureStartedAt >= Hotkey::kHintAfterSec)
-                ImGui::TextColored(kWarnColor, T("Pressed a key and nothing happens? Another program may use it as a "
-                                               "Windows shortcut (an overlay, a voice chat, your keyboard's or graphics "
-                                               "card's software), so it never reaches the game. Try another key."));
+                ImGui::TextColored(kWarnColor, T("Pressed a key and nothing happens? Windows may be giving it to another "
+                                               "program as a shortcut (an overlay, a voice chat, your keyboard's or "
+                                               "graphics card's software), so it never reaches the game. Pick a "
+                                               "different key."));
             return;
         }
 

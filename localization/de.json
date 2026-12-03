@@ -73,7 +73,7 @@
     "Hotkey:": "Tastenkürzel:",
     "Press a key or mouse button (Escape cancels)...": "Drücke eine Taste oder Maustaste (Escape bricht ab)...",
     "Cancel": "Abbrechen",
-    "Pressed a key and nothing happens? Another program may use it as a Windows shortcut (an overlay, a voice chat, your keyboard's or graphics card's software), so it never reaches the game. Try another key.": "Taste gedrückt und nichts passiert? Vielleicht nutzt ein anderes Programm sie als Windows-Tastenkürzel (ein Overlay, ein Sprachchat, die Software deiner Tastatur oder Grafikkarte), dann kommt sie nie im Spiel an. Probiere eine andere Taste.",
+    "Pressed a key and nothing happens? Windows may be giving it to another program as a shortcut (an overlay, a voice chat, your keyboard's or graphics card's software), so it never reaches the game. Pick a different key.": "Taste gedrückt und nichts passiert? Vielleicht gibt Windows sie als Tastenkürzel an ein anderes Programm (ein Overlay, ein Sprachchat, die Software deiner Tastatur oder Grafikkarte), dann kommt sie nie im Spiel an. Wähle eine andere Taste.",
     "None": "Keins",
     "Set...": "Festlegen...",
     "Change...": "Ändern...",

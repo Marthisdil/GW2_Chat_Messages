@@ -73,7 +73,7 @@
     "Hotkey:": "Raccourci :",
     "Press a key or mouse button (Escape cancels)...": "Appuyez sur une touche ou un bouton de la souris (Échap annule)...",
     "Cancel": "Annuler",
-    "Pressed a key and nothing happens? Another program may use it as a Windows shortcut (an overlay, a voice chat, your keyboard's or graphics card's software), so it never reaches the game. Try another key.": "Tu appuies sur une touche et rien ne se passe ? Un autre programme l'utilise peut-être comme raccourci Windows (un overlay, un chat vocal, le logiciel de ton clavier ou de ta carte graphique), elle n'arrive donc jamais au jeu. Essaie une autre touche.",
+    "Pressed a key and nothing happens? Windows may be giving it to another program as a shortcut (an overlay, a voice chat, your keyboard's or graphics card's software), so it never reaches the game. Pick a different key.": "Tu appuies sur une touche et rien ne se passe ? Windows la donne peut-être à un autre programme comme raccourci (un overlay, un chat vocal, le logiciel de ton clavier ou de ta carte graphique), elle n'arrive donc jamais au jeu. Choisis une autre touche.",
     "None": "Aucun",
     "Set...": "Définir...",
     "Change...": "Modifier...",

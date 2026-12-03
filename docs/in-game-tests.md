@@ -159,8 +159,8 @@ taskbar), and plain Escape (it cancels).
 `powershell -NoProfile -ExecutionPolicy Bypass -File tools\hold_hotkey.ps1 -Key F11 -Ctrl` beside
 the game: it holds Ctrl+F11 the way an overlay does. On `Say`, click **Set...** and press
 Ctrl+F11: nothing is recorded and no error shows, and about 4 seconds after **Set...** a yellow
-line under the prompt says "Pressed a key and nothing happens? Another program may use it as a
-Windows shortcut...". Escape cancels. Press Enter in the script's window, and set Ctrl+F11 on
+line under the prompt says "Pressed a key and nothing happens? Windows may be giving it to another
+program as a shortcut...". Escape cancels. Press Enter in the script's window, and set Ctrl+F11 on
 `Two` (it's recorded). Start the script again and keep `Two` selected: within a minute the
 **Hotkey and favourite** header says "(another program uses the key)" and a red line under the
 hotkey says another program uses Ctrl+F11. In the settings, **Check my setup** > **Check now**:
