@@ -312,9 +312,11 @@ reading a newer one (someone going back a version, or importing a friend's expor
     don't need the other advanced features.
   - Planned behind it (owner, 2026-11-25; each in `docs/todo.md`): timed lines, scheduled and
     repeating macros, copy to the clipboard as a fallback, your own text values (`{v:...}`),
-    `{pick a|b|c}`, and reading the player's real keybinds. A per-macro feature (a placeholder,
+    and `{pick a|b|c}`. Reading the player's real keybinds was on this list too; on 2026-12-03 the
+    owner took it off: it only makes the hotkey warnings right, so it works with the box off
+    (`docs/todo.md`, section 1). A per-macro feature (a placeholder,
     timed or scheduled lines) goes into `Advanced::Uses`, so a macro using it is blocked while
-    the box is off; one that isn't per-macro (the clipboard offer, real keybinds) is simply hidden
+    the box is off; one that isn't per-macro (the clipboard offer) is simply hidden
     and not used while it's off. A placeholder behind the box is left as typed while it's off,
     so the macro is blocked rather than sending a raw `{v:guild}`.
   - Off: the feature's UI is hidden, and a macro that uses one is blocked: its hotkey never
