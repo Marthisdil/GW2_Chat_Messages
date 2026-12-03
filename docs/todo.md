@@ -33,67 +33,100 @@ rest is still to do; its "Progress" table has where each session stands.
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
 
-### Read the player's GW2 and Nexus keybinds for the hotkey warnings (added 2026-12-03, owner: design)
+### Read the player's game and Nexus keys for the hotkey warnings (added 2026-12-03, owner: design agreed)
 
 Merged on 2026-12-03 with "Read the player's real keybinds" (section 4, left from the
-default-key warning on 2026-11-23). Extended the same day (owner): design a way to read the
-game's and Nexus' keybinds from their files, warn when a hotkey uses one, and compare every
-macro's hotkey against every other source in **Check my setup**.
+default-key warning on 2026-11-23). Extended and agreed the same day (owner): where the keys come
+from, how the player is asked to save them, the acknowledged warning, the Check my setup line
+and a wiki page.
 
-The hotkey editor only knows GW2's *default* keys (`src/GameKeys.*`), so a key the player has
-rebound in the game gets no warning, or a wrong one. In-game check F1 showed it (Ctrl+F1 never
-reached the addon; that part is now caught by the "never reached this addon" error). Brainstorm
-ways to read the player's own keybinds and warn with them when a hotkey is set:
-- Nexus API v6 has `GameBinds_IsBound` but no call that returns a bind's key. Ask RaidCore
-  whether a getter is planned, or whether Nexus keeps the game binds it knows somewhere readable.
-- GW2 writes a keybind file only when the player exports one (Options > Control Options > Save
-  bindings: an XML in `Documents\Guild Wars 2\InputBinds\`). Reading it would need the player to
-  export (and re-export after changes), and it's an untrusted input (size caps,
-  `docs/security-review.md`). The live binds are in `Local.dat`, which is not documented.
-- Read the files on the writer thread only, never per frame (`docs/performance.md`).
-- Secondary binds (each game action has two), and mouse buttons in the game's binds.
-- What the warning says, how stale data is shown, and whether to offer "Import my GW2 keybinds"
-  as a button.
+**Why:** the hotkey editor only knows GW2's *default* keys (`src/GameKeys.*`), so a key the
+player has rebound in the game gets no warning, or a wrong one, and a key another addon uses
+never reaches us. The game itself can't be asked: there's no API, MumbleLink doesn't carry binds,
+and Nexus API v6 has `GameBinds_IsBound` but no call that returns a bind's key.
 
-**Where the binds are (looked at on the owner's PC, 2026-12-03).** Nexus has to be in the game
-folder, so `Paths_GetGameDirectory`/our addon folder's parent gives the paths:
-- **Nexus' own copy of the game binds:** `<GW2>\addons\Nexus\GameBinds.xml`, in the game's own
-  export format (`<InputBindings><action name="((MoveForward))" id="0" device="Keyboard"
-  button="87" device2="Keyboard" button2="31" />`, about 180 actions, primary and secondary).
-  This is what the player set (or imported) in Nexus > Options > Game Keybinds, the same table
-  `GameBinds_IsBound` reads: the best source, and no export needed. `button` is the game's own
-  key code, not a Windows virtual key: it needs a map (the GW2 wiki and Blish HUD document it),
-  and how modifiers are stored must be checked (a `mod` attribute in the game's exports).
-- **Nexus' addon keybinds:** `<GW2>\addons\Nexus\InputBinds.json`, a list of `Identifier`,
-  `Code`, `Ctrl`, `Alt`, `Shift`, `Type` (keyboard or mouse) and `Passthrough`. Every addon's
-  binds (ours included, by `Identifier`): a hotkey on one of them never reaches us unless
-  `Passthrough` is set. `Code` looks like a scan code: check against Nexus' source/docs.
-- **The game's exports:** `Documents\Guild Wars 2\InputBinds\*.xml`, same format, only the
-  profiles the player saved (can be stale). A fallback when Nexus' file is missing.
-- **The game's live binds:** `%AppData%\Guild Wars 2\Local.dat`, binary and undocumented: not
-  read.
+**Where the keys come from, newest wins (looked at on the owner's PC, 2026-12-03).** Nexus has to
+be in the game folder, so `Paths_GetGameDirectory` gives the paths.
+1. **The game's saved bindings:** `Documents\Guild Wars 2\InputBinds\*.xml` (the newest file),
+   written only when the player uses Options > Control Options > **Save Bindings**. Straight
+   from the game, but only as fresh as the last save. The owner's folder was empty.
+2. **Nexus' copy of the game binds:** `<GW2>\addons\Nexus\GameBinds.xml`, the same XML format
+   (`<InputBindings><action name="((MoveForward))" id="0" device="Keyboard" button="87"
+   device2="Keyboard" button2="31" />`, about 180 actions, primary and secondary). What the
+   player set in Nexus > Options > Game Keybinds, the table Nexus presses our Chat key from, so a
+   player whose sending works already has it about right. It only changes when edited in Nexus
+   (the owner's was from 2026-02-24). Check whether Nexus can import the game's saved XML: if so,
+   one save updates both.
+3. **GW2's defaults** (`GameKeys`, today's behaviour), when neither file can be read.
+- **Other addons' keys:** `<GW2>\addons\Nexus\InputBinds.json`, a list of `Identifier`, `Code`,
+  `Ctrl`, `Alt`, `Shift`, `Type` (keyboard or mouse) and `Passthrough`: every addon's binds
+  (ours too, by `Identifier`). A hotkey on one of them never reaches us unless `Passthrough` is
+  set. `Code` looks like a scan code: check against Nexus' docs.
+- **Never read:** `%AppData%\Guild Wars 2\Local.dat` (the game's live settings: binary,
+  undocumented, changes with patches, locked or rewritten while the game runs, and it holds
+  account data), and the game's memory (tampering with the client).
+- `button` in the XML is the game's own key code, not a Windows virtual key: it needs a map (the
+  GW2 wiki and Blish HUD document it), and how modifiers are stored must be checked (a `mod`
+  attribute in the game's files). Secondary binds count too, and mouse buttons in the game's
+  binds.
+- **The owner's files** for reference while building: `private/keybinds/` in the checkout (local
+  only, ignored through `.git/info/exclude`, never committed). Tests use small made-up samples
+  in `tests/samples/`.
+- Later: ask RaidCore for a Nexus API call that returns a bind's key, which would replace the
+  game part.
+
+**Asking the player to save them (owner, 2026-12-03):**
+- **The first time the player clicks Set...**, a small pop-up: "To warn you about keys the game
+  already uses, the addon can read your game keys. Save them in the game: Options > Control
+  Options > Save Bindings." With the steps, **Done, read them now** and **Not now**. Shown once
+  (a setting); **Not now** doesn't bring it back (the settings section is always there). The
+  capture starts after the pop-up closes.
+- **Settings, a Game keys section:** where the keys come from now and how old ("From your saved
+  bindings, 3 Dec", "From Nexus, 24 Feb", "GW2's defaults"), **How to save them...** (the same
+  steps pop-up), **Read them again** and **Open the folder**.
+- **Not in the welcome** (owner): no extra step or line there.
+- **Stale nudge:** Check my setup gives a Note when the newest source is older than 30 days, or
+  only the defaults are known, with the steps.
 
 **How it would work:**
-- Read the files on the writer thread: at load, when **Set...** or the editor needs them and
-  they're older than a minute, and on **Check my setup**. Compare file times and only re-parse a
-  changed file. The render thread only reads the parsed table.
+- Read the files on the writer thread: at load, on **Read them again**, when **Set...** or the
+  editor needs them and the last read is over a minute old, and on **Check my setup**. Compare
+  file times and only re-parse a changed file. The render thread only reads the parsed table.
+- **Read only, never written (owner, 2026-12-03):** the addon opens these files for reading
+  only and never writes, moves, renames or deletes them (and never copies them anywhere).
 - All three files are untrusted input (hand-edited or damaged): size caps (say 1 MB), a cap on
-  entries, XML read with a tiny attribute-only parser of our own (no XML library, no entities,
-  no DTD), JSON through our usual checks. Add them to `docs/security-review.md`.
-- Map both to `Hotkey::Combo`. Fall back to `GameKeys` (the defaults) when Nexus' file can't be
-  read, and say which source a warning came from.
+  entries, the XML read with a tiny attribute-only parser of our own (no XML library, no
+  entities, no DTD), JSON through our usual checks. Add them to `docs/security-review.md`.
+- Map them to `Hotkey::Combo`. **Every warning names its source and date** ("Ctrl+F1 is
+  'Profession skill 1' in your game keys (from Nexus, 24 Feb)"), so a stale file never looks
+  like the truth.
 - **When a hotkey is set (owner, 2026-12-03): a warning, not a refusal, that the player must
-  acknowledge.** If the new combo is a game bind, a Nexus bind or another program's Windows
-  shortcut, a pop-up says what uses it ("In your game keys, Ctrl+F1 is "Profession skill 1"
-  (from Nexus' Game Keybinds)") and why that's a problem (the key does both, or never reaches the
-  addon), with **Use it anyway** and **Pick another key**. The hotkey is only saved after
-  **Use it anyway**. Kept as a warning because the files can be out of date and the player may
-  know better. The editor's yellow/red line stays under the hotkey afterwards.
+  acknowledge.** If the new combo is a game bind, another addon's bind or another program's
+  Windows shortcut, a pop-up says what uses it and why that's a problem (the key does both, or
+  never reaches the addon), with **Use it anyway** and **Pick another key**. The hotkey is only
+  saved after **Use it anyway**. Kept as a warning because the files can be out of date and the
+  player may know better. The editor's yellow/red line stays under the hotkey afterwards.
 - **Check my setup (owner, 2026-12-03):** a line that compares every macro's hotkey against all
-  the other sources: the game's binds (Nexus' file, or the defaults), Nexus' and other addons'
+  the other sources: the game's binds (with their source and date), Nexus' and other addons'
   binds, other programs' Windows shortcuts (built in #146), and other macros active in the same
   place (the shared-hotkey rule). Lists each clash as "Ctrl+F1 (Say hello): game key
-  "Profession skill 1"", worst first; OK when there's none.
+  'Profession skill 1'", worst first; OK when there's none.
+
+**Wiki (owner, 2026-12-03): a well documented page of its own**, for example `Game-Keys.md`, in
+the feature's PR (in `_Sidebar.md` and linked from `Home.md`, and from Sending-Macros' hotkey
+part and Safety-and-Troubleshooting's Check my setup). It covers:
+- where each file is (the game's saved bindings, Nexus' `GameBinds.xml` and `InputBinds.json`,
+  with the full default paths for Steam and the standalone install), and that `Local.dat` and
+  the game's memory are never read, and why;
+- what each file contains (actions with a primary and a secondary key; addons' binds with
+  modifiers and pass-through), in plain words with a short example;
+- what the addon uses them for (the warning when setting a hotkey, the editor's line, Check my
+  setup) and what it doesn't (nothing is sent, nothing leaves the PC, nothing is kept beyond
+  what's needed for the warnings);
+- that the addon **never writes to, moves or deletes** these files, only reads them;
+- how to save the bindings in the game, step by step (the same steps as the pop-up), how the
+  source and date shown are picked (newest wins), and what to do when they're stale;
+- what happens when a file is missing or can't be read (the defaults, said so on screen).
 
 **Advanced option (owner, 2026-12-03): no.** It only makes the hotkey warnings right for everyone,
 so it works with the box off. This replaces the 2026-11-25 decision to put it behind the box.
