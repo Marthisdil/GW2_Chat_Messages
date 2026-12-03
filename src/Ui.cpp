@@ -193,6 +193,11 @@ namespace
     char        s_NameBuf[256] = {};
     bool        s_NameFocus    = false;
     uint8_t     s_NameModes    = MacroTree::GM_All; // a folder's game modes, ticked in the pop-up
+    // A macro made with New macro starts with one empty line (to Current), and its message box
+    // gets the keyboard focus once the editor shows it. Only for a few frames, so a pane that
+    // isn't drawn now can't take the focus later.
+    uint64_t    s_FocusLineMacro = 0;
+    int         s_FocusLineFrame = 0;
 
     uint64_t s_DeleteId = 0;
 
@@ -2619,6 +2624,12 @@ namespace
             if (r.Ok)
             {
                 if (r.Target) s_SelectedId = r.Target->Id;
+                if (s_NameMode == ENameMode::NewMacro && r.Target && r.Target->Lines.empty())
+                {
+                    r.Target->Lines.emplace_back(); // Current, empty: an empty line is never sent
+                    s_FocusLineMacro = r.Target->Id;
+                    s_FocusLineFrame = ImGui::GetFrameCount();
+                }
                 if (forFolder)
                 {
                     Node* folderNode = s_NameMode == ENameMode::NewFolder ? r.Target : target;
@@ -2995,6 +3006,11 @@ namespace
             if (msgW >= Px(120.0f)) ImGui::SameLine();
             else msgW = std::max(Px(60.0f), right - left - sp - tailW);
             ImGui::SetNextItemWidth(msgW);
+            if (i == 0 && s_FocusLineMacro == aMacro.Id)
+            {
+                if (ImGui::GetFrameCount() - s_FocusLineFrame <= 5) ImGui::SetKeyboardFocusHere();
+                s_FocusLineMacro = 0;
+            }
             if (InputString("##msg", T("Message"), l.Message)) MarkDirty();
             ImGui::SameLine();
             LengthLabel(l);

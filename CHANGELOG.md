@@ -49,6 +49,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
 
 ### Changed
+- **A new macro starts with one line:** **New macro** now gives the macro one empty line to
+  **Current** (the chat tab that's open), with the cursor already in its message box, so you can
+  type straight away. An empty line is never sent.
 - **Settings in five tabs:** the settings (the gear's window and the addon's page in Nexus >
   Options) now have **General** (Open macro library, Take the tour, What's new, Advanced
   options), **Text and language** (Text size, Language, your own language files), **Library**
