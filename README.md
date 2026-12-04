@@ -16,7 +16,8 @@ chat for you, from a hotkey, a menu or a button.
 - **Folders:** keep macros in folders nested up to 6 levels deep (for example
   expansion › map › event), or at the top level. Drag and drop to rearrange, or sort A–Z.
   A search box finds macros by name, line text or hotkey. A macro shows its channel by colour,
-  and in words too if you like (`[Party + Say]`).
+  and in words too if you like (`[Party + Say]`). Give a folder a colour so *Raids* or *WvW*
+  stands out.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
@@ -168,6 +169,10 @@ for Nexus. Thank you for the module and the ideas.
 Thank you to Delta and the RaidCore team for [Nexus](https://raidcore.gg/gw2/nexus), the addon
 loader this addon runs in, and for the excellent Nexus API documentation
 ([Nexus on GitHub](https://github.com/RaidcoreGG/Nexus)).
+
+To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-addon API that its
+author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
+making it available.
 
 ## AI Disclosure
 

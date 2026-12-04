@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Folder colours:** select a folder and pick one of eight colours in its new **Colour:** row
+  (or **Default**). The folder's name shows in that colour in the library, the quick menu and the
+  Import and Export windows. Macros keep their channel's colour. The colour is saved with the
+  folder and goes along in exports.
+- **Pie UI's colours:** if you use [Pie UI](https://github.com/PieOrCake/pie_ui), tick **Use Pie
+  UI's colours in this addon's windows** (Settings, **Look and language** tab, *Colours*) and this
+  addon's windows take the colours of your Pie UI theme, following it when you change it. Off by
+  default; channel and folder colours and warnings stay as they are.
 - **Your own game keys in the hotkey warnings:** the addon now reads your game keys from your
   saved bindings (Options > Control Options > **Save Bindings**) or Nexus' copy of them, whichever
   is newer, and the keybinds of Nexus and its addons, instead of knowing only GW2's defaults. It
@@ -70,6 +78,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
 
 ### Changed
+- The settings' **Text and language** tab is now **Look and language**, with a new *Colours*
+  section for Pie UI's colours.
 - **A new macro starts with one line:** **New macro** now gives the macro one empty line to
   **Current** (the chat tab that's open), with the cursor already in its message box, so you can
   type straight away. An empty line is never sent.

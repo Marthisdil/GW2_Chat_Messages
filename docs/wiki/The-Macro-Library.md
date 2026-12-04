@@ -90,6 +90,20 @@ Examples
 
 ![The New folder name box with "Active in:"](../images/new-folder-modes.png)
 
+### Folder colours
+
+Select a folder and pick a colour in its **Colour:** row: **Default** (the usual pale yellow) or
+one of eight colours (red, orange, yellow, green, teal, blue, purple, pink). The folder's name
+is drawn in it in the library, the quick menu and the Import and Export windows, so *Raids*,
+*WvW* or *Guild* stand out in a big library. Only that folder's name changes: the folders inside
+it keep their own colour, and macros keep their channel's colour. A folder that isn't active
+where you are is still dimmed.
+
+The colour is saved with the folder in `macros.json` and goes along when you export it.
+
+<!-- screenshot: folder-colours.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: coloured folders in the library, and a folder's Colour row.*
+
 ## Search
 
 The **Search (Ctrl+F)** box above the tree finds folders and macros in a big library. Type part
@@ -235,8 +249,8 @@ Both show the same settings, in five tabs: a change in one shows in the other at
   [Check my setup](Safety-and-Troubleshooting#check-my-setup), and the
   [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
   show).
-- **Text and language:** [Text size](#text-size), the [Language](Languages), and your own
-  language files.
+- **Look and language:** [Text size](#text-size), [Pie UI's colours](#pie-uis-colours), the
+  [Language](Languages), and your own language files.
 - **Library:** [channel names after macros](#channel-names), the [trash bin](#trash-bin),
   **Add the example macros**, the quick menu (**Recently sent**), and the map list the filters
   use.
@@ -251,7 +265,7 @@ The window remembers where you put it and how big it was.
 
 ## Text size
 
-The **Text size** dropdown (in the settings' **Text and language** tab: the gear at the end of the toolbar)
+The **Text size** dropdown (in the settings' **Look and language** tab: the gear at the end of the toolbar)
 sets how big the text is in all of this addon's windows: the library, the Import window, the
 quick menu, the Settings window and their tooltips. Nexus' own options page isn't changed.
 
@@ -266,6 +280,23 @@ quick menu, the Settings window and their tooltips. Nexus' own options page isn'
 - Your choice is saved in `settings.json` and used again next time.
 
 ![The library at a large text size, with the Text size dropdown open in the settings](../images/text-size.png)
+
+## Pie UI's colours
+
+[Pie UI](https://github.com/PieOrCake/pie_ui) is another Nexus addon, with themes of its own. If
+you use it, tick **Use Pie UI's colours in this addon's windows** in the settings' **Look and
+language** tab (*Colours*). This addon's windows (the library, the quick menu, the Settings
+window and the others) then take the colours of the theme you picked in Pie UI, and change when
+you change it there. It's off by default: like other addons, this one uses Nexus' look.
+
+- Only the colours change, not the text size or anything you send. Channel colours, folder
+  colours and the yellow and red warnings stay as they are.
+- The addon's page in Nexus > Options, Nexus' own windows and other addons aren't changed.
+- You can tick it before Pie UI is installed. A grey line under it says when Pie UI isn't
+  loaded; the windows keep Nexus' look until it is.
+
+<!-- screenshot: pie-ui-theme.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the library and the Settings window in a Pie UI theme.*
 
 ## Dimmed macros
 

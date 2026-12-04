@@ -19,7 +19,7 @@ A Nexus addon that sends pre-written chat messages. It is modelled on the Blish 
 
 ```
 Node   = Folder | Macro            (each has a stable id: 64-bit random, hex in JSON)
-Folder = { id, name, children: [Node], expanded }
+Folder = { id, name, children: [Node], expanded, colour? }
 Macro  = { id, title, lines: [Line], gameModes: PvE|WvW|PvP, mapIds: [int], linkFile?, note? }
 Line   = { channel, message, whisperTo?, squadBroadcast? }
 channel ∈ Current, Emote, Say, Map, Party, Squad, Team, Reply, Whisper,
@@ -73,7 +73,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
 - **Format 1** (the first release's) is:
   - top level: `format`, `saved_by` (the addon version that wrote it), `kind` (`"library"` or
     `"export"`), `root`, `trash` (left out when empty);
-  - folders and macros: `type`, `id`, `name`, `favourite`, `expanded` (folders), `game_modes`
+  - folders and macros: `type`, `id`, `name`, `favourite`, `colour` (folders, since 2026-12-04,
+    additive; read and written on macros too, for a newer version), `expanded` (folders), `game_modes`
     and `map_ids` (left out when empty: everywhere), `children` (folders), `lines`,
     `link_file`, `hotkey`, `cooldown_sec` (macros, each only when set);
   - lines: `channel`, `message`, `whisper_to` (whispers), `squad_broadcast` (squad);
@@ -380,7 +381,7 @@ section 2 until 2026-11-30). Looks and wording only: nothing behind Advanced opt
 works with the box off and on.
 
 - **Kept as they are, on purpose:** Nexus' ImGui theme (every addon shares it, so a palette of
-  our own would look foreign; Pie UI's theme is an opt-in idea in `docs/todo.md`), Nexus' fonts
+  our own would look foreign; Pie UI's theme is the player's own opt-in, see "Pie UI theme"), Nexus' fonts
   (until a font of our own, `docs/todo.md` section 4), and no animation (it would cost frames).
   The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 3).
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
@@ -389,7 +390,7 @@ works with the box off and on.
   and the gear. **Import and
   export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
   **Export all**, **Export some...**, **Exports folder**, each with its old tooltip. The **Text
-  size** dropdown left the toolbar (it's in Settings > Text and language). The tour's toolbar step says
+  size** dropdown left the toolbar (it's in Settings > Look and language). The tour's toolbar step says
   "Import and export shares macros with other players."
 - **Blocked macros** (linked to a file while Advanced options are off) stay dimmed like inactive
   ones, and say why: "(advanced option)" in `ImGuiCol_TextDisabled` after the row's label in the
@@ -443,6 +444,74 @@ Advanced options: plain editing. Works with the box off and on (Raw text has no 
   small windows, where dragging is fiddly).
 - **Frame rate:** one more invisible button per tree row and per line; markers and hints only
   while something is dragged. No new loop over the library.
+
+## Folder colours (built 2026-12-04)
+
+From `docs/todo.md` 2.1 (owner, 2026-12-04: a palette of 8). A folder's name can be drawn in a
+colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
+- **Palette, not free colours:** `src/FolderColours.*` has eight entries (red, orange, yellow,
+  green, teal, blue, purple, pink), each a saved key, a `TX` label and an RGB light enough to
+  read on Nexus' and Pie UI's dark backgrounds. Free RGB was left out: it would allow colours
+  that can't be read on a dark theme.
+- **Saved:** `"colour": "<key>"` on the folder in `macros.json` and exports (left out for the
+  default). Additive: `kFormatVersion` stays 1. Keys are 1 to 24 of `a-z`, `0-9`, `_`, `-`
+  (`MacroTree::ValidColourKey`); anything else is dropped on load with a warning. A key this
+  version doesn't know (a newer version's colour) is kept and saved as it is, and drawn in the
+  default colour, with a grey line in the folder's details. Read and written on macros too, so
+  a later macro colour isn't lost, though this version never sets or draws one. Never rename or
+  reuse a key: a new colour gets a new one.
+- **Picker:** a **Colour:** row in the folder's details (under **Favourite**): **Default**, then
+  the eight swatches (`ColorButton`, the frame height square, a `UiFont::Row` that wraps), each
+  with its name as a tooltip; the chosen one has a frame in the text colour.
+- **Where it shows** (`FolderColourVec`): the tree row, favourite folders and folders in the
+  quick menu, the Import preview and the Export window. Dimming for "not active here" still
+  applies. Not inherited: the folders inside keep their own colour, and macros keep their
+  channel's colour. Sort, search and the settings headings are unchanged.
+- **Duplicate** copies macros only, so it has nothing to copy. Import and export keep the
+  colour; the Blish HUD import sets none.
+- **Advanced options:** no. It only changes how a folder looks, for everyone.
+- **Render-thread budget:** per drawn folder row, at most eight string compares; nothing cached
+  or written per frame. A change marks the library dirty like any edit.
+
+## Pie UI theme (built 2026-12-04)
+
+From `docs/todo.md` 2.2 (owner, 2026-11-29, and 2026-12-04: a checkbox to turn it on, always
+shown). [Pie UI](https://github.com/PieOrCake/pie_ui) is a Nexus addon with themes of its own; it
+publishes its palette for other addons over the Nexus event bus (its `PieUiAPI.h` and
+`INTEGRATION.md`, API version 1). Our side is written from that contract, not copied.
+- **The setting:** **Use Pie UI's colours in this addon's windows** in Settings > **Look and
+  language** > *Colours* (the tab with Text size, the other setting about how our windows look;
+  the tab was renamed from "Text and language" for it), with a **(?)**. Saved as
+  `"pie_ui_theme"` in `settings.json` (additive; off unless saved as true,
+  `PieTheme::FromSettings`). Always shown, so it can be found and ticked before Pie UI is
+  installed: a grey line says "Pie UI isn't loaded..." until Pie UI answers, and "...hasn't sent
+  its colours yet" while it's ticked and no theme has come.
+- **Events** (`src/PieUi.*`): `PieUi::Init` (in `AddonLoad`) subscribes to `EV_PIE_UI_READY` and
+  `EV_PIEUI_THEME`, then raises `EV_PIE_UI_PING` and `EV_PIEUI_REQUEST_THEME`; Pie UI answers at
+  once if it's loaded, and raises both itself when it loads later. `PieUi::Shutdown`
+  unsubscribes, first thing in `AddonUnload`. Subscribing doesn't depend on the checkbox:
+  without Pie UI nothing ever arrives.
+- **Untrusted payload** (`docs/security-review.md`): `PieTheme::Copy` refuses null, a version other
+  than 1 (reading only its 4 bytes first) and a count of 0 or above 96, and copies at most our
+  `ImGuiCol_COUNT` (53 in ImGui 1.80) colours. The pointer is never kept. A refused theme logs
+  one warning and leaves the last good one.
+- **Threads:** the handlers may run on any thread. They copy the checked palette under a mutex
+  and bump a generation counter; the render thread (`PushPieTheme`) takes a copy only when the
+  generation changed.
+- **Where it applies:** pushed with `PushStyleColor` right after `UiFont::Push` in `Ui::Render`
+  and popped before `UiFont::Pop`, so it covers every window we draw there (the library, the
+  quick menu pop-up, Settings, Import, Export, Move to..., the send log, the welcome and tour,
+  What's new, the error window) and nothing else. Never written into Nexus' shared `ImGuiStyle`.
+  Not on our page in Nexus > Options and not in the Quick Access right-click menu (both are
+  Nexus' windows).
+- **Kept:** our own colours (channels, folders, warnings, the tour's yellow, dimming). `accent`
+  isn't used yet. Fonts aren't shared, so **Text size** is unchanged.
+- **Not handled:** Pie UI has no "unloaded" event, so if it's unloaded while the game runs, our
+  windows keep its last colours until the box is unticked or the game restarts.
+- **Advanced options:** no (owner, 2026-11-29): its own opt-in, off by default, only colours.
+- **Render-thread budget:** per frame while ticked, one atomic read and about 53 pushes and one
+  pop; a copy of about 400 bytes only when the theme changes. No disk or network.
+- **Credit:** README and wiki Home, "Credits" (owner requirement).
 
 ## Starter library
 
@@ -644,8 +713,9 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
     library**, **Take the tour**), *Updates* (**Show what's new after each update**), *Check my
     setup* (see "Check my setup"), and *Advanced options* last, since it changes what the other tabs show (with the frame recorder
     in builds that have it);
-  - **Text and language** (`###chatmsg_tab_text`): *Text size*, *Language*, and *Your own
-    language files* (the opt-in and its buttons);
+  - **Look and language** (`###chatmsg_tab_text`; "Text and language" until 2026-12-04): *Text
+    size*, *Colours* (**Use Pie UI's colours in this addon's windows**, see "Pie UI theme"),
+    *Language*, and *Your own language files* (the opt-in and its buttons);
   - **Library** (`###chatmsg_tab_library`): *How macros look* (**Show each macro's channels after
     its name**, see "Channel names after macros"), *Trash bin*, *Example macros* (**Add the example
     macros**), *Quick menu* (how to open it, Recently sent, **Clear the list**), *Map list*
@@ -664,7 +734,7 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
 *(Built 2026-11-21; `src/TextSize.*` (rules, unit tested in `tests/TextSizeTests.cpp`) and
 `src/UiFont.*` (ImGui side).)*
 
-- A **Text size** dropdown in the settings' Text and language tab (the Settings window and the addon's
+- A **Text size** dropdown in the settings' Look and language tab (the Settings window and the addon's
   Nexus options page; it left the library toolbar on 2026-11-30) lists the
   fonts Nexus gives addons: the default ImGui font as Nexus set it up, and NexusLink's `Font`,
   `FontUI` and `FontBig`. Each entry shows its size in pixels, smallest first; one font offered

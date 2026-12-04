@@ -88,7 +88,7 @@ namespace
     const char* kNewer = R"({
         "format": 1, "saved_by": "2099.01.01.0000.Rel", "kind": "library", "future_top": {"a": [1, 2]},
         "root": {"type": "folder", "id": "0000000000000001", "name": "", "children": [
-            {"type": "folder", "id": "0000000000000002", "name": "F", "colour": "red", "children": [
+            {"type": "folder", "id": "0000000000000002", "name": "F", "icon": "sword", "children": [
                 {"type": "macro", "id": "0000000000000003", "name": "M", "pinned_at": 5, "lines": [
                     {"channel": "say", "message": "hi", "delay_ms": 250},
                     {"channel": "guild_hall", "message": "secret", "whisper_to": "X", "squad_broadcast": true}
@@ -106,7 +106,7 @@ namespace
         CHECK(t.SavedBy() == "2099.01.01.0000.Rel");
         const Node* f = Child(t.Root(), "F");
         const Node* m = f ? Child(*f, "M") : nullptr;
-        CHECK(f && f->Extra && f->Extra->value("colour", std::string()) == "red");
+        CHECK(f && f->Extra && f->Extra->value("icon", std::string()) == "sword");
         CHECK(m && m->Extra && m->Extra->value("pinned_at", 0) == 5);
         CHECK(m && m->Lines.size() == 2);
         if (!m || m->Lines.size() != 2) return;
@@ -118,7 +118,7 @@ namespace
         const json out = t.ToJson();
         CHECK(out["future_top"] == json::parse(R"({"a":[1,2]})"));
         const json& jf = out["root"]["children"][0];
-        CHECK(jf.value("colour", std::string()) == "red");
+        CHECK(jf.value("icon", std::string()) == "sword");
         const json& jm = jf["children"][0];
         CHECK(jm.value("pinned_at", 0) == 5);
         CHECK(jm["lines"][0].value("delay_ms", 0) == 250 && jm["lines"][0].value("channel", std::string()) == "say");
@@ -265,7 +265,7 @@ namespace
         CHECK(mine.FromJson(json::parse(R"({"format":1,"root":{"children":[]}})")));
         const Exchange::Options o;
         const Exchange::Plan plan = Exchange::BuildPlan(mine, mine.Root(), p.Items, o);
-        // The folder (its own "colour") and the macro (unknown fields and channel).
+        // The folder (its own "icon") and the macro (unknown fields and channel).
         CHECK(plan.FromNewer == 2);
         CHECK(plan.Items.size() == 1 && plan.Items[0].FromNewer && plan.Items[0].Children.size() == 1 &&
               plan.Items[0].Children[0].FromNewer);
@@ -322,6 +322,38 @@ namespace
     }
 }
 
+namespace
+{
+    // Folder colours (2026-12-04) are additive: format 1's sample (written before them) reads with
+    // none, a colour is saved and read back, goes along in an export, and a key a newer version
+    // added is kept as it is.
+    void TestFolderColoursAdditive()
+    {
+        Tree old;
+        CHECK(old.FromJson(json::parse(ReadSample("macros_format1.json"))));
+        const Node* raids = Child(old.Root(), "Raids");
+        CHECK(raids && raids->Colour.empty() && !raids->Extra);
+        CHECK(old.ToJson().dump().find("\"colour\"") == std::string::npos); // nothing written for the default
+
+        const json j = json::parse(R"({"format":1,"root":{"children":[
+            {"type":"folder","id":"0000000000000002","name":"A","colour":"blue","children":[]},
+            {"type":"folder","id":"0000000000000003","name":"B","colour":"mauve_2","children":[]}]}})");
+        Tree t;
+        std::vector<std::string> w;
+        CHECK(t.FromJson(j, &w) && w.empty() && kFormatVersion == 1);
+        const Node* a = Child(t.Root(), "A");
+        const Node* b = Child(t.Root(), "B");
+        CHECK(a && a->Colour == "blue" && !a->Extra);
+        CHECK(b && b->Colour == "mauve_2"); // unknown here, kept
+        const json out = t.ToJson();
+        CHECK(out["root"]["children"][0].value("colour", std::string()) == "blue");
+        CHECK(out["root"]["children"][1].value("colour", std::string()) == "mauve_2");
+
+        const Exchange::Package p = Exchange::FromJsonText(Exchange::ExportJson({a}).dump());
+        CHECK(p.Ok() && p.Items.Root().Children.size() == 1 && p.Items.Root().Children[0]->Colour == "blue");
+    }
+}
+
 void RunFormatTests()
 {
     TestFormat1Sample();
@@ -333,4 +365,5 @@ void RunFormatTests()
     TestUtcStamp();
     TestExports();
     TestMoreKept();
+    TestFolderColoursAdditive();
 }

@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 61).
+  next one (the last given is 63).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -64,7 +64,7 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 
 ### 2. The library window
 
-Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. For `channel-tags.png` tick **Show each macro's channels after its name** (gear > Library), and untick it afterwards: the other pictures are taken without it. Take `text-size.png` last, then set the text size back to Nexus font.
+Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. For `folder-colours.png` give three folders a colour (and set them back afterwards if you like). For `channel-tags.png` tick **Show each macro's channels after its name** (gear > Library), and untick it afterwards: the other pictures are taken without it. Take `text-size.png` last, then set the text size back to Nexus font.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
@@ -74,7 +74,8 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 | 52 | `import-export-menu.png` | The toolbar's **Import and export** menu open (**Import...**, **Export all**, **Export some...**, **Exports folder**), the mouse over one so its tooltip shows, with the toolbar's groups visible behind it (since 2026-12-02 the last group is **Send log** and the gear). | Import and export | Needed |
 | 58 | `channel-tags.png` | With **Show each macro's channels after its name** ticked (gear > Library tab): the library tree with four or five macros showing their channels in grey after the name, e.g. `[Squad broadcast]`, `[Party + Say]`, `[Map]`, `[W: Name]` (blur the name, or use a made-up one), one with a hotkey and one favourite (`*`) so the order shows. Crop to the tree. | The macro library | Needed |
 | 53 | `tree-preview.png` | The mouse resting on a macro in the library tree (one with two channels and a short note, e.g. **Two channels**): its preview tooltip with the note in grey and each line with its channel. Crop to the tree and the tooltip. | The macro library | Needed |
-| 17 | `text-size.png` | The library window at the biggest text size, with the Settings window's **Text size** dropdown (gear > Text and language tab) open in front of it. The dropdown left the toolbar (2026-11-30). | The macro library | Captured (2026-11-30), retake |
+| 17 | `text-size.png` | The library window at the biggest text size, with the Settings window's **Text size** dropdown (gear > Look and language tab) open in front of it. The dropdown left the toolbar (2026-11-30). | The macro library | Captured (2026-11-30), retake |
+| 62 | `folder-colours.png` | The library with three or four top-level folders in different colours (e.g. *Raids* red, *WvW* green, *Guild* blue, one left on the default pale yellow) and one of them selected: its details show the **Colour:** row with **Default** and the eight squares, the chosen one framed, under **Favourite**. Crop to the library window. | The macro library | Needed |
 | 54 | `tree-grab-handles.png` | Dragging a macro by its grab handle (the dotted column at the tree's left edge): the drop line between two rows, or a folder framed for "into", and the drag tooltip showing the macro's name and "Above ..." / "Into ...". Crop to the tree. | The macro library | Needed |
 | 37 | `folder-filters.png` | The library with two or three folders that have filters, showing their tags (`Roaming  [WvW]`, `LA  [1 map]`), one of them dimmed because it isn't active here, and that folder selected: its details show **Where it's active** open with WvW ticked, a map listed, and "Not active here". | Filters | Captured (2026-11-30), retake |
 | 20 | `search.png` | The library tree while searching: a word typed in the **Search** box (e.g. `stack`), the "Found: ..." line, an opened folder path with a highlighted match, and one macro marked "(found in its lines)". Crop to the tree pane. | The macro library | Captured (2026-11-30), retake |
@@ -152,7 +153,7 @@ The addon's page in **Nexus > Options** (and our own Settings window, for `setti
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 28 | `options-links.png` | The top of the addon's page in Nexus > Options: the version, the build stamp, the **Chat Messages on GitHub** and **ArenaNet's macro policy** links (the mouse over the policy link, so its address shows), the line under them, and the **General / Backups / Restore** tabs below. | ArenaNet's policies | Needed |
-| 23 | `language-options.png` | The addon's page in Nexus > Options, **Text and language** tab, with the **Language** dropdown open: **Follow Nexus (...)**, English (US), Deutsch, Español, Français with their percentages, and under it **Use language files from the localization folder** unticked (the default) with its grey line. **Advanced options** off (it makes no difference here). | Languages | Needed |
+| 23 | `language-options.png` | The addon's page in Nexus > Options, **Look and language** tab, with the **Language** dropdown open: **Follow Nexus (...)**, English (US), Deutsch, Español, Français with their percentages, and under it **Use language files from the localization folder** unticked (the default) with its grey line. **Advanced options** off (it makes no difference here). | Languages | Needed |
 | 41 | `language-own-files.png` | The same section with **Use language files from the localization folder** ticked: the **Open localization folder** / **Reload language files** buttons and the text under them, and a file of your own in the dropdown (e.g. **Nederlands (0%) - file from your localization folder**, from in-game check Q6). | Languages | Needed |
 | 33 | `options-backups.png` | The **Backups** tab of the addon's options page with backups on: **Make backups of my macros** ticked, **Back up every** 1 day(s), **Copies to keep** 7, the text about the folder and file names, "Last backup: ... UTC." and the **Back up now** / **Open the backups folder** buttons. | Backups and restore | Needed |
 | 34 | `options-restore.png` | The **Restore** tab with 3-4 backups and one safety copy listed: the Date (UTC), Time (UTC), Folders, Macros and Type columns and the **Restore...** buttons (the mouse over a date, so the file name shows). | Backups and restore | Needed |
@@ -170,6 +171,14 @@ The addon's **Language** set to **Deutsch**. Set it back to English afterwards.
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 24 | `library-german.png` | The library window in German (pick **Deutsch**), with a macro selected so the editor shows. | Languages | Needed |
+
+### 10. Pie UI's colours
+
+[Pie UI](https://github.com/PieOrCake/pie_ui) installed, with a theme picked in it (a colourful one shows the difference best), and **Use Pie UI's colours in this addon's windows** ticked (gear > Look and language). **Advanced options** off. Untick it afterwards if you don't want it.
+
+| # | File name | What to capture | Used in | Status |
+|---|---|---|---|---|
+| 63 | `pie-ui-theme.png` | The library window (a few folders, one with a colour, and a macro selected) in Pie UI's colours, and the **Chat Messages settings** window beside it on the **Look and language** tab, showing *Text size* and the *Colours* section with the box ticked. A bit of Pie UI's own HUD in view helps show that they match. | The macro library | Needed |
 
 ## Retakes
 
@@ -190,7 +199,7 @@ its row in the list moves to Done.
 | `folder-filters.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |
 | `search.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |
 | `trash-bin.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |
-| `text-size.png` | The Text size dropdown left the toolbar (2026-11-30): retake with the Settings window's **Text size** dropdown (gear > Text and language tab) open in front of the library at the biggest size, as its row says. | 2026-11-30 |
+| `text-size.png` | The Text size dropdown left the toolbar (2026-11-30): retake with the Settings window's **Text size** dropdown (gear > Look and language tab) open in front of the library at the biggest size, as its row says. | 2026-11-30 |
 
 ## Done
 

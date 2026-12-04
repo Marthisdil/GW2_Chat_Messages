@@ -69,8 +69,19 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    reading), the entry and name caps in `GameBinds.h`, our attribute-only XML parser (no
    DOCTYPE/ENTITY, only the five named entities, values without `<`, numbers at most 6 digits),
    the JSON depth check before nlohmann, and that names reach ImGui only as `%s` arguments.
-7. **Our own files** (`macros.json`, `settings.json`, `.bak`, `backups\*.json`): may be hand-edited
-   or damaged; an unreadable file is renamed aside, never overwritten. Backups are read (capped at
+7. **Another addon's event payload: Pie UI's theme** (`src/PieTheme.*`, `src/PieUi.*`, since
+   2026-12-04): Pie UI raises `EV_PIEUI_THEME` with a pointer to its palette; any addon can raise
+   that event with any pointer. Nexus doesn't pass a size, so `PieTheme::Copy` reads the version
+   (4 bytes) first and the whole fixed-size struct only for version 1, refuses null, another
+   version and a count of 0 or above 96, and copies at most our `ImGuiCol_COUNT` colours; the
+   pointer is never kept. The handler may run on any thread: it only copies under a mutex, and
+   the render thread pushes the copy around our own windows (never into Nexus' shared style).
+   Both events are unsubscribed first in `AddonUnload`. A wrong colour can only make our windows
+   hard to read; nothing from it is sent or saved.
+8. **Our own files** (`macros.json`, `settings.json`, `.bak`, `backups\*.json`): may be hand-edited
+   or damaged; an unreadable file is renamed aside, never overwritten. A folder's `"colour"` is
+   only kept as a short key of `a-z`, `0-9`, `_` and `-` (`MacroTree::ValidColourKey`), never
+   drawn as text. Backups are read (capped at
    32 MB) only under names `Backups::ParseFileName` accepts, and a restore checks the whole file
    before the library changes.
 

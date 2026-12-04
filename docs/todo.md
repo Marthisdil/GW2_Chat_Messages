@@ -25,10 +25,12 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md`. As of 2026-12-03 (build `e9e4f0a`), sessions A, B and D
+Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `5b94fb0`), sessions A, B and D
 are done (in its "Done" section), and so are F2 to F9, X8 and X10. F1 waits for a re-test (Ctrl+F1
-is another program's Windows shortcut on the owner's PC: use Ctrl+Shift+F1), and F10 is new. The
-rest is still to do; its "Progress" table has where each session stands.
+is another program's Windows shortcut on the owner's PC: use Ctrl+Shift+F1). F10 (Windows
+shortcuts) and F11 to F15 (the game's and Nexus' keys, #150) are new and not run yet, and so is
+session AA (folder colours and Pie UI's colours, 2026-12-04). The rest is still to do; its
+"Progress" table has where each session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).
@@ -113,66 +115,10 @@ The channel tags, the quick menu keys and the send log were built on 2026-12-02,
 ("Channel names after macros", "Quick menu search" under "Features", and "Send log", in
 `docs/design.md`). The send log didn't need the sender after all: it's built on the render
 thread from what the UI already learns when a send starts and ends.
+Folder colours and Pie UI's theme (with its own checkbox, always shown) were built on 2026-12-04
+("Folder colours" and "Pie UI theme" in `docs/design.md`). The section is empty until more ideas
+move up.
 
-### Folder colours (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **small**. One optional field on folders (`macros.json`, additive, so `kFormatVersion` stays), kept in exports and imports, a palette in the folder's editor, and the tree row drawn in it. Needs format tests and a sample.
-
-Pick a colour for a folder (a small palette, not free RGB) so *Raids*, *WvW* and *Guild* stand
-out; macros keep their channel colour. Saved in `macros.json` (additive) and kept in exports.
-- **Player:** a large tree reads faster. **Developer:** small; one field, one picker in the
-  folder's editor.
-
-**Advanced option?** No: looks only.
-
-### Use Pie UI's theme for our windows (added 2026-11-29, owner)
-
-[Pie UI](https://github.com/PieOrCake/pie_ui) is a Nexus addon that replaces the game's HUD and
-has themes of its own. When it's installed and loaded, show a checkbox in the settings (Text
-and language tab, next to **Text size**), for example **Use Pie UI's colours in this addon's windows**, so our
-windows match the theme the player picked in Pie UI. While Pie UI isn't loaded, the checkbox
-isn't shown and our windows keep Nexus' look (the setting is kept for next time).
-
-**How (from Pie UI's published API, `PieUiAPI.h` and `INTEGRATION.md`, API version 1):** plain
-Nexus named events, so there's no hard dependency and nothing happens without Pie UI.
-- **Is it there?** Raise `EV_PIE_UI_PING`; Pie UI answers `EV_PIE_UI_READY` (it also raises that
-  when it loads). Show the checkbox only after a `READY` this session.
-- **The colours:** subscribe to `EV_PIEUI_THEME` and raise `EV_PIEUI_REQUEST_THEME` on load. The
-  payload is a `PieUiTheme`: `version` (1), `accent` (not an ImGui colour), `count` and
-  `colors[96]`, `IM_COL32` values indexed by `ImGuiCol_`. Pie UI raises it again whenever the
-  player changes theme or trim colour. The pointer is only valid during the call: copy it.
-- **Our side:** the event handler may run on another thread, so it only copies the struct under a
-  small lock (or into a double buffer); the render thread applies it. Push the colours only around
-  our own windows (`PushStyleColor` for each slot, popped after), never into Nexus' shared
-  `ImGuiStyle`, so Nexus and other addons are untouched. Copy `min(count, ImGuiCol_COUNT)`
-  entries (ImGui 1.80 here); check that Pie UI's indexes match ours (same Nexus ImGui) and
-  ignore a struct with another `version`.
-- **Untrusted input:** the payload comes from another addon. Check for null, the version and the
-  count before reading, and never keep the pointer. Add it to `docs/security-review.md`'s
-  untrusted inputs.
-- **Our own colours** (channel colours, the yellow and red notes, folder colour, dimming) stay as
-  they are, but check that they read well on Pie UI's themes (all dark; Nyan Cat is the loud
-  one). `accent` could outline the tour's target and the drop marker. Fonts aren't shared (only
-  colours), so **Text size** is unchanged.
-- **Licence:** Pie UI is closed source with a proprietary licence; its repository publishes the
-  API for addon authors to use. Write our own few lines for the event names and the struct from
-  the documented contract rather than copying files in, and check with its author if unsure.
-- **Credit (owner, 2026-11-29), in the same PR as the feature:** add a line to the README's
-  **Credits** section (and the wiki's `Home.md` Credits, which mirrors it) attributing Pie UI to
-  its author, PieOrCake, with a link to the repository, for example: "To match
-  [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-addon API that its
-  author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
-  making it available." First person, like the rest of the README. "AI Disclosure" stays the last
-  section.
-- **Unload:** unsubscribe from both events in `AddonUnload`.
-- **Frame rate:** copying about 400 bytes when the theme changes; per frame, about 50
-  `PushStyleColor` calls per window while the box is ticked. No disk or network.
-- Ties in with the UI review (`docs/design.md`, "Library look"): that keeps Nexus' theme by
-  default, and this is the player's own opt-in exception.
-
-**Advanced option?** No (owner, 2026-11-29): the checkbox only shows when Pie UI is loaded, is its
-own opt-in (off by default), and only changes colours, nothing about what's sent. Like
-**Use language files from the localization folder**, it has its own checkbox instead.
 
 ## 3. Bigger features
 

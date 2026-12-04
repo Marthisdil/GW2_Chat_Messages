@@ -40,6 +40,7 @@
 #include "ErrorReport.h"
 #include "Examples.h"
 #include "Exchange.h"
+#include "FolderColours.h"
 #include "GameBinds.h"
 #include "Globals.h"
 #include "Hotkeys.h"
@@ -48,6 +49,8 @@
 #include "MapNames.h"
 #include "MacroTree.h"
 #include "Mumble.h"
+#include "PieTheme.h"
+#include "PieUi.h"
 #include "Placeholders.h"
 #include "QuickLists.h"
 #include "ReleaseNotes.h"
@@ -97,6 +100,14 @@ namespace
     const ImVec4 kOkColor    {0.55f, 0.85f, 0.50f, 1.0f}; // "Check my setup": OK
     const ImVec4 kFolderColor{0.88f, 0.86f, 0.70f, 1.0f};
     const ImVec4 kTrashColor {0.62f, 0.62f, 0.62f, 1.0f};
+
+    // A folder's name colour: its palette colour, or the default folder colour (also for a key a
+    // newer version added). Eight string compares at most: cheap enough per drawn row.
+    ImVec4 FolderColourVec(const MacroTree::Node& aFolder)
+    {
+        const FolderColours::Entry* e = FolderColours::Find(aFolder.Colour);
+        return e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor;
+    }
     const ImVec4 kCountNearColor {1.00f, 0.92f, 0.15f, 1.0f}; // character counter, 150+: yellow
     // The first-run colour: the tour's outline around the part a step is about, and the border of
     // the tour's box and the welcome window.
@@ -188,6 +199,12 @@ namespace
     // settings.json "channel_tags": a macro's channels in grey after its name in the library tree
     // and the quick menu, not only its colour (off by default).
     bool s_ChannelTags = false;
+    // Pie UI's theme on our windows (docs/design.md, "Pie UI theme"): the setting, the last theme
+    // copied from PieUi (with its generation), and how many colours this frame pushed.
+    bool            s_PieThemeOn  = false;
+    PieTheme::Theme s_PieTheme;
+    uint32_t        s_PieThemeGen = 0;
+    int             s_PiePushed   = 0;
     constexpr const char* kChannelTagsSetting = "channel_tags";
 
     // Name popup (new folder, new macro, rename).
@@ -1371,6 +1388,44 @@ namespace
                               QuickLists::kMaxFavourites);
     }
 
+    // A folder's colour (docs/design.md, "Folder colours"): Default, then the palette's swatches, in
+    // a row that wraps. The chosen one has a frame. Only the name's colour; macros keep theirs.
+    void DrawFolderColourRow(Node& aFolder)
+    {
+        const float size = ImGui::GetFrameHeight();
+        const ImVec2 swatch(size, size);
+        const ImGuiColorEditFlags flags = ImGuiColorEditFlags_NoTooltip | ImGuiColorEditFlags_NoAlpha | ImGuiColorEditFlags_NoDragDrop;
+        const ImU32 frame = ImGui::GetColorU32(ImGuiCol_Text);
+        UiFont::Row row;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Colour:"));
+        const auto pick = [&](const char* aId, const ImVec4& aColour, const char* aTip, const std::string& aKey) {
+            row.Next(size);
+            if (ImGui::ColorButton(aId, aColour, flags, swatch) && aFolder.Colour != aKey)
+            {
+                aFolder.Colour = aKey;
+                MarkDirty();
+            }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", aTip);
+            if (aFolder.Colour == aKey)
+            {
+                const float pad = Px(2.0f);
+                const ImVec2 lo = ImGui::GetItemRectMin(), hi = ImGui::GetItemRectMax();
+                ImGui::GetWindowDrawList()->AddRect(ImVec2(lo.x - pad, lo.y - pad), ImVec2(hi.x + pad, hi.y + pad), frame, 0.0f, 0, pad);
+            }
+        };
+        pick("##colour_default", kFolderColor, T("Default"), std::string());
+        for (size_t i = 0; i < FolderColours::Count(); i++)
+        {
+            const FolderColours::Entry& e = FolderColours::Palette()[i];
+            ImGui::PushID(static_cast<int>(i));
+            pick("##colour", ImVec4(e.R, e.G, e.B, 1.0f), Localization::Lookup(e.Label), e.Key);
+            ImGui::PopID();
+        }
+        if (!aFolder.Colour.empty() && !FolderColours::Find(aFolder.Colour))
+            ImGui::TextDisabled(T("Its colour is from a newer version of this addon, so it's shown in the default colour here."));
+    }
+
     // Cooldown: how long the hotkey waits before sending this macro again (0 = off).
     void DrawCooldownRow(Node& aMacro)
     {
@@ -2239,7 +2294,7 @@ namespace
             // changed, so clearing the search brings the tree back as it was.
             const bool forced = s_Search.ForcedOpen(aNode.Id);
             ImGui::SetNextItemOpen(forced || aNode.Expanded, ImGuiCond_Always);
-            ImVec4 folderColor = kFolderColor;
+            ImVec4 folderColor = FolderColourVec(aNode);
             if (!IsActiveHere(aNode, WhereAmI())) folderColor.w *= 0.45f; // its filter (or a folder above) is off here: dimmed
             ImGui::PushStyleColor(ImGuiCol_Text, folderColor);
             open = ImGui::TreeNodeEx("##node", flags, "%s", label.Text.c_str());
@@ -3945,6 +4000,7 @@ namespace
             ImGui::TextDisabled(T("Folder level %d of %d"), level, kMaxFolderDepth);
             ImGui::TextDisabled(T("Contains %zu folder(s) and %zu macro(s)"), folders, macros);
             DrawFavouriteRow(*node);
+            DrawFolderColourRow(*node);
             DrawFilters(*node);
             ImGui::Spacing();
             UiFont::Row newRow;
@@ -4047,7 +4103,7 @@ namespace
     // here is faded). Folders without any macro are left out.
     bool BeginFolderMenu(const Node& aFolder, const char* aLabel, bool aDim)
     {
-        ImVec4 color = kFolderColor;
+        ImVec4 color = FolderColourVec(aFolder);
         if (aDim) color.w *= kDimAlpha;
         ImGui::PushStyleColor(ImGuiCol_Text, color);
         const bool open = ImGui::BeginMenu(aLabel);
@@ -4094,7 +4150,7 @@ namespace
             {
                 if (HasActiveMacros(n, aHere))
                 {
-                    ImGui::PushStyleColor(ImGuiCol_Text, kFolderColor);
+                    ImGui::PushStyleColor(ImGuiCol_Text, FolderColourVec(n));
                     const bool open = ImGui::BeginMenu(n.Name.c_str());
                     ImGui::PopStyleColor();
                     if (open)
@@ -4715,7 +4771,7 @@ namespace
             const bool showChildren = src.IsFolder() && !item.Children.empty();
             ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_SpanAvailWidth;
             if (!showChildren) flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen | (src.IsMacro() ? ImGuiTreeNodeFlags_Bullet : 0);
-            ImGui::PushStyleColor(ImGuiCol_Text, src.IsFolder() ? kFolderColor : ImGui::GetStyleColorVec4(ImGuiCol_Text));
+            ImGui::PushStyleColor(ImGuiCol_Text, src.IsFolder() ? FolderColourVec(src) : ImGui::GetStyleColorVec4(ImGuiCol_Text));
             // A hotkey that comes along is shown as in the library tree, so it can be checked first.
             const bool showKey = s_ImportOpt.KeepHotkeys && src.IsMacro() && !src.Hotkey.Empty();
             const bool open = showKey ? ImGui::TreeNodeEx("##item", flags, "%s  [%s]", src.Name.c_str(), Hotkey::Display(src.Hotkey).c_str())
@@ -4907,7 +4963,7 @@ namespace
             if (hasChildren) flags |= ImGuiTreeNodeFlags_DefaultOpen;
             else flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen | (n.IsMacro() ? ImGuiTreeNodeFlags_Bullet : 0);
             const EChannel first = n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel;
-            ImGui::PushStyleColor(ImGuiCol_Text, n.IsFolder() ? kFolderColor : ChannelColorVec(first));
+            ImGui::PushStyleColor(ImGuiCol_Text, n.IsFolder() ? FolderColourVec(n) : ChannelColorVec(first));
             const bool open = ImGui::TreeNodeEx("##item", flags, "%s", n.Name.c_str());
             ImGui::PopStyleColor();
             if (Exchange::IsPartlyPicked(s_ExportPick, n))
@@ -7422,6 +7478,43 @@ namespace
         ImGui::PopTextWrapPos();
     }
 
+    // "Use Pie UI's colours": always shown (it can be ticked before Pie UI is there), with a grey
+    // line saying whether Pie UI is loaded. Its own opt-in, not behind Advanced options.
+    void DrawPieThemeOption()
+    {
+        if (ImGui::Checkbox(T("Use Pie UI's colours in this addon's windows"), &s_PieThemeOn))
+        {
+            if (!Storage::SaveSetting(PieTheme::kSetting, s_PieThemeOn))
+                LogF(LOGL_WARNING, "The Pie UI colours setting couldn't be saved.");
+        }
+        HelpMarker(T("Pie UI is another Nexus addon, with themes of its own. On: this addon's windows (the library, "
+                     "the quick menu, Settings and the others, but not its page in Nexus' options) take the colours "
+                     "of the theme you picked in Pie UI, and follow it when you change it there. Channel colours, "
+                     "folder colours and warnings stay as they are. Off: Nexus' look, like other addons."));
+        if (!PieUi::Loaded())
+            ImGui::TextDisabled("%s", T("Pie UI isn't loaded, so this addon's windows keep Nexus' look."));
+        else if (s_PieThemeOn && s_PieTheme.Count == 0)
+            ImGui::TextDisabled("%s", T("Pie UI is loaded, but hasn't sent its colours yet."));
+    }
+
+    // Pie UI's colours around our windows only (never into Nexus' shared style), while the box is
+    // ticked and a theme has arrived. Per frame: one atomic read, and about 50 pushes and pops.
+    void PushPieTheme()
+    {
+        s_PiePushed = 0;
+        PieUi::Get(s_PieTheme, s_PieThemeGen); // copies only when a new theme arrived
+        if (!s_PieThemeOn || s_PieTheme.Count == 0) return;
+        for (uint32_t i = 0; i < s_PieTheme.Count && i < ImGuiCol_COUNT; i++)
+            ImGui::PushStyleColor(static_cast<ImGuiCol>(i), s_PieTheme.Colors[i]);
+        s_PiePushed = static_cast<int>(std::min<uint32_t>(s_PieTheme.Count, ImGuiCol_COUNT));
+    }
+
+    void PopPieTheme()
+    {
+        if (s_PiePushed > 0) ImGui::PopStyleColor(s_PiePushed);
+        s_PiePushed = 0;
+    }
+
     // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
     // window (docs/design.md, "Settings window"). One function, so both always show the same
     // settings: they read and write the same values, and a change in one shows in the other at
@@ -7466,12 +7559,15 @@ namespace
             DrawAdvancedOption();
             ImGui::EndTabItem();
         }
-        if (ImGui::BeginTabItem(T("Text and language###chatmsg_tab_text")))
+        if (ImGui::BeginTabItem(T("Look and language###chatmsg_tab_text")))
         {
             SettingsHeading(T("Text size"), true);
             UiFont::DrawCombo(T("Text size"));
             if (aOwnWindow) ImGui::TextDisabled(T("The size of the text in this addon's windows, this one included."));
             else ImGui::TextDisabled(T("The size of the text in this addon's windows (not this page)."));
+
+            SettingsHeading(T("Colours"));
+            DrawPieThemeOption();
 
             SettingsHeading(T("Language"));
             DrawLanguageOptions();
@@ -7618,6 +7714,7 @@ void Ui::Init()
         s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
+        s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
         const auto asked = settings.find(kKeysAskedSetting);
         s_KeysAsked = asked != settings.end() && asked->is_boolean() && asked->get<bool>();
         const auto sections = settings.find(EditorLayout::kSetting);
@@ -7818,6 +7915,7 @@ void Ui::Render()
     }
     UiFont::NewFrame();
     UiFont::Push(); // the chosen text size, for our windows only
+    PushPieTheme(); // Pie UI's colours, for our windows only, when that's ticked
     if (s_WelcomePending && InGameplay()) // a first run: the library opens, with the welcome in front
     {
         s_WelcomePending = false;
@@ -7866,6 +7964,7 @@ void Ui::Render()
         DrawErrorWindow();
         DrawReportWindow(); // after the error window, so it's in front of it
     }
+    PopPieTheme();
     UiFont::Pop();
     {
         const PerfRec::Scope perf(Perf::Section::Saves);
