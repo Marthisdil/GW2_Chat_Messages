@@ -179,6 +179,38 @@ go to the box, never to the game.
 Only one macro is sent at a time. A trigger that comes in while a macro is still being sent is
 ignored (the [send log](#send-log) lists it).
 
+## Waiting until you've finished typing
+
+Normally a macro you send while the game's chat box is open (you're typing) isn't sent: the
+addon tells you "A text box is open in game". With **Wait until I've finished typing in chat**
+ticked (settings, **General** tab, **Sending macros**; off by default), it waits instead and goes
+out once you're done:
+
+- It's for **Send now** and the **quick menu**. **Hotkeys never wait**: while you type, their
+  keys are letters going into chat, so they're ignored as before.
+- The wait starts when you **close chat**. The macro goes out after the delay you set next to
+  the checkbox, **2 to 10 seconds** (2 by default). If you open chat again, switch to another
+  window, or a loading screen comes up during the delay, the delay starts over once you're back.
+- A small box shows the waiting macro, `"Say hello": waiting for chat to close...`, then the
+  countdown, `"Say hello": sends in 2 s`, with **Cancel**. It starts at the top centre of the
+  screen; drag it anywhere and it stays there.
+- **It isn't sent**, and an alert says why, if you **change map** while it waits, if it's **still
+  waiting after 60 seconds** (chat stayed open, or you were away), or if you delete the macro.
+  **Cancel** and turning the setting off drop it too, without an alert.
+- **One at a time:** while one macro waits, starting another is refused ("... is waiting for
+  chat. Cancel it first."), and hotkeys are ignored.
+- When it's due, everything is checked again, as for any send: the game in front, in
+  gameplay, chat closed. What goes out is the macro as it is then, so an edit you make while it
+  waits counts. Send now still ignores the macro's filters, as always.
+- The [send log](#send-log) shows it as **Waiting for chat**, then **Sent** with how long it
+  waited ("Sent 1 line. (Waited 7 s for chat.)"), or **Not sent** with the reason.
+
+<!-- screenshot: chat-wait-box.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the waiting box with its countdown and Cancel.*
+
+<!-- screenshot: chat-wait-setting.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Sending macros setting in the General tab.*
+
 ## Send log
 
 "Did my hotkey fire?" The **Send log** window lists your last 50 sends since the game started,
@@ -193,8 +225,12 @@ Each row has the time, the macro, how you started it (**Send now**, **Hotkey** w
 - **Refused** (yellow): it never started, and why (a text box was open, the game window wasn't
   focused, an advanced option is off...).
 - **Ignored** (grey): a hotkey press that didn't start anything, because another macro was still
-  being sent, its cooldown wasn't over, or you pressed it again within a second. The same press
-  repeated shows once, as "Ignored x3".
+  being sent or [waiting for chat](#waiting-until-youve-finished-typing), its cooldown wasn't
+  over, or you pressed it again within a second. The same press repeated shows once, as
+  "Ignored x3".
+- **Waiting for chat** (grey): held until you've finished typing; it changes to **Sent**,
+  **Failed** or **Not sent** (yellow, with the reason: you cancelled it, changed map, chat was
+  open too long...).
 
 A hotkey pressed while a text box is open (chat, or a box in the addon) goes to that box, so it
 isn't listed.

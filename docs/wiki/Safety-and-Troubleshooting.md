@@ -70,7 +70,9 @@ this section and runs the check.
 | Nexus doesn't know your "Chat" key | Set the Chat key in Nexus > Options > Game Keybinds to match the game. [Check my setup](#check-my-setup) lists what else is missing. |
 | Nexus doesn't know your "Squad Broadcast" chat key | The same, for Squad Broadcast. Only needed for broadcast lines. |
 | Chat didn't open | Check that the Chat key in Nexus matches your game setting. |
-| A text box is open in game | You were typing in chat or another text box. Close it and try again. |
+| A text box is open in game | You were typing in chat or another text box. Close it and try again, or tick **Wait until I've finished typing in chat** in the settings ([Sending macros](Sending-Macros#waiting-until-youve-finished-typing)). |
+| ... wasn't sent: you changed map / chat was open too long | A macro waiting for you to finish typing was dropped. Send it again. |
+| ... is waiting for chat. Cancel it first. | Another macro is waiting for you to finish typing. Wait for it, or click **Cancel** in its box. |
 | A Shift, Ctrl, Alt or Windows key is held down | Release it and try again. |
 | Already sending a macro | Wait for it to finish. |
 | Chat closed while typing | You clicked away or pressed Escape. Send it again. |

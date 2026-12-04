@@ -712,7 +712,8 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   Restore). By what they're about, in this order:
   - **General** (`###chatmsg_tab_general`): *Your library* (where it's saved, **Open macro
     library**, **Take the tour**), *Updates* (**Show what's new after each update**), *Check my
-    setup* (see "Check my setup"), and *Advanced options* last, since it changes what the other tabs show (with the frame recorder
+    setup* (see "Check my setup"), *Game keys* (see "Game keys"), *Sending macros* (**Wait until
+    I've finished typing in chat**, see "Waiting for chat"), and *Advanced options* last, since it changes what the other tabs show (with the frame recorder
     in builds that have it);
   - **Look and language** (`###chatmsg_tab_text`; "Text and language" until 2026-12-04): *Text
     size*, *Colours* (**Use Pie UI's colours in this addon's windows**, see "Pie UI theme"),
@@ -1314,6 +1315,69 @@ channel summary, unit tested in `tests/SendLogTests.cpp`), the window and the en
   finished only when a send starts, is refused or ignored, or ends (a few short strings); the
   window draws at most 50 table rows, only while it's open.
 
+## Waiting for chat
+
+*(Agreed with the owner 2026-12-03, from the todo list (1.3, "Wait for the player to finish
+typing in chat"); `src/ChatWait.*` (the rules, unit tested in `tests/ChatWaitTests.cpp`), the
+box, the setting and the log entries in `Ui.cpp`.)*
+
+Today a macro started while the game's chat box is open (MumbleLink `IsTextboxFocused`: the player
+is typing) is refused ("A text box is open in game..."). With this setting on, it's held instead
+and sent once the player has finished typing.
+
+- **The setting:** settings window, **General** tab, a new **Sending macros** heading just above
+  "Advanced options" (which stays last): the checkbox **Wait until I've finished typing in chat**
+  (off by default) and, next to it, a number box **2 to 10 seconds** (default **2**), the delay.
+  Saved in `settings.json` as `"wait_for_chat"` (bool) and `"wait_for_chat_sec"` (int, clamped
+  to 2-10 on load): additive. The delay box is greyed out while the checkbox is off.
+- **What's held:** a macro started by **Send now** (button or the tree's right-click), a click
+  in the quick menu or its search, when the setting is on and the game's chat box is open at that
+  moment. **Hotkeys are never held**: while chat is open their keys are letters being typed
+  (`Hotkeys.cpp` ignores them, as before). A macro linked to a text file while Advanced options
+  are off is refused at once, as today, never held.
+- **One at a time:** one macro may wait. Starting another (Send now, the quick menu) while one
+  waits is refused with the reason ("Say hello is waiting for chat. Cancel it first."); the same
+  macro again: "It's already waiting for chat." A hotkey pressed while a macro waits (chat
+  closed, the delay running) is ignored and logged ("A macro is waiting for chat."), like a press
+  while sending.
+- **When it's sent:** the delay starts when the chat box closes and the game is in front and in
+  gameplay; when the delay is over and all of that still holds, it's sent through the normal path
+  (`SendMacro`, then `Sender::Start`, which checks everything again; `Sender` and `SendPlan` are
+  unchanged). If chat opens again, the game goes to the background or a loading screen comes up
+  during the delay, the delay **starts over** once things are back (the player always gets the
+  full delay after coming back). It's sent with the rules of the place it was started from: Send
+  now ignores filters, as today. What's sent is what the macro holds when it goes out (an edit
+  during the wait counts).
+- **When it's dropped** (never sent, with a Nexus alert "Say hello wasn't sent: ..."):
+  - **the map changed** (MumbleLink's map id differs from the one it was started on);
+  - **60 s** after it was started, if it's still waiting for anything (chat still open, game in
+    the background, loading). A delay already running when the 60 s pass still finishes, so a
+    macro is never dropped a second before it would have gone out;
+  - **Cancel** in the box;
+  - the macro was deleted (or moved to the trash bin) meanwhile;
+  - the setting was turned off.
+  Unloading the addon drops it silently.
+- **The box** (`###chatmsg_chatwait`): a small window with no title bar, sized to its text, shown
+  only while a macro waits: "Say hello: waiting for chat to close..." and, once the delay runs,
+  "Say hello: sends in 2 s", with a **Cancel** button. It starts at the top centre of the screen
+  the first time; the player can drag it and ImGui remembers where (like our other windows). It
+  uses the addon's text size and colours, and shows whether the library is open or not.
+- **Send log:** one row per held macro (`SendLog::EResult::Waiting`, "Waiting for chat"), which
+  becomes **Sending** when it goes out and then **Sent** or **Failed** as today, with the wait
+  added to the detail ("Sent 2 lines. (Waited 7 s for chat.)"), or **Not sent** with the reason
+  (cancelled, map changed, chat open 60 s, the macro deleted, the setting turned off).
+- **Recently sent** (quick menu) and the cooldown count the macro only once it actually goes
+  out.
+- **The rules** (`ChatWait`, no Nexus or ImGui): `Hold` (the macro id, where it was started from,
+  the start time and map), `Cancel`, and `Tick(facts, now)`, given whether chat is open, the game
+  is in front and in gameplay, the map id and whether the macro still exists, and answering
+  **wait** (with the seconds left once the delay runs), **send** or **drop** with the reason. Times
+  are `ImGui::GetTime()`.
+- **Advanced options:** no. It only makes sending safer and is its own opt-in, off by default.
+  **Saved files:** `settings.json` gains two fields (additive). **Render-thread budget:** nothing
+  while no macro waits; while one does, one `Tick` per frame (a few comparisons) and the small box.
+  **Input path:** the wait is on the render thread; no new thread; `Sender`/`SendPlan` unchanged.
+
 ## Test checklists
 
 Owner, 2026-12-02 (todo 3.1). Two windows for working through `docs/in-game-tests.md` and
@@ -1557,6 +1621,9 @@ Rules this addon follows:
   If it is still held, abort.
 - **Don't fire** when a text box is already focused (`Mumble IsTextboxFocused`, meaning the user
   is typing), when the game is not focused, or when not in gameplay (`NexusLink.IsGameplay`).
+  With **Wait until I've finished typing in chat** on, a macro started from Send now or the
+  quick menu while chat is open is held on the render thread and sent later through the same
+  checks (see "Waiting for chat"); hotkeys are never held.
 - **Every step is verified.** After opening chat, wait (bounded) for `IsTextboxFocused`. After
   each Enter, wait for it to clear. If anything fails, close chat with a single Escape (only if
   the box is still focused, and only if we opened it: a chat box the user opened is never

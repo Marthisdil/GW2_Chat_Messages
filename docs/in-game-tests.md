@@ -55,28 +55,29 @@ current build.
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed twice (Ctrl+F1 is another program's Windows shortcut on the tester's PC); re-test with Ctrl+Shift+F1. F10 new (2026-12-03). F11 to F15 new (2026-12-03, game keys): the game's Control Options and Nexus' Keybinds (changes put back at the end). F15: F13's `Two`. |
-| 5 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 6 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
-| 7 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
-| 8 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 9 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
-| 10 | G. Quick menu | 2 | A3, F1. | Not run yet |
-| 11 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet |
-| 12 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
-| 13 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet |
-| 14 | O. Trash bin | 2 | Nothing. | Not run yet |
-| 15 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Not run yet |
-| 16 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet |
-| 17 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
-| 18 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
-| 19 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 20 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet |
-| 21 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet |
-| 22 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
-| 23 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
-| 24 | M. Text size | 4 | Nothing. | Not run yet |
-| 25 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
-| 26 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet |
+| 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). All new (2026-12-03). | Not run yet |
+| 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
+| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
+| 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
+| 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
+| 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
+| 11 | G. Quick menu | 2 | A3, F1. | Not run yet |
+| 12 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet |
+| 13 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
+| 14 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet |
+| 15 | O. Trash bin | 2 | Nothing. | Not run yet |
+| 16 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Not run yet |
+| 17 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet |
+| 18 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
+| 19 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
+| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
+| 21 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet |
+| 22 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet |
+| 23 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
+| 24 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
+| 25 | M. Text size | 4 | Nothing. | Not run yet |
+| 26 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
+| 27 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
 
 ## How to report
@@ -230,6 +231,64 @@ Note: rename `Test keys.xml` to `.txt` for a moment (and if Nexus' `GameBinds.xm
 this part), **Read them again**: the section says where it now comes from, and Check my setup's
 Game keys line follows it ("only GW2's defaults known" is a **Note** with the steps). Rename it
 back. With Advanced options on and off, F11 to F15 look the same.
+
+### AB. Waiting for chat
+
+New 2026-12-03 (**Wait until I've finished typing in chat**, [Sending
+macros](wiki/Sending-Macros.md#waiting-until-youve-finished-typing)). Have chat visible and the
+send log open (library toolbar > **Send log**) to see each step. "Open chat and type" means: press
+your chat key, type a few letters (`hello`), and leave the box open without sending.
+
+**AB1. The setting.** Settings (gear) > **General**: a **Sending macros** section just above
+*Advanced options*, with **Wait until I've finished typing in chat** unticked (the default) and,
+greyed out, "Send it this long after chat closes: 2 seconds (2 to 10)". Tick it: the number box
+works; type 1 (it becomes 2), 11 (it becomes 10), then 3. Reload the addon (or restart the
+game): still ticked, still 3. The (?) explains it.
+
+**AB2. Off still refuses.** Untick it. Open chat and type, then **Send now** on `Say`: refused
+("A text box is open in game..."), nothing typed into your chat box (your `hello` is still
+there, unchanged), the log says **Refused**, and no waiting box. Tick it again (3 s) for the rest.
+
+**AB3. Held, then sent.** Open chat and type `hello`, then **Send now** on `Say` (click it with
+the mouse while chat stays open). A small box appears near the top centre: `"Say": waiting for
+chat to close...` with **Cancel**; nothing is typed into your chat box and the log shows **Waiting
+for chat**. Press Enter to send your own `hello`: it goes out exactly as you typed it. The box
+counts down (`sends in 3 s`, 2, 1), then `Say` goes out normally, the box goes away, and the log
+row turns **Sent** with "(Waited N s for chat.)". Afterwards: Tab targets, movement and your
+skills work as usual. **Question:** was the 3 s delay long enough, or did the chat box popping
+open surprise you?
+
+**AB4. The delay starts over.** Hold `Say` again as in AB3 and close chat with Escape this time
+(the box counts down). During the countdown: open chat again: the box goes back to "waiting for
+chat to close...". Close it: a full 3 s again. During the next countdown, Alt+Tab to another
+window for a few seconds and back: a full 3 s again after you're back, never sent while you were
+away. Then it goes out.
+
+**AB5. One at a time, hotkeys never wait.** Open chat and type, then pick `Two` in the quick
+menu (right-click the chat bubble icon): held, the box shows `"Two"`. While chat is still open,
+press `Say`'s hotkey (Ctrl+Shift+F1): the letters/keys go to chat as usual and nothing is held or
+listed. **Send now** on `Say`: refused (""Two" is waiting for chat. Cancel it first.");
+**Send now** on `Two`: refused ("It's already waiting for chat."). Close chat and, during the
+countdown, press Ctrl+Shift+F1: nothing extra is sent, and the log lists it **Ignored** ("A macro
+was waiting for chat."). `Two` then goes out once.
+
+**AB6. Cancel and turning it off.** Hold `Say` (chat open), click **Cancel** in the box: the box
+goes, nothing is sent (not even after closing chat), no alert, and the log row says **Not sent**
+"You cancelled it.". Hold it again, then untick the setting in the settings window: same, with
+"Waiting for chat was turned off.". Tick it again.
+
+**AB7. Dropped with an alert.** (a) Hold `Say` and keep chat open for over a minute: a Nexus
+alert ""Say" wasn't sent: chat was open too long.", the box goes, the log says **Not sent**.
+(b) Set the delay to 10, hold `Say`, close chat, and before the countdown ends take a waypoint
+to another map: after the loading screen, an alert "...wasn't sent: you changed map." and
+nothing is sent there. (c) Hold `Two`, then delete `Two` in the library (it goes to the trash
+bin): an alert "...wasn't sent: it was deleted.". Restore `Two` from the bin, and set the delay
+back to 3.
+
+**AB8. The box itself.** Hold a macro with the library **closed** (from the quick menu): the box
+still shows. Drag it to another place; the next time a macro waits it appears there (also after
+reloading the addon). With a large text size (Settings > **Look and language**) the box grows
+with its text and nothing is cut off. Do AB3 once more with **Advanced options** on: the same.
 
 ### E. Commander (skip if you can't tag up)
 
@@ -1544,6 +1603,7 @@ log mentioning Pie UI or `Chat Messages`.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 F1 (which program has Ctrl+F1?):  F10  F11 (did a key reach the game?):  F12 (where from, before saving?):  F13  F14 (which Nexus keybind?):  F15
+AB1  AB2  AB3 (was your own chat text left as you typed it? delay long enough?):  AB4  AB5  AB6  AB7  AB8
 E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
 L1  L2  L3

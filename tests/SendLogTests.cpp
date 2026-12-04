@@ -147,6 +147,23 @@ namespace
         CHECK(ChannelSummary(many, true, 4) == "Party + Say + Map + Guild + 1 more");
     }
 
+    void TestResolve()
+    {
+        Log log;
+        log.Add(Make(1, EResult::Waiting, "Chat was open."));
+        CHECK(!log.Finish(1, EResult::Sent, "x")); // waiting isn't sending
+        CHECK(log.Resolve(1, EResult::Sending, {}));
+        CHECK(log.Entries().back().Result == EResult::Sending && log.Entries().back().Detail == "Chat was open.");
+        CHECK(!log.Resolve(1, EResult::NotSent, "x")); // nothing waits any more
+        CHECK(log.Finish(1, EResult::Sent, "Sent 1 line. (Waited 7 s for chat.)"));
+        log.Add(Make(2, EResult::Waiting));
+        CHECK(log.Resolve(2, EResult::NotSent, "You changed map."));
+        CHECK(log.Entries().back().Result == EResult::NotSent && log.Entries().back().Detail == "You changed map.");
+        CHECK(!log.Resolve(3, EResult::NotSent, "x"));
+        CHECK(std::string(ResultWord(EResult::Waiting)) == "Waiting for chat");
+        CHECK(std::string(ResultWord(EResult::NotSent)) == "Not sent");
+    }
+
     void TestWords()
     {
         CHECK(std::string(ResultWord(EResult::Sent)) == "Sent");
@@ -163,5 +180,6 @@ void RunSendLogTests()
     TestIgnoredRepeats();
     TestToText();
     TestChannelSummary();
+    TestResolve();
     TestWords();
 }

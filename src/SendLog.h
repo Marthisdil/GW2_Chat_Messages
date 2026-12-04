@@ -29,6 +29,8 @@ namespace SendLog
         Failed,  // the sender stopped part-way (or before typing): Detail says why
         Refused, // never started (game not ready, already sending, an advanced option off)
         Ignored, // a hotkey press that didn't start a send (another send running, a cooldown)
+        Waiting, // held until the player has finished typing in chat (ChatWait.h)
+        NotSent, // was held, then dropped (cancelled, map changed, ...): Detail says why
     };
 
     struct Entry
@@ -56,6 +58,11 @@ namespace SendLog
         // The send of aMacroId ended: the newest entry for it that is still Sending takes the
         // result and the detail. False when there's none (the log was cleared meanwhile).
         bool Finish(uint64_t aMacroId, EResult aResult, const std::string& aDetail);
+
+        // A held macro moved on (ChatWait.h): the newest entry for it that is still Waiting takes
+        // aResult (Sending, Refused or NotSent) and, unless it's empty, aDetail. False when there's
+        // none.
+        bool Resolve(uint64_t aMacroId, EResult aResult, const std::string& aDetail);
 
         const std::deque<Entry>& Entries() const { return m_Entries; } // oldest first
         void     Clear();

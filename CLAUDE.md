@@ -272,6 +272,14 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   after they're drawn (`docs/design.md`, "First-run welcome and tour", "Update notes").
 - `src/Cooldown.*`: the hotkey cooldown and the 1-second guard after a send (`Tracker`), per
   macro; only hotkeys wait. No Nexus or ImGui dependency. Tested by `tests/CooldownTests.cpp`.
+- `src/ChatWait.*`: "Wait until I've finished typing in chat": holds one macro started from Send
+  now or the quick menu while the game's chat box is open (`Waiter`: `Hold`, `Tick` with the
+  frame's facts, `Drop`; the delay, the 60 s give-up, a map change), its two settings
+  (`"wait_for_chat"`, `"wait_for_chat_sec"`) and the drop reasons. `Ui.cpp` ticks it once a frame
+  only while a macro waits, draws the box (`###chatmsg_chatwait`) and sends the macro through
+  `SendMacro` when it's due; `Sender`/`SendPlan` are unchanged and hotkeys are never held. No
+  Nexus or ImGui dependency. Tested by `tests/ChatWaitTests.cpp` (`docs/design.md`, "Waiting for
+  chat").
 - `src/Placeholders.*`: fills in `{time}`, `{random}`, `{map}` and the other placeholders. The
   clock, random numbers and the map name come in through a `Context`. No Nexus or ImGui
   dependency. Tested by `tests/PlaceholderTests.cpp`. `{txt}` and `{json}` were removed
@@ -427,7 +435,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 64).
+  the order to take them; the `#` is a fixed id (next: 66).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured

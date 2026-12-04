@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 63).
+  next one (the last given is 65).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -115,14 +115,15 @@ Tick **Advanced options** (options page, General tab). The same macro, linked to
 
 ### 5. Sending in game
 
-Chat visible, in a party or squad if you can (so every line shows), and the library closed for `send-alert.png`. For `send-log.png`, send a few macros first (Send now, a hotkey, the quick menu), one refused or stopped, and a hotkey pressed twice quickly.
+Chat visible, in a party or squad if you can (so every line shows), and the library closed for `send-alert.png`. For `chat-wait-box.png`, tick **Wait until I've finished typing in chat** (settings, General tab) first. For `send-log.png`, send a few macros first (Send now, a hotkey, the quick menu), one refused or stopped, one held while typing in chat, and a hotkey pressed twice quickly.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 2 | `chat-result.png` | The game's chat box right after sending a multi-line macro, showing two or three lines in different channels (e.g. squad, party, map). | README | Captured (2026-11-25), retake |
 | 15 | `send-alert.png` | A Nexus alert on screen from a hotkey that couldn't send, with the error window it also opens. Easiest: give two macros that are both active here the same hotkey, then press it with the library closed. | Safety and troubleshooting | Needed |
 | 18 | `error-window.png` | The error window with "What you did" and the OK / Copy to clipboard buttons. Easiest: toolbar **Export all** with an empty library, or select a folder 6 levels deep and click **New folder**. (A duplicate name shows it as a pop-up over the name box, which works too.) | Safety and troubleshooting | Needed |
-| 57 | `send-log.png` | The **Send log** window after a few sends: rows newest first with the time, macro, **Send now** / **Hotkey** (its key in grey) / **Quick menu**, the channels, and the results: two or three **Sent** (green), one **Refused** or **Failed** (yellow or red, with its reason, e.g. Escape pressed while sending), and one **Ignored x2** (grey, a hotkey pressed twice quickly). The library's toolbar with its **Send log** button behind it, if it fits. | Sending macros | Needed |
+| 64 | `chat-wait-box.png` | With **Wait until I've finished typing in chat** ticked: the small waiting box near the top centre with `"Say hello": sends in 2 s` and **Cancel**, right after you closed chat (a macro picked in the quick menu while you were typing). The game's chat area visible below it, if it fits. | Sending macros | Needed |
+| 57 | `send-log.png` | The **Send log** window after a few sends: rows newest first with the time, macro, **Send now** / **Hotkey** (its key in grey) / **Quick menu**, the channels, and the results: two or three **Sent** (green), one **Refused** or **Failed** (yellow or red, with its reason, e.g. Escape pressed while sending), and one **Ignored x2** (grey, a hotkey pressed twice quickly), and one **Sent** with "(Waited N s for chat.)" (a macro held while typing). The library's toolbar with its **Send log** button behind it, if it fits. | Sending macros | Needed |
 | 51 | `report-github.png` | The **Report it on GitHub?** window in front of the error window, right after **Copy to clipboard** (the error window's "Copied." showing behind it), with **Open the bug report form** / **Not now**. | Reporting a problem | Needed |
 
 ### 6. The quick menu
@@ -162,6 +163,7 @@ The addon's page in **Nexus > Options** (and our own Settings window, for `setti
 | 49 | `settings-window.png` | With **Advanced options** off: the library window with the mouse over the gear at the end of its toolbar (its tooltip showing), and the **Chat Messages settings** window open beside it on the **General** tab, showing the five tabs and the titled sections. | The macro library | Needed |
 | 56 | `setup-check.png` | With **Advanced options** off, in game: the **Chat Messages settings** window, **General** tab, scrolled to *Check my setup* after **Check now**: the grey line, the button, "Checked at ...", and the list with its coloured words (all OK is fine; a yellow Note on the map list or Squad Broadcast key shows the colours better). | Safety and troubleshooting | Needed |
 | 61 | `game-keys-settings.png` | With **Advanced options** off: the **Chat Messages settings** window, **General** tab, its *Game keys* section (under *Check my setup*): "From your saved bindings (<name>.xml, date).", the (?) with its tooltip showing (the three files), "Nexus keybinds: N read." and the **How to save them...** / **Read them again** / **Open the folder** buttons. | Game keys | Needed |
+| 65 | `chat-wait-setting.png` | With **Advanced options** off: the **Chat Messages settings** window, **General** tab, its *Sending macros* section (above *Advanced options*): **Wait until I've finished typing in chat** ticked, "Send it this long after chat closes: 2 seconds (2 to 10)", and the (?) with its tooltip showing. | Sending macros | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
 
 ### 9. Another language
