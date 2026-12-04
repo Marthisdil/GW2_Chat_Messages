@@ -63,6 +63,9 @@ columns:
 | **Folders**, **Macros** | How many folders and macros it holds (not counting the trash bin). |
 | **Type** | **Backup** or **Safety copy**. |
 
+The last column holds the **Restore...** buttons. When you make the window wider, **Type** gets
+the space first, until its text fits on one line; after that the space goes after the buttons.
+
 A file that can't be read shows **Can't be read** (hover it to see why), and has no Restore
 button. **Refresh** reads the folder again, for example after you copy a file into it.
 

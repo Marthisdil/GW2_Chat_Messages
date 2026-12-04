@@ -78,7 +78,7 @@ current build.
 | 25 | M. Text size | 4 | Nothing. | Not run yet |
 | 26 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
 | 27 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet |
-| 28 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). All new (2026-12-04). | Not run yet |
+| 28 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
 
 ## How to report
@@ -1631,6 +1631,15 @@ Nexus' page. Move the Settings window to the screen's right edge and bottom edge
 (?): the tooltip flips to the left or above, still clear of the cursor. Nexus' own tooltips and
 other addons' don't change. Set the interface size and contrast back.
 
+**AC4. Restore tab columns.** *(new, 2026-12-04)* Needs at least one backup and one safety copy
+(session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
+the Settings window narrow, then slowly wider. The last column is just as wide as the
+**Restore...** button. Widening the window first widens **Type**, until "Safety copy" fits on
+one line; only then does blank space grow after the button. Making it narrow again shrinks the
+blank space first, then **Type** (it wraps between words while there's room for a word). The
+columns never flicker while you hold the window still. Try the smallest Text size, German,
+French and Spanish (session Q), and **Advanced options** on: the same.
+
 ## Report template
 
 ```
@@ -1659,7 +1668,7 @@ S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5
 Q1  Q2  Q3 (anything cut off?):  Q4  Q5  Q6  Q7  Q8  Q9   Translations that read oddly:
 AA1  AA2  AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
-AC1  AC2  AC3 (any tooltip text under the cursor? which size and contrast?):
+AC1  AC2  AC3 (any tooltip text under the cursor? which size and contrast?):  AC4
 Nexus log warnings:
 ```
 
