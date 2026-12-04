@@ -86,6 +86,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
 
 ### Changed
+- **Settings tabs look like tabs:** the tabs at the top of the settings (General, Look and
+  language, Library, Backups, Restore) are now framed, with a border around each, more space,
+  and the selected one filled and joined to a line under the bar, so they no longer read as a
+  line of text. They follow Nexus' look, or Pie UI's colours if you use them.
+- **The version and links moved to the bottom** of the settings, under a line: the version, the
+  build, **Chat Messages on GitHub**, **ArenaNet's macro policy** and the line about the policy.
+- **Tooltips open clear of the mouse cursor:** the addon now measures the game's cursor (it grows
+  with the interface size and the mouse contrast setting), and every tooltip of this addon, the
+  **(?)** ones included, opens beside or below it instead of under it.
 - The settings' **Text and language** tab is now **Look and language**, with a new *Colours*
   section for Pie UI's colours.
 - **A new macro starts with one line:** **New macro** now gives the macro one empty line to

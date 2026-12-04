@@ -257,8 +257,17 @@ Both show the same settings, in five tabs: a change in one shows in the other at
   use.
 - **Backups** and **Restore:** see [Backups and Restore](Backups-and-Restore).
 
+The tabs are framed boxes at the top; the selected one is filled and joins the line under them.
 Each tab is split into titled sections. Where a setting has a longer explanation, hover the grey
-**(?)** after it. The window uses the addon's text size; Nexus' page keeps Nexus' font.
+**(?)** after it: the explanation opens beside or below the mouse cursor, never under it, at any
+interface size and with any mouse contrast setting (this goes for all of the addon's tooltips).
+
+<!-- screenshot: tooltip-cursor.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a (?) tooltip beside the big cursor, at a large interface size.*
+
+The addon's version, its build, the links to this project and to
+[ArenaNet's macro policy](ArenaNet-Policies) are at the bottom, under a line.
+The window uses the addon's text size; Nexus' page keeps Nexus' font.
 The window remembers where you put it and how big it was.
 
 <!-- screenshot: settings-window.png (docs/screenshots.md) -->

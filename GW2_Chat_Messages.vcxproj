@@ -133,6 +133,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\Examples.cpp" />
     <ClCompile Include="src\TextSize.cpp" />
     <ClCompile Include="src\UiFont.cpp" />
+    <ClCompile Include="src\CursorSize.cpp" />
+    <ClCompile Include="src\GameCursor.cpp" />
     <ClCompile Include="src\MacroTree.cpp" />
     <ClCompile Include="src\FolderColours.cpp" />
     <ClCompile Include="src\PieTheme.cpp" />
@@ -183,6 +185,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\Examples.h" />
     <ClInclude Include="src\TextSize.h" />
     <ClInclude Include="src\UiFont.h" />
+    <ClInclude Include="src\CursorSize.h" />
+    <ClInclude Include="src\GameCursor.h" />
     <ClInclude Include="src\MacroTree.h" />
     <ClInclude Include="src\FolderColours.h" />
     <ClInclude Include="src\PieTheme.h" />

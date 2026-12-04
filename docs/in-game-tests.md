@@ -78,6 +78,7 @@ current build.
 | 25 | M. Text size | 4 | Nothing. | Not run yet |
 | 26 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
 | 27 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet |
+| 28 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). All new (2026-12-04). | Not run yet |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
 
 ## How to report
@@ -1598,6 +1599,38 @@ keep its last colours (expected: yes, until you untick the box or restart)? Then
 after Pie UI (unload and load Chat Messages): the colours are there. Note anything in the Nexus
 log mentioning Pie UI or `Chat Messages`.
 
+### AC. Settings tabs and tooltips
+
+New, 2026-12-04. Start with **Advanced options** off; AC1 runs again with it on at the end. AC3
+changes the game's **Interface Size** and mouse contrast (Options > General): note yours first
+and set them back at the end.
+
+**AC1. Framed tabs.** Open the Settings window (gear). The five tabs at the top (General, Look and
+language, Library, Backups, Restore) are boxes with a thin border and rounded top corners, with
+a bit of space inside; the selected one is filled in a stronger colour and joins a thicker line
+running under the whole bar, so it's plain they're tabs. Hover an unselected tab: it lights up.
+Click each tab: the fill and the join follow. The same in the addon's page in Nexus > Options.
+At the biggest **Text size**, make the Settings window narrow: the tabs scroll with arrows, the
+line still runs under them, nothing is cut off. With Pie UI's colours on (session AA, if you
+have Pie UI): the tabs take the theme's colours and are still easy to tell apart. Tick
+**Advanced options** and check again: the same.
+
+**AC2. Version and links at the bottom.** In the Settings window and in Nexus' page, the top
+starts with the tabs (Nexus' page keeps its grey "also under the gear" line above them). At the
+bottom of every tab, under a line: the version, "Build ...", **Chat Messages on GitHub**,
+**ArenaNet's macro policy** and "This addon only sends chat messages you start yourself...".
+Both links still open their pages (as in A1). On a long tab (General), scroll down to see them.
+
+**AC3. Tooltips clear of the cursor.** Set **Interface Size** to **Larger** and mouse contrast
+to **Low**. In the Settings window, **Look and language** tab, hover the **(?)** after **Use Pie
+UI's colours in this addon's windows**: the tooltip opens beside or below the cursor, and none
+of its text is under it. Do the same with mouse contrast on **High**, then off, and at
+**Small** interface size (the gap gets smaller, but nothing is covered). Also try: a (?) in the
+General tab, a toolbar button's tooltip in the library, a macro in the quick menu, and a (?) in
+Nexus' page. Move the Settings window to the screen's right edge and bottom edge and hover a
+(?): the tooltip flips to the left or above, still clear of the cursor. Nexus' own tooltips and
+other addons' don't change. Set the interface size and contrast back.
+
 ## Report template
 
 ```
@@ -1626,6 +1659,7 @@ S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5
 Q1  Q2  Q3 (anything cut off?):  Q4  Q5  Q6  Q7  Q8  Q9   Translations that read oddly:
 AA1  AA2  AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
+AC1  AC2  AC3 (any tooltip text under the cursor? which size and contrast?):
 Nexus log warnings:
 ```
 
