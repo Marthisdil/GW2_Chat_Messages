@@ -968,12 +968,30 @@ namespace
 
     bool ChatOpen() { return s_Mumble && s_Mumble->Context.IsTextboxFocused; }
 
+    // A held macro moved on: its "Waiting for chat" row takes the result, or a new row does when the
+    // log was cleared while it waited.
+    void LogHeld(const Node& aMacro, ESendFrom aFrom, SendLog::EResult aResult, const std::string& aDetail)
+    {
+        if (!s_SendLog.Resolve(aMacro.Id, aResult, aDetail)) LogSend(aMacro, aFrom, aResult, aDetail);
+    }
+
     // A held macro was let go unsent: its log entry says why, and an alert tells the player unless
     // they did it themselves (Cancel, the setting).
     void ChatWaitDropped(const ChatWait::Result& aResult, bool aAlert)
     {
         if (aResult.Action != ChatWait::EAction::Drop) return;
-        s_SendLog.Resolve(aResult.MacroId, SendLog::EResult::NotSent, ChatWait::DropDetail(aResult.Why));
+        const std::string detail = ChatWait::DropDetail(aResult.Why);
+        if (!s_SendLog.Resolve(aResult.MacroId, SendLog::EResult::NotSent, detail))
+        {
+            SendLog::Entry e; // the log was cleared meanwhile (the macro may be gone too)
+            e.Time    = ClockText();
+            e.MacroId = aResult.MacroId;
+            e.Macro   = s_ChatWaitName;
+            e.From    = aResult.Source == ChatWait::ESource::QuickMenu ? SendLog::EFrom::QuickMenu : SendLog::EFrom::Library;
+            e.Result  = SendLog::EResult::NotSent;
+            e.Detail  = detail;
+            s_SendLog.Add(std::move(e));
+        }
         if (aAlert) Alert(Fmt(ChatWait::DropAlert(aResult.Why), ("\"" + s_ChatWaitName + "\"").c_str()));
     }
 
@@ -1030,7 +1048,7 @@ namespace
         {
             error = T("This macro is linked to a text file, which is an advanced option, and advanced options are off. "
                       "Turn on \"Advanced options\" on the addon's options page to send it.");
-            if (held) s_SendLog.Resolve(aMacro.Id, SendLog::EResult::Refused, error);
+            if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
             else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert);
             if (alert) Alert(aMacro.Name + ": " + error);
@@ -1054,7 +1072,7 @@ namespace
         }
         if (Sender::Start(aMacro.Id, aMacro.Lines, error))
         {
-            if (held) s_SendLog.Resolve(aMacro.Id, SendLog::EResult::Sending, {});
+            if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Sending, {});
             else LogSend(aMacro, aFrom, SendLog::EResult::Sending, {});
             s_SendWaitedSec = aWaitedSec;
             s_Cooldowns.Started(aMacro.Id, ImGui::GetTime());
@@ -1065,7 +1083,7 @@ namespace
             return;
         }
         s_SendSeenSeq = Sender::GetStatus().Seq; // already reported here
-        if (held) s_SendLog.Resolve(aMacro.Id, SendLog::EResult::Refused, error);
+        if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
         else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
         ShowError(action, error, !alert, true);
         if (alert) Alert(aMacro.Name + ": " + error);
@@ -5724,6 +5742,7 @@ namespace
         PopStandOut();
         if (open)
         {
+            ImGui::PushTextWrapPos(-1.0f); // one line, never wrapped: the box sizes itself to it
             const std::string name = "\"" + s_ChatWaitName + "\"";
             ImGui::AlignTextToFramePadding();
             if (s_ChatWaitNow.Counting)
@@ -5734,6 +5753,7 @@ namespace
             if (ImGui::Button(T("Cancel##chatwait")))
                 ChatWaitDropped(s_ChatWait.Drop(ChatWait::EDrop::Cancelled, ImGui::GetTime()), false);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Doesn't send it."));
+            ImGui::PopTextWrapPos();
         }
         ImGui::End();
     }
@@ -6928,14 +6948,16 @@ namespace
                      "instead, and goes out once you've closed chat and the delay below has passed. A small box shows "
                      "it, with Cancel. It isn't sent if you change map, or if chat stays open for 60 seconds. Hotkeys "
                      "never wait: while you type, their keys are letters. Off: such a macro isn't sent, and you're "
-                     "told why."));
+                     "told why. The game only tells addons that one of its text boxes is open, so typing in another "
+                     "one (the Trading Post's search, for example) counts as chat too."));
         ImGui::AlignTextToFramePadding();
         if (!s_WaitForChat) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
         ImGui::TextUnformatted(T("Send it this long after chat closes:"));
         ImGui::SameLine();
         ImGui::SetNextItemWidth(Px(90.0f));
         int sec = s_WaitForChatSec;
-        if (ImGui::InputInt("##chatwait_sec", &sec, 1, 1) && s_WaitForChat) // greyed out and unchanged while off
+        if (!s_WaitForChat) ImGui::TextUnformatted(std::to_string(s_WaitForChatSec).c_str()); // greyed out, not editable
+        else if (ImGui::InputInt("##chatwait_sec", &sec, 1, 1))
         {
             sec = ChatWait::ClampDelay(sec);
             if (sec != s_WaitForChatSec)

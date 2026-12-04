@@ -197,6 +197,8 @@ out once you're done:
 - **It isn't sent**, and an alert says why, if you **change map** while it waits, if it's **still
   waiting after 60 seconds** (chat stayed open, or you were away), or if you delete the macro.
   **Cancel** and turning the setting off drop it too, without an alert.
+- The game only tells addons that *a* text box of its own is open, not which one: typing in
+  another one (the Trading Post's search, for example) counts as chat too.
 - **One at a time:** while one macro waits, starting another is refused ("... is waiting for
   chat. Cancel it first."), and hotkeys are ignored.
 - When it's due, everything is checked again, as for any send: the game in front, in

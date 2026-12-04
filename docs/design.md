@@ -1347,7 +1347,10 @@ and sent once the player has finished typing.
   during the delay, the delay **starts over** once things are back (the player always gets the
   full delay after coming back). It's sent with the rules of the place it was started from: Send
   now ignores filters, as today. What's sent is what the macro holds when it goes out (an edit
-  during the wait counts).
+  during the wait counts). MumbleLink only says that *a* game text box is focused, not which, so
+  typing in another one (the Trading Post's search) counts as chat too; the help text and the
+  wiki say so. Not held while a macro is being sent (the chat box is then ours: `Sender::Start`
+  refuses as before).
 - **When it's dropped** (never sent, with a Nexus alert "Say hello wasn't sent: ..."):
   - **the map changed** (MumbleLink's map id differs from the one it was started on);
   - **60 s** after it was started, if it's still waiting for anything (chat still open, game in
