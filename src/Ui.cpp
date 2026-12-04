@@ -7718,16 +7718,13 @@ namespace
         s_PiePushed = 0;
     }
 
-    // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
-    // window (docs/design.md, "Settings window"). One function, so both always show the same
-    // settings: they read and write the same values, and a change in one shows in the other at
-    // once. Pop-ups opened here open and draw at the calling window's own ID level.
     // The settings' tabs as framed tabs, so they read as tabs and not a line of text (docs/design.md,
     // "Settings window"): a box with a border around each, the selected one filled, and more
     // padding. The colours come from the style in use (Nexus' or Pie UI's buttons), made opaque
     // enough to show, and the border from its text colour. Only around the tab bar and each tab
     // (not the tabs' contents); everything is put back after. ImGui v1.80 has no style var for
-    // TabBorderSize, so it's saved and restored by hand.
+    // TabBorderSize, so it's saved and restored by hand. Sizes follow the font in use, not Px():
+    // Nexus' page draws with Nexus' font, our window with the chosen text size.
     class SettingsTabStyle
     {
     public:
@@ -7746,10 +7743,11 @@ namespace
             ImGui::PushStyleColor(ImGuiCol_TabActive, selected);
             ImGui::PushStyleColor(ImGuiCol_TabUnfocusedActive, selected);
             ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(text.x, text.y, text.z, 0.45f));
-            ImGui::PushStyleVar(ImGuiStyleVar_TabRounding, Px(5.0f));
-            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(std::floor(Px(10.0f)), std::floor(Px(5.0f))));
+            const float font = ImGui::GetFontSize();
+            ImGui::PushStyleVar(ImGuiStyleVar_TabRounding, std::floor(font * 0.25f));
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(std::floor(font * 0.5f), std::floor(font * 0.25f)));
             m_BorderSize     = st.TabBorderSize;
-            st.TabBorderSize = std::max(1.0f, std::floor(Px(1.0f)));
+            st.TabBorderSize = std::max(1.0f, std::floor(font * 0.05f));
         }
         ~SettingsTabStyle()
         {
@@ -7790,6 +7788,10 @@ namespace
         ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
     }
 
+    // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
+    // window (docs/design.md, "Settings window"). One function, so both always show the same
+    // settings: they read and write the same values, and a change in one shows in the other at
+    // once. Pop-ups opened here open and draw at the calling window's own ID level.
     void DrawSettings(bool aOwnWindow)
     {
         s_SettingsInOwnWindow = aOwnWindow;
@@ -7935,7 +7937,7 @@ namespace
         ImGui::EndTabBar();
         // A line under the tabs in the selected tab's colour, drawn over their bottom edges, so the
         // selected tab joins it and the page under it, like a folder's tab.
-        const float thick = std::max(2.0f, std::floor(Px(2.0f)));
+        const float thick = std::max(2.0f, std::floor(ImGui::GetFontSize() * 0.1f));
         const float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
         ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(barStart.x, barBottom - thick), ImVec2(right, barBottom),
                                                   ImGui::ColorConvertFloat4ToU32(SettingsTabStyle::Selected()));

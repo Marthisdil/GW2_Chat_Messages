@@ -31,7 +31,8 @@ namespace CursorSize
     Extent Measure(const std::vector<uint8_t>& aVisible, int aWidth, int aHeight, int aHotX, int aHotY);
 
     // Which pixels show, from a 32-bit colour cursor (top-down BGRA) and its AND mask (as 32-bit
-    // pixels, white = transparent). With any alpha the alpha decides; without, the mask does.
+    // pixels, white = transparent). With any alpha the alpha decides; without, the mask does, or,
+    // when the mask is all black (an alpha cursor whose alpha was lost), the non-black colour.
     std::vector<uint8_t> VisibleFromColour(const std::vector<uint32_t>& aColour, const std::vector<uint32_t>& aAndMask);
     // From a monochrome cursor: the AND mask and the XOR mask (the two halves of its bitmap, as
     // 32-bit pixels). A pixel shows unless AND is white and XOR is black.

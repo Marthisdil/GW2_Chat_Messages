@@ -38,6 +38,10 @@ static void TestVisibleFromColour()
     // A short mask: the rest counts as visible.
     v = VisibleFromColour({0x00000000u, 0x00000000u}, {0x00FFFFFFu});
     CHECK(!v[0] && v[1]);
+    // No alpha and an all-black mask (an alpha cursor whose alpha was lost): non-black colour shows,
+    // so a small cursor in a big bitmap isn't measured as the whole bitmap.
+    v = VisibleFromColour({0x00000000u, 0x00FFFFFFu, 0x00000000u}, {0u, 0u, 0u});
+    CHECK(!v[0] && v[1] && !v[2]);
 }
 
 static void TestVisibleFromMono()

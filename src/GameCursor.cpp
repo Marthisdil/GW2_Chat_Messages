@@ -19,8 +19,12 @@ namespace
     constexpr size_t kMaxSeen   = 32;  // the game uses a handful; forget them all past this
     constexpr int    kMaxBitmap = 512; // a bigger bitmap isn't read (the fallback is used)
 
+    constexpr ULONGLONG kForgetMs = 30000;
+
     std::vector<Seen>  s_Seen;
+    ULONGLONG          s_SeenSince = 0;
     HCURSOR            s_Last     = nullptr;
+    bool               s_EverSeen = false; // a cursor was seen showing at least once
     float              s_Scale    = 1.0f;
     float              s_Fallback = 0.0f; // from Windows' cursor size, read once
     std::vector<float> s_Saved;           // Nexus' MouseCursorScale, per Push
@@ -107,11 +111,21 @@ void GameCursor::NewFrame()
     // Hidden (mouse look) or unknown: keep the last size, or Windows' cursor size before the first.
     if (!GetCursorInfo(&ci) || !(ci.flags & CURSOR_SHOWING) || !ci.hCursor)
     {
-        if (!s_Last) s_Scale = Fallback();
+        if (!s_EverSeen) s_Scale = Fallback();
         return;
     }
+    // The game makes new cursors when the interface size or mouse contrast changes, and a new one
+    // could get a freed handle's value: forget what was measured every 30 s (cheap to redo).
+    const ULONGLONG now = GetTickCount64();
+    if (now - s_SeenSince >= kForgetMs)
+    {
+        s_Seen.clear();
+        s_SeenSince = now;
+        s_Last      = nullptr;
+    }
     if (ci.hCursor == s_Last) return;
-    s_Last = ci.hCursor;
+    s_Last     = ci.hCursor;
+    s_EverSeen = true;
     const auto it = std::find_if(s_Seen.begin(), s_Seen.end(), [&](const Seen& s) { return s.Cursor == ci.hCursor; });
     if (it != s_Seen.end())
     {

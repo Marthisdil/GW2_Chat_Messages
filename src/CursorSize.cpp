@@ -23,10 +23,16 @@ namespace CursorSize
     {
         std::vector<uint8_t> out(aColour.size(), 0);
         const bool hasAlpha = std::any_of(aColour.begin(), aColour.end(), [](uint32_t p) { return (p >> 24) != 0; });
+        // An alpha cursor whose alpha was lost in the copy usually has an all-black mask: then the
+        // mask says nothing, and the colour pixels that aren't black are the cursor.
+        bool maskUseful = false;
+        for (size_t i = 0; i < aColour.size() && !maskUseful; i++)
+            maskUseful = i < aAndMask.size() && (aAndMask[i] & 0x00FFFFFFu) != 0;
         for (size_t i = 0; i < aColour.size(); i++)
         {
             if (hasAlpha) out[i] = (aColour[i] >> 24) != 0;
-            else out[i] = i < aAndMask.size() ? (aAndMask[i] & 0x00FFFFFFu) == 0 : 1;
+            else if (maskUseful) out[i] = i < aAndMask.size() ? (aAndMask[i] & 0x00FFFFFFu) == 0 : 1;
+            else out[i] = (aColour[i] & 0x00FFFFFFu) != 0;
         }
         return out;
     }
