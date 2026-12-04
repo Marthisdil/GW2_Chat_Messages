@@ -7165,7 +7165,6 @@ namespace
     constexpr size_t      kBackupReadsInFlight = 2;     // Restore tab reads posted at a time
     bool                  s_BackupListing = false; // the same for the folder listing
     std::set<std::string> s_BackupInfoAsked;       // Restore tab: reads posted, results not in yet
-    bool                  s_BackupTypeFull = false; // Restore tab: Type at its widest text, spare width after the button
 
     // On the writer thread: writes a backup of aJson (null: a newer version's library, whose
     // file is copied as it is, since this build would write it in its own way), then deletes the
@@ -7571,6 +7570,9 @@ namespace
         typeW = std::ceil(typeW);
         const float buttonW = std::ceil(ImGui::CalcTextSize(T("Restore...")).x + ImGui::GetStyle().FramePadding.x * 2.0f);
         float typeAvail = -1.0f, buttonAvail = -1.0f;
+        // Kept per window: Nexus' page and our Settings window can both show this tab at once.
+        const ImGuiID typeFullId = ImGui::GetID("##backups_typefull");
+        bool typeFull = ImGui::GetStateStorage()->GetBool(typeFullId, false);
 
         const ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit;
         if (ImGui::BeginTable("##backups", 6, flags))
@@ -7579,7 +7581,7 @@ namespace
             ImGui::TableSetupColumn(T("Time (UTC)"));
             ImGui::TableSetupColumn(T("Folders"));
             ImGui::TableSetupColumn(T("Macros"));
-            if (s_BackupTypeFull)
+            if (typeFull)
             {
                 ImGui::TableSetupColumn(T("Type"), ImGuiTableColumnFlags_WidthFixed, typeW);
                 ImGui::TableSetupColumn("##restore", ImGuiTableColumnFlags_WidthStretch);
@@ -7624,9 +7626,11 @@ namespace
                 ImGui::PopID();
             }
             ImGui::EndTable();
-            // One pixel of slack one way only, so the two layouts can't take turns frame after frame.
-            if (!s_BackupTypeFull && typeAvail >= typeW + 1.0f) s_BackupTypeFull = true;
-            else if (s_BackupTypeFull && buttonAvail >= 0.0f && buttonAvail < buttonW) s_BackupTypeFull = false;
+            // One pixel of slack one way only, so the two layouts can't take turns frame after frame
+            // (rounding slack: the table hands out whole pixels; not a layout size).
+            if (!typeFull && typeAvail >= typeW + 1.0f) typeFull = true;
+            else if (typeFull && buttonAvail >= 0.0f && buttonAvail < buttonW) typeFull = false;
+            ImGui::GetStateStorage()->SetBool(typeFullId, typeFull);
         }
     }
 }
