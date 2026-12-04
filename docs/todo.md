@@ -25,12 +25,11 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `5b94fb0`), sessions A, B and D
-are done (in its "Done" section), and so are F2 to F9, X8 and X10. F1 waits for a re-test (Ctrl+F1
-is another program's Windows shortcut on the owner's PC: use Ctrl+Shift+F1). F10 (Windows
-shortcuts) and F11 to F15 (the game's and Nexus' keys, #150) are new and not run yet, and so is
-session AA (folder colours and Pie UI's colours, 2026-12-04), and session AB (waiting
-for chat, 2026-12-03). The rest is still to do; its
+Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `dd81092`), sessions A, B, D, F
+(F1 with Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC) and
+AB (waiting for chat) are done (in its "Done" section), and so are X8 and X10. Sessions AA
+(folder colours and Pie UI's colours) and AC (settings tabs, tooltips and the Restore table) are
+new and not run yet. The rest is still to do; its
 "Progress" table has where each session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
