@@ -101,7 +101,132 @@ Re-ranked 2026-12-02 (owner): six ideas came up from section 5, rated medium or 
 why), and the step-by-step macros are new. Order: what helps the first release (the test
 checklist), then what most players see or use, then the bigger pickers, then the items that
 need more brainstorming and sit closest to ArenaNet's macro policy. The test checklist was
-built on 2026-12-02 ("Test checklists" in `docs/design.md`).
+built on 2026-12-02 ("Test checklists" in `docs/design.md`). On 2026-12-04 the owner put
+chained macros at the top; they replace the step-by-step macros item.
+
+### Chained macros: one button that steps through a list (added 2026-12-04, owner)
+
+A **chain** is a named, re-orderable list of macros with one button to send the current one,
+and smaller **Prev** / **Next** buttons that move along the list. For meta trains and other
+community events: a series of messages sent to the group, squad or guilds in order, each when
+the commander is ready. It **replaces the step-by-step macros item** (owner, 2026-12-04: that
+item's open points are answered below, so it was removed).
+
+**The owner's request (2026-12-04, verbatim):**
+
+```text
+chained macros (it's own section in the library, down towards the bottom, above the trash bin) - used for having a number of macros in a re-orderable list but only 1 button to push.  smaller NEXT button below the main button showing the title of the next macro (that when clicked, changes the main button's macro to the next one) along with a PREV button (to take back to the previous).  useful for things like meta trains where you have a series of instructions you wish to send to your group/squad/guild.  each macro in the chained macro list would have the same features/functions as any other standalone macro EXCEPT that they cannot have hotkeys assigned to them (to prevent sending out of order).
+
+allow the possibility to have multiple chained macro buttons displaying on the screen (perhaps each with a title bar stating the name of the chained macro series with the macro button and PREV and NEXT buttons under OR a chained macro window where you can assign the macros used for that window and the window shows all buttons as appropriate?  need to brainstorm this one) - again, use case example:
+
+community with multiple guilds in it needs the following for a 4 event meta event train community event:
+
+  guild spams to all 3 guilds (its own chained macro window/button):
+    macro 1 - initial formup message with event name, starting waypoint/info for 1st sub-event, etc.
+    macro 2 - formup message with event name (possibly different from macro 1), waypoint/infi for 2nd sub-event
+    macro 3 - formup message with event name (possibly different from macro 1/2), waypoint/info for 3rd sub-event
+    macro 4 - formup message with event name (possibly different from macro 1/2/3), waypoint/info for 4th sub-event
+  - each macro is setup with sending a message to /g1, /g2, and /g3 with the contents of each macro above
+
+  instruction messages (in its own/separate chained macro window/button):
+    macro 1a - instructions for 1st event phase 1a
+    macro 1b - instructions for 1st event phase 1b
+    macro 1c - instructions for 1st event phase 1c
+    macro 2 - instructions for 2nd event
+    macro 3a - instructions for 3rd event phase 3a
+    macro 3b - instructions for 3rd event phase 3b
+    macro 4a - instructions for 4th event phase 4a
+    macro 4b - instructions for 4th event phase 4b
+    macro 4c - instructions for 4th event phase 4c
+    macro 4d - instructions for 4th event phase 4d
+    macro 4e - instructions for 4th event phase 4e
+  - each macro is setup with sending a message to /g1, /g2, /g3, /squad (or broadcast), and /map with the contents of each macro above
+
+the commander would see the buttons for each chained macro setup, each with their own PREV/NEXT buttons underneath, would use them as appropriate, and when ready, click NEXT to move to the next macro in the chain - clicking the chained macro button would send messages as configured.
+
+mousing over the buttons will show their respective messages that would be sent in a tooltip window as a review (in case someone mistakenly clicks prev/next and gets themselves "off script"
+
+review the above feature request, analyze its feasibility, ask me as many clarifying questions that you need to get full understanding, present options for the display and use of this feature on the screen - it shouldn't go against ArenaNets macro policy because it's only sending messages when you click the button (like clicking any other macro)
+```
+
+**Decisions (owner, 2026-12-04, from the brainstorm's questions):**
+- **Step-by-step macros:** chains replace that item (merged here).
+- **In the library:** a **Chains** node at the bottom of the tree, just above the Trash bin.
+  Folders are allowed inside it, to group chains (for example per community or per meta).
+  Under each chain its macros are listed in order and can be dragged into a new order.
+- **Position** (which macro is current): **kept always**, across map changes and restarts (a
+  meta train crosses maps). A **Start over** button goes back to the first.
+- **End of the chain:** it **stops on the last** macro: the main button keeps it, Next is greyed
+  out, and **Start over** shows.
+- **Moving on:** **only Next moves** the chain. The main button sends the current macro and stays
+  on it, so it can be sent again; Prev goes back one.
+- **Quick menu:** yes, **the current macro only**: a Chains submenu lists each active chain as
+  "Meta formups: 2/4 Formup: Tangled Depths"; a click sends the current macro (and doesn't
+  move). Prev/Next aren't in the menu: they're on screen.
+- **Filters:** a chain, and a folder inside Chains, has a filter like a folder, and each macro's
+  own filter **adds to it** (the folder rules in `docs/design.md`, "Folder filters"). A current
+  macro that isn't active here shows dimmed, and its button doesn't send.
+- **Cooldown:** none in chains (there are no hotkeys); the 1-second guard after a send still
+  applies.
+- **Hotkeys:** **none**, neither on the macros inside a chain nor on the chain itself: chains are
+  click-only (their window, the quick menu, the library).
+- **On screen: one window per chain.** Each chain that's turned on gets its own small window,
+  titled with the chain's name, moved and placed on its own:
+
+  ```text
+  ┌ Meta formups ───────────────────┐
+  │ ┌─────────────────────────────┐ │
+  │ │ 2/4  Formup: Tangled Depths │ │   <- sends this macro
+  │ └─────────────────────────────┘ │
+  │ [◀ Formup: Auric]  [Formup: C…▶]│   <- only move; titles cut to fit
+  └─────────────────────────────────┘
+  ```
+  The other layouts offered were one shared Chains window (every chain stacked, one thing to
+  move) and a compact strip (one row per chain, Prev/Next titles only on hover).
+- **Hover, the review against going off script:** the main button shows the exact lines it would
+  send (with channels, as **Preview** shows them); Prev and Next show their macro's lines. All
+  three also show the chain's list of titles with "► you are here".
+- **Send now / Preview in the library** on a macro inside a chain: they work and **don't move**
+  the chain. A separate **Make this the current step** button moves it there.
+
+**Feasibility (checked 2026-12-04):** it fits the current design.
+- **Saved files:** an older build skips a tree node of a type it doesn't know (`ParseNode`:
+  "Skipped an entry of unknown type"), so a chain stored inside `root` would be lost when that
+  build saves. Stored as a top-level `"chains"` (a folder tree of its own, like `"trash"` sits
+  next to `"root"`), it's **additive**: an older build keeps it as an unknown field
+  (`MacroTree::Extra`; within its size limits). The macros in it are ordinary macros (same
+  fields, no `hotkey`/`cooldown_sec`). The position is the player's, so it goes in
+  `settings.json` (`"chain_positions"`: chain id -> macro id; a macro id, so a reorder keeps the
+  place). Exports carry chains (and folders of chains) the same way; the Blish HUD import has
+  no chains.
+- **Sending:** the main button sends the current macro through `SendMacro`, like **Send now**.
+  `Sender` and `SendPlan` don't change; one macro at a time, the send log, "Wait until I've
+  finished typing in chat" and the 1-second guard all apply. Prev/Next/Start over only change
+  the position, and never send.
+- **Frame rate:** a chain window draws one button and two titles: constant work per chain,
+  whatever its length. The tooltips (lines and the list of titles) are built only while hovered.
+  Which chains are active (filters) is cached on `s_TreeGen` and the map, like the quick menu.
+- **ArenaNet's macro policy:** each click sends one macro once, started by the player, the same
+  as the quick menu or Send now. Nothing sends on its own or moves by itself, and there are no
+  hotkeys. Mention chains with the multi-line sending when registering with Raidcore.
+- **Related:** the on-screen icon bar (below) is also a small window with a button per macro;
+  build the two with the same window rules (move, lock, hide during loading screens and
+  cutscenes, a click never reaches the game).
+
+**Still to settle when we build it:**
+- The folder depth inside Chains: does the 6-level limit count the Chains node and the chain?
+- Moving and copying a macro between the tree and a chain (it loses its hotkey and cooldown
+  going in), and turning a folder of macros into a chain.
+- Where a chain's window is turned on (a checkbox in the chain's details, the quick menu, or
+  both), whether it can be locked or made smaller, and whether it hides while the macro isn't
+  active here.
+- What the Trash bin does with a deleted chain or a macro deleted from a chain (restore into the
+  chain at its old place), and with the saved position.
+- Search, favourites and Recently sent: whether a chain's macros show there, and how.
+
+**Advanced option?** No (owner, 2026-12-04): each click sends one macro the player started, like
+the quick menu; nothing sends by itself, and a chain's window is off until the user turns it on.
+Leading a meta train isn't a rare need.
 
 ### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
 
@@ -340,31 +465,6 @@ cursor. Cached like `maps.json`, fetched on a worker thread.
   that only the API's own codes are inserted (no free-form decoding).
 
 **Advanced option?** No: it inserts ordinary chat text, like typing it.
-
-### Step-by-step macros: the next message each time (added 2026-12-02, owner)
-
-**Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
-further first; the points below are a start, not a design.
-
-A macro type with a list of steps (step 1, step 2, step 3...). The first time it's sent (click,
-quick menu or hotkey) it sends step 1, the next time step 2, and so on: one message per press,
-for raid mechanics called in order, a guided event, or a run of trade or LFG lines.
-- **Player:** one hotkey for a whole sequence instead of one per step. **Developer:** the sender
-  stays the same (each press is a normal one-message send); new are the macro type and where
-  it remembers its next step.
-- Points to settle:
-  - after the last step: start again at step 1, stop until reset, or stay on the last;
-  - a reset: a second hotkey, a right-click **Start over**, after some minutes without a send,
-    on a map change, or at the game's start;
-  - whether the next step is saved (`macros.json` or `settings.json`), so a restart keeps it;
-  - what the editor, the tree, the quick menu and the hover preview show ("next: step 3 of 5"),
-    and whether a step can have several lines;
-  - how it fits the Raw text tab, exports, imports and the Blish HUD import;
-  - ArenaNet's macro policy: each press is still one action the player starts, which keeps it
-    far from timed lines and repeating macros, but say so when registering with Raidcore.
-
-**Advanced option?** Suggested no (each press sends one message the player started), to settle
-in the brainstorm.
 
 ### Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
 
