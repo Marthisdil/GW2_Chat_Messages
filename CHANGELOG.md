@@ -136,6 +136,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   page still adds them again, and asks first if the folder is there.
 
 ### Fixed
+- **Restore tab:** the **Type** column no longer wraps "Safety copy" into pieces while the
+  column with the **Restore...** buttons takes all the spare width. That column is now as wide as
+  its button; a wider window widens **Type** first, until its text fits, and only then adds space
+  after the button.
 - **Leftover text in chat:** if you had typed something in chat and closed it with Escape, the
   game kept that text, and a macro's line was typed after it: `leftover/s test 1` went to the
   channel chat was on instead of Say, and a whisper could have gone out in the open. Now the

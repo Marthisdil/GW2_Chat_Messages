@@ -4,6 +4,7 @@
 #include <atomic>
 #include <cctype>
 #include <cfloat>
+#include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -7556,6 +7557,23 @@ namespace
             }, "backup-info:" + name);
         }
 
+        // Widths: the button column is as wide as its button. Spare width goes to Type first, up to
+        // its widest text (no wrapping), and only then after the button. v1.80 can't cap a stretch
+        // column, so Type and the button column swap which one stretches: Type stretches until its
+        // cell fits the text, then it's fixed at that width and the button column takes the rest,
+        // until that column gets narrower than the button. Both checks read last frame's cells.
+        bool anyBackup = false, anySafety = false;
+        for (const Row& r : rows) (r.Kind == Backups::EKind::Backup ? anyBackup : anySafety) = true;
+        float typeW = ImGui::CalcTextSize(T("Type")).x;
+        if (anyBackup) typeW = std::max(typeW, ImGui::CalcTextSize(T("Backup")).x);
+        if (anySafety) typeW = std::max(typeW, ImGui::CalcTextSize(T("Safety copy")).x);
+        typeW = std::ceil(typeW);
+        const float buttonW = std::ceil(ImGui::CalcTextSize(T("Restore...")).x + ImGui::GetStyle().FramePadding.x * 2.0f);
+        float typeAvail = -1.0f, buttonAvail = -1.0f;
+        // Kept per window: Nexus' page and our Settings window can both show this tab at once.
+        const ImGuiID typeFullId = ImGui::GetID("##backups_typefull");
+        bool typeFull = ImGui::GetStateStorage()->GetBool(typeFullId, false);
+
         const ImGuiTableFlags flags = ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit;
         if (ImGui::BeginTable("##backups", 6, flags))
         {
@@ -7563,8 +7581,16 @@ namespace
             ImGui::TableSetupColumn(T("Time (UTC)"));
             ImGui::TableSetupColumn(T("Folders"));
             ImGui::TableSetupColumn(T("Macros"));
-            ImGui::TableSetupColumn(T("Type"));
-            ImGui::TableSetupColumn("##restore");
+            if (typeFull)
+            {
+                ImGui::TableSetupColumn(T("Type"), ImGuiTableColumnFlags_WidthFixed, typeW);
+                ImGui::TableSetupColumn("##restore", ImGuiTableColumnFlags_WidthStretch);
+            }
+            else
+            {
+                ImGui::TableSetupColumn(T("Type"), ImGuiTableColumnFlags_WidthStretch);
+                ImGui::TableSetupColumn("##restore", ImGuiTableColumnFlags_WidthFixed, buttonW);
+            }
             ImGui::TableHeadersRow();
             for (const Row& r : rows)
             {
@@ -7587,8 +7613,10 @@ namespace
                 ImGui::TableNextColumn();
                 if (it != s_BackupInfos.end() && it->second.Ok) ImGui::Text("%zu", it->second.Macros);
                 ImGui::TableNextColumn();
+                if (typeAvail < 0.0f) typeAvail = ImGui::GetContentRegionAvail().x;
                 ImGui::TextUnformatted(r.Kind == Backups::EKind::Backup ? T("Backup") : T("Safety copy"));
                 ImGui::TableNextColumn();
+                if (buttonAvail < 0.0f) buttonAvail = ImGui::GetContentRegionAvail().x;
                 if (it != s_BackupInfos.end() && it->second.Ok && ImGui::SmallButton(T("Restore...")))
                 {
                     s_RestoreName = r.Name;
@@ -7598,6 +7626,11 @@ namespace
                 ImGui::PopID();
             }
             ImGui::EndTable();
+            // One pixel of slack one way only, so the two layouts can't take turns frame after frame
+            // (rounding slack: the table hands out whole pixels; not a layout size).
+            if (!typeFull && typeAvail >= typeW + 1.0f) typeFull = true;
+            else if (typeFull && buttonAvail >= 0.0f && buttonAvail < buttonW) typeFull = false;
+            ImGui::GetStateStorage()->SetBool(typeFullId, typeFull);
         }
     }
 }
