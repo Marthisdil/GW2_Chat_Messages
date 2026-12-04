@@ -56,16 +56,21 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 - **The key still does its normal job in game.** The addon only listens; it never blocks a key.
   Pick a key you don't use in game. Plain letters and numbers get a warning, because they're
   usually game keys; adding Ctrl, Alt or Shift is safer.
-- **GW2's default keys:** if the hotkey is one of the game's default keybinds, the editor says
-  which, for example `In GW2's default keys, F1 is "Profession skill 1"`, or Ctrl+T is "Call
-  target" and Alt+1 a squad marker. Pressing it would do both. The addon can't read your own
-  keybinds, so it only knows the defaults (from the GW2 wiki, PC with a US keyboard): if you've
-  changed that key in the game, you can ignore the warning.
+- **Game keys and Nexus keybinds:** if the key you press is a game key or a Nexus keybind, a
+  pop-up says what uses it, for example `F1 is "Profession skill 1" in your game keys (from Nexus,
+  2026-02-24)`, with **Use it anyway** and **Pick another key**. The hotkey is only saved after
+  **Use it anyway**. The editor then keeps a yellow line under the hotkey (red for a Nexus keybind
+  that keeps the key, because then the hotkey never fires). The addon reads your game keys from
+  your saved bindings or Nexus' copy of them, and the Nexus keybinds from Nexus' file, only ever
+  reading them: see [Game keys](Game-Keys). The first time you click **Set...**, a pop-up shows
+  how to save your bindings in the game. Without either file it uses GW2's default keys and says
+  so (`In GW2's default keys, F1 is "Profession skill 1"`).
 - **A key that never arrives:** if **Set...** keeps waiting after you press a key, something
   ahead of the addon is using that key and doesn't pass it on: Nexus, another addon, or another
   program's shortcut (an overlay, a voice chat, your graphics card's software). After about a
-  second the error window says so: look for that key in Nexus' **Options > Keybinds**, your other
-  addons' settings and those programs, or pick another one.
+  second the error window says so, and names the Nexus keybind when it's one: look for that key
+  in Nexus' **Options > Keybinds**, your other addons' settings and those programs, or pick
+  another one.
 - **Another program's Windows shortcut:** some programs take a key for themselves as a Windows
   shortcut, and then Windows never passes it to the game at all, so the addon can't tell which
   key you pressed. If **Set...** still waits a few seconds after you pressed a key, a yellow line
@@ -78,7 +83,7 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
   programs take keys in a way Windows can't report: then only the **Set...** hint shows.
 
 <!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the hotkey row with the yellow "In GW2's default keys" note.*
+> 📷 *Screenshot to come: the hotkey row with the yellow note saying what the key does in the game.*
 - Hotkeys don't fire while you're typing in chat or in any text box, or outside gameplay
   (loading screens, character select).
 - A hotkey only sends a macro that's **active where you are** (see [Filters](Filters)). So two

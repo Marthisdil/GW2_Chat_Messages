@@ -12,6 +12,7 @@
 
 #include "BuildStamp.h"
 #include "HostInfo.h"
+#include "KeyFiles.h"
 #include "Globals.h"
 #include "Hotkeys.h"
 #include "Languages.h"
@@ -95,6 +96,7 @@ namespace
         Storage::Init();  // first: the addon folder and the writer thread every save goes through
         MapNames::Init(); // before Ui and Sender, which ask it for names
         HostInfo::Start(); // the Nexus version for reports, read on the writer thread
+        KeyFiles::Init();  // the player's game and Nexus keys, read on the writer thread (read only)
         Languages::AddNexusText(kToggleKeybind, kToggleName);
         Languages::AddNexusText(kMenuKeybind, kMenuName);
         Languages::AddNexusText(kSettingsKeybind, kSettingsName);
@@ -146,6 +148,7 @@ namespace
         Ui::Shutdown();     // saves pending changes
         Languages::Shutdown(); // after Ui: nothing draws translated text any more
         MapNames::Shutdown(); // stops its lookup thread, saves maps.json
+        KeyFiles::Shutdown();
         Storage::Shutdown();  // last saver: writes what's still waiting (macros.json, settings.json), stops its thread
         Localization::ClearShared(); // every thread that could hold a TR() text has stopped
 

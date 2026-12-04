@@ -5,6 +5,7 @@
 - [The macro library](The-Macro-Library)
 - [Editing macros](Editing-Macros)
 - [Sending macros](Sending-Macros)
+- [Game keys](Game-Keys)
 - [Filters](Filters)
 - [Placeholders](Placeholders)
 - [Import and export](Import-and-Export)

@@ -151,10 +151,18 @@ namespace
 
         f.HotkeysUnknown = 1; // a taken one is shown even while others are still checked
         f.HotkeysTaken = {"Ctrl+F1 (Say hello)", "Ctrl+F1 (Wave)"};
+        f.HotkeyClashes = {{"F2 (Dance): game key \"Profession skill 2\"", false},
+                           {"Ctrl+O (Menu): Nexus keybind \"KB_MENU\", which keeps the key", true}};
         std::vector<Item> c = Build(f);
         const Item* hk = Find(c, "Hotkeys");
-        CHECK(hk && hk->State == EState::Warn && hk->Title.find('2') != std::string::npos);
-        CHECK(hk->Detail.find("Ctrl+F1 (Say hello), Ctrl+F1 (Wave)") != std::string::npos);
+        CHECK(hk && hk->State == EState::Warn && hk->Title.find('4') != std::string::npos);
+        // The ones that never fire first, then the ones that do both.
+        const size_t wave = hk->Detail.find("Ctrl+F1 (Wave): another program's Windows shortcut");
+        const size_t menu = hk->Detail.find("Ctrl+O (Menu)");
+        const size_t dance = hk->Detail.find("F2 (Dance)");
+        CHECK(hk->Detail.find("Ctrl+F1 (Say hello): another program's Windows shortcut") == 0);
+        CHECK(wave != std::string::npos && menu != std::string::npos && dance != std::string::npos);
+        CHECK(wave < menu && menu < dance);
         // Listed after the library, before the map list.
         size_t lib = 0, hot = 0, maps = 0;
         for (size_t i = 0; i < c.size(); i++)
@@ -164,6 +172,41 @@ namespace
             if (c[i].Title.rfind("Map list", 0) == 0) maps = i;
         }
         CHECK(lib < hot && hot < maps);
+
+        // Only other clashes (no Windows ones): still listed.
+        Facts g = AllGood();
+        g.HotkeyClashes = {{"F2 (Dance): game key \"Profession skill 2\"", false}};
+        const std::vector<Item> gItems = Build(g);
+        CHECK(Find(gItems, "Hotkeys") && Find(gItems, "Hotkeys")->State == EState::Warn);
+    }
+
+    void TestGameKeys()
+    {
+        Facts f = AllGood();
+        CHECK(!Find(Build(f), "Game keys")); // not gathered: not listed
+        f.GameKeysListed = true;
+        const std::vector<Item> aItems = Build(f);
+        const Item* a = Find(aItems, "Game keys");
+        CHECK(a && a->State == EState::Warn && a->Detail.find("Save Bindings") != std::string::npos);
+
+        f.GameKeysFrom = 1;
+        f.GameKeysDate = "2026-02-24";
+        std::vector<Item> b = Build(f);
+        CHECK(Find(b, "Game keys")->State == EState::Ok);
+        CHECK(Find(b, "Game keys")->Title.find("2026-02-24") != std::string::npos);
+        CHECK(Find(b, "Game keys")->Title.find("Nexus") != std::string::npos);
+
+        f.GameKeysOld = true;
+        const std::vector<Item> oldItems = Build(f);
+        CHECK(Find(oldItems, "Game keys")->State == EState::Warn);
+
+        f.GameKeysFrom = 2;
+        f.GameKeysOld  = false;
+        f.GameKeysProblems = {"GameBinds.xml: The file isn't valid XML."};
+        std::vector<Item> c = Build(f);
+        CHECK(Find(c, "Game keys")->Title.find("saved bindings") != std::string::npos);
+        CHECK(Find(c, "Game keys")->State == EState::Warn);
+        CHECK(Find(c, "Game keys")->Detail.find("GameBinds.xml") != std::string::npos);
     }
 
     void TestKeyboardHotkeyMacros()
@@ -231,5 +274,6 @@ void RunSetupCheckTests()
     TestWorstAndText();
     TestCountBroadcast();
     TestHotkeys();
+    TestGameKeys();
     TestKeyboardHotkeyMacros();
 }

@@ -14,6 +14,8 @@ chat macros in folders and types them into chat for you.
 - [The macro library](The-Macro-Library): folders, macros, drag and drop.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys and the quick menu.
+- [Game keys](Game-Keys): how the hotkey warnings know your game and Nexus keys, which files
+  are read (never changed), and how to keep them up to date.
 - [Filters](Filters): limit a macro, or a whole folder, to game modes and maps.
 - [Placeholders](Placeholders): `{time}`, `{random}`, `{map}` and more.
 - [Import and export](Import-and-Export): share and back up macros, with a preview and undo.

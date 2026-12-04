@@ -43,6 +43,21 @@ namespace SetupCheck
         size_t      HotkeysChecked   = 0;     // keyboard hotkeys checked for Windows shortcuts (0: not listed)
         size_t      HotkeysUnknown   = 0;     // ... still being checked
         std::vector<std::string> HotkeysTaken; // "Ctrl+F1 (Say hello)": another program's Windows shortcut
+        // Every other clash of a macro's hotkey (docs/design.md, "Game keys"): a game key, a Nexus
+        // keybind, another macro active in the same place. Text: "Ctrl+F1 (Say hello): game key
+        // \"Profession skill 1\" (from Nexus, 2026-02-24)". Never: the hotkey never fires (listed first).
+        struct Clash
+        {
+            std::string Text;
+            bool        Never = false;
+        };
+        std::vector<Clash> HotkeyClashes;
+        // Where the game keys come from (only listed when GameKeysListed).
+        bool        GameKeysListed   = false;
+        int         GameKeysFrom     = 0;     // 0: only GW2's defaults, 1: Nexus' file, 2: the game's saved bindings
+        std::string GameKeysDate;             // the file's date ("2026-02-24")
+        bool        GameKeysOld      = false; // older than 30 days (GameBinds::kStaleSec)
+        std::vector<std::string> GameKeysProblems; // "GameBinds.xml: The file isn't valid XML."
         size_t      MapsListed       = 0;     // maps in the GW2 API's list
         std::string MapListError;             // the list's last refresh error
     };
