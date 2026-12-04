@@ -54,8 +54,8 @@ current build.
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
-| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | F2 to F9 passed (`bd31bfc`, in Done). F1 failed twice (Ctrl+F1 is another program's Windows shortcut on the tester's PC); re-test with Ctrl+Shift+F1. F10 new (2026-12-03). F11 to F15 new (2026-12-03, game keys): the game's Control Options and Nexus' Keybinds (changes put back at the end). F15: F13's `Two`. |
-| 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). All new (2026-12-03). | Not run yet |
+| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). |
+| 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). |
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
 | 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
 | 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
@@ -139,157 +139,12 @@ Every D check passed (D2 to D6 with `757aa8a`): their text is in [Done](#done-pa
 
 ### F. Hotkeys
 
-**F1. Setting one.** *(re-test, 2026-12-03: Ctrl+F1 is another program's Windows shortcut on the
-tester's PC, so it never reached the game with `15d8131`; use Ctrl+Shift+F1, and F10 covers the new
-hint)* First check Ctrl+F1 is free: run `tools\hold_hotkey.ps1 -Key F1 -Ctrl` beside the game. If it
-says "already another program's Windows shortcut", use Ctrl+Shift+F1 wherever this list says
-Ctrl+F1 (and try to find the program: report it); otherwise press Enter in it. On `Say`, open **Hotkey and favourite**, click **Set...** and press Ctrl+F1: the editor and the tree show
-`Ctrl+F1`. **Set...** then Escape: cancelled, `Ctrl+F1` stays. **Set...** then plain Tab, plain
-Enter or Ctrl+Escape: refused, with the reason in the error window. Closing the window while it waits for a key also
-cancels it.
-A key that never reaches the addon: if Ctrl+F1 still isn't recorded, about a second after you
-press it the editor stops waiting and the error window says "Ctrl+F1 never reached this addon:
-Nexus, another addon or another program's shortcut...". Then look for Ctrl+F1 in Nexus'
-**Options > Keybinds** and in programs running beside the game (overlays, voice chat, your
-graphics card's software; report what has it), and use Ctrl+Shift+F1 wherever this list says
-Ctrl+F1. If Ctrl+F1 works now, give it to something in Nexus' Keybinds for a moment instead (any
-addon's bind), try **Set...** with it to see the error, then put that bind back. No error for:
-Alt+Tab away and back during **Set...** (also holding a key while you come back), a Windows-key
-shortcut, Ctrl+Mouse 4 with the cursor outside the game's window (windowed mode, or over the
-taskbar), and plain Escape (it cancels).
-
-**F10. Another program's Windows shortcut.** *(new, 2026-12-03)* Run
-`powershell -NoProfile -ExecutionPolicy Bypass -File tools\hold_hotkey.ps1 -Key F11 -Ctrl` beside
-the game: it holds Ctrl+F11 the way an overlay does. On `Say`, click **Set...** and press
-Ctrl+F11: nothing is recorded and no error shows, and about 4 seconds after **Set...** a yellow
-line under the prompt says "Pressed a key and nothing happens? Windows may be giving it to another
-program as a shortcut...". Escape cancels. Press Enter in the script's window, and set Ctrl+F11 on
-`Two` (it's recorded). Start the script again and keep `Two` selected: within a minute the
-**Hotkey and favourite** header says "(another program uses the key)" and a red line under the
-hotkey says another program uses Ctrl+F11. In the settings, **Check my setup** > **Check now**:
-"Hotkeys: 1 clash(es)" with "Ctrl+F11 (Two): another program's Windows shortcut" (it may say
-"Hotkeys: checking..." for a moment). Press Enter in the script, wait a minute (or reselect `Two` after a minute): the
-warnings go, and **Check now** says "Hotkeys: no clashes". Then clear `Two`'s
-hotkey. With Advanced options on and off, the same.
-
-The game-keys checks (F11 to F15, new 2026-12-03) need the game's **Options > Control Options**
-and Nexus' **Options > Keybinds**. Note anything you change there and put it back at the end.
-`docs/wiki/Game-Keys.md` explains the files.
-
-**F11. The steps pop-up on the first Set...** *(new, 2026-12-03)* The first time you click
-**Set...** with this build, a pop-up "Your game keys" lists the three steps (Options (F11) >
-Control Options, **Save Bindings**, then **Done, read them now**), with **Done, read them now** and
-**Not now**. Click **Not now**: it closes and the editor waits for a key; press Escape. Click
-**Set...** again: no pop-up this time, it waits for a key at once (Escape). `settings.json` has
-`"game_keys_asked": true`; after a game restart it still doesn't show. In the settings (**General**
-tab, **Game keys**), **How to save them...** shows the same pop-up; **Done, read them now** closes
-it. Did any key you pressed while it was open reach the game?
-
-**F12. The Game keys section.** *(new, 2026-12-03)* In the settings' **General** tab, under
-**Check my setup**, **Game keys** says where the keys come from: "From Nexus' copy of your game
-keys (date)", "From your saved bindings (name.xml, date)" or "Only GW2's default keys are known...".
-Note which, and the "Nexus keybinds: N read." count. Hover the (?): it names the three files. Then
-in the game: **Options > Control Options > Save Bindings**, name it `Test keys`. Click **Read them
-again**: within a second it says "From your saved bindings (Test keys.xml, today's date)". **Open
-the folder** opens `Documents\Guild Wars 2\InputBinds` with `Test keys.xml` in it. The addon never
-changed that file (its date stays the time you saved it). If the section showed a yellow "Over 30
-days old" line before you saved, it's gone now.
-
-**F13. A game key: the clash pop-up.** *(new, 2026-12-03)* In the game's Control Options, give an
-action you rarely use the **secondary** key Ctrl+Shift+F3 (note which action), **Save Bindings**
-(over `Test keys`), and **Read them again** in the settings. On `Two`, **Set...** and press
-Ctrl+Shift+F3: nothing is saved yet; a pop-up "This key is already used" says "You pressed
-Ctrl+Shift+F3 for "Two"..." and, in yellow, `Ctrl+Shift+F3 is "<the action>" in your game keys (from
-your saved bindings, date), so pressing it does both`. Click **Pick another key**: the editor waits
-for a key again; press Escape: `Two` still has no hotkey. **Set...**, Ctrl+Shift+F3 again, **Use it
-anyway**: saved. The editor shows the same yellow line under the hotkey, and the folded **Hotkey and
-favourite** header says "(it's a game key)". Press Ctrl+Shift+F3 in the game: `Two` is sent and the
-game action happens too. Also: **Set...** on a macro and press plain `F` (Interact): the pop-up names
-"Interact" (or what F is for you); **Pick another key**, Escape. Then in the game remove the
-Ctrl+Shift+F3 binding again, **Save Bindings**, **Read them again**: the yellow line goes. Keep
-`Two` on Ctrl+Shift+F3 for F15.
-
-**F14. Nexus keybinds.** *(new, 2026-12-03)* In Nexus' **Options > Keybinds**, give any addon's
-keybind (note which, and its old key) Ctrl+Shift+F4. Within a minute (or **Read them again**):
-- on `Say`, **Set...** and press Ctrl+Shift+F4: the key doesn't reach the addon, and about a second
-  later the error window says `Ctrl+Shift+F4 is the Nexus keybind "<its name>", which keeps the
-  key...` (not the general "never reached this addon" text);
-- with that keybind on the key, a macro that already has Ctrl+Shift+F4 (set it before you give it
-  to Nexus) shows a red line under the hotkey, "is the Nexus keybind ... so this hotkey never fires",
-  and the header says "(a Nexus keybind keeps the key)"; pressing it doesn't send the macro.
-Put the Nexus keybind back as it was, then clear the macro's hotkey.
-
-**F15. Check my setup: clashes and game keys.** *(new, 2026-12-03)* With `Two` on Ctrl+Shift+F3
-(F13) and the Ctrl+Shift+F3 game binding back for a moment (save and **Read them again**), give
-`Emote` the same hotkey as `Say` (both active everywhere), then **Check my setup > Check now**:
-- "Hotkeys: N clash(es)" lists "Ctrl+F1 (Say): also on Emote (Ctrl+Shift+F1 if F1 uses it), active in the same place" (and the
-  same for `Emote`) before `Ctrl+Shift+F3 (Two): game key "<the action>" (from your saved bindings,
-  date)`;
-- "Game keys: from your saved bindings (date)" is OK (green).
-Remove the game binding again, **Save Bindings**, **Read them again**, clear `Emote`'s and `Two`'s
-hotkeys, **Check now**: "Hotkeys: no clashes" (or only F10's line if its script runs). To see the
-Note: rename `Test keys.xml` to `.txt` for a moment (and if Nexus' `GameBinds.xml` exists, skip
-this part), **Read them again**: the section says where it now comes from, and Check my setup's
-Game keys line follows it ("only GW2's defaults known" is a **Note** with the steps). Rename it
-back. With Advanced options on and off, F11 to F15 look the same.
+Every F check passed (F2 to F9 with `bd31bfc`; F1, with Ctrl+Shift+F1, and F10 to F15 with
+`dd81092`): their text is in [Done](#done-passed-checks). `Say` is on Ctrl+Shift+F1.
 
 ### AB. Waiting for chat
 
-New 2026-12-03 (**Wait until I've finished typing in chat**, [Sending
-macros](wiki/Sending-Macros.md#waiting-until-youve-finished-typing)). Have chat visible and the
-send log open (library toolbar > **Send log**) to see each step. "Open chat and type" means: press
-your chat key, type a few letters (`hello`), and leave the box open without sending.
-
-**AB1. The setting.** Settings (gear) > **General**: a **Sending macros** section just above
-*Advanced options*, with **Wait until I've finished typing in chat** unticked (the default) and,
-greyed out, "Send it this long after chat closes: 2 seconds (2 to 10)". Tick it: the number box
-works; type 1 (it becomes 2), 11 (it becomes 10), then 3. Reload the addon (or restart the
-game): still ticked, still 3. The (?) explains it.
-
-**AB2. Off still refuses.** Untick it. Open chat and type, then **Send now** on `Say`: refused
-("A text box is open in game..."), nothing typed into your chat box (your `hello` is still
-there, unchanged), the log says **Refused**, and no waiting box. Tick it again (3 s) for the rest.
-
-**AB3. Held, then sent.** Open chat and type `hello`, then **Send now** on `Say` (click it with
-the mouse while chat stays open). A small box appears near the top centre: `"Say": waiting for
-chat to close...` with **Cancel**; nothing is typed into your chat box and the log shows **Waiting
-for chat**. Press Enter to send your own `hello`: it goes out exactly as you typed it. The box
-counts down (`sends in 3 s`, 2, 1), then `Say` goes out normally, the box goes away, and the log
-row turns **Sent** with "(Waited N s for chat.)". Afterwards: Tab targets, movement and your
-skills work as usual. **Question:** was the 3 s delay long enough, or did the chat box popping
-open surprise you?
-
-**AB4. The delay starts over.** Hold `Say` again as in AB3 and close chat with Escape this time
-(the box counts down). During the countdown: open chat again: the box goes back to "waiting for
-chat to close...". Close it: a full 3 s again. During the next countdown, Alt+Tab to another
-window for a few seconds and back: a full 3 s again after you're back, never sent while you were
-away. Then it goes out.
-
-**AB5. One at a time, hotkeys never wait.** Open chat and type, then pick `Two` in the quick
-menu (right-click the chat bubble icon): held, the box shows `"Two"`. While chat is still open,
-press `Say`'s hotkey (Ctrl+Shift+F1): the letters/keys go to chat as usual and nothing is held or
-listed. **Send now** on `Say`: refused (""Two" is waiting for chat. Cancel it first.");
-**Send now** on `Two`: refused ("It's already waiting for chat."). Close chat and, during the
-countdown, press Ctrl+Shift+F1: nothing extra is sent, and the log lists it **Ignored** ("A macro
-was waiting for chat."). `Two` then goes out once.
-
-**AB6. Cancel and turning it off.** Hold `Say` (chat open), click **Cancel** in the box: the box
-goes, nothing is sent (not even after closing chat), no alert, and the log row says **Not sent**
-"You cancelled it.". Hold it again, then untick the setting in the settings window: same, with
-"Waiting for chat was turned off.". Tick it again.
-
-**AB7. Dropped with an alert.** (a) Hold `Say` and keep chat open for over a minute: a Nexus
-alert ""Say" wasn't sent: chat was open too long.", the box goes, the log says **Not sent**.
-(b) Set the delay to 10, hold `Say`, close chat, and before the countdown ends take a waypoint
-to another map: after the loading screen, an alert "...wasn't sent: you changed map." and
-nothing is sent there. (c) Hold `Two`, then delete `Two` in the library (it goes to the trash
-bin): an alert "...wasn't sent: it was deleted.". Restore `Two` from the bin, and set the delay
-back to 3.
-
-**AB8. The box itself.** Hold a macro with the library **closed** (from the quick menu): the box
-still shows. Drag it to another place; the next time a macro waits it appears there (also after
-reloading the addon). With a large text size (Settings > **Look and language**) the box grows
-with its text and nothing is cut off. Do AB3 once more with **Advanced options** on: the same.
+Every AB check passed (`dd81092`): their text is in [Done](#done-passed-checks).
 
 ### E. Commander (skip if you can't tag up)
 
@@ -1644,8 +1499,6 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-F1 (which program has Ctrl+F1?):  F10  F11 (did a key reach the game?):  F12 (where from, before saving?):  F13  F14 (which Nexus keybind?):  F15
-AB1  AB2  AB3 (was your own chat text left as you typed it? delay long enough?):  AB4  AB5  AB6  AB7  AB8
 E1
 X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
 L1  L2  L3
@@ -1710,6 +1563,21 @@ Progress table.
 | F7 | Passed | `bd31bfc` | An old plain Mouse 4 hotkey: shown in red, never fires. |
 | F8 | Passed | `bd31bfc` | GW2's default keys noted under the hotkey. |
 | F9 | Passed | `bd31bfc` | The hotkey cooldown and the 1-second guard. |
+| F1 | Passed after a re-test | `dd81092` | Setting a hotkey, with Ctrl+Shift+F1 (Ctrl+F1 is another program's Windows shortcut on the tester's PC); the missed-key error. |
+| F10 | Passed | `dd81092` | Another program's Windows shortcut: the Set... hint, the red line, Check my setup. |
+| F11 | Passed | `dd81092` | The "Your game keys" steps pop-up on the first Set... |
+| F12 | Passed | `dd81092` | The Game keys section: where the keys come from, Read them again, Open the folder. |
+| F13 | Passed | `dd81092` | A game key: the clash pop-up, Pick another key, Use it anyway, the yellow line. |
+| F14 | Passed | `dd81092` | A Nexus keybind on the key: the error and the red line. |
+| F15 | Passed | `dd81092` | Check my setup: hotkey clashes and the game keys line. |
+| AB1 | Passed | `dd81092` | The setting: off by default, the delay 2 to 10 s, kept after a reload. |
+| AB2 | Passed | `dd81092` | Off: still refused, your chat text untouched. |
+| AB3 | Passed | `dd81092` | Held while chat is open, then sent after the delay; your own text sent as typed. |
+| AB4 | Passed | `dd81092` | The delay starts over when chat opens again or the game loses focus. |
+| AB5 | Passed | `dd81092` | One macro at a time; hotkeys never wait. |
+| AB6 | Passed | `dd81092` | Cancel, and turning the setting off. |
+| AB7 | Passed | `dd81092` | Dropped with an alert: chat open too long, a map change, the macro deleted. |
+| AB8 | Passed | `dd81092` | The box: shown with the library closed, movable, grows with the text size. |
 | U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
 | V9 | Passed | `757aa8a` | A new macro starts with one empty Current line, its message box focused. |
 | X8 | Passed | `757aa8a` | The In-game tests window: marks, notes, report file, passed checks hidden, Re-test tag. |
@@ -1887,6 +1755,154 @@ at most one Escape). Report what you see in chat.
 
 **D6. Not in game.** Log out to character select, open the library from the Nexus bar and send
 `Say`: refused, "Not in game". (If the bar isn't there on character select, mark skipped.)
+
+**F1. Setting one.** *(passed with Ctrl+Shift+F1, `dd81092`)* First check Ctrl+F1 is free: run `tools\hold_hotkey.ps1 -Key F1 -Ctrl` beside the game. If it
+says "already another program's Windows shortcut", use Ctrl+Shift+F1 wherever this list says
+Ctrl+F1 (and try to find the program: report it); otherwise press Enter in it. On `Say`, open **Hotkey and favourite**, click **Set...** and press Ctrl+F1: the editor and the tree show
+`Ctrl+F1`. **Set...** then Escape: cancelled, `Ctrl+F1` stays. **Set...** then plain Tab, plain
+Enter or Ctrl+Escape: refused, with the reason in the error window. Closing the window while it waits for a key also
+cancels it.
+A key that never reaches the addon: if Ctrl+F1 still isn't recorded, about a second after you
+press it the editor stops waiting and the error window says "Ctrl+F1 never reached this addon:
+Nexus, another addon or another program's shortcut...". Then look for Ctrl+F1 in Nexus'
+**Options > Keybinds** and in programs running beside the game (overlays, voice chat, your
+graphics card's software; report what has it), and use Ctrl+Shift+F1 wherever this list says
+Ctrl+F1. If Ctrl+F1 works now, give it to something in Nexus' Keybinds for a moment instead (any
+addon's bind), try **Set...** with it to see the error, then put that bind back. No error for:
+Alt+Tab away and back during **Set...** (also holding a key while you come back), a Windows-key
+shortcut, Ctrl+Mouse 4 with the cursor outside the game's window (windowed mode, or over the
+taskbar), and plain Escape (it cancels).
+
+**F10. Another program's Windows shortcut.** *(new, 2026-12-03)* Run
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools\hold_hotkey.ps1 -Key F11 -Ctrl` beside
+the game: it holds Ctrl+F11 the way an overlay does. On `Say`, click **Set...** and press
+Ctrl+F11: nothing is recorded and no error shows, and about 4 seconds after **Set...** a yellow
+line under the prompt says "Pressed a key and nothing happens? Windows may be giving it to another
+program as a shortcut...". Escape cancels. Press Enter in the script's window, and set Ctrl+F11 on
+`Two` (it's recorded). Start the script again and keep `Two` selected: within a minute the
+**Hotkey and favourite** header says "(another program uses the key)" and a red line under the
+hotkey says another program uses Ctrl+F11. In the settings, **Check my setup** > **Check now**:
+"Hotkeys: 1 clash(es)" with "Ctrl+F11 (Two): another program's Windows shortcut" (it may say
+"Hotkeys: checking..." for a moment). Press Enter in the script, wait a minute (or reselect `Two` after a minute): the
+warnings go, and **Check now** says "Hotkeys: no clashes". Then clear `Two`'s
+hotkey. With Advanced options on and off, the same.
+
+The game-keys checks (F11 to F15, new 2026-12-03) need the game's **Options > Control Options**
+and Nexus' **Options > Keybinds**. Note anything you change there and put it back at the end.
+`docs/wiki/Game-Keys.md` explains the files.
+
+**F11. The steps pop-up on the first Set...** *(new, 2026-12-03)* The first time you click
+**Set...** with this build, a pop-up "Your game keys" lists the three steps (Options (F11) >
+Control Options, **Save Bindings**, then **Done, read them now**), with **Done, read them now** and
+**Not now**. Click **Not now**: it closes and the editor waits for a key; press Escape. Click
+**Set...** again: no pop-up this time, it waits for a key at once (Escape). `settings.json` has
+`"game_keys_asked": true`; after a game restart it still doesn't show. In the settings (**General**
+tab, **Game keys**), **How to save them...** shows the same pop-up; **Done, read them now** closes
+it. Did any key you pressed while it was open reach the game?
+
+**F12. The Game keys section.** *(new, 2026-12-03)* In the settings' **General** tab, under
+**Check my setup**, **Game keys** says where the keys come from: "From Nexus' copy of your game
+keys (date)", "From your saved bindings (name.xml, date)" or "Only GW2's default keys are known...".
+Note which, and the "Nexus keybinds: N read." count. Hover the (?): it names the three files. Then
+in the game: **Options > Control Options > Save Bindings**, name it `Test keys`. Click **Read them
+again**: within a second it says "From your saved bindings (Test keys.xml, today's date)". **Open
+the folder** opens `Documents\Guild Wars 2\InputBinds` with `Test keys.xml` in it. The addon never
+changed that file (its date stays the time you saved it). If the section showed a yellow "Over 30
+days old" line before you saved, it's gone now.
+
+**F13. A game key: the clash pop-up.** *(new, 2026-12-03)* In the game's Control Options, give an
+action you rarely use the **secondary** key Ctrl+Shift+F3 (note which action), **Save Bindings**
+(over `Test keys`), and **Read them again** in the settings. On `Two`, **Set...** and press
+Ctrl+Shift+F3: nothing is saved yet; a pop-up "This key is already used" says "You pressed
+Ctrl+Shift+F3 for "Two"..." and, in yellow, `Ctrl+Shift+F3 is "<the action>" in your game keys (from
+your saved bindings, date), so pressing it does both`. Click **Pick another key**: the editor waits
+for a key again; press Escape: `Two` still has no hotkey. **Set...**, Ctrl+Shift+F3 again, **Use it
+anyway**: saved. The editor shows the same yellow line under the hotkey, and the folded **Hotkey and
+favourite** header says "(it's a game key)". Press Ctrl+Shift+F3 in the game: `Two` is sent and the
+game action happens too. Also: **Set...** on a macro and press plain `F` (Interact): the pop-up names
+"Interact" (or what F is for you); **Pick another key**, Escape. Then in the game remove the
+Ctrl+Shift+F3 binding again, **Save Bindings**, **Read them again**: the yellow line goes. Keep
+`Two` on Ctrl+Shift+F3 for F15.
+
+**F14. Nexus keybinds.** *(new, 2026-12-03)* In Nexus' **Options > Keybinds**, give any addon's
+keybind (note which, and its old key) Ctrl+Shift+F4. Within a minute (or **Read them again**):
+- on `Say`, **Set...** and press Ctrl+Shift+F4: the key doesn't reach the addon, and about a second
+  later the error window says `Ctrl+Shift+F4 is the Nexus keybind "<its name>", which keeps the
+  key...` (not the general "never reached this addon" text);
+- with that keybind on the key, a macro that already has Ctrl+Shift+F4 (set it before you give it
+  to Nexus) shows a red line under the hotkey, "is the Nexus keybind ... so this hotkey never fires",
+  and the header says "(a Nexus keybind keeps the key)"; pressing it doesn't send the macro.
+Put the Nexus keybind back as it was, then clear the macro's hotkey.
+
+**F15. Check my setup: clashes and game keys.** *(new, 2026-12-03)* With `Two` on Ctrl+Shift+F3
+(F13) and the Ctrl+Shift+F3 game binding back for a moment (save and **Read them again**), give
+`Emote` the same hotkey as `Say` (both active everywhere), then **Check my setup > Check now**:
+- "Hotkeys: N clash(es)" lists "Ctrl+F1 (Say): also on Emote (Ctrl+Shift+F1 if F1 uses it), active in the same place" (and the
+  same for `Emote`) before `Ctrl+Shift+F3 (Two): game key "<the action>" (from your saved bindings,
+  date)`;
+- "Game keys: from your saved bindings (date)" is OK (green).
+Remove the game binding again, **Save Bindings**, **Read them again**, clear `Emote`'s and `Two`'s
+hotkeys, **Check now**: "Hotkeys: no clashes" (or only F10's line if its script runs). To see the
+Note: rename `Test keys.xml` to `.txt` for a moment (and if Nexus' `GameBinds.xml` exists, skip
+this part), **Read them again**: the section says where it now comes from, and Check my setup's
+Game keys line follows it ("only GW2's defaults known" is a **Note** with the steps). Rename it
+back. With Advanced options on and off, F11 to F15 look the same.
+
+New 2026-12-03 (**Wait until I've finished typing in chat**, [Sending
+macros](wiki/Sending-Macros.md#waiting-until-youve-finished-typing)). Have chat visible and the
+send log open (library toolbar > **Send log**) to see each step. "Open chat and type" means: press
+your chat key, type a few letters (`hello`), and leave the box open without sending.
+
+**AB1. The setting.** Settings (gear) > **General**: a **Sending macros** section just above
+*Advanced options*, with **Wait until I've finished typing in chat** unticked (the default) and,
+greyed out, "Send it this long after chat closes: 2 seconds (2 to 10)". Tick it: the number box
+works; type 1 (it becomes 2), 11 (it becomes 10), then 3. Reload the addon (or restart the
+game): still ticked, still 3. The (?) explains it.
+
+**AB2. Off still refuses.** Untick it. Open chat and type, then **Send now** on `Say`: refused
+("A text box is open in game..."), nothing typed into your chat box (your `hello` is still
+there, unchanged), the log says **Refused**, and no waiting box. Tick it again (3 s) for the rest.
+
+**AB3. Held, then sent.** Open chat and type `hello`, then **Send now** on `Say` (click it with
+the mouse while chat stays open). A small box appears near the top centre: `"Say": waiting for
+chat to close...` with **Cancel**; nothing is typed into your chat box and the log shows **Waiting
+for chat**. Press Enter to send your own `hello`: it goes out exactly as you typed it. The box
+counts down (`sends in 3 s`, 2, 1), then `Say` goes out normally, the box goes away, and the log
+row turns **Sent** with "(Waited N s for chat.)". Afterwards: Tab targets, movement and your
+skills work as usual. **Question:** was the 3 s delay long enough, or did the chat box popping
+open surprise you?
+
+**AB4. The delay starts over.** Hold `Say` again as in AB3 and close chat with Escape this time
+(the box counts down). During the countdown: open chat again: the box goes back to "waiting for
+chat to close...". Close it: a full 3 s again. During the next countdown, Alt+Tab to another
+window for a few seconds and back: a full 3 s again after you're back, never sent while you were
+away. Then it goes out.
+
+**AB5. One at a time, hotkeys never wait.** Open chat and type, then pick `Two` in the quick
+menu (right-click the chat bubble icon): held, the box shows `"Two"`. While chat is still open,
+press `Say`'s hotkey (Ctrl+Shift+F1): the letters/keys go to chat as usual and nothing is held or
+listed. **Send now** on `Say`: refused (""Two" is waiting for chat. Cancel it first.");
+**Send now** on `Two`: refused ("It's already waiting for chat."). Close chat and, during the
+countdown, press Ctrl+Shift+F1: nothing extra is sent, and the log lists it **Ignored** ("A macro
+was waiting for chat."). `Two` then goes out once.
+
+**AB6. Cancel and turning it off.** Hold `Say` (chat open), click **Cancel** in the box: the box
+goes, nothing is sent (not even after closing chat), no alert, and the log row says **Not sent**
+"You cancelled it.". Hold it again, then untick the setting in the settings window: same, with
+"Waiting for chat was turned off.". Tick it again.
+
+**AB7. Dropped with an alert.** (a) Hold `Say` and keep chat open for over a minute: a Nexus
+alert ""Say" wasn't sent: chat was open too long.", the box goes, the log says **Not sent**.
+(b) Set the delay to 10, hold `Say`, close chat, and before the countdown ends take a waypoint
+to another map: after the loading screen, an alert "...wasn't sent: you changed map." and
+nothing is sent there. (c) Hold `Two`, then delete `Two` in the library (it goes to the trash
+bin): an alert "...wasn't sent: it was deleted.". Restore `Two` from the bin, and set the delay
+back to 3.
+
+**AB8. The box itself.** Hold a macro with the library **closed** (from the quick menu): the box
+still shows. Drag it to another place; the next time a macro waits it appears there (also after
+reloading the addon). With a large text size (Settings > **Look and language**) the box grows
+with its text and nothing is cut off. Do AB3 once more with **Advanced options** on: the same.
 
 **X8. The In-game tests window.** *(new, 2026-12-02)* With Advanced options off, the options
 page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
