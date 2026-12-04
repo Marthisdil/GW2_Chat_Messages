@@ -29,7 +29,8 @@ Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `5b94fb0`), sessio
 are done (in its "Done" section), and so are F2 to F9, X8 and X10. F1 waits for a re-test (Ctrl+F1
 is another program's Windows shortcut on the owner's PC: use Ctrl+Shift+F1). F10 (Windows
 shortcuts) and F11 to F15 (the game's and Nexus' keys, #150) are new and not run yet, and so is
-session AA (folder colours and Pie UI's colours, 2026-12-04). The rest is still to do; its
+session AA (folder colours and Pie UI's colours, 2026-12-04), and session AB (waiting
+for chat, 2026-12-03). The rest is still to do; its
 "Progress" table has where each session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
@@ -38,34 +39,8 @@ The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import /
 Reading the player's game and Nexus keys for the hotkey warnings (1.3) was built on 2026-12-03
 ("Game keys" in `docs/design.md`, wiki page Game-Keys).
 
-### Wait for the player to finish typing in chat (added 2026-12-03, owner: new feature)
-
-Today a macro started while the game's chat box is open (the player is typing) is refused with an
-error (`IsTextboxFocused`, "Input safety"). New: a checkbox in the settings, **Wait until I've
-finished typing in chat** (off by default), that holds the macro instead and sends it once the
-chat box is closed again, after a delay.
-- **The delay (owner, 2026-12-03):** a number box next to the checkbox, **2 to 10 seconds**,
-  default **2**. The wait starts when the chat box closes (MumbleLink's `IsTextboxFocused` goes
-  false). Maximum 10 s because the wait only starts once chat is free: 10 s after the player's own
-  message is plenty, and longer means they're back in a fight or a jump and a macro that suddenly
-  opens chat is a surprise; the place can change too.
-- **Give up (suggested 2026-12-03):** if chat is still open 60 s after the macro was started, it's
-  dropped with a short alert ("Say hello wasn't sent: chat was open too long"), so nothing waits
-  forever.
-- **What waits:** a macro started by **Send now**, the quick menu or a click, and a macro already
-  waiting to send when chat opens. Hotkeys are still ignored while typing in chat (their keys are
-  letters being typed, by design), so a hotkey is never queued.
-- **One at a time:** one macro may wait; starting another while one waits is refused with the
-  reason, like a press while a macro is sending. The library shows that one is waiting (with a
-  Cancel), and the send log gets a "waiting for chat" entry.
-- **Before it sends:** everything the sender checks today is checked again at that moment (the
-  game in front, gameplay, the macro still active where the player is, the chat box still
-  closed). If the player opens chat again during the delay, the wait starts over.
-- **Input path:** the wait lives on the render thread (no new thread); the sender is only started
-  when it's due, so `Sender`/`SendPlan` don't change. A `settings.json` setting (additive).
-  Opus, and a code review at high.
-
-**Advanced option:** no. It only makes sending safer and is its own opt-in.
+Waiting for the player to finish typing in chat was built on 2026-12-03 ("Waiting for chat" in
+`docs/design.md`, wiki page Sending-Macros).
 
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 

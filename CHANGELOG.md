@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Wait until I've finished typing in chat:** a new setting (settings, **General** tab, *Sending
+  macros*; off by default). With it on, a macro you send with **Send now** or the quick menu while
+  the game's chat box is open isn't refused any more: it waits, and goes out 2 to 10 seconds (you
+  choose; 2 by default) after you've closed chat. A small box shows the waiting macro and its
+  countdown, with **Cancel**. It isn't sent if you change map or if it's still waiting after 60
+  seconds, and an alert tells you. Hotkeys never wait (while you type, their keys are letters).
+  The send log shows it as **Waiting for chat**, then **Sent** with how long it waited, or **Not
+  sent** with the reason.
 - **Folder colours:** select a folder and pick one of eight colours in its new **Colour:** row
   (or **Default**). The folder's name shows in that colour in the library, the quick menu, **Move to...** and the
   Import and Export windows. Macros keep their channel's colour. The colour is saved with the

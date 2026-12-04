@@ -41,6 +41,19 @@ namespace SendLog
         return false;
     }
 
+    bool Log::Resolve(uint64_t aMacroId, EResult aResult, const std::string& aDetail)
+    {
+        for (auto it = m_Entries.rbegin(); it != m_Entries.rend(); ++it)
+        {
+            if (it->MacroId != aMacroId || it->Result != EResult::Waiting) continue;
+            it->Result = aResult;
+            if (!aDetail.empty()) it->Detail = aDetail;
+            m_Gen++;
+            return true;
+        }
+        return false;
+    }
+
     void Log::Clear()
     {
         m_Entries.clear();
@@ -56,6 +69,8 @@ namespace SendLog
         case EResult::Failed:  return TR("Failed");
         case EResult::Refused: return TR("Refused");
         case EResult::Ignored: return TR("Ignored");
+        case EResult::Waiting: return TR("Waiting for chat");
+        case EResult::NotSent: return TR("Not sent");
         }
         return "";
     }

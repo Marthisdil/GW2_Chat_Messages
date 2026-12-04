@@ -24,6 +24,7 @@ void RunGameKeysTests();
 void RunGameBindsTests();
 void RunMapCatalogTests();
 void RunCooldownTests();
+void RunChatWaitTests();
 void RunExamplesTests();
 void RunBackupsTests();
 void RunQuickListsTests();
@@ -61,6 +62,7 @@ int main()
     RunGameBindsTests();
     RunMapCatalogTests();
     RunCooldownTests();
+    RunChatWaitTests();
     RunExamplesTests();
     RunBackupsTests();
     RunQuickListsTests();

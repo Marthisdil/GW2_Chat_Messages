@@ -246,8 +246,9 @@ a **Chat Messages settings** window of its own, so you don't have to go through 
 Both show the same settings, in five tabs: a change in one shows in the other at once.
 
 - **General:** **Open macro library**, **Take the tour**, **Show what's new after each update**,
-  [Check my setup](Safety-and-Troubleshooting#check-my-setup), and the
-  [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
+  [Check my setup](Safety-and-Troubleshooting#check-my-setup), [Game keys](Game-Keys),
+  [Wait until I've finished typing in chat](Sending-Macros#waiting-until-youve-finished-typing),
+  and the [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
   show).
 - **Look and language:** [Text size](#text-size), [Pie UI's colours](#pie-uis-colours), the
   [Language](Languages), and your own language files.

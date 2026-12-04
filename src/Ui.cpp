@@ -35,6 +35,7 @@
 #include "HostInfo.h"
 #include "ChatLine.h"
 #include "ChatShorts.h"
+#include "ChatWait.h"
 #include "Cooldown.h"
 #include "EditorLayout.h"
 #include "ErrorReport.h"
@@ -859,7 +860,8 @@ namespace
         {
         case SendLog::EResult::Sent:    return kOkColor;
         case SendLog::EResult::Failed:  return kErrorColor;
-        case SendLog::EResult::Refused: return kWarnColor;
+        case SendLog::EResult::Refused:
+        case SendLog::EResult::NotSent: return kWarnColor;
         default:                        return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
         }
     }
@@ -950,15 +952,65 @@ namespace
 
     void PollSender(); // below
 
-    void SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window)
+    // --- Waiting for chat (ChatWait.h; docs/design.md, "Waiting for chat") ---------------------
+    // With the setting on, a macro started from Send now or the quick menu while the game's chat
+    // box is open is held here, on the render thread, and sent later through SendMacro (and so
+    // Sender::Start's checks). TickChatWait (below, with the box) runs it once a frame.
+
+    bool             s_WaitForChat    = false;                      // settings.json "wait_for_chat"
+    int              s_WaitForChatSec = ChatWait::kDefaultDelaySec; // settings.json "wait_for_chat_sec"
+    ChatWait::Waiter s_ChatWait;
+    ChatWait::Result s_ChatWaitNow;              // this frame's answer, for the box
+    std::string      s_ChatWaitName;             // the held macro's name (for the box and the alerts)
+    uint64_t         s_ChatWaitGen    = ~0ull;   // s_TreeGen when we last looked the macro up
+    bool             s_ChatWaitExists = true;    // it was still in the library then
+    double           s_SendWaitedSec  = -1.0;    // the current send was held this long (-1: it wasn't)
+
+    bool ChatOpen() { return s_Mumble && s_Mumble->Context.IsTextboxFocused; }
+
+    // A held macro moved on: its "Waiting for chat" row takes the result, or a new row does when the
+    // log was cleared while it waited.
+    void LogHeld(const Node& aMacro, ESendFrom aFrom, SendLog::EResult aResult, const std::string& aDetail)
     {
+        if (!s_SendLog.Resolve(aMacro.Id, aResult, aDetail)) LogSend(aMacro, aFrom, aResult, aDetail);
+    }
+
+    // A held macro was let go unsent: its log entry says why, and an alert tells the player unless
+    // they did it themselves (Cancel, the setting).
+    void ChatWaitDropped(const ChatWait::Result& aResult, bool aAlert)
+    {
+        if (aResult.Action != ChatWait::EAction::Drop) return;
+        const std::string detail = ChatWait::DropDetail(aResult.Why);
+        if (!s_SendLog.Resolve(aResult.MacroId, SendLog::EResult::NotSent, detail))
+        {
+            SendLog::Entry e; // the log was cleared meanwhile (the macro may be gone too)
+            e.Time    = ClockText();
+            e.MacroId = aResult.MacroId;
+            e.Macro   = s_ChatWaitName;
+            e.From    = aResult.Source == ChatWait::ESource::QuickMenu ? SendLog::EFrom::QuickMenu : SendLog::EFrom::Library;
+            e.Result  = SendLog::EResult::NotSent;
+            e.Detail  = detail;
+            s_SendLog.Add(std::move(e));
+        }
+        if (aAlert) Alert(Fmt(ChatWait::DropAlert(aResult.Why), ("\"" + s_ChatWaitName + "\"").c_str()));
+    }
+
+    // aWaitedSec >= 0: a macro held by ChatWait, now due (it's never held again).
+    void SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
+    {
+        const bool held = aWaitedSec >= 0.0;
         // A send that ended since this frame's poll is taken in first, so a new start can't
         // overwrite its status unseen (its log entry would stay "Sending", its cooldown unended).
         PollSender();
-        const bool alert = aFrom != ESendFrom::Window;
+        const bool alert = aFrom != ESendFrom::Window || held; // a held macro: the library may be closed by now
         if (aFrom == ESendFrom::Hotkey && Sender::IsBusy()) // one macro at a time; extra presses are ignored
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
+            return;
+        }
+        if (aFrom == ESendFrom::Hotkey && s_ChatWait.Waiting()) // one macro at a time, held ones too
+        {
+            LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("A macro was waiting for chat."));
             return;
         }
         if (aFrom == ESendFrom::Hotkey)
@@ -982,18 +1034,47 @@ namespace
                                  : aFrom == ESendFrom::Menu   ? Fmt(T("Sent %s from the quick menu"), name.c_str())
                                                               : Fmt(T("Sent %s from the library (Send now)"), name.c_str());
         std::string error;
-        if (IsBlocked(aMacro))
+        if (!held && s_ChatWait.Waiting()) // one macro waits at a time
         {
-            error = T("This macro is linked to a text file, which is an advanced option, and advanced options are off. "
-                      "Turn on \"Advanced options\" on the addon's options page to send it.");
+            const std::string waiting = "\"" + s_ChatWaitName + "\"";
+            error = s_ChatWait.MacroId() == aMacro.Id ? std::string(T("It's already waiting for chat."))
+                                                      : Fmt(T("%s is waiting for chat. Cancel it first."), waiting.c_str());
             LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert);
             if (alert) Alert(aMacro.Name + ": " + error);
             return;
         }
+        if (IsBlocked(aMacro))
+        {
+            error = T("This macro is linked to a text file, which is an advanced option, and advanced options are off. "
+                      "Turn on \"Advanced options\" on the addon's options page to send it.");
+            if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
+            else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
+            ShowError(action, error, !alert);
+            if (alert) Alert(aMacro.Name + ": " + error);
+            return;
+        }
+        // Typing in chat: held until the player is done, instead of refused (never a hotkey: its
+        // keys are letters being typed, and Hotkeys.cpp ignores them then anyway). Not while a
+        // macro is being sent: then the chat box is ours, and Sender::Start refuses as before.
+        if (!held && s_WaitForChat && aFrom != ESendFrom::Hotkey && !Sender::IsBusy() && ChatOpen())
+        {
+            const ChatWait::ESource from = aFrom == ESendFrom::Menu ? ChatWait::ESource::QuickMenu : ChatWait::ESource::Library;
+            if (s_ChatWait.Hold(aMacro.Id, from, s_Mumble->Context.MapID, ImGui::GetTime()))
+            {
+                s_ChatWaitName   = aMacro.Name;
+                s_ChatWaitGen    = ~0ull; // looked up again on the next tick
+                s_ChatWaitExists = true;
+                s_ChatWaitNow    = {};
+                LogSend(aMacro, aFrom, SendLog::EResult::Waiting, T("Chat was open: it goes out once you've closed it."));
+                return;
+            }
+        }
         if (Sender::Start(aMacro.Id, aMacro.Lines, error))
         {
-            LogSend(aMacro, aFrom, SendLog::EResult::Sending, {});
+            if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Sending, {});
+            else LogSend(aMacro, aFrom, SendLog::EResult::Sending, {});
+            s_SendWaitedSec = aWaitedSec;
             s_Cooldowns.Started(aMacro.Id, ImGui::GetTime());
             s_Recent.Sent(aMacro.Id);
             SaveRecent();
@@ -1002,7 +1083,8 @@ namespace
             return;
         }
         s_SendSeenSeq = Sender::GetStatus().Seq; // already reported here
-        LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
+        if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
+        else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
         ShowError(action, error, !alert, true);
         if (alert) Alert(aMacro.Name + ": " + error);
     }
@@ -1016,8 +1098,12 @@ namespace
         if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed)
         {
             s_Cooldowns.Ended(st.MacroId, ImGui::GetTime(), st.State == Sender::EState::Done);
+            std::string detail = st.Message;
+            if (s_SendWaitedSec >= 0.0)
+                detail += " " + Fmt(T("(Waited %d s for chat.)"), Cooldown::WholeSeconds(s_SendWaitedSec));
+            s_SendWaitedSec = -1.0;
             s_SendLog.Finish(st.MacroId, st.State == Sender::EState::Done ? SendLog::EResult::Sent : SendLog::EResult::Failed,
-                             st.Message);
+                             detail);
         }
         if (st.State == Sender::EState::Done)
         {
@@ -5595,6 +5681,83 @@ namespace
     NexusLinkData_t* s_NexusLink = nullptr;
     bool InGameplay() { return s_NexusLink && s_NexusLink->IsGameplay; } // not the loading screen or character select
 
+    // --- Waiting for chat: the tick and the box (the rest is above SendMacro) ------------------
+
+    // Once a frame, before the hotkeys: nothing while no macro waits; otherwise one ChatWait::Tick
+    // (a few comparisons; the macro is looked up only when the library changed).
+    void TickChatWait()
+    {
+        s_ChatWaitNow = {};
+        if (!s_ChatWait.Waiting()) return;
+        const double now = ImGui::GetTime();
+        if (!s_WaitForChat)
+        {
+            ChatWaitDropped(s_ChatWait.Drop(ChatWait::EDrop::SettingOff, now), false);
+            return;
+        }
+        if (s_ChatWaitGen != s_TreeGen)
+        {
+            s_ChatWaitGen    = s_TreeGen;
+            s_ChatWaitExists = s_Tree.Find(s_ChatWait.MacroId()) != nullptr; // not the trash bin
+        }
+        ChatWait::Facts f;
+        f.ChatOpen    = ChatOpen();
+        f.GameFocused = s_Mumble && s_Mumble->Context.IsGameFocused;
+        f.InGameplay  = InGameplay();
+        f.MapId       = s_Mumble ? s_Mumble->Context.MapID : 0;
+        f.MacroExists = s_ChatWaitExists;
+        const ChatWait::Result r = s_ChatWait.Tick(f, s_WaitForChatSec, now);
+        switch (r.Action)
+        {
+        case ChatWait::EAction::Idle: break;
+        case ChatWait::EAction::Wait: s_ChatWaitNow = r; break;
+        case ChatWait::EAction::Drop: ChatWaitDropped(r, true); break;
+        case ChatWait::EAction::Send:
+            if (const Node* m = s_Tree.Find(r.MacroId))
+                SendMacro(*m, r.Source == ChatWait::ESource::QuickMenu ? ESendFrom::Menu : ESendFrom::Window, r.WaitedSec);
+            else
+            {
+                ChatWait::Result gone = r;
+                gone.Action = ChatWait::EAction::Drop;
+                gone.Why    = ChatWait::EDrop::MacroGone;
+                ChatWaitDropped(gone, true);
+            }
+            break;
+        }
+    }
+
+    // The small box shown while a macro waits, wherever it was started from: what it waits for
+    // (or the countdown) and Cancel. Top centre the first time; the player can move it, and ImGui
+    // remembers where.
+    void DrawChatWaitBox()
+    {
+        if (s_ChatWaitNow.Action != ChatWait::EAction::Wait || !s_ChatWait.Waiting()) return;
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        ImGui::SetNextWindowPos(ImVec2(screen.x * 0.5f, screen.y * 0.12f), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.0f));
+        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse |
+                                       ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing |
+                                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
+        PushStandOut();
+        const bool open = ImGui::Begin(T("Waiting for chat###chatmsg_chatwait"), nullptr, flags);
+        PopStandOut();
+        if (open)
+        {
+            ImGui::PushTextWrapPos(-1.0f); // one line, never wrapped: the box sizes itself to it
+            const std::string name = "\"" + s_ChatWaitName + "\"";
+            ImGui::AlignTextToFramePadding();
+            if (s_ChatWaitNow.Counting)
+                ImGui::TextUnformatted(Fmt(T("%s: sends in %d s"), name.c_str(), Cooldown::WholeSeconds(s_ChatWaitNow.SecondsLeft)).c_str());
+            else
+                ImGui::TextUnformatted(Fmt(T("%s: waiting for chat to close..."), name.c_str()).c_str());
+            ImGui::SameLine();
+            if (ImGui::Button(T("Cancel##chatwait")))
+                ChatWaitDropped(s_ChatWait.Drop(ChatWait::EDrop::Cancelled, ImGui::GetTime()), false);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Doesn't send it."));
+            ImGui::PopTextWrapPos();
+        }
+        ImGui::End();
+    }
+
     bool s_WelcomeShown   = false; // settings.json "welcome_shown"
     bool s_WelcomePending = false; // a first run: open the library and the welcome once in gameplay
     bool s_WelcomeOpen    = false; // the welcome window is up (until it's answered)
@@ -6773,6 +6936,42 @@ namespace
 #endif
     }
 
+    // "Sending": Wait until I've finished typing in chat (ChatWait.h), with its delay.
+    void DrawChatWaitOption()
+    {
+        if (ImGui::Checkbox(T("Wait until I've finished typing in chat"), &s_WaitForChat))
+        {
+            if (!Storage::SaveSetting(ChatWait::kSetting, s_WaitForChat))
+                LogF(LOGL_WARNING, "The wait for chat setting couldn't be saved.");
+        }
+        HelpMarker(T("On: a macro you send with Send now or the quick menu while the game's chat box is open waits "
+                     "instead, and goes out once you've closed chat and the delay below has passed. A small box shows "
+                     "it, with Cancel. It isn't sent if you change map, or if chat stays open for 60 seconds. Hotkeys "
+                     "never wait: while you type, their keys are letters. Off: such a macro isn't sent, and you're "
+                     "told why. The game only tells addons that one of its text boxes is open, so typing in another "
+                     "one (the Trading Post's search, for example) counts as chat too."));
+        ImGui::AlignTextToFramePadding();
+        if (!s_WaitForChat) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        ImGui::TextUnformatted(T("Send it this long after chat closes:"));
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(Px(90.0f));
+        int sec = s_WaitForChatSec;
+        if (!s_WaitForChat) ImGui::TextUnformatted(std::to_string(s_WaitForChatSec).c_str()); // greyed out, not editable
+        else if (ImGui::InputInt("##chatwait_sec", &sec, 1, 1))
+        {
+            sec = ChatWait::ClampDelay(sec);
+            if (sec != s_WaitForChatSec)
+            {
+                s_WaitForChatSec = sec;
+                if (!Storage::SaveSetting(ChatWait::kDelaySetting, s_WaitForChatSec))
+                    LogF(LOGL_WARNING, "The wait for chat delay couldn't be saved.");
+            }
+        }
+        ImGui::SameLine();
+        ImGui::TextUnformatted(T("seconds (2 to 10)"));
+        if (!s_WaitForChat) ImGui::PopStyleVar();
+    }
+
     // "Advanced options": one box for the features most players never need (Advanced.h). [?] opens
     // the wiki page that explains it.
     void DrawAdvancedOption()
@@ -7557,6 +7756,9 @@ namespace
             SettingsHeading(T("Game keys"));
             DrawGameKeysOptions();
 
+            SettingsHeading(T("Sending macros"));
+            DrawChatWaitOption();
+
             // Last on the first tab: it changes what the other tabs show.
             SettingsHeading(T("Advanced options"));
             DrawAdvancedOption();
@@ -7715,6 +7917,8 @@ void Ui::Init()
         const auto backups = settings.find(kBackupsSetting);
         s_Backup = backups != settings.end() ? Backups::FromJson(*backups) : Backups::Settings{};
         s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
+        s_WaitForChat    = ChatWait::OnFromSettings(settings);    // off by default
+        s_WaitForChatSec = ChatWait::DelayFromSettings(settings); // 2-10 s, 2 by default
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
         s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
@@ -7750,6 +7954,9 @@ void Ui::Init()
     s_SettingsFocus   = false;
     s_SendLog.Clear(); // memory only: a new start begins empty
     s_ShowSendLog     = false;
+    s_ChatWait        = {}; // nothing waits for chat after a load
+    s_ChatWaitNow     = {};
+    s_SendWaitedSec   = -1.0;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
@@ -7885,6 +8092,9 @@ void Ui::Shutdown()
     s_SettingsFocus   = false;
     s_SendLog.Clear(); // memory only: a new start begins empty
     s_ShowSendLog     = false;
+    s_ChatWait        = {}; // a held macro is dropped silently on unload
+    s_ChatWaitNow     = {};
+    s_SendWaitedSec   = -1.0;
     s_TourOn          = false;
     s_TourStartRequest = false;
     s_PerfAsk          = EPerfAsk::None;
@@ -7910,6 +8120,7 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Poll); // the frame recorder (only while recording)
         ShowLanguageProblems(); // after a reload (Languages::Update ran before this)
         PollSender();
+        TickChatWait(); // a held macro may be due (before the hotkeys: a press then sees it gone)
         NoteMumbleTick();
         PollSetupCheck();
         WatchMap();
@@ -7953,6 +8164,7 @@ void Ui::Render()
         DrawExportWindow();
         DrawSettingsWindow();
         DrawSendLogWindow();
+        DrawChatWaitBox();
 #ifdef CHATMSG_PERF_RECORDER
         DrawTestsWindow();
         DrawShotsWindow();
