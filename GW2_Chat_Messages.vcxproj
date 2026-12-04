@@ -133,6 +133,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\TextSize.cpp" />
     <ClCompile Include="src\UiFont.cpp" />
     <ClCompile Include="src\MacroTree.cpp" />
+    <ClCompile Include="src\FolderColours.cpp" />
+    <ClCompile Include="src\PieTheme.cpp" />
+    <ClCompile Include="src\PieUi.cpp" />
     <ClCompile Include="src\MapNames.cpp" />
     <ClCompile Include="src\PathText.cpp" />
     <ClCompile Include="src\QuickLists.cpp" />
@@ -179,6 +182,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\TextSize.h" />
     <ClInclude Include="src\UiFont.h" />
     <ClInclude Include="src\MacroTree.h" />
+    <ClInclude Include="src\FolderColours.h" />
+    <ClInclude Include="src\PieTheme.h" />
+    <ClInclude Include="src\PieUi.h" />
     <ClInclude Include="src\MapNames.h" />
     <ClInclude Include="src\PathText.h" />
     <ClInclude Include="src\QuickLists.h" />

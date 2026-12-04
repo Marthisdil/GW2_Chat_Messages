@@ -163,6 +163,18 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `kFormatVersion`, fields from a newer version kept (`Extra`, size-limited), an unknown channel
   kept and never sent (`Line::UnknownChannel`), a newer file read-only (`FromNewerVersion`),
   tested by `tests/FormatTests.cpp` with a sample file per format in `tests/samples/`.
+- `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
+  `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
+  `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui
+  dependency. Tested by `tests/MacroTreeTests.cpp` and `tests/FormatTests.cpp`
+  (`docs/design.md`, "Folder colours").
+- `src/PieTheme.*`: Pie UI's theme contract (event names, the payload layout, written from its
+  published `PieUiAPI.h`, never copied) and `Copy`, which checks the untrusted payload (null,
+  version, count) before reading it; the `"pie_ui_theme"` setting. No Nexus or ImGui
+  dependency. Tested by `tests/PieThemeTests.cpp`. `src/PieUi.*`: the Nexus side (subscribe and
+  ask in `Init`, unsubscribe first in `AddonUnload`; handlers only copy under a lock; `Get` for
+  the render thread). `Ui.cpp` pushes the colours around our own windows only
+  (`docs/design.md`, "Pie UI theme"; `docs/security-review.md`).
 - `src/ChatLine.*`: the raw text format (parse and serialize, with English, German, French and
   Spanish commands), the text typed into chat, channel colours, and the 199-unit length (UTF-16
   units, as the game counts), splitting a long line (`SplitLong`), and the space-like characters
@@ -415,7 +427,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 62).
+  the order to take them; the `#` is a fixed id (next: 64).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured

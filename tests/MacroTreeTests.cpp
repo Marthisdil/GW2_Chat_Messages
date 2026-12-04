@@ -12,6 +12,7 @@
 #include <nlohmann/json.hpp>
 
 #include "ChatLine.h"
+#include "FolderColours.h"
 #include "MacroTree.h"
 #include "TestCheck.h"
 
@@ -754,6 +755,48 @@ static void TestNotes()
     CHECK(tf.FromJson(jf) && tf.Root().Children.size() == 1 && tf.Root().Children[0]->Note.empty());
 }
 
+// Folder colours: which keys are kept, what a bad one does, and the palette's own rules.
+static void TestFolderColours()
+{
+    CHECK(ValidColourKey("blue") && ValidColourKey("dark-red_2") && ValidColourKey(std::string(kMaxColourKeyLen, 'a')));
+    CHECK(!ValidColourKey("") && !ValidColourKey("Blue") && !ValidColourKey("#ff0000") && !ValidColourKey("bl ue"));
+    CHECK(!ValidColourKey(std::string(kMaxColourKeyLen + 1, 'a')) && !ValidColourKey("blÃ©u"));
+
+    // Bad values are dropped with a warning; the folder is kept.
+    json j = Tree().ToJson();
+    j["root"]["children"] = json::array({
+        json{{"type", "folder"}, {"id", "0000000000000005"}, {"name", "A"}, {"colour", 3}, {"children", json::array()}},
+        json{{"type", "folder"}, {"id", "0000000000000006"}, {"name", "B"}, {"colour", "#ff0000"}, {"children", json::array()}},
+        json{{"type", "folder"}, {"id", "0000000000000007"}, {"name", "C"}, {"colour", "green"}, {"children", json::array()}},
+        json{{"type", "macro"}, {"id", "0000000000000008"}, {"name", "M"}, {"colour", "teal"}}});
+    Tree t;
+    std::vector<std::string> w;
+    CHECK(t.FromJson(j, &w));
+    CHECK(w.size() == 2);
+    CHECK(t.Root().Children.size() == 4);
+    if (t.Root().Children.size() == 4)
+    {
+        CHECK(t.Root().Children[0]->Colour.empty() && t.Root().Children[1]->Colour.empty());
+        CHECK(t.Root().Children[2]->Colour == "green");
+        CHECK(t.Root().Children[3]->Colour == "teal"); // kept on a macro too (a newer version's)
+        const json out = t.ToJson();
+        CHECK(!out["root"]["children"][0].contains("colour") && out["root"]["children"][3].value("colour", std::string()) == "teal");
+    }
+
+    // The palette: keys unique and valid, Find finds each, "" and unknown keys are the default.
+    std::unordered_set<std::string> keys;
+    CHECK(FolderColours::Count() == 8);
+    for (size_t i = 0; i < FolderColours::Count(); i++)
+    {
+        const FolderColours::Entry& e = FolderColours::Palette()[i];
+        CHECK(ValidColourKey(e.Key) && keys.insert(e.Key).second);
+        CHECK(FolderColours::Find(e.Key) == &e);
+        CHECK(e.R >= 0.0f && e.R <= 1.0f && e.G >= 0.0f && e.G <= 1.0f && e.B >= 0.0f && e.B <= 1.0f);
+        CHECK(e.R + e.G + e.B >= 1.4f); // light enough to read on a dark theme
+    }
+    CHECK(!FolderColours::Find("") && !FolderColours::Find("mauve_2"));
+}
+
 void RunMacroTreeTests()
 {
     TestDepthLimit();
@@ -777,4 +820,5 @@ void RunMacroTreeTests()
     TestNumberedName();
     TestDuplicate();
     TestNotes();
+    TestFolderColours();
 }

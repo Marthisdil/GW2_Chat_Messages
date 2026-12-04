@@ -37,6 +37,13 @@ namespace MacroTree
     constexpr size_t kMaxLines = 50; // lines in one macro
     constexpr size_t kMaxNoteLength = 1000; // bytes of UTF-8 in a macro's note (never sent)
     constexpr size_t kMaxNoteLines  = 10;   // lines in a note; later line breaks become spaces
+    constexpr size_t kMaxColourKeyLen = 24; // a folder colour's key, as kept (FolderColours.h)
+    // A colour key as saved: 1 to kMaxColourKeyLen of a-z, 0-9, '_' and '-'. Anything else is
+    // dropped on load with a warning (it's never drawn as text, but the file is untrusted).
+    bool ValidColourKey(const std::string& aKey);
+    struct Node;
+    // Its colour is a key this version doesn't know (a newer version's): kept, drawn as the default.
+    bool HasUnknownColour(const Node& aNode);
     // Problems listed from one file (FromJson, an import); the rest are only counted, so a crafted
     // file can't fill memory or the preview with millions of lines (SEC-022).
     constexpr size_t kMaxWarnings = 200;
@@ -85,6 +92,10 @@ namespace MacroTree
         uint64_t    Id   = 0;
         ENodeType   Type = ENodeType::Folder;
         bool        Favourite = false; // a folder or macro at the top of the quick menu (QuickLists.h)
+        // Folders: the name's colour, a FolderColours key ("blue"); empty = the default folder
+        // colour. A key this version doesn't know (a newer version's) is kept and saved as it is.
+        // Read and written on any node, so a newer version's macro colour isn't lost.
+        std::string Colour;
         std::string Name;          // folder name or macro title
         Node*       Parent = nullptr;
 

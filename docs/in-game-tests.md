@@ -76,6 +76,7 @@ current build.
 | 23 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
 | 24 | M. Text size | 4 | Nothing. | Not run yet |
 | 25 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
+| 26 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
 
 ## How to report
@@ -480,7 +481,7 @@ is cut off.
 options** off:
 - the toolbar is in groups with a wider gap between them: **New folder**, **New macro** | **Expand
   all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** and the gear. There's
-  no **Text size** dropdown in it any more (it's in the gear's Text and language tab);
+  no **Text size** dropdown in it any more (it's in the gear's Look and language tab);
 - **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
   **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
   (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
@@ -695,7 +696,7 @@ the game: the rename is kept.
 Open the addon's page in **Nexus > Options**. Keep a UTC clock at hand (search "UTC time" on the
 web) to compare the times.
 
-**R1. The tabs.** The page has **General**, **Text and language**, **Library**, **Backups** and
+**R1. The tabs.** The page has **General**, **Look and language**, **Library**, **Backups** and
 **Restore** tabs (session Y7 checks the first three); the version, build and links stay above the
 tabs. `<GW2>\addons\GW2_Chat_Messages\backups\`
 exists.
@@ -784,7 +785,7 @@ Options. Start with **Advanced options** off.
 **Y1. Three ways in.** In the library, the last thing in the toolbar is a gear (a clear cog with
  six teeth and a hole, in the text colour, at every text size; not a sun-like shape): its tooltip says
 "Settings: the same as this addon's page in Nexus > Options.". Click it: **Chat Messages
-settings** opens, with the version, the links and the **General / Text and language / Library / Backups /
+settings** opens, with the version, the links and the **General / Look and language / Library / Backups /
 Restore** tabs; click
 the gear again: it closes. Close the library, right-click the chat bubble icon: **Settings** is
 at the end of the menu (under a line) and opens the window. In Nexus > Options > Keybinds, set a
@@ -825,8 +826,10 @@ window and on the Nexus page:
 - **General:** sections *Your library* (where the macros are saved, **Open macro library**,
   **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
   *Check my setup* (Y8), and *Advanced options* last;
-- **Text and language:** *Text size* (the dropdown and its note), *Language* (the dropdown), and
-  *Your own language files* (the checkbox; ticked, its buttons and the folder text);
+- **Look and language** (renamed from "Text and language", 2026-12-04): *Text size* (the
+  dropdown and its note), *Colours* (**Use Pie UI's colours in this addon's windows** with a
+  **(?)**, session AA), *Language* (the dropdown), and *Your own language files* (the checkbox;
+  ticked, its buttons and the folder text);
 - **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
   off), and how many items it holds when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
   it, **Recently sent** with **(?)** and **Clear the list** when it isn't empty), *Map list* (the
@@ -1395,7 +1398,7 @@ Text size and the languages. Rare cases inside other sessions (U3 on a patch day
 
 **M1. The choices.** On a first run (no `"text_size"` in `settings.json`; rename the addon folder
 as in W1, or delete that line with the game closed), the library starts with **Nexus font** shown
-in the **Text size** dropdown (the gear at the end of the library's toolbar > Text and language tab; it
+in the **Text size** dropdown (the gear at the end of the library's toolbar > Look and language tab; it
 left the toolbar on 2026-11-30), the same size as Nexus' own
 text (about 20 px), not **Default** (new, 2026-11-29). On a small screen (or a small game
 window), the library, Settings and Import windows open no bigger than the screen, with their
@@ -1430,7 +1433,7 @@ open: no crash, and the library keeps working (it may show the default size for 
 
 ### Q. Languages
 
-Languages are on the addon's page in **Nexus > Options** (the **Text and language** tab), under **Text size**. The German, French
+Languages are on the addon's page in **Nexus > Options** (the **Look and language** tab), under **Text size**. The German, French
 and Spanish texts were made by AI: if you speak one of them, note any text that reads oddly.
 
 **Q1. Following Nexus.** The **Language** dropdown shows **Follow Nexus (English (US))**. In
@@ -1495,6 +1498,47 @@ again) and **Nederlands** picked:
 - tick **Advanced options**, then untick it: the language box and Nederlands don't change.
 Delete `nl.json`, reload, and untick the box afterwards.
 
+### AA. Folder colours and Pie UI's colours
+
+New, 2026-12-04. Start with **Advanced options** off; AA1 runs again with it on at the end. For
+AA2, Pie UI isn't installed (or is turned off in Nexus' addon list); AA3 and AA4 need it.
+
+**AA1. A folder's colour.** Select the `Test` folder. Under **Favourite** there's a **Colour:**
+row: a pale yellow **Default** square with a frame around it, then eight squares (hover each: Red,
+Orange, Yellow, Green, Teal, Blue, Purple, Pink). Click **Blue**: the frame moves to it and the
+folder's name in the tree turns blue at once; the macros inside keep their channel colours, and a
+folder inside `Test` (make one if there's none) keeps the default colour. Give a second folder
+**Red**. Check the colours in: the quick menu (both folders), the quick menu's favourites (mark
+`Test` as a favourite, then untick it), **Move to...** on a macro (both folders in colour),
+**Export some...**, and importing that export (the preview and the imported folder: blue). Set a filter on the red folder that's off here: its name is dimmed red. At the
+biggest **Text size**, make the library narrow: the squares wrap onto a second row, nothing is cut
+off. Restart the game: both colours are kept (`macros.json` has `"colour": "blue"` on `Test`).
+Click **Default** on the red folder: it's pale yellow again and its `"colour"` is gone from
+`macros.json`. Tick **Advanced options** and check the row again: the same.
+
+**AA2. Without Pie UI.** Settings window (gear), **Look and language** tab: after *Text size*
+there's a *Colours* section with **Use Pie UI's colours in this addon's windows** (unticked) and a
+**(?)** (hover it: what it does, and that Nexus' page isn't changed), and a grey line "Pie UI isn't
+loaded, so this addon's windows keep Nexus' look." Tick it: nothing in our windows changes,
+`settings.json` has `"pie_ui_theme": true`, and the addon's page in Nexus > Options shows it
+ticked too. Untick it.
+
+**AA3. With Pie UI.** Install Pie UI and pick a theme in it (a colourful one shows it best).
+Restart the game. The grey "isn't loaded" line is gone. Tick the box: the library, the quick menu,
+the Settings window, the send log, Import, Export and the error window (as in N1) take Pie UI's
+colours (backgrounds, buttons, title bars, frames). The addon's page in Nexus > Options, Nexus'
+own windows, the Quick Access right-click menu and other addons don't change. Channel colours,
+folder colours (AA1), the yellow and red notes and the tour's yellow outline stay as they were
+and are still easy to read. Change the theme in Pie UI (try **Nyan Cat** too): our windows follow
+within a frame or two. Untick the box: back to Nexus' look at once. Tick it and restart: it's
+still on, and the colours come back by themselves.
+
+**AA4. Load order** (question). With the box ticked, in Nexus' addon list unload Pie UI, then load
+it again while the game runs: do our windows get its colours back? While it's unloaded, do they
+keep its last colours (expected: yes, until you untick the box or restart)? Then load our addon
+after Pie UI (unload and load Chat Messages): the colours are there. Note anything in the Nexus
+log mentioning Pie UI or `Chat Messages`.
+
 ## Report template
 
 ```
@@ -1521,6 +1565,7 @@ K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5
 Q1  Q2  Q3 (anything cut off?):  Q4  Q5  Q6  Q7  Q8  Q9   Translations that read oddly:
+AA1  AA2  AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
 Nexus log warnings:
 ```
 

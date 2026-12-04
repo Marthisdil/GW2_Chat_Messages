@@ -15,6 +15,7 @@ void RunErrorReportTests();
 void RunSetupCheckTests();
 void RunChecklistTests();
 void RunSendLogTests();
+void RunPieThemeTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunLocalizationTests();
@@ -51,6 +52,7 @@ int main()
     RunSetupCheckTests();
     RunChecklistTests();
     RunSendLogTests();
+    RunPieThemeTests();
     RunTrashTests();
     RunSearchTests();
     RunLocalizationTests();

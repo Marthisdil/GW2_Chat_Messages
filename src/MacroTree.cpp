@@ -1,4 +1,5 @@
 #include "MacroTree.h"
+#include "FolderColours.h"
 
 #include "ChatLine.h"
 #include "Cooldown.h"
@@ -118,7 +119,7 @@ namespace MacroTree
         // The fields each object of the format knows. Anything else is a newer version's, kept in
         // Extra and written back.
         constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash"};
-        constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "expanded", "game_modes", "map_ids",
+        constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note"};
         constexpr const char* kLineKeys[] = {"channel", "message", "whisper_to", "squad_broadcast"};
         constexpr const char* kRootKeys[] = {"children"}; // the "root" object itself
@@ -174,6 +175,7 @@ namespace MacroTree
             j["id"]   = IdToString(n.Id);
             j["name"] = n.Name;
             if (n.Favourite) j["favourite"] = true;
+            if (!n.Colour.empty()) j["colour"] = n.Colour;
             // Filters (folders and macros): left out when they don't limit anything.
             if (n.GameModes != GM_All) j["game_modes"] = ModesJson(n.GameModes);
             if (!n.MapIds.empty()) j["map_ids"] = n.MapIds;
@@ -325,6 +327,13 @@ namespace MacroTree
                     if (fav->is_boolean()) node->Favourite = fav->get<bool>();
                     else Warn(Localization::Fmt(TR("\"%s\": its favourite mark isn't true or false and was removed."),
                                                 node->Name.c_str()));
+                }
+                // "colour" (folders; kept on macros too, for a newer version): a palette key.
+                auto col = jc.find("colour");
+                if (col != jc.end())
+                {
+                    if (col->is_string() && ValidColourKey(col->get<std::string>())) node->Colour = col->get<std::string>();
+                    else Warn(Localization::Fmt(TR("\"%s\": its colour isn't valid and was removed."), node->Name.c_str()));
                 }
                 aFolder.Children.push_back(std::move(node));
             }
@@ -516,6 +525,16 @@ namespace MacroTree
 
     json NodeToJson(const Node& aNode) { return NodeJson(aNode); }
 
+    bool HasUnknownColour(const Node& aNode) { return !aNode.Colour.empty() && !FolderColours::Find(aNode.Colour); }
+
+    bool ValidColourKey(const std::string& aKey)
+    {
+        if (aKey.empty() || aKey.size() > kMaxColourKeyLen) return false;
+        for (const char c : aKey)
+            if (!((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-')) return false;
+        return true;
+    }
+
     bool HasUnknownChannel(const Node& aMacro)
     {
         for (const Line& l : aMacro.Lines)
@@ -526,6 +545,7 @@ namespace MacroTree
     bool HasNewerData(const Node& aNode)
     {
         if (aNode.Extra) return true;
+        if (HasUnknownColour(aNode)) return true;
         for (const Line& l : aNode.Lines)
             if (l.Extra || !l.UnknownChannel.empty()) return true;
         for (const auto& c : aNode.Children)
@@ -723,6 +743,7 @@ namespace MacroTree
         copy->Lines       = aMacro.Lines;
         copy->CooldownSec = aMacro.CooldownSec;
         copy->Note        = aMacro.Note;
+        copy->Colour      = aMacro.Colour; // a newer version's, kept
         copy->Extra       = aMacro.Extra;
         // Left out: Hotkey (unique), Favourite (at most 10, your choice), LinkFile (one file, one macro).
         Result r;

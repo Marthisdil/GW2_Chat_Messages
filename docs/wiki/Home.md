@@ -55,3 +55,7 @@ was copied; this addon was written from scratch in C++ for Nexus.
 Thank you to Delta and the RaidCore team for [Nexus](https://raidcore.gg/gw2/nexus), the addon
 loader this addon runs in, and for the excellent Nexus API documentation
 ([Nexus on GitHub](https://github.com/RaidcoreGG/Nexus)).
+
+To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-addon API that its
+author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
+making it available.
