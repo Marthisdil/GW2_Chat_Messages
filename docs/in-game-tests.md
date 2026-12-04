@@ -1509,8 +1509,8 @@ Orange, Yellow, Green, Teal, Blue, Purple, Pink). Click **Blue**: the frame move
 folder's name in the tree turns blue at once; the macros inside keep their channel colours, and a
 folder inside `Test` (make one if there's none) keeps the default colour. Give a second folder
 **Red**. Check the colours in: the quick menu (both folders), the quick menu's favourites (mark
-`Test` as a favourite, then untick it), **Export some...** and the Import preview of that export
-(`Test` blue). Set a filter on the red folder that's off here: its name is dimmed red. At the
+`Test` as a favourite, then untick it), **Move to...** on a macro (both folders in colour),
+**Export some...**, and importing that export (the preview and the imported folder: blue). Set a filter on the red folder that's off here: its name is dimmed red. At the
 biggest **Text size**, make the library narrow: the squares wrap onto a second row, nothing is cut
 off. Restart the game: both colours are kept (`macros.json` has `"colour": "blue"` on `Test`).
 Click **Default** on the red folder: it's pale yellow again and its `"colour"` is gone from

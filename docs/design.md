@@ -464,11 +464,12 @@ colour of its own, so *Raids*, *WvW* or *Guild* stand out in a big tree.
   the eight swatches (`ColorButton`, the frame height square, a `UiFont::Row` that wraps), each
   with its name as a tooltip; the chosen one has a frame in the text colour.
 - **Where it shows** (`FolderColourVec`): the tree row, favourite folders and folders in the
-  quick menu, the Import preview and the Export window. Dimming for "not active here" still
+  quick menu, the Import preview, the Export window and **Move to...** (a folder it can't go into is faded in its own colour). Dimming for "not active here" still
   applies. Not inherited: the folders inside keep their own colour, and macros keep their
   channel's colour. Sort, search and the settings headings are unchanged.
-- **Duplicate** copies macros only, so it has nothing to copy. Import and export keep the
-  colour; the Blish HUD import sets none.
+- **Duplicate** copies macros only (a macro's kept colour goes along). Import keeps the colour,
+  also on a replaced folder, and a key this version doesn't know marks the item **NEWER
+  VERSION** in the preview (`MacroTree::HasUnknownColour`); the Blish HUD import sets none.
 - **Advanced options:** no. It only changes how a folder looks, for everyone.
 - **Render-thread budget:** per drawn folder row, at most eight string compares; nothing cached
   or written per frame. A change marks the library dirty like any edit.

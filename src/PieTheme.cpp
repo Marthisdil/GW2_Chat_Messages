@@ -14,7 +14,7 @@ namespace PieTheme
         uint32_t version = 0;
         std::memcpy(&version, aPayload, sizeof(version));
         if (version != kVersion) return false;
-        Payload p;
+        Payload p{};
         std::memcpy(&p, aPayload, sizeof(p));
         if (p.Count == 0 || p.Count > kMaxColors) return false;
         const uint32_t n = static_cast<uint32_t>(std::min<size_t>({p.Count, aOurCount, kMaxColors}));

@@ -351,6 +351,26 @@ namespace
 
         const Exchange::Package p = Exchange::FromJsonText(Exchange::ExportJson({a}).dump());
         CHECK(p.Ok() && p.Items.Root().Children.size() == 1 && p.Items.Root().Children[0]->Colour == "blue");
+        // Imported, as a new folder and over an existing one (Replace), the colour comes along.
+        Tree mine;
+        CHECK(mine.FromJson(json::parse(R"({"format":1,"root":{"children":[]}})")));
+        Exchange::Options o;
+        Exchange::Apply(mine, mine.Root(), Exchange::BuildPlan(mine, mine.Root(), p.Items, o), o);
+        const Node* na = Child(mine.Root(), "A");
+        CHECK(na && na->Colour == "blue");
+        Tree other;
+        CHECK(other.FromJson(json::parse(R"({"format":1,"root":{"children":[{"type":"folder","id":"0000000000000009","name":"A","children":[]}]}})")));
+        o.FolderConflict = Exchange::EChoice::Replace;
+        Exchange::Apply(other, other.Root(), Exchange::BuildPlan(other, other.Root(), p.Items, o), o);
+        const Node* oa = Child(other.Root(), "A");
+        CHECK(other.Root().Children.size() == 1 && oa && oa->Colour == "blue");
+        // A newer version's colour key counts as newer data (the import preview marks it); a known one doesn't.
+        CHECK(b && HasNewerData(*b) && HasUnknownColour(*b) && !HasNewerData(*a) && !HasUnknownColour(*a));
+        const Exchange::Package pb = Exchange::FromJsonText(Exchange::ExportJson({b}).dump());
+        Tree empty;
+        CHECK(empty.FromJson(json::parse(R"({"format":1,"root":{"children":[]}})")));
+        const Exchange::Plan planB = Exchange::BuildPlan(empty, empty.Root(), pb.Items, o);
+        CHECK(planB.Items.size() == 1 && planB.Items[0].FromNewer);
     }
 }
 

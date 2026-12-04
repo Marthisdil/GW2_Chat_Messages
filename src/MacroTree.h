@@ -41,6 +41,9 @@ namespace MacroTree
     // A colour key as saved: 1 to kMaxColourKeyLen of a-z, 0-9, '_' and '-'. Anything else is
     // dropped on load with a warning (it's never drawn as text, but the file is untrusted).
     bool ValidColourKey(const std::string& aKey);
+    struct Node;
+    // Its colour is a key this version doesn't know (a newer version's): kept, drawn as the default.
+    bool HasUnknownColour(const Node& aNode);
     // Problems listed from one file (FromJson, an import); the rest are only counted, so a crafted
     // file can't fill memory or the preview with millions of lines (SEC-022).
     constexpr size_t kMaxWarnings = 200;

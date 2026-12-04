@@ -1957,6 +1957,7 @@ namespace
         uint64_t    Id    = 0; // 0: the top level
         int         Level = 0; // indent: the top level 0, its folders 1...
         std::string Label;     // the folder's name, or its whole path while searching
+        ImVec4      Colour{};  // the folder's name colour (FolderColourVec); the top level's text colour
         bool        Ok    = false;
         std::string Why;       // why it can't go there
     };
@@ -4553,6 +4554,7 @@ namespace
         row.Id    = aFolder.Parent ? aFolder.Id : 0;
         row.Level = aLevel;
         row.Label = std::move(aLabel);
+        row.Colour = aFolder.Parent ? FolderColourVec(aFolder) : ImGui::GetStyleColorVec4(ImGuiCol_Text);
         if (aNode.Parent == &aFolder) row.Why = aFolder.Parent ? T("It's in this folder now.") : T("It's at the top level now.");
         else
         {
@@ -4657,8 +4659,9 @@ namespace
                 if (!r.Ok && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled) && !r.Why.empty())
                     ImGui::SetTooltip("%s", r.Why.c_str());
                 ImGui::SetCursorPos(at);
-                if (r.Ok) ImGui::TextUnformatted(r.Label.c_str());
-                else ImGui::TextDisabled("%s", r.Label.c_str());
+                ImVec4 colour = r.Colour;
+                if (!r.Ok) colour.w *= kDimAlpha; // can't go there: faded, in its own colour
+                ImGui::TextColored(colour, "%s", r.Label.c_str());
                 if (indent > 0.0f) ImGui::Unindent(indent);
                 ImGui::PopID();
             }

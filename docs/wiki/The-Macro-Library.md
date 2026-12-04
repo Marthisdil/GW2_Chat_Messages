@@ -94,7 +94,7 @@ Examples
 
 Select a folder and pick a colour in its **Colour:** row: **Default** (the usual pale yellow) or
 one of eight colours (red, orange, yellow, green, teal, blue, purple, pink). The folder's name
-is drawn in it in the library, the quick menu and the Import and Export windows, so *Raids*,
+is drawn in it in the library, the quick menu, **Move to...** and the Import and Export windows, so *Raids*,
 *WvW* or *Guild* stand out in a big library. Only that folder's name changes: the folders inside
 it keep their own colour, and macros keep their channel's colour. A folder that isn't active
 where you are is still dimmed.

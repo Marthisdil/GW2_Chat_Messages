@@ -1,4 +1,5 @@
 #include "MacroTree.h"
+#include "FolderColours.h"
 
 #include "ChatLine.h"
 #include "Cooldown.h"
@@ -524,6 +525,8 @@ namespace MacroTree
 
     json NodeToJson(const Node& aNode) { return NodeJson(aNode); }
 
+    bool HasUnknownColour(const Node& aNode) { return !aNode.Colour.empty() && !FolderColours::Find(aNode.Colour); }
+
     bool ValidColourKey(const std::string& aKey)
     {
         if (aKey.empty() || aKey.size() > kMaxColourKeyLen) return false;
@@ -542,6 +545,7 @@ namespace MacroTree
     bool HasNewerData(const Node& aNode)
     {
         if (aNode.Extra) return true;
+        if (HasUnknownColour(aNode)) return true;
         for (const Line& l : aNode.Lines)
             if (l.Extra || !l.UnknownChannel.empty()) return true;
         for (const auto& c : aNode.Children)
@@ -739,6 +743,7 @@ namespace MacroTree
         copy->Lines       = aMacro.Lines;
         copy->CooldownSec = aMacro.CooldownSec;
         copy->Note        = aMacro.Note;
+        copy->Colour      = aMacro.Colour; // a newer version's, kept
         copy->Extra       = aMacro.Extra;
         // Left out: Hotkey (unique), Favourite (at most 10, your choice), LinkFile (one file, one macro).
         Result r;

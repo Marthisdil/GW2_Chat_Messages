@@ -7,7 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - **Folder colours:** select a folder and pick one of eight colours in its new **Colour:** row
-  (or **Default**). The folder's name shows in that colour in the library, the quick menu and the
+  (or **Default**). The folder's name shows in that colour in the library, the quick menu, **Move to...** and the
   Import and Export windows. Macros keep their channel's colour. The colour is saved with the
   folder and goes along in exports.
 - **Pie UI's colours:** if you use [Pie UI](https://github.com/PieOrCake/pie_ui), tick **Use Pie

@@ -314,7 +314,7 @@ namespace
         // inside a folder is flagged on its own items).
         void FlagNewer(const Node& aSrc, Exchange::PlanItem& aItem)
         {
-            aItem.FromNewer = aSrc.IsMacro() ? MacroTree::HasNewerData(aSrc) : aSrc.Extra != nullptr;
+            aItem.FromNewer = aSrc.IsMacro() ? MacroTree::HasNewerData(aSrc) : (aSrc.Extra != nullptr || MacroTree::HasUnknownColour(aSrc));
             if (aItem.FromNewer) Out.FromNewer++;
         }
 
@@ -493,6 +493,7 @@ namespace
         aDst.Hotkey    = aKeepHotkey ? aSrc.Hotkey : Hotkey::Combo();
         aDst.CooldownSec = aSrc.CooldownSec;
         aDst.Note      = aSrc.Note;
+        aDst.Colour    = aSrc.Colour; // a newer version's macro colour, kept as it came
         aDst.Extra     = aSrc.Extra; // a newer version's fields come along (the lines keep theirs)
     }
 
@@ -543,6 +544,7 @@ namespace
                         existing->Expanded  = src.Expanded;
                         existing->GameModes = src.GameModes; // a replaced folder takes the import's filter
                         existing->MapIds    = src.MapIds;
+                        existing->Colour    = src.Colour; // and its colour
                         existing->Extra     = src.Extra;
                         ApplyItems(aTree, *existing, item.Children, aOpt, aCount);
                     }
@@ -563,6 +565,7 @@ namespace
                 added->Expanded  = src.Expanded;
                 added->GameModes = src.GameModes; // its filter comes along
                 added->MapIds    = src.MapIds;
+                added->Colour    = src.Colour; // its colour too
                 added->Extra     = src.Extra;
                 ApplyItems(aTree, *added, item.Children, aOpt, aCount);
             }
