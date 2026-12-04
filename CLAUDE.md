@@ -321,6 +321,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `src/UiFont.*`: the ImGui side: `Push`/`Pop` the chosen font around our windows, `Px()` for
   fixed sizes, `WindowFit` for window sizes, `Row` for button rows that wrap. Never hard-code a
   pixel size in `Ui.cpp`: use `Px()` or measure the text. Our windows push `TextWrapPos(0)`.
+- `src/CursorSize.*`: how far the game's cursor reaches from its hotspot (`Measure`, the
+  visible pixels from its bitmaps) and the `style.MouseCursorScale` that keeps ImGui's tooltips
+  clear of it (`ScaleFor`). No Nexus, ImGui or windows.h dependency. Tested by
+  `tests/CursorSizeTests.cpp`. `src/GameCursor.*`: the Windows side (one `GetCursorInfo` a
+  frame, a new cursor measured once and kept), and `Push`/`Pop` around our windows, the Quick
+  Access menu and Nexus' options page (`docs/design.md`, "Tooltips and the cursor").
 - `src/Localization.*`: language files (`Catalog`, `ParseCatalog` and its safety checks: size,
   depth, ids, `SafeText`, matching `%`-codes) and the lookup. **The English text is the key:**
   wrap every new UI text in `T("...")` (literals only; render thread only), mark texts in
@@ -435,7 +441,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 66).
+  the order to take them; the `#` is a fixed id (next: 67).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured

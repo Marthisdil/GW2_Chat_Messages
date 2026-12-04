@@ -43,6 +43,7 @@
 #include "Exchange.h"
 #include "FolderColours.h"
 #include "GameBinds.h"
+#include "GameCursor.h"
 #include "Globals.h"
 #include "Hotkeys.h"
 #include "KeyFiles.h"
@@ -7717,6 +7718,76 @@ namespace
         s_PiePushed = 0;
     }
 
+    // The settings' tabs as framed tabs, so they read as tabs and not a line of text (docs/design.md,
+    // "Settings window"): a box with a border around each, the selected one filled, and more
+    // padding. The colours come from the style in use (Nexus' or Pie UI's buttons), made opaque
+    // enough to show, and the border from its text colour. Only around the tab bar and each tab
+    // (not the tabs' contents); everything is put back after. ImGui v1.80 has no style var for
+    // TabBorderSize, so it's saved and restored by hand. Sizes follow the font in use, not Px():
+    // Nexus' page draws with Nexus' font, our window with the chosen text size.
+    class SettingsTabStyle
+    {
+    public:
+        SettingsTabStyle()
+        {
+            ImGuiStyle& st = ImGui::GetStyle();
+            const ImVec4 text = st.Colors[ImGuiCol_Text];
+            ImVec4 idle   = st.Colors[ImGuiCol_Button];
+            ImVec4 hover  = st.Colors[ImGuiCol_ButtonHovered];
+            idle.w        = std::max(idle.w, 0.45f);
+            hover.w       = std::max(hover.w, 0.8f);
+            const ImVec4 selected = Selected();
+            ImGui::PushStyleColor(ImGuiCol_Tab, idle);
+            ImGui::PushStyleColor(ImGuiCol_TabUnfocused, idle);
+            ImGui::PushStyleColor(ImGuiCol_TabHovered, hover);
+            ImGui::PushStyleColor(ImGuiCol_TabActive, selected);
+            ImGui::PushStyleColor(ImGuiCol_TabUnfocusedActive, selected);
+            ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(text.x, text.y, text.z, 0.45f));
+            const float font = ImGui::GetFontSize();
+            ImGui::PushStyleVar(ImGuiStyleVar_TabRounding, std::floor(font * 0.25f));
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(std::floor(font * 0.5f), std::floor(font * 0.25f)));
+            m_BorderSize     = st.TabBorderSize;
+            st.TabBorderSize = std::max(1.0f, std::floor(font * 0.05f));
+        }
+        ~SettingsTabStyle()
+        {
+            ImGui::GetStyle().TabBorderSize = m_BorderSize;
+            ImGui::PopStyleVar(2);
+            ImGui::PopStyleColor(6);
+        }
+        SettingsTabStyle(const SettingsTabStyle&) = delete;
+        SettingsTabStyle& operator=(const SettingsTabStyle&) = delete;
+
+        // The selected tab's colour, also the line under the tabs that it joins.
+        static ImVec4 Selected()
+        {
+            ImVec4 c = ImGui::GetStyle().Colors[ImGuiCol_ButtonActive];
+            c.w      = 1.0f;
+            return c;
+        }
+
+    private:
+        float m_BorderSize = 0.0f;
+    };
+
+    bool SettingsTab(const char* aLabel, ImGuiTabItemFlags aFlags = 0)
+    {
+        const SettingsTabStyle style;
+        return ImGui::BeginTabItem(aLabel, nullptr, aFlags);
+    }
+
+    // The version, the build and the links: at the bottom, under a line (owner, 2026-12-04).
+    void DrawSettingsFooter()
+    {
+        ImGui::Spacing();
+        ImGui::Separator();
+        ImGui::Text(T("Chat Messages %s"), kVersionText);
+        ImGui::TextDisabled(T("Build %s"), BuildStamp::Text());
+        DrawLink(T("Chat Messages on GitHub"), kRepositoryUrl);
+        DrawLink(T("ArenaNet's macro policy"), kMacroPolicyUrl);
+        ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
+    }
+
     // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
     // window (docs/design.md, "Settings window"). One function, so both always show the same
     // settings: they read and write the same values, and a change in one shows in the other at
@@ -7724,19 +7795,21 @@ namespace
     void DrawSettings(bool aOwnWindow)
     {
         s_SettingsInOwnWindow = aOwnWindow;
-        ImGui::Text(T("Chat Messages %s"), kVersionText);
-        ImGui::TextDisabled(T("Build %s"), BuildStamp::Text());
-        DrawLink(T("Chat Messages on GitHub"), kRepositoryUrl);
-        DrawLink(T("ArenaNet's macro policy"), kMacroPolicyUrl);
-        ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
-        if (aOwnWindow) ImGui::Spacing();
-        else ImGui::TextDisabled(T("These settings are also under the gear in the library's toolbar."));
+        if (!aOwnWindow) ImGui::TextDisabled(T("These settings are also under the gear in the library's toolbar."));
         // Tabs by what they're about; the tab bar scrolls when they don't fit (big text, narrow window).
-        if (!ImGui::BeginTabBar("##chatmsg_options", ImGuiTabBarFlags_FittingPolicyScroll)) return;
+        const ImVec2 barStart = ImGui::GetCursorScreenPos();
+        float barBottom = 0.0f;
+        bool  barShown  = false;
+        {
+            const SettingsTabStyle style;
+            barBottom = barStart.y + ImGui::GetFrameHeight(); // the tab bar's height with our padding
+            barShown  = ImGui::BeginTabBar("##chatmsg_options", ImGuiTabBarFlags_FittingPolicyScroll);
+        }
+        if (!barShown) return;
         // "Check my setup" from the error window: our own window opens at the General tab, at the check.
         // ImGui switches tabs a frame after SetSelected, so the request stays until the tab is drawn.
         const bool setupHere = aOwnWindow && s_SetupTabRequest;
-        if (ImGui::BeginTabItem(T("General###chatmsg_tab_general"), nullptr, setupHere ? ImGuiTabItemFlags_SetSelected : 0))
+        if (SettingsTab(T("General###chatmsg_tab_general"), setupHere ? ImGuiTabItemFlags_SetSelected : 0))
         {
             SettingsHeading(T("Your library"), true);
             ImGui::TextDisabled(T("Your macros are saved in <GW2>\\addons\\GW2_Chat_Messages\\macros.json."));
@@ -7764,7 +7837,7 @@ namespace
             DrawAdvancedOption();
             ImGui::EndTabItem();
         }
-        if (ImGui::BeginTabItem(T("Look and language###chatmsg_tab_text")))
+        if (SettingsTab(T("Look and language###chatmsg_tab_text")))
         {
             SettingsHeading(T("Text size"), true);
             UiFont::DrawCombo(T("Text size"));
@@ -7778,7 +7851,7 @@ namespace
             DrawLanguageOptions();
             ImGui::EndTabItem();
         }
-        if (ImGui::BeginTabItem(T("Library###chatmsg_tab_library")))
+        if (SettingsTab(T("Library###chatmsg_tab_library")))
         {
             SettingsHeading(T("How macros look"), true);
             if (ImGui::Checkbox(T("Show each macro's channels after its name"), &s_ChannelTags))
@@ -7851,18 +7924,25 @@ namespace
             DrawMapListOptions();
             ImGui::EndTabItem();
         }
-        if (ImGui::BeginTabItem(T("Backups###chatmsg_tab_backups")))
+        if (SettingsTab(T("Backups###chatmsg_tab_backups")))
         {
             DrawBackupOptions();
             ImGui::EndTabItem();
         }
-        if (ImGui::BeginTabItem(T("Restore###chatmsg_tab_restore")))
+        if (SettingsTab(T("Restore###chatmsg_tab_restore")))
         {
             DrawRestoreOptions();
             ImGui::EndTabItem();
         }
         ImGui::EndTabBar();
+        // A line under the tabs in the selected tab's colour, drawn over their bottom edges, so the
+        // selected tab joins it and the page under it, like a folder's tab.
+        const float thick = std::max(2.0f, std::floor(ImGui::GetFontSize() * 0.1f));
+        const float right = ImGui::GetWindowPos().x + ImGui::GetWindowContentRegionMax().x;
+        ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(barStart.x, barBottom - thick), ImVec2(right, barBottom),
+                                                  ImGui::ColorConvertFloat4ToU32(SettingsTabStyle::Selected()));
         DrawRestoreBackupPopup();
+        DrawSettingsFooter();
     }
 
     void DrawSettingsWindow()
@@ -8128,8 +8208,10 @@ void Ui::Render()
         HandleHotkeys();
     }
     UiFont::NewFrame();
+    GameCursor::NewFrame();
     UiFont::Push(); // the chosen text size, for our windows only
     PushPieTheme(); // Pie UI's colours, for our windows only, when that's ticked
+    GameCursor::Push(); // tooltips open clear of the game's cursor
     if (s_WelcomePending && InGameplay()) // a first run: the library opens, with the welcome in front
     {
         s_WelcomePending = false;
@@ -8179,6 +8261,7 @@ void Ui::Render()
         DrawErrorWindow();
         DrawReportWindow(); // after the error window, so it's in front of it
     }
+    GameCursor::Pop();
     PopPieTheme();
     UiFont::Pop();
     {
@@ -8197,7 +8280,9 @@ void Ui::Render()
 
 void Ui::RenderOptions()
 {
+    GameCursor::Push();
     DrawSettings(false);
+    GameCursor::Pop();
 }
 
 void Ui::ToggleMainWindow() { s_ShowMainWindow = !s_ShowMainWindow; }
@@ -8207,6 +8292,7 @@ void Ui::ToggleSettingsWindow() { OpenSettingsWindow(!s_ShowSettings); }
 void Ui::RenderQuickAccessMenu()
 {
     UiFont::Push();
+    GameCursor::Push();
     DrawQuickMenu(s_QaSearch); // no keyboard focus here: click the box to type
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
@@ -8218,6 +8304,7 @@ void Ui::RenderQuickAccessMenu()
         if (ImGui::MenuItem(T("Screenshots needed"))) OpenChecklistWindow(s_ShotsOpen);
     }
 #endif
+    GameCursor::Pop();
     UiFont::Pop();
 }
 

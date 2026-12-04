@@ -679,7 +679,7 @@ its own box.
 Nexus has no "open my options" API (as of API v6), so the addon has a **Settings window** of its
 own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Options.
 - **One function for both places:** `DrawSettings(bool aOwnWindow)` draws the settings (the
-  version and links, then the tabs: see "Settings tabs" below). `Ui::RenderOptions` calls it
+  tabs, then the version and links at the bottom: see "Settings tabs" below). `Ui::RenderOptions` calls it
   for Nexus' page and `DrawSettingsWindow` for ours, so both always show the same settings and
   read and write the same values; a setting added later appears in both, and a change in one
   shows in the other at once (ImGui keeps each window's widgets apart). Nexus' page keeps the
@@ -730,6 +730,47 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   (`HelpMarker`); a one-line summary stays where it helps. The tab bar scrolls when the tabs
   don't fit (`ImGuiTabBarFlags_FittingPolicyScroll`), and ImGui remembers the chosen tab per
   window while the game runs. Nothing opens a tab by name.
+- **Framed tabs** (owner, 2026-12-04, look "A" of three: framed, underlined, a label; with Nexus'
+  style the tabs read as a line of text). `SettingsTabStyle` is pushed around `BeginTabBar` and
+  each `BeginTabItem` (`SettingsTab`), never the tabs' contents: tab colours from the style in
+  use (`Button` at least 45% opaque, `ButtonHovered` 80%, `ButtonActive` opaque for the selected
+  tab), a border in the text colour at 45%, and sizes from the font in use (not `Px()`: Nexus'
+  page draws with Nexus' font): `TabRounding` a quarter of the font size, `FramePadding` half and
+  a quarter of it, `TabBorderSize` at least 1 px (no style var in ImGui 1.80: saved and put back). After `EndTabBar` a
+  2 px line in the selected tab's colour is drawn across the bar's bottom edge, so the selected
+  tab joins it. Works with Nexus' style and Pie UI's (both give the button colours), in both
+  places the settings are drawn. The library and the other windows have no tab bar.
+- **Version and links at the bottom** (owner, 2026-12-04): the version, the build, the two links
+  and the macro policy line are drawn after the tabs, under a `Separator`
+  (`DrawSettingsFooter`); Nexus' page keeps its grey "also under the gear" line at the top.
+- **Advanced options:** neither is behind the box (looks; everyone sees the settings).
+
+## Tooltips and the cursor
+
+*(Built 2026-12-04; `src/CursorSize.*`, `src/GameCursor.*`.)*
+
+ImGui 1.80 keeps a tooltip out of a box of `24 * style.MouseCursorScale` px right of and below
+the mouse's hotspot (`FindBestWindowPosForPopup`; it tries right of the box, then below, above,
+left). GW2's cursor grows with the interface size and the mouse contrast setting, so at a big
+interface size it covered the start of the text (owner's report, 2026-12-04).
+- **The real cursor:** once a frame `GameCursor::NewFrame` calls `GetCursorInfo` (cheap). A
+  cursor handle not seen before is measured once (`GetIconInfo` + `GetDIBits` of its bitmaps,
+  at most 512 px) and kept (up to 32 handles, forgotten every 30 s, since a new cursor made after
+  an interface size or contrast change could get a freed handle's value); `CursorSize` finds how far its visible pixels
+  reach right of and below the hotspot (alpha; for a cursor without alpha the masks, or its
+  non-black colour when the mask is all black) and
+  turns that into a scale (`ScaleFor`: reach + 6 px over 24, at least 1, reach capped at 256).
+  Hidden cursor before any was seen, or a failed read: Windows' cursor size
+  (`SM_CXCURSOR`/`SM_CYCURSOR`) instead.
+- **Where it applies:** `GameCursor::Push`/`Pop` around our windows in `Ui::Render`, the Quick
+  Access menu and Nexus' options page set `style.MouseCursorScale` (never lower than Nexus'
+  value) and put it back, so every tooltip of ours clears the cursor with no change where it's
+  made; Nexus and other addons keep their own. ImGui's own software cursor isn't used in GW2.
+- **Not done:** anchoring the (?) tooltips beside the marker (the pointer sits on the marker, so
+  the cursor would still cover it), and a table by MumbleLink's interface size (guessed numbers,
+  and it can't see the contrast setting).
+- **Render-thread budget:** one `GetCursorInfo` per frame; the bitmap read only for a new cursor.
+- **Advanced options:** not behind the box (a look every player needs).
 
 ## Text size
 
