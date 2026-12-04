@@ -860,7 +860,7 @@ namespace
         {
         case SendLog::EResult::Sent:    return kOkColor;
         case SendLog::EResult::Failed:  return kErrorColor;
-        case SendLog::EResult::Refused: return kWarnColor;
+        case SendLog::EResult::Refused:
         case SendLog::EResult::NotSent: return kWarnColor;
         default:                        return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
         }
