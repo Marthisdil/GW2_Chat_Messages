@@ -144,6 +144,10 @@ namespace Checklist
 
     // Markdown made readable as plain text: ** and ` removed, *(...)* unwrapped.
     std::string Plain(const std::string& aMarkdown);
+    // Source lines of one paragraph (or one list item with its continuation lines) joined with a
+    // single space, so the window wraps them at its own edge. Blank lines, list items, table rows,
+    // headings, "Needs:" lines and code blocks keep their breaks.
+    std::string Reflow(const std::string& aText);
     // A short hash (16 hex digits) of a text.
     std::string HashOf(const std::string& aText);
     // A note cut to kMaxNote bytes (at a whole UTF-8 character) with control characters removed.

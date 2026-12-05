@@ -6744,6 +6744,27 @@ namespace
                                               "of the ones you make now."), s_ChkLoadError.c_str());
     }
 
+    // A collapsing header's text, cut with "..." to fit the window (the header doesn't wrap).
+    // aCut is set when it was cut; the caller shows the full text in a tooltip.
+    std::string FitHeaderText(const std::string& aFull, bool& aCut)
+    {
+        const ImGuiStyle& st = ImGui::GetStyle();
+        const float room = ImGui::GetContentRegionAvail().x - ImGui::GetFontSize() - st.FramePadding.x * 3.0f;
+        aCut = false;
+        if (ImGui::CalcTextSize(aFull.c_str()).x <= room) return aFull;
+        aCut = true;
+        size_t lo = 0, hi = aFull.size(); // longest prefix (at a character boundary) that fits with "..."
+        while (lo < hi)
+        {
+            size_t mid = (lo + hi + 1) / 2;
+            while (mid > lo && (static_cast<unsigned char>(aFull[mid]) & 0xC0) == 0x80) mid--;
+            if (mid == lo) break;
+            if (ImGui::CalcTextSize((aFull.substr(0, mid) + "...").c_str()).x <= room) lo = mid;
+            else hi = mid - 1;
+        }
+        return aFull.substr(0, lo) + "...";
+    }
+
     void DrawCheck(const Checklist::Check& aCheck)
     {
         const auto found = s_ChkResults.Checks.find(aCheck.Id);
@@ -6842,9 +6863,13 @@ namespace
                 if (Checklist::Passed(s_ChkResults, c)) passed++;
             }
             if (!s_ChkShowPassed && passed == se.Checks.size()) continue; // all passed: nothing left to do here
-            const std::string label = Fmt(T("%s. %s (priority %d): %zu of %zu marked"), se.Letter.c_str(), se.Title.c_str(),
-                                          se.Priority, marked, se.Checks.size()) + "###chk_session_" + se.Letter;
-            if (!ImGui::CollapsingHeader(label.c_str())) continue;
+            const std::string full = Fmt(T("%s. %s (priority %d): %zu of %zu marked"), se.Letter.c_str(), se.Title.c_str(),
+                                         se.Priority, marked, se.Checks.size());
+            bool cut = false;
+            const std::string label = FitHeaderText(full, cut) + "###chk_session_" + se.Letter;
+            const bool open = ImGui::CollapsingHeader(label.c_str());
+            if (cut && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", full.c_str());
+            if (!open) continue;
             ImGui::Indent();
             if (!se.Intro.empty()) ImGui::TextDisabled("%s", se.Intro.c_str());
             if (!se.Needs.empty()) ImGui::TextDisabled(T("Needs: %s"), se.Needs.c_str());
@@ -6885,8 +6910,11 @@ namespace
         for (size_t gi = 0; gi < s_ChkShots.size(); gi++)
         {
             const Checklist::ShotGroup& g = s_ChkShots[gi];
-            const std::string label = g.Title + "###shot_group_" + std::to_string(gi);
-            if (!ImGui::CollapsingHeader(label.c_str())) continue;
+            bool cut = false;
+            const std::string label = FitHeaderText(g.Title, cut) + "###shot_group_" + std::to_string(gi);
+            const bool open = ImGui::CollapsingHeader(label.c_str());
+            if (cut && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", g.Title.c_str());
+            if (!open) continue;
             ImGui::Indent();
             if (!g.Setup.empty()) ImGui::TextDisabled("%s", g.Setup.c_str());
             for (const Checklist::Shot& sh : g.Shots)
