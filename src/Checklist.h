@@ -158,8 +158,9 @@ namespace Checklist
     std::vector<std::string> Commands(const std::string& aMarkdown);
 
     // A command ready to paste: a bare script call gets "powershell -NoProfile -ExecutionPolicy
-    // Bypass -File " in front, and "<addon>" becomes the addon folder (the word quoted if it then
-    // has a space). Run it in the repository folder (the scripts are tools\...).
+    // Bypass -File " in front, and "<addon>" becomes the addon folder (the word in single quotes if
+    // it then has anything but letters, digits and _-.:\/, so PowerShell reads it as plain text:
+    // SEC-039). Run it in the repository folder (the scripts are tools\...).
     std::string FillCommand(const std::string& aCommand, const std::string& aAddonDir);
 
     // A note cut to kMaxNote bytes (at a whole UTF-8 character) with control characters removed.

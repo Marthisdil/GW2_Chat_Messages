@@ -2353,9 +2353,21 @@ namespace
     float s_TreeWidestFont = 0.0f;
     uint64_t s_TreeWidestGen = ~0ull;
 
-    bool RowOutOfView()
+    char     s_TreeWidestSearch[sizeof(s_SearchBuf)] = {}; // the search the widest row was measured with
+    bool     s_TreeWidestActive  = false;
+    size_t   s_TreeWidestMatches = 0;
+
+    bool RowOutOfView(const Node& aNode)
     {
         if (s_TreeRowH <= 0.0f) return false;
+        // The row being dragged is always drawn: its drag source draws the drag's tooltip.
+        if (const ImGuiPayload* p = ImGui::GetDragDropPayload())
+            if (p->IsDataType(kDragPayload) && p->DataSize == sizeof(uint64_t))
+            {
+                uint64_t id = 0;
+                std::memcpy(&id, p->Data, sizeof(id));
+                if (id == aNode.Id) return false;
+            }
         const ImGuiWindow* w = ImGui::GetCurrentWindow();
         const float y = ImGui::GetCursorScreenPos().y;
         return y + s_TreeRowH < w->ClipRect.Min.y || y > w->ClipRect.Max.y;
@@ -2367,7 +2379,7 @@ namespace
         ImGui::PushID(static_cast<int>(aNode.Id ^ (aNode.Id >> 32)));
         ImGui::PushID(static_cast<int>(aNode.Id & 0xFFFFFFFF));
 
-        if (RowOutOfView())
+        if (RowOutOfView(aNode))
         {
             // The same ID stack and indent as a drawn row, so rows in view keep their IDs.
             ImGui::Dummy(ImVec2(1.0f, s_TreeRowH - ImGui::GetStyle().ItemSpacing.y));
@@ -2756,13 +2768,18 @@ namespace
         const float gripIndent = GripWidth() + ImGui::GetStyle().ItemSpacing.x * 0.5f;
         ImGui::Indent(gripIndent);
         // Rows out of view aren't drawn, so the sideways scrollbar keeps the widest row seen
-        // (forgotten when the library or the text size changes).
-        if (s_TreeWidestGen != s_TreeGen || s_TreeWidestFont != ImGui::GetFontSize())
+        // (forgotten when the library, the text size or the search changes).
+        if (s_TreeWidestGen != s_TreeGen || s_TreeWidestFont != ImGui::GetFontSize() ||
+            s_TreeWidestActive != s_Search.Active || s_TreeWidestMatches != s_Search.Matches.size() ||
+            std::strcmp(s_TreeWidestSearch, s_SearchBuf) != 0)
         {
-            s_TreeWidest     = 0.0f;
-            s_TreeWidestGen  = s_TreeGen;
-            s_TreeWidestFont = ImGui::GetFontSize();
-            s_TreeRowH       = 0.0f; // measured again
+            s_TreeWidest        = 0.0f;
+            s_TreeWidestGen     = s_TreeGen;
+            s_TreeWidestFont    = ImGui::GetFontSize();
+            s_TreeWidestActive  = s_Search.Active;
+            s_TreeWidestMatches = s_Search.Matches.size();
+            std::memcpy(s_TreeWidestSearch, s_SearchBuf, sizeof(s_SearchBuf));
+            s_TreeRowH          = 0.0f; // measured again
         }
         for (auto& child : s_Tree.Root().Children) DrawNode(*child);
         {

@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 #include <set>
 
 #include <nlohmann/json.hpp>
@@ -260,7 +261,17 @@ namespace Checklist
             if (tag != std::string::npos)
             {
                 word.replace(tag, 7, aAddonDir);
-                if (word.find(' ') != std::string::npos && word.front() != '"') word = "\"" + word + "\"";
+                // Single quotes, so PowerShell takes the folder as it is: no $ expansion, no ; or &
+                // ending the command (SEC-039). A ' inside is doubled.
+                const bool plain = std::all_of(word.begin(), word.end(), [](char c) {
+                    return std::isalnum(static_cast<unsigned char>(c)) || (c != '\0' && std::strchr("_-.:\\/", c) != nullptr);
+                });
+                if (!plain)
+                {
+                    std::string q = "'";
+                    for (const char c : word) q += c == '\'' ? std::string("''") : std::string(1, c);
+                    word = q + "'";
+                }
             }
             if (!out.empty()) out += ' ';
             out += word;

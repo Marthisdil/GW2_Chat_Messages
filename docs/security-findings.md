@@ -55,6 +55,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-036](#sec-036) | 2026-11-24 22:12 | Low | `src/MapNames.cpp:291` (`Shutdown`), `src/Sender.cpp:406` (`Shutdown`) | The stop flag is set and the worker woken without its mutex: a wakeup lost at exactly the wrong moment would hang unloading the addon (the game freezes) | Fixed | PR #73, commit `134714d`, build `b4815cd` |
 | [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2` |
 | [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810` |
+| [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158 |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -662,6 +663,23 @@ made.
   and `SplitLong` skips every space-like character before looking for `/`. Tested in
   `tests/ChatLineTests.cpp`. **PR #109**, commit `3703810` (the first build with it is
   that commit).
+
+### SEC-039
+
+- **Found:** 2026-12-05 14:55 UTC, by the quick audit's `/security-review` step on
+  `feature/tree-row-clipping` (PR #158), before it was merged.
+- **Severity:** Low (local builds only, never in a release: the test checklist windows are
+  compiled out of GitHub builds; it needs an addon folder whose name has PowerShell syntax in it,
+  and the user pastes the command themselves).
+  **Where:** `src/Checklist.cpp` (`Checklist::FillCommand`), the In-game tests window's **Copy**
+  buttons.
+- **Finding:** `<addon>` was replaced by the addon folder and the word put in double quotes only
+  when it had a space. PowerShell expands `$(...)` inside double quotes, and without quotes a
+  `;` or `&` ends the command, so a folder name like that would run as code when pasted.
+- **Decision (2026-12-05):** fix it on the same branch.
+- **Status:** Fixed on `feature/tree-row-clipping`: the word goes in single quotes (a `'` inside
+  doubled) whenever it has anything but letters, digits and `_-.:\/`. Tested in
+  `tests/ChecklistTests.cpp` (`TestCommands`). **PR #158**.
 
 ## Scan log
 

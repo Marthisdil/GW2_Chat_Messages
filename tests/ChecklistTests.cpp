@@ -343,10 +343,13 @@ namespace
             CHECK(c[0] == "powershell -NoProfile -File tools/perf_report.ps1 -Dir <addon>/perf");
             CHECK(c[1] == "tools/hold_hotkey.ps1 -Key F1 -Ctrl");
             CHECK(FillCommand(c[0], "C:/Games/GW2 x/Chat") ==
-                  "powershell -NoProfile -File tools/perf_report.ps1 -Dir \"C:/Games/GW2 x/Chat/perf\"");
+                  "powershell -NoProfile -File tools/perf_report.ps1 -Dir 'C:/Games/GW2 x/Chat/perf'");
             CHECK(FillCommand(c[1], "C:/a") == "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hold_hotkey.ps1 -Key F1 -Ctrl");
         }
         CHECK(FillCommand("tools/x.ps1 -Dir <addon>", "C:/a") == "powershell -NoProfile -ExecutionPolicy Bypass -File tools/x.ps1 -Dir C:/a");
+        // SEC-039: a folder name PowerShell would read as code stays plain text.
+        CHECK(FillCommand("tools/x.ps1 -Dir <addon>", "C:/$(calc);x&y's") ==
+              "powershell -NoProfile -ExecutionPolicy Bypass -File tools/x.ps1 -Dir 'C:/$(calc);x&y''s'");
         CHECK(Commands("no commands `here`").empty());
         const Tests t = ParseTests("## Priority 1: x\n\n### X. Rec\n\nIntro `tools/a.ps1`.\n\n**X1. One.** Run `tools/b.ps1 -F`.\n\n## Report template\n");
         CHECK(t.Sessions.size() == 1);

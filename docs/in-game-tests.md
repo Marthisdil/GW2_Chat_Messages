@@ -183,7 +183,7 @@ maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is mu
 **X11. Copy buttons for commands.** *(new, 2026-12-05)* In **In-game tests**, open session X: under
 X6's text a **Copy** button stands before its `powershell ... perf_report.ps1 ...` command.
 Hover **Copy**: the tooltip
-shows the command with `<addon>` replaced by your addon folder, in quotes if the path has a space.
+shows the command with `<addon>` replaced by your addon folder, in single quotes if the path has a space or other sign.
 Click it and paste into a PowerShell window in the repository folder: it runs and prints the
 summary of your newest recording. A check with no command shows no button.
 
