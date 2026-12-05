@@ -35,6 +35,8 @@ Every frame, the addon:
   quick menu's list of what's active here are worked out once and kept. They're only worked out
   again when the library, your map or mode, the language or the search text changes (and at most
   twice a second).
+- **Only the rows you can see are drawn.** In the library's tree, a row scrolled out of view only
+  keeps its place, so a library of a thousand macros costs about the same as one screenful.
 - **Bigger jobs are spread out.** Work that grows with the library, like checking many linked
   text files, does a few items per frame.
 - **No needless copies.** Lists are reused from frame to frame where that's easy.

@@ -628,6 +628,8 @@
     "%s as it was when this DLL was built (build %s).": "%s so, wie es beim Erstellen dieser DLL war (Build %s).",
     "Loading your marks...": "Deine Markierungen werden geladen...",
     "checklist.json in the addon folder wasn't read (%s). Your marks aren't saved there until you fix or delete it; checklist_report.txt keeps a copy of the ones you make now.": "checklist.json im Addon-Ordner wurde nicht gelesen (%s). Deine Markierungen werden dort erst gespeichert, wenn du die Datei reparierst oder löschst; checklist_report.txt behält eine Kopie der Markierungen, die du jetzt setzt.",
+    "Copy": "Kopieren",
+    "Copies this command, ready to paste in PowerShell in the repository folder:\n%s": "Kopiert diesen Befehl, fertig zum Einfügen in PowerShell im Ordner des Repositorys:\n%s",
     "Re-test": "Erneut testen",
     "This check passed before. A change since means it needs running again.": "Diese Prüfung war schon bestanden. Eine Änderung seitdem bedeutet, dass sie erneut durchgeführt werden muss.",
     "Its text changed since you marked it \"%s\" (build %s): check it again.": "Sein Text hat sich geändert, seit du ihn als \"%s\" markiert hast (Build %s): prüfe ihn erneut.",

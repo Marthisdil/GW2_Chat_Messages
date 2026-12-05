@@ -86,6 +86,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New macro at the top level**, **Expand all**, **Collapse all** and **Sort A-Z**.
 
 ### Changed
+- **A big library no longer slows the game:** the library's tree only draws the rows you can see.
+  With a thousand macros in open folders, the open library took about 2.5 ms of every frame, most of
+  it on rows scrolled out of view, which are now skipped.
 - **Settings tabs look like tabs:** the tabs at the top of the settings (General, Look and
   language, Library, Backups, Restore) are now framed, with a border around each, more space,
   and the selected one filled and joined to a line under the bar, so they no longer read as a

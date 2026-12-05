@@ -57,7 +57,7 @@ current build.
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). |
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). |
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X10 passed (`bd31bfc`, in Done). X8 (re-test, 2026-12-05: text wrapping and header fit). The rest not run yet |
+| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7, X8 (re-test), X9 passed (`53ef2ff`), X10 earlier: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open); re-run it with the tree fix. X11 and X12 new (2026-12-05). |
 | 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
 | 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
@@ -159,49 +159,7 @@ first Beta version, re-check X1 on a local build. Turn **Advanced options** on (
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
-**X1. Hidden while the box is off.** With Advanced options off, the options page shows no
-frame recorder. Turn the box on: it appears under it.
-
-**X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**: no recording
-starts yet. It asks "Add the sample library first?" with **Add it, then start**, **Start without
-it** and **Cancel**. Click **Cancel**: nothing recorded, no file. Click **Start recording** again,
-then **Start without it**: the recording starts. The live line
-shows the time, the game's ms a frame and fps, and this addon's average and maximum, and
-changes every second. Click **Mark** twice. Open the library, send `Long`, close the library,
-open the quick menu and close it. Click **Stop recording**: "Last recording" names the file and
-says "stopped by you". **Open the perf folder** opens `<addon>\perf\` with that
-`perf_..._UTC.csv`.
-
-**X7. The sample library.** *(new, 2026-11-28)* Stopped, click **Start recording** and then
-**Add it, then start**:
-- "the recording starts in a moment" shows; about 2 seconds later the live line starts;
-- the library has a new top-level folder **Perf sample library** with Area 01 to Area 10, Area 01
-  open down to Group A > Set 1 > Deeper > Deepest;
-- the Nexus log says `added the sample library (1046 macros)`, and `macros.json` has it after
-  the save;
-- the first second of the file has no `save macros` event, and its addon time is like the rest.
-Stop it. Click **Start recording** again: it now says the sample library is in your library,
-with **Start recording** and **Cancel** only, and adds nothing more. Send one sample macro with a
-hotkey (Ctrl+Alt+Shift+F1, on any map; F2 if one of your own macros already has F1): it goes to party (or "not in a party"), never to say or map. Delete
-the folder afterwards (or keep it for X6). Also click **Add it, then start** and at once
-**Cancel**: no recording and nothing added; turn Advanced options off while it waits: nothing
-starts.
-
-**X3. No input disturbed while recording.** During X2 and X4, play normally: movement, skills,
-Tab targeting, chat, and a macro hotkey all work as usual, and `Long` arrives complete.
-
-**X4. Stops by itself.** Start a 5-minute recording and wait: it stops at 5:00 and says
-"stopped at the time limit". Start another and turn **Advanced options** off: it stops ("stopped
-when Advanced options were turned off"). Turn the box back on, start one more and unload the
-addon in Nexus > Addons: the unload finishes at once, and the file ends with a `stop: unload` event row.
-
-**X5. The summary.** Run
-`powershell -NoProfile -ExecutionPolicy Bypass -File tools\perf_report.ps1 -Dir <addon>\perf`
-on the X2 file (move the later ones aside, or use `-File`): it shows the game and addon
-numbers, the sections, "By what you were doing" with "library open" and "sending" rows, and
-both marks.
-
-**X6. A recording of real use.** The recording to keep, for how much the addon costs while it's
+**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; re-run with the tree fix, which skips the rows scrolled out of view)* The recording to keep, for how much the addon costs while it's
 used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
 which says nothing about the library or the quick menu). Use the sample library: pick **10
 minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
@@ -215,49 +173,29 @@ real library, so if it passes, a real one does. Clicking **Mark** before each st
    Ctrl+Alt+Shift+F1); `Long` once.
 5. Change a macro (a line's text) so it saves; open the options page for a moment.
 6. Close everything and play until it stops.
-Then run `tools\perf_report.ps1` on the file and keep its output with the results. Passes when:
+Then run `powershell -NoProfile -ExecutionPolicy Bypass -File tools\perf_report.ps1 -Dir <addon>\perf`
+(it reads the newest recording; the window's **Copy** button copies it with your addon folder filled in) and keep its output with the results. Passes when:
 the addon's average stays under 1% of the frame; no frame over 2 ms in the addon whose sections
 add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
 maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
 `in gameplay`.
 
-**X9. The Screenshots needed window.** *(new, 2026-12-02)* Open **Screenshots needed** (from
-the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
-group by group with what to set up first, each with its number, file name and what it shows (and
-the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
-pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
-Turn Advanced options off: both windows close and the buttons are gone.
+**X11. Copy buttons for commands.** *(new, 2026-12-05)* In **In-game tests**, open session X: under
+X6's text a **Copy** button stands before its `powershell ... perf_report.ps1 ...` command.
+Hover **Copy**: the tooltip
+shows the command with `<addon>` replaced by your addon folder, in single quotes if the path has a space or other sign.
+Click it and paste into a PowerShell window in the repository folder: it runs and prints the
+summary of your newest recording. A check with no command shows no button.
 
-**X8. The In-game tests window.** *(re-test, 2026-12-05: the text now wraps at the window edge and the session header is cut with ... to fit)* With Advanced options off, the options
-page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
-or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
-- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
-  with its letter, title, priority and "n of m marked", and inside it what the session needs;
-- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
-  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
-  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
-  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
-- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
-  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
-  says it passed before); without the label no tag shows;
-- **Copy report** and paste it into a text file: the report template, the Build line with this
-  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
-- close it, unload and load the addon, open it again: the marks and the note are still there
-  (`checklist.json` in the addon folder);
-- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
-  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
-  another check and open it again: it has that mark too, with a newer time; then unload, put a
-  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
-  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
-  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
-  `{` out again afterwards);
-- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
-  check says its text changed and shows " changed" in the report; the others keep their marks.
-- *(new, 2026-12-05)* make the window narrow (drag its edge in) and then wide: the text of a
-  session's intro and of each check fills the line and wraps only at the window's edge (no short
-  lines, no line starting with a comma); list items (`- `) start on their own line, with their
-  continuation joined to them; a session header that doesn't fit ends with `...` and shows its
-  full text in a tooltip; open **Screenshots needed**: the same for its text and headers.
+**X12. A big library's tree.** *(new, 2026-12-05)* With the sample library (X7), open the
+library and expand Area 01 to Area 10 (right-click > **Expand all inside**). Scroll the tree up and
+down, quickly and slowly, and with the scrollbar: every row is in place, none jumps, flickers or
+is missing at the top or bottom edge, and the scrollbar's size stays the same. Hover a macro
+near the bottom: its preview shows. Select one, drag a macro from the top into a folder far down
+(drag to the edge to scroll): it lands there. Scroll sideways with a long name deep inside: the
+sideways scrollbar doesn't come and go as you scroll up and down. Collapse a folder above the
+view: the rows below move up straight away. Change the text size: the rows are drawn at the new
+size. With a search typed: the matches show as before.
 
 ### L. Final checks
 
@@ -1531,7 +1469,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 E1
-X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9  X8
+X6 (paste the perf_report.ps1 output):  X11  X12
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
@@ -1611,6 +1549,14 @@ Progress table.
 | AB8 | Passed | `dd81092` | The box: shown with the library closed, movable, grows with the text size. |
 | U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
 | V9 | Passed | `757aa8a` | A new macro starts with one empty Current line, its message box focused. |
+| X1 | Passed | `53ef2ff` | The recorder is hidden while Advanced options are off. |
+| X2 | Passed | `53ef2ff` | Start, mark and stop; the live line; the perf folder. |
+| X3 | Passed | `53ef2ff` | No input disturbed while recording. |
+| X4 | Passed | `53ef2ff` | Stops at the time limit, when Advanced options go off, and on unload. |
+| X5 | Passed | `53ef2ff` | `perf_report.ps1`'s summary. |
+| X7 | Passed | `53ef2ff` | The sample library: added before the recording starts, once. |
+| X8 | Passed after a re-test | `53ef2ff` | The In-game tests window; re-tested for text that wraps at the window edge and headers cut with ... |
+| X9 | Passed | `53ef2ff` | The Screenshots needed window. |
 | X10 | Passed | `bd31bfc` | The report's first line: Nexus version (matches Nexus), system and languages filled in. |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
@@ -1933,6 +1879,86 @@ back to 3.
 still shows. Drag it to another place; the next time a macro waits it appears there (also after
 reloading the addon). With a large text size (Settings > **Look and language**) the box grows
 with its text and nothing is cut off. Do AB3 once more with **Advanced options** on: the same.
+
+**X1. Hidden while the box is off.** With Advanced options off, the options page shows no
+frame recorder. Turn the box on: it appears under it.
+
+**X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**: no recording
+starts yet. It asks "Add the sample library first?" with **Add it, then start**, **Start without
+it** and **Cancel**. Click **Cancel**: nothing recorded, no file. Click **Start recording** again,
+then **Start without it**: the recording starts. The live line
+shows the time, the game's ms a frame and fps, and this addon's average and maximum, and
+changes every second. Click **Mark** twice. Open the library, send `Long`, close the library,
+open the quick menu and close it. Click **Stop recording**: "Last recording" names the file and
+says "stopped by you". **Open the perf folder** opens `<addon>\perf\` with that
+`perf_..._UTC.csv`.
+
+**X7. The sample library.** *(new, 2026-11-28)* Stopped, click **Start recording** and then
+**Add it, then start**:
+- "the recording starts in a moment" shows; about 2 seconds later the live line starts;
+- the library has a new top-level folder **Perf sample library** with Area 01 to Area 10, Area 01
+  open down to Group A > Set 1 > Deeper > Deepest;
+- the Nexus log says `added the sample library (1046 macros)`, and `macros.json` has it after
+  the save;
+- the first second of the file has no `save macros` event, and its addon time is like the rest.
+Stop it. Click **Start recording** again: it now says the sample library is in your library,
+with **Start recording** and **Cancel** only, and adds nothing more. Send one sample macro with a
+hotkey (Ctrl+Alt+Shift+F1, on any map; F2 if one of your own macros already has F1): it goes to party (or "not in a party"), never to say or map. Delete
+the folder afterwards (or keep it for X6). Also click **Add it, then start** and at once
+**Cancel**: no recording and nothing added; turn Advanced options off while it waits: nothing
+starts.
+
+**X3. No input disturbed while recording.** During X2 and X4, play normally: movement, skills,
+Tab targeting, chat, and a macro hotkey all work as usual, and `Long` arrives complete.
+
+**X4. Stops by itself.** Start a 5-minute recording and wait: it stops at 5:00 and says
+"stopped at the time limit". Start another and turn **Advanced options** off: it stops ("stopped
+when Advanced options were turned off"). Turn the box back on, start one more and unload the
+addon in Nexus > Addons: the unload finishes at once, and the file ends with a `stop: unload` event row.
+
+**X5. The summary.** Run
+`powershell -NoProfile -ExecutionPolicy Bypass -File tools\perf_report.ps1 -Dir <addon>\perf`
+on the X2 file (move the later ones aside, or use `-File`): it shows the game and addon
+numbers, the sections, "By what you were doing" with "library open" and "sending" rows, and
+both marks.
+
+**X9. The Screenshots needed window.** *(new, 2026-12-02)* Open **Screenshots needed** (from
+the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
+group by group with what to set up first, each with its number, file name and what it shows (and
+the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
+pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
+Turn Advanced options off: both windows close and the buttons are gone.
+
+**X8. The In-game tests window.** *(passed after a re-test, `53ef2ff`)* With Advanced options off, the options
+page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
+or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
+- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
+  with its letter, title, priority and "n of m marked", and inside it what the session needs;
+- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
+  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
+  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
+  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
+- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
+  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
+  says it passed before); without the label no tag shows;
+- **Copy report** and paste it into a text file: the report template, the Build line with this
+  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
+- close it, unload and load the addon, open it again: the marks and the note are still there
+  (`checklist.json` in the addon folder);
+- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
+  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
+  another check and open it again: it has that mark too, with a newer time; then unload, put a
+  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
+  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
+  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
+  `{` out again afterwards);
+- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
+  check says its text changed and shows " changed" in the report; the others keep their marks.
+- *(new, 2026-12-05)* make the window narrow (drag its edge in) and then wide: the text of a
+  session's intro and of each check fills the line and wraps only at the window's edge (no short
+  lines, no line starting with a comma); list items (`- `) start on their own line, with their
+  continuation joined to them; a session header that doesn't fit ends with `...` and shows its
+  full text in a tooltip; open **Screenshots needed**: the same for its text and headers.
 
 **V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
 - **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
