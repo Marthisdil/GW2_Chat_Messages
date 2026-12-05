@@ -63,9 +63,12 @@ const char* Perf::SectionKey(Section aSection)
     case Section::Windows:   return "windows_ms";
     case Section::Saves:     return "saves_ms";
     case Section::Options:   return "options_ms";
+    case Section::Tests:     return "tests_ms";
     default:                 return "other_ms";
     }
 }
+
+bool Perf::Counted(Section aSection) { return aSection != Section::Tests; }
 
 void Perf::Second::Add(const Frame& aFrame)
 {

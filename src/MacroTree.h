@@ -303,6 +303,7 @@ namespace MacroTree
         static std::string NumberedName(const std::string& aName, int aN);
 
     private:
+        friend class TreeCopier;
         std::unique_ptr<Node> m_Root;
         std::vector<TrashItem> m_Trash;
         Extra                  m_RootExtra; // the "root" object's own fields from a newer version
@@ -318,5 +319,36 @@ namespace MacroTree
         std::string FreeName(const Node& aFolder, ENodeType aType, const std::string& aName) const;
         Result   CheckName(const Node& aParent, ENodeType aType, const std::string& aName, const Node* aIgnore) const;
         Result   Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName = true);
+    };
+
+    // Copies a tree a few nodes at a time, so a big library can be saved without holding up a
+    // frame (docs/performance.md): the render thread copies a slice each frame, and the writer
+    // thread turns the finished copy into JSON. The source must not change while a copy runs:
+    // the caller cancels it (and starts again) when the library changes, since a slice already
+    // copied would be out of date and the pointers kept here could dangle.
+    class TreeCopier
+    {
+    public:
+        void Start(const Tree& aSource);
+        bool Busy() const { return m_Source != nullptr; }
+        // Copies up to aNodes more nodes (the tree's, then the trash bin's). True when the copy
+        // is complete: Take it. False while there's more to do, or when nothing was started.
+        bool Step(size_t aNodes);
+        // The finished copy (once Step returned true); nullptr otherwise. Ends the copy.
+        std::unique_ptr<Tree> Take();
+        void Cancel();
+
+    private:
+        struct Frame
+        {
+            const Node* Src  = nullptr;
+            Node*       Dst  = nullptr;
+            size_t      Next = 0; // the next child of Src to copy
+        };
+        const Tree*           m_Source = nullptr;
+        std::unique_ptr<Tree> m_Copy;
+        std::vector<Frame>    m_Stack;
+        size_t                m_TrashNext = 0;
+        bool                  m_Done = false;
     };
 }

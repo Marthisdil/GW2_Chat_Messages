@@ -28,8 +28,8 @@ The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29;
 Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `dd81092`), sessions A, B, D, F
 (F1 with Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC) and
 AB (waiting for chat) are done (in its "Done" section), and so is all of X but X6 (failed on
-2026-12-05 with `53ef2ff`: 2.6 ms a frame with the sample library open; re-run after the tree fix
-that draws only the rows in view) and the new X11 and X12. Sessions AA
+2026-12-05 with `53ef2ff`, 2.6 ms a frame with the sample library open, and again with `864a8bf`:
+the save, searches and the test windows; re-run after the fixes) and the new X11 to X14. Sessions AA
 (folder colours and Pie UI's colours) and AC (settings tabs, tooltips and the Restore table) are
 new and not run yet. The rest is still to do; its
 "Progress" table has where each session stands.

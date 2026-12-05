@@ -158,7 +158,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `tests/FilterTests.cpp`, and the trash bin (`MoveToTrash`, `Restore`, saved under `"trash"`),
   tested by `tests/TrashTests.cpp`. A macro's note (`Node::Note`, never sent, cleaned by
   `Tree::CleanNote`: 10 lines, 1000 bytes) and `Tree::Duplicate` (no hotkey, favourite or link
-  file) are tested in `tests/MacroTreeTests.cpp`.
+  file) are tested in `tests/MacroTreeTests.cpp`, and so is `TreeCopier` (a tree copied a slice
+  at a time, for saves and backups off the render thread).
   Every tree rule change needs a test. The saved-file rules (`docs/design.md`, "Saved files"):
   `kFormatVersion`, fields from a newer version kept (`Extra`, size-limited), an unknown channel
   kept and never sent (`Line::UnknownChannel`), a newer file read-only (`FromNewerVersion`),
@@ -207,7 +208,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   (`Init`/`Shutdown`, `Post`, `Flush`: `docs/design.md`, "Saving off the render thread"; writer
   jobs only use `Storage`/`Backups` and what they're given, never the tree or ImGui), atomic
   JSON writes (temp + rename, `.bak` of the previous file), and `LoadMacros`/`SaveMacros`
-  (`SaveMacrosLater` + `LastMacrosSave` for the render thread). `settings.json` is cached in
+  (`SaveMacrosLater`, given a tree copy made a slice a frame with `MacroTree::TreeCopier`,
+  + `LastMacrosSave` for the render thread; the JSON is built on the writer thread). `settings.json` is cached in
   memory and written by the writer. An unreadable `macros.json` is renamed aside, never
   overwritten; a newer one is never saved over, and an older one is copied to
   `macros.json.v<N>.bak` before its first save. `settings.json` has `"format"`
@@ -232,7 +234,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   (`Current`, `Gen`, `Refresh`). Never read `Local.dat` or the game's memory.
 - `src/Search.*`: the library's search box: what matches (names, line text, whisper recipients,
   hotkeys, notes; case and accents ignored) and which tree nodes show, plus the "only active here" filter (`Where`), also used by the
-  quick menu search. No Nexus or ImGui dependency.
+  quick menu search, and `FoldCache` (folded text kept per node, folded again only when its
+  texts changed). No Nexus or ImGui dependency.
   Tested by `tests/SearchTests.cpp`.
 - `src/Hotkeys.*`: the WndProc hook that reads presses and captures a new hotkey. It only queues
   presses; the render thread (`Ui.cpp`) matches them to macros and starts the sender.

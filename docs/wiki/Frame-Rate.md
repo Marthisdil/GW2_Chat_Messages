@@ -38,7 +38,11 @@ Every frame, the addon:
 - **Only the rows you can see are drawn.** In the library's tree, a row scrolled out of view only
   keeps its place, so a library of a thousand macros costs about the same as one screenful.
 - **Bigger jobs are spread out.** Work that grows with the library, like checking many linked
-  text files, does a few items per frame.
+  text files, does a few items per frame. Saving copies the library a slice per frame; turning
+  that copy into the file happens in the background.
+- **Searching doesn't start from scratch.** The text a search looks in is kept for each folder
+  and macro, and only worked out again for one you changed, so typing in a search box costs
+  about the same with a thousand macros as with a few.
 - **No needless copies.** Lists are reused from frame to frame where that's easy.
 
 Every change to the addon's code is checked against these rules: the pull request says what the

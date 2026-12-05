@@ -5,6 +5,7 @@
 #include <cctype>
 #include <cfloat>
 #include <cmath>
+#include <chrono>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
@@ -169,6 +170,10 @@ namespace
     constexpr const char* kRecentSetting      = "recently_sent"; // the macros sent last (QuickLists.h)
     constexpr const char* kRecentCountSetting = "recent_count";  // how many the quick menu shows
     Search::Result s_Search;
+    // The folded texts both searches (the library's and the quick menu's) look in, kept per node
+    // so a search, a key typed in the box or the twice-a-second refresh doesn't fold the whole
+    // library again; it notices edited texts itself (Search::FoldCache).
+    Search::FoldCache s_FoldCache;
     const ImU32    kSearchHighlight = IM_COL32(255, 215, 0, 80);
 
     // What s_Search was worked out for (UpdateSearch).
@@ -324,18 +329,79 @@ namespace
 
     uint64_t s_SaveSeq = 0; // the newest save handed to the writer thread, until its result is in (0 = none)
 
-    // The tree becomes JSON here (only the render thread may read it); the writer thread writes
-    // the file, so a save never holds up a frame. PollSave picks up how it went.
+    // The library is copied a slice a frame for the writer thread (only the render thread may
+    // read the tree), which turns the copy into JSON and writes it: turning 1,000 macros into
+    // JSON took 6-8 ms, a whole frame's worth, and copying them all at once over 1 ms
+    // (docs/performance.md). A save and a backup take the same finished copy. A change to the
+    // library while it's copying (MarkDirty) drops the copy: the slices already made are out of
+    // date, and the save is asked for again once the change has settled (s_SaveAt).
+    MacroTree::TreeCopier s_Copier;
+    uint64_t              s_CopyGen     = 0;     // s_TreeGen when the copy started
+    bool                  s_CopyForSave = false; // a save waits for the copy
+    struct BackupAsk
+    {
+        Backups::EKind Kind   = Backups::EKind::Backup;
+        int            Keep   = 0;
+        bool           Force  = false;
+        bool           Manual = false;
+    };
+    std::optional<BackupAsk> s_CopyForBackup;    // a backup waits for the copy
+    constexpr double kCopySliceMs = 0.25;        // copying a frame may take about this long
+    constexpr size_t kCopyNodesPerCheck = 32;    // nodes copied between looks at the clock
+
+    void PostBackup(const std::shared_ptr<const Tree>& aCopy, const BackupAsk& aAsk, uint64_t aGen); // with the backups
+
+    // Once a frame (the Saves section): copies the next slice, and hands a finished copy on.
+    void StepCopy()
+    {
+        if (s_Copier.Busy() && s_CopyGen != s_TreeGen)
+        {
+            s_Copier.Cancel();
+            s_CopyForSave = false; // s_Dirty is set again: SaveNow asks once the change has settled
+        }
+        if (!s_CopyForSave && !s_CopyForBackup)
+        {
+            s_Copier.Cancel();
+            return;
+        }
+        if (!s_Copier.Busy())
+        {
+            s_Copier.Start(s_Tree);
+            s_CopyGen = s_TreeGen;
+        }
+        const auto until = std::chrono::steady_clock::now() + std::chrono::duration<double, std::milli>(kCopySliceMs);
+        bool done = false;
+        do done = s_Copier.Step(kCopyNodesPerCheck);
+        while (!done && std::chrono::steady_clock::now() < until);
+        if (!done) return;
+        const std::shared_ptr<const Tree> copy(s_Copier.Take());
+        if (s_CopyForSave)
+        {
+            s_CopyForSave = false;
+            const uint64_t seq = Storage::SaveMacrosLater(copy);
+            if (seq != 0)
+            {
+                PerfRec::Event("save macros"); // the frame recorder (only while recording)
+                s_SaveSeq = seq;
+            }
+        }
+        if (s_CopyForBackup)
+        {
+            const BackupAsk ask = *s_CopyForBackup;
+            s_CopyForBackup.reset();
+            PostBackup(copy, ask, s_CopyGen);
+        }
+    }
+
+    // A save is due: the copy starts (StepCopy) and the writer thread gets it when it's done.
+    // PollSave picks up how the save went.
     void SaveNow()
     {
         if (!s_Dirty) return;
         // A newer version's library is read-only (DrawMessages says so): never saved over.
         if (s_Tree.FromNewerVersion()) { s_Dirty = false; return; }
-        const uint64_t seq = Storage::SaveMacrosLater(s_Tree);
-        if (seq == 0) return;
-        PerfRec::Event("save macros"); // the frame recorder (only while recording)
-        s_SaveSeq = seq;
-        s_Dirty   = false;
+        s_CopyForSave = true;
+        s_Dirty       = false;
     }
 
     // Once a frame: the result of the newest save. A failure retries in 5 seconds (without
@@ -4380,7 +4446,7 @@ namespace
             where.ActiveOnly = true;
             where.Mode       = aHere.Mode;
             where.MapId      = aHere.MapId;
-            Search::Run(s_Tree.Root(), aQuery, where, s_MenuResult);
+            Search::Run(s_Tree.Root(), aQuery, where, s_MenuResult, &s_FoldCache);
             c.Valid = true;
             c.Query = aQuery;
             c.Mode  = aHere.Mode;
@@ -5624,7 +5690,7 @@ namespace
             where.ActiveOnly = s_ActiveOnly;
             where.Mode       = here.Mode;
             where.MapId      = here.MapId;
-            Search::Run(s_Tree.Root(), s_SearchBuf, where, s_Search);
+            Search::Run(s_Tree.Root(), s_SearchBuf, where, s_Search, &s_FoldCache);
             c.Valid      = true;
             c.Query      = s_SearchBuf;
             c.ActiveOnly = s_ActiveOnly;
@@ -7324,23 +7390,37 @@ namespace
         return EBackup::Made;
     }
 
-    // Starts a backup of the library as it is now. False while one is still running.
+    // Starts a backup of the library as it is now: the copy for it is made a slice a frame
+    // (StepCopy), then PostBackup hands it to the writer thread. False while one is still running.
     bool StartBackup(Backups::EKind aKind, int aKeep, bool aForce, bool aManual)
     {
         if (s_BackupRunning) return false;
-        std::shared_ptr<const nlohmann::json> json;
-        if (!s_Tree.FromNewerVersion()) json = std::make_shared<const nlohmann::json>(s_Tree.ToJson());
         s_BackupRunning = true;
         PerfRec::Event(aManual ? "backup now" : "backup");
-        const uint64_t gen = s_TreeGen;
-        Storage::Post([json, aKind, aKeep, aForce, aManual, gen] {
+        BackupAsk ask;
+        ask.Kind   = aKind;
+        ask.Keep   = aKeep;
+        ask.Force  = aForce;
+        ask.Manual = aManual;
+        // A newer version's library is copied as the file it is (WriteBackupFile): no copy needed.
+        if (s_Tree.FromNewerVersion()) PostBackup(nullptr, ask, s_TreeGen);
+        else s_CopyForBackup = ask;
+        return true;
+    }
+
+    // aCopy null: a newer version's library (its file is copied as it is).
+    void PostBackup(const std::shared_ptr<const Tree>& aCopy, const BackupAsk& aAsk, uint64_t aGen)
+    {
+        Storage::Post([copy = aCopy, aAsk, aGen] {
             BackupDone d;
-            d.Manual = aManual;
-            d.Gen    = gen;
-            d.Kind   = aKind;
+            d.Manual = aAsk.Manual;
+            d.Gen    = aGen;
+            d.Kind   = aAsk.Kind;
             try
             {
-                d.Result = WriteBackupFile(json, aKind, aKeep, aForce, d.Name);
+                std::shared_ptr<const nlohmann::json> json;
+                if (copy) json = std::make_shared<const nlohmann::json>(copy->ToJson());
+                d.Result = WriteBackupFile(json, aAsk.Kind, aAsk.Keep, aAsk.Force, d.Name);
                 d.Names  = Storage::BackupNames();
             }
             catch (const std::exception& e)
@@ -7352,7 +7432,6 @@ namespace
             std::lock_guard<std::mutex> lock(s_BackupDoneMutex);
             s_BackupDone = std::move(d);
         });
-        return true;
     }
 
     // Restore tab entries whose file is gone.
@@ -8264,6 +8343,12 @@ void Ui::Shutdown()
     s_GearNextTry = 0.0;
     SyncLinks(true); // last edits to linked macros reach their files
     s_StopBackupReads = true; // Restore tab reads still waiting are skipped: the unload doesn't wait for them
+    // A copy still being made: its save is done below, at once; its backup is dropped (the next
+    // load's schedule makes it).
+    if (s_CopyForSave) s_Dirty = true;
+    s_CopyForSave = false;
+    s_CopyForBackup.reset();
+    s_Copier.Cancel();
 #ifdef CHATMSG_PERF_RECORDER
     if (s_ChkDirty && s_ChkLoad == EChkLoad::Loading)
     {
@@ -8291,6 +8376,7 @@ void Ui::Shutdown()
     s_ActiveHere.Valid  = false;
     s_SearchCache.Valid = false;
     s_MenuCache.Valid   = false;
+    s_FoldCache = Search::FoldCache();
     s_RowLabels.clear();
     s_LinkRound.clear();
     s_LinkRoundAt = 0;
@@ -8404,11 +8490,16 @@ void Ui::Render()
         DrawSettingsWindow();
         DrawSendLogWindow();
         DrawChatWaitBox();
+    }
 #ifdef CHATMSG_PERF_RECORDER
+    {
+        // Timed on their own and not counted as the addon's time (Perf::Counted): they're open
+        // while testing, and no player's game has them.
+        const PerfRec::Scope perf(Perf::Section::Tests);
         DrawTestsWindow();
         DrawShotsWindow();
-#endif
     }
+#endif
     {
         const PerfRec::Scope perf(Perf::Section::QuickMenu);
         DrawQuickMenuPopup();
@@ -8424,6 +8515,7 @@ void Ui::Render()
     {
         const PerfRec::Scope perf(Perf::Section::Saves);
         if (s_Dirty && ImGui::GetTime() >= s_SaveAt) SaveNow();
+        StepCopy();
         PollSave();
         PollBackups();
         CheckBackups();

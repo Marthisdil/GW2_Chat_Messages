@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <functional>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -66,13 +67,14 @@ namespace Storage
     // the user removed both).
     bool LoadMacros(MacroTree::Tree& aTree, std::vector<std::string>& aMessages);
 
-    // Saves the library on the writer thread: the tree becomes JSON here (call it on the render
-    // thread, which owns the tree), the file is written there. Returns the save's number, or 0
-    // for a tree from a newer version (Tree::FromNewerVersion): that file is never written over.
+    // Saves the library on the writer thread from aCopy, a copy of the tree the render thread
+    // made for it (MacroTree::TreeCopier, a slice a frame): it becomes JSON and is written there,
+    // so a big library's save never holds up a frame. Returns the save's number, or 0 for a tree
+    // from a newer version (Tree::FromNewerVersion) or no copy: that file is never written over.
     // A tree read from an older format first keeps the file as "macros.json.v<N>.bak" (once).
     // LastMacrosSave says how the newest finished save went (a save replaced by a newer one
     // while it waited never finishes: compare with the number you got last).
-    uint64_t SaveMacrosLater(const MacroTree::Tree& aTree);
+    uint64_t SaveMacrosLater(std::shared_ptr<const MacroTree::Tree> aCopy);
     struct SaveResult
     {
         uint64_t Seq = 0;    // 0: none finished yet
