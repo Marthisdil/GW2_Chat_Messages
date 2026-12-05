@@ -41,6 +41,7 @@ namespace Checklist
         std::string Text;  // the check's text, ready to show (markdown marks removed)
         std::string Hash;  // of its id, title and text as written
         bool        Retest = false; // its text starts with "*(re-test": it passed before and is due again
+        std::vector<std::string> Commands; // the PowerShell commands in it (Commands), for Copy buttons
     };
 
     struct Session
@@ -49,6 +50,7 @@ namespace Checklist
         std::string Title;    // "Loading and the library"
         std::string Intro;    // the text before its first check ("" if none)
         std::string Needs;    // from the Progress table ("" if not there)
+        std::vector<std::string> Commands; // the PowerShell commands in its intro
         int         Priority = 0; // the "## Priority N" it's under
         std::vector<Check> Checks;
     };
@@ -150,6 +152,16 @@ namespace Checklist
     std::string Reflow(const std::string& aText);
     // A short hash (16 hex digits) of a text.
     std::string HashOf(const std::string& aText);
+
+    // The commands to run in a text, for the windows' Copy buttons: each `...` span that is a
+    // PowerShell script call ("powershell ...", or one naming a .ps1 file), in order, once each.
+    std::vector<std::string> Commands(const std::string& aMarkdown);
+
+    // A command ready to paste: a bare script call gets "powershell -NoProfile -ExecutionPolicy
+    // Bypass -File " in front, and "<addon>" becomes the addon folder (the word quoted if it then
+    // has a space). Run it in the repository folder (the scripts are tools\...).
+    std::string FillCommand(const std::string& aCommand, const std::string& aAddonDir);
+
     // A note cut to kMaxNote bytes (at a whole UTF-8 character) with control characters removed.
     std::string CleanNote(const std::string& aNote);
 }

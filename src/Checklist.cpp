@@ -3,6 +3,7 @@
 // Only in builds made on the owner's PC, and the unit tests (Checklist.h).
 #if defined(CHATMSG_PERF_RECORDER) || defined(CHATMSG_UNIT_TESTS)
 
+#include <algorithm>
 #include <cctype>
 #include <cstdint>
 #include <cstdio>
@@ -212,6 +213,62 @@ namespace Checklist
         return buf;
     }
 
+    std::vector<std::string> Commands(const std::string& aMarkdown)
+    {
+        std::vector<std::string> out;
+        size_t at = 0;
+        while (out.size() < 8)
+        {
+            const size_t open = aMarkdown.find('`', at);
+            if (open == std::string::npos) break;
+            const size_t close = aMarkdown.find('`', open + 1);
+            if (close == std::string::npos) break;
+            at = close + 1;
+            std::string span = aMarkdown.substr(open + 1, close - open - 1);
+            // A span broken over two lines of the file.
+            for (char& c : span)
+                if (c == '\r' || c == '\n') c = ' ';
+            std::string squeezed;
+            for (const char c : span)
+                if (!(c == ' ' && !squeezed.empty() && squeezed.back() == ' ')) squeezed += c;
+            const size_t a = squeezed.find_first_not_of(' ');
+            const size_t b = squeezed.find_last_not_of(' ');
+            if (a == std::string::npos) continue;
+            squeezed = squeezed.substr(a, b - a + 1);
+            const bool isPs = squeezed.compare(0, 11, "powershell ") == 0;
+            const size_t ps1 = squeezed.find(".ps1");
+            const bool isScript = ps1 != std::string::npos && (ps1 + 4 == squeezed.size() || squeezed[ps1 + 4] == ' ') &&
+                                  squeezed.find(' ') >= ps1; // the script comes first: "tools\x.ps1 -Key F1"
+            if (!isPs && !isScript) continue;
+            if (std::find(out.begin(), out.end(), squeezed) == out.end()) out.push_back(squeezed);
+        }
+        return out;
+    }
+
+    std::string FillCommand(const std::string& aCommand, const std::string& aAddonDir)
+    {
+        std::string cmd = aCommand.compare(0, 11, "powershell ") == 0
+                              ? aCommand
+                              : "powershell -NoProfile -ExecutionPolicy Bypass -File " + aCommand;
+        std::string out;
+        size_t i = 0;
+        while (i < cmd.size())
+        {
+            const size_t end = std::min(cmd.find(' ', i), cmd.size());
+            std::string word = cmd.substr(i, end - i);
+            const size_t tag = word.find("<addon>");
+            if (tag != std::string::npos)
+            {
+                word.replace(tag, 7, aAddonDir);
+                if (word.find(' ') != std::string::npos && word.front() != '"') word = "\"" + word + "\"";
+            }
+            if (!out.empty()) out += ' ';
+            out += word;
+            i = end + 1;
+        }
+        return out;
+    }
+
     std::string Plain(const std::string& aMarkdown)
     {
         std::string out;
@@ -294,8 +351,13 @@ namespace Checklist
                 // "**A1. Loading.** *(re-test, 2026-12-03: why)* ...": moved back from Done.
                 const size_t first = raw.find_first_not_of(" \t");
                 check->Retest = first != std::string::npos && raw.compare(first, 9, "*(re-test") == 0;
+                check->Commands = Commands(raw);
             }
-            else if (session) session->Intro = Reflow(Plain(Join(body)));
+            else if (session)
+            {
+                session->Intro    = Reflow(Plain(Join(body)));
+                session->Commands = Commands(Join(body));
+            }
             body.clear();
         };
 

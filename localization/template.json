@@ -634,6 +634,8 @@
     "%s as it was when this DLL was built (build %s).": "",
     "Loading your marks...": "",
     "checklist.json in the addon folder wasn't read (%s). Your marks aren't saved there until you fix or delete it; checklist_report.txt keeps a copy of the ones you make now.": "",
+    "Copy": "",
+    "Copies this command, ready to paste in PowerShell in the repository folder:\n%s": "",
     "Re-test": "",
     "This check passed before. A change since means it needs running again.": "",
     "Its text changed since you marked it \"%s\" (build %s): check it again.": "",

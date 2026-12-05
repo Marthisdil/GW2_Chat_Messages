@@ -330,6 +330,33 @@ namespace
                 CHECK(!s.What.empty() && files.insert(s.File).second);
             }
     }
+
+    void TestCommands()
+    {
+        // Slashes keep the test readable; the commands are taken as they're written.
+        const auto c = Commands("Run `powershell -NoProfile -File tools/perf_report.ps1 -Dir <addon>/perf` on it, then\n"
+                                "`tools/hold_hotkey.ps1 -Key F1\n-Ctrl` beside the game. Not `Say`, not `macros.json`,\n"
+                                "not `x.ps1x`, and `tools/hold_hotkey.ps1 -Key F1 -Ctrl` only once.");
+        CHECK(c.size() == 2);
+        if (c.size() == 2)
+        {
+            CHECK(c[0] == "powershell -NoProfile -File tools/perf_report.ps1 -Dir <addon>/perf");
+            CHECK(c[1] == "tools/hold_hotkey.ps1 -Key F1 -Ctrl");
+            CHECK(FillCommand(c[0], "C:/Games/GW2 x/Chat") ==
+                  "powershell -NoProfile -File tools/perf_report.ps1 -Dir \"C:/Games/GW2 x/Chat/perf\"");
+            CHECK(FillCommand(c[1], "C:/a") == "powershell -NoProfile -ExecutionPolicy Bypass -File tools/hold_hotkey.ps1 -Key F1 -Ctrl");
+        }
+        CHECK(FillCommand("tools/x.ps1 -Dir <addon>", "C:/a") == "powershell -NoProfile -ExecutionPolicy Bypass -File tools/x.ps1 -Dir C:/a");
+        CHECK(Commands("no commands `here`").empty());
+        const Tests t = ParseTests("## Priority 1: x\n\n### X. Rec\n\nIntro `tools/a.ps1`.\n\n**X1. One.** Run `tools/b.ps1 -F`.\n\n## Report template\n");
+        CHECK(t.Sessions.size() == 1);
+        if (t.Sessions.size() == 1)
+        {
+            CHECK(t.Sessions[0].Commands.size() == 1 && t.Sessions[0].Commands[0] == "tools/a.ps1");
+            CHECK(t.Sessions[0].Checks.size() == 1 && t.Sessions[0].Checks[0].Commands.size() == 1 &&
+                  t.Sessions[0].Checks[0].Commands[0] == "tools/b.ps1 -F");
+        }
+    }
 }
 
 void RunChecklistTests()
@@ -342,4 +369,5 @@ void RunChecklistTests()
     TestNotesAndPlain();
     TestReflow();
     TestRealFiles();
+    TestCommands();
 }

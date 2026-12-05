@@ -2345,11 +2345,44 @@ namespace
         return s_RowLabels.emplace(aNode.Id, std::move(l)).first->second;
     }
 
+    // A row scrolled out of the tree's view only reserves its height (and, for an open folder,
+    // still walks its children, which may be in view), so a big library costs little per frame.
+    // s_TreeRowH is a drawn row's height, measured; 0 until one is drawn.
+    float s_TreeRowH   = 0.0f;
+    float s_TreeWidest = 0.0f; // the widest drawn row, from the handle column, for the sideways scrollbar
+    float s_TreeWidestFont = 0.0f;
+    uint64_t s_TreeWidestGen = ~0ull;
+
+    bool RowOutOfView()
+    {
+        if (s_TreeRowH <= 0.0f) return false;
+        const ImGuiWindow* w = ImGui::GetCurrentWindow();
+        const float y = ImGui::GetCursorScreenPos().y;
+        return y + s_TreeRowH < w->ClipRect.Min.y || y > w->ClipRect.Max.y;
+    }
+
     void DrawNode(Node& aNode)
     {
         if (!s_Search.Shows(aNode.Id)) return;
         ImGui::PushID(static_cast<int>(aNode.Id ^ (aNode.Id >> 32)));
         ImGui::PushID(static_cast<int>(aNode.Id & 0xFFFFFFFF));
+
+        if (RowOutOfView())
+        {
+            // The same ID stack and indent as a drawn row, so rows in view keep their IDs.
+            ImGui::Dummy(ImVec2(1.0f, s_TreeRowH - ImGui::GetStyle().ItemSpacing.y));
+            const bool open = aNode.IsFolder() && !aNode.Children.empty() && (s_Search.ForcedOpen(aNode.Id) || aNode.Expanded);
+            if (open)
+            {
+                ImGui::TreePush("##node");
+                for (auto& child : aNode.Children) DrawNode(*child);
+                ImGui::TreePop();
+            }
+            ImGui::PopID();
+            ImGui::PopID();
+            return;
+        }
+        const float rowTop = ImGui::GetCursorScreenPos().y;
 
         ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth;
         if (aNode.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
@@ -2438,6 +2471,7 @@ namespace
                 tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, x);
             }
         }
+        s_TreeRowH = ImGui::GetCursorScreenPos().y - rowTop; // the row's step, for rows out of view
         HighlightSearch(aNode, label);
 
         if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) s_SelectedId = aNode.Id;
@@ -2721,7 +2755,21 @@ namespace
         s_TreeGripX = ImGui::GetCursorScreenPos().x;
         const float gripIndent = GripWidth() + ImGui::GetStyle().ItemSpacing.x * 0.5f;
         ImGui::Indent(gripIndent);
+        // Rows out of view aren't drawn, so the sideways scrollbar keeps the widest row seen
+        // (forgotten when the library or the text size changes).
+        if (s_TreeWidestGen != s_TreeGen || s_TreeWidestFont != ImGui::GetFontSize())
+        {
+            s_TreeWidest     = 0.0f;
+            s_TreeWidestGen  = s_TreeGen;
+            s_TreeWidestFont = ImGui::GetFontSize();
+            s_TreeRowH       = 0.0f; // measured again
+        }
         for (auto& child : s_Tree.Root().Children) DrawNode(*child);
+        {
+            ImGuiWindow* tree = ImGui::GetCurrentWindow();
+            s_TreeWidest = std::max(s_TreeWidest, tree->DC.CursorMaxPos.x - s_TreeGripX);
+            tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, s_TreeGripX + s_TreeWidest);
+        }
         if (!s_Search.Active) DrawTrashBin(); // the bin isn't searched: its items can't be used
         ImGui::Unindent(gripIndent);
 
@@ -6765,6 +6813,30 @@ namespace
         return aFull.substr(0, lo) + "...";
     }
 
+    // The commands a check (or a session's intro) asks you to run, each with a Copy button, since
+    // the window's text can't be selected. The copy is ready to paste in PowerShell in the
+    // repository folder: "<addon>" is filled in (built only on hover or click).
+    void DrawCommands(const std::vector<std::string>& aCommands)
+    {
+        for (size_t i = 0; i < aCommands.size(); ++i)
+        {
+            ImGui::PushID(static_cast<int>(i));
+            const bool copy = ImGui::SmallButton(T("Copy"));
+            const bool hover = ImGui::IsItemHovered();
+            ImGui::SameLine();
+            ImGui::TextDisabled("%s", aCommands[i].c_str());
+            if (copy || hover)
+            {
+                const std::string filled = Checklist::FillCommand(aCommands[i], PathText::Utf8(Storage::AddonDir()));
+                if (copy) ImGui::SetClipboardText(filled.c_str());
+                if (hover)
+                    ImGui::SetTooltip(T("Copies this command, ready to paste in PowerShell in the repository folder:\n%s"),
+                                      filled.c_str());
+            }
+            ImGui::PopID();
+        }
+    }
+
     void DrawCheck(const Checklist::Check& aCheck)
     {
         const auto found = s_ChkResults.Checks.find(aCheck.Id);
@@ -6789,6 +6861,7 @@ namespace
             ImGui::TextColored(kWarnColor, T("Its text changed since you marked it \"%s\" (build %s): check it again."),
                                ResultWord(m->Result), m->Build.c_str());
         ImGui::TextUnformatted(aCheck.Text.c_str());
+        DrawCommands(aCheck.Commands);
         const Checklist::EResult cur = m && !stale ? m->Result : Checklist::EResult::None;
         if (ImGui::RadioButton(T("Pass"), cur == Checklist::EResult::Pass)) SetCheckResult(aCheck, Checklist::EResult::Pass);
         ImGui::SameLine();
@@ -6872,6 +6945,12 @@ namespace
             if (!open) continue;
             ImGui::Indent();
             if (!se.Intro.empty()) ImGui::TextDisabled("%s", se.Intro.c_str());
+            if (!se.Commands.empty())
+            {
+                ImGui::PushID(se.Letter.c_str());
+                DrawCommands(se.Commands);
+                ImGui::PopID();
+            }
             if (!se.Needs.empty()) ImGui::TextDisabled(T("Needs: %s"), se.Needs.c_str());
             for (const Checklist::Check& c : se.Checks) DrawCheck(c);
             ImGui::Unindent();
