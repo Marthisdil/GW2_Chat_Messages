@@ -1,5 +1,7 @@
 #include "Search.h"
 
+#include <iterator>
+
 namespace
 {
     // U+00C0..U+00FF, folded. nullptr = keep as is (× and ÷).
@@ -24,6 +26,26 @@ namespace
         return !aText.empty() && Search::Fold(aText).find(aFoldedQuery) != std::string::npos;
     }
 
+    // The texts a node is searched by, in NodeMatches' order: a folder's name; a macro's name,
+    // each line's text and recipient, its note, and its hotkey as stored and as shown.
+    template <typename F>
+    void ForEachText(const MacroTree::Node& aNode, F&& aDo)
+    {
+        aDo(aNode.Name);
+        if (!aNode.IsMacro()) return;
+        for (const MacroTree::Line& l : aNode.Lines)
+        {
+            aDo(l.Message);
+            aDo(l.WhisperTo);
+        }
+        aDo(aNode.Note);
+        if (aNode.Hotkey.Empty()) return;
+        aDo(Hotkey::ToString(aNode.Hotkey));
+        aDo(Hotkey::Display(aNode.Hotkey));
+    }
+
+    constexpr char kJoin = '\x1f'; // between a FoldCache entry's texts
+
     struct Walked
     {
         bool Shown  = false; // something at or below is shown
@@ -33,12 +55,12 @@ namespace
 
     // aInMatch: an ancestor folder matched the text, so its contents are shown too.
     Walked Walk(const MacroTree::Node& aNode, const std::string& aQuery, const Search::Where& aWhere,
-                bool aInMatch, Search::Result& aOut)
+                bool aInMatch, Search::Result& aOut, Search::FoldCache* aCache)
     {
         Walked below;
         for (const auto& c : aNode.Children)
         {
-            const bool self = !aQuery.empty() && Search::NodeMatches(*c, aQuery);
+            const bool self = !aQuery.empty() && (aCache ? aCache->Matches(*c, aQuery) : Search::NodeMatches(*c, aQuery));
             if (c->IsMacro())
             {
                 const bool byText = aQuery.empty() || self || aInMatch;
@@ -57,7 +79,7 @@ namespace
                 if (self || aWhere.ActiveOnly) below.Reason = true;
                 continue;
             }
-            const Walked inner = Walk(*c, aQuery, aWhere, aInMatch || self, aOut);
+            const Walked inner = Walk(*c, aQuery, aWhere, aInMatch || self, aOut, aCache);
             // Without the filter a matched folder shows everything inside it, even empty folders;
             // with it, a folder only shows when an active macro is below it.
             const bool shown = inner.Shown || (!aWhere.ActiveOnly && (self || aInMatch));
@@ -153,7 +175,42 @@ bool Search::NodeMatches(const MacroTree::Node& aNode, const std::string& aFolde
                                     Contains(Fold(Hotkey::Display(aNode.Hotkey)), aFoldedQuery));
 }
 
-void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, const Where& aWhere, Result& aOut)
+bool Search::FoldCache::Matches(const MacroTree::Node& aNode, const std::string& aFoldedQuery)
+{
+    if (aFoldedQuery.empty()) return false;
+    // A query holding the joining character could match across two texts: never typed, but checked.
+    if (aFoldedQuery.find(kJoin) != std::string::npos) return NodeMatches(aNode, aFoldedQuery);
+    Entry& e = m_Entries[aNode.Id];
+    e.Round = m_Round;
+    size_t i = 0;
+    bool same = true;
+    ForEachText(aNode, [&](const std::string& aText) {
+        if (same && (i >= e.Src.size() || e.Src[i] != aText)) same = false;
+        i++;
+    });
+    if (!same || i != e.Src.size())
+    {
+        e.Src.clear();
+        e.Folded.clear();
+        ForEachText(aNode, [&](const std::string& aText) {
+            if (!e.Src.empty()) e.Folded += kJoin;
+            e.Src.push_back(aText);
+            e.Folded += Fold(aText);
+        });
+        m_Folds++;
+    }
+    return e.Folded.find(aFoldedQuery) != std::string::npos;
+}
+
+void Search::FoldCache::Prune()
+{
+    for (auto it = m_Entries.begin(); it != m_Entries.end();)
+        it = it->second.Round == m_Round ? std::next(it) : m_Entries.erase(it);
+    m_Round++;
+}
+
+void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, const Where& aWhere, Result& aOut,
+                 FoldCache* aCache)
 {
     aOut.Active = false;
     aOut.Matches.clear();
@@ -166,7 +223,8 @@ void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, const 
     const std::string q = Fold(Trim(aQuery));
     if (q.empty() && !aWhere.ActiveOnly) return;
     aOut.Active = true;
-    Walk(aRoot, q, aWhere, false, aOut);
+    Walk(aRoot, q, aWhere, false, aOut, aCache);
+    if (aCache && !q.empty()) aCache->Prune(); // every node in the tree was just looked at
 }
 
 void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, Result& aOut)

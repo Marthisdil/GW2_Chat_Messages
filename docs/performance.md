@@ -18,7 +18,14 @@ Every frame, `Ui::Render`:
 - draws the open windows. The tree draws only the rows in view (one out of view only reserves
   its measured height, `RowOutOfView`; an open folder's children are still walked, cheaply), with
   cached row labels and a cached search; the quick menu
-  uses a cached "active here" list and a cached search.
+  uses a cached "active here" list and a cached search. Both searches look in folded text kept
+  per node (`Search::FoldCache`): a node is folded again only when one of its texts changed
+  (checked by a plain compare), so a key typed in a search box, an edit to one line or the
+  twice-a-second refresh no longer folds the whole library (with 1,046 macros: 0.95 ms a search
+  before, 0.32 ms after).
+- Saves and backups: the tree is copied a slice a frame (`MacroTree::TreeCopier`, about 0.25 ms
+  a frame, three or four frames for 1,046 macros); the writer thread turns the copy into JSON
+  (6-8 ms on the render thread before, 2026-12-05).
 
 It never writes a file. The only file work left on the render thread is reading a link file that
 changed, and the actions you click (import, export, restore), which you'd wait for anyway.
@@ -74,7 +81,9 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
 - **What it measures, every frame while recording:** the game's frame (from one `AddonRender`
   to the next), the addon's time in it (`AddonRender`, the options page and the Quick Access
   menu), and the sections: languages, poll (sender, map, link files, hotkeys), library window,
-  quick menu, other windows, saves (saves, backups, map list check), options page. Also the
+  quick menu, other windows, saves (saves, backups, map list check), options page, and the test
+  checklist windows (`tests_ms`: timed but left out of the addon's time, `Perf::Counted`, since
+  they're open while testing and no player's game has them; 2026-12-05). Also the
   slowest pass through the hotkey hook (`Hotkeys.cpp`) each second (not Sender's hook: its
   passes are the send steps, mostly the game handling our keys). Not recording costs one `bool` check
   per scope.

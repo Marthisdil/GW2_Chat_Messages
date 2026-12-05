@@ -24,10 +24,15 @@ namespace Perf
         Windows,   // the other windows: tour, what's new, import, export, errors
         Saves,     // saves, backups and the map list check (Ui::Render's end)
         Options,   // the addon's page in Nexus > Options
+        Tests,     // the test checklist windows (In-game tests, Screenshots needed): timed, not counted
         Count
     };
     constexpr size_t kSections = static_cast<size_t>(Section::Count);
     const char* SectionKey(Section aSection); // the CSV column's name, e.g. "library_ms"
+    // Whether a section's time counts as the addon's (AddonMs). The test checklist windows don't:
+    // they're only in builds made on the owner's PC, and are open while testing to read the
+    // steps, so counting them would make a recording say more than a player's game pays.
+    bool Counted(Section aSection);
 
     constexpr double   kSlowAddonMs  = 2.0;  // an addon frame over this counts as slow (and is a spike)
     constexpr double   kSlowGameMs   = 50.0; // a game frame over this is a spike (under 20 fps)
@@ -38,7 +43,7 @@ namespace Perf
     struct Frame
     {
         double GameMs  = 0.0; // from the start of this frame's AddonRender to the next one's
-        double AddonMs = 0.0; // our callbacks' time in it
+        double AddonMs = 0.0; // our callbacks' time in it (without the sections that aren't Counted)
         double SectionMs[kSections] = {};
     };
 

@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **Smoother with a big library:** saving your macros, a backup and typing in a search box (the
+  library's or the quick menu's) no longer cause a short stutter when you have hundreds of
+  macros. Saving now copies the library a little at a time and writes the file in the
+  background, and a search only looks again at the macros you changed.
+
 ### Added
 - **Wait until I've finished typing in chat:** a new setting (settings, **General** tab, *Sending
   macros*; off by default). With it on, a macro you send with **Send now** or the quick menu while

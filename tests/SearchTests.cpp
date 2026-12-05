@@ -163,6 +163,60 @@ static void TestNoteSearch()
     CHECK(!Search::NodeMatches(*f, Search::Fold("kommandeur")));
 }
 
+// FoldCache: the same results as without it, and a node is folded again only when one of its
+// texts changed; deleted nodes are forgotten at the next search.
+static void TestFoldCache()
+{
+    Tree t;
+    Node* raids = t.AddFolder(nullptr, "Raids").Target;
+    Node* gors  = t.AddMacro(raids, "Gorseval").Target;
+    gors->Lines.push_back(Line{EChannel::Squad, "Break bar now", "", false, "", nullptr});
+    gors->Lines.push_back(Line{EChannel::Whisper, "hi", "D\xC3\xBCrer", false, "", nullptr}); // Dürer
+    gors->Note = "f\xC3\xBCr den Boss";                                                      // für
+    gors->Hotkey.Key  = 0x70; // F1
+    gors->Hotkey.Ctrl = true;
+    Node* cafe = t.AddFolder(nullptr, "Caf\xC3\xA9").Target;
+    Node* tea  = t.AddMacro(cafe, "Tea time").Target;
+    tea->Lines.push_back(Line{EChannel::Say, "Bar is open", "", false, "", nullptr});
+
+    Search::FoldCache cache;
+    for (const char* q : {"gors", "break", "durer", "fur", "ctrl+f1", "cafe", "bar", "zz", "time"})
+    {
+        Search::Result plain, cached;
+        Search::Run(t.Root(), q, Search::Where{}, plain);
+        Search::Run(t.Root(), q, Search::Where{}, cached, &cache);
+        CHECK(plain.Matches == cached.Matches);
+        CHECK(plain.Visible == cached.Visible);
+        CHECK(plain.Open == cached.Open);
+    }
+    CHECK(cache.Size() == 4);
+    CHECK(cache.Folds() == 4); // each node folded once over all those searches
+
+    Search::Result r;
+    tea->Lines[0].Message = "Kitchen closed"; // an edit: only that macro is folded again
+    Search::Run(t.Root(), "kitchen", Search::Where{}, r, &cache);
+    CHECK(cache.Folds() == 5);
+    CHECK(r.Matches.count(tea->Id) == 1);
+    Search::Run(t.Root(), "bar", Search::Where{}, r, &cache);
+    CHECK(r.Matches.count(tea->Id) == 0 && r.Matches.count(gors->Id) == 1);
+    CHECK(cache.Folds() == 5);
+
+    gors->Hotkey = Hotkey::Combo{}; // the hotkey removed: no longer found by it
+    Search::Run(t.Root(), "ctrl+f1", Search::Where{}, r, &cache);
+    CHECK(r.Matches.empty());
+    CHECK(cache.Folds() == 6);
+
+    const uint64_t teaId = tea->Id;
+    CHECK(t.Delete(*tea).Ok);
+    Search::Run(t.Root(), "cafe", Search::Where{}, r, &cache);
+    CHECK(cache.Size() == 3); // the deleted macro is forgotten
+    CHECK(r.Matches.count(cafe->Id) == 1 && r.Visible.count(teaId) == 0);
+
+    // A search without text doesn't look at the nodes, so it forgets nothing.
+    Search::Run(t.Root(), "", Search::Where{}, r, &cache);
+    CHECK(cache.Size() == 3);
+}
+
 void RunSearchTests()
 {
     TestFold();
@@ -170,4 +224,5 @@ void RunSearchTests()
     TestRun();
     TestActiveOnly();
     TestNoteSearch();
+    TestFoldCache();
 }

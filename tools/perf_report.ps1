@@ -37,6 +37,9 @@ $events  = @($rows | Where-Object { $_.kind -eq "event" })
 if ($seconds.Count -eq 0) { throw "The file has no 'second' rows yet (it records one per second)." }
 
 $sections = @("languages_ms", "poll_ms", "library_ms", "quickmenu_ms", "windows_ms", "saves_ms", "options_ms")
+# The test checklist windows: timed, but not part of the addon's time (Perf::Counted). Older
+# recordings have no such column (it reads as 0).
+$tests = 0.0
 
 # Frame-weighted averages over the 'second' rows.
 $frames = 0.0; $game = 0.0; $addon = 0.0; $slow = 0.0
@@ -54,6 +57,7 @@ foreach ($r in $seconds) {
     $addonP99Max = [math]::Max($addonP99Max, (Num $r.addon_p99_ms))
     $wndMax      = [math]::Max($wndMax, (Num $r.wndproc_max_us))
     foreach ($s in $sections) { $sec[$s] += $n * (Num $r.$s) }
+    $tests += $n * (Num $r.tests_ms)
     $parts = @()
     $parts += $(if ($r.gameplay -eq "1") { "in gameplay" } else { "not in gameplay" })
     if ($r.library_open -eq "1") { $parts += "library open" }
@@ -87,6 +91,9 @@ Write-Host ""
 Write-Host "Where the addon's time went (average ms a frame)"
 foreach ($s in ($sections | Sort-Object { -$sec[$_] })) {
     Write-Host ("  {0,-14} {1}" -f ($s -replace "_ms$", ""), (F ($sec[$s] / $frames) 3))
+}
+if ($tests -gt 0) {
+    Write-Host ("  Not counted above: the test checklist windows {0}" -f (F ($tests / $frames) 3))
 }
 Write-Host ""
 Write-Host "By what you were doing"

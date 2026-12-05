@@ -66,6 +66,7 @@ namespace
     int64_t               s_FrameTick  = 0; // its AddonRender's start
     bool                  s_HaveFrame  = false;
     int64_t               s_RenderTick = 0; // this AddonRender's start
+    double                s_Uncounted  = 0.0; // ms in this render callback that isn't the addon's (Perf::Counted)
     Perf::Context         s_Ctx;
     bool                  s_HaveCtx    = false;
     uint64_t              s_Frames = 0, s_Slow = 0, s_Marks = 0;
@@ -260,6 +261,7 @@ void PerfRec::FrameBegin()
         }
     }
     s_Frame      = Perf::Frame{};
+    s_Uncounted  = 0.0;
     s_FrameTick  = now;
     s_HaveFrame  = true;
     s_RenderTick = now;
@@ -281,7 +283,9 @@ void PerfRec::FrameBegin()
 void PerfRec::FrameEnd()
 {
     if (!s_On) return;
-    s_Frame.AddonMs += Ms(Now() - s_RenderTick);
+    // The render callback's time, less the parts that aren't the addon's (Perf::Counted).
+    s_Frame.AddonMs += std::max(0.0, Ms(Now() - s_RenderTick) - s_Uncounted);
+    s_Uncounted = 0.0;
 }
 
 PerfRec::Scope::Scope(Perf::Section aSection, bool aTopLevel) : m_Section(aSection), m_TopLevel(aTopLevel)
@@ -295,6 +299,11 @@ PerfRec::Scope::~Scope()
     const double ms = Ms(Now() - m_Start);
     const size_t i  = static_cast<size_t>(m_Section);
     if (i < Perf::kSections) s_Frame.SectionMs[i] += ms;
+    if (!Perf::Counted(m_Section))
+    {
+        if (!m_TopLevel) s_Uncounted += ms; // FrameEnd takes it out of the render callback's time
+        return;
+    }
     if (m_TopLevel) s_Frame.AddonMs += ms;
 }
 

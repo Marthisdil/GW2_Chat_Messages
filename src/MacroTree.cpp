@@ -1337,3 +1337,103 @@ bool MacroTree::FiltersOverlap(const Node& aA, const Node& aB)
     std::set_intersection(a.Maps.begin(), a.Maps.end(), b.Maps.begin(), b.Maps.end(), std::back_inserter(both));
     return !both.empty();
 }
+
+namespace
+{
+    // A node's own fields, without its children or parent (TreeCopier links those).
+    std::unique_ptr<MacroTree::Node> CopyFields(const MacroTree::Node& aSrc, MacroTree::Node* aParent)
+    {
+        auto n = std::make_unique<MacroTree::Node>();
+        n->Id          = aSrc.Id;
+        n->Type        = aSrc.Type;
+        n->Favourite   = aSrc.Favourite;
+        n->Colour      = aSrc.Colour;
+        n->Name        = aSrc.Name;
+        n->Parent      = aParent;
+        n->Expanded    = aSrc.Expanded;
+        n->GameModes   = aSrc.GameModes;
+        n->MapIds      = aSrc.MapIds;
+        n->Lines       = aSrc.Lines;
+        n->LinkFile    = aSrc.LinkFile;
+        n->Hotkey      = aSrc.Hotkey;
+        n->CooldownSec = aSrc.CooldownSec;
+        n->Note        = aSrc.Note;
+        n->Extra       = aSrc.Extra; // shared and never changed
+        n->Children.reserve(aSrc.Children.size());
+        return n;
+    }
+}
+
+void MacroTree::TreeCopier::Start(const Tree& aSource)
+{
+    Cancel();
+    m_Source = &aSource;
+    m_Copy   = std::make_shared<Tree>();
+    m_Copy->m_Root      = CopyFields(*aSource.m_Root, nullptr);
+    m_Copy->m_RootExtra = aSource.m_RootExtra;
+    m_Copy->m_FormatRead = aSource.m_FormatRead;
+    m_Copy->m_SavedBy   = aSource.m_SavedBy;
+    m_Copy->m_Trash.reserve(aSource.m_Trash.size());
+    m_Stack.push_back({aSource.m_Root.get(), m_Copy->m_Root.get(), 0});
+}
+
+bool MacroTree::TreeCopier::Step(size_t aNodes)
+{
+    if (!m_Source) return false;
+    if (m_Done) return true;
+    while (aNodes > 0)
+    {
+        if (!m_Stack.empty())
+        {
+            Frame& f = m_Stack.back();
+            if (f.Next >= f.Src->Children.size())
+            {
+                m_Stack.pop_back();
+                continue;
+            }
+            const Node& src = *f.Src->Children[f.Next++];
+            Node* parent = f.Dst;
+            parent->Children.push_back(CopyFields(src, parent));
+            Node* dst = parent->Children.back().get();
+            aNodes--;
+            if (!src.Children.empty()) m_Stack.push_back({&src, dst, 0}); // f is not used after this
+            continue;
+        }
+        if (m_TrashNext < m_Source->m_Trash.size())
+        {
+            const TrashItem& src = m_Source->m_Trash[m_TrashNext++];
+            TrashItem t;
+            t.Item      = CopyFields(*src.Item, nullptr);
+            t.FromIds   = src.FromIds;
+            t.FromNames = src.FromNames;
+            t.FromIndex = src.FromIndex;
+            t.DeletedAt = src.DeletedAt;
+            t.Extra     = src.Extra;
+            Node* dst = t.Item.get();
+            m_Copy->m_Trash.push_back(std::move(t));
+            aNodes--;
+            if (!src.Item->Children.empty()) m_Stack.push_back({src.Item.get(), dst, 0});
+            continue;
+        }
+        m_Done = true;
+        return true;
+    }
+    return false;
+}
+
+std::shared_ptr<MacroTree::Tree> MacroTree::TreeCopier::Take()
+{
+    if (!m_Source || !m_Done) return nullptr;
+    std::shared_ptr<Tree> out = std::move(m_Copy);
+    Cancel();
+    return out;
+}
+
+void MacroTree::TreeCopier::Cancel()
+{
+    m_Source = nullptr;
+    m_Copy.reset();
+    m_Stack.clear();
+    m_TrashNext = 0;
+    m_Done      = false;
+}

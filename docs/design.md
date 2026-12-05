@@ -1615,12 +1615,17 @@ Nothing the game's frame waits for touches the disk, except reading a link file 
   caught and counted (logged at unload), never fatal. Before `Init` and after `Shutdown` a job
   runs at once on the caller's thread.
 - **Jobs only use `Storage`/`Backups` and what they were given:** never the tree, ImGui or
-  another module's state. The render thread hands them a copy (`shared_ptr<const json>`).
-- **`macros.json`:** the JSON is built on the render thread (the tree is only touched there) and
-  written by the writer (key `macros`). Each save has a number; the render thread checks the
+  another module's state. The render thread hands them a copy (`shared_ptr<const json>`, or for
+  the library `shared_ptr<const Tree>`).
+- **`macros.json`:** the render thread copies the tree a slice a frame (`MacroTree::TreeCopier`,
+  about 0.25 ms of copying a frame; 2026-12-05, after X6: building the JSON there took 6 ms with
+  1,000 macros), and the writer turns the finished copy into JSON and writes it (key `macros`).
+  A change to the library while it's copying drops the copy, and the save is asked for again
+  once the change has settled. A backup takes the same copy. Each save has a number; the render thread checks the
   result once a frame (`Storage::LastMacrosSave`). A failed save shows the error once and is
   tried again 5 seconds later. A newer-version library is still never saved.
-  `Storage::SaveMacros` (unload, restore, import) waits for its write.
+  `Storage::SaveMacros` (unload, restore, import) copies the whole tree at once and waits for
+  its write.
 - **`settings.json`:** kept in memory. `LoadSettings` returns the copy (the file is read once);
   `SaveSetting` changes the copy and asks for one write (key `settings`), which copies it under
   a lock and writes it.

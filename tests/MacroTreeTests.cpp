@@ -636,6 +636,65 @@ static void TestNumberedName()
     CHECK(n.size() <= kMaxNameLength && n == std::string(umlauts, 0, 96) + " (2)");
 }
 
+// TreeCopier: a copy made a slice at a time is the same library (as JSON) as the source, with
+// the trash bin; Take before the end gives nothing; Cancel and Start again work.
+static void TestTreeCopier()
+{
+    Tree t;
+    Node* a = t.AddFolder(nullptr, "Raids").Target;
+    Node* b = t.AddFolder(a, "Wing 3").Target;
+    Node* m = t.AddMacro(b, "Gorseval").Target;
+    m->Lines.push_back(Line{EChannel::Squad, "Break bar", "", true, "", nullptr});
+    m->Note = "a note";
+    m->Hotkey.Key = 0x70;
+    m->Favourite = true;
+    b->Colour = "blue";
+    t.AddMacro(a, "Ready check");
+    t.AddMacro(nullptr, "Top macro");
+    Node* gone = t.AddFolder(nullptr, "Old").Target;
+    t.AddMacro(gone, "Old macro");
+    CHECK(t.MoveToTrash(*gone, "2026-12-05T10:00:00Z").Ok);
+    const json want = t.ToJson();
+
+    TreeCopier c;
+    CHECK(!c.Busy());
+    CHECK(!c.Step(10));          // nothing started
+    CHECK(c.Take() == nullptr);
+    c.Start(t);
+    CHECK(c.Busy());
+    CHECK(c.Take() == nullptr);  // not finished: still running
+    CHECK(c.Busy());
+    int steps = 0;
+    while (!c.Step(1) && steps < 100) steps++;
+    CHECK(steps >= 6);           // one node a step: 7 nodes (5 in the tree, 2 in the bin)
+    std::shared_ptr<Tree> copy = c.Take();
+    CHECK(copy != nullptr);
+    CHECK(!c.Busy());
+    CHECK(copy && copy->ToJson() == want);
+    if (copy)
+    {
+        const Node* cm = copy->Find(m->Id);
+        CHECK(cm && cm != m && cm->Parent && cm->Parent->Id == b->Id); // its own nodes, linked up
+        CHECK(copy->Trash().size() == 1 && copy->Trash()[0].Item->Parent == nullptr);
+    }
+
+    c.Start(t);
+    CHECK(c.Step(2) == false);
+    c.Cancel();
+    CHECK(!c.Busy());
+    CHECK(c.Take() == nullptr);
+    c.Start(t);
+    CHECK(c.Step(1000));         // all at once
+    copy = c.Take();
+    CHECK(copy && copy->ToJson() == want);
+
+    Tree empty;
+    c.Start(empty);
+    CHECK(c.Step(1));
+    copy = c.Take();
+    CHECK(copy && copy->ToJson() == empty.ToJson());
+}
+
 // Right-click > Duplicate: the copy goes right after the original, numbered, with no hotkey,
 // favourite or link file.
 static void TestDuplicate()
@@ -821,4 +880,5 @@ void RunMacroTreeTests()
     TestDuplicate();
     TestNotes();
     TestFolderColours();
+    TestTreeCopier();
 }

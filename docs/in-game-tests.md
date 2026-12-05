@@ -57,7 +57,7 @@ current build.
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). |
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). |
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7, X8 (re-test), X9 passed (`53ef2ff`), X10 earlier: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open); re-run it with the tree fix. X11 and X12 new (2026-12-05). |
+| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7, X8 (re-test), X9 passed (`53ef2ff`), X10 earlier: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows); re-run it with the fixes. X11 and X12 new; X13 and X14 new (2026-12-05). |
 | 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
 | 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
@@ -159,7 +159,7 @@ first Beta version, re-check X1 on a local build. Turn **Advanced options** on (
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
-**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; re-run with the tree fix, which skips the rows scrolled out of view)* The recording to keep, for how much the addon costs while it's
+**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; failed again with `864a8bf`, 2026-12-05: the library open was down to 0.37 ms, but the save took 5.9 ms in one frame, a search about 2 ms a key and twice a second, and the open In-game tests window was counted as the addon's; re-run with the fixes: the save copies a slice a frame, searches keep their folded text, and the test windows are timed apart)* The recording to keep, for how much the addon costs while it's
 used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
 which says nothing about the library or the quick menu). Use the sample library: pick **10
 minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
@@ -178,7 +178,8 @@ Then run `powershell -NoProfile -ExecutionPolicy Bypass -File tools\perf_report.
 the addon's average stays under 1% of the frame; no frame over 2 ms in the addon whose sections
 add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
 maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
-`in gameplay`.
+`in gameplay`. You can keep **In-game tests** open to read the steps: its time is shown on a
+line of its own (`Not counted above: the test checklist windows`) and isn't part of the addon's.
 
 **X11. Copy buttons for commands.** *(new, 2026-12-05)* In **In-game tests**, open session X: under
 X6's text a **Copy** button stands before its `powershell ... perf_report.ps1 ...` command.
@@ -196,6 +197,21 @@ near the bottom: its preview shows. Select one, drag a macro from the top into a
 sideways scrollbar doesn't come and go as you scroll up and down. Collapse a folder above the
 view: the rows below move up straight away. Change the text size: the rows are drawn at the new
 size. With a search typed: the matches show as before.
+
+**X13. Saving a big library.** *(new, 2026-12-05)* With the sample library (X7): change a line's
+text in a sample macro and wait 5 seconds. In Nexus' addon list, unload GW2 Chat Messages and
+load it again (or restart the game): the change is there. Change another line and unload the
+addon straight away, within a second: after loading it again, that change is there too. In
+Settings > **Backups**, click **Back up now**: a new backup shows in the **Restore** tab, and its
+macro count matches the library. No error window comes up.
+
+**X14. Searching while you change things.** *(new, 2026-12-05)* With the sample library (X7):
+type `party` in the library's search box. Select a matching macro and change its line so it no
+longer says party: it leaves the results at once (it stays selected, or the selection clears).
+Type party back in: it's found again. Rename a folder to `Zebra stripes`, search `zebra`: it's
+found. Open the quick menu, search `zebra`: the macros in it that are active here are listed.
+Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
+in that language (German: `Strg`): the hotkey macros are found.
 
 ### L. Final checks
 
@@ -1469,7 +1485,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 E1
-X6 (paste the perf_report.ps1 output):  X11  X12
+X6 (paste the perf_report.ps1 output):  X11  X12  X13  X14
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5

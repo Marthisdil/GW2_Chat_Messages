@@ -8,6 +8,7 @@
 #include <mutex>
 #include <sstream>
 #include <system_error>
+#include <utility>
 
 #include <windows.h>
 #include <shellapi.h>
@@ -363,22 +364,22 @@ namespace
     }
 }
 
-uint64_t Storage::SaveMacrosLater(const MacroTree::Tree& aTree)
+uint64_t Storage::SaveMacrosLater(std::shared_ptr<const MacroTree::Tree> aCopy)
 {
+    if (!aCopy) return 0;
     // A newer version's file is never written over: this build would lose what it doesn't
     // understand of a breaking change (docs/design.md, "Saved files").
-    if (aTree.FromNewerVersion())
+    if (aCopy->FromNewerVersion())
     {
-        LogF(LOGL_WARNING, "macros.json is from a newer version of the addon (format %d); it isn't saved.", aTree.FormatRead());
+        LogF(LOGL_WARNING, "macros.json is from a newer version of the addon (format %d); it isn't saved.", aCopy->FormatRead());
         return 0;
     }
-    // The tree is only safe to read here (the render thread): the job gets its own copy.
-    const auto json = std::make_shared<const nlohmann::json>(aTree.ToJson());
-    const int formatRead = aTree.FormatRead();
+    // aCopy is the job's own (nothing else changes it), so it becomes JSON on the writer thread.
+    const int formatRead = aCopy->FormatRead();
     const uint64_t seq = ++s_MacrosSeq;
-    s_Writer.Post([json, formatRead, seq] {
+    s_Writer.Post([copy = std::move(aCopy), formatRead, seq] {
         bool ok = false;
-        try { ok = WriteLibrary(*json, formatRead); }
+        try { ok = WriteLibrary(copy->ToJson(), formatRead); }
         catch (const std::exception& e) { LogF(LOGL_WARNING, "Could not write macros.json: %s", e.what()); }
         std::lock_guard<std::mutex> lock(s_ResultMutex);
         s_LastMacros = {seq, ok};
@@ -474,7 +475,11 @@ Storage::FolderCheck Storage::LastFolderCheck()
 
 bool Storage::SaveMacros(const MacroTree::Tree& aTree)
 {
-    const uint64_t seq = SaveMacrosLater(aTree);
+    // At unload nothing is drawn any more, so the whole copy is made at once.
+    MacroTree::TreeCopier copier;
+    copier.Start(aTree);
+    copier.Step(SIZE_MAX);
+    const uint64_t seq = SaveMacrosLater(copier.Take());
     if (seq == 0) return false;
     Flush();
     const SaveResult r = LastMacrosSave();

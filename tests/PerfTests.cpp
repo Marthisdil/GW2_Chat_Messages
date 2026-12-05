@@ -110,8 +110,9 @@ static void TestRows()
     CHECK(header.find("limit 10 min") != std::string::npos);
     const std::string columns = LastLine(header);
     const size_t cells = Cells(columns);
-    CHECK(cells == 26);
+    CHECK(cells == 27);
     CHECK(columns.find("library_ms") != std::string::npos);
+    CHECK(columns.find(",options_ms,tests_ms,wndproc_max_us,") != std::string::npos);
 
     Perf::Context c;
     c.Gameplay = true;
@@ -148,8 +149,20 @@ static void TestDue()
     CHECK(Perf::Due(1e9, 0.0, 0) == Perf::EStop::None); // no time limit
 }
 
+// The test checklist windows are timed, but their time isn't the addon's; every other part is.
+static void TestCounted()
+{
+    for (size_t i = 0; i < Perf::kSections; i++)
+    {
+        const auto s = static_cast<Perf::Section>(i);
+        CHECK(Perf::Counted(s) == (s != Perf::Section::Tests));
+    }
+    CHECK(std::string(Perf::SectionKey(Perf::Section::Tests)) == "tests_ms");
+}
+
 void RunPerfTests()
 {
+    TestCounted();
     TestPercentile();
     TestSecond();
     TestSpike();
