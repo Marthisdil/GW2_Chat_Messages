@@ -15,7 +15,9 @@ Every frame, `Ui::Render`:
 - checks results from the background: the last `macros.json` save, backups, the Restore tab's
   reads;
 - checks a couple of link files (a round each second; a file is only read when it changed);
-- draws the open windows. The tree uses cached row labels and a cached search; the quick menu
+- draws the open windows. The tree draws only the rows in view (one out of view only reserves
+  its measured height, `RowOutOfView`; an open folder's children are still walked, cheaply), with
+  cached row labels and a cached search; the quick menu
   uses a cached "active here" list and a cached search.
 
 It never writes a file. The only file work left on the render thread is reading a link file that
