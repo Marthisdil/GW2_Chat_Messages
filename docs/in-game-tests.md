@@ -36,9 +36,38 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
   In-game tests window shows it with a yellow **Re-test** tag, and its old Pass shows as changed.
   Its Done table row goes, and its Progress row says what to re-test. When it passes again, the
   label goes with it back into Done.
+- **Before a Beta (owner, 2026-12-05):** every session has a **Beta** cell in the Progress
+  table: **Before** (it must pass before the first public Beta), **Can wait** (it can be tested
+  while the Beta is out), or **Done**. A session that must pass first also says
+  `(before Beta)` at the end of its heading, which the In-game tests window shows. A new
+  session or check gets its label when it's added, by the rule in
+  [What the first Beta needs](#what-the-first-beta-needs).
 - **The In-game tests window** (local builds) hides a check as soon as it's marked **Pass**: it
   moves to Done here with the next update, from the pasted report. **Show passed checks** brings
   them back, to clear a Pass made by mistake.
+
+## What the first Beta needs
+
+Not everything here has to pass before the first public Beta: a Beta is for players who expect
+some rough edges and report them. What must pass first is what could hurt a player who just
+uses the addon:
+
+- **all of priority 1** (game input and sending): E only if you can tag up as a commander, and
+  in X only X6, X12, X13 and X14, the frame rate with a big library (the recorder and the test
+  windows themselves are never in a published build);
+- **all of priority 2** (your macros' safety, the first run, the editor, the quick menu and the
+  search boxes);
+- from priority 3, the sessions that every player meets or that could send the wrong text or
+  damage the library: **Y** (the Settings window), **N** (the error window: Beta players report
+  problems with it), **I** (placeholders: their text goes out in chat) and **J** (import and
+  export: they read other people's files and add to the library).
+
+The rest (**Can wait** in the Progress table) can be tested while the Beta is out: Z, H, U, K, S,
+X11, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only about
+looks. A failed check that comes up during the Beta is fixed in the next Beta like any other.
+
+Also before the Beta, outside this list: the security audit (`docs/security-audit.md`: the first
+release and a channel change need it) and the release steps in `CLAUDE.md`.
 
 ## Progress
 
@@ -49,37 +78,37 @@ bottom. If a later change means a done check must be run again, it moves back he
 session. Everything after A2 is new since the PR #15 build that was tested: run it all with the
 current build.
 
-| # | Session | Priority | Needs | State |
-|---|---|---|---|---|
-| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). |
-| 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). |
-| 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). |
-| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). |
-| 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). |
-| 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7, X8 (re-test), X9 passed (`53ef2ff`), X10 earlier: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows); re-run it with the fixes. X11 and X12 new; X13 and X14 new (2026-12-05). |
-| 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
-| 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
-| 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
-| 11 | G. Quick menu | 2 | A3, F1. | Not run yet |
-| 12 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet |
-| 13 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet |
-| 14 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet |
-| 15 | O. Trash bin | 2 | Nothing. | Not run yet |
-| 16 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Not run yet |
-| 17 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet |
-| 18 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet |
-| 19 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet |
-| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet |
-| 21 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet |
-| 22 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet |
-| 23 | K. Text file links | 3 | A3, Advanced options on. | Not run yet |
-| 24 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet |
-| 25 | M. Text size | 4 | Nothing. | Not run yet |
-| 26 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet |
-| 27 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet |
-| 28 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet |
-| - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) |
+| # | Session | Priority | Needs | State | Beta |
+|---|---|---|---|---|---|
+| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). | Done |
+| 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). | Done |
+| 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
+| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
+| 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
+| 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet | Before (if you can tag up) |
+| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7, X8 (re-test), X9 passed (`53ef2ff`), X10 earlier: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows); re-run it with the fixes. X11 and X12 new; X13 and X14 new (2026-12-05). | Before: X6, X12, X13, X14. X11 can wait |
+| 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet | Before |
+| 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet | Before |
+| 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet | Before |
+| 11 | G. Quick menu | 2 | A3, F1. | Not run yet | Before |
+| 12 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet | Before |
+| 13 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet | Before |
+| 14 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet | Before |
+| 15 | O. Trash bin | 2 | Nothing. | Not run yet | Before |
+| 16 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Not run yet | Before |
+| 17 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
+| 18 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 19 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet | Before |
+| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet | Before |
+| 21 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 22 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet | Before |
+| 23 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
+| 24 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
+| 25 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
+| 26 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet | Can wait |
+| 27 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet | Can wait |
+| 28 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet | Can wait |
+| - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
 
@@ -146,12 +175,12 @@ Every F check passed (F2 to F9 with `bd31bfc`; F1, with Ctrl+Shift+F1, and F10 t
 
 Every AB check passed (`dd81092`): their text is in [Done](#done-passed-checks).
 
-### E. Commander (skip if you can't tag up)
+### E. Commander (before Beta; skip if you can't tag up)
 
 **E1.** Add a Squad line with **Broadcast** ticked. As commander it goes out as a squad broadcast;
 when you're not commander, the same macro is sent as normal squad chat.
 
-### X. Frame recorder and test checklists
+### X. Frame recorder and test checklists (before Beta: X6, X12, X13, X14)
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
@@ -213,7 +242,7 @@ found. Open the quick menu, search `zebra`: the macros in it that are active her
 Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
 in that language (German: `Strg`): the hotkey macros are found.
 
-### L. Final checks
+### L. Final checks (before Beta)
 
 **L1. Game input after everything.** Movement keys, skills, Tab targeting, Shift/Ctrl/Alt combos,
 the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
@@ -234,7 +263,7 @@ both there. The unload still finishes at once.
 
 Losing or damaging macros, and the screens every player meets: the first run, the editor, the quick menu and the search boxes (whose typing must never reach the game).
 
-### W. First-run welcome, tour and What's new
+### W. First-run welcome, tour and What's new (before Beta)
 
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run W1 to W4 with **Advanced options** off (the default on a new install), then W5.
@@ -315,7 +344,7 @@ the game and load a character:
 **W5. Advanced options on.** Tick **Advanced options** and take the tour again: the same 8
 steps; none points at the Advanced section; step 8 names the box.
 
-### V. The macro editor layout
+### V. The macro editor layout (before Beta)
 
 The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V9 with
 **Advanced options** off, then V5 with it on.
@@ -419,7 +448,7 @@ options** off:
 - untick the box: the section is gone with no gap; a macro with a cooldown shows the grey "kept,
   ignored" line under the header instead.
 
-### G. Quick menu
+### G. Quick menu (before Beta)
 
 **G1. Right-click menu.** Right-click the chat bubble icon: the library shows as nested menus (empty
 folders hidden). Hovering a macro shows its lines; clicking it sends it and closes the menu.
@@ -455,7 +484,7 @@ was listed: it drops out. Type in the menu's search box: both lists are hidden w
 **G3. Action camera (question).** Turn on action camera (mouse hidden), press the quick menu key.
 Where does it appear, and can you use it? We may need a "centre of the screen" option.
 
-### P. Search box
+### P. Search box (before Beta)
 
 Use the `Test` folder from A3 (with `Say` on Ctrl+F1 from F1, and the `Accents` macro).
 
@@ -532,7 +561,7 @@ letter at once, without a stutter in the game. With a search showing, rename a m
 its row shows the new name within half a second, highlighted where it matches. Switch the
 language (session Q) with a search showing: the rows' hotkey labels change language too.
 
-### T. Saved files: older and newer versions
+### T. Saved files: older and newer versions (before Beta)
 
 Run each check with **Advanced options** off, then once more with it on (T3's Raw text and link
 file points only apply with it on). Close the game before each edit of `macros.json`, keep a copy
@@ -591,7 +620,7 @@ couldn't be saved, once (not again every few seconds). Untick Read-only while th
 within about 5 seconds the library saves (the file has the new name), with no new error. Restart
 the game: the rename is kept.
 
-### R. Backups and restore
+### R. Backups and restore (before Beta)
 
 Open the addon's page in **Nexus > Options**. Keep a UTC clock at hand (search "UTC time" on the
 web) to compare the times.
@@ -642,7 +671,7 @@ up as ..." appears. Click it twice quickly: the second click makes another backu
 the first ("Backed up as ..." again), or, in the same second, the "couldn't be written" error. Rename a macro and unload the addon at once: the next load shows no
 backup error in the Nexus log.
 
-### O. Trash bin
+### O. Trash bin (before Beta)
 
 Turn on (if you turned it off) Nexus > Options > Addons > Chat Messages > Library > **Use a trash bin for
 deleted folders and macros**, and read its description. Make a scratch folder `Bin test` with a
@@ -677,7 +706,7 @@ the bin stay, and the bin still shows until emptied. Tick it again. Delete `Bin 
 
 Features many players use, and the Advanced options box with it off (the default).
 
-### Y. The Settings window
+### Y. The Settings window (before Beta)
 
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
@@ -894,7 +923,7 @@ shows WvW ticked; tick PvE too and rename: the tag says `[PvE, WvW, 1 map]`. Giv
 it as a copy (**Keep both**): the copy has the same tag. Restart the game: the folder filters are
 still there. Move `Say` back out of `Roam` and delete the test folders.
 
-### I. Placeholders
+### I. Placeholders (before Beta)
 
 Use `Fill` from A3 and change its line for each check.
 
@@ -936,7 +965,7 @@ the number after `"format":` to `"x"` (with the quotes) and save. Start the game
 10 seconds: in Lion's Arch, `/s Hello from {map}` sends `Löwenstein`, and the map search finds
 `löwen`. Switch back to English: after a few seconds the names are English again.
 
-### J. Import and export
+### J. Import and export (before Beta)
 
 **J1. Export.** Right-click `Say` > Export > **Save as a .json file**, twice: `exports\Say.json`
 and `exports\Say (2).json` appear and the status names the file, with an **Open exports folder**
@@ -1148,7 +1177,7 @@ minute or two: the Nexus log (Advanced options on: **Nexus > Log**, filter "Chat
 shows a new time. In `maps.json`, `"build"` and `"listed_build"` are the new build. A day later
 the time changes once more. On a first start with no `maps.json`, the list is fetched only once.
 
-### N. The error window
+### N. The error window (before Beta)
 
 These look at the error window itself. The other sessions have already opened it many times:
 note anything odd you saw there too.
