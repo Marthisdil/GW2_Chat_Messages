@@ -57,7 +57,7 @@ current build.
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). |
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). |
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet |
-| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X8 passed (`757aa8a`), X10 passed (`bd31bfc`), both in Done. The rest not run yet |
+| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`). | X10 passed (`bd31bfc`, in Done). X8 (re-test, 2026-12-05: text wrapping and header fit). The rest not run yet |
 | 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet |
 | 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet |
 | 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet |
@@ -227,6 +227,37 @@ group by group with what to set up first, each with its number, file name and wh
 the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
 pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
 Turn Advanced options off: both windows close and the buttons are gone.
+
+**X8. The In-game tests window.** *(re-test, 2026-12-05: the text now wraps at the window edge and the session header is cut with ... to fit)* With Advanced options off, the options
+page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
+or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
+- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
+  with its letter, title, priority and "n of m marked", and inside it what the session needs;
+- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
+  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
+  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
+  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
+- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
+  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
+  says it passed before); without the label no tag shows;
+- **Copy report** and paste it into a text file: the report template, the Build line with this
+  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
+- close it, unload and load the addon, open it again: the marks and the note are still there
+  (`checklist.json` in the addon folder);
+- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
+  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
+  another check and open it again: it has that mark too, with a newer time; then unload, put a
+  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
+  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
+  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
+  `{` out again afterwards);
+- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
+  check says its text changed and shows " changed" in the report; the others keep their marks.
+- *(new, 2026-12-05)* make the window narrow (drag its edge in) and then wide: the text of a
+  session's intro and of each check fills the line and wraps only at the window's edge (no short
+  lines, no line starting with a comma); list items (`- `) start on their own line, with their
+  continuation joined to them; a session header that doesn't fit ends with `...` and shows its
+  full text in a tooltip; open **Screenshots needed**: the same for its text and headers.
 
 ### L. Final checks
 
@@ -1500,7 +1531,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 E1
-X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9
+X1  X2  X7  X3  X4  X5 (addon average and maximum)  X6 (paste the perf_report.ps1 output):  X9  X8
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
@@ -1580,7 +1611,6 @@ Progress table.
 | AB8 | Passed | `dd81092` | The box: shown with the library closed, movable, grows with the text size. |
 | U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
 | V9 | Passed | `757aa8a` | A new macro starts with one empty Current line, its message box focused. |
-| X8 | Passed | `757aa8a` | The In-game tests window: marks, notes, report file, passed checks hidden, Re-test tag. |
 | X10 | Passed | `bd31bfc` | The report's first line: Nexus version (matches Nexus), system and languages filled in. |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
@@ -1903,32 +1933,6 @@ back to 3.
 still shows. Drag it to another place; the next time a macro waits it appears there (also after
 reloading the addon). With a large text size (Settings > **Look and language**) the box grows
 with its text and nothing is cut off. Do AB3 once more with **Advanced options** on: the same.
-
-**X8. The In-game tests window.** *(new, 2026-12-02)* With Advanced options off, the options
-page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
-or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
-- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
-  with its letter, title, priority and "n of m marked", and inside it what the session needs;
-- mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
-  them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
-  whose checks all passed is left out; tick **Show passed checks**: they're back, with their
-  Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
-- *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
-  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
-  says it passed before); without the label no tag shows;
-- **Copy report** and paste it into a text file: the report template, the Build line with this
-  build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
-- close it, unload and load the addon, open it again: the marks and the note are still there
-  (`checklist.json` in the addon folder);
-- *(new, 2026-12-02)* a second after a mark, `checklist_report.txt` in the addon folder has a
-  "written ... UTC" line, the same text as **Copy report** and the pictures ticked as taken; mark
-  another check and open it again: it has that mark too, with a newer time; then unload, put a
-  `{` at the start of `checklist.json`, load and open the window: it says the file wasn't read
-  and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
-  it only has the marks made since the game started, and `checklist.json` is unchanged (take the
-  `{` out again afterwards);
-- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
-  check says its text changed and shows " changed" in the report; the others keep their marks.
 
 **V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
 - **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty

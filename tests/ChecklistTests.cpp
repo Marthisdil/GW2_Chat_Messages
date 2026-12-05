@@ -81,7 +81,7 @@ namespace
         if (a.Checks.size() == 2)
         {
             CHECK(a.Checks[0].Id == "A1" && a.Checks[0].Title == "Loading");
-            CHECK(a.Checks[0].Text == "Start the game.\nIn the log: Loaded.");
+            CHECK(a.Checks[0].Text == "Start the game. In the log: Loaded.");
             CHECK(a.Checks[1].Id == "A1b" && a.Checks[1].Title == "Examples");
             CHECK(a.Checks[1].Text == "(new, 2026-12-02) The examples\n- are there;");
             CHECK(a.Checks[0].Hash.size() == 16 && a.Checks[0].Hash != a.Checks[1].Hash);
@@ -252,6 +252,33 @@ namespace
         CHECK(HashOf("a") != HashOf("b") && HashOf("").size() == 16);
     }
 
+    // The window wraps text at its own edge, so a paragraph's source lines are joined.
+    void TestReflow()
+    {
+        CHECK(Reflow("one\ntwo\n  three") == "one two three");
+        CHECK(Reflow("one\ntwo\n\nnext\nlines") == "one two\n\nnext lines");
+        CHECK(Reflow("- first item\n  goes on\n- second\n  also\n  more") == "- first item goes on\n- second also more");
+        CHECK(Reflow("intro\n- item\n  cont\n\nafter") == "intro\n- item cont\n\nafter");
+        CHECK(Reflow("1. one\n   cont\n2. two") == "1. one cont\n2. two");
+        CHECK(Reflow("text\nNeeds: A3\nmore") == "text\nNeeds: A3\nmore");
+        CHECK(Reflow("text\n```\na\nb\n```\nafter") == "text\n```\na\nb\n```\nafter");
+        CHECK(Reflow("") == "");
+        CHECK(Reflow("a\r\nb") == "a b");
+
+        // Through the parser: a check's text and a session's intro are joined.
+        const std::string md =
+            "## Priority 1\n\n### A. Loading\n\nIntro line\ncontinues here.\n\n"
+            "**A1. Load.** First line\nsecond line.\n- item\n  more\n\nNew paragraph.\n\n"
+            "## Report template\n\n```\nA1\n```\n";
+        const Tests t = ParseTests(md);
+        CHECK(t.Sessions.size() == 1);
+        if (t.Sessions.size() != 1) return;
+        CHECK(t.Sessions[0].Intro == "Intro line continues here.");
+        CHECK(t.Sessions[0].Checks.size() == 1);
+        if (t.Sessions[0].Checks.size() != 1) return;
+        CHECK(t.Sessions[0].Checks[0].Text == "First line second line.\n- item more\n\nNew paragraph.");
+    }
+
     // The real lists: everything to do parses, ids are unique and match their session, and the
     // report template names exactly the checks still to do.
     void TestRealFiles()
@@ -313,5 +340,6 @@ void RunChecklistTests()
     TestParseShots();
     TestResultsJson();
     TestNotesAndPlain();
+    TestReflow();
     TestRealFiles();
 }

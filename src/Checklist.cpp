@@ -228,6 +228,37 @@ namespace Checklist
         return out;
     }
 
+    std::string Reflow(const std::string& aText)
+    {
+        std::string out;
+        bool inFence  = false;
+        bool joinable = false; // the last line is text or a list item: a text line continues it
+        bool first    = true;
+        for (const std::string& raw : Lines(aText))
+        {
+            const std::string t = Trim(raw);
+            const bool fence = StartsWith(t, "```");
+            if (fence) inFence = !inFence;
+            size_t digits = 0;
+            while (digits < t.size() && IsDigit(t[digits])) digits++;
+            const bool item = StartsWith(t, "- ") || StartsWith(t, "* ") ||
+                              (digits > 0 && digits <= 3 && t.compare(digits, 2, ". ") == 0);
+            const bool text = !fence && !inFence && !t.empty() && !item && !StartsWith(t, "|") && !StartsWith(t, "#") &&
+                              !StartsWith(t, "Needs:");
+            if (text && joinable)
+            {
+                out += ' ';
+                out += t;
+                continue;
+            }
+            if (!first) out += '\n';
+            first = false;
+            out += text ? t : raw;
+            joinable = text || item;
+        }
+        return out;
+    }
+
     std::string CleanNote(const std::string& aNote)
     {
         std::string out;
@@ -258,13 +289,13 @@ namespace Checklist
             if (check)
             {
                 const std::string raw = Join(body);
-                check->Text = Plain(raw);
+                check->Text = Reflow(Plain(raw));
                 check->Hash = HashOf(check->Id + "\n" + check->Title + "\n" + raw);
                 // "**A1. Loading.** *(re-test, 2026-12-03: why)* ...": moved back from Done.
                 const size_t first = raw.find_first_not_of(" \t");
                 check->Retest = first != std::string::npos && raw.compare(first, 9, "*(re-test") == 0;
             }
-            else if (session) session->Intro = Plain(Join(body));
+            else if (session) session->Intro = Reflow(Plain(Join(body)));
             body.clear();
         };
 
@@ -363,7 +394,7 @@ namespace Checklist
         {
             if (StartsWith(line, "## "))
             {
-                if (group) group->Setup = Plain(Join(setup));
+                if (group) group->Setup = Reflow(Plain(Join(setup)));
                 group = nullptr;
                 setup.clear();
                 if (StartsWith(line, "## The list")) part = EPart::List;
@@ -375,7 +406,7 @@ namespace Checklist
             {
                 if (StartsWith(line, "### "))
                 {
-                    if (group) group->Setup = Plain(Join(setup));
+                    if (group) group->Setup = Reflow(Plain(Join(setup)));
                     setup.clear();
                     groups.push_back({});
                     group = &groups.back();
@@ -404,7 +435,7 @@ namespace Checklist
                 if (c.size() >= 2 && !c[0].empty() && c[0][0] == '`') retakes[Unquote(c[0])] = Plain(c[1]);
             }
         }
-        if (group) group->Setup = Plain(Join(setup));
+        if (group) group->Setup = Reflow(Plain(Join(setup)));
 
         // Keep what's still to take, with its retake note.
         std::vector<ShotGroup> out;
