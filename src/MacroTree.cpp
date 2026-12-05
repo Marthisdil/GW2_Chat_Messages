@@ -1368,7 +1368,7 @@ void MacroTree::TreeCopier::Start(const Tree& aSource)
 {
     Cancel();
     m_Source = &aSource;
-    m_Copy   = std::make_unique<Tree>();
+    m_Copy   = std::make_shared<Tree>();
     m_Copy->m_Root      = CopyFields(*aSource.m_Root, nullptr);
     m_Copy->m_RootExtra = aSource.m_RootExtra;
     m_Copy->m_FormatRead = aSource.m_FormatRead;
@@ -1421,10 +1421,10 @@ bool MacroTree::TreeCopier::Step(size_t aNodes)
     return false;
 }
 
-std::unique_ptr<MacroTree::Tree> MacroTree::TreeCopier::Take()
+std::shared_ptr<MacroTree::Tree> MacroTree::TreeCopier::Take()
 {
     if (!m_Source || !m_Done) return nullptr;
-    std::unique_ptr<Tree> out = std::move(m_Copy);
+    std::shared_ptr<Tree> out = std::move(m_Copy);
     Cancel();
     return out;
 }

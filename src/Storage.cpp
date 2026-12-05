@@ -8,6 +8,7 @@
 #include <mutex>
 #include <sstream>
 #include <system_error>
+#include <utility>
 
 #include <windows.h>
 #include <shellapi.h>
@@ -478,7 +479,7 @@ bool Storage::SaveMacros(const MacroTree::Tree& aTree)
     MacroTree::TreeCopier copier;
     copier.Start(aTree);
     copier.Step(SIZE_MAX);
-    const uint64_t seq = SaveMacrosLater(std::shared_ptr<const MacroTree::Tree>(copier.Take()));
+    const uint64_t seq = SaveMacrosLater(copier.Take());
     if (seq == 0) return false;
     Flush();
     const SaveResult r = LastMacrosSave();

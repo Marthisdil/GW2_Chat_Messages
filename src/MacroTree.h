@@ -334,8 +334,9 @@ namespace MacroTree
         // Copies up to aNodes more nodes (the tree's, then the trash bin's). True when the copy
         // is complete: Take it. False while there's more to do, or when nothing was started.
         bool Step(size_t aNodes);
-        // The finished copy (once Step returned true); nullptr otherwise. Ends the copy.
-        std::unique_ptr<Tree> Take();
+        // The finished copy (once Step returned true); nullptr otherwise. Ends the copy. Shared:
+        // it's handed to the writer thread's jobs (a save and a backup may share one).
+        std::shared_ptr<Tree> Take();
         void Cancel();
 
     private:
@@ -346,7 +347,7 @@ namespace MacroTree
             size_t      Next = 0; // the next child of Src to copy
         };
         const Tree*           m_Source = nullptr;
-        std::unique_ptr<Tree> m_Copy;
+        std::shared_ptr<Tree> m_Copy;
         std::vector<Frame>    m_Stack;
         size_t                m_TrashNext = 0;
         bool                  m_Done = false;

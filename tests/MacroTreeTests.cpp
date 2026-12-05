@@ -667,7 +667,7 @@ static void TestTreeCopier()
     int steps = 0;
     while (!c.Step(1) && steps < 100) steps++;
     CHECK(steps >= 6);           // one node a step: 7 nodes (5 in the tree, 2 in the bin)
-    std::unique_ptr<Tree> copy = c.Take();
+    std::shared_ptr<Tree> copy = c.Take();
     CHECK(copy != nullptr);
     CHECK(!c.Busy());
     CHECK(copy && copy->ToJson() == want);

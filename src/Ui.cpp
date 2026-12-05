@@ -374,7 +374,7 @@ namespace
         do done = s_Copier.Step(kCopyNodesPerCheck);
         while (!done && std::chrono::steady_clock::now() < until);
         if (!done) return;
-        const std::shared_ptr<const Tree> copy(s_Copier.Take());
+        const std::shared_ptr<const Tree> copy = s_Copier.Take();
         if (s_CopyForSave)
         {
             s_CopyForSave = false;
@@ -6393,8 +6393,9 @@ namespace
             s_PerfStartAt = now + kPerfSettleSec;
             return;
         }
-        // Saved (or a save that failed is retrying: wait for it), then a moment to settle.
-        if (now >= s_PerfStartAt && !s_Dirty && s_SaveSeq == 0) StartPerfRecording();
+        // Saved (its copy handed to the writer, and a save that failed is retrying: wait for it),
+        // then a moment to settle.
+        if (now >= s_PerfStartAt && !s_Dirty && !s_CopyForSave && s_SaveSeq == 0) StartPerfRecording();
 #endif
     }
 
