@@ -5295,7 +5295,9 @@ namespace
         const ImGuiStyle& st = ImGui::GetStyle();
         const float footer = ImGui::GetFrameHeightWithSpacing() * 2.0f + st.ItemSpacing.y +
                              (s_ExportDone.empty() ? 0.0f : ImGui::GetTextLineHeightWithSpacing() * 2.0f);
-        ImGui::BeginChild("##exportpick", ImVec2(0.0f, -footer), true, ImGuiWindowFlags_HorizontalScrollbar);
+        // Never less than a few rows, as the import preview (J12): the window scrolls instead.
+        const float listH = std::max(ImGui::GetContentRegionAvail().y - footer, ImGui::GetFrameHeightWithSpacing() * 8.0f);
+        ImGui::BeginChild("##exportpick", ImVec2(0.0f, listH), true, ImGuiWindowFlags_HorizontalScrollbar);
         if (s_Tree.Root().Children.empty()) ImGui::TextDisabled("%s", T("There's nothing to export yet."));
         DrawExportItems(s_Tree.Root());
         ImGui::EndChild();
@@ -5447,8 +5449,13 @@ namespace
         selRow.Next(UiFont::ButtonWidth(T("Deselect all")));
         if (ImGui::SmallButton(T("Deselect all"))) Exchange::SelectAll(s_ImportOpt, s_ImportPkg->Items, false);
 
-        const float footer = ImGui::GetFrameHeightWithSpacing() + ImGui::GetStyle().ItemSpacing.y;
-        ImGui::BeginChild("##preview", ImVec2(0.0f, -footer), true, ImGuiWindowFlags_HorizontalScrollbar);
+        // The list fills what's left above the button row, but never less than a few rows: with
+        // more above it (a library's or Blish HUD's folder name, warnings), "what's left" can be
+        // nothing, and the list would be drawn a few pixels tall (J12). The window scrolls then.
+        const float footer  = ImGui::GetFrameHeightWithSpacing() + ImGui::GetStyle().ItemSpacing.y;
+        const float minList = ImGui::GetFrameHeightWithSpacing() * 8.0f;
+        const float listH   = std::max(ImGui::GetContentRegionAvail().y - footer, minList);
+        ImGui::BeginChild("##preview", ImVec2(0.0f, listH), true, ImGuiWindowFlags_HorizontalScrollbar);
         DrawPlanItems(plan.Items); // one row per item; long rows scroll sideways
         ImGui::EndChild();
 

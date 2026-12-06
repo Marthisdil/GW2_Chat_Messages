@@ -86,7 +86,7 @@ current build.
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet | Before (if you can tag up) |
-| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7 to X10, X12, X13 passed: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows; `aa8bd12`: 1.27% of the frame, the search's twice-a-second check, spikes outside the timed parts); re-run it with this build. X14 passed with `aa8bd12`, re-test (the search's check changed). X11 not run yet. | Before: X6, X14 (X12, X13 done). X11 can wait |
+| 7 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7 to X10, X12, X13 passed: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows; `aa8bd12`: 1.27% of the frame, the search's twice-a-second check, spikes outside the timed parts); re-run it with this build. X14 passed with `aa8bd12`, re-test (the search's check changed); with `0f24b98` its `party` step found nothing, as the sample never says party: re-run it with `rally`. X11 not run yet. | Before: X6, X14 (X12, X13 done). X11 can wait |
 | 8 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet | Before |
 | 9 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet | Before |
 | 10 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet | Before |
@@ -99,7 +99,7 @@ current build.
 | 17 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 18 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 19 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet | Before |
-| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | Not run yet | Before |
+| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J12 failed (`0f24b98`: no list in the preview), fixed: re-test. The rest not run yet. | Before |
 | 21 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 22 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet | Before |
 | 23 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
@@ -220,10 +220,10 @@ shows the command with `<addon>` replaced by your addon folder, in single quotes
 Click it and paste into a PowerShell window in the repository folder: it runs and prints the
 summary of your newest recording. A check with no command shows no button.
 
-**X14. Searching while you change things.** *(re-test, 2026-12-05: passed with `aa8bd12`; the search's twice-a-second check now compares a fingerprint of each macro's texts instead of the texts)* With the sample library (X7):
-type `party` in the library's search box. Select a matching macro and change its line so it no
-longer says party: it leaves the results at once (it stays selected, or the selection clears).
-Type party back in: it's found again. Rename a folder to `Zebra stripes`, search `zebra`: it's
+**X14. Searching while you change things.** *(re-test, 2026-12-05: passed with `aa8bd12`; the search's twice-a-second check now compares a fingerprint of each macro's texts instead of the texts. With `0f24b98` the rename and `zebra` passed, but `party` found nothing: the sample's lines never say party (a search looks in names, line text, whisper names, hotkeys and notes, not the channel). The step now uses `rally`)* With the sample library (X7):
+type `rally` in the library's search box. Select a macro whose line matches and change its line
+so it no longer says rally: it leaves the results at once (it stays selected, or the selection
+clears). Type rally back in: it's found again. Rename a folder to `Zebra stripes`, search `zebra`: it's
 found. Open the quick menu, search `zebra`: the macros in it that are active here are listed.
 Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
 in that language (German: `Strg`): the hotkey macros are found.
@@ -1072,12 +1072,14 @@ rename and delete a ticked macro in the library: nothing breaks, and the deleted
 exported. Keys and Tab still work in the game afterwards.
 
 
-**J12. From Blish HUD.** You need Blish HUD's Chat Shorts module with a few macros (or a copy of
+**J12. From Blish HUD.** *(re-test, 2026-12-05: failed with `0f24b98`, the preview showed no list of macros (it was drawn a few pixels tall under the folder name and warnings); the list now keeps at least eight rows and the window scrolls)* You need Blish HUD's Chat Shorts module with a few macros (or a copy of
 its `macros.db`). Close Blish HUD. With **Advanced options** off, open **Import...**: step 1
 shows **Macros** and **From Blish HUD** (no **A whole library**). Choose **From Blish HUD** (no
 **Paste from clipboard**), click **Load from Blish HUD**:
 - step 2 asks for the new folder's name, filled in as `Imported`;
-- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z; select
+- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z (make the
+  window as short as it goes: the list stays at least eight rows tall and the window scrolls);
+  untick one macro and import: it's left out; select
   one after importing and compare it with Chat Shorts: the same lines, channels (Guild 1-6,
   Squad, Map...), whisper names, squad broadcast, and where it's active;
 - no hotkeys come along (turn **Advanced options** on and tick **Keep hotkeys**: a macro that had
