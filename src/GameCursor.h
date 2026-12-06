@@ -8,7 +8,7 @@
 
 namespace GameCursor
 {
-    void NewFrame(); // start of Ui::Render
+    bool NewFrame(); // start of Ui::Render; true when a cursor not seen before was measured (the frame recorder's event)
     void Push();     // every Push needs a Pop
     void Pop();
 }

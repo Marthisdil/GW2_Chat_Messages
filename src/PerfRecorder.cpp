@@ -277,6 +277,9 @@ void PerfRec::FrameBegin()
         case Perf::EStop::SizeLimit: Stop(EStop::SizeLimit); return;
         default: break;
         }
+        // The recorder's own once-a-second work (the second's row, handing it to the writer)
+        // isn't the addon's: the addon's time starts after it. The game's frame still includes it.
+        s_RenderTick = Now();
     }
 }
 

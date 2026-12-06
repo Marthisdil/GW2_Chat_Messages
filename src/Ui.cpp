@@ -174,6 +174,30 @@ namespace
     // so a search, a key typed in the box or the twice-a-second refresh doesn't fold the whole
     // library again; it notices edited texts itself (Search::FoldCache).
     Search::FoldCache s_FoldCache;
+
+    // The fold cache's generation (Search::FoldCache::SetGen): a new one whenever the library
+    // changes (s_TreeGen) or the language does (a hotkey is searched by its name as shown).
+    uint64_t FoldGen()
+    {
+        static uint64_t                     s_Gen      = 0;
+        static uint64_t                     s_SeenTree = ~0ull;
+        static const Localization::Catalog* s_SeenLang = nullptr;
+        if (s_SeenTree != s_TreeGen || s_SeenLang != Localization::Active())
+        {
+            s_SeenTree = s_TreeGen;
+            s_SeenLang = Localization::Active();
+            s_Gen++;
+        }
+        return s_Gen;
+    }
+
+    // Runs a search with the fold cache, timed on its own for the frame recorder.
+    void RunSearch(const std::string& aQuery, const Search::Where& aWhere, Search::Result& aOut)
+    {
+        const PerfRec::Scope perf(Perf::Section::Search);
+        s_FoldCache.SetGen(FoldGen());
+        Search::Run(s_Tree.Root(), aQuery, aWhere, aOut, &s_FoldCache);
+    }
     const ImU32    kSearchHighlight = IM_COL32(255, 215, 0, 80);
 
     // What s_Search was worked out for (UpdateSearch).
@@ -4446,7 +4470,7 @@ namespace
             where.ActiveOnly = true;
             where.Mode       = aHere.Mode;
             where.MapId      = aHere.MapId;
-            Search::Run(s_Tree.Root(), aQuery, where, s_MenuResult, &s_FoldCache);
+            RunSearch(aQuery, where, s_MenuResult);
             c.Valid = true;
             c.Query = aQuery;
             c.Mode  = aHere.Mode;
@@ -5690,7 +5714,7 @@ namespace
             where.ActiveOnly = s_ActiveOnly;
             where.Mode       = here.Mode;
             where.MapId      = here.MapId;
-            Search::Run(s_Tree.Root(), s_SearchBuf, where, s_Search, &s_FoldCache);
+            RunSearch(s_SearchBuf, where, s_Search);
             c.Valid      = true;
             c.Query      = s_SearchBuf;
             c.ActiveOnly = s_ActiveOnly;
@@ -8452,7 +8476,10 @@ void Ui::Render()
         HandleHotkeys();
     }
     UiFont::NewFrame();
-    GameCursor::NewFrame();
+    {
+        const PerfRec::Scope perf(Perf::Section::Cursor);
+        if (GameCursor::NewFrame()) PerfRec::Event("new cursor");
+    }
     UiFont::Push(); // the chosen text size, for our windows only
     PushPieTheme(); // Pie UI's colours, for our windows only, when that's ticked
     GameCursor::Push(); // tooltips open clear of the game's cursor

@@ -64,11 +64,14 @@ const char* Perf::SectionKey(Section aSection)
     case Section::Saves:     return "saves_ms";
     case Section::Options:   return "options_ms";
     case Section::Tests:     return "tests_ms";
+    case Section::Cursor:    return "cursor_ms";
+    case Section::Search:    return "search_ms";
     default:                 return "other_ms";
     }
 }
 
 bool Perf::Counted(Section aSection) { return aSection != Section::Tests; }
+bool Perf::Nested(Section aSection) { return aSection == Section::Search; }
 
 void Perf::Second::Add(const Frame& aFrame)
 {

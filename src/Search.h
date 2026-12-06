@@ -41,16 +41,39 @@ namespace Search
         size_t Size() const { return m_Entries.size(); }
         size_t Folds() const { return m_Folds; } // how many times a node was folded (for the tests)
 
+        // The library's generation (Ui.cpp's s_TreeGen), before a run. While it's the same as when
+        // a node was last checked, a run checks only one node in kCheckEvery (a different share
+        // each run) and trusts the rest: reading every text is most of a search's cost. So a
+        // change that never bumped the generation (a missed MarkDirty) is still found within
+        // kCheckEvery runs (4 s at the library's two runs a second), and a new generation checks
+        // every node. Never called (the tests, by default): every node is checked every run.
+        void SetGen(uint64_t aGen)
+        {
+            m_Gen     = aGen;
+            m_HaveGen = true;
+        }
+        static constexpr uint32_t kCheckEvery = 8;
+
+        // A fingerprint of a node's texts (Fingerprint below): what an entry is checked by.
+        static uint64_t Fingerprint(const MacroTree::Node& aNode);
+
     private:
+        // Checked by a fingerprint of the texts it was folded from, not a copy of them: the
+        // library's search runs twice a second, and in game reading every text twice (the node's
+        // and the copy) cost more than the rest of the search.
         struct Entry
         {
-            std::vector<std::string> Src;    // the texts it was folded from, in NodeMatches' order
-            std::string              Folded; // them folded, joined by '\x1f' (a search can't hold it)
-            uint32_t                 Round = 0;
+            uint64_t    Print  = 0;     // Fingerprint() of the texts it was folded from
+            bool        Filled = false; // Folded holds them (a new entry doesn't yet)
+            uint64_t    CheckedGen = 0; // the generation it was last checked in (SetGen)
+            std::string Folded;         // the texts folded, joined by '\x1f' (a search can't hold it)
+            uint32_t    Round = 0;
         };
         std::unordered_map<uint64_t, Entry> m_Entries;
         uint32_t m_Round = 1;
         size_t   m_Folds = 0;
+        uint64_t m_Gen     = 0;
+        bool     m_HaveGen = false;
     };
 
     // "Only active here" (the library's checkbox, and always for the quick menu): only macros that

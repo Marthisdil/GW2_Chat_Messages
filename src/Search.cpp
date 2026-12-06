@@ -1,5 +1,6 @@
 #include "Search.h"
 
+#include <cstring>
 #include <iterator>
 
 namespace
@@ -45,6 +46,35 @@ namespace
     }
 
     constexpr char kJoin = '\x1f'; // between a FoldCache entry's texts
+
+    // A fast 64-bit hash of a text, mixed into aHash: eight bytes at a time, with the length, so
+    // "ab" + "c" and "a" + "bc" differ. Not for security: it only tells a FoldCache entry that its
+    // texts changed (a collision would leave a stale result until the node next changes).
+    uint64_t Mix(uint64_t aHash, const std::string& aText)
+    {
+        constexpr uint64_t kMul = 0x9E3779B97F4A7C15ull;
+        auto step = [&](uint64_t aWord) {
+            aHash ^= aWord;
+            aHash *= kMul;
+            aHash ^= aHash >> 29;
+        };
+        const char* p = aText.data();
+        size_t      n = aText.size();
+        step(n);
+        for (; n >= 8; p += 8, n -= 8)
+        {
+            uint64_t w = 0;
+            std::memcpy(&w, p, 8);
+            step(w);
+        }
+        if (n > 0)
+        {
+            uint64_t w = 0;
+            std::memcpy(&w, p, n);
+            step(w);
+        }
+        return aHash;
+    }
 
     struct Walked
     {
@@ -182,24 +212,33 @@ bool Search::FoldCache::Matches(const MacroTree::Node& aNode, const std::string&
     if (aFoldedQuery.find(kJoin) != std::string::npos) return NodeMatches(aNode, aFoldedQuery);
     Entry& e = m_Entries[aNode.Id];
     e.Round = m_Round;
-    size_t i = 0;
-    bool same = true;
-    ForEachText(aNode, [&](const std::string& aText) {
-        if (same && (i >= e.Src.size() || e.Src[i] != aText)) same = false;
-        i++;
-    });
-    if (!same || i != e.Src.size())
+    // Trusted: checked in this generation, and not its turn to be checked again (SetGen).
+    if (e.Filled && m_HaveGen && e.CheckedGen == m_Gen && (aNode.Id + m_Round) % kCheckEvery != 0)
+        return e.Folded.find(aFoldedQuery) != std::string::npos;
+    e.CheckedGen = m_Gen;
+    const uint64_t print = Fingerprint(aNode);
+    if (!e.Filled || e.Print != print)
     {
-        e.Src.clear();
         e.Folded.clear();
+        bool first = true;
         ForEachText(aNode, [&](const std::string& aText) {
-            if (!e.Src.empty()) e.Folded += kJoin;
-            e.Src.push_back(aText);
+            if (!first) e.Folded += kJoin;
+            first = false;
             e.Folded += Fold(aText);
         });
+        e.Print  = print;
+        e.Filled = true;
         m_Folds++;
     }
     return e.Folded.find(aFoldedQuery) != std::string::npos;
+}
+
+uint64_t Search::FoldCache::Fingerprint(const MacroTree::Node& aNode)
+{
+    // Each text mixes in its length first, so an added or removed (even empty) text changes it.
+    uint64_t h = 0xCBF29CE484222325ull;
+    ForEachText(aNode, [&](const std::string& aText) { h = Mix(h, aText); });
+    return h;
 }
 
 void Search::FoldCache::Prune()
