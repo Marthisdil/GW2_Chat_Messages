@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Import preview:** importing from Blish HUD (or a whole library) could show no list of macros
+  to tick in the preview, only the totals. The list now always keeps a few rows, and the
+  Import and Export windows scroll when they're short.
+
 ### Changed
 - **Smoother with a big library:** saving your macros, a backup and typing in a search box (the
   library's or the quick menu's) no longer cause a short stutter when you have hundreds of
