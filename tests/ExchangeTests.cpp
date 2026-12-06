@@ -1005,9 +1005,12 @@ static void TestSourceNote()
     CHECK(SourceNoteLine(ESource::Library, when).find("someone's library") != std::string::npos);
     CHECK(SourceNoteLine(ESource::Unknown, when) == "Imported 2026-12-05 23:41 UTC.");
 
-    // Recognised in any language by its time; a user's own line isn't.
+    // Only the addon's own sentence (English or the active language); a user's own line with a time isn't.
     CHECK(IsSourceLine(blish));
-    CHECK(IsSourceLine("Importiert am 2026-12-05 23:41 UTC aus Blish HUD (Chat Shorts)."));
+    CHECK(IsSourceLine(SourceNoteLine(ESource::Unknown, when)));
+    CHECK(!IsSourceLine("Raid starts 2026-12-10 20:00 UTC"));
+    CHECK(!IsSourceLine("Imported 2026-12-05 23:41 UTC from the guild bank."));
+    CHECK(!IsSourceLine("Importiert am 2026-12-05 23:41 UTC aus Blish HUD (Chat Shorts).")); // German, not active
     CHECK(!IsSourceLine("Meet at 2026-12-05 23:41 in LA"));   // no UTC
     CHECK(!IsSourceLine("2026-12-05 23:41 UTC at the start")); // no space before it
     CHECK(!IsSourceLine("Imported 2026-1-05 23:41 UTC."));     // not the shape
@@ -1029,6 +1032,16 @@ static void TestSourceNote()
     const std::string full(MacroTree::kMaxNoteLength, 'a');
     const std::string withLine = NoteWithSource(full, blish, &cut);
     CHECK(cut && withLine.size() <= MacroTree::kMaxNoteLength && withLine.rfind(blish + "\n", 0) == 0);
+    // A user's first line with a time stays below the new line.
+    CHECK(NoteWithSource("Raid starts 2026-12-10 20:00 UTC", blish) == blish + "\nRaid starts 2026-12-10 20:00 UTC");
+    // At the line limit: the last two lines join, and that's marked too.
+    std::string ten = "1";
+    for (int i = 2; i <= 10; i++) ten += "\n" + std::to_string(i);
+    CHECK(NoteWithSource(ten, blish, &cut) == blish + "\n1\n2\n3\n4\n5\n6\n7\n8\n9 10" && cut);
+    std::string nine = "1";
+    for (int i = 2; i <= 9; i++) nine += "\n" + std::to_string(i);
+    NoteWithSource(nine, blish, &cut);
+    CHECK(!cut);
 
     // Through the plan and Apply: new and replaced macros get it; folders have no note.
     Tree t;

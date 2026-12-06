@@ -1083,41 +1083,69 @@ namespace Exchange
         return plan;
     }
 
+    namespace
+    {
+        // The note line's sentences, by ESource: English and the active language's. Whole
+        // sentences, so each language can put the time and the source where it fits.
+        struct SourceSentence { const char* English; const char* Here; };
+        std::vector<SourceSentence> SourceSentences()
+        {
+            return {
+                {"Imported %s.",                              TR("Imported %s.")},
+                {"Imported %s from an export file.",          TR("Imported %s from an export file.")},
+                {"Imported %s from a text file.",             TR("Imported %s from a text file.")},
+                {"Imported %s from the clipboard.",           TR("Imported %s from the clipboard.")},
+                {"Imported %s from someone's library.",       TR("Imported %s from someone's library.")},
+                {"Imported %s from Blish HUD (Chat Shorts).", TR("Imported %s from Blish HUD (Chat Shorts).")},
+            };
+        }
+
+        // "0000-00-00 00:00 UTC", 0 = a digit: the time SourceNoteLine writes.
+        constexpr char   kTimeShape[] = "0000-00-00 00:00 UTC";
+        constexpr size_t kTimeLength  = sizeof(kTimeShape) - 1;
+
+        bool IsTimeText(const std::string& aText, size_t aAt)
+        {
+            if (aAt + kTimeLength > aText.size()) return false;
+            for (size_t k = 0; k < kTimeLength; k++)
+            {
+                const char c = aText[aAt + k];
+                if (kTimeShape[k] == '0' ? !(c >= '0' && c <= '9') : c != kTimeShape[k]) return false;
+            }
+            return true;
+        }
+
+        // aLine is aSentence with a time where its %s is.
+        bool MatchesSentence(const std::string& aLine, const char* aSentence)
+        {
+            const std::string s = aSentence ? aSentence : "";
+            const size_t at = s.find("%s");
+            if (at == std::string::npos) return false;
+            const size_t tail = s.size() - at - 2;
+            return aLine.size() == s.size() - 2 + kTimeLength
+                && aLine.compare(0, at, s, 0, at) == 0
+                && aLine.compare(at + kTimeLength, tail, s, at + 2, tail) == 0
+                && IsTimeText(aLine, at);
+        }
+    }
+
     std::string SourceNoteLine(ESource aKind, std::time_t aNow)
     {
         std::tm utc{};
         if (gmtime_s(&utc, &aNow) != 0) return {};
         char when[32];
         if (std::strftime(when, sizeof(when), "%Y-%m-%d %H:%M UTC", &utc) == 0) return {};
-        // Whole sentences, so each language can put the time and the source where it fits.
-        switch (aKind)
-        {
-        case ESource::JsonFile:  return Localization::Fmt(TR("Imported %s from an export file."), when);
-        case ESource::TextFile:  return Localization::Fmt(TR("Imported %s from a text file."), when);
-        case ESource::Clipboard: return Localization::Fmt(TR("Imported %s from the clipboard."), when);
-        case ESource::Library:   return Localization::Fmt(TR("Imported %s from someone's library."), when);
-        case ESource::BlishHud:  return Localization::Fmt(TR("Imported %s from Blish HUD (Chat Shorts)."), when);
-        case ESource::Unknown:   break;
-        }
-        return Localization::Fmt(TR("Imported %s."), when);
+        const std::vector<SourceSentence> s = SourceSentences();
+        const size_t i = static_cast<size_t>(aKind);
+        return Localization::Fmt(i < s.size() ? s[i].Here : s[0].Here, when);
     }
 
     bool IsSourceLine(const std::string& aLine)
     {
         if (aLine.size() > kMaxSourceLineBytes) return false;
-        // " YYYY-MM-DD HH:MM UTC": a space, then 16 digits and marks, then " UTC".
-        static const char kShape[] = " 0000-00-00 00:00 UTC";
-        const size_t n = sizeof(kShape) - 1;
-        for (size_t i = 0; i + n <= aLine.size(); i++)
-        {
-            bool ok = true;
-            for (size_t k = 0; k < n && ok; k++)
-            {
-                const char c = aLine[i + k];
-                ok = kShape[k] == '0' ? (c >= '0' && c <= '9') : c == kShape[k];
-            }
-            if (ok) return true;
-        }
+        // Only the addon's own sentence, never a line of the user's that has a time in it.
+        for (const SourceSentence& s : SourceSentences())
+            if (MatchesSentence(aLine, s.English) || MatchesSentence(aLine, s.Here)) return true;
         return false;
     }
 
@@ -1127,7 +1155,13 @@ namespace Exchange
         std::string rest = Tree::CleanNote(aNote); // one kind of line break, as saved
         const size_t nl = rest.find('\n');
         if (IsSourceLine(rest.substr(0, nl))) rest = nl == std::string::npos ? std::string() : rest.substr(nl + 1);
-        return Tree::CleanNote(rest.empty() ? aLine : aLine + "\n" + rest, aCut);
+        if (rest.empty()) return Tree::CleanNote(aLine, aCut);
+        bool cut = false;
+        std::string out = Tree::CleanNote(aLine + "\n" + rest, &cut);
+        // Already at the line limit: the line joins the last two lines into one, which counts too.
+        if (static_cast<size_t>(std::count(rest.begin(), rest.end(), '\n')) + 2 > MacroTree::kMaxNoteLines) cut = true;
+        if (aCut) *aCut = cut;
+        return out;
     }
 
     size_t Apply(Tree& aTree, Node& aTarget, const Plan& aPlan, const Options& aOptions)

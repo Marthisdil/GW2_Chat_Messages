@@ -70,7 +70,7 @@ namespace Exchange
 
     // The kind of source a package came from, for the line added to each imported macro's note
     // (SourceNoteLine). The readers set it; the UI sets Clipboard for pasted text.
-    enum class ESource : uint8_t
+    enum class ESource : uint8_t // keep the order of SourceSentences() in Exchange.cpp
     {
         Unknown,
         JsonFile,  // a .json file (an export from this addon)
@@ -224,8 +224,9 @@ namespace Exchange
     // "Imported 2026-12-05 23:41 UTC from Blish HUD (Chat Shorts).": one sentence per kind of
     // source (TR, the active language), the time in UTC. aNow: the time of the import.
     std::string SourceNoteLine(ESource aKind, std::time_t aNow);
-    // Whether a note's line is such a line (in any language): at most kMaxSourceLineBytes, with a
-    // "YYYY-MM-DD HH:MM UTC" time in it after a space.
+    // Whether a note's line is such a line: one of these sentences, in English or the active
+    // language, with a "YYYY-MM-DD HH:MM UTC" time (at most kMaxSourceLineBytes). A line of the
+    // user's own that only has a time in it isn't one.
     constexpr size_t kMaxSourceLineBytes = 200;
     bool IsSourceLine(const std::string& aLine);
     // aNote with aLine at its top. A first line that IsSourceLine (an earlier import's) is replaced,

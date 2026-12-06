@@ -1103,7 +1103,8 @@ export and import it: it's marked **NOTE SHORTENED**, with a line above the prev
 after the import its note starts with the line and its end is cut. Untick **Note where it came
 from** before importing: the notes come as they were. Load a `.txt` from `imports\`: the line says
 `from a text file.` Switch the language to German and import again: the line is in German, and
-importing that macro once more in English still replaces it.
+importing that macro once more (still in German) replaces it. Give a macro the note
+`Raid starts 2026-12-10 20:00 UTC`, export and import it: that line stays, below the new one.
 ### U. Duplicate, notes, and the map list after a game update
 
 Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6

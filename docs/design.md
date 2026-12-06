@@ -1483,10 +1483,13 @@ is loaded, that puts one line at the top of every imported macro's note:
 whole sentence per kind of source, `Package::Kind`: an export file, a text file, the clipboard,
 someone's library, Blish HUD; in the language active at the import; the time in UTC, as the
 import is applied). Only the kind of source, never a file name or path. A first line that
-already looks like one (`IsSourceLine`: at most 200 bytes, with ` YYYY-MM-DD HH:MM UTC` in it, so
-any language's line is found) is replaced, not stacked, so re-importing your own exports keeps one
-line. The note is then cleaned as always (10 lines, 1,000 bytes): past the size limit its end is
-cut, and the preview marks the macro **NOTE SHORTENED** with a count above it. Folders have no
+is one of these sentences, in English or the active language, with a ` YYYY-MM-DD HH:MM UTC` time
+in it (`IsSourceLine`, at most 200 bytes) is replaced, not stacked, so re-importing your own exports
+keeps one line; a line of the user's own that only has a time in it is kept (review, 2026-12-06:
+matching the time alone would have deleted it). A line in another language is kept below the new
+one. The note is then cleaned as always (10 lines, 1,000 bytes): past the size limit its end is
+cut, and a note already at 10 lines gets its last two lines joined; either way the preview marks
+the macro **NOTE SHORTENED** with a count above it. Folders have no
 note. Not behind Advanced options: it's harmless (never sent, the line can be deleted), useful to
 every player, and can be unticked for your own backups. No saved-file change: it only writes the
 existing note field. Since 2026-11-23 the addon creates `imports\` and
