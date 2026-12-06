@@ -8476,10 +8476,12 @@ void Ui::Render()
         HandleHotkeys();
     }
     UiFont::NewFrame();
+    bool newCursor = false;
     {
         const PerfRec::Scope perf(Perf::Section::Cursor);
-        if (GameCursor::NewFrame()) PerfRec::Event("new cursor");
+        newCursor = GameCursor::NewFrame();
     }
+    if (newCursor) PerfRec::Event("new cursor"); // outside the cursor's time: the row is the recorder's work
     UiFont::Push(); // the chosen text size, for our windows only
     PushPieTheme(); // Pie UI's colours, for our windows only, when that's ticked
     GameCursor::Push(); // tooltips open clear of the game's cursor
