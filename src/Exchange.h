@@ -8,6 +8,7 @@
 // small tree), then BuildPlan shows what would happen (new, merged, renamed, replaced, skipped,
 // too deep), and only Apply changes the library.
 
+#include <ctime>
 #include <filesystem>
 #include <map>
 #include <set>
@@ -67,6 +68,18 @@ namespace Exchange
 
     // --- Reading a source -----------------------------------------------------------------------
 
+    // The kind of source a package came from, for the line added to each imported macro's note
+    // (SourceNoteLine). The readers set it; the UI sets Clipboard for pasted text.
+    enum class ESource : uint8_t
+    {
+        Unknown,
+        JsonFile,  // a .json file (an export from this addon)
+        TextFile,  // a .txt file, or a folder of them
+        Clipboard, // pasted text
+        Library,   // someone's whole library (macros.json)
+        BlishHud,  // Blish HUD Chat Shorts (macros.db)
+    };
+
     struct Package // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC set move allocates)
     {
         Tree                     Items;   // what was read, at its top level
@@ -74,6 +87,7 @@ namespace Exchange
         std::vector<std::string> Warnings;
         std::string              Source;  // what was read, for display ("Pasted text", a file name)
         bool                     NotOurFormat = false; // valid JSON, but not an export or a library
+        ESource                  Kind = ESource::Unknown;
 
         bool Ok() const { return Error.empty(); }
     };
@@ -135,6 +149,9 @@ namespace Exchange
         EChoice FolderConflict = EChoice::Merge;
         bool    Flatten        = false; // too-deep folders: flatten (true) or leave out (false)
         bool    KeepHotkeys    = false; // off unless ticked: an imported hotkey sends its macro on that key
+        // The line put at the top of each imported macro's note (SourceNoteLine), or empty for none
+        // ("Note where it came from" unticked). See NoteWithSource.
+        std::string SourceNote;
         std::map<const Node*, EChoice> PerItem; // overrides, keyed by the package's node
         std::set<const Node*> Unselected;       // unticked in the preview, keyed by the package's node
     };
@@ -177,6 +194,8 @@ namespace Exchange
         bool        HotkeyCleared = false;
         // Replace where the existing macro had a hotkey of its own, which goes.
         bool        LosesOwnHotkey = false;
+        // Options::SourceNote set, and the note with that line is over the size limit: its end is cut.
+        bool        NoteCut = false;
     };
 
     struct Plan
@@ -190,6 +209,7 @@ namespace Exchange
         size_t UsesRemoved = 0, HotkeysNoModifier = 0, HotkeysClash = 0, HotkeysCleared = 0, OwnHotkeysLost = 0;
         size_t FromNewer = 0; // folders and macros imported with FromNewer
         size_t HotkeysChanged = 0; // replaced macros with HotkeyCleared or LosesOwnHotkey (the notice after Import)
+        size_t NotesCut = 0;       // imported macros with NoteCut
 
         size_t Changes() const { return NewFolders + NewMacros + Replaced; }
     };
@@ -199,6 +219,18 @@ namespace Exchange
     // hotkey has no modifier or is one aTree already uses. Replace never brings such a hotkey, even with Keep
     // hotkeys ticked (HotkeyCleared); other new macros only show the flag.
     Plan BuildPlan(const Tree& aTree, const Node& aTarget, const Tree& aPackage, const Options& aOptions);
+
+    // --- Where it came from (the note's first line) ---
+    // "Imported 2026-12-05 23:41 UTC from Blish HUD (Chat Shorts).": one sentence per kind of
+    // source (TR, the active language), the time in UTC. aNow: the time of the import.
+    std::string SourceNoteLine(ESource aKind, std::time_t aNow);
+    // Whether a note's line is such a line (in any language): at most kMaxSourceLineBytes, with a
+    // "YYYY-MM-DD HH:MM UTC" time in it after a space.
+    constexpr size_t kMaxSourceLineBytes = 200;
+    bool IsSourceLine(const std::string& aLine);
+    // aNote with aLine at its top. A first line that IsSourceLine (an earlier import's) is replaced,
+    // not kept below. Cleaned by Tree::CleanNote: past the size limit the end is cut (aCut).
+    std::string NoteWithSource(const std::string& aNote, const std::string& aLine, bool* aCut = nullptr);
 
     // Imports by the plan (built from the same tree, target and package, unchanged since).
     // Returns the number of folders and macros added or replaced.

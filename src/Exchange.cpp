@@ -281,6 +281,11 @@ namespace
             using Exchange::EHotkeyRisk;
             aItem.UsesRemoved = UsesRemoved(aSrc);
             if (aItem.UsesRemoved) Out.UsesRemoved++;
+            if (!Opt.SourceNote.empty())
+            {
+                Exchange::NoteWithSource(aSrc.Note, Opt.SourceNote, &aItem.NoteCut);
+                if (aItem.NoteCut) Out.NotesCut++;
+            }
             FlagNewer(aSrc, aItem);
             if (!aSrc.Hotkey.Empty())
             {
@@ -484,7 +489,7 @@ namespace
         }
     };
 
-    void CopyMacro(const Node& aSrc, Node& aDst, bool aKeepHotkey)
+    void CopyMacro(const Node& aSrc, Node& aDst, bool aKeepHotkey, const std::string& aSourceNote)
     {
         aDst.Lines     = aSrc.Lines;
         aDst.GameModes = aSrc.GameModes;
@@ -492,7 +497,7 @@ namespace
         aDst.LinkFile.clear();
         aDst.Hotkey    = aKeepHotkey ? aSrc.Hotkey : Hotkey::Combo();
         aDst.CooldownSec = aSrc.CooldownSec;
-        aDst.Note      = aSrc.Note;
+        aDst.Note      = aSourceNote.empty() ? aSrc.Note : Exchange::NoteWithSource(aSrc.Note, aSourceNote);
         aDst.Colour    = aSrc.Colour; // a newer version's macro colour, kept as it came
         aDst.Extra     = aSrc.Extra; // a newer version's fields come along (the lines keep theirs)
     }
@@ -548,7 +553,7 @@ namespace
                         existing->Extra     = src.Extra;
                         ApplyItems(aTree, *existing, item.Children, aOpt, aCount);
                     }
-                    else CopyMacro(src, *existing, aOpt.KeepHotkeys && !item.HotkeyCleared);
+                    else CopyMacro(src, *existing, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
                     continue;
                 }
                 break;
@@ -569,7 +574,7 @@ namespace
                 added->Extra     = src.Extra;
                 ApplyItems(aTree, *added, item.Children, aOpt, aCount);
             }
-            else CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared);
+            else CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
         }
     }
 }
@@ -741,6 +746,7 @@ namespace Exchange
     {
         Package p;
         p.Source = "JSON";
+        p.Kind   = ESource::JsonFile;
         if (aText.size() > kMaxJsonBytes)
         {
             p.Error = Localization::Fmt(TR("It's too big (over %zu MB)."), static_cast<size_t>(kMaxJsonBytes / (1024 * 1024)));
@@ -790,6 +796,7 @@ namespace Exchange
     {
         Package p;
         p.Source = aName;
+        p.Kind   = ESource::TextFile;
         if (aText.size() > kMaxTextBytes)
         {
             p.Error = Localization::Fmt(TR("It's too big (over %zu KB)."), static_cast<size_t>(kMaxTextBytes / 1024));
@@ -841,6 +848,7 @@ namespace Exchange
         std::error_code ec;
         if (fs::is_directory(aPath, ec))
         {
+            p.Kind = ESource::TextFile;
             Result r = p.Items.AddFolder(nullptr, Utf8Name(aPath.filename()));
             Node* top = r.Ok ? r.Target : nullptr;
             FolderReader reader{p.Items, p.Warnings};
@@ -906,6 +914,7 @@ namespace Exchange
         if (!read.Ok() && read.NotOurFormat)
             read.Error = TR("It isn't a Chat Messages library (macros.json).");
         read.Source = p.Source;
+        read.Kind   = ESource::Library;
         return read;
     }
 
@@ -927,6 +936,7 @@ namespace Exchange
     Package FromChatShorts(const fs::path& aPath)
     {
         Package p;
+        p.Kind = ESource::BlishHud;
         try
         {
             std::error_code ec;
@@ -1071,6 +1081,53 @@ namespace Exchange
         Dest dest(&aTarget, Tree::FolderLevel(aTarget));
         planner.Children(aPackage.Root(), dest, plan.Items);
         return plan;
+    }
+
+    std::string SourceNoteLine(ESource aKind, std::time_t aNow)
+    {
+        std::tm utc{};
+        if (gmtime_s(&utc, &aNow) != 0) return {};
+        char when[32];
+        if (std::strftime(when, sizeof(when), "%Y-%m-%d %H:%M UTC", &utc) == 0) return {};
+        // Whole sentences, so each language can put the time and the source where it fits.
+        switch (aKind)
+        {
+        case ESource::JsonFile:  return Localization::Fmt(TR("Imported %s from an export file."), when);
+        case ESource::TextFile:  return Localization::Fmt(TR("Imported %s from a text file."), when);
+        case ESource::Clipboard: return Localization::Fmt(TR("Imported %s from the clipboard."), when);
+        case ESource::Library:   return Localization::Fmt(TR("Imported %s from someone's library."), when);
+        case ESource::BlishHud:  return Localization::Fmt(TR("Imported %s from Blish HUD (Chat Shorts)."), when);
+        case ESource::Unknown:   break;
+        }
+        return Localization::Fmt(TR("Imported %s."), when);
+    }
+
+    bool IsSourceLine(const std::string& aLine)
+    {
+        if (aLine.size() > kMaxSourceLineBytes) return false;
+        // " YYYY-MM-DD HH:MM UTC": a space, then 16 digits and marks, then " UTC".
+        static const char kShape[] = " 0000-00-00 00:00 UTC";
+        const size_t n = sizeof(kShape) - 1;
+        for (size_t i = 0; i + n <= aLine.size(); i++)
+        {
+            bool ok = true;
+            for (size_t k = 0; k < n && ok; k++)
+            {
+                const char c = aLine[i + k];
+                ok = kShape[k] == '0' ? (c >= '0' && c <= '9') : c == kShape[k];
+            }
+            if (ok) return true;
+        }
+        return false;
+    }
+
+    std::string NoteWithSource(const std::string& aNote, const std::string& aLine, bool* aCut)
+    {
+        if (aCut) *aCut = false;
+        std::string rest = Tree::CleanNote(aNote); // one kind of line break, as saved
+        const size_t nl = rest.find('\n');
+        if (IsSourceLine(rest.substr(0, nl))) rest = nl == std::string::npos ? std::string() : rest.substr(nl + 1);
+        return Tree::CleanNote(rest.empty() ? aLine : aLine + "\n" + rest, aCut);
     }
 
     size_t Apply(Tree& aTree, Node& aTarget, const Plan& aPlan, const Options& aOptions)

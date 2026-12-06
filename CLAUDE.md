@@ -304,7 +304,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `tests/PathTextTests.cpp`.
 - `src/Exchange.*`: import and export: the export format, the Export window's ticks (`Pick`,
   `ExportPickedJson`), reading .json/.txt/folders into a package, the import preview
-  (`BuildPlan`) and `Apply`. No Nexus or ImGui dependency. Tested by
+  (`BuildPlan`), `Apply`, and the line saying where an imported macro came from
+  (`SourceNoteLine`, `NoteWithSource`, `Package::Kind`). No Nexus or ImGui dependency. Tested by
   `tests/ExchangeTests.cpp`. Exports go to `<addon>\exports\`; the Import window lists
   `<addon>\imports\`. "A whole library" (`FromLibraryFile`, `WrapInFolder`) imports someone's
   `macros.json` into one new top-level folder.
