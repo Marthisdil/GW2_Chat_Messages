@@ -36,10 +36,18 @@ $spikes  = @($rows | Where-Object { $_.kind -eq "spike" })
 $events  = @($rows | Where-Object { $_.kind -eq "event" })
 if ($seconds.Count -eq 0) { throw "The file has no 'second' rows yet (it records one per second)." }
 
-$sections = @("languages_ms", "poll_ms", "library_ms", "quickmenu_ms", "windows_ms", "saves_ms", "options_ms")
+$sections = @("languages_ms", "poll_ms", "cursor_ms", "library_ms", "quickmenu_ms", "windows_ms", "saves_ms", "options_ms")
 # The test checklist windows: timed, but not part of the addon's time (Perf::Counted). Older
-# recordings have no such column (it reads as 0).
+# recordings have no such column (it reads as 0), nor cursor_ms or search_ms.
 $tests = 0.0
+# The search: timed inside the library and the quick menu (Perf::Nested), so not added up with them.
+$search = 0.0
+# The addon's time in no timed part: what's left of addon_ms once the sections are taken out.
+function Untimed($r, $addonMs) {
+    $sum = 0.0
+    foreach ($s in $sections) { $sum += Num $r.$s }
+    return [math]::Max(0.0, $addonMs - $sum)
+}
 
 # Frame-weighted averages over the 'second' rows.
 $frames = 0.0; $game = 0.0; $addon = 0.0; $slow = 0.0
@@ -58,6 +66,7 @@ foreach ($r in $seconds) {
     $wndMax      = [math]::Max($wndMax, (Num $r.wndproc_max_us))
     foreach ($s in $sections) { $sec[$s] += $n * (Num $r.$s) }
     $tests += $n * (Num $r.tests_ms)
+    $search += $n * (Num $r.search_ms)
     $parts = @()
     $parts += $(if ($r.gameplay -eq "1") { "in gameplay" } else { "not in gameplay" })
     if ($r.library_open -eq "1") { $parts += "library open" }
@@ -86,14 +95,28 @@ Write-Host ""
 Write-Host "This addon"
 Write-Host ("  {0} ms a frame on average ({1}% of the frame); slowest {2} ms; worst second's 99th percentile {3} ms" -f (F $addonAvg 3), (F (100.0 * $addonAvg / $gameAvg) 2), (F $addonMax 2), (F $addonP99Max 2))
 Write-Host ("  frames over 2 ms: {0} ({1}%)" -f $slow, (F (100.0 * $slow / $frames) 3))
+$slowSpikes = @($spikes | Where-Object { (Num $_.addon_max_ms) -gt 2 })
+if ($slowSpikes.Count -gt 0) {
+    $explained = @($slowSpikes | Where-Object { (Untimed $_ (Num $_.addon_max_ms)) -lt 0.5 * (Num $_.addon_max_ms) })
+    Write-Host ("  of the {0} kept as spike rows: {1} mostly in timed parts, {2} mostly in no timed part" -f $slowSpikes.Count, $explained.Count, ($slowSpikes.Count - $explained.Count))
+}
 Write-Host ("  slowest pass through the hotkey hook: {0} us" -f (F $wndMax 1))
 Write-Host ""
 Write-Host "Where the addon's time went (average ms a frame)"
 foreach ($s in ($sections | Sort-Object { -$sec[$_] })) {
     Write-Host ("  {0,-14} {1}" -f ($s -replace "_ms$", ""), (F ($sec[$s] / $frames) 3))
 }
+$sumSec = 0.0; foreach ($s in $sections) { $sumSec += $sec[$s] }
+Write-Host ("  {0,-14} {1}" -f "in no part", (F ([math]::Max(0.0, $addon - $sumSec) / $frames) 3))
+if ($search -gt 0) {
+    Write-Host ("  Inside library and quickmenu above: the search {0}" -f (F ($search / $frames) 3))
+}
 if ($tests -gt 0) {
     Write-Host ("  Not counted above: the test checklist windows {0}" -f (F ($tests / $frames) 3))
+}
+$cursors = @($events | Where-Object { $_.note -eq "new cursor" })
+if ($cursors.Count -gt 0) {
+    Write-Host ("  New game cursors measured: {0}" -f $cursors.Count)
 }
 Write-Host ""
 Write-Host "By what you were doing"
@@ -109,7 +132,8 @@ if ($spikes.Count -gt 0) {
         $t = Num $sp.t_sec
         $biggest = $sections | Sort-Object { -(Num $sp.$_) } | Select-Object -First 1
         $near = @($events | Where-Object { [math]::Abs((Num $_.t_sec) - $t) -le 1.0 } | ForEach-Object { $_.note }) -join "; "
-        Write-Host ("  t={0,8} s ({1})  addon {2} ms (most in {3}: {4} ms)  game {5} ms  {6}" -f (F $t 1), $sp.utc, (F (Num $sp.addon_max_ms)), ($biggest -replace "_ms$", ""), (F (Num $sp.$biggest)), (F (Num $sp.game_max_ms) 1), $near)
+        $untimed = Untimed $sp (Num $sp.addon_max_ms)
+        Write-Host ("  t={0,8} s ({1})  addon {2} ms (most in {3}: {4} ms; in no part: {5} ms)  game {6} ms  {7}" -f (F $t 1), $sp.utc, (F (Num $sp.addon_max_ms)), ($biggest -replace "_ms$", ""), (F (Num $sp.$biggest)), (F $untimed), (F (Num $sp.game_max_ms) 1), $near)
     }
     $gameSpikes = @($spikes | Where-Object { (Num $_.game_max_ms) -gt 50 })
     if ($gameSpikes.Count -gt 0) {

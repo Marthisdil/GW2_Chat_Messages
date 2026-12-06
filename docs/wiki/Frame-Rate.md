@@ -41,8 +41,8 @@ Every frame, the addon:
   text files, does a few items per frame. Saving copies the library a slice per frame; turning
   that copy into the file happens in the background.
 - **Searching doesn't start from scratch.** The text a search looks in is kept for each folder
-  and macro, and only worked out again for one you changed, so typing in a search box costs
-  about the same with a thousand macros as with a few.
+  and macro, and only worked out again for one you changed, so typing in a search box doesn't
+  redo the whole library each time.
 - **No needless copies.** Lists are reused from frame to frame where that's easy.
 
 Every change to the addon's code is checked against these rules: the pull request says what the

@@ -215,6 +215,65 @@ static void TestFoldCache()
     // A search without text doesn't look at the nodes, so it forgets nothing.
     Search::Run(t.Root(), "", Search::Where{}, r, &cache);
     CHECK(cache.Size() == 3);
+
+    // The fingerprint: the same texts give the same one, any change (even an empty text added) a new one.
+    const uint64_t before = Search::FoldCache::Fingerprint(*gors);
+    CHECK(Search::FoldCache::Fingerprint(*gors) == before);
+    gors->Lines.push_back(Line{EChannel::Say, "", "", false, "", nullptr});
+    CHECK(Search::FoldCache::Fingerprint(*gors) != before);
+    gors->Lines.pop_back();
+    CHECK(Search::FoldCache::Fingerprint(*gors) == before);
+    gors->Name = "Gorsevak";
+    CHECK(Search::FoldCache::Fingerprint(*gors) != before);
+    gors->Name = "Gorseval";
+}
+
+// With the library's generation set, a change it was told about is found at once, and one it
+// wasn't (a missed MarkDirty) within kCheckEvery runs.
+static void TestFoldCacheGen()
+{
+    Tree t;
+    Node* f = t.AddFolder(nullptr, "Folder").Target;
+    std::vector<Node*> macros;
+    for (int i = 0; i < 20; i++)
+    {
+        Node* m = t.AddMacro(f, "Macro " + std::to_string(i)).Target;
+        m->Lines.push_back(Line{EChannel::Say, "hello", "", false, "", nullptr});
+        macros.push_back(m);
+    }
+    Search::FoldCache cache;
+    Search::Result r;
+    uint64_t gen = 1;
+    cache.SetGen(gen);
+    Search::Run(t.Root(), "hello", Search::Where{}, r, &cache);
+    CHECK(r.Matches.size() == 20);
+    const size_t folds = cache.Folds();
+    for (int i = 0; i < 10; i++) Search::Run(t.Root(), "hello", Search::Where{}, r, &cache);
+    CHECK(cache.Folds() == folds); // nothing changed: nothing folded again
+
+    // A change with a new generation: found on the next run.
+    macros[3]->Lines[0].Message = "goodbye";
+    cache.SetGen(++gen);
+    Search::Run(t.Root(), "hello", Search::Where{}, r, &cache);
+    CHECK(r.Matches.size() == 19 && r.Matches.count(macros[3]->Id) == 0);
+
+    // Changes without a new generation: every one found within kCheckEvery runs.
+    for (Node* m : macros) m->Lines[0].Message = "changed";
+    size_t runs = 0;
+    do
+    {
+        Search::Run(t.Root(), "hello", Search::Where{}, r, &cache);
+        runs++;
+    } while (!r.Matches.empty() && runs < 100);
+    CHECK(r.Matches.empty());
+    CHECK(runs <= Search::FoldCache::kCheckEvery);
+    CHECK(runs > 1); // not all at once: most nodes were trusted on the first run
+
+    // And they're right: the same as a search without the cache.
+    Search::Result plain;
+    Search::Run(t.Root(), "changed", Search::Where{}, plain);
+    Search::Run(t.Root(), "changed", Search::Where{}, r, &cache);
+    CHECK(plain.Matches == r.Matches);
 }
 
 void RunSearchTests()
@@ -225,4 +284,5 @@ void RunSearchTests()
     TestActiveOnly();
     TestNoteSearch();
     TestFoldCache();
+    TestFoldCacheGen();
 }

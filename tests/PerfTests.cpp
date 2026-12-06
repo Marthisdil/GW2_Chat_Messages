@@ -110,9 +110,9 @@ static void TestRows()
     CHECK(header.find("limit 10 min") != std::string::npos);
     const std::string columns = LastLine(header);
     const size_t cells = Cells(columns);
-    CHECK(cells == 27);
+    CHECK(cells == 29);
     CHECK(columns.find("library_ms") != std::string::npos);
-    CHECK(columns.find(",options_ms,tests_ms,wndproc_max_us,") != std::string::npos);
+    CHECK(columns.find(",options_ms,tests_ms,cursor_ms,search_ms,wndproc_max_us,") != std::string::npos);
 
     Perf::Context c;
     c.Gameplay = true;
@@ -156,6 +156,7 @@ static void TestCounted()
     {
         const auto s = static_cast<Perf::Section>(i);
         CHECK(Perf::Counted(s) == (s != Perf::Section::Tests));
+        CHECK(Perf::Nested(s) == (s == Perf::Section::Search));
     }
     CHECK(std::string(Perf::SectionKey(Perf::Section::Tests)) == "tests_ms");
 }

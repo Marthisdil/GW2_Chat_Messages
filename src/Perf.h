@@ -25,6 +25,8 @@ namespace Perf
         Saves,     // saves, backups and the map list check (Ui::Render's end)
         Options,   // the addon's page in Nexus > Options
         Tests,     // the test checklist windows (In-game tests, Screenshots needed): timed, not counted
+        Cursor,    // GameCursor::NewFrame: the game's cursor, measured when a new one shows
+        Search,    // Search::Run (both searches): inside Library or QuickMenu, also counted there (Nested)
         Count
     };
     constexpr size_t kSections = static_cast<size_t>(Section::Count);
@@ -33,6 +35,9 @@ namespace Perf
     // they're only in builds made on the owner's PC, and are open while testing to read the
     // steps, so counting them would make a recording say more than a player's game pays.
     bool Counted(Section aSection);
+    // Whether a section is timed inside another one (its time is in both): the search, inside the
+    // library or the quick menu. perf_report.ps1 leaves it out when it adds the sections up.
+    bool Nested(Section aSection);
 
     constexpr double   kSlowAddonMs  = 2.0;  // an addon frame over this counts as slow (and is a spike)
     constexpr double   kSlowGameMs   = 50.0; // a game frame over this is a spike (under 20 fps)

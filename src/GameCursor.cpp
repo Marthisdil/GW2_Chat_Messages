@@ -104,7 +104,7 @@ namespace
     }
 }
 
-void GameCursor::NewFrame()
+bool GameCursor::NewFrame()
 {
     CURSORINFO ci{};
     ci.cbSize = sizeof(ci);
@@ -112,7 +112,7 @@ void GameCursor::NewFrame()
     if (!GetCursorInfo(&ci) || !(ci.flags & CURSOR_SHOWING) || !ci.hCursor)
     {
         if (!s_EverSeen) s_Scale = Fallback();
-        return;
+        return false;
     }
     // The game makes new cursors when the interface size or mouse contrast changes, and a new one
     // could get a freed handle's value: forget what was measured every 30 s (cheap to redo).
@@ -123,18 +123,19 @@ void GameCursor::NewFrame()
         s_SeenSince = now;
         s_Last      = nullptr;
     }
-    if (ci.hCursor == s_Last) return;
+    if (ci.hCursor == s_Last) return false;
     s_Last     = ci.hCursor;
     s_EverSeen = true;
     const auto it = std::find_if(s_Seen.begin(), s_Seen.end(), [&](const Seen& s) { return s.Cursor == ci.hCursor; });
     if (it != s_Seen.end())
     {
         s_Scale = it->Scale;
-        return;
+        return false;
     }
     s_Scale = Measure(ci.hCursor);
     if (s_Seen.size() >= kMaxSeen) s_Seen.clear();
     s_Seen.push_back({ci.hCursor, s_Scale});
+    return true;
 }
 
 void GameCursor::Push()

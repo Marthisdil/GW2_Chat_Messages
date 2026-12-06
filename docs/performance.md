@@ -19,10 +19,16 @@ Every frame, `Ui::Render`:
   its measured height, `RowOutOfView`; an open folder's children are still walked, cheaply), with
   cached row labels and a cached search; the quick menu
   uses a cached "active here" list and a cached search. Both searches look in folded text kept
-  per node (`Search::FoldCache`): a node is folded again only when one of its texts changed
-  (checked by a plain compare), so a key typed in a search box, an edit to one line or the
-  twice-a-second refresh no longer folds the whole library (with 1,046 macros: 0.95 ms a search
-  before, 0.32 ms after).
+  per node (`Search::FoldCache`): a node is folded again only when one of its texts changed, so a
+  key typed in a search box, an edit to one line or the twice-a-second refresh no longer folds
+  the whole library (with 1,046 macros: 0.95 ms a search before, 0.32 ms after). A node is
+  checked by a fingerprint of its texts, not a copy of them, and while the library's
+  generation hasn't changed (`FoldCache::SetGen`: `s_TreeGen`, and the language) a search checks
+  only one node in eight, a different eighth each time: a change that skipped `MarkDirty` is
+  still found within 4 s, and any `MarkDirty` checks every node again. The search itself still
+  runs twice a second. With the CPU's caches emptied first, as the game leaves them, a search of
+  1,046 macros went from 0.72-0.98 ms to 0.46-0.71 ms (2026-12-05); in game it measured 2.2-3.5
+  ms before (X6 with `aa8bd12`). The rest is the search reading every folded text.
 - Saves and backups: the tree is copied a slice a frame (`MacroTree::TreeCopier`, about 0.25 ms
   a frame, three or four frames for 1,046 macros); the writer thread turns the copy into JSON
   (6-8 ms on the render thread before, 2026-12-05).
@@ -83,7 +89,12 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   menu), and the sections: languages, poll (sender, map, link files, hotkeys), library window,
   quick menu, other windows, saves (saves, backups, map list check), options page, and the test
   checklist windows (`tests_ms`: timed but left out of the addon's time, `Perf::Counted`, since
-  they're open while testing and no player's game has them; 2026-12-05). Also the
+  they're open while testing and no player's game has them; 2026-12-05). Since 2026-12-05 also
+  the game's cursor (`cursor_ms`: `GameCursor::NewFrame`, with a `new cursor` event each time
+  one not seen before is measured) and the search (`search_ms`: both searches, timed inside the
+  library or the quick menu, so `perf_report.ps1` doesn't add it to them: `Perf::Nested`). The
+  report shows what's left as **in no part**: the addon's time outside every section. The
+  recorder's own once-a-second work (the second's row) isn't counted as the addon's. Also the
   slowest pass through the hotkey hook (`Hotkeys.cpp`) each second (not Sender's hook: its
   passes are the send steps, mostly the game handling our keys). Not recording costs one `bool` check
   per scope.
