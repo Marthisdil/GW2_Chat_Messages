@@ -1475,7 +1475,24 @@ unload. Hotkeys are kept only if "Keep hotkeys" is ticked; it starts unticked fo
 import, each time a source is loaded (changed 2026-11-22, security review: a shared file's
 hotkey would send its macro on an ordinary key press). While it's ticked, the preview shows
 each macro's hotkey as `Name  [key]`. Link files are never exported or imported. A Replace
-keeps the existing item's id and place. Since 2026-11-23 the addon creates `imports\` and
+keeps the existing item's id and place.
+
+**Note where it came from** (owner, 2026-12-06): an import option, ticked again each time a source
+is loaded, that puts one line at the top of every imported macro's note:
+`Imported 2026-12-05 23:41 UTC from Blish HUD (Chat Shorts).` (`Exchange::SourceNoteLine`: one
+whole sentence per kind of source, `Package::Kind`: an export file, a text file, the clipboard,
+someone's library, Blish HUD; in the language active at the import; the time in UTC, as the
+import is applied). Only the kind of source, never a file name or path. A first line that
+is one of these sentences, in English or the active language, with a ` YYYY-MM-DD HH:MM UTC` time
+in it (`IsSourceLine`, at most 200 bytes) is replaced, not stacked, so re-importing your own exports
+keeps one line; a line of the user's own that only has a time in it is kept (review, 2026-12-06:
+matching the time alone would have deleted it). A line in another language is kept below the new
+one. The note is then cleaned as always (10 lines, 1,000 bytes): past the size limit its end is
+cut, and a note already at 10 lines gets its last two lines joined; either way the preview marks
+the macro **NOTE SHORTENED** with a count above it. Folders have no
+note. Not behind Advanced options: it's harmless (never sent, the line can be deleted), useful to
+every player, and can be unticked for your own backups. No saved-file change: it only writes the
+existing note field. Since 2026-11-23 the addon creates `imports\` and
 `exports\` when it loads (`Ui::Init`), the toolbar has **Exports folder** (in its **Import and
 export** menu since 2026-11-30), and the "Exported to
 ..." message has **Open exports folder**; the Import window already had **Open imports

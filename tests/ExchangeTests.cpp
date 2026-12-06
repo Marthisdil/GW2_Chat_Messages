@@ -992,8 +992,93 @@ static void TestFolderFilterImport()
     CHECK(j["root"]["children"][0]["game_modes"] == nlohmann::json::array({"wvw"}));
 }
 
+// "Note where it came from": the line at the top of each imported macro's note.
+static void TestSourceNote()
+{
+    // 2026-12-05 23:41:07 UTC
+    const std::time_t when = 1796514067;
+    const std::string blish = SourceNoteLine(ESource::BlishHud, when);
+    CHECK(blish == "Imported 2026-12-05 23:41 UTC from Blish HUD (Chat Shorts).");
+    CHECK(SourceNoteLine(ESource::JsonFile, when) == "Imported 2026-12-05 23:41 UTC from an export file.");
+    CHECK(SourceNoteLine(ESource::TextFile, when).find("a text file") != std::string::npos);
+    CHECK(SourceNoteLine(ESource::Clipboard, when).find("the clipboard") != std::string::npos);
+    CHECK(SourceNoteLine(ESource::Library, when).find("someone's library") != std::string::npos);
+    CHECK(SourceNoteLine(ESource::Unknown, when) == "Imported 2026-12-05 23:41 UTC.");
+
+    // Only the addon's own sentence (English or the active language); a user's own line with a time isn't.
+    CHECK(IsSourceLine(blish));
+    CHECK(IsSourceLine(SourceNoteLine(ESource::Unknown, when)));
+    CHECK(!IsSourceLine("Raid starts 2026-12-10 20:00 UTC"));
+    CHECK(!IsSourceLine("Imported 2026-12-05 23:41 UTC from the guild bank."));
+    CHECK(!IsSourceLine("Importiert am 2026-12-05 23:41 UTC aus Blish HUD (Chat Shorts).")); // German, not active
+    CHECK(!IsSourceLine("Meet at 2026-12-05 23:41 in LA"));   // no UTC
+    CHECK(!IsSourceLine("2026-12-05 23:41 UTC at the start")); // no space before it
+    CHECK(!IsSourceLine("Imported 2026-1-05 23:41 UTC."));     // not the shape
+    CHECK(!IsSourceLine(std::string(kMaxSourceLineBytes, 'x') + " 2026-12-05 23:41 UTC"));
+    CHECK(!IsSourceLine(""));
+
+    // Added at the top; an earlier import's line is swapped, not stacked.
+    CHECK(NoteWithSource("", blish) == blish);
+    CHECK(NoteWithSource("Mine.\nSecond.", blish) == blish + "\nMine.\nSecond.");
+    const std::string older = SourceNoteLine(ESource::JsonFile, when - 86400);
+    CHECK(NoteWithSource(older + "\r\nMine.", blish) == blish + "\nMine.");
+    CHECK(NoteWithSource(older, blish) == blish);
+    CHECK(NoteWithSource("Mine.\n" + older, blish) == blish + "\nMine.\n" + older); // only the first line
+
+    // Too long with the line: the end is cut, and the preview is told.
+    bool cut = true;
+    NoteWithSource("short", blish, &cut);
+    CHECK(!cut);
+    const std::string full(MacroTree::kMaxNoteLength, 'a');
+    const std::string withLine = NoteWithSource(full, blish, &cut);
+    CHECK(cut && withLine.size() <= MacroTree::kMaxNoteLength && withLine.rfind(blish + "\n", 0) == 0);
+    // A user's first line with a time stays below the new line.
+    CHECK(NoteWithSource("Raid starts 2026-12-10 20:00 UTC", blish) == blish + "\nRaid starts 2026-12-10 20:00 UTC");
+    // At the line limit: the last two lines join, and that's marked too.
+    std::string ten = "1";
+    for (int i = 2; i <= 10; i++) ten += "\n" + std::to_string(i);
+    CHECK(NoteWithSource(ten, blish, &cut) == blish + "\n1\n2\n3\n4\n5\n6\n7\n8\n9 10" && cut);
+    std::string nine = "1";
+    for (int i = 2; i <= 9; i++) nine += "\n" + std::to_string(i);
+    NoteWithSource(nine, blish, &cut);
+    CHECK(!cut);
+
+    // Through the plan and Apply: new and replaced macros get it; folders have no note.
+    Tree t;
+    MakeLibrary(t); // "Hello" (macro) at the top
+    Child(t.Root(), "Hello", ENodeType::Macro)->Note = "My own note.";
+    Package p = Pkg(R"J({"format":1,"root":{"children":[
+        {"type":"macro","name":"Hello","note":")J" + older + R"J(\nTheirs.","lines":[{"channel":"say","message":"hi"}]},
+        {"type":"macro","name":"Long","note":")J" + full + R"J(","lines":[{"channel":"say","message":"x"}]},
+        {"type":"folder","name":"Box","children":[{"type":"macro","name":"In","lines":[]}]}]}})J");
+    Options o;
+    o.MacroConflict = EChoice::Replace;
+    o.SourceNote    = blish;
+    Plan plan = BuildPlan(t, t.Root(), p.Items, o);
+    CHECK(plan.NotesCut == 1);
+    CHECK(Apply(t, t.Root(), plan, o) == 4);
+    const Node* hello = Child(t.Root(), "Hello", ENodeType::Macro);
+    CHECK(hello && hello->Note == blish + "\nTheirs."); // the import's note, with the new line
+    const Node* box = Child(t.Root(), "Box", ENodeType::Folder);
+    CHECK(box && box->Note.empty() && box->Children.size() == 1 && box->Children[0]->Note == blish);
+
+    // Unticked: notes come as they are.
+    Tree u;
+    Options off;
+    Plan none = BuildPlan(u, u.Root(), p.Items, off);
+    CHECK(none.NotesCut == 0);
+    Apply(u, u.Root(), none, off);
+    const Node* h2 = Child(u.Root(), "Hello", ENodeType::Macro);
+    CHECK(h2 && h2->Note == older + "\nTheirs.");
+
+    // The readers say what they read.
+    CHECK(FromJsonText(R"({"format":1})").Kind == ESource::JsonFile);
+    CHECK(FromRawText("x", "/s hi").Kind == ESource::TextFile);
+}
+
 void RunExchangeTests()
 {
+    TestSourceNote();
     TestFolderFilterImport();
     TestExportPick();
     TestTranslatedMessages();

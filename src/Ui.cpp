@@ -4679,6 +4679,8 @@ namespace
 
     std::unique_ptr<Exchange::Package> s_ImportPkg;
     Exchange::Options                  s_ImportOpt;
+    // "Note where it came from": ticked again for every import (Exchange::SourceNoteLine).
+    bool                               s_ImportNoteSource = true;
     std::string                        s_ImportPath;
     std::vector<std::filesystem::path> s_ImportList;
     bool                               s_ImportListStale = true;
@@ -4704,6 +4706,7 @@ namespace
         s_ImportOpt.PerItem.clear(); // keyed by the old package's nodes
         s_ImportOpt.Unselected.clear();
         s_ImportOpt.KeepHotkeys = false; // every import starts with hotkeys off, even after one that kept them
+        s_ImportNoteSource = true;       // and with where it came from noted
         if (!aPkg.Ok())
         {
             if (aPkg.Source.empty()) ShowError(T("Opened it in the Import window"), std::string(T("It can't be imported.")) + " " + aPkg.Error);
@@ -4984,6 +4987,9 @@ namespace
             PlanFlag(T("[COMES WITHOUT ITS HOTKEY]"), T("It replaces one of yours, and its hotkey has no Ctrl, Alt or Shift or is already yours, so it isn't imported."));
         if (aItem.LosesOwnHotkey)
             PlanFlag(T("[YOUR HOTKEY GOES]"), T("The macro it replaces has a hotkey, which is removed. Set one again in the editor if you want it."));
+        if (aItem.NoteCut)
+            PlanFlag(T("[NOTE SHORTENED]"), T("Its note is full, so with the line saying where it came from, the end of the note is cut.\n"
+                                              "Untick Note where it came from to keep the whole note."));
     }
 
     void DrawPlanItems(const std::vector<Exchange::PlanItem>& aItems)
@@ -5157,6 +5163,8 @@ namespace
                     Exchange::Package pkg = s_ImportMode == EImportMode::Library ? Exchange::FromJsonText(text)
                                                                                  : Exchange::FromText(T("Pasted macro"), text);
                     pkg.Source = T("Pasted text");
+                    // A pasted library is still someone's library; anything else came from the clipboard.
+                    pkg.Kind = s_ImportMode == EImportMode::Library ? Exchange::ESource::Library : Exchange::ESource::Clipboard;
                     LoadImport(std::move(pkg), true);
                 }
             }
@@ -5412,6 +5420,12 @@ namespace
                 ImGui::SetTooltip("%s", tip);
             }
         }
+        ImGui::Checkbox(T("Note where it came from"), &s_ImportNoteSource);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip(T("Adds a line at the top of each imported macro's note: when it was imported (in UTC) and from what.\n"
+                                "A line from an earlier import is replaced. Untick it to import notes as they are."));
+        // The line, with the time now: it's the time of the import when Import selected is clicked.
+        s_ImportOpt.SourceNote = s_ImportNoteSource ? Exchange::SourceNoteLine(s_ImportPkg->Kind, std::time(nullptr)) : std::string();
         for (const std::string& w : s_ImportPkg->Warnings) ImGui::TextColored(kWarnColor, "%s", w.c_str());
 
         // Built every frame against the live library, so the preview is always what Import does.
@@ -5443,6 +5457,9 @@ namespace
             ImGui::TextColored(kWarnColor, T("%zu replacing macro(s) come without their hotkey (marked COMES WITHOUT ITS HOTKEY): it has no Ctrl, Alt or Shift, or is already yours."), plan.HotkeysCleared);
         if (plan.OwnHotkeysLost)
             ImGui::TextColored(kWarnColor, T("%zu of your macros lose their hotkey when replaced (marked YOUR HOTKEY GOES)."), plan.OwnHotkeysLost);
+        if (plan.NotesCut)
+            ImGui::TextColored(kWarnColor, T("%zu note(s) are too long for the line saying where they came from (marked NOTE SHORTENED): their end is cut."),
+                               plan.NotesCut);
         ImGui::TextDisabled(T("Tick what to import. A folder's tick brings everything inside it."));
         UiFont::Row selRow;
         if (ImGui::SmallButton(T("Select all"))) Exchange::SelectAll(s_ImportOpt, s_ImportPkg->Items, true);

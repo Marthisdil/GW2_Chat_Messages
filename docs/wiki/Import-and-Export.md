@@ -114,6 +114,12 @@ Pick it in one of these ways:
   their hotkeys (a hotkey sends its macro whenever you press that key, and could clash with
   yours). Tick it for your own exports; the preview then shows each macro's hotkey next to its
   name, like `Stack  [Ctrl+F1]`.
+- **Note where it came from** (ticked at first, for every import): puts a line at the top of
+  each imported macro's [note](Editing-Macros#note), like `Imported 2026-12-05 23:41 UTC from Blish HUD (Chat
+  Shorts).` The time is in UTC, and the source is the kind of thing it came from (an export
+  file, a text file, the clipboard, someone's library or Blish HUD), not a file name. If the note
+  already starts with such a line from an earlier import, that line is replaced, so importing
+  your own export again doesn't stack them up. Untick it to import notes as they are.
 
 ### 3. Check the preview
 
@@ -135,6 +141,7 @@ them (hover a mark to see why):
 | **YOUR HOTKEY** | (Keep hotkeys ticked) One of your macros already has this hotkey, and both can be active at once (their filters overlap): there, the key sends nothing. |
 | **COMES WITHOUT ITS HOTKEY** | It replaces one of yours, and its hotkey is one of the two kinds above, so the hotkey isn't imported. |
 | **YOUR HOTKEY GOES** | The macro it replaces has a hotkey of its own, which is removed. |
+| **NOTE SHORTENED** | (Note where it came from ticked) Its note is already full, so with the added line its end is cut. Untick the option to keep the whole note. |
 
 A new macro (not replacing one) keeps a marked hotkey if **Keep hotkeys** is ticked: change it in
 the editor, or untick the macro. After **Import selected**, the line with **Undo import** also

@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Imported macros say where they came from:** a new import option, **Note where it came
+  from** (ticked at first), puts a line at the top of each imported macro's note with the date
+  and time (in UTC) and the kind of source: an export file, a text file, the clipboard, someone's
+  library or Blish HUD. Importing the same macro again replaces that line instead of adding
+  another. A note that's already full is shortened at its end, and the preview marks it
+  **NOTE SHORTENED**.
+
 ### Fixed
 - **Import preview:** importing from Blish HUD (or a whole library) could show no list of macros
   to tick in the preview, only the totals. The list now always keeps a few rows, and the

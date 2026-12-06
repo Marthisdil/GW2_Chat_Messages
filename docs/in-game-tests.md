@@ -99,7 +99,7 @@ current build.
 | 17 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 18 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 19 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet | Before |
-| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J12 failed (`0f24b98`: no list in the preview), fixed: re-test. The rest not run yet. | Before |
+| 20 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J12 failed (`0f24b98`: no list in the preview), fixed: re-test. J13 new. The rest not run yet. | Before |
 | 21 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 22 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet | Before |
 | 23 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
@@ -1091,6 +1091,20 @@ Click **Import selected**, then send one imported macro: it arrives as it did fr
 click **Load from Blish HUD**: the error window names the path it looked in. Put a copy of
 `macros.db` in `imports\`: it's listed (a `macros-log.db` isn't) and loads when clicked. Rename
 the folder back. Keys and Tab still work in the game afterwards.
+
+**J13. Where it came from.** Right-click `Say` > Export > **Copy to the clipboard**. Open
+**Import...** > **Paste from clipboard**: **Note where it came from** is ticked (with Advanced
+options off and on). Import (keep both): the new `Say (2)`'s note starts with `Imported <today's
+date and time> UTC from the clipboard.`, in UTC (compare with the clock in Windows: UTC is
+not your local time), above the note `Say` had. Export `Say (2)` to the clipboard and import it
+again: the new copy has one such line, with the new time (the old one is replaced, not stacked).
+Give a macro a note of 10 full lines (paste the same long sentence until the editor stops),
+export and import it: it's marked **NOTE SHORTENED**, with a line above the preview counting it;
+after the import its note starts with the line and its end is cut. Untick **Note where it came
+from** before importing: the notes come as they were. Load a `.txt` from `imports\`: the line says
+`from a text file.` Switch the language to German and import again: the line is in German, and
+importing that macro once more (still in German) replaces it. Give a macro the note
+`Raid starts 2026-12-10 20:00 UTC`, export and import it: that line stays, below the new one.
 ### U. Duplicate, notes, and the map list after a game update
 
 Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6
@@ -1515,7 +1529,7 @@ Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6  Y7  Y8 (any 
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
-J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):
+J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):  J13
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 N1 (pasted text; System line right?):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup and last-send lines):
 K1  K2  K3  K4  K5  K6  K7
