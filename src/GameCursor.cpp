@@ -163,6 +163,7 @@ bool GameCursor::NewFrame()
         s_Seen.clear();
         s_SeenSince = now;
         s_Last      = nullptr;
+        s_Asked     = nullptr; // an answer that never came (a job that failed) doesn't block a cursor for good
     }
     const bool came = TakeDone();
 
