@@ -756,20 +756,19 @@ ImGui 1.80 keeps a tooltip out of a box of `24 * style.MouseCursorScale` px righ
 the mouse's hotspot (`FindBestWindowPosForPopup`; it tries right of the box, then below, above,
 left). GW2's cursor grows with the interface size and the mouse contrast setting, so at a big
 interface size it covered the start of the text (owner's report, 2026-12-04).
-- **The real cursor:** once a frame `GameCursor::NewFrame` calls `GetCursorInfo` (cheap). A
-  cursor handle not seen before is measured once (`GetIconInfo` + `GetDIBits` of its bitmaps,
-  at most 512 px) on GameCursor's own thread (a `WorkQueue`, started in `GameCursor::Init` and
-  stopped in `Shutdown`; one waiting measurement, a newer cursor replaces it), since reading a
-  game cursor's bitmap took up to 42 ms in one frame (X6 with `9b2c948`, 2026-12-06). The size
-  from before is kept until the answer comes (a few frames), and the answer is kept (up to 32 handles, forgotten every 30 s, since a new cursor made after
+- **The real cursor:** GameCursor's own thread (started in `GameCursor::Init`, joined in
+  `Shutdown`) calls `GetCursorInfo` every 100 ms. A cursor handle not seen before is measured
+  there once (`GetIconInfo` + `GetDIBits` of its bitmaps, at most 512 px) and kept (up to 32 handles, forgotten every 30 s, since a new cursor made after
   an interface size or contrast change could get a freed handle's value); `CursorSize` finds how far its visible pixels
   reach right of and below the hotspot (alpha; for a cursor without alpha the masks, or its
   non-black colour when the mask is all black) and
   turns that into a scale (`ScaleFor`: reach + 6 px over 24, at least 1, reach capped at 256).
-  Hidden cursor before any was seen, the first cursor until its answer comes, or a failed read
-  (also a cursor the game freed before the thread read it): Windows' cursor size
-  (`SM_CXCURSOR`/`SM_CYCURSOR`) instead. The thread hands answers back under a lock that is
-  held only to add or take them, never during the read.
+  Hidden cursor before any was seen, or a failed read: Windows' cursor size
+  (`SM_CXCURSOR`/`SM_CYCURSOR`) instead. The thread hands the scale over in an atomic, which
+  `GameCursor::NewFrame` reads once a frame; a changed cursor's size shows within 100 ms.
+  **Why a thread** (X6): reading a new cursor's bitmap took up to 42 ms in one frame (`9b2c948`,
+  2026-12-06), and with that moved off, `GetCursorInfo` itself still took up to 19 ms while the
+  game changed its cursor (`2912e26`, 2026-12-07).
 - **Where it applies:** `GameCursor::Push`/`Pop` around our windows in `Ui::Render`, the Quick
   Access menu and Nexus' options page set `style.MouseCursorScale` (never lower than Nexus'
   value) and put it back, so every tooltip of ours clears the cursor with no change where it's
@@ -777,8 +776,8 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Not done:** anchoring the (?) tooltips beside the marker (the pointer sits on the marker, so
   the cursor would still cover it), and a table by MumbleLink's interface size (guessed numbers,
   and it can't see the contrast setting).
-- **Render-thread budget:** one `GetCursorInfo` per frame and a look for the thread's answers;
-  the bitmap is never read on the render thread (since 2026-12-06).
+- **Render-thread budget:** two atomic reads a frame; no cursor call on the render thread
+  (since 2026-12-07).
 - **Advanced options:** not behind the box (a look every player needs).
 
 ## Text size

@@ -108,7 +108,7 @@ namespace
         Sender::Init();  // its WndProc hook only reacts to our own private message
         Hotkeys::Init(); // its WndProc hook only reads key presses, never blocks them
         PerfRec::Init(); // the frame recorder: only in builds made on the owner's PC (PerfRecorder.h)
-        GameCursor::Init(); // measures a new game cursor on its own thread (tooltips clear of it)
+        GameCursor::Init(); // looks at the game's cursor on its own thread (tooltips clear of it)
         PieUi::Init();   // Pie UI's theme, if it's loaded: its handlers only copy the checked payload
 
         // Quick Access textures must exist before the shortcut is added.
@@ -149,7 +149,7 @@ namespace
 
         PerfRec::Shutdown(); // a recording stops (its last rows go to the writer thread)
         Hotkeys::Shutdown(); // no new presses from here on
-        GameCursor::Shutdown(); // no frame draws any more: lets a measurement finish, ends its thread
+        GameCursor::Shutdown(); // no frame draws any more: stops and joins the cursor thread
         Sender::Shutdown(); // joins the send thread, then removes the WndProc hook
         Ui::Shutdown();     // saves pending changes
         Languages::Shutdown(); // after Ui: nothing draws translated text any more

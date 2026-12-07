@@ -1,13 +1,16 @@
 #include "GameCursor.h"
 
 #include "CursorSize.h"
-#include "WorkQueue.h"
 #include "imgui.h"
 
 #include <windows.h>
 
 #include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <condition_variable>
 #include <mutex>
+#include <thread>
 #include <vector>
 
 namespace
@@ -15,29 +18,36 @@ namespace
     struct Seen
     {
         HCURSOR Cursor;
-        float   Scale; // 0: the read failed (Windows' cursor size is used)
+        float   Scale;
     };
 
     constexpr size_t kMaxSeen   = 32;  // the game uses a handful; forget them all past this
     constexpr int    kMaxBitmap = 512; // a bigger bitmap isn't read (the fallback is used)
 
     constexpr ULONGLONG kForgetMs = 30000;
+    constexpr auto      kPollEvery = std::chrono::milliseconds(100); // a new size shows within a tenth of a second
 
-    // Render thread only.
-    std::vector<Seen>  s_Seen;
-    ULONGLONG          s_SeenSince = 0;
-    HCURSOR            s_Last     = nullptr;
-    HCURSOR            s_Asked    = nullptr; // the cursor whose measurement is waiting or running
-    bool               s_EverSeen = false;   // a cursor was seen showing at least once
-    float              s_Scale    = 1.0f;
-    float              s_Fallback = 0.0f;    // from Windows' cursor size, read once
-    std::vector<float> s_Saved;              // Nexus' MouseCursorScale, per Push
+    // Handed from the cursor thread to the render thread.
+    std::atomic<float>    s_Shared{1.0f};   // the scale for the cursor showing (or the last one)
+    std::atomic<unsigned> s_MeasuredCount{0}; // new cursors measured so far
 
-    // The measuring thread hands its answers over here; the lock is held only to add or take
-    // them, never while a bitmap is read. The thread is declared last, so it's destroyed first.
-    std::mutex        s_DoneLock;
-    std::vector<Seen> s_Done;
-    WorkQueue         s_Thread;
+    // The cursor thread only.
+    std::vector<Seen> s_Seen;
+    ULONGLONG         s_SeenSince = 0;
+    HCURSOR           s_Last      = nullptr;
+    bool              s_EverSeen  = false; // a cursor was seen showing at least once
+    float             s_Fallback  = 0.0f;  // from Windows' cursor size, read once
+
+    // Starting and stopping the thread.
+    std::mutex              s_StopLock;
+    std::condition_variable s_StopWake;
+    bool                    s_Stop = false;
+    std::thread             s_Thread;
+
+    // The render thread only.
+    unsigned           s_SeenCount = 0;
+    float              s_Scale     = 1.0f;
+    std::vector<float> s_Saved; // Nexus' MouseCursorScale, per Push
 
     float Fallback()
     {
@@ -50,8 +60,6 @@ namespace
         }
         return s_Fallback;
     }
-
-    float ScaleOf(const Seen& aSeen) { return aSeen.Scale > 0.0f ? aSeen.Scale : Fallback(); }
 
     // A bitmap's pixels as 32-bit values, rows from the top. Empty on failure.
     std::vector<uint32_t> ReadBits(HDC aDc, HBITMAP aBitmap, int aWidth, int aRows)
@@ -68,12 +76,10 @@ namespace
         return bits;
     }
 
-    // The measuring thread. 0 when the cursor can't be read (it may be gone by now: the game
-    // frees cursors it replaces, and then GetIconInfo just fails).
     float Measure(HCURSOR aCursor)
     {
         ICONINFO ii{};
-        if (!GetIconInfo(aCursor, &ii)) return 0.0f;
+        if (!GetIconInfo(aCursor, &ii)) return Fallback();
         struct Free // GetIconInfo hands us copies of both bitmaps
         {
             ICONINFO& I;
@@ -85,15 +91,15 @@ namespace
         } free{ii};
 
         BITMAP bm{};
-        if (!ii.hbmMask || !GetObject(ii.hbmMask, sizeof(bm), &bm)) return 0.0f;
+        if (!ii.hbmMask || !GetObject(ii.hbmMask, sizeof(bm), &bm)) return Fallback();
         const bool mono  = ii.hbmColor == nullptr;
         const int  w     = bm.bmWidth;
         const int  maskH = bm.bmHeight;
         const int  h     = mono ? maskH / 2 : maskH;
-        if (w <= 0 || h <= 0 || w > kMaxBitmap || maskH > kMaxBitmap) return 0.0f;
+        if (w <= 0 || h <= 0 || w > kMaxBitmap || maskH > kMaxBitmap) return Fallback();
 
         HDC dc = GetDC(nullptr);
-        if (!dc) return 0.0f;
+        if (!dc) return Fallback();
         std::vector<uint8_t> visible;
         const std::vector<uint32_t> mask = ReadBits(dc, ii.hbmMask, w, maskH);
         if (!mask.empty())
@@ -111,95 +117,87 @@ namespace
             }
         }
         ReleaseDC(nullptr, dc);
-        if (visible.empty()) return 0.0f;
+        if (visible.empty()) return Fallback();
         const CursorSize::Extent e = CursorSize::Measure(visible, w, h, static_cast<int>(ii.xHotspot), static_cast<int>(ii.yHotspot));
-        if (e.Right <= 0 && e.Down <= 0) return 0.0f;
+        if (e.Right <= 0 && e.Down <= 0) return Fallback();
         return CursorSize::ScaleFor(e);
     }
 
-    void Remember(const Seen& aSeen)
+    // One look at the cursor, on the cursor thread.
+    void Check()
     {
+        CURSORINFO ci{};
+        ci.cbSize = sizeof(ci);
+        // Hidden (mouse look) or unknown: keep the last size, or Windows' cursor size before the first.
+        if (!GetCursorInfo(&ci) || !(ci.flags & CURSOR_SHOWING) || !ci.hCursor)
+        {
+            if (!s_EverSeen) s_Shared.store(Fallback());
+            return;
+        }
+        // The game makes new cursors when the interface size or mouse contrast changes, and a new
+        // one could get a freed handle's value: forget what was measured every 30 s (cheap to redo).
+        const ULONGLONG now = GetTickCount64();
+        if (now - s_SeenSince >= kForgetMs)
+        {
+            s_Seen.clear();
+            s_SeenSince = now;
+            s_Last      = nullptr;
+        }
+        if (ci.hCursor == s_Last) return;
+        s_Last     = ci.hCursor;
+        s_EverSeen = true;
+        const auto it = std::find_if(s_Seen.begin(), s_Seen.end(), [&](const Seen& s) { return s.Cursor == ci.hCursor; });
+        if (it != s_Seen.end())
+        {
+            s_Shared.store(it->Scale);
+            return;
+        }
+        const float scale = Measure(ci.hCursor);
         if (s_Seen.size() >= kMaxSeen) s_Seen.clear();
-        s_Seen.push_back(aSeen);
+        s_Seen.push_back({ci.hCursor, scale});
+        s_Shared.store(scale);
+        s_MeasuredCount.fetch_add(1);
     }
 
-    // Takes the measuring thread's answers; true when one came in.
-    bool TakeDone()
+    void Main()
     {
-        std::vector<Seen> done;
+        std::unique_lock<std::mutex> lock(s_StopLock);
+        while (!s_Stop)
         {
-            const std::lock_guard<std::mutex> lock(s_DoneLock);
-            done.swap(s_Done);
+            lock.unlock();
+            Check();
+            lock.lock();
+            s_StopWake.wait_for(lock, kPollEvery, [] { return s_Stop; });
         }
-        for (const Seen& d : done)
-        {
-            if (d.Cursor == s_Asked) s_Asked = nullptr;
-            Remember(d);
-            if (d.Cursor == s_Last) s_Scale = ScaleOf(d);
-        }
-        return !done.empty();
     }
 }
 
 void GameCursor::Init()
 {
-    s_Thread.Start();
+    s_Shared.store(Fallback()); // until the thread's first look
+    {
+        const std::lock_guard<std::mutex> lock(s_StopLock);
+        s_Stop = false;
+    }
+    if (!s_Thread.joinable()) s_Thread = std::thread(Main);
 }
 
 void GameCursor::Shutdown()
 {
-    s_Thread.Stop();
-    const std::lock_guard<std::mutex> lock(s_DoneLock);
-    s_Done.clear();
+    {
+        const std::lock_guard<std::mutex> lock(s_StopLock);
+        s_Stop = true;
+    }
+    s_StopWake.notify_all();
+    if (s_Thread.joinable()) s_Thread.join();
 }
 
 bool GameCursor::NewFrame()
 {
-    // The game makes new cursors when the interface size or mouse contrast changes, and a new one
-    // could get a freed handle's value: forget what was measured every 30 s (cheap to redo).
-    const ULONGLONG now = GetTickCount64();
-    if (now - s_SeenSince >= kForgetMs)
-    {
-        s_Seen.clear();
-        s_SeenSince = now;
-        s_Last      = nullptr;
-        s_Asked     = nullptr; // an answer that never came (a job that failed) doesn't block a cursor for good
-    }
-    const bool came = TakeDone();
-
-    CURSORINFO ci{};
-    ci.cbSize = sizeof(ci);
-    // Hidden (mouse look) or unknown: keep the last size, or Windows' cursor size before the first.
-    if (!GetCursorInfo(&ci) || !(ci.flags & CURSOR_SHOWING) || !ci.hCursor)
-    {
-        if (!s_EverSeen) s_Scale = Fallback();
-        return came;
-    }
-    if (ci.hCursor == s_Last) return came;
-    s_Last = ci.hCursor;
-    if (!s_EverSeen) s_Scale = Fallback(); // until the first measurement comes in
-    s_EverSeen = true;
-    const auto it = std::find_if(s_Seen.begin(), s_Seen.end(), [&](const Seen& s) { return s.Cursor == ci.hCursor; });
-    if (it != s_Seen.end())
-    {
-        s_Scale = ScaleOf(*it);
-        return came;
-    }
-    // Not seen: measure it on the thread and keep the size we have meanwhile. One at a time: a
-    // newer cursor replaces the one still waiting (an animated cursor changes every few frames).
-    if (ci.hCursor != s_Asked)
-    {
-        s_Asked              = ci.hCursor;
-        const HCURSOR cursor = ci.hCursor;
-        s_Thread.Post(
-            [cursor]()
-            {
-                const Seen d{cursor, Measure(cursor)};
-                const std::lock_guard<std::mutex> lock(s_DoneLock);
-                s_Done.push_back(d);
-            },
-            "measure");
-    }
+    s_Scale              = s_Shared.load();
+    const unsigned count = s_MeasuredCount.load();
+    const bool     came  = count != s_SeenCount;
+    s_SeenCount          = count;
     return came;
 }
 
