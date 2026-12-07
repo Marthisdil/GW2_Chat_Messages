@@ -193,6 +193,42 @@ namespace
         return s_Gen;
     }
 
+    // Fills the fold cache a few nodes a frame while the library or the quick menu is open, so
+    // the first search finds it ready instead of folding the whole library in one frame (X6 with
+    // b01dbfd: 2.6 ms). The nodes are listed once per library change (s_TreeGen; the pointers are
+    // only used while it's unchanged), then kWarmPerFrame a frame; nothing once all are done.
+    constexpr size_t kWarmPerFrame = 32; // about 0.1 ms a frame; 1,065 macros in about half a second
+    std::vector<const MacroTree::Node*> s_WarmList;
+    size_t                              s_WarmPos = 0;
+    uint64_t                            s_WarmGen = ~0ull;
+
+    void WarmSearch()
+    {
+        const PerfRec::Scope perf(Perf::Section::Search);
+        const uint64_t gen = FoldGen();
+        if (gen != s_WarmGen)
+        {
+            s_WarmGen = gen;
+            s_WarmPos = 0;
+            s_WarmList.clear();
+            std::vector<const MacroTree::Node*> todo{&s_Tree.Root()};
+            while (!todo.empty())
+            {
+                const MacroTree::Node* n = todo.back();
+                todo.pop_back();
+                for (const auto& c : n->Children)
+                {
+                    s_WarmList.push_back(c.get());
+                    todo.push_back(c.get());
+                }
+            }
+        }
+        if (s_WarmPos >= s_WarmList.size()) return;
+        s_FoldCache.SetGen(gen);
+        const size_t end = std::min(s_WarmList.size(), s_WarmPos + kWarmPerFrame);
+        for (; s_WarmPos < end; ++s_WarmPos) s_FoldCache.Warm(*s_WarmList[s_WarmPos]);
+    }
+
     // Runs a search with the fold cache, timed on its own for the frame recorder.
     void RunSearch(const std::string& aQuery, const Search::Where& aWhere, Search::Result& aOut)
     {
@@ -8517,6 +8553,9 @@ void Ui::Shutdown()
     s_SearchCache.Valid = false;
     s_MenuCache.Valid   = false;
     s_FoldCache = Search::FoldCache();
+    s_WarmList.clear();
+    s_WarmPos = 0;
+    s_WarmGen = ~0ull;
     s_RowLabels.clear();
     s_LinkRound.clear();
     s_LinkRoundAt = 0;
@@ -8589,6 +8628,7 @@ void Ui::Render()
         WatchMap();
         SyncLinks(false);
         HandleHotkeys();
+        if (s_ShowMainWindow || ImGui::IsPopupOpen(kQuickMenuPopup)) WarmSearch(); // the first search finds the cache ready
     }
     UiFont::NewFrame();
     bool newCursor = false;
@@ -8687,6 +8727,7 @@ void Ui::RenderQuickAccessMenu()
 {
     UiFont::Push();
     GameCursor::Push();
+    WarmSearch(); // the first search in this menu finds the cache ready
     DrawQuickMenu(s_QaSearch); // no keyboard focus here: click the box to type
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front

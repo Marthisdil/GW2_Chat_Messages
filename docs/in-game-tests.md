@@ -87,7 +87,7 @@ current build.
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7 to X14 passed: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows; `aa8bd12`: 1.27% of the frame, the search's twice-a-second check, spikes outside the timed parts; `9b2c948`: 1.31% of the frame, measuring a new game cursor up to 42 ms; `2912e26`: 1.16%, asking which cursor shows up to 19 ms); re-run it with this build (the cursor is checked only on its own thread). | Before: X6 |
+| 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet | Before |
 | 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet | Before |
 | 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet | Before |
@@ -184,38 +184,15 @@ E1 passed (`9b2c948`): its text is in [Done](#done-passed-checks).
 
 Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 
-### X. Frame recorder and test checklists (before Beta: X6)
+### X. Frame recorder and test checklists
+
+Every X check passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-checks).
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
 first Beta version, re-check X1 on a local build. Turn **Advanced options** on (options page,
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
-
-**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; failed again with `864a8bf`, 2026-12-05: the library open was down to 0.37 ms, but the save took 5.9 ms in one frame, a search about 2 ms a key and twice a second, and the open In-game tests window was counted as the addon's; re-run with the fixes: the save copies a slice a frame, searches keep their folded text, and the test windows are timed apart; failed again with `aa8bd12`, 2026-12-05: 1.27% of the frame on average, the library's search 2.2 to 3.5 ms twice a second while a search was typed, and about 110 spikes of 3 to 13 ms outside every timed part; re-run with the cursor and the search timed on their own and the search's check made cheaper; failed again with `9b2c948`, 2026-12-06: the search is fixed (0.001 ms a frame), but the addon took 1.31% of the frame on average and 127 frames over 2 ms, all of them in measuring a new game cursor (up to 42 ms in one frame, 52 cursors measured); re-run with the cursor measured on its own thread; failed again with `2912e26`, 2026-12-07: 1.16% of the frame and 78 frames over 2 ms, all in the cursor part: asking Windows which cursor shows (`GetCursorInfo`) took up to 19 ms while the game changed it; re-run with the cursor checked only on its own thread)* The recording to keep, for how much the addon costs while it's
-used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
-which says nothing about the library or the quick menu). Use the sample library: pick **10
-minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
-there from X7). It's about 1,050 macros in 163 folders with 22 hotkeys, five to ten times a big
-real library, so if it passes, a real one does. Clicking **Mark** before each step:
-1. Two minutes of normal play with everything closed.
-2. Open the library, click through a few folders and macros, type in the search box, then clear
-   it. Leave it open for a minute while you play.
-3. Open the quick menu (pop-up key and Quick Access icon) a few times; search in it once.
-4. Send five macros: from the library, the quick menu and a hotkey (a sample one,
-   Ctrl+Alt+Shift+F1); `Long` once.
-5. Change a macro (a line's text) so it saves; open the options page for a moment.
-6. Close everything and play until it stops.
-Then run `powershell -NoProfile -ExecutionPolicy Bypass -File tools\perf_report.ps1 -Dir <addon>\perf`
-(it reads the newest recording; the window's **Copy** button copies it with your addon folder filled in) and keep its output with the results. Passes when:
-the addon's average stays under 1% of the frame; no frame over 2 ms in the addon whose sections
-add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
-maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
-`in gameplay`. You can keep **In-game tests** open to read the steps: its time is shown on a
-line of its own (`Not counted above: the test checklist windows`) and isn't part of the addon's.
-The report also says how many slow frames were **mostly in timed parts** (those count against
-the check) and how many **mostly in no timed part**, and shows the cursor and the search on their
-own lines: keep the whole output, it says where the rest of the time went.
 
 ### L. Final checks (before Beta)
 
@@ -1504,7 +1481,6 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-X6 (paste the perf_report.ps1 output):
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
@@ -1595,6 +1571,7 @@ Progress table.
 | X10 | Passed | `bd31bfc` | The report's first line: Nexus version (matches Nexus), system and languages filled in. |
 | X12 | Passed | `aa8bd12` | A big library's tree: rows in place while scrolling, dragging far down, the sideways scrollbar, a search. |
 | X13 | Passed | `aa8bd12` | Saving a big library: after a wait, straight after an edit (unload within a second), Back up now. |
+| X6 | Passed after re-tests | `b01dbfd` | A 10-minute recording with the 1,065-macro sample library: 0.96% of the frame, the hook 45 us; one 3.18 ms frame from the first search (fixed after); the library open at 0.55 ms a frame, accepted by the owner. |
 | E1 | Passed | `9b2c948` | As commander a Broadcast squad line goes out as a squad broadcast; otherwise as squad chat. |
 | AD1 | Passed | `9b2c948` | The Send one line at random tick box, its tooltip and hint, with Advanced options off and on. |
 | AD2 | Passed | `9b2c948` | Send now: one line each time, never the same twice in a row; the status line. |
@@ -2053,6 +2030,31 @@ or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (f
   lines, no line starting with a comma); list items (`- `) start on their own line, with their
   continuation joined to them; a session header that doesn't fit ends with `...` and shows its
   full text in a tooltip; open **Screenshots needed**: the same for its text and headers.
+
+**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; failed again with `864a8bf`, 2026-12-05: the library open was down to 0.37 ms, but the save took 5.9 ms in one frame, a search about 2 ms a key and twice a second, and the open In-game tests window was counted as the addon's; re-run with the fixes: the save copies a slice a frame, searches keep their folded text, and the test windows are timed apart; failed again with `aa8bd12`, 2026-12-05: 1.27% of the frame on average, the library's search 2.2 to 3.5 ms twice a second while a search was typed, and about 110 spikes of 3 to 13 ms outside every timed part; re-run with the cursor and the search timed on their own and the search's check made cheaper; failed again with `9b2c948`, 2026-12-06: the search is fixed (0.001 ms a frame), but the addon took 1.31% of the frame on average and 127 frames over 2 ms, all of them in measuring a new game cursor (up to 42 ms in one frame, 52 cursors measured); re-run with the cursor measured on its own thread; failed again with `2912e26`, 2026-12-07: 1.16% of the frame and 78 frames over 2 ms, all in the cursor part: asking Windows which cursor shows (`GetCursorInfo`) took up to 19 ms while the game changed it; re-run with the cursor checked only on its own thread; passed with `b01dbfd`, 2026-12-07: 0.96% of the frame, the cursor 0.000 ms, the hook 45 us, one 3.18 ms frame from the first search filling its cache (fixed: the cache is now filled ahead of the first search), and the library open at 0.55 ms a frame against 0.04 ms in gameplay, accepted by the owner)* The recording to keep, for how much the addon costs while it's
+used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
+which says nothing about the library or the quick menu). Use the sample library: pick **10
+minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
+there from X7). It's about 1,050 macros in 163 folders with 22 hotkeys, five to ten times a big
+real library, so if it passes, a real one does. Clicking **Mark** before each step:
+1. Two minutes of normal play with everything closed.
+2. Open the library, click through a few folders and macros, type in the search box, then clear
+   it. Leave it open for a minute while you play.
+3. Open the quick menu (pop-up key and Quick Access icon) a few times; search in it once.
+4. Send five macros: from the library, the quick menu and a hotkey (a sample one,
+   Ctrl+Alt+Shift+F1); `Long` once.
+5. Change a macro (a line's text) so it saves; open the options page for a moment.
+6. Close everything and play until it stops.
+Then run `powershell -NoProfile -ExecutionPolicy Bypass -File tools\perf_report.ps1 -Dir <addon>\perf`
+(it reads the newest recording; the window's **Copy** button copies it with your addon folder filled in) and keep its output with the results. Passes when:
+the addon's average stays under 1% of the frame; no frame over 2 ms in the addon whose sections
+add up to it (one that doesn't is the system pausing the game, not the addon); the hotkey hook's
+maximum stays under 1 ms (1000 us); and no `library open` or `sending` row is much slower than
+`in gameplay`. You can keep **In-game tests** open to read the steps: its time is shown on a
+line of its own (`Not counted above: the test checklist windows`) and isn't part of the addon's.
+The report also says how many slow frames were **mostly in timed parts** (those count against
+the check) and how many **mostly in no timed part**, and shows the cursor and the search on their
+own lines: keep the whole output, it says where the rest of the time went.
 
 **X11. Copy buttons for commands.** In **In-game tests**, open session X: under
 X6's text a **Copy** button stands before its `powershell ... perf_report.ps1 ...` command.

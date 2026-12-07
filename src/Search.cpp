@@ -217,20 +217,32 @@ bool Search::FoldCache::Matches(const MacroTree::Node& aNode, const std::string&
         return e.Folded.find(aFoldedQuery) != std::string::npos;
     e.CheckedGen = m_Gen;
     const uint64_t print = Fingerprint(aNode);
-    if (!e.Filled || e.Print != print)
-    {
-        e.Folded.clear();
-        bool first = true;
-        ForEachText(aNode, [&](const std::string& aText) {
-            if (!first) e.Folded += kJoin;
-            first = false;
-            e.Folded += Fold(aText);
-        });
-        e.Print  = print;
-        e.Filled = true;
-        m_Folds++;
-    }
+    if (!e.Filled || e.Print != print) Fill(e, aNode, print);
     return e.Folded.find(aFoldedQuery) != std::string::npos;
+}
+
+bool Search::FoldCache::Warm(const MacroTree::Node& aNode)
+{
+    Entry& e = m_Entries[aNode.Id];
+    e.Round = m_Round; // kept by the next search's Prune, which looks at it anyway
+    if (e.Filled) return false;
+    Fill(e, aNode, Fingerprint(aNode));
+    e.CheckedGen = m_Gen;
+    return true;
+}
+
+void Search::FoldCache::Fill(Entry& aEntry, const MacroTree::Node& aNode, uint64_t aPrint)
+{
+    aEntry.Folded.clear();
+    bool first = true;
+    ForEachText(aNode, [&](const std::string& aText) {
+        if (!first) aEntry.Folded += kJoin;
+        first = false;
+        aEntry.Folded += Fold(aText);
+    });
+    aEntry.Print  = aPrint;
+    aEntry.Filled = true;
+    m_Folds++;
 }
 
 uint64_t Search::FoldCache::Fingerprint(const MacroTree::Node& aNode)

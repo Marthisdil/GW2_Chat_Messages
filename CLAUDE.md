@@ -236,7 +236,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   hotkeys, notes; case and accents ignored) and which tree nodes show, plus the "only active here" filter (`Where`), also used by the
   quick menu search, and `FoldCache` (folded text kept per node, folded again only when its
   texts' fingerprint changed; with `SetGen`, an unchanged library checks one node in
-  `kCheckEvery` per search). No Nexus or ImGui dependency.
+  `kCheckEvery` per search; `Warm` fills it ahead of the first search, a few nodes a frame from
+  `Ui.cpp`'s `WarmSearch`). No Nexus or ImGui dependency.
   Tested by `tests/SearchTests.cpp`.
 - `src/Hotkeys.*`: the WndProc hook that reads presses and captures a new hotkey. It only queues
   presses; the render thread (`Ui.cpp`) matches them to macros and starts the sender.
