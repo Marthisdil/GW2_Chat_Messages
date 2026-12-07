@@ -120,7 +120,8 @@ namespace MacroTree
         // Extra and written back.
         constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash"};
         constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
-                                             "children", "lines", "link_file", "hotkey", "cooldown_sec", "note"};
+                                             "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
+                                             "random_line"};
         constexpr const char* kLineKeys[] = {"channel", "message", "whisper_to", "squad_broadcast"};
         constexpr const char* kRootKeys[] = {"children"}; // the "root" object itself
         constexpr const char* kTrashKeys[] = {"item", "from_ids", "from_names", "from_index", "deleted_at"};
@@ -205,6 +206,7 @@ namespace MacroTree
                 if (!n.Hotkey.Empty()) j["hotkey"] = Hotkey::ToString(n.Hotkey);
                 if (n.CooldownSec > 0) j["cooldown_sec"] = n.CooldownSec;
                 if (!n.Note.empty()) j["note"] = n.Note;
+                if (n.RandomLine) j["random_line"] = true;
             }
             MergeExtra(j, n.Extra);
             return j;
@@ -414,6 +416,14 @@ namespace MacroTree
                     }
                 }
                 n.LinkFile = StringField(j, "link_file");
+                // "random_line": true or false; anything else is dropped (the macro sends every line).
+                auto rl = j.find("random_line");
+                if (rl != j.end())
+                {
+                    if (rl->is_boolean()) n.RandomLine = rl->get<bool>();
+                    else Warn(Localization::Fmt(TR("Macro \"%s\": its \"one line at random\" setting isn't true or false and was removed."),
+                                                n.Name.c_str()));
+                }
                 // A note (maybe someone else's): never sent, but drawn, so it's cleaned and capped.
                 const std::string note = StringField(j, "note");
                 bool cut = false;
@@ -743,6 +753,7 @@ namespace MacroTree
         copy->Lines       = aMacro.Lines;
         copy->CooldownSec = aMacro.CooldownSec;
         copy->Note        = aMacro.Note;
+        copy->RandomLine  = aMacro.RandomLine;
         copy->Colour      = aMacro.Colour; // a newer version's, kept
         copy->Extra       = aMacro.Extra;
         // Left out: Hotkey (unique), Favourite (at most 10, your choice), LinkFile (one file, one macro).
@@ -1358,6 +1369,7 @@ namespace
         n->Hotkey      = aSrc.Hotkey;
         n->CooldownSec = aSrc.CooldownSec;
         n->Note        = aSrc.Note;
+        n->RandomLine  = aSrc.RandomLine;
         n->Extra       = aSrc.Extra; // shared and never changed
         n->Children.reserve(aSrc.Children.size());
         return n;

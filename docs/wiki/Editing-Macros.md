@@ -57,6 +57,28 @@ out one after another, in order. A macro can have up to 50 lines.
 
 There are two ways to edit lines. Switching between them loses nothing.
 
+### Send one line at random
+
+Tick **Send one line at random** (just above the lines) and the macro sends **one** of its lines
+each time, instead of all of them: good for greetings and thank-yous with some variety. Say it
+has 5 lines: each send picks one of the 5.
+
+- It never sends the same line twice in a row, so with two lines they take turns.
+- Empty lines are never picked. Each line keeps its own channel.
+- Every line is still checked on every send: if one is too long or a whisper has no name, the
+  macro isn't sent and the error says which line, even if that line wasn't going to be picked.
+- **Split into two lines** isn't offered in this mode (half a message could be picked): shorten
+  a long line instead.
+- The library and the quick menu show `random (5)` after its name, and after a send the status
+  line and the [Send log](Sending-Macros#send-log) say which line went ("Sent line 3 of 5").
+- To share it, export it as a **.json** file: a .txt file only keeps the lines (see
+  [Import and export](Import-and-Export)).
+
+The starter library has one to try: Examples > Basics > **Welcome (random)**.
+
+<!-- screenshot: random-line.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the editor with Send one line at random ticked, and the tag in the library.*
+
 ### The "Lines" tab
 
 Each line is one row: a grab handle, its number, a channel dropdown, the message box, its
@@ -128,6 +150,8 @@ line won't be sent", and is refused. In Raw text the count is next to each row o
 placeholders, the count is shown with "~", because the real length is only known when it's sent.
 
 ### Splitting a long line
+
+(Not in a macro that [sends one line at random](#send-one-line-at-random).)
 
 Under a line that's too long, **Split into two lines** moves the end of the message to a new line
 under it, on the same channel (a whisper keeps its recipient, a squad line its **Broadcast** box).

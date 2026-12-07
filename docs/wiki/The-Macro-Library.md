@@ -45,7 +45,8 @@ Examples
 ├── Basics
 │   ├── Two channels           Say, then Party
 │   ├── Whisper a friend       a whisper to "Friend Name"
-│   └── Wave                   an emote
+│   ├── Wave                   an emote
+│   └── Welcome (random)       one of three greetings, picked at random
 ├── Placeholders
 │   ├── Roll a die             {random 1 6}
 │   ├── Time check             {time}

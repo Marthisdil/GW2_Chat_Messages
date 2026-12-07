@@ -20,6 +20,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <optional>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -57,6 +58,7 @@
 #include "PieUi.h"
 #include "Placeholders.h"
 #include "QuickLists.h"
+#include "RandomLine.h"
 #include "ReleaseNotes.h"
 #include "resource.h"
 #include "Search.h"
@@ -865,6 +867,25 @@ namespace
     double         s_SendNoteUntil = 0.0;
     std::string    s_SendAction;                      // what started the current/last send, for its error
 
+    // "Send one line at random" (RandomLine): the line each macro sent last (memory only: never
+    // saved, so after a restart any line can come first), and the pick of the send in progress,
+    // for its status line and its log entry ("Sent line 3 of 5").
+    std::unordered_map<uint64_t, size_t> s_LastPick;
+    struct SendPick { uint64_t Macro = 0; size_t Line = 0, Lines = 0; };
+    SendPick s_SendPick;
+
+    // The tag after a random macro's name in the library and the quick menu: "random (5)".
+    std::string RandomTag(const Node& aMacro)
+    {
+        return Fmt(T("random (%zu)"), RandomLine::Choices(aMacro.Lines));
+    }
+
+    size_t RollBelow(size_t aCount)
+    {
+        static std::mt19937 rng{std::random_device{}()};
+        return std::uniform_int_distribution<size_t>(0, aCount - 1)(rng);
+    }
+
     // Where a send was started. Hotkey and menu sends report failures as on-screen alerts, because
     // the library window (and its status line) may not be visible.
     enum class ESendFrom { Window, Hotkey, Menu };
@@ -1162,8 +1183,30 @@ namespace
                 return;
             }
         }
-        if (Sender::Start(aMacro.Id, aMacro.Lines, error))
+        // "Send one line at random": every line is checked first, as for any macro, so a broken
+        // line stops it every time, not only when it's picked. Then one line with text goes: the
+        // others are emptied, so Sender and SendPlan are unchanged and "Line 3" stays line 3.
+        std::vector<Line> pickedLines;
+        size_t pick = RandomLine::kNone;
+        if (aMacro.RandomLine)
         {
+            const SendPlan::Plan check = SendPlan::Build(aMacro.Lines, false, {});
+            if (!check.Error.empty()) error = check.Error;
+            else
+            {
+                const auto last = s_LastPick.find(aMacro.Id);
+                pick = RandomLine::Pick(aMacro.Lines, last == s_LastPick.end() ? RandomLine::kNone : last->second, RollBelow);
+                pickedLines = RandomLine::Only(aMacro.Lines, pick);
+            }
+        }
+        if (error.empty() && Sender::Start(aMacro.Id, aMacro.RandomLine ? pickedLines : aMacro.Lines, error))
+        {
+            s_SendPick = {};
+            if (aMacro.RandomLine)
+            {
+                s_LastPick[aMacro.Id] = pick;
+                s_SendPick = {aMacro.Id, pick + 1, aMacro.Lines.size()};
+            }
             if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Sending, {});
             else LogSend(aMacro, aFrom, SendLog::EResult::Sending, {});
             s_SendWaitedSec = aWaitedSec;
@@ -1191,6 +1234,9 @@ namespace
         {
             s_Cooldowns.Ended(st.MacroId, ImGui::GetTime(), st.State == Sender::EState::Done);
             std::string detail = st.Message;
+            const bool picked = s_SendPick.Macro != 0 && s_SendPick.Macro == st.MacroId;
+            if (picked && st.State == Sender::EState::Done)
+                detail = Fmt(T("Sent line %zu of %zu (picked at random)."), s_SendPick.Line, s_SendPick.Lines);
             if (s_SendWaitedSec >= 0.0)
                 detail += " " + Fmt(T("(Waited %d s for chat.)"), Cooldown::WholeSeconds(s_SendWaitedSec));
             s_SendWaitedSec = -1.0;
@@ -1199,7 +1245,9 @@ namespace
         }
         if (st.State == Sender::EState::Done)
         {
-            s_SendNote      = st.Message;
+            s_SendNote      = s_SendPick.Macro != 0 && s_SendPick.Macro == st.MacroId
+                                  ? Fmt(T("Sent line %zu of %zu (picked at random)."), s_SendPick.Line, s_SendPick.Lines)
+                                  : st.Message;
             s_SendNoteUntil = ImGui::GetTime() + kStatusShowSec;
         }
         else if (st.State == Sender::EState::Failed)
@@ -1212,6 +1260,7 @@ namespace
                 Alert((m ? m->Name + ": " : std::string()) + st.Message);
             }
         }
+        if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed) s_SendPick = {}; // that send is over
     }
 
     // --- Hotkeys ------------------------------------------------------------------------------
@@ -1960,6 +2009,7 @@ namespace
         }
         ImGui::BeginGroup();
         ImGui::TextDisabled(T("Preview: what Send now would type (nothing was sent)"));
+        if (aMacro.RandomLine) ImGui::TextDisabled(T("One of these lines is sent, picked at random."));
         ImGui::Indent();
         for (const SendPlan::Typed& t : s_Preview.Typed)
         {
@@ -2076,6 +2126,19 @@ namespace
         }
     }
 
+    // A random macro saved as text: the text keeps only its lines (" It sends one line at random...").
+    const char* RandomTextWarning()
+    {
+        return T("This macro sends one line at random, which a .txt file doesn't keep: the lines come back as a "
+                 "macro that sends every line. Save it as a .json file to keep it.");
+    }
+
+    std::string RandomTextNote(const std::vector<const Node*>& aNodes, bool aAsText)
+    {
+        if (!aAsText || aNodes.empty() || !aNodes.front() || !aNodes.front()->RandomLine) return {};
+        return std::string(" ") + RandomTextWarning();
+    }
+
     void ExportToFile(const std::vector<const Node*>& aNodes, const std::string& aName, bool aAsText)
     {
         const std::filesystem::path dir = Storage::ExportsDir();
@@ -2093,7 +2156,8 @@ namespace
         }
         const std::filesystem::path file = Storage::FreeFile(dir, Exchange::FileNameFor(aName, aAsText ? ".txt" : ".json"));
         if (Storage::WriteText(file, text))
-            SetInfo(WithTrashNote(Fmt(T("Exported to %s."), ("<GW2>\\addons\\GW2_Chat_Messages\\exports\\" + PathText::Utf8(file.filename())).c_str())), true);
+            SetInfo(WithTrashNote(Fmt(T("Exported to %s."), ("<GW2>\\addons\\GW2_Chat_Messages\\exports\\" + PathText::Utf8(file.filename())).c_str()))
+                        + RandomTextNote(aNodes, aAsText), true);
         else ShowError(Fmt(T("Exported \"%s\" as a %s file"), aName.c_str(), aAsText ? ".txt" : ".json"),
                        T("The export couldn't be written. Check the Nexus log."));
     }
@@ -2108,7 +2172,7 @@ namespace
             return;
         }
         ImGui::SetClipboardText(text.c_str());
-        SetInfo(aAsText ? std::string(T("Copied the macro's lines to the clipboard."))
+        SetInfo(aAsText ? std::string(T("Copied the macro's lines to the clipboard.")) + RandomTextNote(aNodes, aAsText)
                         : WithTrashNote(T("Copied to the clipboard. Paste it into the Import window to import it.")));
     }
 
@@ -2335,8 +2399,10 @@ namespace
             const std::vector<const Node*> one{&aNode};
             if (ImGui::MenuItem(T("Save as a .json file"))) ExportToFile(one, aNode.Name, false);
             if (aNode.IsMacro() && ImGui::MenuItem(T("Save as a .txt file"))) ExportToFile(one, aNode.Name, true);
+            if (aNode.RandomLine && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
             if (ImGui::MenuItem(T("Copy to the clipboard"))) ExportToClipboard(one, false);
             if (aNode.IsMacro() && ImGui::MenuItem(T("Copy the lines as text"))) ExportToClipboard(one, true);
+            if (aNode.RandomLine && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
             ImGui::Separator();
             if (ImGui::MenuItem(T("Choose more to export..."))) OpenExport(&aNode); // opens a window; the tree is untouched
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens the Export window with this ticked, to add other folders and macros to the same file."));
@@ -2430,8 +2496,11 @@ namespace
         else l.Text = aNode.Name + "  [" + Hotkey::Display(aNode.Hotkey) + "]" + suffix;
         if (s_Search.Active && s_Search.Matches.count(aNode.Id))
             l.Highlight = Search::FindRange(aNode.Name, s_SearchBuf, l.At, l.Len);
+        // "random (5)": shown with the channel tags off too, since it changes what a send does.
+        const std::string random = aNode.IsMacro() && aNode.RandomLine ? RandomTag(aNode) : std::string();
         if (s_ChannelTags && aNode.IsMacro() && !aNode.Lines.empty())
-            l.Tag = "[" + SendLog::ChannelSummary(aNode.Lines, true) + "]";
+            l.Tag = "[" + (random.empty() ? std::string() : random + ", ") + SendLog::ChannelSummary(aNode.Lines, true) + "]";
+        else if (!random.empty()) l.Tag = "[" + random + "]";
         return s_RowLabels.emplace(aNode.Id, std::move(l)).first->second;
     }
 
@@ -3584,7 +3653,11 @@ namespace
                 ImGui::TextColored(kErrorColor, T("Over %zu characters: this line won't be sent."), ChatLine::kMaxChatLength);
                 // Offer to split it at a word break (ChatLine::SplitLong; applied after the loop).
                 Line first, second;
-                if (ChatLine::SplitLong(l, first, second))
+                // One line at random: the two halves would be two choices, so half a message could
+                // go. Shorten it instead.
+                if (aMacro.RandomLine)
+                    ImGui::TextDisabled(T("Shorten it: this macro sends one line at random, so it can't be split into two."));
+                else if (ChatLine::SplitLong(l, first, second))
                 {
                     if (lines.size() < kMaxLinesPerMacro)
                     {
@@ -4104,6 +4177,18 @@ namespace
         ImGui::Unindent();
     }
 
+    // "Send one line at random", directly above the lines, with what it does.
+    void DrawRandomLine(Node& aMacro)
+    {
+        if (ImGui::Checkbox(T("Send one line at random"), &aMacro.RandomLine)) MarkDirty();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip(T("Each send picks one of the lines below, never the same one twice in a row.\n"
+                                "Empty lines are never picked. Good for greetings and thank-yous with some variety."));
+        if (!aMacro.RandomLine) return;
+        if (RandomLine::Choices(aMacro.Lines) < 2) ImGui::TextDisabled(T("Add more lines: each send picks one."));
+        else ImGui::TextDisabled(T("Each send picks one of these lines."));
+    }
+
     void DrawMacroEditor(Node& aMacro)
     {
         // The Raw text choice is an advanced option: while they're off, the editor is always Lines.
@@ -4114,6 +4199,7 @@ namespace
         }
         ImGui::BeginGroup();
         DrawLinesHeader(aMacro);
+        DrawRandomLine(aMacro);
         if (s_EditMode == EEditMode::Lines) DrawLinesEditor(aMacro);
         else DrawRawEditor(aMacro);
         ImGui::EndGroup();
@@ -4285,6 +4371,7 @@ namespace
             ImGui::Separator();
         }
         if (aMacro.Lines.empty()) ImGui::TextDisabled(T("No lines yet."));
+        else if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("Sends one of these lines, picked at random."));
         for (size_t i = 0; i < aMacro.Lines.size() && i < kPreviewLines; i++)
         {
             const Line& l = aMacro.Lines[i];
@@ -4314,7 +4401,10 @@ namespace
         }
         const auto hit = s_MenuTags.find(aMacro.Id);
         if (hit != s_MenuTags.end()) return hit->second;
-        return s_MenuTags.emplace(aMacro.Id, "  [" + SendLog::ChannelSummary(aMacro.Lines, true) + "]").first->second;
+        // "random (5)" shows with the channel tags off too, since it changes what a send does.
+        std::string tag = aMacro.RandomLine ? RandomTag(aMacro) : std::string();
+        if (s_ChannelTags) tag += (tag.empty() ? "" : ", ") + SendLog::ChannelSummary(aMacro.Lines, true);
+        return s_MenuTags.emplace(aMacro.Id, "  [" + tag + "]").first->second;
     }
 
     // One macro entry: coloured by its first line's channel, its hotkey on the right, the preview
@@ -4331,7 +4421,7 @@ namespace
         // The channels after the name (setting on), and a blocked one says why it's greyed out
         // ("Name (advanced option)"); only those entries build a string.
         std::string text;
-        if (s_ChannelTags && !n.Lines.empty()) text = aLabel + MenuTagOf(n);
+        if ((s_ChannelTags || n.RandomLine) && !n.Lines.empty()) text = aLabel + MenuTagOf(n);
         if (blocked) text = Fmt(T("%s (advanced option)"), text.empty() ? aLabel : text.c_str());
         const bool clicked = ImGui::MenuItem(text.empty() ? aLabel : text.c_str(), keys.empty() ? nullptr : keys.c_str(), false,
                                              !aBusy && !blocked);
@@ -8142,6 +8232,7 @@ namespace
             if (ImGui::Checkbox(T("Show each macro's channels after its name"), &s_ChannelTags))
             {
                 s_RowLabels.clear(); // the tree's rows are labelled again
+                s_MenuTags.clear();  // and the quick menu's (a random macro has a tag either way)
                 if (!Storage::SaveSetting(kChannelTagsSetting, s_ChannelTags))
                     LogF(LOGL_WARNING, "The channel names setting couldn't be saved.");
             }

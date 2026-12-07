@@ -497,6 +497,7 @@ namespace
         aDst.LinkFile.clear();
         aDst.Hotkey    = aKeepHotkey ? aSrc.Hotkey : Hotkey::Combo();
         aDst.CooldownSec = aSrc.CooldownSec;
+        aDst.RandomLine  = aSrc.RandomLine;
         aDst.Note      = aSourceNote.empty() ? aSrc.Note : Exchange::NoteWithSource(aSrc.Note, aSourceNote);
         aDst.Colour    = aSrc.Colour; // a newer version's macro colour, kept as it came
         aDst.Extra     = aSrc.Extra; // a newer version's fields come along (the lines keep theirs)

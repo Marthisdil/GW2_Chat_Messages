@@ -1048,7 +1048,7 @@ static void TestSourceNote()
     MakeLibrary(t); // "Hello" (macro) at the top
     Child(t.Root(), "Hello", ENodeType::Macro)->Note = "My own note.";
     Package p = Pkg(R"J({"format":1,"root":{"children":[
-        {"type":"macro","name":"Hello","note":")J" + older + R"J(\nTheirs.","lines":[{"channel":"say","message":"hi"}]},
+        {"type":"macro","name":"Hello","random_line":true,"note":")J" + older + R"J(\nTheirs.","lines":[{"channel":"say","message":"hi"}]},
         {"type":"macro","name":"Long","note":")J" + full + R"J(","lines":[{"channel":"say","message":"x"}]},
         {"type":"folder","name":"Box","children":[{"type":"macro","name":"In","lines":[]}]}]}})J");
     Options o;
@@ -1059,6 +1059,9 @@ static void TestSourceNote()
     CHECK(Apply(t, t.Root(), plan, o) == 4);
     const Node* hello = Child(t.Root(), "Hello", ENodeType::Macro);
     CHECK(hello && hello->Note == blish + "\nTheirs."); // the import's note, with the new line
+    CHECK(hello && hello->RandomLine); // "Send one line at random" comes along
+    const Node* longOne = Child(t.Root(), "Long", ENodeType::Macro);
+    CHECK(longOne && !longOne->RandomLine);
     const Node* box = Child(t.Root(), "Box", ENodeType::Folder);
     CHECK(box && box->Note.empty() && box->Children.size() == 1 && box->Children[0]->Note == blish);
 

@@ -113,6 +113,9 @@ namespace MacroTree
         Hotkey::Combo     Hotkey;   // empty = none
         int               CooldownSec = 0; // hotkey cooldown, 0 = off, at most Cooldown::kMaxSec
         std::string       Note;     // what it's for, shown in the editor and the quick menu; never sent
+        // "Send one line at random": each send picks one line with text (src/RandomLine.*), saved
+        // as "random_line": true (left out when off).
+        bool              RandomLine = false;
 
         MacroTree::Extra  Extra; // fields from a newer version (the root's: the file's own)
 

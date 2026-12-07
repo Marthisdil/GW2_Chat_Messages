@@ -530,7 +530,8 @@ Examples
 ├── Basics
 │   ├── Two channels           Say, then Party
 │   ├── Whisper a friend       a whisper to "Friend Name"
-│   └── Wave                   an emote
+│   ├── Wave                   an emote
+│   └── Welcome (random)       one of three greetings, picked at random
 ├── Placeholders
 │   ├── Roll a die             {random 1 6}
 │   ├── Time check             {time}
@@ -1096,6 +1097,52 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
   take the first one's `Extra` fields from a newer version.
 - Only in the Lines editor: in Raw text, a row is split by typing a new row.
 - **Advanced option?** No (2026-11-26): it only fixes a line that can't be sent as it is.
+
+## Send one line at random
+
+*(Built 2026-12-06 from the todo item, owner's decisions of 2026-12-06; the rule is
+`src/RandomLine.*`, tested in `tests/RandomLineTests.cpp`; the pick is in `Ui.cpp`'s `SendMacro`.)*
+
+A macro with **Send one line at random** ticked sends **one** of its lines each time it's sent,
+for greetings, thank-yous and the like with some variety.
+
+- **The tick box** is directly above the lines (the Lines and the Raw text tab), with a grey hint:
+  "Each send picks one of these lines", or "Add more lines: each send picks one" while fewer than
+  two lines have text (no error: one line is simply sent each time). The lines themselves are the
+  choices; each keeps its own channel. Not behind Advanced options (one press still sends one
+  message, as any macro does, and it's useful to every player).
+- **Every way of sending:** a hotkey, Send now, the quick menu and a favourite all go through
+  `SendMacro`, which picks there, once. A macro held by "Wait until I've finished typing in chat"
+  picks when it's really sent. The cooldown and the 1-second guard work as for any macro.
+- **The pick** (`RandomLine::Pick`): one line with text, never the one picked last time while
+  another can be picked, so two lines take turns. Empty lines are never picked. The last pick is
+  kept per macro in memory only (`s_LastPick`): never saved, so after a restart any line can come
+  first.
+- **How it's sent:** `RandomLine::Only` empties every other line, and the sender gets the macro's
+  lines like that. `Sender` and `SendPlan` are unchanged (they already skip empty lines), and
+  "Line 3" in an error is still line 3 in the editor. Placeholders are filled in for the picked
+  line only.
+- **Every line is checked first:** before the pick, `SendPlan::Build` checks all the lines as
+  written (too long, a whisper with no recipient, a control character, a newer version's
+  channel), so a broken line stops the macro every time and the error names it, instead of only
+  when it happens to be picked. A line that only goes over 199 characters once a placeholder is
+  filled in (`{map}`) can only be caught when it's picked.
+- **What it shows:** the status line after a send and the send log say "Sent line 3 of 5 (picked
+  at random)." (the line's number in the editor). Preview lists every line under "One of these
+  lines is sent, picked at random."; the tree's and the quick menu's hover previews say "Sends
+  one of these lines, picked at random." The library and the quick menu show `random (5)` (the
+  lines with text) after the name, before the channel tags, and also with the channel tags off.
+- **Split a long line** is hidden in random mode (the halves would be two choices, so a press
+  could send half a message): the red message says "Shorten it" instead.
+- **Exporting as text:** a `.txt` file and "Copy the lines as text" keep only the lines, so the
+  macro would come back sending every line. Both menu items say so when hovered, and so does the
+  status line after the export, pointing to the `.json` export. JSON exports, imports (Replace
+  too), Duplicate and link files keep the tick (it's saved in `macros.json`, not in a link file).
+- **Saved files:** `"random_line": true` on the macro, left out when off; anything but true or
+  false is dropped with a warning (the macro sends every line). **Additive.** Built before the
+  first release, so no released version reads the field and ignores it (which would send every
+  line at once); after a release the same kind of change would need a format bump.
+- **Starter library:** Examples > Basics > **Welcome (random)**, three greetings to Say.
 
 ## Error window
 
