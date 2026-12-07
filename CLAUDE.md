@@ -336,8 +336,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   visible pixels from its bitmaps) and the `style.MouseCursorScale` that keeps ImGui's tooltips
   clear of it (`ScaleFor`). No Nexus, ImGui or windows.h dependency. Tested by
   `tests/CursorSizeTests.cpp`. `src/GameCursor.*`: the Windows side (one `GetCursorInfo` a
-  frame, a new cursor measured once and kept), and `Push`/`Pop` around our windows, the Quick
-  Access menu and Nexus' options page (`docs/design.md`, "Tooltips and the cursor").
+  frame; a new cursor measured once on its own thread, started in `Init` and joined in
+  `Shutdown`, and kept), and `Push`/`Pop` around our windows, the Quick Access menu and Nexus'
+  options page (`docs/design.md`, "Tooltips and the cursor").
 - `src/Localization.*`: language files (`Catalog`, `ParseCatalog` and its safety checks: size,
   depth, ids, `SafeText`, matching `%`-codes) and the lookup. **The English text is the key:**
   wrap every new UI text in `T("...")` (literals only; render thread only), mark texts in

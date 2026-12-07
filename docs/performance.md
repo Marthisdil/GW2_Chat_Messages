@@ -91,7 +91,8 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   checklist windows (`tests_ms`: timed but left out of the addon's time, `Perf::Counted`, since
   they're open while testing and no player's game has them; 2026-12-05). Since 2026-12-05 also
   the game's cursor (`cursor_ms`: `GameCursor::NewFrame`, with a `new cursor` event each time
-  one not seen before is measured) and the search (`search_ms`: both searches, timed inside the
+  the measurement of one not seen before comes back from its thread; since 2026-12-06 the
+  measuring itself runs there, not in `cursor_ms`) and the search (`search_ms`: both searches, timed inside the
   library or the quick menu, so `perf_report.ps1` doesn't add it to them: `Perf::Nested`). The
   report shows what's left as **in no part**: the addon's time outside every section. The
   recorder's own once-a-second work (the second's row) isn't counted as the addon's. Also the
