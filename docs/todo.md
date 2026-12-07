@@ -24,13 +24,12 @@ of the frame; a table instead of a chart, so no screenshot). Left from it:
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `dd81092`), sessions A, B, D, F
-(F1 with Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC) and
-AB (waiting for chat) are done (in its "Done" section), and so is all of X (X6, the frame rate with a big library, passed with `b01dbfd` on
-2026-12-07 after five rounds of fixes). Sessions AA
-(folder colours and Pie UI's colours) and AC (settings tabs, tooltips and the Restore table) are
-new and not run yet. The rest is still to do; its
-"Progress" table has where each session stands.
+Work through `docs/in-game-tests.md`. As of 2026-12-07 (build `2ca43dd`), **all of priority 1**
+(game input and sending) is done (in its "Done" section): sessions A, B, C, D, E, F (F1 with
+Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC), AB, AD,
+X (X6, the frame rate with a big library, passed with `b01dbfd` after five rounds of fixes)
+and L (the final checks). Priority 2 (W, V, G, P, T, R, O) is next; the rest is still to do,
+and its "Progress" table has where each session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
 `docs/design.md`).

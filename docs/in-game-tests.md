@@ -88,7 +88,7 @@ current build.
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
-| 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet | Before |
+| 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet | Before |
 | 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet | Before |
 | 12 | G. Quick menu | 2 | A3, F1. | Not run yet | Before |
@@ -194,22 +194,11 @@ first Beta version, re-check X1 on a local build. Turn **Advanced options** on (
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
-### L. Final checks (before Beta)
+### L. Final checks
 
-**L1. Game input after everything.** Movement keys, skills, Tab targeting, Shift/Ctrl/Alt combos,
-the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
-and the chat key all work normally. No key feels stuck.
-
-**L2. Unloading.** Send `Long` and, while it's sending, unload the addon in Nexus > Addons: the
-game doesn't freeze and the unload finishes within about a second. Do the same right after sending
-`{map}` on a map that isn't looked up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's there.
-Then unload and load it about five times with nothing sending (SEC-036): each unload finishes at
-once.
-
-**L3. Unloading saves what's waiting.** Saves are written in the background now. Rename a
-macro and, right away (within a second), unload the addon in Nexus > Addons; do the same after
-changing the text size on the options page. Load it again: the new name and the text size are
-both there. The unload still finishes at once.
+Every L check passed (`2ca43dd`): their text is in [Done](#done-passed-checks). L1 is still
+worth a quick look at the end of any play session with a new build: game input works as
+normal and no key feels stuck.
 
 ## Priority 2: your macros' safety, and what every player sees
 
@@ -1481,7 +1470,6 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
 G1  G2  G4  G6  G5  G3 (where did it appear?):
@@ -1583,6 +1571,9 @@ Progress table.
 | AD8 | Passed | `9b2c948` | The Welcome (random) example. |
 | X11 | Passed | `9b2c948` | Copy buttons for the PowerShell commands in the In-game tests window. |
 | X14 | Passed after a re-test | `9b2c948` | Searching while you change things: a changed line, a renamed folder, the quick menu, a hotkey in another language (re-tested with `rally`). |
+| L1 | Passed | `2ca43dd` | Game input after everything: movement, skills, Tab, modifier combos, hotkeys' own game actions, mouse, camera and chat; no key stuck. |
+| L2 | Passed | `2ca43dd` | Unloading while sending `Long` and while a map name is looked up; five unloads and loads with nothing sending. |
+| L3 | Passed | `2ca43dd` | Unloading within a second of a rename and a text size change: both kept. |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted
@@ -2070,6 +2061,21 @@ clears). Type rally back in: it's found again. Rename a folder to `Zebra stripes
 found. Open the quick menu, search `zebra`: the macros in it that are active here are listed.
 Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
 in that language (German: `Strg`): the hotkey macros are found.
+
+**L1. Game input after everything.** Movement keys, skills, Tab targeting, Shift/Ctrl/Alt combos,
+the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
+and the chat key all work normally. No key feels stuck.
+
+**L2. Unloading.** Send `Long` and, while it's sending, unload the addon in Nexus > Addons: the
+game doesn't freeze and the unload finishes within about a second. Do the same right after sending
+`{map}` on a map that isn't looked up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's there.
+Then unload and load it about five times with nothing sending (SEC-036): each unload finishes at
+once.
+
+**L3. Unloading saves what's waiting.** Saves are written in the background now. Rename a
+macro and, right away (within a second), unload the addon in Nexus > Addons; do the same after
+changing the text size on the options page. Load it again: the new name and the text size are
+both there. The unload still finishes at once.
 
 **V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
 - **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
