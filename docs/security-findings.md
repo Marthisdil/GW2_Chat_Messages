@@ -56,6 +56,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2` |
 | [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810` |
 | [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158 |
+| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Open | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -681,6 +682,36 @@ made.
   doubled) whenever it has anything but letters, digits and `_-.:\/`. Tested in
   `tests/ChecklistTests.cpp` (`TestCommands`). **PR #158**.
 
+### SEC-040
+
+- **Found:** 2026-12-07 20:19 UTC, by claude-security (changes-only scan of area B since
+  `cd2868b`, at `e005818`, effort high; 2 of 2 verifiers confirmed it). I checked it by hand
+  with the same code.
+- **Severity:** High (it can freeze the game with someone else's file). The scan rated it
+  Medium. It needs the user to import a crafted file and then open that macro in the editor,
+  and the macro must not be set to one random line.
+  **Where:** `src/ChatLine.cpp:319-330` (`ChatLine::SplitLong`, its bracket pre-scan), called
+  every frame from `Ui.cpp:3696` (`DrawLinesEditor`) for each line over 199 characters.
+- **Finding:** a line's message from a file has no length limit (`MacroTree.cpp:404`; up to
+  about 4 MB from a `.json` import or a shared `macros.json`, 256 KB from a `.txt`). For every
+  `{` or `[`, the pre-scan searched for the closing bracket to the end of the message
+  (`msg.find(close, i + 1)`, and `msg.find(' ', i + 1)` for `[`), and only skipped ahead
+  when it found one close by. So a message of N unclosed `{` costs about N²/2 byte
+  comparisons on the render thread every frame. Measured with the old code: 400,000 `{` took
+  2.5 s for one call (/O2), so a 4 MB line would take minutes a frame. It's the same pattern
+  as SEC-028 (`Placeholders`).
+- **Proposed fix (patch written, not applied):** make the pre-scan linear. A `{` looks for its
+  `}` only in the next `kMaxKeptWhole - 1` bytes (the only case where it was ever kept whole).
+  For `[`, the next `]` and the next space are found once and carried forward, never searched
+  again from every opener. The split it finds is unchanged. A new test in
+  `tests/ChatLineTests.cpp` splits 400,000 `{`, 400,000 `[`, and 200,000 `{` followed by
+  200,000 `}`. With the patch, the ChatLine and SendPlan tests pass (310 checks) in 14 ms; the
+  old code needs 2.5 s for the same checks. The patch is kept outside the repository with the
+  scan's report. Also possible: cap a line's message on load and import (for example a few
+  times `kMaxChatLength`), which would bound every per-frame text check.
+- **Decision:** none yet (the owner decides).
+- **Status:** Open.
+
 ## Scan log
 
 Every claude-security scan, for planning the next one ([security-audit.md](security-audit.md),
@@ -696,6 +727,7 @@ on every push.
 | 2026-11-24 12:34 | B (with `Hotkey`) | whole | `cd2868b` | high | $0.44 → $18.05 session cost (about $17.60; 21 agents, about 1.48M subagent tokens); 5-hour window 13% → 70%; weekly 87% → 94%; 23 min (12:34-12:58) | SEC-035 |
 | 2026-11-24 22:04 | C | whole | `cac1442` | medium | $0.40 → $6.31 session cost (about $5.90; 13 agents, about 0.56M subagent tokens); 5-hour window 0% → 19%; weekly 0% → 3% (just after the weekly reset); 8 min (22:04-22:12) | none (2 candidates rejected by the panel as not security issues; recorded as SEC-036 at the owner's request) |
 | 2026-11-24 22:41 | D (`Ui`, `entry`, the other `src/` modules, `tests/`, `tools/`, `.github/workflows/`; 56 files) | whole | `0a13ef7` | low | $0.53 → $4.90 session cost (about $4.40; 1 agent, about 0.23M subagent tokens); 5-hour window 27% → 41%; weekly 4% → 6%; 8 min (22:41-22:49) | none (the researcher proposed no candidates) |
+| 2026-12-07 20:10 | B (`Sender`, `SendPlan`, `Hotkeys`, `Hotkey`, `Placeholders`, `ChatLine`, `ChatWait`; 12 changed files, 946 lines, 274 commits; `Placeholders` unchanged) | changes-only (`cd2868b`..`e005818`) | `e005818` | high | 9 agents, about 0.60M subagent tokens (session cost not shown in this app); 5-hour window 11% → 37%; weekly 82% → 86%; 14 min with setup (20:06-20:20), the scan itself 9.5 min | SEC-040 (1 candidate, confirmed 2 of 2) |
 
 The first release needs a whole-repository scan of every area, so the 2026-11-22 scan doesn't
 cover it: it ran before `{txt}`/`{json}` were removed and before PR #45.
