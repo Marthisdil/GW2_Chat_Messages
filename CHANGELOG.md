@@ -22,6 +22,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Frame rate:** the game could stutter for a frame (up to about 40 ms) when its mouse cursor
   changed, while the addon looked at the new cursor to keep its tooltips clear of it. The
   cursor is now checked in the background.
+- **Frame rate:** the first search after opening a big library could take a few milliseconds
+  in one frame. The search now gets ready a little at a time while the library or the quick menu
+  is open.
 - **Import preview:** importing from Blish HUD (or a whole library) could show no list of macros
   to tick in the preview, only the totals. The list now always keeps a few rows, and the
   Import and Export windows scroll when they're short.

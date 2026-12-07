@@ -36,6 +36,11 @@ namespace Search
     public:
         // Whether aNode matches, as NodeMatches(aNode, aFoldedQuery).
         bool Matches(const MacroTree::Node& aNode, const std::string& aFoldedQuery);
+        // Folds aNode's texts ahead of a search if it has no entry yet, so the first search doesn't
+        // fold the whole library in one frame (X6 with b01dbfd: 2.6 ms for 1,065 macros). Ui.cpp
+        // warms a few nodes a frame while the library or the quick menu is open. An entry that's
+        // already there is left alone (a search checks it as usual). True when it folded.
+        bool Warm(const MacroTree::Node& aNode);
         // Forgets the nodes not looked at since the last Prune (deleted, or no longer searched).
         void   Prune();
         size_t Size() const { return m_Entries.size(); }
@@ -61,6 +66,9 @@ namespace Search
         // Checked by a fingerprint of the texts it was folded from, not a copy of them: the
         // library's search runs twice a second, and in game reading every text twice (the node's
         // and the copy) cost more than the rest of the search.
+        struct Entry;
+        void Fill(Entry& aEntry, const MacroTree::Node& aNode, uint64_t aPrint);
+
         struct Entry
         {
             uint64_t    Print  = 0;     // Fingerprint() of the texts it was folded from

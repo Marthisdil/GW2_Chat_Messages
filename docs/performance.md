@@ -28,7 +28,10 @@ Every frame, `Ui::Render`:
   still found within 4 s, and any `MarkDirty` checks every node again. The search itself still
   runs twice a second. With the CPU's caches emptied first, as the game leaves them, a search of
   1,046 macros went from 0.72-0.98 ms to 0.46-0.71 ms (2026-12-05); in game it measured 2.2-3.5
-  ms before (X6 with `aa8bd12`). The rest is the search reading every folded text.
+  ms before (X6 with `aa8bd12`). The rest is the search reading every folded text. The cache is
+  filled ahead of the first search (`FoldCache::Warm`, `WarmSearch` in `Ui.cpp`): 32 nodes a
+  frame while the library or the quick menu is open, listed again after each library change;
+  before, the first search folded all 1,065 macros in one frame (2.6 ms, X6 with `b01dbfd`).
 - Saves and backups: the tree is copied a slice a frame (`MacroTree::TreeCopier`, about 0.25 ms
   a frame, three or four frames for 1,046 macros); the writer thread turns the copy into JSON
   (6-8 ms on the render thread before, 2026-12-05).

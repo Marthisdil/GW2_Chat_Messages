@@ -228,6 +228,41 @@ static void TestFoldCache()
     gors->Name = "Gorseval";
 }
 
+// Warm: folds a node ahead of a search, once; the search then folds nothing more and finds the
+// same as without the cache. An edit after warming is still noticed.
+static void TestFoldCacheWarm()
+{
+    Tree t;
+    Node* raids = t.AddFolder(nullptr, "Raids").Target;
+    Node* gors  = t.AddMacro(raids, "Gorseval").Target;
+    gors->Lines.push_back(Line{EChannel::Squad, "Break bar now", "", false, "", nullptr});
+    Node* tea = t.AddMacro(nullptr, "Tea time").Target;
+    tea->Lines.push_back(Line{EChannel::Say, "Bar is open", "", false, "", nullptr});
+
+    Search::FoldCache cache;
+    cache.SetGen(1);
+    CHECK(cache.Warm(*raids));
+    CHECK(cache.Warm(*gors));
+    CHECK(cache.Warm(*tea));
+    CHECK(!cache.Warm(*gors)); // already there
+    CHECK(cache.Folds() == 3);
+
+    Search::Result plain, cached;
+    Search::Run(t.Root(), "bar", Search::Where{}, plain);
+    cache.SetGen(1);
+    Search::Run(t.Root(), "bar", Search::Where{}, cached, &cache);
+    CHECK(plain.Matches == cached.Matches);
+    CHECK(cached.Matches.count(gors->Id) == 1 && cached.Matches.count(tea->Id) == 1);
+    CHECK(cache.Folds() == 3); // the search folded nothing: all were warm
+    CHECK(cache.Size() == 3);  // and the warmed entries were kept by its Prune
+
+    tea->Lines[0].Message = "Kitchen closed"; // an edit, in a new generation: folded again
+    cache.SetGen(2);
+    Search::Run(t.Root(), "kitchen", Search::Where{}, cached, &cache);
+    CHECK(cached.Matches.count(tea->Id) == 1);
+    CHECK(cache.Folds() == 4);
+}
+
 // With the library's generation set, a change it was told about is found at once, and one it
 // wasn't (a missed MarkDirty) within kCheckEvery runs.
 static void TestFoldCacheGen()
@@ -284,5 +319,6 @@ void RunSearchTests()
     TestActiveOnly();
     TestNoteSearch();
     TestFoldCache();
+    TestFoldCacheWarm();
     TestFoldCacheGen();
 }
