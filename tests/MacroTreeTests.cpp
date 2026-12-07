@@ -499,6 +499,32 @@ static void TestJsonCooldown()
     }
 }
 
+// "random_line" ("Send one line at random"): true or false, left out when off; anything else is
+// dropped with a warning (the macro sends every line). Kept by a save and a copy.
+static void TestJsonRandomLine()
+{
+    struct Case { const char* Value; bool Expect; size_t Warnings; };
+    const Case cases[] = {
+        {nullptr, false, 0}, {"true", true, 0}, {"false", false, 0}, {"1", false, 1}, {"\"true\"", false, 1},
+        {"null", false, 1}, {"[true]", false, 1},
+    };
+    for (const Case& c : cases)
+    {
+        std::string text = R"({"format":1,"root":{"children":[{"type":"macro","id":"00000000000000ab","name":"M")";
+        if (c.Value) text += std::string(R"(,"random_line":)") + c.Value;
+        text += "}]}}";
+        Tree t;
+        std::vector<std::string> w;
+        CHECK(t.FromJson(json::parse(text), &w));
+        CHECK(t.Root().Children.size() == 1 && t.Root().Children[0]->RandomLine == c.Expect);
+        CHECK(w.size() == c.Warnings);
+        CHECK(t.Root().Children[0]->Extra == nullptr); // a known field, never kept as a newer version's
+        const std::string saved = t.ToJson().dump();
+        CHECK((saved.find("\"random_line\":true") != std::string::npos) == c.Expect);
+        CHECK(saved.find("random_line\":false") == std::string::npos); // off: left out
+    }
+}
+
 static void TestJsonControlCharacters()
 {
     // A file (an import, or a hand-edited macros.json) can't bring control characters into a
@@ -646,6 +672,7 @@ static void TestTreeCopier()
     Node* m = t.AddMacro(b, "Gorseval").Target;
     m->Lines.push_back(Line{EChannel::Squad, "Break bar", "", true, "", nullptr});
     m->Note = "a note";
+    m->RandomLine = true;
     m->Hotkey.Key = 0x70;
     m->Favourite = true;
     b->Colour = "blue";
@@ -708,6 +735,7 @@ static void TestDuplicate()
     hello->MapIds = {38, 95};
     hello->CooldownSec = 20;
     hello->Note = "for raids";
+    hello->RandomLine = true;
     hello->Hotkey = Hotkey::FromString("Ctrl+F1");
     hello->Favourite = true;
     hello->LinkFile = "hello.txt";
@@ -723,6 +751,7 @@ static void TestDuplicate()
     CHECK(copy->Lines.size() == 1 && copy->Lines[0].Message == "Hi" && copy->Lines[0].Channel == EChannel::Say);
     CHECK(copy->GameModes == GM_WvW && copy->MapIds == std::vector<int>({38, 95}));
     CHECK(copy->CooldownSec == 20 && copy->Note == "for raids" && copy->Extra == hello->Extra);
+    CHECK(copy->RandomLine);
     CHECK(copy->Hotkey.Empty() && !copy->Favourite && copy->LinkFile.empty());
     CHECK(t.MacrosWithHotkey(hello->Hotkey).size() == 1);
     // The original is untouched.
@@ -858,6 +887,7 @@ static void TestFolderColours()
 
 void RunMacroTreeTests()
 {
+    TestJsonRandomLine();
     TestDepthLimit();
     TestMoveDepth();
     TestMoveIntoSelf();

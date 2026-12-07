@@ -27,6 +27,9 @@ It runs the same checks as a real send. If one fails (a line too long once fille
 with no recipient, a placeholder that can't be filled in), the error window says why, exactly as
 Send now would, and nothing is shown.
 
+For a macro that [sends one line at random](Editing-Macros#send-one-line-at-random), it lists
+every line and says one of them is sent.
+
 The preview stays under the buttons until you change the macro's lines, pick another macro or
 click **Close preview**. `{random}` and the time are filled in again when you really send, so
 they can differ. `{map}` only uses map names the addon already knows: the first time on a map,
@@ -222,7 +225,8 @@ newest first. Open it with **Send log** in the library's toolbar, in the Quick A
 Each row has the time, the macro, how you started it (**Send now**, **Hotkey** with its key, or
 **Quick menu**), its channels and what happened:
 
-- **Sent** (green): every line went out.
+- **Sent** (green): every line went out (for a macro that sends one line at random: which line,
+  like "Sent line 3 of 5").
 - **Failed** (red): it stopped part-way, and why (for example "Line 2: chat didn't open").
 - **Refused** (yellow): it never started, and why (a text box was open, the game window wasn't
   focused, an advanced option is off...).

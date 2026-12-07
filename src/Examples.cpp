@@ -53,6 +53,12 @@ namespace Examples
         Macro(aTree, basics, TR("Whisper a friend"),
               {Line{EChannel::Whisper, TR("Hi! Want to run some fractals later?"), TR("Friend Name"), false}});
         Macro(aTree, basics, TR("Wave"), {Say(EChannel::Emote, TR("waves hello."))});
+        // "Send one line at random": one of three greetings per send.
+        if (Node* m = Macro(aTree, basics, TR("Welcome (random)"),
+                            {Say(EChannel::Say, TR("Welcome! Glad to have you here.")),
+                             Say(EChannel::Say, TR("Hi there, welcome aboard!")),
+                             Say(EChannel::Say, TR("Welcome in! Shout if you need a hand."))}))
+            m->RandomLine = true;
 
         Node* placeholders = Folder(aTree, root, TR("Placeholders"));
         Macro(aTree, placeholders, TR("Roll a die"), {Say(EChannel::Say, TR("I rolled a {random 1 6}!"))});

@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Send one line at random:** tick it in the macro editor and each send picks one of the macro's
+  lines instead of sending them all, never the same one twice in a row. Good for greetings and
+  thank-yous with some variety. The library and the quick menu show `random (5)` after its name,
+  and the status line and the send log say which line went. The starter library has an example:
+  Examples > Basics > Welcome (random).
 - **Imported macros say where they came from:** a new import option, **Note where it came
   from** (ticked at first), puts a line at the top of each imported macro's note with the date
   and time (in UTC) and the kind of source: an export file, a text file, the clipboard, someone's

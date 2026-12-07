@@ -95,57 +95,8 @@ Folder colours and Pie UI's theme (with its own checkbox, always shown) were bui
 ("Folder colours" and "Pie UI theme" in `docs/design.md`). The section is empty until more ideas
 move up.
 Added 2026-12-06 (owner): "Send one line at random", first in the list, to build before the first
-Beta.
-
-### Send one line at random (added 2026-12-06, owner: before the first Beta)
-
-A macro with several lines and the **Send one line at random** box ticked sends **one** of its
-lines each time it's sent, picked at random. For welcome messages, thank-yous and the like, where
-the player wants some variety.
-
-**The owner's request (2026-12-06):** "1 macro with multiple lines and each time the
-macro/hotkey/quick menu choice is clicked, the plugin will randomly choose one of the messages to
-send - great for welcome messages, etc, where the user wants some variety." Say there are 5
-lines: the addon picks a number from 1 to 5 and sends that line, counted from the top.
-
-**Decided (owner, 2026-12-06):**
-- **The tick box:** **Send one line at random**, in the macro editor. The lines themselves are the
-  choices: no groups of lines ("variants"). They can go to the same channel or to different
-  ones; each keeps its own channel.
-- **Every way of sending:** a hotkey, Send now, the quick menu, a favourite and a step in a chain
-  (chained macros, section 3: the chain moves on after each send, whichever line was picked).
-  The hotkey cooldown, the 1-second guard and "Wait until I've finished typing in chat" work as
-  for any macro.
-- **Never the same line twice in a row:** with two lines they simply take turns (fine). The last
-  pick is kept in memory only, never saved: after a restart any line can come first.
-- **Empty lines are never picked** (a new macro starts with one). A macro with no line that has
-  text sends nothing, as today.
-- **No way to send one particular line.** **Preview** lists every line and says one of them is
-  sent.
-- **Tags:** the library and the quick menu show `random (5)` after the name (with the channel
-  tags); the send log says which line went, as "line 3 of 5", never its text (the log never
-  holds text).
-- **Limits:** the macro's existing 50 lines (`MacroTree::kMaxLines`).
-- **Split a long line:** in random mode **Split into two lines** is hidden (the two halves would
-  become two separate choices, so a press could send half a message); the red "Over 199
-  characters" message says to shorten the line instead.
-- **Exporting as `.txt`:** a text file has no place for the tick, so the macro would come back
-  sending every line. The Export window warns that this macro sends one line at random, which a
-  `.txt` file doesn't keep, and points to the JSON export. JSON exports and link files keep it
-  (the tick is saved in `macros.json`, not in the link file).
-- **Placeholders:** filled in for the picked line only, so a placeholder that can't be filled in
-  (`{map}` with no internet) only stops the send when its line is picked. `{txt}` and `{json}`
-  were removed on 2026-11-23 (checked 2026-12-06: only the rule that refuses a line still using
-  one is left, `Placeholders::UsesRemoved`), so nothing new is needed there.
-- **Saved files:** one new field per macro, `"random_line": true` (left out when off). Additive.
-  Built before the first Beta, so no released version exists that would ignore it and send every
-  line at once; after a release the same change would need a format bump.
-- **Not behind Advanced options** (owner, 2026-12-06): one press still sends one message, as any
-  macro does, so it adds no spam and nothing surprising, and it's useful to every player.
-
-Left to the build: the tick box's place in the editor, the tag's wording in other languages, and
-the in-game checks and screenshots (the editor with the box ticked, the tag, the send log line).
-
+Beta. Built the same day ("Send one line at random" in `docs/design.md`). The section is empty
+again until more ideas move up.
 
 ## 3. Bigger features
 
@@ -715,8 +666,8 @@ only a user action, and only for one line at a time (or all lines joined).
 
 ### A random pick inside the macro: `{pick a|b|c}`
 
-**Advanced options:** not behind them (owner, 2026-12-06, with "Send one line at random" in
-section 2; it was planned behind them on 2026-11-25). A random choice inside one line sends no
+**Advanced options:** not behind them (owner, 2026-12-06, with "Send one line at random", built
+the same day; it was planned behind them on 2026-11-25). A random choice inside one line sends no
 more than the line itself.
 
 Sends one of the choices at random, e.g. `/s {pick hi|hello|o/}`. It brings back the most-used

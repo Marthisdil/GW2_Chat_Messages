@@ -276,6 +276,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   after they're drawn (`docs/design.md`, "First-run welcome and tour", "Update notes").
 - `src/Cooldown.*`: the hotkey cooldown and the 1-second guard after a send (`Tracker`), per
   macro; only hotkeys wait. No Nexus or ImGui dependency. Tested by `tests/CooldownTests.cpp`.
+- `src/RandomLine.*`: "Send one line at random" (`Node::RandomLine`, saved as `"random_line"`):
+  which line a send picks (`Pick`: a line with text, never the last pick while another can be
+  picked) and the lines handed to the sender with the others emptied (`Only`), so `Sender` and
+  `SendPlan` are unchanged. `Ui.cpp`'s `SendMacro` checks every line first (`SendPlan::Build`),
+  picks, and keeps the last pick per macro in memory only. No Nexus or ImGui dependency. Tested
+  by `tests/RandomLineTests.cpp` (`docs/design.md`, "Send one line at random").
 - `src/ChatWait.*`: "Wait until I've finished typing in chat": holds one macro started from Send
   now or the quick menu while the game's chat box is open (`Waiter`: `Hold`, `Tick` with the
   frame's facts, `Drop`; the delay, the 60 s give-up, a map change), its two settings

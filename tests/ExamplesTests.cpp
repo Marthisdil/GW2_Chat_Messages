@@ -50,6 +50,8 @@ static void TestShape()
     CHECK(whisper && whisper->Lines.size() == 1 && whisper->Lines[0].Channel == EChannel::Whisper &&
           !whisper->Lines[0].WhisperTo.empty());
     CHECK(Child(Child(ex, "Basics"), "Two channels") && Child(Child(ex, "Basics"), "Two channels")->Lines.size() == 2);
+    const Node* welcome = Child(Child(ex, "Basics"), "Welcome (random)");
+    CHECK(welcome && welcome->RandomLine && welcome->Lines.size() == 3);
 
     // Every macro has lines that can be sent: within the length limit, no removed placeholder,
     // no hotkey and no cooldown.
@@ -66,7 +68,7 @@ static void TestShape()
             CHECK(!Placeholders::UsesRemoved(l.Message));
         }
     });
-    CHECK(macros == 9);
+    CHECK(macros == 10);
 
     // It survives a save and load unchanged.
     Tree u;

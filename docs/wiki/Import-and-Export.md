@@ -28,7 +28,9 @@ The library's toolbar has an **Import and export** menu with **Import...**, **Ex
   - **Save as a .json file**: the folder with everything inside it, or the macro, with its lines,
     filters and hotkey.
   - **Save as a .txt file** (macros only): the lines as raw text, one per row, like
-    `/s Hello` (see [Editing macros](Editing-Macros)). Filters and hotkeys aren't included.
+    `/s Hello` (see [Editing macros](Editing-Macros)). Filters and hotkeys aren't included, and
+    neither is [Send one line at random](Editing-Macros#send-one-line-at-random): such a macro
+    comes back sending every line, so share it as a .json file.
   - **Copy to the clipboard**: the same as the .json file, ready to paste into a message or a
     friend's Import window.
   - **Copy the lines as text** (macros only): the raw text, like the .txt file.
