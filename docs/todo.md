@@ -24,12 +24,14 @@ of the frame; a table instead of a chart, so no screenshot). Left from it:
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `dd81092`), sessions A, B, D, F
-(F1 with Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC) and
-AB (waiting for chat) are done (in its "Done" section), and so is all of X (X6, the frame rate with a big library, passed with `b01dbfd` on
-2026-12-07 after five rounds of fixes). Sessions AA
-(folder colours and Pie UI's colours) and AC (settings tabs, tooltips and the Restore table) are
-new and not run yet. The rest is still to do; its
+Work through `docs/in-game-tests.md`. As of 2026-12-07 (build `2ca43dd`), **all of priority 1**
+(game input and sending) is done (in its "Done" section): sessions A, B, C, D, E, F (F1 with
+Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC), AB, AD,
+X (X6, the frame rate with a big library, passed with `b01dbfd` after five rounds of fixes)
+and L (the final checks). Also with `2ca43dd`: priority 2's V, P, T and O and priority 3's Y and
+N passed in full; W, G, R, I and J passed but for one check each, still to run (W4 needs a test
+build with a changelog section, G3 action camera, R7 needs session K, I6 offline, J9 crafted
+files). Left after those: Z, H, U, K, S and priority 4 (all "Can wait" for the Beta). The
 "Progress" table has where each session stands.
 
 The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in

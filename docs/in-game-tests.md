@@ -88,21 +88,21 @@ current build.
 | 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
-| 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet | Before |
-| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet | Before |
-| 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet | Before |
-| 12 | G. Quick menu | 2 | A3, F1. | Not run yet | Before |
-| 13 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Not run yet | Before |
-| 14 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Not run yet | Before |
-| 15 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | Not run yet | Before |
-| 16 | O. Trash bin | 2 | Nothing. | Not run yet | Before |
-| 17 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Not run yet | Before |
+| 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
+| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1 to W3 and W5 passed (`2ca43dd`, in Done). W4 not run yet (needs a test build with a changelog section). | Before |
+| 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | Done: V9 passed (`757aa8a`), V1 to V8 passed (`2ca43dd`). | Done |
+| 12 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Before |
+| 13 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
+| 14 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 15 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Before |
+| 16 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 17 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
 | 18 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 19 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | Not run yet | Before |
-| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J12 failed (`0f24b98`: no list in the preview), fixed: re-test. J13 new. The rest not run yet. | Before |
+| 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Before |
+| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8 and J10 to J13 passed (`2ca43dd`, in Done; J12 after its fix). J9 (crafted files) not run yet. | Before |
 | 22 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 23 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Not run yet | Before |
+| 23 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 24 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
 | 25 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
 | 26 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
@@ -194,22 +194,11 @@ first Beta version, re-check X1 on a local build. Turn **Advanced options** on (
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
-### L. Final checks (before Beta)
+### L. Final checks
 
-**L1. Game input after everything.** Movement keys, skills, Tab targeting, Shift/Ctrl/Alt combos,
-the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
-and the chat key all work normally. No key feels stuck.
-
-**L2. Unloading.** Send `Long` and, while it's sending, unload the addon in Nexus > Addons: the
-game doesn't freeze and the unload finishes within about a second. Do the same right after sending
-`{map}` on a map that isn't looked up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's there.
-Then unload and load it about five times with nothing sending (SEC-036): each unload finishes at
-once.
-
-**L3. Unloading saves what's waiting.** Saves are written in the background now. Rename a
-macro and, right away (within a second), unload the addon in Nexus > Addons; do the same after
-changing the text size on the options page. Load it again: the new name and the text size are
-both there. The unload still finishes at once.
+Every L check passed (`2ca43dd`): their text is in [Done](#done-passed-checks). L1 is still
+worth a quick look at the end of any play session with a new build: game input works as
+normal and no key feels stuck.
 
 ## Priority 2: your macros' safety, and what every player sees
 
@@ -219,58 +208,6 @@ Losing or damaging macros, and the screens every player meets: the first run, th
 
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run W1 to W4 with **Advanced options** off (the default on a new install), then W5.
-
-**W1. The welcome.** Rename the addon folder to `GW2_Chat_Messages.keep` (a real first run).
-Start the game and load a character:
-- on the loading screen and at character select nothing opens; once in game, the library opens
-  by itself with the **Examples** folder already in it (selected and open), and the **Welcome to
-  Chat Messages** window in front of it, in the middle of the screen, with the tour's look (a
-  thick yellow border and a solid background, so it stands out from the library). It has one page: what the
-  addon keeps, the Examples folder, "Take a short tour...?", a line saying the settings are under
-  the gear or the chat bubble's right-click menu (new), and **Take the tour** and **Not
-  now** (2026-11-28: the examples are no longer asked about, and the welcome is no longer a
-  pop-up, which never showed);
-- before answering: click the library, open and click another addon's window or Nexus' menu,
-  and close the library: the welcome stays in front and open (it has no close button);
-- close the game before answering: `macros.json` has the Examples folder, and `settings.json`
-  has `"examples_added": true` and `"welcome_pending": true`. Start again: the welcome is back,
-  and there's still only one Examples folder;
-- **Not now**: the welcome closes. Close the game: `settings.json` has `"welcome_shown": true`,
-  `"welcome_pending": false`, and `"notes_seen"` is this version. Start again: no welcome. Delete
-  the Examples folder and remove `macros.json`: no welcome and no examples (they were added
-  once); on the options page **Add the example macros** asks "Add the examples again?", and with
-  the folder there it asks "Replace the examples?".
-
-**W2. The tour.** Start a first run again (as in W1) and click **Take the tour** in the welcome
-(later, also **Take the tour** on the options page, General tab):
-- step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
-  when you start the tour from the options page: step 1 opens it again), and a box beside it:
-  title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
-  like the outline and a solid background, so it stands out from the library behind it, and
-  no scrollbar inside it (one showed on 2026-11-30); then the toolbar, the search box, the
-  selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
-  which has two lines), the lines and the folding sections, each outlined, the box never
-  covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
-  library, with no outline;
-- **Back** goes back; **Finish** on step 8 ends it; **Skip the tour** ends it at once;
-- click in the library while the box shows: the box stays in front; type in the search box: the
-  keys go there;
-- move and resize the library window during a step: the outline and the box follow; close the
-  library: the tour ends;
-- open a pop-up during the tour (right-click > Rename): the box hides, and comes back after it;
-- with an empty library (no macros), steps 4 to 6 say "Make a macro, or select one..." in the
-  middle of the window;
-- select a long macro, scroll the details pane to its bottom, take the tour: at step 4 the pane
-  scrolls up to the header, and no outline ever spills outside its pane;
-- type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
-  **Next**: step 4 selects a macro the search shows;
-- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
-  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
-
-**W3. An update.** Put your own folder back (`GW2_Chat_Messages.keep` to `GW2_Chat_Messages`;
-no `"welcome_shown"` in it yet). Start the game: no welcome (you have a library), and
-`settings.json` gets `"welcome_shown": true`. This Dev build has no section of its own in the
-changelog, so What's new doesn't open and `"notes_seen"` is set to this version.
 
 **W4. What's new.** Needs a build whose `CHANGELOG.md` has a section for its version (run
 `tools\set_version.ps1` on a test branch and build, or wait for the first release). In
@@ -293,476 +230,59 @@ the game and load a character:
 - an older DLL: with `"notes_seen"` set to a newer version (`"2099.01.01.0000"`), start the
   game: nothing opens, and `"notes_seen"` is now this version.
 
-**W5. Advanced options on.** Tick **Advanced options** and take the tour again: the same 8
-steps; none points at the Advanced section; step 8 names the box.
+### V. The macro editor layout
 
-### V. The macro editor layout (before Beta)
+Every V check passed (V9 with `757aa8a`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
 
 The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V9 with
 **Advanced options** off, then V5 with it on.
 
-**V1. The header.** Select `Two`:
-- the name is at the top, with **Send now**, **Preview** and **...** on its row; under it in grey,
-  as sentences with no dots (changed 2026-11-30): "At the top level." or "In Test." (the
-  folders), "Hotkey Ctrl+F1." if it has one, and "Active everywhere." (or "Active in WvW.",
-  "Active on 2 maps."...);
-- **...** opens a small menu: **Rename** and **Delete** open their usual pop-ups, **Duplicate**
-  makes `Two (2)`; delete the copy;
-- **Send now** sends both lines; **Preview** shows the preview under the header; sending shows
-  "Sending line 1 of 2..." under the header, in normal text, not yellow (changed 2026-11-30);
-- select a folder: the same header with only **...** (Rename, Delete), the grey path and where
-  it's active, then the folder level, what it contains, **Favourite**, **Where it's active** and
-  the New folder/macro buttons;
-- rename `Two` to something long (80 characters): the buttons go under the name, nothing runs off
-  the right; rename it back.
-
-**V2. Line rows.** On `Two`:
-- under **Lines (2)** (with **Placeholders (?)** on the right; hover it: the list), each line is
-  one row: a grab handle (dots), its number, the channel, the message, the count, up/down arrows
-  and **X** (handle new 2026-12-01: V8);
-- hover the arrows and **X**: they say what they do; move line 2 up and back; **X** removes a
-  line (add it back);
-- change a line to **Whisper**: a **Recipient** box appears in the row; to **Squad**: a
-  **Broadcast** box;
-- **Add line** is as wide as the pane and adds a row with the last line's channel;
-- make the library window narrow: the message box goes on its own row under the channel, the
-  count and buttons stay at its right; nothing overlaps.
-
-**V3. Folding sections.** Under the lines: **Where it's active: Everywhere**, **Hotkey and
-favourite: no hotkey** (or `Ctrl+F1`, `Ctrl+F1, favourite`), **Note: none**:
-- each opens and closes with a click; select another macro: the same sections are open; close
-  the game and start it again: still the same (`settings.json` has `"editor_sections"`);
-- give `Emote` the same hotkey as `Say` and fold **Hotkey and favourite**: its header still says
-  "(the hotkey is shared)" in yellow; clear it again; give a macro plain `F` (a game key): a pop-up
-  says what F does in the game, **Use it anyway**; the folded header says "(it's a game key)" ("(it
-  may be a game key)" when only GW2's default keys are known); give it Ctrl+F1 again;
-- give a macro the map list of another game mode so it can't be active anywhere (e.g. PvP only in
-  a WvW-only folder): the folded **Where it's active** header says "(can't be active anywhere)";
-  a macro that's only inactive on this map says "(not here)";
-- open **Hotkey and favourite**, click **Set...**, then fold it while it waits for a key: it opens
-  again so the prompt stays visible; press Escape.
-
-**V4. Big text.** Pick the biggest text size: the header, rows and sections fit and wrap; nothing
-is cut off.
-
-**V6. Split a long line.** On a new macro (Advanced options still off):
-- one Say line of 250 characters with spaces in it (paste a sentence a few times): the count is
-  red, "Over 199 characters: this line won't be sent." is under it, with **Split into two
-  lines** (hover it: the tooltip); click it: two Say lines, the first ending on a whole word,
-  both counts 199 or under, nothing lost or doubled at the break;
-- a Whisper line with a recipient, and a Squad line with **Broadcast** ticked: the new line has
-  the same recipient, and **Broadcast** ticked;
-- put `{random 1 100}` or a chat link `[&BDAEAAA=]` right where the break would be: it stays
-  whole on one of the two lines; a 300-character line: split it twice;
-- **Send now** the split macro in game: every line arrives, in order, as written;
-- add lines until **Add line** is gone, then make one too long: "To split it, make room..."
-  shows instead of the button; delete the macro.
-
-**V7. Toolbar, hover preview and empty texts.** *(new, 2026-11-30)* Still with **Advanced
-options** off:
-- the toolbar is in groups with a wider gap between them: **New folder**, **New macro** | **Expand
-  all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** and the gear. There's
-  no **Text size** dropdown in it any more (it's in the gear's Look and language tab);
-- **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
-  **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
-  (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
-  opens the Export window, Exports folder opens Explorer). Escape or a click elsewhere closes it;
-- hover a macro in the tree: after a moment its lines show, each with its channel (and its note
-  in grey above them, if it has one), as in the quick menu. Not while dragging it;
-- click the empty space under the tree: nothing is selected, and the details pane says "Select a
-  folder or macro, or make one with New macro.";
-- delete every top-level item (to the trash bin): the tree says "No macros yet. Click New macro,
-  or add the example macros in Settings.", and the quick menu (right-click the chat bubble) says
-  "No macros yet: open the library to make one." with **Open macro library** under it. Restore
-  them from the trash bin;
-- at the biggest text size, make the library narrow: a group that doesn't fit moves to the next
-  row, with no gap in front of it.
-
-**V8. Dragging lines.** *(new, 2026-12-01)* On a macro with 3 lines (Advanced options off):
-- each row starts with a dotted handle; hover it: it lights up and says "Drag to move this line";
-- drag line 1 by its handle over line 3: a line shows between the rows where it will go, and the
-  tooltip shows "Line 1:", the line with its channel, and "Below line 3" (or "Above line 3" over
-  its top half). Drop it: it's now the last line, nothing else changed. Drag it back to the top;
-- over the line itself, or just under it, no marker shows and dropping changes nothing;
-- dragging from the message box selects text and never moves a line; the arrows still work;
-- a macro with one line: its handle is faded and doesn't drag;
-- drop a line on the library tree or outside the editor: nothing changes;
-- at the biggest text size and in a narrow window: the handle sits before the number, nothing
-  overlaps, and dragging still works;
-- with **Advanced options** on and **Raw text** chosen: no rows, no handles; back on **Lines**:
-  the handles are back.
-
-**V5. Advanced on.** Tick **Advanced options**:
-- an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
-  Raw text, **Cooldown:**, and **Text file link: none** with its box and **Link**;
-- a linked macro whose file is missing: the folded **Advanced** header says "(needs attention)"
-  in yellow;
-- untick the box: the section is gone with no gap; a macro with a cooldown shows the grey "kept,
-  ignored" line under the header instead.
-
 ### G. Quick menu (before Beta)
-
-**G1. Right-click menu.** Right-click the chat bubble icon: the library shows as nested menus (empty
-folders hidden). Hovering a macro shows its lines; clicking it sends it and closes the menu.
-Put a folder and a macro with the same name in one folder: both work.
-
-**G2. Pop-up key.** Press your quick menu key: the menu opens at the mouse pointer. Press it again,
-or click outside: it closes. Send something from it.
-
-**G4. Favourites.** In the library, tick **Favourite** in one macro's editor (under **Hotkey and
-favourite**), and right-click
-another > **Favourite**: both show `*` after their name. Open the quick menu: **Favourites** at
-the top lists both (with their folders in brackets), above the folders. Untick one: it's gone
-from the list. Give a favourite a filter that's off here (e.g. PvP only): it's still listed,
-faded, its preview says it isn't set for this map, and clicking it sends it. Its hotkey doesn't
-fire here.
-
-**G6. Favourite folders and the limit.** Select a folder: its details have a **Favourite** box;
-tick it (or right-click the folder > **Favourite**): the folder shows `*`. In the quick menu it's
-under **Favourites** as a sub-menu with everything inside it, sub-folders too; macros filtered
-out here are faded and still send. Give every macro in it a filter that's off here: the folder
-itself is faded, and on a map where nothing at all is active the quick menu still shows
-Favourites. Mark favourites until there are 10, then try an 11th from the box and from the
-right-click menu: the error window says you can have up to 10, and nothing changes. Restart the
-game: the folder is still a favourite.
-
-**G5. Recently sent.** Send three macros that aren't favourites: one by hotkey, one from the
-quick menu, one with Send now. **Recently sent** lists them newest first, under the favourites.
-Send a favourite: it isn't added under Recently sent. Restart the game: the list is still there.
-In the settings' Library tab (Quick menu), set **Recently sent in the quick menu** to 1: only the newest
-shows; set 0: none. Set it back to 5, then **Clear the list**: it's empty. Delete a macro that
-was listed: it drops out. Type in the menu's search box: both lists are hidden while you search.
 
 **G3. Action camera (question).** Turn on action camera (mouse hidden), press the quick menu key.
 Where does it appear, and can you use it? We may need a "centre of the screen" option.
 
-### P. Search box (before Beta)
+### P. Search box
+
+Every P check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 
 Use the `Test` folder from A3 (with `Say` on Ctrl+F1 from F1, and the `Accents` macro).
 
-**P1. Finding by name.** Type `say` in the **Search (Ctrl+F)** box above the tree: only `Say`
-shows, with `Test` (and any folders above it) opened, and "say" highlighted in its name. The line
-above the tree says "Found: 0 folder(s), 1 macro(s)". Type `SAY`: the same (case doesn't matter).
-Type `test`: the `Test` folder matches and shows everything inside it. Type `zzz`: "Nothing
-matches "zzz"."
+### T. Saved files: older and newer versions
 
-**P2. Lines, recipients, hotkeys, accents.** `test map` finds `Two` with "(found in its lines)";
-your own character name finds `Whisper` (its recipient); `ctrl+f1` finds `Say` with "(found in its
-hotkey)"; `hello` finds `Accents` (its line says `héllo`: accents don't matter).
-
-**P3. While searching.** With a search typed: dragging an item does nothing; right-click > **Move
-up** and **Move down** are greyed out; the trash bin isn't shown. Folders that were closed before
-the search open to show matches. Select `Say`, then change the search so `Say` no longer shows: it
-isn't selected any more. Rename a match or edit its lines: the tree updates.
-
-**P4. Clearing and keys.** Click the **x** next to the box: the whole tree is back, with the same
-folders open and closed as before the search, and the trash bin shows again. Click into the
-library window (not the box) and press **Ctrl+F**: the cursor goes into the box. Type something
-and press **Escape**: the box is cleared and the full tree is back. **(question)** Does Ctrl+F or
-that Escape also do anything in the game (Escape opening the game menu, for example)? While typing
-in the box, macro hotkeys don't fire (try Ctrl+F1).
-
-**P5. Text size and narrow windows.** At the biggest text size, make the library narrow: the box
-and its **x** stay inside the tree pane, the box gets narrower, and nothing is cut off.
-
-**P6. Only active here.** Give `Emote` a PvE-only filter (as in H1). In the open world, look at
-the checkbox under the search box: it names where you are, e.g. **Only active in PvE on Queensdale
-(15)**. Tick it: `Emote` still shows, and the line above the tree says how many macros are active
-here. Go into WvW (or the Edge of the Mists): the label changes to **Only active in WvW on ...**,
-`Emote` is gone, and folders with nothing active are hidden. With the box ticked, type `emo`:
-"Nothing active here matches". Restart the game: the box is still ticked. Untick it and clear
-`Emote`'s filter afterwards. On the character select screen (or while loading), note what the
-label says.
-
-**P7. Search in the quick menu (pop-up).** Open the quick menu with its key: the cursor is
-already in the search box at the top, whose hint says "Search (arrows pick, Enter sends)". Type
-`say`: the menu becomes a flat list, `Say  (Test)`, coloured by channel, with its hotkey on the
-right and the line preview on hover; it's highlighted (the only result). Press **Enter**:
-`Say` is sent and the menu closes. Open it again: the box is empty and the folders are back. Type
-`zzz`: "No macro active here matches". **(question)** While typing in the box, did any letter, or
-the Enter, also reach the game (chat opening, a skill, movement)?
-
-**P8. Search in the Quick Access menu.** Right-click the chat bubble icon: the search box is there but
-not focused. Click it and type `say`: the same flat list. Click `Say` to send it. Close and reopen
-the menu: the box is empty. A macro that isn't active here (P6's `Emote` in WvW) never shows in the
-results.
-
-**P10. Arrow keys in the quick menu's search.** *(new, 2026-12-02)* Open the quick menu with
-its key and type `t` (so `Test`'s macros all match: several results):
-- the first result is highlighted (a filled box behind it, its text still readable); press
-  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
-  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
-  which one arrives in chat) and the menu closes;
-- type a different text: the highlight starts on the first result again;
-- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
-  the hovered one; clicking sends the clicked one;
-- with **Advanced options** off and a macro linked to a text file among the results (session K):
-  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
-  is highlighted and Enter does nothing;
-- with a few hundred matches (P9's library), arrow down past the bottom of the menu: the menu
-  scrolls to keep the highlight in view (only the first 30 are listed);
-- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
-  the same;
-- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
-  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
-  arrow keys for movement.
-
-**P9. Searching a big library.** Import or make a library with a few hundred macros (copy a
-folder several times with Duplicate). Type in the library's search box: the tree follows each
-letter at once, without a stutter in the game. With a search showing, rename a matching macro:
-its row shows the new name within half a second, highlighted where it matches. Switch the
-language (session Q) with a search showing: the rows' hotkey labels change language too.
-
-### T. Saved files: older and newer versions (before Beta)
+Every T check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 
 Run each check with **Advanced options** off, then once more with it on (T3's Raw text and link
 file points only apply with it on). Close the game before each edit of `macros.json`, keep a copy
 of the file first, and put it back after the check. Edit with Notepad and keep the JSON valid.
-
-**T1. A newer library opens read-only.** In `macros.json`, change `"format": 1` to `"format": 2`.
-Start the game and open the library:
-- a yellow line under the toolbar says it's read-only (saved by a newer version), and the error
-  window says the same once;
-- send `Say` (Send now and its hotkey): it's sent;
-- rename `Say` to `Say 2` and wait 10 seconds, then unload the addon (or close the game): the
-  file still has `"format": 2` and the name `Say`;
-- on the options page, **Back up now**: the new file in `backups\` is a copy of `macros.json` as
-  it was (`"format": 2`);
-- on the Restore tab, **Restore...** an older backup: the error window says the library is
-  read-only and nothing is restored; `macros.json` still has `"format": 2`.
-
-**T2. Fields from a newer version are kept.** Put `"format": 1` back. Add `"colour": "red",` to a
-folder's object and `"delay_ms": 250,` to one of `Two`'s lines. Start the game, rename `Two` to
-`Two b`, wait for the save, close the game: both fields are still in `macros.json`, unchanged.
-The file starts with `"format": 1`, `"saved_by"` (this build's version) and `"kind": "library"`.
-
-**T3. An unknown channel.** Change one of `Two`'s lines to `"channel": "guild_hall"`. Start the
-game:
-- that line's channel box shows **? guild_hall** in red, with an error under it: it won't be
-  sent;
-- **Send now**: nothing is sent, and the error window names the line and the channel; the
-  hotkey and the quick menu send nothing either; the Send log (session Z) lists the try as
-  **Failed** with the same reason;
-- with the channel names on (Y9), `Two`'s grey text shows `guild_hall` as it was written;
-- Advanced options on: the **Raw text** tab shows a note instead of the text; right-click >
-  Export > as .txt is refused with its own message; if `Two` is linked to a file, the link
-  section says it isn't kept in step (the file doesn't change); linking another macro with such
-  a line to a new file is refused with its own message;
-- the quick menu's hover preview and the trash bin show that line as **? guild_hall** in red;
-- save something else, close the game: the line still has `"channel": "guild_hall"`;
-- pick **Say** in that line's channel box: the error goes, and **Send now** sends both lines; if
-  `Two` is linked, within a second its file gets the Say line (the macro wins, it isn't replaced
-  by the file).
-
-**T4. Importing a newer export.** Export `Two` (as .json). In the file, change `"format": 1` to
-`"format": 2` and add `"pinned_at": 5,` to the macro. Import it: the import window warns it was
-saved by a newer version, the preview marks `Two` **NEWER VERSION** (hover: why), and the line
-above the preview counts it. Import it: it comes in, and after the next save `pinned_at` is in
-`macros.json` with it.
-
-**T5. Trash bin times and maps visited.** Delete a macro to the trash bin and click it there: the
-time is your **local** time. In `macros.json`, its `"deleted_at"` is in UTC with a `Z`
-(`"2026-11-26T18:03:00Z"`). Then change map once, close the game and delete `maps.json`: start
-the game again, and a filter's **Maps you've been to** still lists your maps (they're in
-`settings.json`, `"visited_maps"`); `settings.json` has `"format": 1`.
-
-**T6. A save that fails, then works.** Close the game, make `macros.json` read-only (right-click
-> Properties > Read-only), start the game and rename a macro: the error window says the library
-couldn't be saved, once (not again every few seconds). Untick Read-only while the game runs:
-within about 5 seconds the library saves (the file has the new name), with no new error. Restart
-the game: the rename is kept.
 
 ### R. Backups and restore (before Beta)
 
 Open the addon's page in **Nexus > Options**. Keep a UTC clock at hand (search "UTC time" on the
 web) to compare the times.
 
-**R1. The tabs.** The page has **General**, **Look and language**, **Library**, **Backups** and
-**Restore** tabs (session Y7 checks the first three); the version, build and links stay above the
-tabs. `<GW2>\addons\GW2_Chat_Messages\backups\`
-exists.
-
-**R2. The safety copy (backups off).** With **Make backups of my macros** unticked (the default)
-and a library that isn't empty, play for a minute: `backups\` has one
-`macros_safety_<date>_<time>_UTC.json`, with the current UTC date and time. The Backups tab says
-backups are off, explains the weekly safety copy (4 kept), and shows "Last safety copy: ... UTC".
-No message or alert appeared in game.
-
-**R3. Backups on.** Tick **Make backups of my macros**, set **Back up every** 1 **hour(s)** and
-**Copies to keep** 2. Within a minute a `macros_backup_..._UTC.json` appears and "Last backup"
-shows it. Click **Back up now** three times, a few seconds apart: "Backed up as ..." each time,
-and the folder keeps only the 2 newest backups (the safety copy is still there). Try out-of-range
-values: **every** 0 becomes 1, 100 hours becomes 48, then switch to **month(s)**: it shows 12.
-**Keep** 0 becomes 1 and 60 becomes 50. Set it back to 1 hour, keep 2, and restart the game: the
-settings are kept.
-
-**R4. Only when changed** (optional, takes an hour). With hourly backups on, change nothing for
-just over an hour: no new backup. Then rename a macro: a new backup appears within a minute.
-
-**R5. Restore.** On the Restore tab, the list is newest first, with the date and time (UTC),
-folder and macro counts that match the library at that time, and the type (Backup or Safety
-copy); hovering a date shows the file name. Rename a macro and delete another, then click
-**Restore...** on a backup from before: it asks, with the date, time and counts. Click
-**Restore**: the library window opens with the old library, and "Restored the backup from ..."
-with **Undo restore** above the tree. Click **Undo restore**: your changes are back. Restore
-again and restart the game: the library is still the restored one.
-
-**R6. Other files in the folder.** Put a `notes.txt` into `backups\`, and a text file named
-`macros_backup_2020-01-01_00-00-00_UTC.json` containing just `{`. Click **Refresh**: `notes.txt`
-isn't listed, and the 2020 row shows **Can't be read** (hover: why) with no Restore button. Make
-more backups than you keep: `notes.txt` is never deleted. Delete both files afterwards.
-
 **R7. A linked macro.** With a macro linked to a `.txt` file (session K), edit the file, then
 restore a backup from before the edit: the macro shows the file's text, and the file isn't
 changed.
 
-**R8. Backups in the background.** With 20 or more backups in `backups\` (set **Copies to
-keep** to 25 and click **Back up now** repeatedly), open the Restore tab: the rows fill in
-within a second or two, with no stutter, and the counts are right. Click **Back up now**: "Backed
-up as ..." appears. Click it twice quickly: the second click makes another backup right after
-the first ("Backed up as ..." again), or, in the same second, the "couldn't be written" error. Rename a macro and unload the addon at once: the next load shows no
-backup error in the Nexus log.
+### O. Trash bin
 
-### O. Trash bin (before Beta)
+Every O check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 
 Turn on (if you turned it off) Nexus > Options > Addons > Chat Messages > Library > **Use a trash bin for
 deleted folders and macros**, and read its description. Make a scratch folder `Bin test` with a
 sub-folder `Sub` and a macro `Junk` (one line) inside `Sub`.
 
-**O1. Delete and restore.** Select `Junk`, click **Delete**: no question, it's gone from `Sub`, the
-message under the toolbar says it's in the trash bin, and **Trash bin (1)** at the bottom of the
-tree holds it, counted as **Trash bin (0/1)** (folders/macros). Click it: the details show when (your local time) and where from, its line, and no editor. Its
-hotkey (give it one first, e.g. Ctrl+F11) does nothing and it's not in the quick menu.
-Right-click it > **Restore**: it's back in `Sub`, in its old place, and its hotkey works again.
-
-**O2. Folder gone.** Delete `Junk`, then delete `Sub` too. In the bin, right-click `Sub` >
-**Delete permanently...** (it asks; confirm). Now restore `Junk`: a pop-up says its folder no
-longer exists. **Recreate the folders**: `Bin test > Sub > Junk` is back.
-Do it again and choose **Put it at the top level**: `Junk` is at the top level.
-
-**O3. Name taken and drag.** Make a new macro `Junk` in `Sub`, delete it, make another `Junk`
-there and restore the deleted one: it comes back as `Junk (2)` and the message says so. Drag a
-macro onto **Trash bin**: it's moved to the bin.
-*Long name:* name a macro with 100 characters (paste `aaaaaaaaaa` ten times), delete it, make
-another with the same name and restore the first: the game doesn't freeze, and it comes back
-named with 96 `a`s and ` (2)`. Export that macro and import the file into the same folder: the
-preview offers it as a new name ending ` (2)` (or ` (3)`), and the import works.
-
-**O4. Empty and saved.** Delete a couple of items, restart the game: they're still in the bin.
-Right-click the bin > **Empty trash bin...**: it asks, then the bin is empty.
-
-**O5. Turned off.** Untick the setting: Delete asks first and removes for good; items already in
-the bin stay, and the bin still shows until emptied. Tick it again. Delete `Bin test` when done.
-
 ## Priority 3: everyday features
 
 Features many players use, and the Advanced options box with it off (the default).
 
-### Y. The Settings window (before Beta)
+### Y. The Settings window
+
+Every Y check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
-
-**Y1. Three ways in.** In the library, the last thing in the toolbar is a gear (a clear cog with
- six teeth and a hole, in the text colour, at every text size; not a sun-like shape): its tooltip says
-"Settings: the same as this addon's page in Nexus > Options.". Click it: **Chat Messages
-settings** opens, with the version, the links and the **General / Look and language / Library / Backups /
-Restore** tabs; click
-the gear again: it closes. Close the library, right-click the chat bubble icon: **Settings** is
-at the end of the menu (under a line) and opens the window. In Nexus > Options > Keybinds, set a
-key for **Show/hide Chat Messages settings**: it opens and closes the window, also while chat is
-closed, and does nothing else in game. Clear the key afterwards.
-
-**Y2. The same settings.** Open the window and the addon's page in Nexus > Options side by side:
-- the page has a grey line "These settings are also under the gear in the library's toolbar.";
-  the window doesn't;
-- in the window, untick **Use a trash bin for deleted folders and macros** (Library tab): the page shows it unticked at
-  once; tick it on the page: the window follows. Do the same with **Recently sent** and the
-  **Language**;
-- **Text size**: the window's note says "this one included" and the window's text changes size
-  with it; the page's note says "(not this page)" and the page keeps Nexus' font.
-
-**Y3. Buttons.** In the window, **Open macro library** opens the library; **Take the tour**
-starts the tour (Skip it); **Add the example macros** asks "Add the examples again?" (or
-"Replace the examples?") in the library window: answer **Cancel**.
-
-**Y4. Pop-ups in both places.** Restore tab, click **Restore...** on a backup, in the window:
-the confirmation opens and stays open until you click **Cancel** (it doesn't close by itself).
-Do the same on the Nexus page. With both open side by side, click **Restore...** in each in
-turn: the confirmation opens in the one you clicked, never in the other. Click into the game world, then into another addon's window,
-while each one is up: report whether it closes.
-
-**Y5. Advanced options.** With the box off, the window's General tab ends with **Advanced
-options** unticked, and the Library tab's Map list section has no **Refresh map list** button;
-tick it in the window: the button shows in the window and on the page, and the library's editor
-gets its **Advanced** section. Untick it again.
-
-**Y6. Window.** Resize and move the window, close it, restart the game and open it again: it
-comes back where it was, at the same size (it's closed at start). Make it narrow: text and the
-Backups tab's rows wrap, nothing runs off the edge. Open the error window (as in N1) while the
-Settings window is in front: the error stays in front.
-
-**Y7. Tabs and sections** (new, 2026-12-01). With **Advanced options** off, then on, in the
-window and on the Nexus page:
-- **General:** sections *Your library* (where the macros are saved, **Open macro library**,
-  **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
-  *Check my setup* (Y8), and *Advanced options* last;
-- **Look and language** (renamed from "Text and language", 2026-12-04): *Text size* (the
-  dropdown and its note), *Colours* (**Use Pie UI's colours in this addon's windows** with a
-  **(?)**, session AA), *Language* (the dropdown), and *Your own language files* (the checkbox;
-  ticked, its buttons and the folder text);
-- **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
-  off), and how many items it holds when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
-  it, **Recently sent** with **(?)** and **Clear the list** when it isn't empty), *Map list* (the
-  count and date, **(?)**; **Refresh map list** only with the box on);
-- each section has a title in the folder colour with a line under it, and some space above;
-- hover each **(?)**: its tooltip has the long explanation and wraps (no text off the screen);
-  in a narrow window a **(?)** that doesn't fit goes under its setting instead of off the edge;
-- at the biggest text size, make the window narrow: the tab bar scrolls (arrows) instead of
-  cutting tabs off, and nothing runs off the edge;
-- pick the Library tab, close the window and open it again: it's still on Library (until the
-  game restarts).
-
-**Y8. Check my setup** (new, 2026-12-02). In the window's General tab, *Check my setup* shows a
-grey line and **Check now**, and no list yet. Then:
-- in game, click **Check now**: "Checked at <time>." and seven lines, each with a coloured word
-  (OK green, Note yellow, Problem red, Later grey): Chat key, Squad Broadcast key, Game data
-  ("You're in <this map>."), Addon folder (it may say "checking..." for a moment, then OK), Your
-  library, Map list (with the count); the Nexus log has "Check my setup: OK". In the addon
-  folder no `setup_check.tmp` is left;
-- in Nexus > Options > Game Keybinds, clear **Chat** (note your key first), click **Check now**:
-  the Chat key line is a red Problem saying where to set it. Put the key back, check again: OK;
-- clear **Squad Broadcast**: with no squad broadcast lines in your macros it stays OK (with a
-  grey line saying it's only for broadcast lines); add a squad line with **Broadcast** ticked to
-  a macro and check again: a yellow Note naming 1 macro. Undo both;
-- with **Advanced options** off and a macro linked to a text file (session K), a yellow
-  "Advanced options: off" line names how many; with the box on it's gone;
-- at character select, click **Check now** on the Nexus page: Game data says Later ("check again
-  in game"); nothing is typed and no key is pressed;
-- at the biggest text size, in a narrow window: the lines and their grey details wrap, nothing
-  runs off the edge.
-
-**Y9. Channel names after macros.** *(new, 2026-12-02)* In the Library tab, the first section is
-*How macros look* with **Show each macro's channels after its name** (unticked) and a **(?)**
-whose tooltip explains it. Before ticking it, the tree and the quick menu look as before. Tick it:
-- in the tree, each macro has its channels in grey after its name (and hotkey): `Say  [Ctrl+F1]
-  [Say]`, `Two  [Say + Party]` (or whatever its two channels are), `Whisper  [W: <your name>]`;
-  folders have none. Add a squad line with **Broadcast** ticked to a macro: `[... + Squad
-  broadcast]`. Give a macro lines in five different channels: three are named, then "+ 2 more";
-- the grey text sits right after the name, on the same baseline, at every text size (M1);
-  change the text size with the box ticked: it moves with the name, never overlapping it;
-- a favourite (`*`), a search match (yellow highlight on the name, "(found in its lines)"),
-  and a macro whose hotkey is off ("needs Ctrl/Alt/Shift", F7) all still read right, with the
-  channels after them;
-- with **Advanced options** off, a macro linked to a text file (session K) shows the channels,
-  then "(advanced option)";
-- make the library narrow: the tree's sideways scrollbar reaches the end of the longest grey
-  text;
-- dragging a row, clicking it, right-clicking it and the hover preview all work as before;
-- edit a macro's line channel: its grey text changes within half a second;
-- open the quick menu: each macro shows its channels after its name too (in its colour), in the
-  folders, Favourites, Recently sent and the search results;
-- untick the box: the grey text is gone in both places. Tick it and restart the game: still on.
 
 ### Z. Send log
 
@@ -879,109 +399,11 @@ still there. Move `Say` back out of `Roam` and delete the test folders.
 
 Use `Fill` from A3 and change its line for each check.
 
-**I1. Time and random.** `/s It's {time} on {today}, roll {random 1 6}`: the real time and date;
-send it a few times, the roll stays 1-6. Note the date format as sent (question: is the weekday
-in your Windows language, and is the format what you'd want?).
-
-**I2. Removed placeholders.** `{txt}` and `{json}` were removed. Change `Fill`'s line to
-`/s hello {txt names.txt}`: a red note under the line says they aren't available any more. Click
-**Send now**: nothing is sent, and the error window says `Line 1: {txt} isn't available any
-more: edit this line to remove it.` The same with `{JSON id https://api.guildwars2.com/v2/build}`
-(any case). `/s {txts a}` is sent as typed (only those two names are refused). Hover
-**Placeholders (?)**: neither is in the list.
-
-**I3. Left alone.** `/s {smile} meet at [&BDAEAAA=]`: `{smile}` arrives as typed, and the code
-arrives as a clickable waypoint link.
-
-**I4. Too long once filled in.** Make `Fill`'s line 180 characters (paste `1234567890` 18
-times) followed by ` {today}`: the counter shows `~` before the number. **Send now**: refused,
-the error window says it's too long, nothing sent.
-
-**I5. Map name.** `/s Hello from {map}`: sends the map name, also right after you arrive on a
-map you haven't visited this session.
-
 **I6. Offline.** Close the game, delete `maps.json`, disconnect from the internet, start the game
 (Nexus may complain about updates; that's fine) and enter a map. `{map}` fails, the error window says the API
 "couldn't be reached", and nothing is sent. The game doesn't stutter while it tries. Reconnect.
 
-**I7. Typing while it prepares.** Close the game, delete `maps.json`, start it again and, as soon
-as you're on a map, send `/s Hello from {map}`; while the status says "Preparing...", open chat
-and start typing (if "Preparing..." is gone too fast to catch, mark this skipped). The send stops (error window: "A text box is open") and
-**your chat box stays open with your text**. The error window doesn't take your typing away.
-
-**I8. A damaged map cache.** Close the game. In `maps.json` in the addon folder, change
-the number after `"format":` to `"x"` (with the quotes) and save. Start the game and enter a map: no error, and
-`/s Hello from {map}` still sends the map name (the cache is rebuilt).
-
-**I9. Map names in another language.** Set the addon's language to **Deutsch** (Q2) and wait about
-10 seconds: in Lion's Arch, `/s Hello from {map}` sends `Löwenstein`, and the map search finds
-`löwen`. Switch back to English: after a few seconds the names are English again.
-
 ### J. Import and export (before Beta)
-
-**J1. Export.** Right-click `Say` > Export > **Save as a .json file**, twice: `exports\Say.json`
-and `exports\Say (2).json` appear and the status names the file, with an **Open exports folder**
-button under it that opens the folder (it goes away with the message). The toolbar's **Import
-and export** > **Exports folder** opens it too. **Save as a .txt file** and
-**Copy the lines as text** give the raw lines, one per row (paste into Notepad to check).
-
-**J2. Import with conflicts.** *(advanced option: Keep hotkeys)* Right-click the `Test` folder > Export > **Copy to the clipboard**.
-Then the toolbar's **Import and export** > **Import...** > **Paste from clipboard**, with `Test`'s parent as the target. The
-preview shows `Test` as "goes into the existing folder" and the macros as conflicts. **Keep
-hotkeys** is unticked and the preview shows no hotkeys. Tick it: each macro with a hotkey shows it
-after its name (`Name  [Ctrl+F1]`). Click **Paste from clipboard** again: **Keep hotkeys** is
-unticked again. Set `Say` to Replace (it's marked **YOUR HOTKEY GOES**: it has Ctrl+F1 from F1,
-and the copy comes without it) and one other macro to Skip, and click **Import selected**. The
-result matches the preview, and the imported macros (`Say` too) have no hotkeys.
-
-**J3. Undo.** **Undo import**: the library is exactly as before (names, lines, hotkeys, filters).
-
-**J3b. Choosing items.** Copy `Test` to the clipboard again and paste it into the Import window.
-Every row has a checkbox, all ticked. Untick `Test`: everything inside unticks, rows say "not
-selected", and the summary counts them. Tick just `Say`: `Test` ticks again with "[some]", and
-only `Say` is ticked inside. Taken names show **NAME TAKEN** with their choice box. **Deselect
-all**: **Import selected** is greyed out. **Select all**, then untick one macro and click **Import
-selected**: everything but that macro arrives. **Undo import**.
-
-**J4. Files and folders.** Copy `Say.json` into `imports\` and open **Import...**: it's listed and
-loads when clicked. Make a folder in `imports\` with `.txt` files in two levels of sub-folders,
-and import it into the deepest test folder (level 6): the preview leaves the too-deep folders
-out, or with "Move the contents of too-deep folders up a level" ticked, their macros land one
-level up. In the path box, paste a path with quotes (Explorer's "Copy as path") and press Enter:
-it loads.
-
-**J5. Focus.** **Open imports folder**: Explorer opens. Back in the game: keys and Tab work.
-With the Import window open, hotkeys still work, and typing in its path box doesn't trigger them.
-
-**J6. Trash bin stays out.** With something in the trash bin: right-click a folder > Export >
-the menu says items in the trash bin aren't exported; **Export all**'s tooltip and the message
-after exporting say the same. Then copy `macros.json` from the addon folder into `imports\` and
-open it in the Import window: a warning says its trash bin isn't imported, and the preview shows
-only the library. Cancel.
-
-**J7. A whole library.** *(advanced option)* Copy `macros.json` from the addon folder into `imports\` and rename the
-copy `Alex.json` (pretend a friend sent it; give one of its macros a hotkey first). Also copy
-`macros.json.bak` into `imports\`. Open **Import...** and pick **A whole library**: the list shows
-only `.json` and `.bak` files (no folders or `.txt`). Click `Alex.json`:
-- step 2 asks for the new folder's name, filled in as `From Alex`; the "Import into" box and the
-  "name is taken" choices aren't shown;
-- the preview has one new folder, `From Alex`, with your whole library inside it, in order;
-- **Keep hotkeys** is unticked; a warning says its trash bin isn't imported (if yours has items).
-Rename it `Friend`, click **Import selected**: a top-level `Friend` folder holds the copy, with no
-hotkeys and no text file links. Import `Alex.json` again with the name `Friend`: the preview
-marks it NAME TAKEN, "new, as "Friend (2)"". Click `macros.json.bak`: it loads, named
-`Imported library`. Pick a `.txt` file's path in the path box: refused ("A library file is a
-macros.json..."). If your library is 6 folders deep, the deepest folder is shown as too deep (it
-would be 7 deep inside the new folder). Switch back to **Macros**: the list shows `.txt` files and
-folders again. **Undo import** removes the copies. Close and reopen the Import window: it's on
-**Macros**.
-
-**J8. A file that isn't UTF-8.** In Notepad, write `/s Käse für dich` and **Save as**
-`imports\ansi.txt` with Encoding **ANSI**. Open it in the Import window: a warning says it isn't
-saved as UTF-8, and the preview's macro has `�` (or `?`) where `ä` and `ü` were. Import it,
-then rename any macro: no "couldn't be saved" message. Right-click the imported macro > Export >
-**Save as a .json file** and **Copy to the clipboard**: both work, and the game stays open.
-**Undo import**.
 
 **J9. Crafted files.** Four files made to slow the game down; none should. Run these in
 PowerShell in the addon folder:
@@ -1008,69 +430,6 @@ PowerShell in the addon folder:
 
 Delete `broken.json`, `braces.txt`, `long.json` and `far.json` afterwards.
 
-**J10. Preview marks.** *(advanced option: Keep hotkeys)* Give `Say` the hotkey Ctrl+F1. In `Test`, make these macros: `Old`
-with the line `/s {txt notes.txt}`; `Key` with the line `/s key` and the plain hotkey F8; and
-`Plain` with hotkey Ctrl+F1 too (yes, the same as `Say`) and the line `/s plain`. Export `Test`
-to the clipboard, then delete `Old` and `Key` and change `Plain`'s hotkey to Ctrl+F2. **Paste
-from clipboard** with `Test`'s parent as the target, and set macros to **Replace**:
-- `Old` is marked **REMOVED PLACEHOLDER**, and a line above the preview counts it.
-- Tick **Keep hotkeys**: `Key` (a new macro) is marked **KEY WITHOUT CTRL/ALT/SHIFT**; it would
-  keep F8. `Plain` (Ctrl+F1, as `Say` has) is marked **COMES WITHOUT ITS HOTKEY** and **YOUR
-  HOTKEY GOES**. Each mark has its line above the preview; hover each mark: a reason shows.
-- **Import selected**: `Plain` has no hotkey now, `Say` keeps Ctrl+F1, and the line with **Undo
-  import** says 1 replaced macro has no hotkey now, or a different one. Select `Old`: the red
-  note shows under its line, and **Send now** refuses it. **Undo import**.
-- Set macros to **Keep both (rename)** and paste again: `Plain (2)` is marked **YOUR HOTKEY**
-  (it keeps it if imported). Close the window without importing. Delete `Old`, `Key` and `Plain`
-  if they're still there.
-
-**J11. Export a selection.** Select the `Test` folder and pick **Import and export** > **Export
-some...** in the toolbar: the **Export** window opens with `Test` and everything in it ticked, and the count says
-how many. Untick one macro inside `Test`: `Test` shows **[some]**. Tick `Say` (outside `Test`) and
-a macro inside a sub-folder somewhere else: its folders tick too. Type `My pick` as the file
-name and **Save as a .json file**: the window and the library say `Exported to ...My pick.json`;
-save again: `My pick (2).json`. Open **Import...** with that file: the preview has exactly the
-ticked items, in their folders, and nothing else. Close it without importing. Back in the Export
-window, **Copy to the clipboard** and paste into **Import...**: the same. **Deselect all**: the
-count is 0 and the save buttons are greyed out. Right-click a macro > Export > **Choose more to
-export...**: the window starts again with only that macro ticked. While the window is open,
-rename and delete a ticked macro in the library: nothing breaks, and the deleted one isn't
-exported. Keys and Tab still work in the game afterwards.
-
-
-**J12. From Blish HUD.** *(re-test, 2026-12-05: failed with `0f24b98`, the preview showed no list of macros (it was drawn a few pixels tall under the folder name and warnings); the list now keeps at least eight rows and the window scrolls)* You need Blish HUD's Chat Shorts module with a few macros (or a copy of
-its `macros.db`). Close Blish HUD. With **Advanced options** off, open **Import...**: step 1
-shows **Macros** and **From Blish HUD** (no **A whole library**). Choose **From Blish HUD** (no
-**Paste from clipboard**), click **Load from Blish HUD**:
-- step 2 asks for the new folder's name, filled in as `Imported`;
-- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z (make the
-  window as short as it goes: the list stays at least eight rows tall and the window scrolls);
-  untick one macro and import: it's left out; select
-  one after importing and compare it with Chat Shorts: the same lines, channels (Guild 1-6,
-  Squad, Map...), whisper names, squad broadcast, and where it's active;
-- no hotkeys come along (turn **Advanced options** on and tick **Keep hotkeys**: a macro that had
-  one in Chat Shorts shows it, e.g. `Name  [Ctrl+F1]`);
-- with Blish HUD running (or a non-empty `macros-log.db` next to the file), a warning says the
-  newest changes may be missing.
-Click **Import selected**, then send one imported macro: it arrives as it did from Chat Shorts.
-**Undo import**. Rename `Documents\Guild Wars 2\addons\blishhud\chat_shorts` for a moment and
-click **Load from Blish HUD**: the error window names the path it looked in. Put a copy of
-`macros.db` in `imports\`: it's listed (a `macros-log.db` isn't) and loads when clicked. Rename
-the folder back. Keys and Tab still work in the game afterwards.
-
-**J13. Where it came from.** Right-click `Say` > Export > **Copy to the clipboard**. Open
-**Import...** > **Paste from clipboard**: **Note where it came from** is ticked (with Advanced
-options off and on). Import (keep both): the new `Say (2)`'s note starts with `Imported <today's
-date and time> UTC from the clipboard.`, in UTC (compare with the clock in Windows: UTC is
-not your local time), above the note `Say` had. Export `Say (2)` to the clipboard and import it
-again: the new copy has one such line, with the new time (the old one is replaced, not stacked).
-Give a macro a note of 10 full lines (paste the same long sentence until the editor stops),
-export and import it: it's marked **NOTE SHORTENED**, with a line above the preview counting it;
-after the import its note starts with the line and its end is cut. Untick **Note where it came
-from** before importing: the notes come as they were. Load a `.txt` from `imports\`: the line says
-`from a text file.` Switch the language to German and import again: the line is in German, and
-importing that macro once more (still in German) replaces it. Give a macro the note
-`Raid starts 2026-12-10 20:00 UTC`, export and import it: that line stays, below the new one.
 ### U. Duplicate, notes, and the map list after a game update
 
 Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6
@@ -1145,58 +504,12 @@ minute or two: the Nexus log (Advanced options on: **Nexus > Log**, filter "Chat
 shows a new time. In `maps.json`, `"build"` and `"listed_build"` are the new build. A day later
 the time changes once more. On a first start with no `maps.json`, the list is fetched only once.
 
-### N. The error window (before Beta)
+### N. The error window
+
+Every N check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 
 These look at the error window itself. The other sessions have already opened it many times:
 note anything odd you saw there too.
-
-**N1. Looks and buttons.** In the library, make a second folder called `test` next to `Test`:
-an error pop-up opens over the name box with the error (wrapped, not cut off), "What you did:
-Created a folder named "test" in ...", **OK** and **Copy to clipboard**. Click Copy to
-clipboard ("Copied." shows), paste into Notepad: the version with its build stamp, time, what you did, the error and
-"In game: ..." are there (paste it in your report). *(new, 2026-12-03)* The first line also has
-"Nexus" and a version (compare with Nexus' own version), and the next line is "System: Windows
-10.0.... ; Nexus language en, addon en" (on Linux: "Wine ... on Linux ..."). OK: back in the name box.
-
-**N2. Queue and the game.** Give macros `Say` and `Two` the hotkey Ctrl+F9, and two other macros
-Ctrl+F10 (all active here). Close the library and press Ctrl+F9 twice, then Ctrl+F10: a Nexus
-alert shows each time, and the error window appears without taking focus. While it's open the
-game keeps all its input (move, click to target, turn the camera, skills). It says "Error 1 of
-2" (the repeated Ctrl+F9 is kept once); OK shows the next one, OK again closes it. Put the
-hotkeys back afterwards.
-
-**N3. Text size.** At the biggest text size the error window and its text get bigger and nothing
-is cut off.
-
-**N4. Report it on GitHub.** *(new, 2026-11-30)* Make an error (N1's `test` folder). Click **Copy
-to clipboard**: a small **Report it on GitHub?** window opens in front of the error window, in
-the middle of the screen, saying the error is copied, that the form opens in your web browser
-(a GitHub account is needed) and that in full screen the browser opens behind the game. Then:
-- click the error window or the library: the question stays in front; **Not now** closes it,
-  and the error window is still there;
-- **Copy to clipboard** again: it asks again; **Open the bug report form**: the browser opens
-  `github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml` (the **Bug
-  report** form; nothing from the error in the address) and the question closes. Paste with
-  Ctrl+V into **Error report**: the copied text is there. Don't submit it;
-- in windowed full screen and in full screen: the game keeps its keys and mouse after
-  switching back (Alt+Tab); nothing was typed into the game;
-- make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
-  clipboard**: the question waits until you click **OK** in that error, then opens;
-- at the biggest text size: the window and its buttons fit.
-
-**N5. Check my setup from a failed send.** *(new, 2026-12-02)* Clear **Chat** in Nexus > Options
-> Game Keybinds (note your key first) and send a macro from the library:
-- the error window has a grey line about Check my setup and the send log, and the **Check my
-  setup** and **Send log** buttons (an error that isn't a send, like N1's `test` folder, has
-  none of them);
-- **Copy to clipboard**, paste into Notepad: after "In game: ..." comes "Setup check:" and the
-  list, one line each, with "Problem: Chat key: not set in Nexus - ...", then "Last sends (newest
-  first):" with this send as "Failed" (or "Refused") and the reason, and up to 9 earlier sends;
-- **Send log** opens the Send log window in front (session Z), with this send at the top;
-- close the Settings window, click **Check my setup**: it opens in front at the **General** tab,
-  scrolled to *Check my setup*, with the list just checked (Chat key: Problem). With the window
-  already open on another tab, the button switches it to General;
-- put the Chat key back, send again: it works.
 
 ### K. Text file links
 
@@ -1481,21 +794,14 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-L1  L2  L3
-W1  W2  W3  W4  W5
-V1  V2  V3  V4  V6  V7  V8  V5
-G1  G2  G4  G6  G5  G3 (where did it appear?):
-P1  P2  P3  P4 (did Ctrl+F / Escape reach the game?):  P5  P6 (label at character select):  P7 (did typing or Enter reach the game?):  P8  P10 (did the arrows or Enter reach the game?):  P9
-T1  T2  T3  T4  T5  T6
-R1  R2  R3  R4  R5  R6  R7  R8
-O1  O2  O3 (long name too)  O4  O5
-Y1  Y2  Y3  Y4 (did either confirmation close by itself?):  Y5  Y6  Y7  Y8 (any line wrong?):  Y9
+W4
+G3 (where did it appear?):
+R7
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
-I1 (date format sent):  I2  I3  I4  I5  I6  I7  I8  I9
-J1  J2  J3  J3b  J4  J5  J6  J7  J8  J9  J10  J11  J12 (macros and lines counted):  J13
+I6
+J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
-N1 (pasted text; System line right?):  N2  N3  N4 (browser opened the form?):  N5 (pasted setup and last-send lines):
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
 M1 (entries and sizes):  M2  M3  M4  M5
@@ -1583,6 +889,89 @@ Progress table.
 | AD8 | Passed | `9b2c948` | The Welcome (random) example. |
 | X11 | Passed | `9b2c948` | Copy buttons for the PowerShell commands in the In-game tests window. |
 | X14 | Passed after a re-test | `9b2c948` | Searching while you change things: a changed line, a renamed folder, the quick menu, a hotkey in another language (re-tested with `rally`). |
+| L1 | Passed | `2ca43dd` | Game input after everything: movement, skills, Tab, modifier combos, hotkeys' own game actions, mouse, camera and chat; no key stuck. |
+| L2 | Passed | `2ca43dd` | Unloading while sending `Long` and while a map name is looked up; five unloads and loads with nothing sending. |
+| L3 | Passed | `2ca43dd` | Unloading within a second of a rename and a text size change: both kept. |
+| W1 | Passed | `2ca43dd` | The welcome. |
+| W2 | Passed | `2ca43dd` | The tour. |
+| W3 | Passed | `2ca43dd` | An update. |
+| W5 | Passed | `2ca43dd` | Advanced options on. |
+| V1 | Passed | `2ca43dd` | The header. |
+| V2 | Passed | `2ca43dd` | Line rows. |
+| V3 | Passed | `2ca43dd` | Folding sections. |
+| V4 | Passed | `2ca43dd` | Big text. |
+| V6 | Passed | `2ca43dd` | Split a long line. |
+| V7 | Passed | `2ca43dd` | Toolbar, hover preview and empty texts. |
+| V8 | Passed | `2ca43dd` | Dragging lines. |
+| V5 | Passed | `2ca43dd` | Advanced on. |
+| G1 | Passed | `2ca43dd` | Right-click menu. |
+| G2 | Passed | `2ca43dd` | Pop-up key. |
+| G4 | Passed | `2ca43dd` | Favourites. |
+| G6 | Passed | `2ca43dd` | Favourite folders and the limit. |
+| G5 | Passed | `2ca43dd` | Recently sent. |
+| P1 | Passed | `2ca43dd` | Finding by name. |
+| P2 | Passed | `2ca43dd` | Lines, recipients, hotkeys, accents. |
+| P3 | Passed | `2ca43dd` | While searching. |
+| P4 | Passed | `2ca43dd` | Clearing and keys. |
+| P5 | Passed | `2ca43dd` | Text size and narrow windows. |
+| P6 | Passed | `2ca43dd` | Only active here. |
+| P7 | Passed | `2ca43dd` | Search in the quick menu (pop-up). |
+| P8 | Passed | `2ca43dd` | Search in the Quick Access menu. |
+| P10 | Passed | `2ca43dd` | Arrow keys in the quick menu's search. |
+| P9 | Passed | `2ca43dd` | Searching a big library. |
+| T1 | Passed | `2ca43dd` | A newer library opens read-only. |
+| T2 | Passed | `2ca43dd` | Fields from a newer version are kept. |
+| T3 | Passed | `2ca43dd` | An unknown channel. |
+| T4 | Passed | `2ca43dd` | Importing a newer export. |
+| T5 | Passed | `2ca43dd` | Trash bin times and maps visited. |
+| T6 | Passed | `2ca43dd` | A save that fails, then works. |
+| R1 | Passed | `2ca43dd` | The tabs. |
+| R2 | Passed | `2ca43dd` | The safety copy (backups off). |
+| R3 | Passed | `2ca43dd` | Backups on. |
+| R4 | Passed | `2ca43dd` | Only when changed. |
+| R5 | Passed | `2ca43dd` | Restore. |
+| R6 | Passed | `2ca43dd` | Other files in the folder. |
+| R8 | Passed | `2ca43dd` | Backups in the background. |
+| O1 | Passed | `2ca43dd` | Delete and restore. |
+| O2 | Passed | `2ca43dd` | Folder gone. |
+| O3 | Passed | `2ca43dd` | Name taken and drag. |
+| O4 | Passed | `2ca43dd` | Empty and saved. |
+| O5 | Passed | `2ca43dd` | Turned off. |
+| Y1 | Passed | `2ca43dd` | Three ways in. |
+| Y2 | Passed | `2ca43dd` | The same settings. |
+| Y3 | Passed | `2ca43dd` | Buttons. |
+| Y4 | Passed | `2ca43dd` | Pop-ups in both places. |
+| Y5 | Passed | `2ca43dd` | Advanced options. |
+| Y6 | Passed | `2ca43dd` | Window. |
+| Y7 | Passed | `2ca43dd` | Tabs and sections. |
+| Y8 | Passed | `2ca43dd` | Check my setup. |
+| Y9 | Passed | `2ca43dd` | Channel names after macros. |
+| I1 | Passed | `2ca43dd` | Time and random. |
+| I2 | Passed | `2ca43dd` | Removed placeholders. |
+| I3 | Passed | `2ca43dd` | Left alone. |
+| I4 | Passed | `2ca43dd` | Too long once filled in. |
+| I5 | Passed | `2ca43dd` | Map name. |
+| I7 | Passed | `2ca43dd` | Typing while it prepares. |
+| I8 | Passed | `2ca43dd` | A damaged map cache. |
+| I9 | Passed | `2ca43dd` | Map names in another language. |
+| J1 | Passed | `2ca43dd` | Export. |
+| J2 | Passed | `2ca43dd` | Import with conflicts. |
+| J3 | Passed | `2ca43dd` | Undo. |
+| J3b | Passed | `2ca43dd` | Choosing items. |
+| J4 | Passed | `2ca43dd` | Files and folders. |
+| J5 | Passed | `2ca43dd` | Focus. |
+| J6 | Passed | `2ca43dd` | Trash bin stays out. |
+| J7 | Passed | `2ca43dd` | A whole library. |
+| J8 | Passed | `2ca43dd` | A file that isn't UTF-8. |
+| J10 | Passed | `2ca43dd` | Preview marks. |
+| J11 | Passed | `2ca43dd` | Export a selection. |
+| J12 | Passed after a fix | `2ca43dd` | From Blish HUD: failed with `0f24b98` (no list in the preview), the list now keeps at least eight rows. |
+| J13 | Passed | `2ca43dd` | Where it came from. |
+| N1 | Passed | `2ca43dd` | Looks and buttons. |
+| N2 | Passed | `2ca43dd` | Queue and the game. |
+| N3 | Passed | `2ca43dd` | Text size. |
+| N4 | Passed | `2ca43dd` | Report it on GitHub. |
+| N5 | Passed | `2ca43dd` | Check my setup from a failed send. |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted
@@ -2071,6 +1460,175 @@ found. Open the quick menu, search `zebra`: the macros in it that are active her
 Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
 in that language (German: `Strg`): the hotkey macros are found.
 
+**L1. Game input after everything.** Movement keys, skills, Tab targeting, Shift/Ctrl/Alt combos,
+the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
+and the chat key all work normally. No key feels stuck.
+
+**L2. Unloading.** Send `Long` and, while it's sending, unload the addon in Nexus > Addons: the
+game doesn't freeze and the unload finishes within about a second. Do the same right after sending
+`{map}` on a map that isn't looked up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's there.
+Then unload and load it about five times with nothing sending (SEC-036): each unload finishes at
+once.
+
+**L3. Unloading saves what's waiting.** Saves are written in the background now. Rename a
+macro and, right away (within a second), unload the addon in Nexus > Addons; do the same after
+changing the text size on the options page. Load it again: the new name and the text size are
+both there. The unload still finishes at once.
+
+**W1. The welcome.** Rename the addon folder to `GW2_Chat_Messages.keep` (a real first run).
+Start the game and load a character:
+- on the loading screen and at character select nothing opens; once in game, the library opens
+  by itself with the **Examples** folder already in it (selected and open), and the **Welcome to
+  Chat Messages** window in front of it, in the middle of the screen, with the tour's look (a
+  thick yellow border and a solid background, so it stands out from the library). It has one page: what the
+  addon keeps, the Examples folder, "Take a short tour...?", a line saying the settings are under
+  the gear or the chat bubble's right-click menu (new), and **Take the tour** and **Not
+  now** (2026-11-28: the examples are no longer asked about, and the welcome is no longer a
+  pop-up, which never showed);
+- before answering: click the library, open and click another addon's window or Nexus' menu,
+  and close the library: the welcome stays in front and open (it has no close button);
+- close the game before answering: `macros.json` has the Examples folder, and `settings.json`
+  has `"examples_added": true` and `"welcome_pending": true`. Start again: the welcome is back,
+  and there's still only one Examples folder;
+- **Not now**: the welcome closes. Close the game: `settings.json` has `"welcome_shown": true`,
+  `"welcome_pending": false`, and `"notes_seen"` is this version. Start again: no welcome. Delete
+  the Examples folder and remove `macros.json`: no welcome and no examples (they were added
+  once); on the options page **Add the example macros** asks "Add the examples again?", and with
+  the folder there it asks "Replace the examples?".
+
+**W2. The tour.** Start a first run again (as in W1) and click **Take the tour** in the welcome
+(later, also **Take the tour** on the options page, General tab):
+- step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
+  when you start the tour from the options page: step 1 opens it again), and a box beside it:
+  title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
+  like the outline and a solid background, so it stands out from the library behind it, and
+  no scrollbar inside it (one showed on 2026-11-30); then the toolbar, the search box, the
+  selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
+  which has two lines), the lines and the folding sections, each outlined, the box never
+  covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
+  library, with no outline;
+- **Back** goes back; **Finish** on step 8 ends it; **Skip the tour** ends it at once;
+- click in the library while the box shows: the box stays in front; type in the search box: the
+  keys go there;
+- move and resize the library window during a step: the outline and the box follow; close the
+  library: the tour ends;
+- open a pop-up during the tour (right-click > Rename): the box hides, and comes back after it;
+- with an empty library (no macros), steps 4 to 6 say "Make a macro, or select one..." in the
+  middle of the window;
+- select a long macro, scroll the details pane to its bottom, take the tour: at step 4 the pane
+  scrolls up to the header, and no outline ever spills outside its pane;
+- type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
+  **Next**: step 4 selects a macro the search shows;
+- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
+  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
+
+**W3. An update.** Put your own folder back (`GW2_Chat_Messages.keep` to `GW2_Chat_Messages`;
+no `"welcome_shown"` in it yet). Start the game: no welcome (you have a library), and
+`settings.json` gets `"welcome_shown": true`. This Dev build has no section of its own in the
+changelog, so What's new doesn't open and `"notes_seen"` is set to this version.
+
+**W5. Advanced options on.** Tick **Advanced options** and take the tour again: the same 8
+steps; none points at the Advanced section; step 8 names the box.
+
+**V1. The header.** Select `Two`:
+- the name is at the top, with **Send now**, **Preview** and **...** on its row; under it in grey,
+  as sentences with no dots (changed 2026-11-30): "At the top level." or "In Test." (the
+  folders), "Hotkey Ctrl+F1." if it has one, and "Active everywhere." (or "Active in WvW.",
+  "Active on 2 maps."...);
+- **...** opens a small menu: **Rename** and **Delete** open their usual pop-ups, **Duplicate**
+  makes `Two (2)`; delete the copy;
+- **Send now** sends both lines; **Preview** shows the preview under the header; sending shows
+  "Sending line 1 of 2..." under the header, in normal text, not yellow (changed 2026-11-30);
+- select a folder: the same header with only **...** (Rename, Delete), the grey path and where
+  it's active, then the folder level, what it contains, **Favourite**, **Where it's active** and
+  the New folder/macro buttons;
+- rename `Two` to something long (80 characters): the buttons go under the name, nothing runs off
+  the right; rename it back.
+
+**V2. Line rows.** On `Two`:
+- under **Lines (2)** (with **Placeholders (?)** on the right; hover it: the list), each line is
+  one row: a grab handle (dots), its number, the channel, the message, the count, up/down arrows
+  and **X** (handle new 2026-12-01: V8);
+- hover the arrows and **X**: they say what they do; move line 2 up and back; **X** removes a
+  line (add it back);
+- change a line to **Whisper**: a **Recipient** box appears in the row; to **Squad**: a
+  **Broadcast** box;
+- **Add line** is as wide as the pane and adds a row with the last line's channel;
+- make the library window narrow: the message box goes on its own row under the channel, the
+  count and buttons stay at its right; nothing overlaps.
+
+**V3. Folding sections.** Under the lines: **Where it's active: Everywhere**, **Hotkey and
+favourite: no hotkey** (or `Ctrl+F1`, `Ctrl+F1, favourite`), **Note: none**:
+- each opens and closes with a click; select another macro: the same sections are open; close
+  the game and start it again: still the same (`settings.json` has `"editor_sections"`);
+- give `Emote` the same hotkey as `Say` and fold **Hotkey and favourite**: its header still says
+  "(the hotkey is shared)" in yellow; clear it again; give a macro plain `F` (a game key): a pop-up
+  says what F does in the game, **Use it anyway**; the folded header says "(it's a game key)" ("(it
+  may be a game key)" when only GW2's default keys are known); give it Ctrl+F1 again;
+- give a macro the map list of another game mode so it can't be active anywhere (e.g. PvP only in
+  a WvW-only folder): the folded **Where it's active** header says "(can't be active anywhere)";
+  a macro that's only inactive on this map says "(not here)";
+- open **Hotkey and favourite**, click **Set...**, then fold it while it waits for a key: it opens
+  again so the prompt stays visible; press Escape.
+
+**V4. Big text.** Pick the biggest text size: the header, rows and sections fit and wrap; nothing
+is cut off.
+
+**V6. Split a long line.** On a new macro (Advanced options still off):
+- one Say line of 250 characters with spaces in it (paste a sentence a few times): the count is
+  red, "Over 199 characters: this line won't be sent." is under it, with **Split into two
+  lines** (hover it: the tooltip); click it: two Say lines, the first ending on a whole word,
+  both counts 199 or under, nothing lost or doubled at the break;
+- a Whisper line with a recipient, and a Squad line with **Broadcast** ticked: the new line has
+  the same recipient, and **Broadcast** ticked;
+- put `{random 1 100}` or a chat link `[&BDAEAAA=]` right where the break would be: it stays
+  whole on one of the two lines; a 300-character line: split it twice;
+- **Send now** the split macro in game: every line arrives, in order, as written;
+- add lines until **Add line** is gone, then make one too long: "To split it, make room..."
+  shows instead of the button; delete the macro.
+
+**V7. Toolbar, hover preview and empty texts.** *(new, 2026-11-30)* Still with **Advanced
+options** off:
+- the toolbar is in groups with a wider gap between them: **New folder**, **New macro** | **Expand
+  all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** and the gear. There's
+  no **Text size** dropdown in it any more (it's in the gear's Look and language tab);
+- **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
+  **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
+  (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
+  opens the Export window, Exports folder opens Explorer). Escape or a click elsewhere closes it;
+- hover a macro in the tree: after a moment its lines show, each with its channel (and its note
+  in grey above them, if it has one), as in the quick menu. Not while dragging it;
+- click the empty space under the tree: nothing is selected, and the details pane says "Select a
+  folder or macro, or make one with New macro.";
+- delete every top-level item (to the trash bin): the tree says "No macros yet. Click New macro,
+  or add the example macros in Settings.", and the quick menu (right-click the chat bubble) says
+  "No macros yet: open the library to make one." with **Open macro library** under it. Restore
+  them from the trash bin;
+- at the biggest text size, make the library narrow: a group that doesn't fit moves to the next
+  row, with no gap in front of it.
+
+**V8. Dragging lines.** *(new, 2026-12-01)* On a macro with 3 lines (Advanced options off):
+- each row starts with a dotted handle; hover it: it lights up and says "Drag to move this line";
+- drag line 1 by its handle over line 3: a line shows between the rows where it will go, and the
+  tooltip shows "Line 1:", the line with its channel, and "Below line 3" (or "Above line 3" over
+  its top half). Drop it: it's now the last line, nothing else changed. Drag it back to the top;
+- over the line itself, or just under it, no marker shows and dropping changes nothing;
+- dragging from the message box selects text and never moves a line; the arrows still work;
+- a macro with one line: its handle is faded and doesn't drag;
+- drop a line on the library tree or outside the editor: nothing changes;
+- at the biggest text size and in a narrow window: the handle sits before the number, nothing
+  overlaps, and dragging still works;
+- with **Advanced options** on and **Raw text** chosen: no rows, no handles; back on **Lines**:
+  the handles are back.
+
+**V5. Advanced on.** Tick **Advanced options**:
+- an **Advanced** section is at the bottom (folded at first): **Edit the lines as:** Lines /
+  Raw text, **Cooldown:**, and **Text file link: none** with its box and **Link**;
+- a linked macro whose file is missing: the folded **Advanced** header says "(needs attention)"
+  in yellow;
+- untick the box: the section is gone with no gap; a macro with a cooldown shows the grey "kept,
+  ignored" line under the header instead.
+
 **V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
 - **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
   message, and the cursor is already in that message box: type `hello` without clicking first;
@@ -2082,6 +1640,492 @@ in that language (German: `Strg`): the hotkey macros are found.
   empty line);
 - while the cursor is in the new line's box, a macro hotkey does nothing (text box focused);
   click elsewhere and it works again.
+
+**G1. Right-click menu.** Right-click the chat bubble icon: the library shows as nested menus (empty
+folders hidden). Hovering a macro shows its lines; clicking it sends it and closes the menu.
+Put a folder and a macro with the same name in one folder: both work.
+
+**G2. Pop-up key.** Press your quick menu key: the menu opens at the mouse pointer. Press it again,
+or click outside: it closes. Send something from it.
+
+**G4. Favourites.** In the library, tick **Favourite** in one macro's editor (under **Hotkey and
+favourite**), and right-click
+another > **Favourite**: both show `*` after their name. Open the quick menu: **Favourites** at
+the top lists both (with their folders in brackets), above the folders. Untick one: it's gone
+from the list. Give a favourite a filter that's off here (e.g. PvP only): it's still listed,
+faded, its preview says it isn't set for this map, and clicking it sends it. Its hotkey doesn't
+fire here.
+
+**G6. Favourite folders and the limit.** Select a folder: its details have a **Favourite** box;
+tick it (or right-click the folder > **Favourite**): the folder shows `*`. In the quick menu it's
+under **Favourites** as a sub-menu with everything inside it, sub-folders too; macros filtered
+out here are faded and still send. Give every macro in it a filter that's off here: the folder
+itself is faded, and on a map where nothing at all is active the quick menu still shows
+Favourites. Mark favourites until there are 10, then try an 11th from the box and from the
+right-click menu: the error window says you can have up to 10, and nothing changes. Restart the
+game: the folder is still a favourite.
+
+**G5. Recently sent.** Send three macros that aren't favourites: one by hotkey, one from the
+quick menu, one with Send now. **Recently sent** lists them newest first, under the favourites.
+Send a favourite: it isn't added under Recently sent. Restart the game: the list is still there.
+In the settings' Library tab (Quick menu), set **Recently sent in the quick menu** to 1: only the newest
+shows; set 0: none. Set it back to 5, then **Clear the list**: it's empty. Delete a macro that
+was listed: it drops out. Type in the menu's search box: both lists are hidden while you search.
+
+**P1. Finding by name.** Type `say` in the **Search (Ctrl+F)** box above the tree: only `Say`
+shows, with `Test` (and any folders above it) opened, and "say" highlighted in its name. The line
+above the tree says "Found: 0 folder(s), 1 macro(s)". Type `SAY`: the same (case doesn't matter).
+Type `test`: the `Test` folder matches and shows everything inside it. Type `zzz`: "Nothing
+matches "zzz"."
+
+**P2. Lines, recipients, hotkeys, accents.** `test map` finds `Two` with "(found in its lines)";
+your own character name finds `Whisper` (its recipient); `ctrl+f1` finds `Say` with "(found in its
+hotkey)"; `hello` finds `Accents` (its line says `héllo`: accents don't matter).
+
+**P3. While searching.** With a search typed: dragging an item does nothing; right-click > **Move
+up** and **Move down** are greyed out; the trash bin isn't shown. Folders that were closed before
+the search open to show matches. Select `Say`, then change the search so `Say` no longer shows: it
+isn't selected any more. Rename a match or edit its lines: the tree updates.
+
+**P4. Clearing and keys.** Click the **x** next to the box: the whole tree is back, with the same
+folders open and closed as before the search, and the trash bin shows again. Click into the
+library window (not the box) and press **Ctrl+F**: the cursor goes into the box. Type something
+and press **Escape**: the box is cleared and the full tree is back. **(question)** Does Ctrl+F or
+that Escape also do anything in the game (Escape opening the game menu, for example)? While typing
+in the box, macro hotkeys don't fire (try Ctrl+F1).
+
+**P5. Text size and narrow windows.** At the biggest text size, make the library narrow: the box
+and its **x** stay inside the tree pane, the box gets narrower, and nothing is cut off.
+
+**P6. Only active here.** Give `Emote` a PvE-only filter (as in H1). In the open world, look at
+the checkbox under the search box: it names where you are, e.g. **Only active in PvE on Queensdale
+(15)**. Tick it: `Emote` still shows, and the line above the tree says how many macros are active
+here. Go into WvW (or the Edge of the Mists): the label changes to **Only active in WvW on ...**,
+`Emote` is gone, and folders with nothing active are hidden. With the box ticked, type `emo`:
+"Nothing active here matches". Restart the game: the box is still ticked. Untick it and clear
+`Emote`'s filter afterwards. On the character select screen (or while loading), note what the
+label says.
+
+**P7. Search in the quick menu (pop-up).** Open the quick menu with its key: the cursor is
+already in the search box at the top, whose hint says "Search (arrows pick, Enter sends)". Type
+`say`: the menu becomes a flat list, `Say  (Test)`, coloured by channel, with its hotkey on the
+right and the line preview on hover; it's highlighted (the only result). Press **Enter**:
+`Say` is sent and the menu closes. Open it again: the box is empty and the folders are back. Type
+`zzz`: "No macro active here matches". **(question)** While typing in the box, did any letter, or
+the Enter, also reach the game (chat opening, a skill, movement)?
+
+**P8. Search in the Quick Access menu.** Right-click the chat bubble icon: the search box is there but
+not focused. Click it and type `say`: the same flat list. Click `Say` to send it. Close and reopen
+the menu: the box is empty. A macro that isn't active here (P6's `Emote` in WvW) never shows in the
+results.
+
+**P10. Arrow keys in the quick menu's search.** *(new, 2026-12-02)* Open the quick menu with
+its key and type `t` (so `Test`'s macros all match: several results):
+- the first result is highlighted (a filled box behind it, its text still readable); press
+  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
+  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
+  which one arrives in chat) and the menu closes;
+- type a different text: the highlight starts on the first result again;
+- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
+  the hovered one; clicking sends the clicked one;
+- with **Advanced options** off and a macro linked to a text file among the results (session K):
+  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
+  is highlighted and Enter does nothing;
+- with a few hundred matches (P9's library), arrow down past the bottom of the menu: the menu
+  scrolls to keep the highlight in view (only the first 30 are listed);
+- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
+  the same;
+- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
+  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
+  arrow keys for movement.
+
+**P9. Searching a big library.** Import or make a library with a few hundred macros (copy a
+folder several times with Duplicate). Type in the library's search box: the tree follows each
+letter at once, without a stutter in the game. With a search showing, rename a matching macro:
+its row shows the new name within half a second, highlighted where it matches. Switch the
+language (session Q) with a search showing: the rows' hotkey labels change language too.
+
+**T1. A newer library opens read-only.** In `macros.json`, change `"format": 1` to `"format": 2`.
+Start the game and open the library:
+- a yellow line under the toolbar says it's read-only (saved by a newer version), and the error
+  window says the same once;
+- send `Say` (Send now and its hotkey): it's sent;
+- rename `Say` to `Say 2` and wait 10 seconds, then unload the addon (or close the game): the
+  file still has `"format": 2` and the name `Say`;
+- on the options page, **Back up now**: the new file in `backups\` is a copy of `macros.json` as
+  it was (`"format": 2`);
+- on the Restore tab, **Restore...** an older backup: the error window says the library is
+  read-only and nothing is restored; `macros.json` still has `"format": 2`.
+
+**T2. Fields from a newer version are kept.** Put `"format": 1` back. Add `"colour": "red",` to a
+folder's object and `"delay_ms": 250,` to one of `Two`'s lines. Start the game, rename `Two` to
+`Two b`, wait for the save, close the game: both fields are still in `macros.json`, unchanged.
+The file starts with `"format": 1`, `"saved_by"` (this build's version) and `"kind": "library"`.
+
+**T3. An unknown channel.** Change one of `Two`'s lines to `"channel": "guild_hall"`. Start the
+game:
+- that line's channel box shows **? guild_hall** in red, with an error under it: it won't be
+  sent;
+- **Send now**: nothing is sent, and the error window names the line and the channel; the
+  hotkey and the quick menu send nothing either; the Send log (session Z) lists the try as
+  **Failed** with the same reason;
+- with the channel names on (Y9), `Two`'s grey text shows `guild_hall` as it was written;
+- Advanced options on: the **Raw text** tab shows a note instead of the text; right-click >
+  Export > as .txt is refused with its own message; if `Two` is linked to a file, the link
+  section says it isn't kept in step (the file doesn't change); linking another macro with such
+  a line to a new file is refused with its own message;
+- the quick menu's hover preview and the trash bin show that line as **? guild_hall** in red;
+- save something else, close the game: the line still has `"channel": "guild_hall"`;
+- pick **Say** in that line's channel box: the error goes, and **Send now** sends both lines; if
+  `Two` is linked, within a second its file gets the Say line (the macro wins, it isn't replaced
+  by the file).
+
+**T4. Importing a newer export.** Export `Two` (as .json). In the file, change `"format": 1` to
+`"format": 2` and add `"pinned_at": 5,` to the macro. Import it: the import window warns it was
+saved by a newer version, the preview marks `Two` **NEWER VERSION** (hover: why), and the line
+above the preview counts it. Import it: it comes in, and after the next save `pinned_at` is in
+`macros.json` with it.
+
+**T5. Trash bin times and maps visited.** Delete a macro to the trash bin and click it there: the
+time is your **local** time. In `macros.json`, its `"deleted_at"` is in UTC with a `Z`
+(`"2026-11-26T18:03:00Z"`). Then change map once, close the game and delete `maps.json`: start
+the game again, and a filter's **Maps you've been to** still lists your maps (they're in
+`settings.json`, `"visited_maps"`); `settings.json` has `"format": 1`.
+
+**T6. A save that fails, then works.** Close the game, make `macros.json` read-only (right-click
+> Properties > Read-only), start the game and rename a macro: the error window says the library
+couldn't be saved, once (not again every few seconds). Untick Read-only while the game runs:
+within about 5 seconds the library saves (the file has the new name), with no new error. Restart
+the game: the rename is kept.
+
+**R1. The tabs.** The page has **General**, **Look and language**, **Library**, **Backups** and
+**Restore** tabs (session Y7 checks the first three); the version, build and links stay above the
+tabs. `<GW2>\addons\GW2_Chat_Messages\backups\`
+exists.
+
+**R2. The safety copy (backups off).** With **Make backups of my macros** unticked (the default)
+and a library that isn't empty, play for a minute: `backups\` has one
+`macros_safety_<date>_<time>_UTC.json`, with the current UTC date and time. The Backups tab says
+backups are off, explains the weekly safety copy (4 kept), and shows "Last safety copy: ... UTC".
+No message or alert appeared in game.
+
+**R3. Backups on.** Tick **Make backups of my macros**, set **Back up every** 1 **hour(s)** and
+**Copies to keep** 2. Within a minute a `macros_backup_..._UTC.json` appears and "Last backup"
+shows it. Click **Back up now** three times, a few seconds apart: "Backed up as ..." each time,
+and the folder keeps only the 2 newest backups (the safety copy is still there). Try out-of-range
+values: **every** 0 becomes 1, 100 hours becomes 48, then switch to **month(s)**: it shows 12.
+**Keep** 0 becomes 1 and 60 becomes 50. Set it back to 1 hour, keep 2, and restart the game: the
+settings are kept.
+
+**R4. Only when changed** (optional, takes an hour). With hourly backups on, change nothing for
+just over an hour: no new backup. Then rename a macro: a new backup appears within a minute.
+
+**R5. Restore.** On the Restore tab, the list is newest first, with the date and time (UTC),
+folder and macro counts that match the library at that time, and the type (Backup or Safety
+copy); hovering a date shows the file name. Rename a macro and delete another, then click
+**Restore...** on a backup from before: it asks, with the date, time and counts. Click
+**Restore**: the library window opens with the old library, and "Restored the backup from ..."
+with **Undo restore** above the tree. Click **Undo restore**: your changes are back. Restore
+again and restart the game: the library is still the restored one.
+
+**R6. Other files in the folder.** Put a `notes.txt` into `backups\`, and a text file named
+`macros_backup_2020-01-01_00-00-00_UTC.json` containing just `{`. Click **Refresh**: `notes.txt`
+isn't listed, and the 2020 row shows **Can't be read** (hover: why) with no Restore button. Make
+more backups than you keep: `notes.txt` is never deleted. Delete both files afterwards.
+
+**R8. Backups in the background.** With 20 or more backups in `backups\` (set **Copies to
+keep** to 25 and click **Back up now** repeatedly), open the Restore tab: the rows fill in
+within a second or two, with no stutter, and the counts are right. Click **Back up now**: "Backed
+up as ..." appears. Click it twice quickly: the second click makes another backup right after
+the first ("Backed up as ..." again), or, in the same second, the "couldn't be written" error. Rename a macro and unload the addon at once: the next load shows no
+backup error in the Nexus log.
+
+**O1. Delete and restore.** Select `Junk`, click **Delete**: no question, it's gone from `Sub`, the
+message under the toolbar says it's in the trash bin, and **Trash bin (1)** at the bottom of the
+tree holds it, counted as **Trash bin (0/1)** (folders/macros). Click it: the details show when (your local time) and where from, its line, and no editor. Its
+hotkey (give it one first, e.g. Ctrl+F11) does nothing and it's not in the quick menu.
+Right-click it > **Restore**: it's back in `Sub`, in its old place, and its hotkey works again.
+
+**O2. Folder gone.** Delete `Junk`, then delete `Sub` too. In the bin, right-click `Sub` >
+**Delete permanently...** (it asks; confirm). Now restore `Junk`: a pop-up says its folder no
+longer exists. **Recreate the folders**: `Bin test > Sub > Junk` is back.
+Do it again and choose **Put it at the top level**: `Junk` is at the top level.
+
+**O3. Name taken and drag.** Make a new macro `Junk` in `Sub`, delete it, make another `Junk`
+there and restore the deleted one: it comes back as `Junk (2)` and the message says so. Drag a
+macro onto **Trash bin**: it's moved to the bin.
+*Long name:* name a macro with 100 characters (paste `aaaaaaaaaa` ten times), delete it, make
+another with the same name and restore the first: the game doesn't freeze, and it comes back
+named with 96 `a`s and ` (2)`. Export that macro and import the file into the same folder: the
+preview offers it as a new name ending ` (2)` (or ` (3)`), and the import works.
+
+**O4. Empty and saved.** Delete a couple of items, restart the game: they're still in the bin.
+Right-click the bin > **Empty trash bin...**: it asks, then the bin is empty.
+
+**O5. Turned off.** Untick the setting: Delete asks first and removes for good; items already in
+the bin stay, and the bin still shows until emptied. Tick it again. Delete `Bin test` when done.
+
+**Y1. Three ways in.** In the library, the last thing in the toolbar is a gear (a clear cog with
+ six teeth and a hole, in the text colour, at every text size; not a sun-like shape): its tooltip says
+"Settings: the same as this addon's page in Nexus > Options.". Click it: **Chat Messages
+settings** opens, with the version, the links and the **General / Look and language / Library / Backups /
+Restore** tabs; click
+the gear again: it closes. Close the library, right-click the chat bubble icon: **Settings** is
+at the end of the menu (under a line) and opens the window. In Nexus > Options > Keybinds, set a
+key for **Show/hide Chat Messages settings**: it opens and closes the window, also while chat is
+closed, and does nothing else in game. Clear the key afterwards.
+
+**Y2. The same settings.** Open the window and the addon's page in Nexus > Options side by side:
+- the page has a grey line "These settings are also under the gear in the library's toolbar.";
+  the window doesn't;
+- in the window, untick **Use a trash bin for deleted folders and macros** (Library tab): the page shows it unticked at
+  once; tick it on the page: the window follows. Do the same with **Recently sent** and the
+  **Language**;
+- **Text size**: the window's note says "this one included" and the window's text changes size
+  with it; the page's note says "(not this page)" and the page keeps Nexus' font.
+
+**Y3. Buttons.** In the window, **Open macro library** opens the library; **Take the tour**
+starts the tour (Skip it); **Add the example macros** asks "Add the examples again?" (or
+"Replace the examples?") in the library window: answer **Cancel**.
+
+**Y4. Pop-ups in both places.** Restore tab, click **Restore...** on a backup, in the window:
+the confirmation opens and stays open until you click **Cancel** (it doesn't close by itself).
+Do the same on the Nexus page. With both open side by side, click **Restore...** in each in
+turn: the confirmation opens in the one you clicked, never in the other. Click into the game world, then into another addon's window,
+while each one is up: report whether it closes.
+
+**Y5. Advanced options.** With the box off, the window's General tab ends with **Advanced
+options** unticked, and the Library tab's Map list section has no **Refresh map list** button;
+tick it in the window: the button shows in the window and on the page, and the library's editor
+gets its **Advanced** section. Untick it again.
+
+**Y6. Window.** Resize and move the window, close it, restart the game and open it again: it
+comes back where it was, at the same size (it's closed at start). Make it narrow: text and the
+Backups tab's rows wrap, nothing runs off the edge. Open the error window (as in N1) while the
+Settings window is in front: the error stays in front.
+
+**Y7. Tabs and sections** (new, 2026-12-01). With **Advanced options** off, then on, in the
+window and on the Nexus page:
+- **General:** sections *Your library* (where the macros are saved, **Open macro library**,
+  **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
+  *Check my setup* (Y8), and *Advanced options* last;
+- **Look and language** (renamed from "Text and language", 2026-12-04): *Text size* (the
+  dropdown and its note), *Colours* (**Use Pie UI's colours in this addon's windows** with a
+  **(?)**, session AA), *Language* (the dropdown), and *Your own language files* (the checkbox;
+  ticked, its buttons and the folder text);
+- **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
+  off), and how many items it holds when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
+  it, **Recently sent** with **(?)** and **Clear the list** when it isn't empty), *Map list* (the
+  count and date, **(?)**; **Refresh map list** only with the box on);
+- each section has a title in the folder colour with a line under it, and some space above;
+- hover each **(?)**: its tooltip has the long explanation and wraps (no text off the screen);
+  in a narrow window a **(?)** that doesn't fit goes under its setting instead of off the edge;
+- at the biggest text size, make the window narrow: the tab bar scrolls (arrows) instead of
+  cutting tabs off, and nothing runs off the edge;
+- pick the Library tab, close the window and open it again: it's still on Library (until the
+  game restarts).
+
+**Y8. Check my setup** (new, 2026-12-02). In the window's General tab, *Check my setup* shows a
+grey line and **Check now**, and no list yet. Then:
+- in game, click **Check now**: "Checked at <time>." and seven lines, each with a coloured word
+  (OK green, Note yellow, Problem red, Later grey): Chat key, Squad Broadcast key, Game data
+  ("You're in <this map>."), Addon folder (it may say "checking..." for a moment, then OK), Your
+  library, Map list (with the count); the Nexus log has "Check my setup: OK". In the addon
+  folder no `setup_check.tmp` is left;
+- in Nexus > Options > Game Keybinds, clear **Chat** (note your key first), click **Check now**:
+  the Chat key line is a red Problem saying where to set it. Put the key back, check again: OK;
+- clear **Squad Broadcast**: with no squad broadcast lines in your macros it stays OK (with a
+  grey line saying it's only for broadcast lines); add a squad line with **Broadcast** ticked to
+  a macro and check again: a yellow Note naming 1 macro. Undo both;
+- with **Advanced options** off and a macro linked to a text file (session K), a yellow
+  "Advanced options: off" line names how many; with the box on it's gone;
+- at character select, click **Check now** on the Nexus page: Game data says Later ("check again
+  in game"); nothing is typed and no key is pressed;
+- at the biggest text size, in a narrow window: the lines and their grey details wrap, nothing
+  runs off the edge.
+
+**Y9. Channel names after macros.** *(new, 2026-12-02)* In the Library tab, the first section is
+*How macros look* with **Show each macro's channels after its name** (unticked) and a **(?)**
+whose tooltip explains it. Before ticking it, the tree and the quick menu look as before. Tick it:
+- in the tree, each macro has its channels in grey after its name (and hotkey): `Say  [Ctrl+F1]
+  [Say]`, `Two  [Say + Party]` (or whatever its two channels are), `Whisper  [W: <your name>]`;
+  folders have none. Add a squad line with **Broadcast** ticked to a macro: `[... + Squad
+  broadcast]`. Give a macro lines in five different channels: three are named, then "+ 2 more";
+- the grey text sits right after the name, on the same baseline, at every text size (M1);
+  change the text size with the box ticked: it moves with the name, never overlapping it;
+- a favourite (`*`), a search match (yellow highlight on the name, "(found in its lines)"),
+  and a macro whose hotkey is off ("needs Ctrl/Alt/Shift", F7) all still read right, with the
+  channels after them;
+- with **Advanced options** off, a macro linked to a text file (session K) shows the channels,
+  then "(advanced option)";
+- make the library narrow: the tree's sideways scrollbar reaches the end of the longest grey
+  text;
+- dragging a row, clicking it, right-clicking it and the hover preview all work as before;
+- edit a macro's line channel: its grey text changes within half a second;
+- open the quick menu: each macro shows its channels after its name too (in its colour), in the
+  folders, Favourites, Recently sent and the search results;
+- untick the box: the grey text is gone in both places. Tick it and restart the game: still on.
+
+**I1. Time and random.** `/s It's {time} on {today}, roll {random 1 6}`: the real time and date;
+send it a few times, the roll stays 1-6. Note the date format as sent (question: is the weekday
+in your Windows language, and is the format what you'd want?).
+
+**I2. Removed placeholders.** `{txt}` and `{json}` were removed. Change `Fill`'s line to
+`/s hello {txt names.txt}`: a red note under the line says they aren't available any more. Click
+**Send now**: nothing is sent, and the error window says `Line 1: {txt} isn't available any
+more: edit this line to remove it.` The same with `{JSON id https://api.guildwars2.com/v2/build}`
+(any case). `/s {txts a}` is sent as typed (only those two names are refused). Hover
+**Placeholders (?)**: neither is in the list.
+
+**I3. Left alone.** `/s {smile} meet at [&BDAEAAA=]`: `{smile}` arrives as typed, and the code
+arrives as a clickable waypoint link.
+
+**I4. Too long once filled in.** Make `Fill`'s line 180 characters (paste `1234567890` 18
+times) followed by ` {today}`: the counter shows `~` before the number. **Send now**: refused,
+the error window says it's too long, nothing sent.
+
+**I5. Map name.** `/s Hello from {map}`: sends the map name, also right after you arrive on a
+map you haven't visited this session.
+
+**I7. Typing while it prepares.** Close the game, delete `maps.json`, start it again and, as soon
+as you're on a map, send `/s Hello from {map}`; while the status says "Preparing...", open chat
+and start typing (if "Preparing..." is gone too fast to catch, mark this skipped). The send stops (error window: "A text box is open") and
+**your chat box stays open with your text**. The error window doesn't take your typing away.
+
+**I8. A damaged map cache.** Close the game. In `maps.json` in the addon folder, change
+the number after `"format":` to `"x"` (with the quotes) and save. Start the game and enter a map: no error, and
+`/s Hello from {map}` still sends the map name (the cache is rebuilt).
+
+**I9. Map names in another language.** Set the addon's language to **Deutsch** (Q2) and wait about
+10 seconds: in Lion's Arch, `/s Hello from {map}` sends `Löwenstein`, and the map search finds
+`löwen`. Switch back to English: after a few seconds the names are English again.
+
+**J1. Export.** Right-click `Say` > Export > **Save as a .json file**, twice: `exports\Say.json`
+and `exports\Say (2).json` appear and the status names the file, with an **Open exports folder**
+button under it that opens the folder (it goes away with the message). The toolbar's **Import
+and export** > **Exports folder** opens it too. **Save as a .txt file** and
+**Copy the lines as text** give the raw lines, one per row (paste into Notepad to check).
+
+**J2. Import with conflicts.** *(advanced option: Keep hotkeys)* Right-click the `Test` folder > Export > **Copy to the clipboard**.
+Then the toolbar's **Import and export** > **Import...** > **Paste from clipboard**, with `Test`'s parent as the target. The
+preview shows `Test` as "goes into the existing folder" and the macros as conflicts. **Keep
+hotkeys** is unticked and the preview shows no hotkeys. Tick it: each macro with a hotkey shows it
+after its name (`Name  [Ctrl+F1]`). Click **Paste from clipboard** again: **Keep hotkeys** is
+unticked again. Set `Say` to Replace (it's marked **YOUR HOTKEY GOES**: it has Ctrl+F1 from F1,
+and the copy comes without it) and one other macro to Skip, and click **Import selected**. The
+result matches the preview, and the imported macros (`Say` too) have no hotkeys.
+
+**J3. Undo.** **Undo import**: the library is exactly as before (names, lines, hotkeys, filters).
+
+**J3b. Choosing items.** Copy `Test` to the clipboard again and paste it into the Import window.
+Every row has a checkbox, all ticked. Untick `Test`: everything inside unticks, rows say "not
+selected", and the summary counts them. Tick just `Say`: `Test` ticks again with "[some]", and
+only `Say` is ticked inside. Taken names show **NAME TAKEN** with their choice box. **Deselect
+all**: **Import selected** is greyed out. **Select all**, then untick one macro and click **Import
+selected**: everything but that macro arrives. **Undo import**.
+
+**J4. Files and folders.** Copy `Say.json` into `imports\` and open **Import...**: it's listed and
+loads when clicked. Make a folder in `imports\` with `.txt` files in two levels of sub-folders,
+and import it into the deepest test folder (level 6): the preview leaves the too-deep folders
+out, or with "Move the contents of too-deep folders up a level" ticked, their macros land one
+level up. In the path box, paste a path with quotes (Explorer's "Copy as path") and press Enter:
+it loads.
+
+**J5. Focus.** **Open imports folder**: Explorer opens. Back in the game: keys and Tab work.
+With the Import window open, hotkeys still work, and typing in its path box doesn't trigger them.
+
+**J6. Trash bin stays out.** With something in the trash bin: right-click a folder > Export >
+the menu says items in the trash bin aren't exported; **Export all**'s tooltip and the message
+after exporting say the same. Then copy `macros.json` from the addon folder into `imports\` and
+open it in the Import window: a warning says its trash bin isn't imported, and the preview shows
+only the library. Cancel.
+
+**J7. A whole library.** *(advanced option)* Copy `macros.json` from the addon folder into `imports\` and rename the
+copy `Alex.json` (pretend a friend sent it; give one of its macros a hotkey first). Also copy
+`macros.json.bak` into `imports\`. Open **Import...** and pick **A whole library**: the list shows
+only `.json` and `.bak` files (no folders or `.txt`). Click `Alex.json`:
+- step 2 asks for the new folder's name, filled in as `From Alex`; the "Import into" box and the
+  "name is taken" choices aren't shown;
+- the preview has one new folder, `From Alex`, with your whole library inside it, in order;
+- **Keep hotkeys** is unticked; a warning says its trash bin isn't imported (if yours has items).
+Rename it `Friend`, click **Import selected**: a top-level `Friend` folder holds the copy, with no
+hotkeys and no text file links. Import `Alex.json` again with the name `Friend`: the preview
+marks it NAME TAKEN, "new, as "Friend (2)"". Click `macros.json.bak`: it loads, named
+`Imported library`. Pick a `.txt` file's path in the path box: refused ("A library file is a
+macros.json..."). If your library is 6 folders deep, the deepest folder is shown as too deep (it
+would be 7 deep inside the new folder). Switch back to **Macros**: the list shows `.txt` files and
+folders again. **Undo import** removes the copies. Close and reopen the Import window: it's on
+**Macros**.
+
+**J8. A file that isn't UTF-8.** In Notepad, write `/s Käse für dich` and **Save as**
+`imports\ansi.txt` with Encoding **ANSI**. Open it in the Import window: a warning says it isn't
+saved as UTF-8, and the preview's macro has `�` (or `?`) where `ä` and `ü` were. Import it,
+then rename any macro: no "couldn't be saved" message. Right-click the imported macro > Export >
+**Save as a .json file** and **Copy to the clipboard**: both work, and the game stays open.
+**Undo import**.
+
+**J10. Preview marks.** *(advanced option: Keep hotkeys)* Give `Say` the hotkey Ctrl+F1. In `Test`, make these macros: `Old`
+with the line `/s {txt notes.txt}`; `Key` with the line `/s key` and the plain hotkey F8; and
+`Plain` with hotkey Ctrl+F1 too (yes, the same as `Say`) and the line `/s plain`. Export `Test`
+to the clipboard, then delete `Old` and `Key` and change `Plain`'s hotkey to Ctrl+F2. **Paste
+from clipboard** with `Test`'s parent as the target, and set macros to **Replace**:
+- `Old` is marked **REMOVED PLACEHOLDER**, and a line above the preview counts it.
+- Tick **Keep hotkeys**: `Key` (a new macro) is marked **KEY WITHOUT CTRL/ALT/SHIFT**; it would
+  keep F8. `Plain` (Ctrl+F1, as `Say` has) is marked **COMES WITHOUT ITS HOTKEY** and **YOUR
+  HOTKEY GOES**. Each mark has its line above the preview; hover each mark: a reason shows.
+- **Import selected**: `Plain` has no hotkey now, `Say` keeps Ctrl+F1, and the line with **Undo
+  import** says 1 replaced macro has no hotkey now, or a different one. Select `Old`: the red
+  note shows under its line, and **Send now** refuses it. **Undo import**.
+- Set macros to **Keep both (rename)** and paste again: `Plain (2)` is marked **YOUR HOTKEY**
+  (it keeps it if imported). Close the window without importing. Delete `Old`, `Key` and `Plain`
+  if they're still there.
+
+**J11. Export a selection.** Select the `Test` folder and pick **Import and export** > **Export
+some...** in the toolbar: the **Export** window opens with `Test` and everything in it ticked, and the count says
+how many. Untick one macro inside `Test`: `Test` shows **[some]**. Tick `Say` (outside `Test`) and
+a macro inside a sub-folder somewhere else: its folders tick too. Type `My pick` as the file
+name and **Save as a .json file**: the window and the library say `Exported to ...My pick.json`;
+save again: `My pick (2).json`. Open **Import...** with that file: the preview has exactly the
+ticked items, in their folders, and nothing else. Close it without importing. Back in the Export
+window, **Copy to the clipboard** and paste into **Import...**: the same. **Deselect all**: the
+count is 0 and the save buttons are greyed out. Right-click a macro > Export > **Choose more to
+export...**: the window starts again with only that macro ticked. While the window is open,
+rename and delete a ticked macro in the library: nothing breaks, and the deleted one isn't
+exported. Keys and Tab still work in the game afterwards.
+
+**J12. From Blish HUD.** *(re-test, 2026-12-05: failed with `0f24b98`, the preview showed no list of macros (it was drawn a few pixels tall under the folder name and warnings); the list now keeps at least eight rows and the window scrolls)* You need Blish HUD's Chat Shorts module with a few macros (or a copy of
+its `macros.db`). Close Blish HUD. With **Advanced options** off, open **Import...**: step 1
+shows **Macros** and **From Blish HUD** (no **A whole library**). Choose **From Blish HUD** (no
+**Paste from clipboard**), click **Load from Blish HUD**:
+- step 2 asks for the new folder's name, filled in as `Imported`;
+- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z (make the
+  window as short as it goes: the list stays at least eight rows tall and the window scrolls);
+  untick one macro and import: it's left out; select
+  one after importing and compare it with Chat Shorts: the same lines, channels (Guild 1-6,
+  Squad, Map...), whisper names, squad broadcast, and where it's active;
+- no hotkeys come along (turn **Advanced options** on and tick **Keep hotkeys**: a macro that had
+  one in Chat Shorts shows it, e.g. `Name  [Ctrl+F1]`);
+- with Blish HUD running (or a non-empty `macros-log.db` next to the file), a warning says the
+  newest changes may be missing.
+Click **Import selected**, then send one imported macro: it arrives as it did from Chat Shorts.
+**Undo import**. Rename `Documents\Guild Wars 2\addons\blishhud\chat_shorts` for a moment and
+click **Load from Blish HUD**: the error window names the path it looked in. Put a copy of
+`macros.db` in `imports\`: it's listed (a `macros-log.db` isn't) and loads when clicked. Rename
+the folder back. Keys and Tab still work in the game afterwards.
+
+**J13. Where it came from.** Right-click `Say` > Export > **Copy to the clipboard**. Open
+**Import...** > **Paste from clipboard**: **Note where it came from** is ticked (with Advanced
+options off and on). Import (keep both): the new `Say (2)`'s note starts with `Imported <today's
+date and time> UTC from the clipboard.`, in UTC (compare with the clock in Windows: UTC is
+not your local time), above the note `Say` had. Export `Say (2)` to the clipboard and import it
+again: the new copy has one such line, with the new time (the old one is replaced, not stacked).
+Give a macro a note of 10 full lines (paste the same long sentence until the editor stops),
+export and import it: it's marked **NOTE SHORTENED**, with a line above the preview counting it;
+after the import its note starts with the line and its end is cut. Untick **Note where it came
+from** before importing: the notes come as they were. Load a `.txt` from `imports\`: the line says
+`from a text file.` Switch the language to German and import again: the line is in German, and
+importing that macro once more (still in German) replaces it. Give a macro the note
+`Raid starts 2026-12-10 20:00 UTC`, export and import it: that line stays, below the new one.
 
 **U7. Grab handles in the tree.** *(new, 2026-12-01)* In the `Test` folder:
 - every row has a dotted handle at the tree's left edge, in one column whatever the depth;
@@ -2102,3 +2146,51 @@ in that language (German: `Strg`): the hotkey macros are found.
   says to clear the search or untick the box;
 - with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
   and stay lined up; at the biggest text size the handles grow with the text.
+
+**N1. Looks and buttons.** In the library, make a second folder called `test` next to `Test`:
+an error pop-up opens over the name box with the error (wrapped, not cut off), "What you did:
+Created a folder named "test" in ...", **OK** and **Copy to clipboard**. Click Copy to
+clipboard ("Copied." shows), paste into Notepad: the version with its build stamp, time, what you did, the error and
+"In game: ..." are there (paste it in your report). *(new, 2026-12-03)* The first line also has
+"Nexus" and a version (compare with Nexus' own version), and the next line is "System: Windows
+10.0.... ; Nexus language en, addon en" (on Linux: "Wine ... on Linux ..."). OK: back in the name box.
+
+**N2. Queue and the game.** Give macros `Say` and `Two` the hotkey Ctrl+F9, and two other macros
+Ctrl+F10 (all active here). Close the library and press Ctrl+F9 twice, then Ctrl+F10: a Nexus
+alert shows each time, and the error window appears without taking focus. While it's open the
+game keeps all its input (move, click to target, turn the camera, skills). It says "Error 1 of
+2" (the repeated Ctrl+F9 is kept once); OK shows the next one, OK again closes it. Put the
+hotkeys back afterwards.
+
+**N3. Text size.** At the biggest text size the error window and its text get bigger and nothing
+is cut off.
+
+**N4. Report it on GitHub.** *(new, 2026-11-30)* Make an error (N1's `test` folder). Click **Copy
+to clipboard**: a small **Report it on GitHub?** window opens in front of the error window, in
+the middle of the screen, saying the error is copied, that the form opens in your web browser
+(a GitHub account is needed) and that in full screen the browser opens behind the game. Then:
+- click the error window or the library: the question stays in front; **Not now** closes it,
+  and the error window is still there;
+- **Copy to clipboard** again: it asks again; **Open the bug report form**: the browser opens
+  `github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml` (the **Bug
+  report** form; nothing from the error in the address) and the question closes. Paste with
+  Ctrl+V into **Error report**: the copied text is there. Don't submit it;
+- in windowed full screen and in full screen: the game keeps its keys and mouse after
+  switching back (Alt+Tab); nothing was typed into the game;
+- make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
+  clipboard**: the question waits until you click **OK** in that error, then opens;
+- at the biggest text size: the window and its buttons fit.
+
+**N5. Check my setup from a failed send.** *(new, 2026-12-02)* Clear **Chat** in Nexus > Options
+> Game Keybinds (note your key first) and send a macro from the library:
+- the error window has a grey line about Check my setup and the send log, and the **Check my
+  setup** and **Send log** buttons (an error that isn't a send, like N1's `test` folder, has
+  none of them);
+- **Copy to clipboard**, paste into Notepad: after "In game: ..." comes "Setup check:" and the
+  list, one line each, with "Problem: Chat key: not set in Nexus - ...", then "Last sends (newest
+  first):" with this send as "Failed" (or "Refused") and the reason, and up to 9 earlier sends;
+- **Send log** opens the Send log window in front (session Z), with this send at the top;
+- close the Settings window, click **Check my setup**: it opens in front at the **General** tab,
+  scrolled to *Check my setup*, with the list just checked (Chat key: Problem). With the window
+  already open on another tab, the button switches it to General;
+- put the Chat key back, send again: it works.
