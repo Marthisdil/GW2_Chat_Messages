@@ -97,6 +97,57 @@ move up.
 Added 2026-12-06 (owner): "Send one line at random", first in the list, to build before the first
 Beta. Built the same day ("Send one line at random" in `docs/design.md`). The section is empty
 again until more ideas move up.
+Added 2026-12-07 (owner): "Pin to Favourites".
+
+### Pin to Favourites (added 2026-12-07, owner)
+
+Pin folders and macros to the top of the quick menu's **Favourites**, in an order you choose, and
+pin or unpin them straight from the menu instead of only from the library.
+
+What's there today (`docs/design.md`, "Favourites and recently sent"): the quick menu (the pop-up
+and the Quick Access right-click menu) lists **Favourites** (at most 10 folders and macros, in tree
+order, on every map), then **Recently sent** (its own 0-10 setting; favourite macros are left out
+of it, so the two limits are separate). Favourites are set only in the library (the **Favourite**
+box, or the tree's right-click menu).
+
+Decided (owner, 2026-12-07):
+- **Part of Favourites, not a new list.** Pinned items sit at the top of **Favourites**, above the
+  favourites that aren't pinned (those keep tree order). The list keeps its name.
+- **A small pin icon** at the far left of each pinned row.
+- **Where you pin or unpin:**
+  - right-click an entry in the quick menu (the pop-up and the Quick Access right-click menu): **Pin
+    to Favourites** / **Unpin**;
+  - right-click a result of the quick menu's search (pin something deep in a folder without
+    opening the library);
+  - a **Pin to Favourites** box in a macro's editor and a folder's details, next to **Favourite**.
+- **Your own order:** pinned items are in the order you pinned them, changed with **Move up** /
+  **Move down** (right-click) and grab handles (dragging). Pinned items always stay above the
+  ones that aren't pinned.
+- **The limit stays at 10** for the whole Favourites list, pinned and not together.
+  **Recently sent** keeps its own limit, as now.
+- **When the 10 are full**, **Pin to Favourites** is greyed out, with a tooltip saying to unpin or
+  untick a favourite first (not the error window).
+- **Advanced options: no.** Favourites aren't behind it, it isn't a rare need or surprising, and
+  it's nowhere near ArenaNet's macro policy.
+
+Proposed, to confirm when it's built (my calls):
+- **Pinned means favourite.** Pinning ticks **Favourite** too, and unticking **Favourite** unpins
+  it, so nothing can be pinned without being in the list. Unpinning leaves it a favourite (in tree
+  order); untick **Favourite** to take it out of the list.
+- **Where the order is saved:** a top-level `"pinned"` list of ids in `macros.json` (16-digit hex,
+  like `"recently_sent"`), in order. Additive: an older version ignores it and shows the favourites
+  in tree order. Ids that are gone, in the trash bin or not favourites are skipped. Exports leave
+  it out and imports never set it, like `"favourite"`. Duplicate doesn't copy it.
+- **Dragging in the quick menu:** grab handles only on pinned rows, and only while the menu's
+  search box is empty; dropping above or below another pinned row. If dragging inside an ImGui
+  menu proves unreliable (menus close on some clicks), the order is set with Move up/down there and
+  by dragging in a short **Pinned** list on the library's Favourites setting instead.
+- **A favourite folder that's pinned** opens as a sub-menu, as now; a pinned item inside a pinned
+  or favourite folder is listed on its own too.
+- **Faded when not active here**, as favourites are now; pinning doesn't change the filters, and
+  hotkeys still follow them.
+- In-game checks: a new session for pinning (the menus, the boxes, the order, the 10 limit, with
+  Advanced options off and on); screenshots of the pinned rows with their icon.
 
 ## 3. Bigger features
 
