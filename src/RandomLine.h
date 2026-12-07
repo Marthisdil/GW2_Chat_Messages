@@ -25,6 +25,7 @@ namespace RandomLine
     // returns a number from 0 to n - 1 (n is at least 1).
     size_t Pick(const std::vector<MacroTree::Line>& aLines, size_t aLast, const std::function<size_t(size_t)>& aRoll);
 
-    // aLines with every line but aIndex emptied: the same number of lines, so "Line 3" stays line 3.
+    // aLines with every line but aIndex emptied (its text and whisper recipient, so no placeholder in
+    // them is filled in): the same number of lines, so "Line 3" stays line 3.
     std::vector<MacroTree::Line> Only(const std::vector<MacroTree::Line>& aLines, size_t aIndex);
 }

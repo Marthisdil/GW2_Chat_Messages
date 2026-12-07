@@ -27,7 +27,11 @@ namespace RandomLine
     {
         std::vector<MacroTree::Line> out = aLines;
         for (size_t i = 0; i < out.size(); i++)
-            if (i != aIndex) out[i].Message.clear();
+            if (i != aIndex)
+            {
+                out[i].Message.clear();
+                out[i].WhisperTo.clear(); // not filled in either: a recipient's placeholder can't stop the send
+            }
         return out;
     }
 }

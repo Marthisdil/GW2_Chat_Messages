@@ -64,7 +64,7 @@ static void TestPickRules()
 static void TestPickSpread()
 {
     // With a real random source every line comes up, none twice in a row, roughly evenly.
-    std::mt19937 rng(12345);
+    std::mt19937 rng(12345); // NOLINT(bugprone-random-generator-seed): a fixed seed, so the test always runs the same
     const auto roll = [&rng](size_t n) { return std::uniform_int_distribution<size_t>(0, n - 1)(rng); };
     const std::vector<Line> lines = {L("a"), L(""), L("b"), L("c"), L("d")};
     size_t count[5] = {}, at = kNone;
@@ -87,7 +87,8 @@ static void TestOnly()
     CHECK(one.size() == 3);
     CHECK(one[0].Message.empty() && one[2].Message.empty());
     CHECK(one[1].Message == "b" && one[1].Channel == EChannel::Party);
-    CHECK(one[2].Channel == EChannel::Whisper && one[2].WhisperTo == "Someone.1234"); // only the text goes
+    CHECK(one[2].Channel == EChannel::Whisper && one[2].WhisperTo.empty()); // not filled in for nothing
+    CHECK(Only(lines, 2)[2].WhisperTo == "Someone.1234");                   // the picked whisper keeps it
     CHECK(Only(lines, kNone).size() == 3 && Choices(Only(lines, kNone)) == 0);
 }
 

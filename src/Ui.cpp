@@ -1250,7 +1250,6 @@ namespace
                                   : st.Message;
             s_SendNoteUntil = ImGui::GetTime() + kStatusShowSec;
         }
-        if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed) s_SendPick = {};
         else if (st.State == Sender::EState::Failed)
         {
             s_SendNote.clear();
@@ -1261,6 +1260,7 @@ namespace
                 Alert((m ? m->Name + ": " : std::string()) + st.Message);
             }
         }
+        if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed) s_SendPick = {}; // that send is over
     }
 
     // --- Hotkeys ------------------------------------------------------------------------------
