@@ -63,7 +63,7 @@ uses the addon:
   export: they read other people's files and add to the library).
 
 The rest (**Can wait** in the Progress table) can be tested while the Beta is out: Z, H, U, K, S,
-X11, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only about
+and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only about
 looks. A failed check that comes up during the Beta is fixed in the next Beta like any other.
 
 Also before the Beta, outside this list: the security audit (`docs/security-audit.md`: the first
@@ -85,9 +85,9 @@ current build.
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
-| 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Not run yet | Before (if you can tag up) |
-| 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Not run yet | Before |
-| 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7 to X10, X12, X13 passed: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows; `aa8bd12`: 1.27% of the frame, the search's twice-a-second check, spikes outside the timed parts); re-run it with this build. X14 passed with `aa8bd12`, re-test (the search's check changed); with `0f24b98` its `party` step found nothing, as the sample never says party: re-run it with `rally`. X11 not run yet. | Before: X6, X14 (X12, X13 done). X11 can wait |
+| 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
+| 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
+| 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X1 to X5, X7 to X14 passed: all in Done. X6 failed (`53ef2ff`: 2.6 ms a frame with the library open; `864a8bf`: the save, searches and the test windows; `aa8bd12`: 1.27% of the frame, the search's twice-a-second check, spikes outside the timed parts; `9b2c948`: 1.31% of the frame, measuring a new game cursor up to 42 ms). | Before: X6 |
 | 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Not run yet | Before |
 | 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Not run yet | Before |
 | 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | V9 passed (`757aa8a`, in Done). The rest not run yet | Before |
@@ -176,59 +176,15 @@ Every F check passed (F2 to F9 with `bd31bfc`; F1, with Ctrl+Shift+F1, and F10 t
 
 Every AB check passed (`dd81092`): their text is in [Done](#done-passed-checks).
 
-### E. Commander (before Beta; skip if you can't tag up)
+### E. Commander
 
-**E1.** Add a Squad line with **Broadcast** ticked. As commander it goes out as a squad broadcast;
-when you're not commander, the same macro is sent as normal squad chat.
+E1 passed (`9b2c948`): its text is in [Done](#done-passed-checks).
 
-### AD. Send one line at random (before Beta)
+### AD. Send one line at random
 
-New 2026-12-06. A macro that sends one of its lines, picked at random, each time.
+Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 
-**AD1. The tick box.** Make a macro `Greet` in `Test` with three lines to Say: `hi one`,
-`hi two`, `hi three`. **Send one line at random** is just above the lines, unticked. Hover it:
-the tooltip explains it. Tick it: the grey line under it says "Each send picks one of these
-lines." Remove two lines: it says "Add more lines: each send picks one." (no error); put them back.
-The box and the hint look the same with **Advanced options** off and on.
-
-**AD2. Send now.** Click **Send now** on `Greet` six times, a second or more apart: each time
-exactly **one** line goes out in Say, never the same one twice in a row, and all three come up.
-The status line under the buttons says "Sent line N of 3 (picked at random)." with the line that
-went. Afterwards keys, Tab and typing in chat work normally.
-
-**AD3. Hotkey, quick menu and waiting for chat.** Give `Greet` a free hotkey and press it a few
-times (a second apart): one line each time. Send it from the quick menu: one line. Open the game's
-chat, type a few letters, then **Send now** with "Wait until I've finished typing in chat" on:
-after you close chat, one line goes. The **Send log** lists each send as "Sent line N of 3
-(picked at random)."
-
-**AD4. Empty lines and two lines.** Add an empty fourth line: send `Greet` several times, nothing
-empty is ever sent and the tag still says `random (3)`. Delete the empty line and line 3: the two
-lines take turns.
-
-**AD5. Every line checked.** Paste text into line 2 until it's over 199 characters: the red
-message under it says "Shorten it: this macro sends one line at random...", with no **Split into
-two lines** button. **Send now** is refused **every** time (not only when line 2 would have been
-picked), and the error names Line 2. Untick the box: the **Split** button is back. Put line 2
-back and tick the box again.
-
-**AD6. Tags and previews.** In the library, `Greet` shows `[random (3)]` after its name; with
-**Show each macro's channels after its name** on (Settings), `[random (3), Say]`. The quick menu
-shows the same, with the setting off and on. Hovering `Greet` in the library or the quick menu:
-the preview says "Sends one of these lines, picked at random." above the lines. **Preview** in the
-editor lists all three lines under "One of these lines is sent, picked at random."
-
-**AD7. Kept and shared.** Restart the game (or reload the addon): `Greet` is still ticked.
-Right-click > **Duplicate**: the copy is ticked. Right-click > Export: hovering **Save as a .txt
-file** and **Copy the lines as text** warns that a .txt file doesn't keep it; save it as .txt
-anyway: the status line says the same. Export `Greet` as .json and import it (keep both): the
-copy is ticked.
-
-**AD8. The example.** Settings > **Add the example macros** (or a first run): Examples > Basics
-has **Welcome (random)**, ticked, with three greetings to Say and the `random (3)` tag. Send it
-twice: two different greetings.
-
-### X. Frame recorder and test checklists (before Beta: X6, X14)
+### X. Frame recorder and test checklists (before Beta: X6)
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
@@ -236,7 +192,7 @@ first Beta version, re-check X1 on a local build. Turn **Advanced options** on (
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
-**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; failed again with `864a8bf`, 2026-12-05: the library open was down to 0.37 ms, but the save took 5.9 ms in one frame, a search about 2 ms a key and twice a second, and the open In-game tests window was counted as the addon's; re-run with the fixes: the save copies a slice a frame, searches keep their folded text, and the test windows are timed apart; failed again with `aa8bd12`, 2026-12-05: 1.27% of the frame on average, the library's search 2.2 to 3.5 ms twice a second while a search was typed, and about 110 spikes of 3 to 13 ms outside every timed part; re-run with the cursor and the search timed on their own and the search's check made cheaper)* The recording to keep, for how much the addon costs while it's
+**X6. A recording of real use.** *(failed with `53ef2ff`, 2026-12-05: the addon took 2.6 ms a frame with the library open, 4.45% of the frame on average; failed again with `864a8bf`, 2026-12-05: the library open was down to 0.37 ms, but the save took 5.9 ms in one frame, a search about 2 ms a key and twice a second, and the open In-game tests window was counted as the addon's; re-run with the fixes: the save copies a slice a frame, searches keep their folded text, and the test windows are timed apart; failed again with `aa8bd12`, 2026-12-05: 1.27% of the frame on average, the library's search 2.2 to 3.5 ms twice a second while a search was typed, and about 110 spikes of 3 to 13 ms outside every timed part; re-run with the cursor and the search timed on their own and the search's check made cheaper; failed again with `9b2c948`, 2026-12-06: the search is fixed (0.001 ms a frame), but the addon took 1.31% of the frame on average and 127 frames over 2 ms, all of them in measuring a new game cursor (up to 42 ms in one frame, 52 cursors measured))* The recording to keep, for how much the addon costs while it's
 used (the first one, on 2026-11-28, had an empty library that was never opened: 0.024 ms a frame,
 which says nothing about the library or the quick menu). Use the sample library: pick **10
 minutes**, click **Start recording** and **Add it, then start** (or **Start recording** if it's
@@ -260,21 +216,6 @@ line of its own (`Not counted above: the test checklist windows`) and isn't part
 The report also says how many slow frames were **mostly in timed parts** (those count against
 the check) and how many **mostly in no timed part**, and shows the cursor and the search on their
 own lines: keep the whole output, it says where the rest of the time went.
-
-**X11. Copy buttons for commands.** *(new, 2026-12-05)* In **In-game tests**, open session X: under
-X6's text a **Copy** button stands before its `powershell ... perf_report.ps1 ...` command.
-Hover **Copy**: the tooltip
-shows the command with `<addon>` replaced by your addon folder, in single quotes if the path has a space or other sign.
-Click it and paste into a PowerShell window in the repository folder: it runs and prints the
-summary of your newest recording. A check with no command shows no button.
-
-**X14. Searching while you change things.** *(re-test, 2026-12-05: passed with `aa8bd12`; the search's twice-a-second check now compares a fingerprint of each macro's texts instead of the texts. With `0f24b98` the rename and `zebra` passed, but `party` found nothing: the sample's lines never say party (a search looks in names, line text, whisper names, hotkeys and notes, not the channel). The step now uses `rally`)* With the sample library (X7):
-type `rally` in the library's search box. Select a macro whose line matches and change its line
-so it no longer says rally: it leaves the results at once (it stays selected, or the selection
-clears). Type rally back in: it's found again. Rename a folder to `Zebra stripes`, search `zebra`: it's
-found. Open the quick menu, search `zebra`: the macros in it that are active here are listed.
-Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
-in that language (German: `Strg`): the hotkey macros are found.
 
 ### L. Final checks (before Beta)
 
@@ -1563,9 +1504,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-E1
-AD1  AD2  AD3  AD4  AD5 (refused every time?):  AD6  AD7  AD8
-X6 (paste the perf_report.ps1 output):  X11  X14
+X6 (paste the perf_report.ps1 output):
 L1  L2  L3
 W1  W2  W3  W4  W5
 V1  V2  V3  V4  V6  V7  V8  V5
@@ -1656,6 +1595,17 @@ Progress table.
 | X10 | Passed | `bd31bfc` | The report's first line: Nexus version (matches Nexus), system and languages filled in. |
 | X12 | Passed | `aa8bd12` | A big library's tree: rows in place while scrolling, dragging far down, the sideways scrollbar, a search. |
 | X13 | Passed | `aa8bd12` | Saving a big library: after a wait, straight after an edit (unload within a second), Back up now. |
+| E1 | Passed | `9b2c948` | As commander a Broadcast squad line goes out as a squad broadcast; otherwise as squad chat. |
+| AD1 | Passed | `9b2c948` | The Send one line at random tick box, its tooltip and hint, with Advanced options off and on. |
+| AD2 | Passed | `9b2c948` | Send now: one line each time, never the same twice in a row; the status line. |
+| AD3 | Passed | `9b2c948` | A hotkey, the quick menu and waiting for chat: one line each; the send log. |
+| AD4 | Passed | `9b2c948` | An empty line is never sent; two lines take turns. |
+| AD5 | Passed | `9b2c948` | Every line checked: a too-long line refuses every send, no Split button. |
+| AD6 | Passed | `9b2c948` | The random (3) tag in the library and quick menu; the hover previews and Preview. |
+| AD7 | Passed | `9b2c948` | Kept after a reload, Duplicate, the .txt warning, a .json export and import. |
+| AD8 | Passed | `9b2c948` | The Welcome (random) example. |
+| X11 | Passed | `9b2c948` | Copy buttons for the PowerShell commands in the In-game tests window. |
+| X14 | Passed after a re-test | `9b2c948` | Searching while you change things: a changed line, a renamed folder, the quick menu, a hotkey in another language (re-tested with `rally`). |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted
@@ -1978,6 +1928,52 @@ still shows. Drag it to another place; the next time a macro waits it appears th
 reloading the addon). With a large text size (Settings > **Look and language**) the box grows
 with its text and nothing is cut off. Do AB3 once more with **Advanced options** on: the same.
 
+**E1.** Add a Squad line with **Broadcast** ticked. As commander it goes out as a squad broadcast;
+when you're not commander, the same macro is sent as normal squad chat.
+
+**AD1. The tick box.** Make a macro `Greet` in `Test` with three lines to Say: `hi one`,
+`hi two`, `hi three`. **Send one line at random** is just above the lines, unticked. Hover it:
+the tooltip explains it. Tick it: the grey line under it says "Each send picks one of these
+lines." Remove two lines: it says "Add more lines: each send picks one." (no error); put them back.
+The box and the hint look the same with **Advanced options** off and on.
+
+**AD2. Send now.** Click **Send now** on `Greet` six times, a second or more apart: each time
+exactly **one** line goes out in Say, never the same one twice in a row, and all three come up.
+The status line under the buttons says "Sent line N of 3 (picked at random)." with the line that
+went. Afterwards keys, Tab and typing in chat work normally.
+
+**AD3. Hotkey, quick menu and waiting for chat.** Give `Greet` a free hotkey and press it a few
+times (a second apart): one line each time. Send it from the quick menu: one line. Open the game's
+chat, type a few letters, then **Send now** with "Wait until I've finished typing in chat" on:
+after you close chat, one line goes. The **Send log** lists each send as "Sent line N of 3
+(picked at random)."
+
+**AD4. Empty lines and two lines.** Add an empty fourth line: send `Greet` several times, nothing
+empty is ever sent and the tag still says `random (3)`. Delete the empty line and line 3: the two
+lines take turns.
+
+**AD5. Every line checked.** Paste text into line 2 until it's over 199 characters: the red
+message under it says "Shorten it: this macro sends one line at random...", with no **Split into
+two lines** button. **Send now** is refused **every** time (not only when line 2 would have been
+picked), and the error names Line 2. Untick the box: the **Split** button is back. Put line 2
+back and tick the box again.
+
+**AD6. Tags and previews.** In the library, `Greet` shows `[random (3)]` after its name; with
+**Show each macro's channels after its name** on (Settings), `[random (3), Say]`. The quick menu
+shows the same, with the setting off and on. Hovering `Greet` in the library or the quick menu:
+the preview says "Sends one of these lines, picked at random." above the lines. **Preview** in the
+editor lists all three lines under "One of these lines is sent, picked at random."
+
+**AD7. Kept and shared.** Restart the game (or reload the addon): `Greet` is still ticked.
+Right-click > **Duplicate**: the copy is ticked. Right-click > Export: hovering **Save as a .txt
+file** and **Copy the lines as text** warns that a .txt file doesn't keep it; save it as .txt
+anyway: the status line says the same. Export `Greet` as .json and import it (keep both): the
+copy is ticked.
+
+**AD8. The example.** Settings > **Add the example macros** (or a first run): Examples > Basics
+has **Welcome (random)**, ticked, with three greetings to Say and the `random (3)` tag. Send it
+twice: two different greetings.
+
 **X1. Hidden while the box is off.** With Advanced options off, the options page shows no
 frame recorder. Turn the box on: it appears under it.
 
@@ -2057,6 +2053,21 @@ or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (f
   lines, no line starting with a comma); list items (`- `) start on their own line, with their
   continuation joined to them; a session header that doesn't fit ends with `...` and shows its
   full text in a tooltip; open **Screenshots needed**: the same for its text and headers.
+
+**X11. Copy buttons for commands.** In **In-game tests**, open session X: under
+X6's text a **Copy** button stands before its `powershell ... perf_report.ps1 ...` command.
+Hover **Copy**: the tooltip
+shows the command with `<addon>` replaced by your addon folder, in single quotes if the path has a space or other sign.
+Click it and paste into a PowerShell window in the repository folder: it runs and prints the
+summary of your newest recording. A check with no command shows no button.
+
+**X14. Searching while you change things.** With the sample library (X7):
+type `rally` in the library's search box. Select a macro whose line matches and change its line
+so it no longer says rally: it leaves the results at once (it stays selected, or the selection
+clears). Type rally back in: it's found again. Rename a folder to `Zebra stripes`, search `zebra`: it's
+found. Open the quick menu, search `zebra`: the macros in it that are active here are listed.
+Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
+in that language (German: `Strg`): the hotkey macros are found.
 
 **V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
 - **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
