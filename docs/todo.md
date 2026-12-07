@@ -11,25 +11,23 @@ priority order too.
 
 ## 1. Before a first public release
 
-### Frame rate: the results on the wiki page (added 2026-11-28, owner: priority)
+### Frame rate: the library window and a small library (added 2026-12-07)
 
-The README section and the wiki page `Frame-Rate.md` were written on 2026-11-29; the page's
-**Results** section waits for in-game check X6. When it has run:
-- publish one X6 recording's numbers (with the sample library), against a small library: the
-  per-frame cost with the library closed, open and while sending, the 99th percentile, the
-  slowest frames (`tools\perf_report.ps1`);
-- decide whether a chart goes in (a screenshot row in `docs/screenshots.md` if so);
-- take the "Early development" note off the page.
+The results are on the wiki page `Frame-Rate.md` (2026-12-07: X6 passed with `b01dbfd`, 0.96%
+of the frame; a table instead of a chart, so no screenshot). Left from it:
+- the library window costs about 0.55 ms a frame while it's open (0.04 ms while you play with it
+  closed): see what it draws each frame that could be kept, then record X6 again;
+- a recording with a small, everyday library (a few dozen macros), whose numbers go on the page
+  next to the sample library's.
 
-**Advanced option:** no. It's documentation.
+**Advanced option:** no. It's how the addon works for everyone.
 
 ### In-game testing
 
 Work through `docs/in-game-tests.md`. As of 2026-12-04 (build `dd81092`), sessions A, B, D, F
 (F1 with Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC) and
-AB (waiting for chat) are done (in its "Done" section), and so is all of X but X6 (failed on
-2026-12-05 with `53ef2ff`, 2.6 ms a frame with the sample library open, and again with `864a8bf`:
-the save, searches and the test windows; re-run after the fixes) and the new X11 to X14. Sessions AA
+AB (waiting for chat) are done (in its "Done" section), and so is all of X (X6, the frame rate with a big library, passed with `b01dbfd` on
+2026-12-07 after five rounds of fixes). Sessions AA
 (folder colours and Pie UI's colours) and AC (settings tabs, tooltips and the Restore table) are
 new and not run yet. The rest is still to do; its
 "Progress" table has where each session stands.

@@ -29,8 +29,8 @@ chat macros in folders and types them into chat for you.
 - [Safety and troubleshooting](Safety-and-Troubleshooting): how sending stays safe, and what the
   error messages mean.
 - [Reporting a problem](Reporting-a-Problem): how to send a bug report or an idea, and what to put in it.
-- [Frame rate](Frame-Rate): how the addon keeps from costing the game frames, and how that's
-  measured.
+- [Frame rate](Frame-Rate): how the addon keeps from costing the game frames, how that's
+  measured, and the results.
 - [ArenaNet's policies](ArenaNet-Policies): the macro policy, what the addon is for (and not
   for), and the disclaimer.
 

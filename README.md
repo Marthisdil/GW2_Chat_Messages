@@ -153,8 +153,14 @@ the library open or closed, while sending, and with a big library:
 
 To check this in game instead of guessing, my own builds have a frame recorder that times every
 frame and the addon's part of it, with a sample library of over 1,000 macros. It's never in a
-published release. The [Frame rate](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Frame-Rate)
-wiki page has the details, the test method and, once they're measured, the results.
+published release.
+
+In a 10-minute recording with 1,065 macros, the addon took 0.038 ms of a 17 ms frame while
+playing with the library closed (about 0.2%), 0.55 ms with the library window open, and 0.96% of
+the frame over the whole test, with one frame over 2 ms (since fixed). It took six recordings and
+five rounds of fixes to get there, and I'll keep re-checking it as the addon grows. The
+[Frame rate](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Frame-Rate) wiki page has the
+details, the test method, every recording's results and what's next.
 
 ## Credits
 
