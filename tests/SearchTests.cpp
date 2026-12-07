@@ -228,8 +228,6 @@ static void TestFoldCache()
     gors->Name = "Gorseval";
 }
 
-// With the library's generation set, a change it was told about is found at once, and one it
-// wasn't (a missed MarkDirty) within kCheckEvery runs.
 // Warm: folds a node ahead of a search, once; the search then folds nothing more and finds the
 // same as without the cache. An edit after warming is still noticed.
 static void TestFoldCacheWarm()
@@ -265,6 +263,8 @@ static void TestFoldCacheWarm()
     CHECK(cache.Folds() == 4);
 }
 
+// With the library's generation set, a change it was told about is found at once, and one it
+// wasn't (a missed MarkDirty) within kCheckEvery runs.
 static void TestFoldCacheGen()
 {
     Tree t;

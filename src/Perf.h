@@ -26,7 +26,7 @@ namespace Perf
         Options,   // the addon's page in Nexus > Options
         Tests,     // the test checklist windows (In-game tests, Screenshots needed): timed, not counted
         Cursor,    // GameCursor::NewFrame: the game's cursor, measured when a new one shows
-        Search,    // Search::Run (both searches): inside Library or QuickMenu, also counted there (Nested)
+        Search,    // Search::Run (both searches): inside Library, QuickMenu or Poll (the warm-up), also counted there (Nested)
         Count
     };
     constexpr size_t kSections = static_cast<size_t>(Section::Count);
