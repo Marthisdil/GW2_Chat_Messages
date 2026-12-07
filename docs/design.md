@@ -312,10 +312,12 @@ reading a newer one (someone going back a version, or importing a friend's expor
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file
     don't need the other advanced features.
   - Planned behind it (owner, 2026-11-25; each in `docs/todo.md`): timed lines, scheduled and
-    repeating macros, copy to the clipboard as a fallback, your own text values (`{v:...}`),
-    and `{pick a|b|c}`. Reading the player's real keybinds was on this list too; on 2026-12-03 the
+    repeating macros, copy to the clipboard as a fallback, and your own text values (`{v:...}`).
+    Reading the player's real keybinds was on this list too; on 2026-12-03 the
     owner took it off: it only makes the hotkey warnings right, so it works with the box off
-    (`docs/todo.md`, section 1). A per-macro feature (a placeholder,
+    (`docs/todo.md`, section 1). `{pick a|b|c}` was on it too; on 2026-12-06 the owner took it off
+    with "Send one line at random" (neither is behind the box: one press still sends one
+    message). A per-macro feature (a placeholder,
     timed or scheduled lines) goes into `Advanced::Uses`, so a macro using it is blocked while
     the box is off; one that isn't per-macro (the clipboard offer) is simply hidden
     and not used while it's off. A placeholder behind the box is left as typed while it's off,
