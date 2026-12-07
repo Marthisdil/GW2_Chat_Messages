@@ -25,16 +25,18 @@ untrusted inputs, patch rules; `vendor/` is out of scope). How to run them (clan
 Record every finding in `docs/security-findings.md` (next `SEC-` id; found date/time UTC, by
 what, severity, decision, status; when fixed, the PR, commit and first build; when released,
 the version). Never delete a finding: close it as Accepted or Not a bug with the reason.
-**When:** before a **major release** (first release, any Beta/Rel, a channel change, or a Dev
-release that changes an untrusted input or the input path: see that doc's table) the full
-audit is required: a whole-repository scan for the first release and a channel change, a
-changes-only scan per area otherwise. It's split into areas A-D, one per session (Pro plan):
+**When:** before a **major release** (the first release, a channel change, any Beta, or any Dev
+or Rel release that changes an untrusted input or the input path: see that doc's table) the full
+audit is required: changes-only scans per area (the first release: since the 2026-11-24
+whole-repository scans, owner 2026-12-07).
+A **Rel** release that changes neither gets the quick audit since the last tag (owner,
+2026-12-07). It's split into areas A-D, one per session (Pro plan):
 when a release is mentioned, read the Scan log in `docs/security-findings.md` and propose the
 schedule without asking whether to scan; log each scan there with its usage (`/usage` before
 and after). Hold the release until every area is covered and findings are fixed or accepted by
 the user. CI runs the clang part (`run_audit.ps1 -Tests`) on every push; keep it clean.
-Before a **minor release** (any other tagged release), ask: full audit, quick audit since the
-last tag, or skip. When opening a PR that changes code (not docs-only), ask: code review and
+Before a **minor release** (a Dev pre-release that changes neither), ask: full audit, quick
+audit since the last tag, or skip. When opening a PR that changes code (not docs-only), ask: code review and
 quick audit, code review only, or skip (see "Code review" under Git workflow).
 
 **Advanced options (owner, 2026-11-25):** for every new feature or idea (built or added to
@@ -421,8 +423,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
 - `Paths_GetAddonDirectory(...)` returns the addon folder path, but Nexus does not create it.
 - Nexus has no "open my options" API and no shared GW2 API key (as of API v6).
 - The GitHub updater ships only the DLL, so assets (icons etc.) must be embedded as resources.
-- Versions are `YYYY.MM.DD.HHMM.Channel` (date and time both UTC; Channel `Dev` until initial development is done,
-  then `Beta` or `Rel`). For every release run `tools\set_version.ps1 -Channel Dev` and commit
+- Versions are `YYYY.MM.DD.HHMM.Channel` (date and time both UTC). **Channels (owner,
+  2026-12-07):** releases for players are `Rel` (full GitHub releases, offered by Nexus to
+  everyone; the first one is presented as a beta); test builds are `Dev` pre-releases (Nexus
+  offers them only to players who allow pre-release updates for the addon). `Beta` isn't used
+  for now. For every release run `tools\set_version.ps1 -Channel Rel` (or `-Channel Dev` for a
+  test build) and commit
   `src/Version.h` and `CHANGELOG.md` (it moves the `[Unreleased]` notes under the new version,
   with the channel in the heading, which "What's new" shows after the update: Rel builds show
   Rel releases only, Beta builds Beta and Rel, Dev builds all). The GitHub release tag is the numbers only (`2026.11.21.1412`; Nexus ignores
