@@ -36,7 +36,7 @@ the right, and send it in (see [Sending it in](#sending-it-in)).
    `en`, `de`, `fr`, `es`, `cn`, `kr`, `tw`, `pt-br`, `cz`, `it`, `pl`, `ru`. If you use the
    same code as Nexus, "Follow Nexus" picks your language when Nexus is set to it.
 3. Set `"AddonVersion"` to the addon version you translated (it's at the top of the addon's
-   options page in Nexus, e.g. `2026.11.21.1412.Dev`). It tells people how current the file is.
+   options page in Nexus, e.g. `2026.11.21.1412`). It tells people how current the file is.
 4. Under `"Texts"`, fill in the right-hand side of each line. Don't change the left-hand side:
    it's the English text the addon looks up. A text you leave empty (`""`) is shown in English.
 5. Leave `"Format": 1` as it is (see [Files from other versions](#files-from-other-versions)).

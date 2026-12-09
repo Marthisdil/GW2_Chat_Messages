@@ -83,7 +83,7 @@ a build you're happy to share. `Remove-Item Env:VT_API_KEY` afterwards.
    - builds Release, checks the `GetAddonDef` export and runs the unit tests;
    - takes the version's section from `CHANGELOG.md` (it stops if there's none);
    - uploads the DLL to VirusTotal and waits for the result (usually 1 to 5 minutes; at most 20);
-   - publishes the GitHub release: title = the version text (`2026.11.21.1412.Dev`), the DLL
+   - publishes the GitHub release: title = the version text (`2026.11.21.1412`), the DLL
      attached, a pre-release for Dev and Beta, a normal release for Rel. Its text is the
      changelog section, then the scan table (file, SHA-256, "0 of 70 engines flagged it" linked
      to the report, and any engine that flagged it), then the build stamp.

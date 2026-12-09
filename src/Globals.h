@@ -17,7 +17,7 @@ constexpr const char* kDataFolder = "GW2_Chat_Messages";
 
 // Addon version, from src/Version.h (tools/set_version.ps1 writes it: run it for every release).
 // GetAddonDef uses the numbers (Nexus compares them with the GitHub release tag); the log, the
-// main window and error reports show the text, e.g. "2026.11.21.1430.Dev".
+// main window and error reports show the text, numbers only, e.g. "2026.11.21.1430".
 constexpr uint16_t    kVersionMajor    = CHATMSG_VER_YEAR;
 constexpr uint16_t    kVersionMinor    = CHATMSG_VER_MONTH;
 constexpr uint16_t    kVersionBuild    = CHATMSG_VER_DAY;

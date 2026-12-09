@@ -19,7 +19,7 @@ tools are pointed at it.
 
 ## When to run what
 
-The version is a date (`YYYY.MM.DD.HHMM.Channel`), so "major" and "minor" are defined here:
+The version is a date (`YYYY.MM.DD.HHMM`; the channel, Dev, Beta or Rel, is kept apart), so "major" and "minor" are defined here:
 
 | Kind | What it is | What happens |
 |---|---|---|

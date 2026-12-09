@@ -15,7 +15,7 @@ and in whisper recipients.
 | `{random max}` | A random number from 0 to max, like `{random 6}`. |
 | `{random min max}` | A random number from min to max, both included, like `{random 1 20}`. |
 | `{map}` | The name of the map you're on, like `Lion's Arch`. |
-| `{nexus}` | This addon's name and version, like `Chat Messages 2026.12.09.0548.Rel`. |
+| `{nexus}` | This addon's name and version, like `Chat Messages 2026.12.09.1951`. |
 
 <!-- screenshot: placeholders-tooltip.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Placeholders (?) tooltip in the editor.*

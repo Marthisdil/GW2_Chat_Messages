@@ -139,7 +139,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
 
 - `src/entry.cpp`: `GetAddonDef`, `AddonLoad`/`AddonUnload`, render/options/keybind callbacks.
   The addon `Signature` is `0x523CBA0E`. Never change it.
-- `src/Version.h`: the version (`YYYY.MM.DD.HHMM.Dev|Beta|Rel`, date and time both UTC), written by
+- `src/Version.h`: the version (`YYYY.MM.DD.HHMM`, numbers only, date and time both UTC) and,
+  apart from it, the channel (`Dev|Beta|Rel`), written by
   `tools\set_version.ps1`; never edit it by hand. The `.rc` uses it for the DLL's version info.
 - `src/BuildStamp.*`: the build stamp (git short SHA, `+changes` for uncommitted edits, UTC build
   time), from `BuildStampGen.h`, which `tools\build_stamp.ps1` writes into `build\obj\<config>\gen\`
@@ -429,7 +430,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
 - `Paths_GetAddonDirectory(...)` returns the addon folder path, but Nexus does not create it.
 - Nexus has no "open my options" API and no shared GW2 API key (as of API v6).
 - The GitHub updater ships only the DLL, so assets (icons etc.) must be embedded as resources.
-- Versions are `YYYY.MM.DD.HHMM.Channel` (date and time both UTC). **Channels (owner,
+- Versions are `YYYY.MM.DD.HHMM`, **numbers only** (owner, 2026-12-09: never a `.Rel`, `.Dev` or
+  `.Beta` suffix in the version text, the DLL's Properties, the release title or `{nexus}`; date
+  and time both UTC). The channel is kept apart. **Channels (owner,
   2026-12-07):** releases for players are `Rel` (full GitHub releases, offered by Nexus to
   everyone; the first one is presented as a beta); test builds are `Dev` pre-releases (Nexus
   offers them only to players who allow pre-release updates for the addon). `Beta` isn't used
@@ -437,7 +440,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   test build) and commit
   `src/Version.h` and `CHANGELOG.md` (it moves the `[Unreleased]` notes under the new version,
   with the channel in the heading, which "What's new" shows after the update: Rel builds show
-  Rel releases only, Beta builds Beta and Rel, Dev builds all). The GitHub release tag is the numbers only (`2026.11.21.1412`; Nexus ignores
+  Rel releases only, Beta builds Beta and Rel, Dev builds all). The GitHub release tag is the version (`2026.11.21.1412`; Nexus ignores
   suffixed tags); Dev and Beta releases are GitHub pre-releases. Release by pushing that tag on
   the merged commit (only on the owner's OK: it publishes): the Release workflow builds, scans
   and publishes it (`docs/virustotal.md`). Never create a release by hand.

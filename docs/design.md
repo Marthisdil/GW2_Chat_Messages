@@ -205,7 +205,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
   - Built (`src/Placeholders.*`, unit tested in `tests/PlaceholderTests.cpp`): `{time}` (21:05),
     `{hour}`, `{min}`, `{today}` ("Friday, 20.11.2026", weekday in the Windows language),
     `{random}` (0-100), `{random max}` (0-max), `{random min max}` (inclusive, swapped if
-    reversed), and `{nexus}` (bhm's `{blish}`: "Chat Messages 2026.11.21.1412.Dev").
+    reversed), and `{nexus}` (bhm's `{blish}`: "Chat Messages 2026.11.21.1412").
   - Also built: `{map}` (the current map's name).
   - **Removed (owner, 2026-11-23): `{txt file}` and `{json path url}`.** A shared or imported macro
     could use them to type out a file from the addon folder or to make the PC fetch an address
@@ -1874,10 +1874,14 @@ The options page also links the repository (`kRepositoryUrl`).
 
 *(Decided 2026-11-21.)*
 
-- Format: **`YYYY.MM.DD.HHMM.Channel`**, the date and time the version was set, **both in UTC** (24-hour; the date is the UTC date too,
-  so late-evening US releases carry the next day's date),
-  then `Dev`, `Beta` or `Rel` (normal release). Example: `2026.11.21.1412.Dev`. Every release is
-  `Dev` until initial development is finished.
+- Format: **`YYYY.MM.DD.HHMM`**, numbers only, the date and time the version was set, **both in UTC** (24-hour; the date is the UTC date too,
+  so late-evening US releases carry the next day's date). Example: `2026.11.21.1412`.
+- **Numbers only (owner, 2026-12-09):** until 2026.12.09.0548 the text form ended in the channel
+  (`2026.12.09.0548.Rel`). From the next release on, the channel (`Dev`, `Beta` or `Rel`) is kept
+  apart in `src/Version.h` (`CHATMSG_VER_CHANNEL`): it decides what "What's new" shows, ends the
+  changelog heading (`(Rel)`) and makes Dev and Beta releases GitHub pre-releases, but it's never
+  in the version text. Older texts with a suffix (in `saved_by`, language files, `notes_seen`)
+  are still read: `ReleaseNotes::ParseVersion` takes any suffix.
 - `tools\set_version.ps1 [-Channel Dev|Beta|Rel]` sets it to now and writes `src/Version.h`
   (plain `#define`s), used by `Globals.h` and by the `.rc` file. Run it once per release and
   commit the header.
@@ -1890,7 +1894,7 @@ The options page also links the repository (`kRepositoryUrl`).
   `tools\build_stamp.ps1` (a pre-build step; the header lives under `build\`, never committed):
   git's short SHA, `+changes` if tracked files had uncommitted edits (untracked files don't
   count), and the UTC build time, e.g. `db84a1e+changes, 2026-11-21 19:20 UTC`. Shown in the Nexus
-  log (`Loaded 2026.11.21.1412.Dev (build ...).`), under the version on the options page, in the
+  log (`Loaded 2026.11.21.1412 (build ...).`), under the version on the options page, in the
   error report's first line, and as **Comments** in the DLL's Properties > Details. `{nexus}`
   stays the version only (it goes into chat). Without git the commit is `unknown`.
 - **GitHub release tags** are the numbers only (`2026.11.21.1412`): Nexus' updater ignores tags
