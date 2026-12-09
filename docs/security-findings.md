@@ -873,6 +873,7 @@ on every push.
 | 2026-12-08 00:50 | D (`Ui`, `entry`, the other `src/` modules, `tests/` without `tests/samples/`, `tools/`, `.github/workflows/`; areas A-C's modules left out; 89 changed files, 15,583 lines, 266 commits) | changes-only (`0a13ef7`..`3acef0c`) | `3acef0c` | low | 2 agents (1 researcher, the report's credential check), about 0.09M subagent tokens for the researcher (session cost not shown in this app); 5-hour window 11% → 15%; weekly 90% → 91%; 5 min with setup (00:50-00:55), the scan itself 2 min. The tool notes the change is bigger than a low-effort review reads closely (one researcher for about 15,600 lines, mostly `Ui.cpp`) | none (the researcher proposed no candidates) |
 | 2026-12-08 22:02 | A (`Exchange`, `LinkSync`, `Storage`, `MacroTree`, `Localization`, `Languages`, `Backups`, `PathText`, `LiteDb`, `ChatShorts`, `GameBinds`, `KeyFiles`, `PieTheme`, `PieUi`; 22 changed files, 3,312 lines, 287 commits; `Backups`, `LinkSync`, `PathText` unchanged) | changes-only (`be4c6e8`..`aa0e5ba`) | `aa0e5ba` | high | Scan: 15 agents (5 researchers, the panel, the report's credential check), about 1.18M subagent tokens (session cost not shown in this app); 5-hour window 7% → 54%; weekly 1% → 8%; 13 min with setup (22:02-22:15), the scan itself 11 min. Patch drafts (3 agents, about 0.34M subagent tokens) then took the 5-hour window to 74% and weekly to 10%, and their panel review (6 agents, about 0.55M) to 97% and 13%. After the 5-hour reset, F1's (SEC-041's) revision round (3 agents, about 0.45M) took the new window 5% → 34% and weekly 14% → 18%; all three patches passed | SEC-041, SEC-042, SEC-043 (4 candidates, 3 confirmed 2 of 2, 1 left out by the panel) |
 | 2026-12-09 05:38 | A (PR #178's fixes: `ChatShorts`, `LiteDb` and their tests; 5 changed files, 280 lines, 16 commits; `src/ChatLine.cpp` left to area B) | changes-only (`aa0e5ba`..`861032a`) | `861032a` | medium | 4 agents (2 researchers, 1 context reader, the report's credential check), about 0.10M subagent tokens (session cost not shown in this app); 5-hour window 73% → 78%; weekly 23% → 24%; 3 min with setup (05:37-05:40), the scan itself about 1 min | none (the researchers proposed no candidates) |
+| 2026-12-09 05:38 | B (`ChatLine`: PR #178's SEC-040 fix, scoped to `src/ChatLine.cpp` and `tests/ChatLineTests.cpp`; 2 changed files, 89 lines, 22 commits; area A's files in the same commits left to area A's scan) | changes-only (`e005818`..`861032a`) | `861032a` | medium | 4 agents (2 researchers, 1 context reader, the report's credential check), about 0.06M subagent tokens for the scan (session cost not shown in this app); 5-hour window 73% → 78%, weekly 23% → 24% (shared with area A's rescan above, run at the same time, so the two rows show the same change); 3 min with setup (05:37-05:40), the scan itself 1 min | none (the researchers proposed no candidates) |
 
 The first release needs a whole-repository scan of every area, so the 2026-11-22 scan doesn't
 cover it: it ran before `{txt}`/`{json}` were removed and before PR #45.
@@ -897,8 +898,9 @@ the quick audit (clean). That PR changed files of area A (`ChatShorts`, `LiteDb`
 (`ChatLine`) after their scans, so by the rule above those two areas aren't covered for the
 release until a changes-only scan of PR #178's changes (A from `aa0e5ba`, B from `e005818`).
 
-Area A's scan of them (2026-12-09, `aa0e5ba`..`861032a`) found nothing, so area A is covered
-for the release at `861032a`.
+Area A's scan of them (2026-12-09, `aa0e5ba`..`861032a`) and area B's (2026-12-09,
+`e005818`..`861032a`) found nothing, so both are covered for the release at `861032a`, and
+every area (A-D) is covered.
 
 ## Tuning decisions (checks turned off)
 
