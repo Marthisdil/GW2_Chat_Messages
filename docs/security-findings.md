@@ -56,11 +56,11 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2` |
 | [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810` |
 | [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158 |
-| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Fixing | - |
-| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixing | - |
-| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixing | - |
-| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixing | - |
-| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixing | - |
+| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Fixed | PR #178, commit `7df5c0c`, build `90a959c` |
+| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
+| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixed | PR #178, commit `dbb9a83`, build `90a959c` |
+| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
+| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -725,7 +725,7 @@ made.
   commit (find where the rest starts once, not again from every possible cut), with a test.
   Kept: no per-line length cap for now. The fixes go on their own branch, one commit per
   finding, before the release.
-- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `7df5c0c` (the patch, and the
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `7df5c0c` (the patch, and the
   second slow spot: `restStart` and `startsCommand` carried forward, the `{` search too, so a 4
   MB line of `{`, spaces or U+200B takes about 10 ms, what any 4 MB line costs; the split is the
   same as before on 200,000 random lines). Tests in `tests/ChatLineTests.cpp`.
@@ -761,7 +761,7 @@ made.
 - **Decision (2026-12-09):** fix it with `F1.patch`, plus a `CHANGELOG.md` line for the new
   warning; run `tools\run_tests.ps1` after applying it. `F1.patch` also fixes SEC-043. The fixes
   go on their own branch, one commit per finding, before the release.
-- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `27e8f5f` (`F1.patch` as
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `27e8f5f` (`F1.patch` as
   written, plus the CHANGELOG line).
 
 ### SEC-042
@@ -791,7 +791,7 @@ made.
   change different files).
 - **Decision (2026-12-09):** fix it with `F2.patch`; run `tools\run_tests.ps1` after applying
   it. The fixes go on their own branch, one commit per finding, before the release.
-- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `dbb9a83` (`F2.patch` as
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `dbb9a83` (`F2.patch` as
   written).
 
 ### SEC-043
@@ -818,7 +818,7 @@ made.
   SEC-040, SEC-041 and this one together, but it changes which files import whole.
 - **Decision (2026-12-09):** fixed by SEC-041's `F1.patch` (each line read once, the 16 MB
   budget); `F3.patch` is not used. No per-line length cap for now.
-- **Status:** Fixing: fixed with SEC-041 (commit `27e8f5f`).
+- **Status:** Fixed with SEC-041: PR #178 (first build `90a959c`), commit `27e8f5f`.
 
 ### SEC-044
 
@@ -846,7 +846,7 @@ made.
   visible changes.
 - **Decision (2026-12-09):** fix it with the others, on the same fix branch (its own commit), as
   proposed: the same names as now, with a test.
-- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `038942f`: a set of the top
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `038942f`: a set of the top
   level's names and, per title, the next number that may be free (and the error for a title with
   all 1,000 numbers taken, found once). The names and warnings are the same as before on 3,000
   random imports (titles that clash, differ in case, are too long, empty or another's numbered
@@ -890,6 +890,11 @@ release, each since its whole scan: A `be4c6e8`..`aa0e5ba`, B `cd2868b`..`e00581
 `cac1442`..`a5730ea`, D `0a13ef7`..`3acef0c`. Their open findings (SEC-040 from B; SEC-041,
 SEC-042 and SEC-043 from A; SEC-044, found by hand while checking them) must be fixed or
 accepted before the release.
+
+All five were fixed in PR #178 (2026-12-09, first build `90a959c`), with a high code review and
+the quick audit (clean). That PR changed files of area A (`ChatShorts`, `LiteDb`) and area B
+(`ChatLine`) after their scans, so by the rule above those two areas aren't covered for the
+release until a changes-only scan of PR #178's changes (A from `aa0e5ba`, B from `e005818`).
 
 ## Tuning decisions (checks turned off)
 
