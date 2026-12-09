@@ -56,10 +56,10 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2` |
 | [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810` |
 | [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158 |
-| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Open | - |
-| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Open | - |
-| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Open | - |
-| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Open | - |
+| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Fixing | - |
+| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixing | - |
+| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixing | - |
+| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixing | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -712,8 +712,19 @@ made.
   old code needs 2.5 s for the same checks. The patch is kept outside the repository with the
   scan's report. Also possible: cap a line's message on load and import (for example a few
   times `kMaxChatLength`), which would bound every per-frame text check.
-- **Decision:** none yet (the owner decides).
-- **Status:** Open.
+- **Checked (2026-12-08):** the patch applies to `8decb73`, and its split is the same as the old
+  code's for every input (a `{` was only ever kept whole when its `}` was within
+  `kMaxKeptWhole` bytes). Timed with clang -O2: 400,000 `{` took 1,183 ms a call before and 3 ms
+  with the patch. The same function has a second slow spot that neither the scan nor the patch
+  covers: in the split loop, `restStart(i)` (and `startsCommand`) scan the whole run of spaces
+  after each of the first ~199 characters. A line with a huge run of spaces or invisible spaces
+  (U+200B) still took about 55 ms a call for 1 MB of spaces and about 220 ms for 300,000 U+200B,
+  with or without the patch: up to about 1 s a frame at the 4 MB a line can hold.
+- **Decision (2026-12-08):** fix it with the patch, and fix the second slow spot in the same
+  commit (find where the rest starts once, not again from every possible cut), with a test.
+  Kept: no per-line length cap for now. The fixes go on their own branch, one commit per
+  finding, before the release.
+- **Status:** Fixing.
 
 ### SEC-041
 
@@ -739,8 +750,14 @@ made.
   (`TestCraftedFile`). Reviewed by reading: the project's tests couldn't build in the panel's
   scratch checkout, so run `tools\run_tests.ps1` after applying it. The patch is kept outside
   the repository with the scan's report (`CLAUDE-SECURITY-20261208-220346/patches/`).
-- **Decision:** none yet (the owner decides).
-- **Status:** Open.
+- **Checked (2026-12-08):** `F1.patch` applies to `8decb73`. The new `FixPlaceholders` finds
+  the same innermost `{` as the old one (the last `{` before the first `}`) and looks at each
+  character a bounded number of times. The patch adds no `CHANGELOG.md` line for its new
+  warning.
+- **Decision (2026-12-08):** fix it with `F1.patch`, plus a `CHANGELOG.md` line for the new
+  warning; run `tools\run_tests.ps1` after applying it. `F1.patch` also fixes SEC-043. The fixes
+  go on their own branch, one commit per finding, before the release.
+- **Status:** Fixing.
 
 ### SEC-042
 
@@ -765,8 +782,11 @@ made.
   `tests/LiteDbTests.cpp` (255 slots pointing at one 6-block document). Reviewed by reading
   (tests couldn't build in the panel's checkout). The patch is kept outside the repository with
   the scan's report (`CLAUDE-SECURITY-20261208-220346/patches/`).
-- **Decision:** none yet (the owner decides).
-- **Status:** Open.
+- **Checked (2026-12-08):** `F2.patch` applies to `8decb73`, alone and with `F1.patch` (they
+  change different files).
+- **Decision (2026-12-08):** fix it with `F2.patch`; run `tools\run_tests.ps1` after applying
+  it. The fixes go on their own branch, one commit per finding, before the release.
+- **Status:** Fixing.
 
 ### SEC-043
 
@@ -790,8 +810,9 @@ made.
   either budget. Also possible, and SEC-040's open question: cap one line's message on load and
   import (a few times `kMaxChatLength`), in `MacroTree::FromJson` and here. That would bound
   SEC-040, SEC-041 and this one together, but it changes which files import whole.
-- **Decision:** none yet (the owner decides).
-- **Status:** Open.
+- **Decision (2026-12-08):** fixed by SEC-041's `F1.patch` (each line read once, the 16 MB
+  budget); `F3.patch` is not used. No per-line length cap for now.
+- **Status:** Fixing (with SEC-041).
 
 ## Scan log
 
