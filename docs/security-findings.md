@@ -60,7 +60,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixing | - |
 | [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixing | - |
 | [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixing | - |
-| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Open | - |
+| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixing | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -839,8 +839,9 @@ made.
   The names given stay the same ("Title (2)", "(3)", ..., left out after "(1000)"). A test
   in `tests/ChatShortsTests.cpp` with 4,999 same-titled macros. Behind no option: nothing
   visible changes.
-- **Decision:** none yet (the owner decides).
-- **Status:** Open.
+- **Decision (2026-12-09):** fix it with the others, on the same fix branch (its own commit), as
+  proposed: the same names as now, with a test.
+- **Status:** Fixing.
 
 ## Scan log
 
