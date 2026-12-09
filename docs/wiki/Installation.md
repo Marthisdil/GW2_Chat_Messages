@@ -8,14 +8,16 @@
 ## Install
 
 1. Install Nexus and start the game once, so it creates `<GW2>\addons\`.
-2. Copy `GW2_Chat_Messages.dll` into `<GW2>\addons\`.
+2. Download `GW2_Chat_Messages.dll` from the
+   [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it into
+   `<GW2>\addons\`.
 3. Start the game. Nexus loads the addon, and a chat bubble icon appears in the Nexus bar
    (Quick Access).
 
 ![The chat bubble icon in the Nexus bar](../images/nexus-quick-access.png)
 
-There is no public release yet. Until there is, build the DLL from source as described in the
-README.
+Nexus checks for updates from then on and offers each new release. Test builds are published
+as GitHub pre-releases, which Nexus only offers if you opt in to them.
 
 Every release is scanned on [VirusTotal](https://www.virustotal.com) before it's published: the
 release's text on GitHub shows the DLL's SHA-256 and links to the scan report. To check that

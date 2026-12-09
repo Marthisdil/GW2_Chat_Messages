@@ -2,9 +2,9 @@
 
 Chat macros for Guild Wars 2, as a [Nexus](https://raidcore.gg/Nexus) addon.
 
-> **Status:** early development. All the features below are built, but **none of them has been
-> tested in game yet**, and there is no release to download.
-> See [docs/design.md](docs/design.md) for the plan.
+> **Status:** first public release. It's been tested in game, but think of it as a beta: please
+> [report](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Reporting-a-Problem) anything
+> odd. Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
 
 ## What it does
 
@@ -70,8 +70,9 @@ chat for you, from a hotkey, a menu or a button.
 
 ## Quick start
 
-1. Install [Nexus](https://raidcore.gg/Nexus), then copy `GW2_Chat_Messages.dll` into
-   `<GW2>\addons\`.
+1. Install [Nexus](https://raidcore.gg/Nexus), download `GW2_Chat_Messages.dll` from the
+   [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it into `<GW2>\addons\`. Nexus keeps it up
+   to date from then on.
 2. In Nexus > Options > Game Keybinds, make sure your **Chat** key is set (and **Squad
    Broadcast** if you're a commander). The addon uses them to open chat.
 3. Left-click the chat bubble icon in the Nexus bar to open the macro library. The **Examples**
@@ -121,8 +122,8 @@ For editors that use clangd, each build also writes `build\compile_commands.json
 ## Versioning
 
 Versions look like `2026.11.21.1412.Dev`: the year, month, day and time (24-hour, `HHMM`) the
-version was set, then the kind of build (`Dev` until the first full release, then `Beta` or
-`Rel`). **The date and the time are both UTC**, not local time: `1412` is 14:12 UTC (8:12 in US
+version was set, then the kind of build: `Rel` for releases, `Dev` for test builds (published
+as GitHub pre-releases, which Nexus only offers if you opt in). **The date and the time are both UTC**, not local time: `1412` is 14:12 UTC (8:12 in US
 Central time), and an evening release in the Americas can carry the next day's date. The version
 is set once per release, so test builds made in between keep the same number. It's shown in the
 Nexus log and on the DLL's Properties > Details tab.

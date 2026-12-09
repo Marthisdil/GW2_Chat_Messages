@@ -36,21 +36,22 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
   In-game tests window shows it with a yellow **Re-test** tag, and its old Pass shows as changed.
   Its Done table row goes, and its Progress row says what to re-test. When it passes again, the
   label goes with it back into Done.
-- **Before a Beta (owner, 2026-12-05):** every session has a **Beta** cell in the Progress
-  table: **Before** (it must pass before the first public Beta), **Can wait** (it can be tested
-  while the Beta is out), or **Done**. A session that must pass first also says
-  `(before Beta)` at the end of its heading, which the In-game tests window shows. A new
-  session or check gets its label when it's added, by the rule in
-  [What the first Beta needs](#what-the-first-beta-needs).
+- **Before a release (owner, 2026-12-05; renamed 2026-12-07):** every session has a **First
+  release** cell in the Progress table: **Before** (it must pass before the first public
+  release), **Can wait** (it can be tested after the release), or **Done**. A session that must
+  pass first also says `(before release)` at the end of its heading, which the In-game tests
+  window shows. A new session or check gets its label when it's added, by the rule in
+  [What the first release needs](#what-the-first-release-needs).
 - **The In-game tests window** (local builds) hides a check as soon as it's marked **Pass**: it
   moves to Done here with the next update, from the pasted report. **Show passed checks** brings
   them back, to clear a Pass made by mistake.
 
-## What the first Beta needs
+## What the first release needs
 
-Not everything here has to pass before the first public Beta: a Beta is for players who expect
-some rough edges and report them. What must pass first is what could hurt a player who just
-uses the addon:
+The first public release is a regular release on the **Rel** channel (owner, 2026-12-07), so
+Nexus offers it to everyone, but it's presented to players as a beta: they should expect some
+rough edges and report them. What had to pass first is what could hurt a player who just uses
+the addon:
 
 - **all of priority 1** (game input and sending): E only if you can tag up as a commander, and
   in X only X6, X12, X13 and X14, the frame rate with a big library (the recorder and the test
@@ -58,16 +59,25 @@ uses the addon:
 - **all of priority 2** (your macros' safety, the first run, the editor, the quick menu and the
   search boxes);
 - from priority 3, the sessions that every player meets or that could send the wrong text or
-  damage the library: **Y** (the Settings window), **N** (the error window: Beta players report
+  damage the library: **Y** (the Settings window), **N** (the error window: players report
   problems with it), **I** (placeholders: their text goes out in chat) and **J** (import and
   export: they read other people's files and add to the library).
 
-The rest (**Can wait** in the Progress table) can be tested while the Beta is out: Z, H, U, K, S,
-and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only about
-looks. A failed check that comes up during the Beta is fixed in the next Beta like any other.
+All of that passed with `2ca43dd` except five checks, which the owner moved to **Can wait** on
+2026-12-07 (still to run, not needed for the release): W4 (What's new, needs a test build with a
+changelog section), G3 (action camera), R7 (a linked macro, needs session K), I6 (offline) and
+J9 (crafted files). One check came back after that: **J12** (the Blish HUD import), a re-test
+because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner decided on
+2026-12-09 that it doesn't hold up the release either (Can wait).
 
-Also before the Beta, outside this list: the security audit (`docs/security-audit.md`: the first
-release and a channel change need it) and the release steps in `CLAUDE.md`.
+The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
+U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
+about looks. A failed check that comes up after the release is fixed in the next release like
+any other.
+
+Also before the release, outside this list: the security audit (`docs/security-audit.md`:
+changes-only scans of areas A to D since their 2026-11-24 full scans) and the release steps in
+`CLAUDE.md`.
 
 ## Progress
 
@@ -78,7 +88,7 @@ bottom. If a later change means a done check must be run again, it moves back he
 session. Everything after A2 is new since the PR #15 build that was tested: run it all with the
 current build.
 
-| # | Session | Priority | Needs | State | Beta |
+| # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). | Done |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). | Done |
@@ -89,18 +99,18 @@ current build.
 | 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
-| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1 to W3 and W5 passed (`2ca43dd`, in Done). W4 not run yet (needs a test build with a changelog section). | Before |
+| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1 to W3 and W5 passed (`2ca43dd`, in Done). W4 not run yet (needs a test build with a changelog section). | Can wait |
 | 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | Done: V9 passed (`757aa8a`), V1 to V8 passed (`2ca43dd`). | Done |
-| 12 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Before |
+| 12 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
 | 13 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
 | 14 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 15 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Before |
+| 15 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
 | 16 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 17 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
 | 18 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 19 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Before |
-| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Before |
+| 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
+| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Can wait |
 | 22 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 23 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 24 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
@@ -190,7 +200,7 @@ Every X check passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-c
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
-first Beta version, re-check X1 on a local build. Turn **Advanced options** on (options page,
+first release (a Rel version), re-check X1 on a local build. Turn **Advanced options** on (options page,
 General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
@@ -204,7 +214,7 @@ normal and no key feels stuck.
 
 Losing or damaging macros, and the screens every player meets: the first run, the editor, the quick menu and the search boxes (whose typing must never reach the game).
 
-### W. First-run welcome, tour and What's new (before Beta)
+### W. First-run welcome, tour and What's new
 
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run W1 to W4 with **Advanced options** off (the default on a new install), then W5.
@@ -237,7 +247,7 @@ Every V check passed (V9 with `757aa8a`, the rest with `2ca43dd`): their text is
 The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V9 with
 **Advanced options** off, then V5 with it on.
 
-### G. Quick menu (before Beta)
+### G. Quick menu
 
 **G3. Action camera (question).** Turn on action camera (mouse hidden), press the quick menu key.
 Where does it appear, and can you use it? We may need a "centre of the screen" option.
@@ -256,7 +266,7 @@ Run each check with **Advanced options** off, then once more with it on (T3's Ra
 file points only apply with it on). Close the game before each edit of `macros.json`, keep a copy
 of the file first, and put it back after the check. Edit with Notepad and keep the JSON valid.
 
-### R. Backups and restore (before Beta)
+### R. Backups and restore
 
 Open the addon's page in **Nexus > Options**. Keep a UTC clock at hand (search "UTC time" on the
 web) to compare the times.
@@ -395,7 +405,7 @@ shows WvW ticked; tick PvE too and rename: the tag says `[PvE, WvW, 1 map]`. Giv
 it as a copy (**Keep both**): the copy has the same tag. Restart the game: the folder filters are
 still there. Move `Say` back out of `Roam` and delete the test folders.
 
-### I. Placeholders (before Beta)
+### I. Placeholders
 
 Use `Fill` from A3 and change its line for each check.
 
@@ -403,7 +413,7 @@ Use `Fill` from A3 and change its line for each check.
 (Nexus may complain about updates; that's fine) and enter a map. `{map}` fails, the error window says the API
 "couldn't be reached", and nothing is sent. The game doesn't stutter while it tries. Reconnect.
 
-### J. Import and export (before Beta)
+### J. Import and export
 
 **J9. Crafted files.** Five files made to slow the game down; none should. Run these in
 PowerShell in the addon folder:
