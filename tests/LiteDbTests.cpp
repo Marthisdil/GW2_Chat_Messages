@@ -287,6 +287,34 @@ namespace
             CHECK(lr.Collections["things"].size() == 30);
         }
 
+        // Many documents sharing one block chain: an extra data page whose 255 slots all point at
+        // one copy of a long document's first block, which links on to that document's chain. The
+        // blocks read never add up to more than the file, so the copies past that are left out as
+        // damaged instead of each rebuilding the whole document.
+        {
+            Builder b3;
+            const std::string body(20000, 'q');
+            b3.Build({{"c", {json{{"m", body}}}}}); // its first block is page 2, slot 0
+            auto get16 = [&](size_t at)
+            { return static_cast<size_t>(static_cast<unsigned char>(b3.File[at]) | (static_cast<unsigned char>(b3.File[at + 1]) << 8)); };
+            const size_t len = get16(2 * P + P - 4);
+            const std::string firstBlock = b3.File.substr(2 * P + get16(2 * P + P - 2), len);
+            const size_t extra = b3.NewPage(4, 1); // in the same collection (page 1)
+            const size_t base = extra * P;
+            b3.File.replace(base + 32, firstBlock.size(), firstBlock);
+            for (size_t s = 0; s < 255; s++)
+            {
+                Put16(b3.File, base + P - (s + 1) * 4, static_cast<uint16_t>(len));
+                Put16(b3.File, base + P - (s + 1) * 4 + 2, 32);
+            }
+            b3.File[base + 30] = static_cast<char>(254);
+            LiteDb::Result lr = LiteDb::Read(b3.File);
+            CHECK(lr.Ok());
+            CHECK(!lr.Collections["c"].empty() && lr.Collections["c"][0]["m"] == body); // the real one is read
+            CHECK(lr.Collections["c"].size() * body.size() <= b3.File.size());          // never more than the file holds
+            CHECK(!lr.Warnings.empty());                                                 // the copies are left out
+        }
+
         // Random damage anywhere in the file: never a crash.
         std::mt19937 rng(11); // NOLINT(bugprone-random-generator-seed): a fixed seed, so a failure can be repeated
         for (int i = 0; i < 2000; i++)
