@@ -78,6 +78,13 @@ static void TestBytes()
 
     // At most aMax listed (the editor stops early on a long line).
     CHECK(CodePage::Missing(u8"★☀♥♦", 1252, 2).size() == 2);
+    // Repeated characters are listed once, the same on this PC's code page (kThisPc).
+    {
+        std::string emoji;
+        for (int i = 0; i < 150; i++) emoji += u8"\U0001F600";
+        CHECK(CodePage::Missing(emoji + u8"★" + emoji, 1252) == std::vector<uint32_t>({0x1F600, 0x2605}));
+        CHECK(CodePage::Missing(emoji, CodePage::kThisPc).size() <= 1);
+    }
 
     // Cached per character for the editor; the same answers.
     CHECK(CodePage::CanType('A', 1252) && CodePage::CanType(0xE9, 1252) && !CodePage::CanType(0x2605, 1252));

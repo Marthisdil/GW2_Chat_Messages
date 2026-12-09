@@ -147,7 +147,10 @@ namespace CodePage
             uint32_t cp = 0;
             const size_t len = ChatLine::CodePointAt(aUtf8, i, cp);
             i += len > 0 ? len : 1;
-            if (!CanType(cp, aCodePage) && std::find(out.begin(), out.end(), cp) == out.end()) out.push_back(cp);
+            // Checked before CanType: characters above U+FFFF aren't remembered, and the editor
+            // asks every frame, so a line of one emoji repeated costs one lookup, not hundreds.
+            if (cp < 0x80 || std::find(out.begin(), out.end(), cp) != out.end()) continue;
+            if (!CanType(cp, aCodePage)) out.push_back(cp);
         }
         return out;
     }
