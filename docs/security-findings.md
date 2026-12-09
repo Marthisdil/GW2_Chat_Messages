@@ -61,7 +61,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixed | PR #178, commit `dbb9a83`, build `90a959c` |
 | [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
 | [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c` |
-| [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixing | PR (this branch, `feature/codepage-typing`) |
+| [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -885,7 +885,11 @@ made.
   Pasting (what Blish HUD does) would send such characters, but the sender never uses the
   clipboard: a separate idea in `docs/todo.md`.
 - **Decision (2026-12-09):** the owner approved the fix as proposed; pasting is for later.
-- **Status:** Fixing on `feature/codepage-typing`.
+- **Status:** Fixed: PR #185 (first build `1a03e90`), commits `139cf25` (the fix) and `092f3e3`
+  (code review: a repeated character listed once without re-checking it). In-game checks B2
+  (accents, – , “ ” and € arrive as written) and B6 (★ ♥ č refused and named, Advanced
+  options off and on) passed on 2026-12-09. Not yet released. Not checked: other code pages
+  and keyboard layouts (`docs/design.md`, "Typed as code page bytes").
 
 ## Scan log
 
