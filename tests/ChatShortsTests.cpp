@@ -3,8 +3,11 @@
 
 #include "TestCheck.h"
 
+#include <algorithm>
+#include <chrono>
 #include <filesystem>
 #include <fstream>
+#include <set>
 #include <string>
 
 #include <nlohmann/json.hpp>
@@ -202,6 +205,94 @@ namespace
         CHECK(ChatShorts::Build({}, t3, w3) == 0);
     }
 
+    // A crafted file can't freeze the import: '{' after '{' is read in linear time, and a line
+    // shared by many macros is read once, with at most kMaxLineTextBytes of line text in all.
+    void TestCraftedFile()
+    {
+        std::vector<std::string> missing;
+        const size_t n = 1000000;
+        const std::string braces(n, '{');
+        CHECK(ChatShorts::FixPlaceholders(braces + "blish}", missing) == std::string(n - 1, '{') + "{nexus}");
+        CHECK(ChatShorts::FixPlaceholders(braces + "}", missing) == braces + "}");
+        CHECK(ChatShorts::FixPlaceholders(braces, missing) == braces);
+        CHECK(missing.empty());
+        CHECK(ChatShorts::FixPlaceholders("{a{b}c} {{{wp} x{blish}{blish}y", missing) == "{a{b}c} {{{wp} x{nexus}{nexus}y");
+        CHECK(missing == std::vector<std::string>({"wp"}));
+
+        // One long line, taken 10 times by each of three macros: the second would take the text
+        // past kMaxLineTextBytes, so it and the third are left out.
+        const size_t big = ChatShorts::kMaxLineTextBytes / 16;
+        std::map<std::string, std::vector<json>> shared;
+        shared["chat_lines"].push_back({{"_id", Oid(Id(1))}, {"channel", "Say"}, {"message", std::string(big, 'a')}});
+        json tenRefs = json::array();
+        for (int i = 0; i < 10; i++) tenRefs.push_back(Ref(Id(1)));
+        for (int i = 0; i < 3; i++)
+            shared["chat_macros"].push_back({{"_id", Oid(Id(100 + i))}, {"title", "Shared " + std::to_string(i)}, {"lines", tenRefs}});
+        Tree t5;
+        std::vector<std::string> w5;
+        CHECK(ChatShorts::Build(shared, t5, w5) == 1);
+        CHECK(t5.Root().Children.size() == 1);
+        if (!t5.Root().Children.empty())
+        {
+            const Node& kept = *t5.Root().Children[0];
+            CHECK(kept.Name == "Shared 0" && kept.Lines.size() == 10 && kept.Lines[9].Message.size() == big);
+        }
+        CHECK(w5.size() == 1 && w5[0].find("16 MB") != std::string::npos);
+
+        // Exactly kMaxLineTextBytes still fits; one more line doesn't.
+        std::map<std::string, std::vector<json>> exact = shared;
+        json sixteen = json::array();
+        for (int i = 0; i < 16; i++) sixteen.push_back(Ref(Id(1)));
+        exact["chat_macros"] = {json{{"_id", Oid(Id(100))}, {"title", "Full"}, {"lines", sixteen}},
+                                json{{"_id", Oid(Id(101))}, {"title", "Over"}, {"lines", json::array({Ref(Id(1))})}}};
+        Tree t6;
+        std::vector<std::string> w6;
+        CHECK(ChatShorts::Build(exact, t6, w6) == 1);
+        CHECK(t6.Root().Children.size() == 1 && t6.Root().Children[0]->Lines.size() == 16);
+        CHECK(w6.size() == 1);
+
+        // A shared line's warnings go to each macro that takes it, once a macro.
+        std::map<std::string, std::vector<json>> two;
+        two["chat_lines"].push_back({{"_id", Oid(Id(1))}, {"channel", "Whisper"}, {"whisper_to", std::string(40, 'n')}, {"message", "at {wp}"}});
+        two["chat_macros"].push_back({{"_id", Oid(Id(10))}, {"title", "One"}, {"lines", json::array({Ref(Id(1))})}});
+        two["chat_macros"].push_back({{"_id", Oid(Id(11))}, {"title", "Two"}, {"lines", json::array({Ref(Id(1)), Ref(Id(1))})}});
+        Tree t7;
+        std::vector<std::string> w7;
+        CHECK(ChatShorts::Build(two, t7, w7) == 2);
+        auto count7 = [&](const char* aPart) {
+            return std::count_if(w7.begin(), w7.end(), [&](const std::string& w) { return w.find(aPart) != std::string::npos; });
+        };
+        CHECK(count7("{wp}") == 2);
+        CHECK(count7("was shortened") == 2);
+        for (const auto& c : t7.Root().Children)
+            for (const Line& l : c->Lines)
+                CHECK(l.Message == "at {wp}" && l.WhisperTo.size() == ChatLine::kMaxRecipientLength);
+
+        // SEC-044: thousands of macros with one title. The names are as before ("X", "X (2)" to
+        // "X (1000)", the rest left out), but a taken number isn't tried again for each macro
+        // (that took about a minute here). A title that's another's numbered name, and a name
+        // already in the tree, are still seen as taken.
+        json same;
+        same["chat_lines"].push_back({{"_id", Oid(Id(1))}, {"channel", "Say"}, {"message", "x"}});
+        same["chat_macros"].push_back({{"_id", Oid(Id(100))}, {"title", "x (3)"}, {"lines", json::array({Ref(Id(1))})}});
+        same["chat_macros"].push_back({{"_id", Oid(Id(101))}, {"title", "Old"}, {"lines", json::array({Ref(Id(1))})}});
+        for (int i = 0; i < 4997; i++)
+            same["chat_macros"].push_back({{"_id", Oid(Id(200 + i))}, {"title", "X"}, {"lines", json::array({Ref(Id(1))})}});
+        Tree t8;
+        CHECK(t8.AddMacro(nullptr, "old").Ok);
+        std::vector<std::string> w8;
+        const auto start = std::chrono::steady_clock::now();
+        CHECK(ChatShorts::Build(same, t8, w8) == 1001);
+        CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds(20)); // the old way: about a minute
+        std::set<std::string> names8;
+        for (const auto& c : t8.Root().Children) names8.insert(c->Name);
+        CHECK(names8.size() == 1002);
+        CHECK(names8.count("old") && names8.count("Old (2)") && names8.count("x (3)"));
+        CHECK(names8.count("X") && names8.count("X (2)") && !names8.count("X (3)") && names8.count("X (4)") && names8.count("X (1000)"));
+        CHECK(w8.size() == 4997 - 999); // X, X (2), X (4) to X (1000) were free
+        CHECK(!w8.empty() && w8.back().find("X (1000)") != std::string::npos);
+    }
+
     // The sample: a real Chat Shorts macros.db, its text replaced by filler (tests/samples).
     void TestSampleFile()
     {
@@ -256,5 +347,6 @@ void RunChatShortsTests()
 {
     TestFields();
     TestBuild();
+    TestCraftedFile();
     TestSampleFile();
 }

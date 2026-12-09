@@ -283,6 +283,11 @@ namespace LiteDb
             std::map<std::string, size_t> damaged; // documents left out, per collection
             size_t documents = 0;
             bool full = false;
+            // Every block is its own bytes in the file, so all the blocks read (headers included,
+            // damaged documents' too) can't add up to more than the file. A crafted file can point
+            // many documents at the same blocks, or many slots at the same bytes: once the blocks
+            // read reach the file's size, the rest are left out as damaged.
+            size_t blockBytes = 0;
             for (size_t pg = 1; pg < f.Pages && !full; pg++)
             {
                 const unsigned char* p = f.Page(pg);
@@ -299,6 +304,8 @@ namespace LiteDb
                     if (!f.Item(pg, slot, pos, len)) continue;
                     const unsigned char* block = p + pos;
                     if (block[0] != 0) continue; // a later block of a longer document
+                    if (len > size - blockBytes) { damaged[name->second]++; continue; } // blocks read twice
+                    blockBytes += len;
                     std::string doc(reinterpret_cast<const char*>(block + kBlockHeader), len - kBlockHeader);
                     uint32_t nextPage = U32(block + 1);
                     size_t   nextSlot = block[5];
@@ -313,6 +320,8 @@ namespace LiteDb
                         if (np[4] != kTypeData || U32(np + 19) != col || !f.Item(nextPage, nextSlot, npos, nlen)) { ok = false; break; }
                         const unsigned char* nb = np + npos;
                         if (nb[0] != 1 || doc.size() + (nlen - kBlockHeader) > kMaxDocBytes) { ok = false; break; }
+                        if (nlen > size - blockBytes) { ok = false; break; } // blocks read twice
+                        blockBytes += nlen;
                         doc.append(reinterpret_cast<const char*>(nb + kBlockHeader), nlen - kBlockHeader);
                         nextPage = U32(nb + 1);
                         nextSlot = nb[5];

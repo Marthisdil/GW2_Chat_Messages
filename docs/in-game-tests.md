@@ -100,7 +100,7 @@ current build.
 | 18 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 19 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Before |
-| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8 and J10 to J13 passed (`2ca43dd`, in Done; J12 after its fix). J9 (crafted files) not run yet. | Before |
+| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Before |
 | 22 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 23 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 24 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
@@ -405,7 +405,7 @@ Use `Fill` from A3 and change its line for each check.
 
 ### J. Import and export (before Beta)
 
-**J9. Crafted files.** Four files made to slow the game down; none should. Run these in
+**J9. Crafted files.** Five files made to slow the game down; none should. Run these in
 PowerShell in the addon folder:
 - 5000 broken entries:
   `'{"format":1,"root":{"children":[' + ((1..5000 | % { '1' }) -join ',') + ']}}' | Set-Content -Encoding ascii imports\broken.json`.
@@ -416,6 +416,10 @@ PowerShell in the addon folder:
   Open it in the Import window and leave the preview up for a few seconds: no stutter. Import it,
   select the macro so the editor shows it: still no stutter. **Send now**: refused at once as
   too long. Delete the macro.
+- A line with a huge run of spaces *(new, 2026-12-09: SEC-040)*:
+  `'/s x' + (' ' * 200000) + 'y' | Set-Content -Encoding ascii imports\spaces.txt`. Import it and
+  select the macro: no stutter while the editor shows it, and **Split into two lines** is offered.
+  Delete the macro.
 - A macro with 100,000 lines (SEC-034):
   `'{"format":1,"root":{"children":[{"type":"macro","name":"Long","lines":[' + ((1..100000 | % { '{"channel":"say","message":"x"}' }) -join ',') + ']}]}}' | Set-Content -Encoding ascii imports\long.json`.
   Open it in the Import window: a warning says `"Long" has more than 50 lines. Only the first 50
@@ -428,7 +432,28 @@ PowerShell in the addon folder:
   Type one more letter in **Recipient**: a red note says it's longer than 29 characters, and
   **Send now** is refused without opening chat. Delete the macro.
 
-Delete `broken.json`, `braces.txt`, `long.json` and `far.json` afterwards.
+Delete `broken.json`, `braces.txt`, `spaces.txt`, `long.json` and `far.json` afterwards.
+
+**J12. From Blish HUD.** *(re-test, 2026-12-09: the import was rewritten for SEC-041, SEC-043 and SEC-044 (each line is read once, at most 16 MB of line text in all, repeated titles numbered a faster way); a real Chat Shorts file should import exactly as before)* You need Blish HUD's Chat Shorts module with a few macros (or a copy of
+its `macros.db`). Close Blish HUD. With **Advanced options** off, open **Import...**: step 1
+shows **Macros** and **From Blish HUD** (no **A whole library**). Choose **From Blish HUD** (no
+**Paste from clipboard**), click **Load from Blish HUD**:
+- step 2 asks for the new folder's name, filled in as `Imported`;
+- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z (make the
+  window as short as it goes: the list stays at least eight rows tall and the window scrolls);
+  untick one macro and import: it's left out; select
+  one after importing and compare it with Chat Shorts: the same lines, channels (Guild 1-6,
+  Squad, Map...), whisper names, squad broadcast, and where it's active;
+- no hotkeys come along (turn **Advanced options** on and tick **Keep hotkeys**: a macro that had
+  one in Chat Shorts shows it, e.g. `Name  [Ctrl+F1]`);
+- with Blish HUD running (or a non-empty `macros-log.db` next to the file), a warning says the
+  newest changes may be missing.
+Click **Import selected**, then send one imported macro: it arrives as it did from Chat Shorts.
+**Undo import**. Rename `Documents\Guild Wars 2\addons\blishhud\chat_shorts` for a moment and
+click **Load from Blish HUD**: the error window names the path it looked in. Put a copy of
+`macros.db` in `imports\`: it's listed (a `macros-log.db` isn't) and loads when clicked. Rename
+the folder back. Keys and Tab still work in the game afterwards. Two macros with the same
+title in Chat Shorts come in as `Title` and `Title (2)`.
 
 ### U. Duplicate, notes, and the map list after a game update
 
@@ -800,7 +825,7 @@ R7
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I6
-J9
+J9  J12
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
@@ -965,7 +990,6 @@ Progress table.
 | J8 | Passed | `2ca43dd` | A file that isn't UTF-8. |
 | J10 | Passed | `2ca43dd` | Preview marks. |
 | J11 | Passed | `2ca43dd` | Export a selection. |
-| J12 | Passed after a fix | `2ca43dd` | From Blish HUD: failed with `0f24b98` (no list in the preview), the list now keeps at least eight rows. |
 | J13 | Passed | `2ca43dd` | Where it came from. |
 | N1 | Passed | `2ca43dd` | Looks and buttons. |
 | N2 | Passed | `2ca43dd` | Queue and the game. |
@@ -2092,26 +2116,6 @@ count is 0 and the save buttons are greyed out. Right-click a macro > Export > *
 export...**: the window starts again with only that macro ticked. While the window is open,
 rename and delete a ticked macro in the library: nothing breaks, and the deleted one isn't
 exported. Keys and Tab still work in the game afterwards.
-
-**J12. From Blish HUD.** *(re-test, 2026-12-05: failed with `0f24b98`, the preview showed no list of macros (it was drawn a few pixels tall under the folder name and warnings); the list now keeps at least eight rows and the window scrolls)* You need Blish HUD's Chat Shorts module with a few macros (or a copy of
-its `macros.db`). Close Blish HUD. With **Advanced options** off, open **Import...**: step 1
-shows **Macros** and **From Blish HUD** (no **A whole library**). Choose **From Blish HUD** (no
-**Paste from clipboard**), click **Load from Blish HUD**:
-- step 2 asks for the new folder's name, filled in as `Imported`;
-- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z (make the
-  window as short as it goes: the list stays at least eight rows tall and the window scrolls);
-  untick one macro and import: it's left out; select
-  one after importing and compare it with Chat Shorts: the same lines, channels (Guild 1-6,
-  Squad, Map...), whisper names, squad broadcast, and where it's active;
-- no hotkeys come along (turn **Advanced options** on and tick **Keep hotkeys**: a macro that had
-  one in Chat Shorts shows it, e.g. `Name  [Ctrl+F1]`);
-- with Blish HUD running (or a non-empty `macros-log.db` next to the file), a warning says the
-  newest changes may be missing.
-Click **Import selected**, then send one imported macro: it arrives as it did from Chat Shorts.
-**Undo import**. Rename `Documents\Guild Wars 2\addons\blishhud\chat_shorts` for a moment and
-click **Load from Blish HUD**: the error window names the path it looked in. Put a copy of
-`macros.db` in `imports\`: it's listed (a `macros-log.db` isn't) and loads when clicked. Rename
-the folder back. Keys and Tab still work in the game afterwards.
 
 **J13. Where it came from.** Right-click `Say` > Export > **Copy to the clipboard**. Open
 **Import...** > **Paste from clipboard**: **Note where it came from** is ticked (with Advanced

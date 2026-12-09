@@ -296,6 +296,28 @@ static void TestSplitLong()
     l = ParseLine(emoji);
     CHECK(SplitLong(l, a, b) && Utf16Length(a.Message) == 198 && a.Message + b.Message == emoji);
 
+    // SEC-040: a huge line of unclosed { or [ (an imported file) is split in linear time. A
+    // quadratic pre-scan would take minutes here; the cut is the same as any line with no space.
+    for (const char open : {'{', '['})
+    {
+        l = ParseLine("/s " + std::string(400000, open));
+        CHECK(SplitLong(l, a, b) && a.Message == std::string(196, open));
+    }
+    l = ParseLine("/s " + std::string(200000, '{') + std::string(200000, '}'));
+    CHECK(SplitLong(l, a, b) && a.Message == std::string(196, '{'));
+    // ...and so is a huge run of spaces or invisible spaces: where the rest starts, and whether it
+    // starts a command, are carried forward, not searched again from every possible cut.
+    l = ParseLine("/s x" + std::string(1000000, ' ') + "y");
+    CHECK(SplitLong(l, a, b) && a.Message == "x" && b.Message == "y");
+    l = ParseLine("/s x" + std::string(1000000, ' ') + "/y"); // every cut would start a command
+    CHECK(!SplitLong(l, a, b));
+    std::string zw;
+    for (int k = 0; k < 300000; k++) zw += "\xE2\x80\x8B"; // U+200B, zero width space
+    l = ParseLine("/s x" + zw + "y");
+    CHECK(SplitLong(l, a, b) && a.Message + b.Message == "x" + zw + "y" && Utf16Length(a.Message) <= 196);
+    l = ParseLine("/s x" + zw + "/y");
+    CHECK(!SplitLong(l, a, b));
+
     // Never inside { } or [ ]: the break moves to before it.
     const std::string head = std::string(185, 'h') + " ";
     l = ParseLine(head + "{map} and more words after it here");      // "{map}" fits: the break is after it

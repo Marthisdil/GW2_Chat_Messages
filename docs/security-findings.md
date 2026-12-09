@@ -725,7 +725,10 @@ made.
   commit (find where the rest starts once, not again from every possible cut), with a test.
   Kept: no per-line length cap for now. The fixes go on their own branch, one commit per
   finding, before the release.
-- **Status:** Fixing.
+- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `7df5c0c` (the patch, and the
+  second slow spot: `restStart` and `startsCommand` carried forward, the `{` search too, so a 4
+  MB line of `{`, spaces or U+200B takes about 10 ms, what any 4 MB line costs; the split is the
+  same as before on 200,000 random lines). Tests in `tests/ChatLineTests.cpp`.
 
 ### SEC-041
 
@@ -758,7 +761,8 @@ made.
 - **Decision (2026-12-09):** fix it with `F1.patch`, plus a `CHANGELOG.md` line for the new
   warning; run `tools\run_tests.ps1` after applying it. `F1.patch` also fixes SEC-043. The fixes
   go on their own branch, one commit per finding, before the release.
-- **Status:** Fixing.
+- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `27e8f5f` (`F1.patch` as
+  written, plus the CHANGELOG line).
 
 ### SEC-042
 
@@ -787,7 +791,8 @@ made.
   change different files).
 - **Decision (2026-12-09):** fix it with `F2.patch`; run `tools\run_tests.ps1` after applying
   it. The fixes go on their own branch, one commit per finding, before the release.
-- **Status:** Fixing.
+- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `dbb9a83` (`F2.patch` as
+  written).
 
 ### SEC-043
 
@@ -813,7 +818,7 @@ made.
   SEC-040, SEC-041 and this one together, but it changes which files import whole.
 - **Decision (2026-12-09):** fixed by SEC-041's `F1.patch` (each line read once, the 16 MB
   budget); `F3.patch` is not used. No per-line length cap for now.
-- **Status:** Fixing (with SEC-041).
+- **Status:** Fixing: fixed with SEC-041 (commit `27e8f5f`).
 
 ### SEC-044
 
@@ -841,7 +846,12 @@ made.
   visible changes.
 - **Decision (2026-12-09):** fix it with the others, on the same fix branch (its own commit), as
   proposed: the same names as now, with a test.
-- **Status:** Fixing.
+- **Status:** Fixing: on `feature/security-fixes-040-044`, commit `038942f`: a set of the top
+  level's names and, per title, the next number that may be free (and the error for a title with
+  all 1,000 numbers taken, found once). The names and warnings are the same as before on 3,000
+  random imports (titles that clash, differ in case, are too long, empty or another's numbered
+  name); 4,999 macros with one title now take milliseconds instead of 58 s. Test in
+  `tests/ChatShortsTests.cpp`.
 
 ## Scan log
 
