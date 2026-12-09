@@ -314,16 +314,32 @@ namespace ChatLine
         // inside[k]: a cut just before byte k would break a placeholder { } or a chat link [ ] in
         // two. Only what could be one is kept whole: a { } of at most kMaxKeptWhole bytes, a [ ]
         // with no space in it. Longer text in brackets is ordinary text.
+        // Linear in the message's length (SEC-040): the next }, ] and space are found once and
+        // carried forward, never searched again from every opener (a line of many { or [ from an
+        // imported file would freeze the game).
         constexpr size_t kMaxKeptWhole = 64;
         std::vector<bool> inside(msg.size() + 1, false);
+        size_t nextBrace = 0, nextBracket = 0, nextSpace = 0; // the next }, ] and space after i (re-found once passed)
         for (size_t i = 0; i < msg.size(); i++)
         {
-            const char close = msg[i] == '{' ? '}' : msg[i] == '[' ? ']' : '\0';
-            if (close == '\0') continue;
-            const size_t end = msg.find(close, i + 1);
-            if (end == std::string::npos) continue; // never closed: not a placeholder or link
-            const bool keep = close == '}' ? end - i < kMaxKeptWhole
-                                           : msg.find(' ', i + 1) > end;
+            size_t end = std::string::npos;
+            bool keep = false;
+            if (msg[i] == '{')
+            {
+                if (nextBrace != std::string::npos && nextBrace <= i) nextBrace = msg.find('}', i + 1);
+                if (nextBrace == std::string::npos) continue; // never closed: not a placeholder
+                end = nextBrace;
+                keep = end - i < kMaxKeptWhole;
+            }
+            else if (msg[i] == '[')
+            {
+                if (nextBracket != std::string::npos && nextBracket <= i) nextBracket = msg.find(']', i + 1);
+                if (nextSpace != std::string::npos && nextSpace <= i) nextSpace = msg.find(' ', i + 1);
+                if (nextBracket == std::string::npos) continue; // never closed: not a link
+                end = nextBracket;
+                keep = nextSpace > end;
+            }
+            else continue;
             if (!keep) continue;
             for (size_t k = i + 1; k <= end; k++) inside[k] = true;
             i = end;
@@ -331,20 +347,39 @@ namespace ChatLine
 
         const auto firstEnd = [&msg](size_t aCut) { while (aCut > 0 && msg[aCut - 1] == ' ') aCut--; return aCut; };
         const auto restStart = [&msg](size_t aCut) { while (aCut < msg.size() && msg[aCut] == ' ') aCut++; return aCut; };
-        // Whether the rest would start a command: "/" after any spaces, visible or not.
-        const auto startsCommand = [&msg](size_t aAt)
-        {
-            uint32_t cp = 0;
-            while (aAt < msg.size())
-            {
-                const size_t len = CodePointAt(msg, aAt, cp);
-                if (!IsSpaceLike(cp)) return cp == '/';
-                aAt += len;
-            }
-            return false;
-        };
 
         const size_t none = std::string::npos;
+        // In the loop below the cut only moves right, so where the rest starts and what follows its
+        // spaces are carried forward, never searched again from every cut (SEC-040: a long run of
+        // spaces or invisible spaces in an imported line took up to a second a frame).
+        size_t restAt = none; // restStart() of an earlier cut: a later cut at or before it has the same
+        const auto restStartFrom = [&](size_t aCut)
+        {
+            if (restAt == none || restAt < aCut) restAt = restStart(aCut);
+            return restAt;
+        };
+        // Whether the rest would start a command: "/" after any spaces, visible or not. cmdAt is the
+        // first code point that isn't space-like at or after an earlier rest; a later rest at or
+        // before it sees the same one.
+        size_t cmdAt = none;
+        bool cmdSlash = false;
+        const auto startsCommand = [&](size_t aAt)
+        {
+            if (cmdAt == none || cmdAt < aAt)
+            {
+                cmdAt = aAt;
+                cmdSlash = false;
+                uint32_t cp = 0;
+                while (cmdAt < msg.size())
+                {
+                    const size_t len = CodePointAt(msg, cmdAt, cp);
+                    if (!IsSpaceLike(cp)) { cmdSlash = cp == '/'; break; }
+                    cmdAt += len;
+                }
+            }
+            return cmdSlash;
+        };
+
         size_t atSpace = none, anyCut = none;
         size_t units = 0;       // UTF-16 units of msg[0, i)
         uint32_t prev = 0;      // the code point before i
@@ -358,7 +393,7 @@ namespace ChatLine
             // Never between a letter and its accent, next to a zero-width joiner (emoji sequences),
             // or between the two letters of a flag.
             const bool joined = IsCombining(cp) || cp == 0x200D || prev == 0x200D || (isFlagLetter && flagLetters % 2 == 1);
-            const size_t rest = restStart(i);
+            const size_t rest = restStartFrom(i);
             if (i > 0 && !inside[i] && !joined && firstEnd(i) > 0 && rest < msg.size() && !startsCommand(rest))
             {
                 if (msg[i] == ' ' || msg[i - 1] == ' ') atSpace = i;

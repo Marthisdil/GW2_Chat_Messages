@@ -155,17 +155,14 @@ namespace ChatShorts
         size_t i = 0;
         while (i < aText.size())
         {
-            const size_t open = aText.find('{', i);
-            if (open == std::string::npos) break;
-            const size_t close = aText.find('}', open + 1);
+            const size_t first = aText.find('{', i);
+            if (first == std::string::npos) break;
+            const size_t close = aText.find('}', first + 1);
             if (close == std::string::npos) break;
-            const size_t nextOpen = aText.find('{', open + 1);
-            if (nextOpen != std::string::npos && nextOpen < close) // "{ {time}": the inner one counts
-            {
-                out.append(aText, i, nextOpen - i);
-                i = nextOpen;
-                continue;
-            }
+            // "{ {time}": the inner one counts, the last '{' before the '}'. Found looking back from
+            // the '}', so each character is looked at a bounded number of times, however many '{'
+            // there are (searching for the '}' again from each one took quadratic time).
+            const size_t open = aText.rfind('{', close);
             const std::string inner = aText.substr(open + 1, close - open - 1);
             const std::string name = Lower(inner.substr(0, inner.find(' ')));
             out.append(aText, i, open - i);
@@ -192,14 +189,65 @@ namespace ChatShorts
         const std::vector<json>& macros = find("chat_macros");
         const std::vector<json>& lineDocs = find("chat_lines");
 
-        std::map<std::string, const json*> lines; // by ObjectId
+        // A line as ours, read from its document once, however many macros point at it: one long
+        // line used by thousands of macros mustn't be copied and cleaned again for each of them.
+        // What it adds to a macro's warnings counts only where a macro keeps it, as before.
+        struct ReadLine
+        {
+            const json*              Doc = nullptr;
+            bool                     Done = false;  // read from Doc
+            bool                     Known = false; // a channel this addon has
+            Line                     Value;
+            bool                     Repaired = false;
+            bool                     LongRecipient = false;
+            std::vector<std::string> Placeholders;  // ones this addon doesn't have
+        };
+        std::map<std::string, ReadLine> lines; // by ObjectId
         for (const json& l : lineDocs)
         {
             const std::string id = l.is_object() ? OidOf(l.value("_id", json())) : std::string();
-            if (!id.empty()) lines.emplace(id, &l);
+            if (id.empty()) continue;
+            auto ins = lines.try_emplace(id);
+            if (ins.second) ins.first->second.Doc = &l; // the first with that id, as before
         }
+        auto read = [](ReadLine& aLine) {
+            aLine.Done = true;
+            const json& l = *aLine.Doc;
+            Line& line = aLine.Value;
+            aLine.Known = ChannelOf(l.value("channel", json()), line.Channel);
+            if (!aLine.Known) return;
+            // As for any file (Tree::FromJson): no control characters to type.
+            line.Message = ChatLine::ControlsToSpaces(FixPlaceholders(Clean(StringOf(l, "message"), aLine.Repaired), aLine.Placeholders));
+            if (line.Channel == EChannel::Whisper)
+            {
+                line.WhisperTo = ChatLine::ControlsToSpaces(Clean(StringOf(l, "whisper_to"), aLine.Repaired));
+                // No longer than a name can be (SEC-035): sending types every character.
+                if (ChatLine::Utf16Length(line.WhisperTo) > ChatLine::kMaxRecipientLength)
+                {
+                    line.WhisperTo = ChatLine::CutToUtf16(line.WhisperTo, ChatLine::kMaxRecipientLength);
+                    aLine.LongRecipient = true;
+                }
+            }
+            if (line.Channel == EChannel::Squad)
+            {
+                auto b = l.find("squad_broadcast");
+                line.SquadBroadcast = b != l.end() && b->is_boolean() && b->get<bool>();
+            }
+        };
+
+        // The top level's macro names as CheckName compares them, and per title the first number
+        // that may still be free (1 = the title itself): a taken name stays taken while this runs,
+        // so a title repeated thousands of times doesn't try every number again, each against every
+        // macro added (SEC-044: 4,999 macros with one title took about a minute).
+        std::set<std::string> taken;
+        for (const auto& c : aTree.Root().Children)
+            if (c->Type == ENodeType::Macro) taken.insert(Lower(c->Name));
+        std::map<std::string, int> nextNumber;
+        std::map<std::string, std::string> noneFree; // per title with every number taken: why it was left out
 
         size_t added = 0, links = 0, voice = 0;
+        size_t textBytes = 0; // line text taken so far, all macros together (kMaxLineTextBytes)
+        bool full = false;
         bool repaired = false;
         for (const json& m : macros)
         {
@@ -219,29 +267,27 @@ namespace ChatShorts
                     const std::string id = ref.is_object() ? OidOf(ref.value("$id", json())) : OidOf(ref);
                     auto it = lines.find(id);
                     if (id.empty() || it == lines.end()) { missing++; continue; }
-                    const json& l = *it->second;
-                    Line line;
-                    if (!ChannelOf(l.value("channel", json()), line.Channel)) { unknownChannel++; continue; }
+                    ReadLine& l = it->second;
+                    if (!l.Done) read(l);
+                    if (!l.Known) { unknownChannel++; continue; }
                     if (out.size() >= kMaxLines) { overLimit++; continue; }
-                    // As for any file (Tree::FromJson): no control characters to type.
-                    line.Message = ChatLine::ControlsToSpaces(FixPlaceholders(Clean(StringOf(l, "message"), repaired), placeholders));
-                    if (line.Channel == EChannel::Whisper)
-                    {
-                        line.WhisperTo = ChatLine::ControlsToSpaces(Clean(StringOf(l, "whisper_to"), repaired));
-                        // No longer than a name can be (SEC-035): sending types every character.
-                        if (ChatLine::Utf16Length(line.WhisperTo) > ChatLine::kMaxRecipientLength)
-                        {
-                            line.WhisperTo = ChatLine::CutToUtf16(line.WhisperTo, ChatLine::kMaxRecipientLength);
-                            longRecipient = true;
-                        }
-                    }
-                    if (line.Channel == EChannel::Squad)
-                    {
-                        auto b = l.find("squad_broadcast");
-                        line.SquadBroadcast = b != l.end() && b->is_boolean() && b->get<bool>();
-                    }
-                    out.push_back(std::move(line));
+                    // A line counts each time a macro takes it, so lines shared by many macros
+                    // can't add up to more text than the file itself could hold.
+                    if (l.Value.Message.size() > kMaxLineTextBytes - textBytes) { full = true; break; }
+                    textBytes += l.Value.Message.size();
+                    if (l.Repaired) repaired = true;
+                    if (l.LongRecipient) longRecipient = true;
+                    for (const std::string& p : l.Placeholders)
+                        if (std::find(placeholders.begin(), placeholders.end(), p) == placeholders.end()) placeholders.push_back(p);
+                    out.push_back(l.Value);
                 }
+            if (full) // this macro and the ones after it are left out
+            {
+                aWarnings.push_back(Localization::Fmt(TR("Its macros' lines hold more than %zu MB of text in all. Only the first "
+                                                         "macros, up to that much, were read."),
+                                                      static_cast<size_t>(kMaxLineTextBytes / (1024 * 1024))));
+                break;
+            }
             if (out.empty())
             {
                 if (missing || unknownChannel)
@@ -257,11 +303,12 @@ namespace ChatShorts
                                                       Exchange::kMaxImportItems - 1, Exchange::kMaxImportItems - 1));
                 break;
             }
-            // Chat Shorts allows the same title twice; here a later one becomes "Title (2)".
-            Result r = aTree.AddMacro(nullptr, title);
-            for (int n = 2; !r.Ok && n <= 1000; n++)
+            // Chat Shorts allows the same title twice; here a later one becomes "Title (2)", up to
+            // "Title (1000)".
+            const auto candidate = [&title](int aN)
             {
-                const std::string suffix = " (" + std::to_string(n) + ")";
+                if (aN == 1) return title;
+                const std::string suffix = " (" + std::to_string(aN) + ")";
                 std::string base = title;
                 // Shortened a whole character at a time: its continuation bytes, then its first byte.
                 while (!base.empty() && base.size() + suffix.size() > kMaxNameLength)
@@ -269,7 +316,25 @@ namespace ChatShorts
                     while (!base.empty() && (static_cast<unsigned char>(base.back()) & 0xC0) == 0x80) base.pop_back();
                     if (!base.empty()) base.pop_back();
                 }
-                r = aTree.AddMacro(nullptr, base + suffix);
+                return base + suffix;
+            };
+            int& next = nextNumber.emplace(title, 1).first->second;
+            Result r = Result::Fail(std::string());
+            for (; next <= 1000; next++)
+            {
+                const std::string name = Tree::CleanName(candidate(next));
+                if (name.empty() || taken.count(Lower(name))) continue;
+                r = aTree.AddKnownFree(nullptr, ENodeType::Macro, name);
+                if (r.Ok) { taken.insert(Lower(name)); next++; }
+                break;
+            }
+            // None free: the same error as adding the last one tried (found once per title; the
+            // macro it names stays where it is).
+            if (!r.Ok && next > 1000)
+            {
+                auto known = noneFree.find(title);
+                if (known == noneFree.end()) known = noneFree.emplace(title, aTree.AddMacro(nullptr, candidate(1000)).Error).first;
+                r = Result::Fail(known->second);
             }
             if (!r.Ok)
             {

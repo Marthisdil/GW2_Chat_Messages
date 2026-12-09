@@ -56,6 +56,11 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2` |
 | [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810` |
 | [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158 |
+| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Fixed | PR #178, commit `7df5c0c`, build `90a959c` |
+| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
+| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixed | PR #178, commit `dbb9a83`, build `90a959c` |
+| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
+| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -681,6 +686,173 @@ made.
   doubled) whenever it has anything but letters, digits and `_-.:\/`. Tested in
   `tests/ChecklistTests.cpp` (`TestCommands`). **PR #158**.
 
+### SEC-040
+
+- **Found:** 2026-12-07 20:19 UTC, by claude-security (changes-only scan of area B since
+  `cd2868b`, at `e005818`, effort high; 2 of 2 verifiers confirmed it). I checked it by hand
+  with the same code.
+- **Severity:** High (it can freeze the game with someone else's file). The scan rated it
+  Medium. It needs the user to import a crafted file and then open that macro in the editor,
+  and the macro must not be set to one random line.
+  **Where:** `src/ChatLine.cpp:319-330` (`ChatLine::SplitLong`, its bracket pre-scan), called
+  every frame from `Ui.cpp:3696` (`DrawLinesEditor`) for each line over 199 characters.
+- **Finding:** a line's message from a file has no length limit (`MacroTree.cpp:404`; up to
+  about 4 MB from a `.json` import or a shared `macros.json`, 256 KB from a `.txt`). For every
+  `{` or `[`, the pre-scan searched for the closing bracket to the end of the message
+  (`msg.find(close, i + 1)`, and `msg.find(' ', i + 1)` for `[`), and only skipped ahead
+  when it found one close by. So a message of N unclosed `{` costs about N²/2 byte
+  comparisons on the render thread every frame. Measured with the old code: 400,000 `{` took
+  2.5 s for one call (/O2), so a 4 MB line would take minutes a frame. It's the same pattern
+  as SEC-028 (`Placeholders`).
+- **Proposed fix (patch written, not applied):** make the pre-scan linear. A `{` looks for its
+  `}` only in the next `kMaxKeptWhole - 1` bytes (the only case where it was ever kept whole).
+  For `[`, the next `]` and the next space are found once and carried forward, never searched
+  again from every opener. The split it finds is unchanged. A new test in
+  `tests/ChatLineTests.cpp` splits 400,000 `{`, 400,000 `[`, and 200,000 `{` followed by
+  200,000 `}`. With the patch, the ChatLine and SendPlan tests pass (310 checks) in 14 ms; the
+  old code needs 2.5 s for the same checks. The patch is kept outside the repository with the
+  scan's report. Also possible: cap a line's message on load and import (for example a few
+  times `kMaxChatLength`), which would bound every per-frame text check.
+- **Checked (2026-12-09):** the patch applies to `8decb73`, and its split is the same as the old
+  code's for every input (a `{` was only ever kept whole when its `}` was within
+  `kMaxKeptWhole` bytes). Timed with clang -O2: 400,000 `{` took 1,183 ms a call before and 3 ms
+  with the patch. The same function has a second slow spot that neither the scan nor the patch
+  covers: in the split loop, `restStart(i)` (and `startsCommand`) scan the whole run of spaces
+  after each of the first ~199 characters. A line with a huge run of spaces or invisible spaces
+  (U+200B) still took about 55 ms a call for 1 MB of spaces and about 220 ms for 300,000 U+200B,
+  with or without the patch: up to about 1 s a frame at the 4 MB a line can hold.
+- **Decision (2026-12-09):** fix it with the patch, and fix the second slow spot in the same
+  commit (find where the rest starts once, not again from every possible cut), with a test.
+  Kept: no per-line length cap for now. The fixes go on their own branch, one commit per
+  finding, before the release.
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `7df5c0c` (the patch, and the
+  second slow spot: `restStart` and `startsCommand` carried forward, the `{` search too, so a 4
+  MB line of `{`, spaces or U+200B takes about 10 ms, what any 4 MB line costs; the split is the
+  same as before on 200,000 random lines). Tests in `tests/ChatLineTests.cpp`.
+
+### SEC-041
+
+- **Found:** 2026-12-08 22:15 UTC, by claude-security (changes-only scan of area A since
+  `be4c6e8`, at `aa0e5ba`, effort high; 2 of 2 verifiers confirmed it).
+- **Severity:** High (it can freeze the game with someone else's file). The scan rated it
+  Medium. It needs the user to import a crafted `macros.db` with **From Blish HUD**.
+  **Where:** `src/ChatShorts.cpp:158-167` (`ChatShorts::FixPlaceholders`), run by `Build` on
+  every line reference of every imported macro, on the render thread.
+- **Finding:** for every `{`, `FixPlaceholders` searched for the `}` to the end of the message
+  (`aText.find('}', open + 1)`). When another `{` came first, it moved on by one character and
+  searched again. A message of N `{` and then one `}` (up to 1 MB, LiteDB's per-document cap)
+  costs about N²/2 byte comparisons, and the same line can be referenced 50 times per macro.
+  It's the same pattern as SEC-028 and SEC-040.
+- **Proposed fix (patch `F1.patch`, passed claude-security's patch panel on its second
+  attempt, not applied):** find the first `}` once and the innermost `{` before it with one
+  backward search (`rfind`), so the scan is linear. The output and the missing-placeholder list
+  are the same for every input. The first attempt stopped there; the panel noted the same freeze
+  was still reachable through SEC-043's route, so the patch also reads each referenced line once
+  (a cache in `Build`) and stops the import after 16 MB of kept line text
+  (`ChatShorts::kMaxLineTextBytes`, one new warning, translated; a sentence in
+  `docs/design.md`). It closes SEC-043 too. Tests in `tests/ChatShortsTests.cpp`
+  (`TestCraftedFile`). Reviewed by reading: the project's tests couldn't build in the panel's
+  scratch checkout, so run `tools\run_tests.ps1` after applying it. The patch is kept outside
+  the repository with the scan's report (`CLAUDE-SECURITY-20261208-220346/patches/`).
+- **Checked (2026-12-09):** `F1.patch` applies to `8decb73`. The new `FixPlaceholders` finds
+  the same innermost `{` as the old one (the last `{` before the first `}`) and looks at each
+  character a bounded number of times. The patch adds no `CHANGELOG.md` line for its new
+  warning.
+- **Decision (2026-12-09):** fix it with `F1.patch`, plus a `CHANGELOG.md` line for the new
+  warning; run `tools\run_tests.ps1` after applying it. `F1.patch` also fixes SEC-043. The fixes
+  go on their own branch, one commit per finding, before the release.
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `27e8f5f` (`F1.patch` as
+  written, plus the CHANGELOG line).
+
+### SEC-042
+
+- **Found:** 2026-12-08 22:15 UTC, by claude-security (changes-only scan of area A since
+  `be4c6e8`, at `aa0e5ba`, effort high; 2 of 2 verifiers confirmed it).
+- **Severity:** High (it can freeze the game or run it out of memory with someone else's
+  file). The scan rated it Medium. It needs the user to import a crafted `macros.db` with
+  **From Blish HUD**.
+  **Where:** `src/LiteDb.cpp:296-338` (`LiteDb::Read`, the page and block-chain walk), called
+  from `Exchange::FromChatShorts` on the render thread.
+- **Finding:** the loop check (`seen`) is kept per document, and `kMaxDocBytes` caps one
+  document at a time. Nothing stops many first blocks (slots) from pointing at the same 1 MB
+  chain, so a file of about 1.7 MB can make the reader build 20,000 copies of a 1 MB document
+  (about 20 GB kept in memory). If the documents don't parse, they aren't counted toward
+  `kMaxDocuments`, so up to about 485,000 first blocks can each copy the chain (hundreds of GB
+  of copying). Empty 6-byte blocks also let a chain run long without adding bytes.
+- **Proposed fix (patch `F2.patch`, passed claude-security's patch panel, not applied):** one
+  file-wide budget: every block read (first or chain, of a good or damaged document) counts its
+  slot length, and the total may not pass the file's own size. In a real LiteDB file every
+  block is its own stretch of a page, so real files never reach it. A file that reuses blocks
+  gets the existing "damaged entries were left out" warning for the rest. No new texts. Test in
+  `tests/LiteDbTests.cpp` (255 slots pointing at one 6-block document). Reviewed by reading
+  (tests couldn't build in the panel's checkout). The patch is kept outside the repository with
+  the scan's report (`CLAUDE-SECURITY-20261208-220346/patches/`).
+- **Checked (2026-12-09):** `F2.patch` applies to `8decb73`, alone and with `F1.patch` (they
+  change different files).
+- **Decision (2026-12-09):** fix it with `F2.patch`; run `tools\run_tests.ps1` after applying
+  it. The fixes go on their own branch, one commit per finding, before the release.
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `dbb9a83` (`F2.patch` as
+  written).
+
+### SEC-043
+
+- **Found:** 2026-12-08 22:15 UTC, by claude-security (changes-only scan of area A since
+  `be4c6e8`, at `aa0e5ba`, effort high; 2 of 2 verifiers confirmed it).
+- **Severity:** High (it can freeze the game or run it out of memory with someone else's
+  file). The scan rated it Medium. It needs the user to import a crafted `macros.db` with
+  **From Blish HUD**.
+  **Where:** `src/ChatShorts.cpp:217-243` (`ChatShorts::Build`, the line references), on the
+  render thread.
+- **Finding:** a macro's `"lines"` are references to `chat_lines` documents, and `Build` copies
+  the referenced line's message (no length limit) for every reference. A valid file of about
+  15 MB can have 4,999 macros each referencing one 1 MB line 50 times: about 250,000 copies,
+  roughly 250 GB. `whisper_to` and `channel` were also copied in full before being cut.
+- **Proposed fix:** SEC-041's patch (`F1.patch`) closes this too: each line is read once and
+  the import stops after 16 MB of kept line text. An alternative patch (`F3.patch`, passed the
+  patch panel, not applied) counts each reference's text before copying it against a 16 MB
+  budget (`ChatShorts::kMaxTextBytes`) and looks up the channel without copying it. **Apply
+  only one of the two:** `F3.patch` doesn't apply on top of `F1.patch` (both change `Build` and
+  add a warning text). Real Chat Shorts files reference each line once, so they never reach
+  either budget. Also possible, and SEC-040's open question: cap one line's message on load and
+  import (a few times `kMaxChatLength`), in `MacroTree::FromJson` and here. That would bound
+  SEC-040, SEC-041 and this one together, but it changes which files import whole.
+- **Decision (2026-12-09):** fixed by SEC-041's `F1.patch` (each line read once, the 16 MB
+  budget); `F3.patch` is not used. No per-line length cap for now.
+- **Status:** Fixed with SEC-041: PR #178 (first build `90a959c`), commit `27e8f5f`.
+
+### SEC-044
+
+- **Found:** 2026-12-09 04:05 UTC, by hand while checking SEC-040 to SEC-043. claude-security's
+  patch panel for area A (`CLAUDE-SECURITY-20261208-220346`) had seen it while reviewing
+  `F1.patch` and set it aside as outside that finding; it wasn't logged then.
+- **Severity:** High (it can freeze the game with someone else's file). It needs the user to
+  import a crafted `macros.db` with **From Blish HUD**. The file is small (about 0.5 MB) and
+  otherwise valid.
+  **Where:** `src/ChatShorts.cpp:260-273` (`ChatShorts::Build`, the retry loop around
+  `Tree::AddMacro`), with `Tree::CheckName` (`src/MacroTree.cpp`), on the render thread.
+- **Finding:** Chat Shorts allows the same title twice, so a later macro is renamed "Title (2)"
+  and so on. Each try is a whole `AddMacro`, and `CheckName` lower-cases (a string copy) and
+  compares every macro already at the top level. The k-th macro with one title tries k names,
+  each against about k siblings, and after the 1,000th every macro tries all 999 numbers against
+  1,000 or more siblings before it's left out (with a warning each). Measured on `8decb73`
+  (clang -O2, calling `ChatShorts::Build` with N macros titled "X" pointing at one short line):
+  N = 500: 0.6 s; 1,000: 4.6 s; 2,000: 18 s; 4,999 (the import's limit): 58 s.
+  `Exchange`'s own `FreeName` (a `std::set`) and `Tree::FreeName` were not checked for the
+  same pattern.
+- **Proposed fix (not written):** keep the top level's taken names (lower-cased) in a set while
+  `Build` runs, and per title the next number to try, so each macro costs a few set lookups.
+  The names given stay the same ("Title (2)", "(3)", ..., left out after "(1000)"). A test
+  in `tests/ChatShortsTests.cpp` with 4,999 same-titled macros. Behind no option: nothing
+  visible changes.
+- **Decision (2026-12-09):** fix it with the others, on the same fix branch (its own commit), as
+  proposed: the same names as now, with a test.
+- **Status:** Fixed: PR #178 (first build `90a959c`), commit `038942f`: a set of the top
+  level's names and, per title, the next number that may be free (and the error for a title with
+  all 1,000 numbers taken, found once). The names and warnings are the same as before on 3,000
+  random imports (titles that clash, differ in case, are too long, empty or another's numbered
+  name); 4,999 macros with one title now take milliseconds instead of 58 s. Test in
+  `tests/ChatShortsTests.cpp`.
+
 ## Scan log
 
 Every claude-security scan, for planning the next one ([security-audit.md](security-audit.md),
@@ -696,6 +868,12 @@ on every push.
 | 2026-11-24 12:34 | B (with `Hotkey`) | whole | `cd2868b` | high | $0.44 → $18.05 session cost (about $17.60; 21 agents, about 1.48M subagent tokens); 5-hour window 13% → 70%; weekly 87% → 94%; 23 min (12:34-12:58) | SEC-035 |
 | 2026-11-24 22:04 | C | whole | `cac1442` | medium | $0.40 → $6.31 session cost (about $5.90; 13 agents, about 0.56M subagent tokens); 5-hour window 0% → 19%; weekly 0% → 3% (just after the weekly reset); 8 min (22:04-22:12) | none (2 candidates rejected by the panel as not security issues; recorded as SEC-036 at the owner's request) |
 | 2026-11-24 22:41 | D (`Ui`, `entry`, the other `src/` modules, `tests/`, `tools/`, `.github/workflows/`; 56 files) | whole | `0a13ef7` | low | $0.53 → $4.90 session cost (about $4.40; 1 agent, about 0.23M subagent tokens); 5-hour window 27% → 41%; weekly 4% → 6%; 8 min (22:41-22:49) | none (the researcher proposed no candidates) |
+| 2026-12-07 20:10 | B (`Sender`, `SendPlan`, `Hotkeys`, `Hotkey`, `Placeholders`, `ChatLine`, `ChatWait`; 12 changed files, 946 lines, 274 commits; `Placeholders` unchanged) | changes-only (`cd2868b`..`e005818`) | `e005818` | high | 9 agents, about 0.60M subagent tokens (session cost not shown in this app); 5-hour window 11% → 37%; weekly 82% → 86%; 14 min with setup (20:06-20:20), the scan itself 9.5 min | SEC-040 (1 candidate, confirmed 2 of 2) |
+| 2026-12-07 22:01 | C (`Http`, `MapNames`, `MapCatalog`; 4 changed files, 280 lines, 270 commits; `Http` unchanged) | changes-only (`cac1442`..`a5730ea`) | `a5730ea` | medium | 4 agents (2 researchers, 1 context reader, the report's credential check), about 0.08M subagent tokens (session cost not shown in this app); 5-hour window 54% → 58%; weekly 88% → 88%; 4 min with setup (22:00-22:04), the scan itself under 1 min | none (the researchers proposed no candidates) |
+| 2026-12-08 00:50 | D (`Ui`, `entry`, the other `src/` modules, `tests/` without `tests/samples/`, `tools/`, `.github/workflows/`; areas A-C's modules left out; 89 changed files, 15,583 lines, 266 commits) | changes-only (`0a13ef7`..`3acef0c`) | `3acef0c` | low | 2 agents (1 researcher, the report's credential check), about 0.09M subagent tokens for the researcher (session cost not shown in this app); 5-hour window 11% → 15%; weekly 90% → 91%; 5 min with setup (00:50-00:55), the scan itself 2 min. The tool notes the change is bigger than a low-effort review reads closely (one researcher for about 15,600 lines, mostly `Ui.cpp`) | none (the researcher proposed no candidates) |
+| 2026-12-08 22:02 | A (`Exchange`, `LinkSync`, `Storage`, `MacroTree`, `Localization`, `Languages`, `Backups`, `PathText`, `LiteDb`, `ChatShorts`, `GameBinds`, `KeyFiles`, `PieTheme`, `PieUi`; 22 changed files, 3,312 lines, 287 commits; `Backups`, `LinkSync`, `PathText` unchanged) | changes-only (`be4c6e8`..`aa0e5ba`) | `aa0e5ba` | high | Scan: 15 agents (5 researchers, the panel, the report's credential check), about 1.18M subagent tokens (session cost not shown in this app); 5-hour window 7% → 54%; weekly 1% → 8%; 13 min with setup (22:02-22:15), the scan itself 11 min. Patch drafts (3 agents, about 0.34M subagent tokens) then took the 5-hour window to 74% and weekly to 10%, and their panel review (6 agents, about 0.55M) to 97% and 13%. After the 5-hour reset, F1's (SEC-041's) revision round (3 agents, about 0.45M) took the new window 5% → 34% and weekly 14% → 18%; all three patches passed | SEC-041, SEC-042, SEC-043 (4 candidates, 3 confirmed 2 of 2, 1 left out by the panel) |
+| 2026-12-09 05:38 | A (PR #178's fixes: `ChatShorts`, `LiteDb` and their tests; 5 changed files, 280 lines, 16 commits; `src/ChatLine.cpp` left to area B) | changes-only (`aa0e5ba`..`861032a`) | `861032a` | medium | 4 agents (2 researchers, 1 context reader, the report's credential check), about 0.10M subagent tokens (session cost not shown in this app); 5-hour window 73% → 78%; weekly 23% → 24%; 3 min with setup (05:37-05:40), the scan itself about 1 min | none (the researchers proposed no candidates) |
+| 2026-12-09 05:38 | B (`ChatLine`: PR #178's SEC-040 fix, scoped to `src/ChatLine.cpp` and `tests/ChatLineTests.cpp`; 2 changed files, 89 lines, 22 commits; area A's files in the same commits left to area A's scan) | changes-only (`e005818`..`861032a`) | `861032a` | medium | 4 agents (2 researchers, 1 context reader, the report's credential check), about 0.06M subagent tokens for the scan (session cost not shown in this app); 5-hour window 73% → 78%, weekly 23% → 24% (shared with area A's rescan above, run at the same time, so the two rows show the same change); 3 min with setup (05:37-05:40), the scan itself 1 min | none (the researchers proposed no candidates) |
 
 The first release needs a whole-repository scan of every area, so the 2026-11-22 scan doesn't
 cover it: it ran before `{txt}`/`{json}` were removed and before PR #45.
@@ -708,6 +886,21 @@ A), `7f3167e` (SEC-035, A and B) and `134714d` (SEC-036, B and C).
 Since then `feature/blish-import` added a new untrusted input to area A (Chat Shorts'
 `macros.db`: `src/LiteDb.*`, `src/ChatShorts.*`, `Exchange::FromChatShorts`), so the first
 release also needs a changes-only scan of area A from `0a13ef7`.
+
+With the A scan of 2026-12-08, every area (A-D) has its changes-only scan for the first
+release, each since its whole scan: A `be4c6e8`..`aa0e5ba`, B `cd2868b`..`e005818`, C
+`cac1442`..`a5730ea`, D `0a13ef7`..`3acef0c`. Their open findings (SEC-040 from B; SEC-041,
+SEC-042 and SEC-043 from A; SEC-044, found by hand while checking them) must be fixed or
+accepted before the release.
+
+All five were fixed in PR #178 (2026-12-09, first build `90a959c`), with a high code review and
+the quick audit (clean). That PR changed files of area A (`ChatShorts`, `LiteDb`) and area B
+(`ChatLine`) after their scans, so by the rule above those two areas aren't covered for the
+release until a changes-only scan of PR #178's changes (A from `aa0e5ba`, B from `e005818`).
+
+Area A's scan of them (2026-12-09, `aa0e5ba`..`861032a`) and area B's (2026-12-09,
+`e005818`..`861032a`) found nothing, so both are covered for the release at `861032a`, and
+every area (A-D) is covered.
 
 ## Tuning decisions (checks turned off)
 

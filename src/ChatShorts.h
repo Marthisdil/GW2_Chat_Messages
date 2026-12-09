@@ -15,11 +15,17 @@
 #include <nlohmann/json.hpp>
 
 #include "Hotkey.h"
+#include "LiteDb.h"
 #include "MacroTree.h"
 
 namespace ChatShorts
 {
     constexpr const char* kFileName = "macros.db";
+    // The line text one import takes in all, a line counting each time a macro takes it: as much
+    // as the biggest file read, so only lines shared by many macros (or text that grew when it
+    // was repaired to UTF-8) can reach it. A long line used by thousands of macros would
+    // otherwise be copied for each of them, on the render thread.
+    constexpr size_t kMaxLineTextBytes = LiteDb::kMaxFileBytes;
 
     // Where Blish HUD keeps it unless its settings folder was moved:
     // <Documents>\Guild Wars 2\addons\blishhud\chat_shorts\macros.db.
@@ -47,7 +53,9 @@ namespace ChatShorts
     // Adds every macro in aCollections (LiteDb::Result::Collections) to aTree's top level, sorted
     // A-Z by title. Lines no macro points at (Chat Shorts leaves them behind when a macro is
     // deleted) are ignored. Voice commands and linked text files aren't taken (a warning counts
-    // them). Problems go into aWarnings. Returns the number of macros added.
+    // them). Each line is read once, however many macros take it; past kMaxLineTextBytes of line
+    // text, the rest of the macros are left out, with a warning. Problems go into aWarnings.
+    // Returns the number of macros added.
     size_t Build(const std::map<std::string, std::vector<nlohmann::json>>& aCollections, MacroTree::Tree& aTree,
                  std::vector<std::string>& aWarnings);
 }
