@@ -4,7 +4,7 @@ GW2 Chat Messages is a [Nexus](https://raidcore.gg/Nexus) addon for Guild Wars 2
 chat macros in folders and types them into chat for you.
 
 > **First public release:** it's been tested in game, but think of it as a beta: please
-> [report](Reporting-a-Problem) anything odd.
+> [report](Reporting-a-Problem) anything odd. More screenshots for these pages are coming soon.
 
 ![The macro library window](../images/library-window.png)
 

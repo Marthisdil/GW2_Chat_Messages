@@ -32,8 +32,8 @@ and leave **Error report** empty, or paste the [send log](Sending-Macros#send-lo
 **Copy to clipboard**) when a hotkey or a send didn't do what you expected. Fill in **Addon
 version** and **Build** by hand instead: they're
 at the top of the addon's settings (the gear at the end of the library's toolbar, or Nexus >
-Options > Chat Messages), for example "Chat Messages 2026.11.30.1412.Dev" and "Build abc1234,
-2026-11-30 14:12 UTC".
+Options > Chat Messages), for example "Chat Messages 2026.12.09.0548.Rel" and "Build abc1234,
+2026-12-09 07:17 UTC".
 
 ## What helps most
 
