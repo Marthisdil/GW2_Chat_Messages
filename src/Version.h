@@ -6,9 +6,9 @@
 // file (the DLL's File version / Product version in its Properties), so plain #defines only.
 
 #define CHATMSG_VER_YEAR    2026
-#define CHATMSG_VER_MONTH   11
-#define CHATMSG_VER_DAY     21
-#define CHATMSG_VER_TIME    1412
-#define CHATMSG_VER_CHANNEL "Dev"
-#define CHATMSG_VER_TAG     "2026.11.21.1412"
-#define CHATMSG_VER_TEXT    "2026.11.21.1412.Dev"
+#define CHATMSG_VER_MONTH   12
+#define CHATMSG_VER_DAY     9
+#define CHATMSG_VER_TIME    548
+#define CHATMSG_VER_CHANNEL "Rel"
+#define CHATMSG_VER_TAG     "2026.12.09.0548"
+#define CHATMSG_VER_TEXT    "2026.12.09.0548.Rel"

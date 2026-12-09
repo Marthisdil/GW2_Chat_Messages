@@ -66,11 +66,11 @@ the addon:
 All of that passed with `2ca43dd` except five checks, which the owner moved to **Can wait** on
 2026-12-07 (still to run, not needed for the release): W4 (What's new, needs a test build with a
 changelog section), G3 (action camera), R7 (a linked macro, needs session K), I6 (offline) and
-J9 (crafted files). One check came back after that: **J12** (the Blish HUD import), re-tested
-because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. It must pass before the
-release, since a broken import would ship to everyone.
+J9 (crafted files). One check came back after that: **J12** (the Blish HUD import), a re-test
+because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner decided on
+2026-12-09 that it doesn't hold up the release either (Can wait).
 
-The rest (**Can wait** in the Progress table) can be tested after the release: those five, Z, H,
+The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
 about looks. A failed check that comes up after the release is fixed in the next release like
 any other.
@@ -110,7 +110,7 @@ current build.
 | 18 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 19 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
-| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Before (J12 re-test only) |
+| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Can wait |
 | 22 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 23 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 24 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
