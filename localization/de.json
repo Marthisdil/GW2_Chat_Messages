@@ -798,6 +798,7 @@
     "Started the game (the addon loaded macros.json)": "Spiel gestartet (das Addon hat macros.json geladen)",
     "Settings": "Einstellungen",
     "Imported macro": "Importiertes Makro",
+    "Its macros' lines hold more than %zu MB of text in all. Only the first macros, up to that much, were read.": "Die Zeilen seiner Makros enthalten insgesamt mehr als %zu MB Text. Nur die ersten Makros, bis zu dieser Menge, wurden gelesen.",
     "\"%s\" was left out: none of its lines could be read (%zu aren't in the file, %zu are for a channel this addon doesn't know).": "\"%s\" wurde ausgelassen: keine seiner Zeilen konnte gelesen werden (%zu sind nicht in der Datei, %zu sind für einen Kanal, den dieses Addon nicht kennt).",
     "\"%s\" has no lines, so it was left out.": "\"%s\" hat keine Zeilen und wurde daher ausgelassen.",
     "It has more than %zu macros. Only the first %zu were read.": "Es hat mehr als %zu Makros. Nur die ersten %zu wurden gelesen.",

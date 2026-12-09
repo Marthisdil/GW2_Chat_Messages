@@ -1661,7 +1661,10 @@ folder**.)*
     marked REMOVED PLACEHOLDER as usual. Lines no macro points at (Chat Shorts leaves them
     behind) are ignored; a missing line, an unknown channel or more than 50 lines is a warning;
     a macro with no lines is left out. Voice commands and linked text files aren't taken
-    (counted in a warning). Text that isn't UTF-8 is repaired.
+    (counted in a warning). Text that isn't UTF-8 is repaired. Each line is read once, however
+    many macros take it, and one import takes at most 16 MB of line text in all, a line counting
+    each time a macro takes it (`ChatShorts::kMaxLineTextBytes`, the biggest file read): past that,
+    the rest of the macros are left out, with a warning.
   - **Where they go:** one new folder at the top level, **Imported** (editable in step 2, like a
     whole library; a taken name gets " (2)"), the macros in it sorted A to Z by title, no
     sub-folders (owner: flat, sort them afterwards).

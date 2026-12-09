@@ -800,6 +800,7 @@
     "Started the game (the addon loaded macros.json)": "Started the game (the addon loaded macros.json)",
     "Settings": "Settings",
     "Imported macro": "Imported macro",
+    "Its macros' lines hold more than %zu MB of text in all. Only the first macros, up to that much, were read.": "Its macros' lines hold more than %zu MB of text in all. Only the first macros, up to that much, were read.",
     "\"%s\" was left out: none of its lines could be read (%zu aren't in the file, %zu are for a channel this addon doesn't know).": "\"%s\" was left out: none of its lines could be read (%zu aren't in the file, %zu are for a channel this addon doesn't know).",
     "\"%s\" has no lines, so it was left out.": "\"%s\" has no lines, so it was left out.",
     "It has more than %zu macros. Only the first %zu were read.": "It has more than %zu macros. Only the first %zu were read.",

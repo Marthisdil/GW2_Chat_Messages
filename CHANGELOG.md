@@ -31,6 +31,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Security:** a macro file from someone else with one very long line (full of `{`, `[` or
   spaces) could freeze the game when that macro was opened in the editor. The check that offers
   to split a long line now takes the same time however the line is made up.
+- **Security:** a crafted Blish HUD `macros.db` could freeze the game during **Import > From
+  Blish HUD**, with a line full of `{` or with thousands of macros pointing at one long line.
+  Each line is now read once, and an import takes at most 16 MB of line text in all (a warning
+  says when the rest of the macros were left out). Real Chat Shorts files never come near it.
 
 ### Changed
 - **Smoother with a big library:** saving your macros, a backup and typing in a search box (the
