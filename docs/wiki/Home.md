@@ -44,6 +44,13 @@ chat macros in folders and types them into chat for you.
 3. Send it with **Send now**, a hotkey of your own, or the quick menu (right-click the chat
    bubble icon).
 
+## License
+
+From the next release on, the addon is licensed under the GNU LGPL v3 (LGPL-3.0-only): see
+[COPYING.LESSER](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/COPYING.LESSER) and
+[COPYING](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/COPYING). The first release,
+2026.12.09.0548, keeps the GPLv3 it was published under.
+
 ## Credits
 
 The addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), a

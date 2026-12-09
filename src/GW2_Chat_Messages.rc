@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #include "resource.h"
 #include "Version.h"
 #include "BuildStampGen.h" // build\obj\<config>\gen, written before every build
@@ -44,6 +45,7 @@ BEGIN
             VALUE "CompanyName",      "Marthisdil"
             VALUE "FileDescription",  "Chat Messages (Nexus addon for Guild Wars 2)"
             VALUE "FileVersion",      CHATMSG_VER_TEXT
+            VALUE "LegalCopyright",   "Copyright (C) 2026 Marthisdil. Licensed under the GNU LGPL v3 (LGPL-3.0-only)."
             VALUE "InternalName",     "GW2_Chat_Messages"
             VALUE "OriginalFilename", "GW2_Chat_Messages.dll"
             VALUE "ProductName",      "Chat Messages"

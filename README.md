@@ -181,6 +181,15 @@ To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-
 author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
 making it available.
 
+## License
+
+From the next release on, GW2 Chat Messages is licensed under the
+[GNU Lesser General Public License v3](COPYING.LESSER) (LGPL-3.0-only). The LGPL is a set of
+extra permissions on top of the [GNU General Public License v3](COPYING), so the repository has
+both texts. The first release, 2026.12.09.0548, was published under the GPLv3 alone and keeps
+that licence. The libraries in `vendor/` (Dear ImGui, nlohmann/json, the Nexus and MumbleLink
+headers) keep their own MIT licences.
+
 ## AI Disclosure
 
 This addon was built with the help of AI. Most of the code, design notes and documentation were
