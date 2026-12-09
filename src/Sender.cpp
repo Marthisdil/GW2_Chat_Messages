@@ -14,6 +14,7 @@
 
 #include <random>
 
+#include "CodePage.h"
 #include "Globals.h"
 #include "Localization.h"
 #include "MapNames.h"
@@ -139,13 +140,12 @@ namespace
     // Window-thread helpers (only called inside OnWindowThread).
     void PostToGame(HWND h, UINT msg, WPARAM w, LPARAM l) { g_Api->WndProc_SendToGameOnly(h, msg, w, l); }
 
-    void TypeUtf8(HWND h, const std::string& aText)
+    // aBytes are already in the PC's code page (CodePage::ToBytes): GW2's window isn't a Unicode
+    // window and reads WM_CHAR as one code page byte, as Windows hands it a keyboard's characters.
+    // A whole UTF-16 unit lost its high byte there (SEC-045: č became Enter).
+    void TypeBytes(HWND h, const std::string& aBytes)
     {
-        const int n = MultiByteToWideChar(CP_UTF8, 0, aText.data(), static_cast<int>(aText.size()), nullptr, 0);
-        if (n <= 0) return;
-        std::wstring w(static_cast<size_t>(n), L'\0');
-        MultiByteToWideChar(CP_UTF8, 0, aText.data(), static_cast<int>(aText.size()), w.data(), n);
-        for (wchar_t c : w) PostToGame(h, WM_CHAR, static_cast<WPARAM>(c), 1);
+        for (char c : aBytes) PostToGame(h, WM_CHAR, static_cast<WPARAM>(static_cast<unsigned char>(c)), 1);
     }
 
     // A full key press as the game's message loop would see it: down, char, up.
@@ -159,12 +159,17 @@ namespace
         PostToGame(h, WM_KEYUP, aVk, 1 | scan | (LPARAM(1) << 30) | (LPARAM(1) << 31));
     }
 
-    bool Type(const std::string& aText)
+    // Converts on the worker, before anything is typed: a character the code page doesn't have is
+    // never typed as something else. SendPlan already refused such a line; this is the backstop.
+    enum class ETyped { Done, NoWindow, Untypeable };
+    ETyped Type(const std::string& aText)
     {
+        std::string bytes;
+        if (!CodePage::ToBytes(aText, CodePage::kThisPc, bytes)) return ETyped::Untypeable;
         const HWND h = s_Hwnd.load();
-        // Copying aText may throw (out of memory) here on the worker, where WorkerMain catches it;
-        // the call itself runs inside OnWndProc's catch.
-        return OnWindowThread([h, aText] { TypeUtf8(h, aText); }); // NOLINT(bugprone-exception-escape): see above
+        // Copying the bytes may throw (out of memory) here on the worker, where WorkerMain catches
+        // it; the call itself runs inside OnWndProc's catch.
+        return OnWindowThread([h, bytes] { TypeBytes(h, bytes); }) ? ETyped::Done : ETyped::NoWindow; // NOLINT(bugprone-exception-escape): see above
     }
 
     bool Key(UINT aVk, wchar_t aChar)
@@ -296,9 +301,17 @@ namespace
                 break;
             }
             case EStep::Type:
+            {
                 if (!TextboxFocused()) { return where + TR("chat closed while typing."); }
-                if (!Type(step.Text)) { CloseChatIfOpen(); return where + TR("couldn't reach the game window."); }
+                const ETyped typed = Type(step.Text);
+                if (typed == ETyped::Untypeable)
+                {
+                    CloseChatIfOpen();
+                    return where + TR("it has characters that can't be typed into chat on this PC. Nothing more was typed and chat was closed.");
+                }
+                if (typed != ETyped::Done) { CloseChatIfOpen(); return where + TR("couldn't reach the game window."); }
                 break;
+            }
             case EStep::KeyTab:
                 // Only ever inside a focused chat box, never on the open game (where Tab targets enemies).
                 if (!TextboxFocused()) return where + TR("chat closed before the whisper message.");

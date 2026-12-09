@@ -1,5 +1,6 @@
 #include "SendPlan.h"
 
+#include <algorithm>
 #include <cstdint>
 
 #include "ChatLine.h"
@@ -45,6 +46,8 @@ namespace SendPlan
 
         bool HasControlChar(const std::string& s) { return ChatLine::ControlsToSpaces(s) != s; }
 
+        constexpr size_t kMissingListed = 8; // characters named in the error, then "..."
+
         // Whether a "/" chat could read as a command came from a placeholder value. aText is what's
         // typed into one box (from its start); aFromValue marks the bytes that came from a value
         // (shorter or empty = the rest was written by the user). Every "/" at the start, or right
@@ -82,7 +85,8 @@ namespace SendPlan
         }
     }
 
-    Plan Build(const std::vector<Line>& aLines, bool aIsCommander, const std::vector<Origin>& aOrigins)
+    Plan Build(const std::vector<Line>& aLines, bool aIsCommander, const std::vector<Origin>& aOrigins,
+               unsigned aCodePage)
     {
         Plan plan;
 
@@ -132,6 +136,21 @@ namespace SendPlan
             {
                 plan.Error = where + TR("it has a control character (like a tab or a line break) that can't be typed into chat.");
                 return plan;
+            }
+            // SEC-045: the game takes typed text only as the code page's bytes. A character the
+            // code page doesn't have can't be typed (the sender refuses it too).
+            {
+                std::vector<uint32_t> missing = CodePage::Missing(l.Message, aCodePage, kMissingListed + 1);
+                if (whisper)
+                    for (uint32_t cp : CodePage::Missing(l.WhisperTo, aCodePage, kMissingListed + 1))
+                        if (std::find(missing.begin(), missing.end(), cp) == missing.end()) missing.push_back(cp);
+                if (!missing.empty())
+                {
+                    plan.Error = where + Localization::Fmt(TR("it has characters that can't be typed into chat on this PC: %s. "
+                                                              "Take them out, or use other characters."),
+                                                           CodePage::Describe(missing, kMissingListed).c_str());
+                    return plan;
+                }
             }
             if (!aOrigins.empty())
             {
@@ -210,11 +229,11 @@ namespace SendPlan
     }
 
     Plan Prepare(const std::vector<Line>& aLines, bool aIsCommander, const Placeholders::Context& aContext,
-                 const std::function<bool()>& aStop)
+                 const std::function<bool()>& aStop, unsigned aCodePage)
     {
         // A line that can't be sent at all is refused before any placeholder is filled in.
         for (const Line& l : aLines)
-            if (!l.UnknownChannel.empty()) return Build(aLines, aIsCommander, {});
+            if (!l.UnknownChannel.empty()) return Build(aLines, aIsCommander, {}, aCodePage);
         std::vector<Line> lines = aLines;
         std::vector<Origin> origins(lines.size()); // which bytes came from values
         for (size_t i = 0; i < lines.size(); i++)
@@ -241,7 +260,7 @@ namespace SendPlan
         }
         // Built from the filled-in text, so the 199-character and control character checks are on
         // what's really typed, and a value can't start a command (SEC-013).
-        return Build(lines, aIsCommander, origins);
+        return Build(lines, aIsCommander, origins, aCodePage);
     }
 
     std::vector<Typed> Describe(const Plan& aPlan, const std::vector<Line>& aLines)

@@ -661,6 +661,22 @@ Right-click a macro in the quick menu > "Send to..." with a
 channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
 recipient. Advanced option? No (2026-11-26).
 
+### Paste lines the game can't take when typed (added 2026-12-09, from SEC-045)
+
+The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
+(on a Western PC) is refused (`docs/design.md`, "Typed as code page bytes"). Blish HUD's Chat
+Shorts sends such lines by pasting: clipboard, then Ctrl+V. The game still drops some characters
+even when pasted (☀ in the owner's test), so pasting doesn't make every line work.
+
+- **What it would take:** put the line on the clipboard, paste it into the focused chat box, put
+  the user's clipboard back. Ctrl+V needs Ctrl held as the game sees it: `CLAUDE.md` forbids
+  `SendInput` and pressing the user's modifiers, so this needs a way the game accepts from a
+  posted message (to find out first), or an exception to the input rules, decided by the owner.
+- **Risks:** the user's clipboard (other formats lost when it's put back; a clipboard manager
+  records the line), a paste into the wrong place if focus changes, and the input rules.
+- **Advanced option:** suggested yes: surprising (it touches the clipboard), and only for a few
+  lines. Owner to decide.
+
 ### Copy to clipboard as a fallback
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**

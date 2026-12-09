@@ -1736,6 +1736,16 @@ Rules this addon follows:
   needs no Ctrl presses. If testing shows the game ignores `WM_CHAR`, the fallback is
   clipboard + paste with the clipboard restored afterwards. Any modifier we press is released in
   a scope guard, whatever happens.
+- **Typed as code page bytes (SEC-045, 2026-12-09).** GW2's window isn't a Unicode window: a
+  keyboard's characters reach it as the PC's code page bytes (Windows converts them), and Nexus'
+  `WndProc_SendToGameOnly` passes our `WM_CHAR` on unconverted, so the game read a UTF-16 unit's
+  low byte (č U+010D was typed as Enter). So the sender types `CodePage::ToBytes` of the text:
+  the bytes a keyboard would give (East Asian code pages: two per character). A character the
+  PC's code page doesn't have (★, ♥, emoji on a Western PC) can't be typed at all:
+  `SendPlan::Build` refuses the line and names the characters, the editor marks them under the
+  line, and the sender refuses again before typing. Only pasting could send them (Blish HUD
+  does); that's an idea in `docs/todo.md`, not built. Assumed, not yet checked on a non-Western
+  PC: the game reads the bytes in the PC's code page, as it must for the keyboard.
 - **Open chat through Nexus game binds** (`GameBinds_Press/Release` with `GB_UiChatFocus` /
   `GB_UiSquadBroadcastChatFocus`), using the user's real game keys. If a bind is not set, show an
   alert telling the user to set it in Nexus. Never guess a key.

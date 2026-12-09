@@ -82,6 +82,7 @@ this section and runs the check.
 | Line 2: {txt} isn't available any more ... | The line still uses `{txt}` or `{json}`, which were removed. Edit the line to remove it. See [Placeholders](Placeholders). |
 | Line 2: a placeholder would start a chat command ... | A placeholder's value would have put a `/` where chat reads a command, so nothing was sent. See [Placeholders](Placeholders). |
 | Line 2: it has a control character ... | The line's own text has a tab, line break or another control character (for example from an imported file). Edit the line and send it again. |
+| Line 2: it has characters that can't be typed into chat on this PC: ★ (U+2605) ... | The game only takes typed characters from your Windows code page. Take the named characters out (see [Special characters](Editing-Macros#special-characters)). |
 | ... the GW2 API couldn't be reached | `{map}` needs the internet for a map it hasn't seen before. |
 | ... is set on 2 macros | Two active macros share this hotkey. Change one, or set filters that don't overlap. |
 | Your macros couldn't be saved | See the Nexus log. The addon keeps retrying. |

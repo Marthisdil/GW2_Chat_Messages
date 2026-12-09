@@ -380,6 +380,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
 - `src/SendPlan.*`: turns a macro's lines into the exact send steps (open chat, wait, clear leftover text with End + Backspace once per box, type, Tab
   for whispers, Enter, wait) and validates them. No Nexus or ImGui dependency. Tested by
   `tests/SendPlanTests.cpp`.
+- `src/CodePage.*`: text as the game gets it when typed (SEC-045): GW2's window isn't a Unicode
+  window, so typed text goes as the PC's code page bytes (`ToBytes`, no best-fit guesses, never
+  a control byte); a character the code page doesn't have can't be typed (`Missing`, `CanType`,
+  cached per character for the editor), and `SendPlan` refuses the line. windows.h only in the
+  .cpp; no Nexus or ImGui dependency. Tested by `tests/CodePageTests.cpp` with explicit code
+  pages.
 - `src/Sender.*`: runs a plan on its own thread. Keys and text are executed on the game's window
   thread via a private posted message handled in our WndProc hook (`WndProc_SendToGameOnly`).
   In-game checks live in `docs/in-game-tests.md`.

@@ -39,6 +39,7 @@
 #include "ChatLine.h"
 #include "ChatShorts.h"
 #include "ChatWait.h"
+#include "CodePage.h"
 #include "Cooldown.h"
 #include "EditorLayout.h"
 #include "ErrorReport.h"
@@ -3549,6 +3550,27 @@ namespace
             ImGui::TextColored(kWarnColor, T("Empty message."));
         if (Placeholders::UsesRemoved(aLine.Message) || Placeholders::UsesRemoved(aLine.WhisperTo))
             ImGui::TextColored(kErrorColor, T("{txt} and {json} aren't available any more: remove them, or this macro won't be sent."));
+        // SEC-045: characters this PC's code page doesn't have can't be typed (CodePage; SendPlan
+        // refuses the line). Every frame, but each character's answer is remembered, and a line too
+        // long to send (already marked) isn't scanned.
+        constexpr size_t kMaxScanBytes = ChatLine::kMaxChatLength * 4;
+        const bool whisper = aLine.Channel == EChannel::Whisper;
+        if (aLine.Message.size() <= kMaxScanBytes && (!whisper || aLine.WhisperTo.size() <= kMaxScanBytes))
+        {
+            constexpr size_t kListed = 8;
+            std::vector<uint32_t> missing = CodePage::Missing(aLine.Message, CodePage::kThisPc, kListed + 1);
+            if (whisper)
+                for (uint32_t cp : CodePage::Missing(aLine.WhisperTo, CodePage::kThisPc, kListed + 1))
+                    if (std::find(missing.begin(), missing.end(), cp) == missing.end()) missing.push_back(cp);
+            if (!missing.empty())
+            {
+                ImGui::TextColored(kErrorColor, T("Characters that can't be typed into chat on this PC: %s. This line won't be sent."),
+                                   CodePage::Describe(missing, kListed).c_str());
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard).\n"
+                                      "Characters such as stars or hearts can only be pasted, and the addon never uses the clipboard."));
+            }
+        }
     }
 
     enum class EEditMode { Lines, Raw };

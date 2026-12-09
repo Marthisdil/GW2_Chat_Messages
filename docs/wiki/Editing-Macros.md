@@ -168,6 +168,19 @@ yourself if you want both lines as emotes.
 <!-- screenshot: split-long-line.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a line over 199 characters with its Split into two lines button.*
 
+## Special characters
+
+The game only takes typed characters from your Windows code page, the set your keyboard types
+(on most Western PCs, "Western European": letters with accents, – , “ ” and €). The addon types
+every character of that set as written. A character outside it, like ★, ☀, ♥ or an emoji on a
+Western PC, can't be typed into chat at all, so a line with one isn't sent: a red line under it
+names the characters (for example "★ (U+2605)"), and **Preview** and **Send now** say the same.
+Take them out, or use other characters.
+
+Blish HUD's Chat Shorts can send some of them because it pastes the line from the clipboard.
+This addon never touches your clipboard, so it can't; the game itself also drops some of them
+(☀, for example) even when pasted.
+
 ## Chat links
 
 Waypoint, item and other chat links (like `[&BDAEAAA=]`) work as they are: paste them into the

@@ -61,6 +61,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixed | PR #178, commit `dbb9a83`, build `90a959c` |
 | [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
 | [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c` |
+| [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixing | PR (this branch, `feature/codepage-typing`) |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
 release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
@@ -852,6 +853,39 @@ made.
   random imports (titles that clash, differ in case, are too long, empty or another's numbered
   name); 4,999 macros with one title now take milliseconds instead of 58 s. Test in
   `tests/ChatShortsTests.cpp`.
+
+
+### SEC-045
+
+- **Found:** 2026-12-09 16:45 UTC, by hand, from the owner's in-game report: an imported Blish
+  HUD macro with ★ (U+2605) arrived without it, though Blish HUD sends it.
+- **Severity:** High (game input). It needs a line with such a character: written by the user,
+  imported or shared by someone else (an untrusted file), or a placeholder value (`{map}` in
+  another language). No file has to be crafted: ordinary letters of Central and Eastern European
+  languages do it.
+  **Where:** `src/Sender.cpp` (`TypeUtf8`, the Type step), on the game's window thread.
+- **Finding:** GW2's window isn't a Unicode window (`IsWindowUnicode` is false; class
+  `ArenaNet_Gr_Window_Class`). A keyboard's characters reach it as code page bytes, converted by
+  Windows. The sender posted each UTF-16 unit as a `WM_CHAR` through Nexus'
+  `WndProc_SendToGameOnly`, which hands it to the game unconverted, and the game kept the low
+  byte. In-game test on `66bb462` (Say, code page 1252): `1é2–3“4♥5★6日7` arrived as
+  `1é234e56å7`: – (U+2013) and “ (U+201C) became control bytes 0x13 and 0x1C and were dropped,
+  ♥ (U+2665) became `e`, ★ (U+2605) 0x05 (dropped) and 日 (U+65E5) `å`. So any character whose
+  low byte is a control code or a command character is typed as one: `č` (U+010D) as 0x0D, Enter,
+  which sends the line early; `ě` (U+011B) as 0x1B, Escape; `ĉ` (U+0109) as Tab; `į` (U+012F) as
+  `/`, which can start a chat command that SEC-013's check never saw (it checks code points, not
+  what's typed). In-game check B2 had passed with `日本` in its line: the wrong letters weren't
+  noticed.
+- **Fix:** the sender types the PC's code page bytes, as Windows does for a keyboard
+  (`CodePage::ToBytes`: `WideCharToMultiByte` on the PC's code page, no "best fit" stand-ins,
+  checked by a round trip, never a control byte or plain ASCII standing in for another
+  character). A character the code page doesn't have can't be typed at all: `SendPlan::Build`
+  refuses the line (the error names the characters, as "★ (U+2605)"), the editor marks it, and
+  the sender refuses it too before typing anything. Tests in `tests/CodePageTests.cpp`.
+  Pasting (what Blish HUD does) would send such characters, but the sender never uses the
+  clipboard: a separate idea in `docs/todo.md`.
+- **Decision (2026-12-09):** the owner approved the fix as proposed; pasting is for later.
+- **Status:** Fixing on `feature/codepage-typing`.
 
 ## Scan log
 

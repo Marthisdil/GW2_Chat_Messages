@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "CodePage.h"
 #include "MacroTree.h"
 #include "Placeholders.h"
 
@@ -82,9 +83,11 @@ namespace SendPlan
     //    reads commands as the text arrives and a channel command ("/g ") empties the box, so that's
     //    a "/" at the start of a box we type into, or right after a command word and its spaces
     //    ("/g /w Name"), on any channel, after any kind of space.
-    // aOrigins: empty, or one per line.
+    // Refused (SEC-045): typed text with a character code page aCodePage doesn't have (CodePage):
+    // the game only takes typed text as that code page's bytes, so it can't be typed.
+    // aOrigins: empty, or one per line. aCodePage: this PC's unless a test gives one.
     Plan Build(const std::vector<MacroTree::Line>& aLines, bool aIsCommander,
-               const std::vector<Origin>& aOrigins = {});
+               const std::vector<Origin>& aOrigins = {}, unsigned aCodePage = CodePage::kThisPc);
 
     // Fills in the placeholders of every line's message and whisper recipient, then Build()s the
     // plan from the filled-in text with their origins. This is everything a send does before it
@@ -92,7 +95,8 @@ namespace SendPlan
     // error, Plan::Error is "Line N: <error>" and there are no steps. aStop (optional) is asked
     // before each field; when it says true, Plan::Error is "Stopped.".
     Plan Prepare(const std::vector<MacroTree::Line>& aLines, bool aIsCommander,
-                 const Placeholders::Context& aContext, const std::function<bool()>& aStop = {});
+                 const Placeholders::Context& aContext, const std::function<bool()>& aStop = {},
+                 unsigned aCodePage = CodePage::kThisPc);
 
     // What a plan types, line by line, for the preview: the text in the chat box as the game gets
     // it. Plans with an Error have no lines.
