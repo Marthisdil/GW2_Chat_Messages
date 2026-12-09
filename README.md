@@ -2,7 +2,7 @@
 
 Chat macros for Guild Wars 2, as a [Nexus](https://raidcore.gg/Nexus) addon.
 
-> **Status:** first public release. It's been tested in game, but think of it as a beta: please
+> **Status:** early releases. They're tested in game, but think of them as a beta: please
 > [report](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Reporting-a-Problem) anything
 > odd. Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
 
