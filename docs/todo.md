@@ -4,12 +4,14 @@ A place to collect ideas, brainstorming and possible features before they are de
 Items here are **not decided**. Once an item is agreed, move it into `docs/design.md` (or a PR)
 and remove it here.
 
-The sections are in priority order (ranked 2026-11-23, updated the same day after the security
-scan plan; sections 1 and 5 re-ranked 2026-11-24; section 2 refilled from section 5 on 2026-11-26, and the Blish HUD import moved to section 1): release blockers first, then quick wins,
+The sections are in priority order: what comes next after the first release, then quick wins,
 bigger features, later items, and new ideas still to discuss. Within each section, items are in
 priority order too.
 
-## 1. Before a first public release
+## 1. Next, after the first release
+
+The first public release, 2026.12.09.0548.Rel, came out on 2026-12-09 (a regular GitHub release,
+presented as a beta). These are left over from getting there:
 
 ### Frame rate: the library window and a small library (added 2026-12-07)
 
@@ -24,24 +26,16 @@ of the frame; a table instead of a chart, so no screenshot). Left from it:
 
 ### In-game testing
 
-Work through `docs/in-game-tests.md`. As of 2026-12-07 (build `2ca43dd`), **all of priority 1**
-(game input and sending) is done (in its "Done" section): sessions A, B, C, D, E, F (F1 with
-Ctrl+Shift+F1, since Ctrl+F1 is another program's Windows shortcut on the owner's PC), AB, AD,
-X (X6, the frame rate with a big library, passed with `b01dbfd` after five rounds of fixes)
-and L (the final checks). Also with `2ca43dd`: priority 2's V, P, T and O and priority 3's Y and
-N passed in full; W, G, R, I and J passed but for one check each, still to run (W4 needs a test
-build with a changelog section, G3 action camera, R7 needs session K, I6 offline, J9 crafted
-files). Left after those: Z, H, U, K, S and priority 4 (all "Can wait" for the Beta). The
-"Progress" table has where each session stands.
+Work through `docs/in-game-tests.md`. Everything the first release needed has passed (all of
+priority 1, and priorities 2 and 3 but for the checks below). Still to run, none of them holding
+anything up:
+- **X1** again, on a build made on your own PC (now a Rel version: the recorder must still show);
+- **W4** (needs a test build with a changelog section), **G3** (action camera), **R7** (needs
+  session K), **I6** (offline), **J9** (crafted files);
+- the **J12** re-test (the Blish HUD import, rewritten for SEC-041, SEC-043 and SEC-044);
+- then sessions Z, H, U, K, S and priority 4.
 
-The Blish HUD import (Chat Shorts' macros.db) was built on 2026-11-28 ("Import / export" in
-`docs/design.md`).
-
-Reading the player's game and Nexus keys for the hotkey warnings (1.3) was built on 2026-12-03
-("Game keys" in `docs/design.md`, wiki page Game-Keys).
-
-Waiting for the player to finish typing in chat was built on 2026-12-03 ("Waiting for chat" in
-`docs/design.md`, wiki page Sending-Macros).
+The "Progress" table has where each session stands.
 
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
@@ -55,51 +49,22 @@ bug.
 
 ## 2. Quick wins
 
-Built so far (in `docs/design.md`): the remaining messages translated ("Languages"), the filters'
-map search ("Features"), the default-key warning ("Input safety", hotkeys), and the import and
-export folders, ready to open ("Import / export"), Preview next to Send now ("Features"), the
-per-macro hotkey cooldown ("Input safety", hotkeys), and the starter library with its
-reserved id and "ask first, replace" button ("Starter library"), backups on a schedule with
-a Restore tab ("Backups"), favourites and recently sent in the quick menu, and favourites shown
-everywhere whatever the filters, folders too, at most 10 ("Features"), all on 2026-11-23. What was left out of them is under section 4.
+Small, low-risk items, smallest and safest first. Everything built from this section so far is
+in `docs/design.md`, under the names the items had here.
 
-Re-ranked 2026-11-23 after the starter library: smallest and safest first. "Export a selection"
-(owner, 2026-11-24) was built the same day ("Import / export"), and so were filters on folders
-("Features", Filters).
-
-Refilled 2026-11-26 (owner): six items moved up from section 5, all small, low risk and useful
-to everyone, smallest first.
-Own language files outside Advanced options (their own opt-in) and the future compatibility of
-language files were built on 2026-11-26 ("Languages", in `docs/design.md`).
-Duplicate a macro, notes on a macro and refreshing the map list after a game update were built
-on 2026-11-26 ("Features" and "Map names", in `docs/design.md`). Splitting a long line was
-built on 2026-11-28 ("Split a long line").
-
-Moved up 2026-12-02 (owner): four ideas from section 5, rated small or tiny (each says why). The
-section is re-ranked smallest and safest first: the channel tags, the setup check, folder
-colours, the quick menu keys, the send log (it touches the sender), then the Pie UI theme (an
-untrusted input from another addon). The setup check was built on 2026-12-02 ("Check my setup",
-in `docs/design.md`).
 Dropped 2026-12-03 (owner): "Brainstorm: catch keys that Windows gives to other programs" (find
 which key another program's Windows shortcut took during **Set...**). Not worth it: Windows never
 passes such a key on, so a sweep of about 500 combos could only list the taken keys, not the one
 pressed, and still miss programs that use keyboard hooks; a system-wide hook looks like a
 keylogger to anti-virus tools, and raw input would replace the game's own. The **Set...** hint
-(#146, reworded the same day) already tells the player to pick a different key, and a set hotkey
-that's taken still gets the editor's red line and the Check my setup line.
-The channel tags, the quick menu keys and the send log were built on 2026-12-02, before the beta
-("Channel names after macros", "Quick menu search" under "Features", and "Send log", in
-`docs/design.md`). The send log didn't need the sender after all: it's built on the render
-thread from what the UI already learns when a send starts and ends.
-Folder colours and Pie UI's theme (with its own checkbox, always shown) were built on 2026-12-04
-("Folder colours" and "Pie UI theme" in `docs/design.md`). The section is empty until more ideas
-move up.
-Added 2026-12-06 (owner): "Send one line at random", first in the list, to build before the first
-Beta. Built the same day ("Send one line at random" in `docs/design.md`). The section is empty
-again until more ideas move up.
-Added 2026-12-07 (owner): "Pin to Favourites".
+already tells the player to pick a different key, and a set hotkey that's taken still gets the
+editor's red line and the Check my setup line.
 
 ### Pin to Favourites (added 2026-12-07, owner)
+
+**Not built yet:** decided, next to build. It also covers "Favourites in your own order"
+(suggested 2026-11-23, removed from section 5 on 2026-12-09): pinned items keep an order you
+choose.
 
 Pin folders and macros to the top of the quick menu's **Favourites**, in an order you choose, and
 pin or unpin them straight from the menu instead of only from the library.
@@ -151,12 +116,9 @@ Proposed, to confirm when it's built (my calls):
 
 ## 3. Bigger features
 
-Re-ranked 2026-12-02 (owner): six ideas came up from section 5, rated medium or large (each says
-why), and the step-by-step macros are new. Order: what helps the first release (the test
-checklist), then what most players see or use, then the bigger pickers, then the items that
-need more brainstorming and sit closest to ArenaNet's macro policy. The test checklist was
-built on 2026-12-02 ("Test checklists" in `docs/design.md`). On 2026-12-04 the owner put
-chained macros at the top; they replace the step-by-step macros item.
+Medium and large items. Order (owner, 2026-12-04): chained macros first (they replace the
+step-by-step macros), then what most players see or use, then the bigger pickers, then the
+items that need more brainstorming and sit closest to ArenaNet's macro policy.
 
 ### Chained macros: one button that steps through a list (added 2026-12-04, owner)
 
@@ -630,7 +592,7 @@ owner 2026-11-23, documented in the README and the wiki's Sending Macros page). 
 
 Re-ranked 2026-12-02 (brainstorm after #128-#132), most worth doing first. Each idea is weighed
 for players (how many need it, how often) and for development (size, risk to game input, and
-whether it helps finish section 1: testing and the first release). In short: small things that
+whether it helps finish section 1). In short: small things that
 help new players and the in-game testing first (setup check, send log, test checklist, lock),
 then sharing and everyday comfort, then looks, then the Advanced-only and big items, and last
 what touches the input path the most. Earlier history: ranked 2026-11-23 and 2026-11-24;
@@ -698,12 +660,6 @@ not keep them.)
 Right-click a macro in the quick menu > "Send to..." with a
 channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
 recipient. Advanced option? No (2026-11-26).
-
-### Favourites in your own order (suggested 2026-11-23)
-
-Drag favourites into an order of their own in the quick
-menu, instead of library order (the first version uses library order). Advanced option? No
-(2026-11-26).
 
 ### Copy to clipboard as a fallback
 
