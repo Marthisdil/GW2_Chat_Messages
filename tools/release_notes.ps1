@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Writes one version's notes from CHANGELOG.md, for the GitHub release's text.
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools\release_notes.ps1 -Version 2026.11.21.1412 -Out notes.md
 # The section is the one tools\set_version.ps1 wrote: "## [2026.11.21.1412] - 2026-11-21 (Dev)",

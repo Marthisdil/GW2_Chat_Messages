@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // "Send one line at random" (Node::RandomLine): which of a macro's lines a send picks.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for Backups (schedule, file names, which copies to delete, the setting).
 
 #include "Backups.h"

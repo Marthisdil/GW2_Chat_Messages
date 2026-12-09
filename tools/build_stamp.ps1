@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Writes the build stamp header (git commit, uncommitted-changes flag, UTC build time).
 # Run by the .vcxproj before every build; the output lives under build\ and is never committed.
 # The release version is separate: tools\set_version.ps1 writes src\Version.h once per release.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Advanced options (docs/design.md, "Advanced options"): features most players never need, kept

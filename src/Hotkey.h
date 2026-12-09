@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // A macro's hotkey: one key or mouse button plus Ctrl/Alt/Shift (docs/design.md, "Hotkeys").

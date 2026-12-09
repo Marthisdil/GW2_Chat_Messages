@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Macros from Blish HUD's Chat Shorts module (agaertner's bhm-chat-macros), for the Import

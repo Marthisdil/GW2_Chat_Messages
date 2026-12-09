@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Runs every standalone test. Build and run: tools\run_tests.ps1 (CI runs it too).
 
 #include "TestCheck.h"

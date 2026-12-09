@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Turns a macro's lines into the exact steps the sender performs in game.

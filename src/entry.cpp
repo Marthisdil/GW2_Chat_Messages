@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // GW2 Chat Messages - Nexus addon entry point.
 //
 // Build as an x64 DLL via GW2_Chat_Messages.sln. Dependencies live in vendor/

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/CodePage.cpp: text turned into the bytes the game gets when it's typed
 // (GW2's window isn't a Unicode window: SEC-045). Code pages are given explicitly, so the results
 // don't depend on the PC running the tests.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Text as the game gets it when it's typed on a keyboard (SEC-045).

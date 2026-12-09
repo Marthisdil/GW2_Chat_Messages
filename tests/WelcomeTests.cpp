@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/Welcome.cpp and src/ReleaseNotes.cpp (the first-run welcome, the tour
 // and the update notes).
 

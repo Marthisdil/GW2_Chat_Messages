@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Paths <-> UTF-8 text that never throws (SEC-020, SEC-024). std::filesystem's u8string() and

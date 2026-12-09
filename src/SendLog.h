@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The send log (docs/design.md, "Send log"): the last sends, from anywhere (Send now, a hotkey,

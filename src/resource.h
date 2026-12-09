@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Embedded PNGs (resource type "PNG", as required by Nexus' Textures_*FromResource).

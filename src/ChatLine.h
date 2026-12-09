@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Chat lines as text: the raw edit format, what gets typed into chat, and length checks.

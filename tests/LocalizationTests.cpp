@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/Localization.cpp (language files and their checks), plus a check of
 // the shipped files in localization\ (run from the repository root: tools\run_tests.ps1 does).
 

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Builds and runs the standalone unit tests (tests\*.cpp + the Nexus-free sources they test).
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_tests.ps1
 # Output goes to build\tests\ (ignored by git). Exits non-zero if a test fails.

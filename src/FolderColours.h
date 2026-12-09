@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // Folder colours (docs/design.md, "Folder colours"): the palette a folder's name can be drawn in.
 // A folder saves the palette's key ("blue") in macros.json, never RGB, so a later version can

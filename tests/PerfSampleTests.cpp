@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for PerfSample (the frame recorder's sample library).
 
 #include "PerfSample.h"

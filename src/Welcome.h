@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The first-run welcome and the library tour (docs/design.md, "First-run welcome and tour").

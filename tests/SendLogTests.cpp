@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for SendLog (the send log's entries and text, and the channel summary after a macro's name).
 
 #include <string>

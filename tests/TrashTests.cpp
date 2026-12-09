@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for the trash bin in src/MacroTree.cpp (no Nexus, no ImGui).
 
 #include <string>

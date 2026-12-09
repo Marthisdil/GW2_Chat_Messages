@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/PieTheme.cpp: Pie UI's theme payload (an untrusted input from another
 // addon) is checked before it's read, and the setting is off unless saved as true.
 

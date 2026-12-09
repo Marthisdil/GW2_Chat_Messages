@@ -4,7 +4,8 @@ Thanks for wanting to help with GW2 Chat Messages. There are three ways to contr
 translations, bug reports and ideas, and code.
 
 By contributing (a translation, text or code), you agree that your contribution is published
-under this repository's license, the [GNU GPL v3](LICENSE), like the rest of the addon.
+under this repository's license, the [GNU LGPL v3](COPYING.LESSER) (LGPL-3.0-only, which builds
+on the [GNU GPL v3](COPYING)), like the rest of the addon.
 
 ## Translations
 

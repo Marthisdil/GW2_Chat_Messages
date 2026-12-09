@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Checks that a DLL doesn't contain the frame recorder (src/PerfRecorder.*) or the test
 # checklists (src/Checklist.* and their two lists), which are only for builds made on the owner's
 # PC. CI runs it on every DLL it builds, and the Release workflow before publishing, so no

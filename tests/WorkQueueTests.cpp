@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for WorkQueue (the background thread that writes files off the render thread).
 
 #include <atomic>

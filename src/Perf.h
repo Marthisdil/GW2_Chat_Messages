@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The frame recorder's rules (docs/performance.md, "The frame recorder"): what one frame and one

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Minimal test helper shared by the standalone tests (tests/TestMain.cpp runs them all).

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Writes build\compile_commands.json for clangd (code navigation and errors in editors).
 # MSBuild doesn't write one, so this reads the .vcxproj (its .cpp files, include folders and
 # defines) and tools\run_tests.ps1 (the test files). clangd finds the file in build\ by itself.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The frame recorder (docs/performance.md, "The frame recorder"): times every frame of the game

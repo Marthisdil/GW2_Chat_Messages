@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for ChatWait (holding a macro until the player has finished typing in chat).
 
 #include <string>

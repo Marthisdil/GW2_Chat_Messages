@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 <#
 .SYNOPSIS
   Uploads files to VirusTotal, waits for the scan, and writes a summary (Markdown and JSON).

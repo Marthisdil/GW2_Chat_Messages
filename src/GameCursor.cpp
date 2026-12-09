@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #include "GameCursor.h"
 
 #include "CursorSize.h"

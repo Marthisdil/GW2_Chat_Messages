@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Reads the player's game and Nexus key files (GameBinds.h) on the writer thread and hands the

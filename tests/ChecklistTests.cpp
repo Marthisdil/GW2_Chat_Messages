@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for Checklist (the in-game test and screenshot checklists, local builds only). They also
 // read the real docs/in-game-tests.md and docs/screenshots.md, so a change to their format that
 // the checklists can't read fails here.

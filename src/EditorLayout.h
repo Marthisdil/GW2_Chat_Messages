@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The macro editor's layout rules (docs/design.md, "Macro editor layout"): which folding sections

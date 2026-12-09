@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // "Check my setup" (docs/design.md, "Check my setup"): what a player needs for the addon to send,

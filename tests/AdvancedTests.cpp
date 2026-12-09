@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for Advanced (the features behind the "Advanced options" checkbox).
 
 #include <nlohmann/json.hpp>
