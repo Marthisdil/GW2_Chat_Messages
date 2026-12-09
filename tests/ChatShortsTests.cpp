@@ -4,8 +4,10 @@
 #include "TestCheck.h"
 
 #include <algorithm>
+#include <chrono>
 #include <filesystem>
 #include <fstream>
+#include <set>
 #include <string>
 
 #include <nlohmann/json.hpp>
@@ -265,6 +267,30 @@ namespace
         for (const auto& c : t7.Root().Children)
             for (const Line& l : c->Lines)
                 CHECK(l.Message == "at {wp}" && l.WhisperTo.size() == ChatLine::kMaxRecipientLength);
+
+        // SEC-044: thousands of macros with one title. The names are as before ("X", "X (2)" to
+        // "X (1000)", the rest left out), but a taken number isn't tried again for each macro
+        // (that took about a minute here). A title that's another's numbered name, and a name
+        // already in the tree, are still seen as taken.
+        json same;
+        same["chat_lines"].push_back({{"_id", Oid(Id(1))}, {"channel", "Say"}, {"message", "x"}});
+        same["chat_macros"].push_back({{"_id", Oid(Id(100))}, {"title", "x (3)"}, {"lines", json::array({Ref(Id(1))})}});
+        same["chat_macros"].push_back({{"_id", Oid(Id(101))}, {"title", "Old"}, {"lines", json::array({Ref(Id(1))})}});
+        for (int i = 0; i < 4997; i++)
+            same["chat_macros"].push_back({{"_id", Oid(Id(200 + i))}, {"title", "X"}, {"lines", json::array({Ref(Id(1))})}});
+        Tree t8;
+        CHECK(t8.AddMacro(nullptr, "old").Ok);
+        std::vector<std::string> w8;
+        const auto start = std::chrono::steady_clock::now();
+        CHECK(ChatShorts::Build(same, t8, w8) == 1001);
+        CHECK(std::chrono::steady_clock::now() - start < std::chrono::seconds(20)); // the old way: about a minute
+        std::set<std::string> names8;
+        for (const auto& c : t8.Root().Children) names8.insert(c->Name);
+        CHECK(names8.size() == 1002);
+        CHECK(names8.count("old") && names8.count("Old (2)") && names8.count("x (3)"));
+        CHECK(names8.count("X") && names8.count("X (2)") && !names8.count("X (3)") && names8.count("X (4)") && names8.count("X (1000)"));
+        CHECK(w8.size() == 4997 - 999); // X, X (2), X (4) to X (1000) were free
+        CHECK(!w8.empty() && w8.back().find("X (1000)") != std::string::npos);
     }
 
     // The sample: a real Chat Shorts macros.db, its text replaced by filler (tests/samples).

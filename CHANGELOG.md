@@ -33,9 +33,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   to split a long line now takes the same time however the line is made up.
 - **Security:** a crafted Blish HUD `macros.db` could freeze the game, or run it out of memory,
   during **Import > From Blish HUD**: with a line full of `{`, with thousands of macros pointing
-  at one long line, or by reusing its own blocks. Each line is now read once, an import takes at
-  most 16 MB of line text in all (a warning says when the rest of the macros were left out), and
-  blocks used twice are left out as damaged. Real Chat Shorts files never come near these limits.
+  at one long line or sharing one title, or by reusing its own blocks. Each line is now read
+  once, an import takes at most 16 MB of line text in all (a warning says when the rest of the
+  macros were left out), blocks used twice are left out as damaged, and a repeated title finds
+  its next free number at once. Real Chat Shorts files never come near these limits.
 
 ### Changed
 - **Smoother with a big library:** saving your macros, a backup and typing in a search box (the

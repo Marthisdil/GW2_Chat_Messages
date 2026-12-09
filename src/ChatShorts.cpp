@@ -235,6 +235,16 @@ namespace ChatShorts
             }
         };
 
+        // The top level's macro names as CheckName compares them, and per title the first number
+        // that may still be free (1 = the title itself): a taken name stays taken while this runs,
+        // so a title repeated thousands of times doesn't try every number again, each against every
+        // macro added (SEC-044: 4,999 macros with one title took about a minute).
+        std::set<std::string> taken;
+        for (const auto& c : aTree.Root().Children)
+            if (c->Type == ENodeType::Macro) taken.insert(Lower(c->Name));
+        std::map<std::string, int> nextNumber;
+        std::map<std::string, std::string> noneFree; // per title with every number taken: why it was left out
+
         size_t added = 0, links = 0, voice = 0;
         size_t textBytes = 0; // line text taken so far, all macros together (kMaxLineTextBytes)
         bool full = false;
@@ -293,11 +303,12 @@ namespace ChatShorts
                                                       Exchange::kMaxImportItems - 1, Exchange::kMaxImportItems - 1));
                 break;
             }
-            // Chat Shorts allows the same title twice; here a later one becomes "Title (2)".
-            Result r = aTree.AddMacro(nullptr, title);
-            for (int n = 2; !r.Ok && n <= 1000; n++)
+            // Chat Shorts allows the same title twice; here a later one becomes "Title (2)", up to
+            // "Title (1000)".
+            const auto candidate = [&title](int aN)
             {
-                const std::string suffix = " (" + std::to_string(n) + ")";
+                if (aN == 1) return title;
+                const std::string suffix = " (" + std::to_string(aN) + ")";
                 std::string base = title;
                 // Shortened a whole character at a time: its continuation bytes, then its first byte.
                 while (!base.empty() && base.size() + suffix.size() > kMaxNameLength)
@@ -305,7 +316,25 @@ namespace ChatShorts
                     while (!base.empty() && (static_cast<unsigned char>(base.back()) & 0xC0) == 0x80) base.pop_back();
                     if (!base.empty()) base.pop_back();
                 }
-                r = aTree.AddMacro(nullptr, base + suffix);
+                return base + suffix;
+            };
+            int& next = nextNumber.emplace(title, 1).first->second;
+            Result r = Result::Fail(std::string());
+            for (; next <= 1000; next++)
+            {
+                const std::string name = Tree::CleanName(candidate(next));
+                if (name.empty() || taken.count(Lower(name))) continue;
+                r = aTree.AddKnownFree(nullptr, ENodeType::Macro, name);
+                if (r.Ok) { taken.insert(Lower(name)); next++; }
+                break;
+            }
+            // None free: the same error as adding the last one tried (found once per title; the
+            // macro it names stays where it is).
+            if (!r.Ok && next > 1000)
+            {
+                auto known = noneFree.find(title);
+                if (known == noneFree.end()) known = noneFree.emplace(title, aTree.AddMacro(nullptr, candidate(1000)).Error).first;
+                r = Result::Fail(known->second);
             }
             if (!r.Ok)
             {
