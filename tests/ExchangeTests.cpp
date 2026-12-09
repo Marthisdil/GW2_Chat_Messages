@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/Exchange.cpp (import and export).
 
 #include <chrono>

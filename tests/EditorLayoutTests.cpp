@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/EditorLayout.cpp (the macro editor's folding sections and note summary).
 
 #include <string>

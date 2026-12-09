@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/MacroTree.cpp (no Nexus, no ImGui).
 // Build and run: tools\run_tests.ps1 (CI runs it too).
 

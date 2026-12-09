@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for the macro filters in src/MacroTree.cpp (game mode + map ids).
 
 #include <string>

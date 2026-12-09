@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #include "PerfSample.h"
 
 // Only in builds made on the owner's PC and in the unit tests (PerfSample.h).

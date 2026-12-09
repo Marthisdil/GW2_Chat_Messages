@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Map names from the official GW2 API (/v2/maps, no API key), cached on disk in

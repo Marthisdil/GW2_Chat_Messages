@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #include "PerfRecorder.h"
 
 // Only in builds made on the owner's PC (PerfRecorder.h). Without CHATMSG_PERF_RECORDER this

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Sums up a frame recorder file (<GW2>\addons\GW2_Chat_Messages\perf\perf_..._UTC.csv): how long the
 # game's frames took, how much of that was this addon, which parts of it, and the slowest frames
 # with what happened around them. The recorder is only in builds made on the owner's PC

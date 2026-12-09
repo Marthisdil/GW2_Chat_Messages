@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for src/LiteDb.*: reading LiteDB 5 files (Blish HUD Chat Shorts' macros.db), and that a
 // damaged or crafted file never crashes the reader (docs/security-review.md, untrusted input).
 

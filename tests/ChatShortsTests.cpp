@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for src/ChatShorts.* and Exchange::FromChatShorts: macros from Blish HUD's Chat Shorts
 // module (docs/design.md, "Import / export", "From Blish HUD").
 

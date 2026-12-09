@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for SetupCheck ("Check my setup": the facts turned into the list shown in the settings).
 
 #include <string>

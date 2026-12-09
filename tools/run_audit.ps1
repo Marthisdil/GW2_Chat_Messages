@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # The clang part of the security audit (docs/security-audit.md): clang-tidy (checks in
 # .clang-tidy) and clangd --check on our own sources, using build\compile_commands.json.
 # Reports go to build\audit\ (ignored by git); a summary is printed at the end.

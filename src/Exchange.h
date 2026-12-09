@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Import and export of folders and macros (docs/design.md, "Import / export").

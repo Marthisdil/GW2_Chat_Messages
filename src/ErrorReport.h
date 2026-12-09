@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Error messages shown in their own window (docs/design.md, "Error window"): what went wrong,

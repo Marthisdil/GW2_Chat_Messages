@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The library's search box (docs/design.md, "Search"): which folders and macros match what was

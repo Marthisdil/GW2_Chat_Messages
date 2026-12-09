@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Draws the Chat Messages Quick Access icons (64x64 PNG, transparent): icon.png + icon_hover.png.
 # A quick bubble: a parchment speech bubble with a lightning bolt in it (a chat message sent in
 # one press; chosen 2026-11-25, replacing the scroll). Palette matches Nexus/Raidcore icons

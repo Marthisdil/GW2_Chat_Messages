@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // A small blocking HTTP(S) GET built on WinHTTP (same approach as the GW2_WvW_Info addon).

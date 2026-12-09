@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Link files: a macro kept in step with a .txt file in the raw format (one chat line per row),

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for the saved-file rules (docs/design.md, "Saved files"): every format's sample
 // file still reads, fields from a newer version are kept and written back, a newer library is
 // read-only, an unknown channel is never sent, and the trash bin's times are UTC.

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Waiting for chat (docs/design.md, "Waiting for chat"): with the setting on, a macro started from

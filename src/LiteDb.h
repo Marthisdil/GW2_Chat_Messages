@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // A small read-only reader for LiteDB 5 data files (file version 8), the database Blish HUD's

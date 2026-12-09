@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 <#
 .SYNOPSIS
   Holds a key combination as a Windows global shortcut until you press Enter, the way an overlay

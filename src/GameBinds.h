@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The player's own game and Nexus keys, read from their files, so the hotkey warnings name what a

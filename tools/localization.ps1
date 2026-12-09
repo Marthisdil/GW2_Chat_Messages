@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Keeps localization\ in step with the code (docs/design.md, "Languages").
 #
 # The addon's English text is the key: every T("..."), TR("...") and TX("...") literal in src\ is a text to

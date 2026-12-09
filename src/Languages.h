@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Which language the addon's own text is shown in (docs/design.md, "Languages"): the built-in

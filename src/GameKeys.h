@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Guild Wars 2's default keybinds (PC, US keyboard), so the hotkey editor can warn when a macro's

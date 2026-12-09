@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Placeholders in macro text, filled in at send time (docs/design.md, "Placeholders").

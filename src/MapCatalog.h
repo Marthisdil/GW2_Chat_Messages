@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The map list behind the filter editor's map picker and {map} (docs/design.md, "Filters" and

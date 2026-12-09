@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The build stamp: which commit a DLL was built from and when (UTC), e.g.

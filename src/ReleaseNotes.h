@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // "What's new": the notes shown once after an update, from CHANGELOG.md (built into the DLL as

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Puts captured screenshots into the docs (see docs/screenshots.md).
 # For every row marked "Needed" whose PNG now exists in docs\images\:
 #   - each "<!-- screenshot: name.png ... -->" placeholder in README.md and docs\wiki\*.md is

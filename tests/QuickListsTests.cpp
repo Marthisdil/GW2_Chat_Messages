@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for QuickLists (favourites and recently sent in the quick menu) and the favourite mark.
 
 #include <string>

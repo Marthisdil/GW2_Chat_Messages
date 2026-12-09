@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for CursorSize (how far the game's cursor reaches, for tooltip placement).
 
 #include "CursorSize.h"

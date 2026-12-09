@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/ErrorReport.cpp (the error window's queue and clipboard text).
 
 #include <string>

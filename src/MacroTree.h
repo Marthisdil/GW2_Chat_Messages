@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The macro library: a tree of folders and macros (docs/design.md, "Data model").

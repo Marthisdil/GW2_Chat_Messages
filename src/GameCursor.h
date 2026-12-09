@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Keeps our tooltips clear of the game's mouse cursor (docs/design.md, "Tooltips and the cursor").

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Draws the settings gear for the library's toolbar (64x64 PNG, transparent): resources\icons\gear.png.
 # A bold, simple cog (six wide teeth, a clear centre hole) in plain white, so the addon can tint it
 # with the text colour and it reads at toolbar size (docs/design.md, "Settings window"; it replaced

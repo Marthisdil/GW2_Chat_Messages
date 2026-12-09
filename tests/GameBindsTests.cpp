@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/GameBinds.cpp (the player's game and Nexus keys from their files).
 // Made-up samples only: never a player's real file.
 

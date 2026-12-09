@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/ChatLine.cpp (raw edit format, typed text, lengths).
 
 #include <string>

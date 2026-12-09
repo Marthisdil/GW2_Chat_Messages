@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/PathText.cpp: path text that never throws (SEC-020, SEC-024).
 
 #include <filesystem>

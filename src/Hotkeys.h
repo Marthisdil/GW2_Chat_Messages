@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Listens for macro hotkeys in the game window's messages (docs/design.md, "Hotkeys").

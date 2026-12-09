@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for RandomLine ("Send one line at random": which line a send picks).
 
 #include "RandomLine.h"

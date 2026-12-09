@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // Pie UI's theme (docs/design.md, "Pie UI theme"): the rules for its colour palette, which another
 // addon (Pie UI, https://github.com/PieOrCake/pie_ui) sends over the Nexus event bus. Written from

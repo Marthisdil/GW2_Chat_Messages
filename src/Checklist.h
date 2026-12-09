@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The in-game test and screenshot checklists (docs/design.md, "Test checklists"): the owner's

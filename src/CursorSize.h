@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // How far the game's mouse cursor reaches from its hotspot, so our tooltips open clear of it

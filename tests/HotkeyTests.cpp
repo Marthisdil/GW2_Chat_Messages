@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/Hotkey.cpp and the hotkey parts of src/MacroTree.cpp.
 
 #include <string>

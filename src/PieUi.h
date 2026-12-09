@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // Pie UI's theme over the Nexus event bus (docs/design.md, "Pie UI theme"). Init subscribes to its
 // events and asks for the theme; the handlers only copy the checked payload under a lock (they may

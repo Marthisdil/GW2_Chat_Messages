@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/GameKeys.cpp (GW2's default keybinds, for the hotkey editor's warning).
 
 #include <cstring>

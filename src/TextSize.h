@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // The text size setting for the addon's own windows (docs/design.md, "Text size"). Nexus offers a

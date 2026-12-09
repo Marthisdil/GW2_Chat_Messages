@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // Hotkey cooldowns (docs/design.md, "Cooldown"): how long a macro's hotkey waits before it sends
 // that macro again. Times are seconds on any steady clock (the UI uses ImGui::GetTime()).

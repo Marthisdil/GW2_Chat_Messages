@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 // Tests for src/Perf.*: the frame recorder's summaries, rows, file name and limits.
 
 #include <string>

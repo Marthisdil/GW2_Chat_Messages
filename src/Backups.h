@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // Backups of the macro library (docs/design.md, "Backups"): the schedule the user picks, the
 // file names (date and time in UTC), which old copies to delete, and the "backups" setting.

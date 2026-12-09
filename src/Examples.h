@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // The starter library (docs/design.md, "Starter library"): an "Examples" folder with a few nested
 // folders of macros showing lines and channels, a whisper, placeholders and filters. It's added

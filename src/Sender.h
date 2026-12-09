@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
 // Sends a macro's lines into Guild Wars 2's chat, following docs/design.md "Input safety":

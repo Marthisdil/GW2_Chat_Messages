@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 // The quick menu's top lists (docs/design.md, "Favourites and recently sent"): the favourite
 // folders and macros (shown wherever you are), and the macros sent last. No Nexus or ImGui dependency. Tested by
