@@ -121,9 +121,9 @@ For editors that use clangd, each build also writes `build\compile_commands.json
 
 ## Versioning
 
-Versions look like `2026.11.21.1412.Dev`: the year, month, day and time (24-hour, `HHMM`) the
-version was set, then the kind of build: `Rel` for releases, `Dev` for test builds (published
-as GitHub pre-releases, which Nexus only offers if you opt in). **The date and the time are both UTC**, not local time: `1412` is 14:12 UTC (8:12 in US
+Versions look like `2026.11.21.1412`: the year, month, day and time (24-hour, `HHMM`) the
+version was set, numbers only. Releases are full GitHub releases; test builds are GitHub
+pre-releases, which Nexus only offers if you opt in. **The date and the time are both UTC**, not local time: `1412` is 14:12 UTC (8:12 in US
 Central time), and an evening release in the Americas can carry the next day's date. The version
 is set once per release, so test builds made in between keep the same number. It's shown in the
 Nexus log and on the DLL's Properties > Details tab.

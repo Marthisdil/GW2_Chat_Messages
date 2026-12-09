@@ -23,7 +23,7 @@ body:
       label: Error report
       description: Paste the text from the error window's **Copy to clipboard** here. Leave it empty if you're filling in the version by hand.
       placeholder: |
-        Chat Messages 2026.11.30.1412.Dev (build abc1234, 2026-11-30 14:12 UTC) error
+        Chat Messages 2026.11.30.1412 (build abc1234, 2026-11-30 14:12 UTC) error
         When: 2026-11-30 15:03:22
         What I did: ...
         Error: ...
@@ -38,7 +38,7 @@ body:
         ### Version and build
         **Skip these if you pasted the error report above.** You'll find the version and the
         build at the top of the addon's settings: the gear at the end of the library's toolbar,
-        or Nexus > Options > Chat Messages ("Chat Messages 2026.11.30.1412.Dev" and
+        or Nexus > Options > Chat Messages ("Chat Messages 2026.11.30.1412" and
         "Build abc1234, ...").
 
   - type: input
@@ -46,7 +46,7 @@ body:
     attributes:
       label: Addon version
       description: The line "Chat Messages ..." in the addon's settings. Skip if you pasted the error report.
-      placeholder: 2026.11.30.1412.Dev
+      placeholder: 2026.11.30.1412
     validations:
       required: false
 

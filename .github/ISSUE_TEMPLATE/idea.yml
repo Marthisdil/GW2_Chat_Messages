@@ -31,7 +31,7 @@ body:
     attributes:
       label: Addon version
       description: The line "Chat Messages ..." in the addon's settings, if you know it.
-      placeholder: 2026.11.30.1412.Dev
+      placeholder: 2026.11.30.1412
     validations:
       required: false
 

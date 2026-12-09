@@ -1009,7 +1009,7 @@ Progress table.
 | N4 | Passed | `2ca43dd` | Report it on GitHub. |
 | N5 | Passed | `2ca43dd` | Check my setup from a failed send. |
 
-**A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM.Dev (build abc1234, 2026-MM-DD HH:MM UTC).`
+**A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted
 edits) and no warnings. Right-click the DLL > Properties > Details: File version and Product
 version show the version, Comments shows the same stamp.

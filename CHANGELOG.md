@@ -5,9 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [2026.12.09.1945] - 2026-12-09 (Rel)
+## [2026.12.09.1951] - 2026-12-09 (Rel)
 
 ### Changed
+- **Version numbers are numbers only** (like `2026.12.09.1951`), without `.Rel` or `.Dev`
+  at the end, everywhere: the options page, the Nexus log, `{nexus}` and the DLL's Properties.
 - **The licence is now the GNU LGPL v3** (LGPL-3.0-only) instead of the GPLv3, from this release
   on. The DLL's Properties show it under Copyright. The 2026.12.09.0548 release keeps the GPLv3.
 
