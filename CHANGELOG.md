@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Special characters are typed the way the game takes them.** The game only accepts typed
+  characters from your Windows code page (as from a keyboard), and characters such as – or “ ”
+  were lost, ♥ arrived as "e", and a few letters (like č or ě) could even act as Enter or Escape
+  halfway through a line. Now every character your code page has arrives as written. A line
+  with one it doesn't have (★, ☀, ♥, emoji on most Western PCs) isn't sent: the editor and
+  Preview name the characters, so you can take them out. Blish HUD can send them because it
+  pastes; this addon never uses your clipboard.
+
 ## [2026.12.09.0548] - 2026-12-09 (Rel)
 
 **First public release.** It's been tested in game, but think of it as a beta: please report

@@ -1736,6 +1736,26 @@ Rules this addon follows:
   needs no Ctrl presses. If testing shows the game ignores `WM_CHAR`, the fallback is
   clipboard + paste with the clipboard restored afterwards. Any modifier we press is released in
   a scope guard, whatever happens.
+- **Typed as code page bytes (SEC-045, 2026-12-09).** GW2's window isn't a Unicode window: a
+  keyboard's characters reach it as the PC's code page bytes (Windows converts them), and Nexus'
+  `WndProc_SendToGameOnly` passes our `WM_CHAR` on unconverted, so the game read a UTF-16 unit's
+  low byte (č U+010D was typed as Enter). So the sender types `CodePage::ToBytes` of the text:
+  the bytes a keyboard would give (East Asian code pages: two per character). A character the
+  PC's code page doesn't have (★, ♥, emoji on a Western PC) can't be typed at all:
+  `SendPlan::Build` refuses the line and names the characters, the editor marks them under the
+  line, and the sender refuses again before typing. Only pasting could send them (Blish HUD
+  does); that's an idea in `docs/todo.md`, not built. **Not checked yet** (code review of
+  SEC-045, 2026-12-09; only a Western PC with code page 1252 was tested):
+  - Windows converts an ANSI window's `WM_CHAR` with the code page of the active keyboard
+    layout, and we use the PC's ANSI code page (`GetACP`). A player whose layout's code page
+    differs (Western Windows with a Polish or Russian layout) may see other letters, or have a
+    letter they can type refused. Never a control byte either way.
+  - Windows' "Use Unicode UTF-8" option (code page 65001): every character passes and goes as
+    UTF-8 bytes, one `WM_CHAR` each; how the game reads them isn't known.
+  - East Asian code pages: a character's second byte can be in the ASCII range (`\`, `[`, `|`),
+    sent as its own `WM_CHAR`; the game must pair the bytes, as it does for a keyboard.
+  If a player reports wrong letters, these are the places to look (and the keyboard layout's
+  code page the likely fix).
 - **Open chat through Nexus game binds** (`GameBinds_Press/Release` with `GB_UiChatFocus` /
   `GB_UiSquadBroadcastChatFocus`), using the user's real game keys. If a bind is not set, show an
   alert telling the user to set it in Nexus. Never guess a key.

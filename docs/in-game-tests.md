@@ -91,7 +91,7 @@ current build.
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
 | 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). | Done |
-| 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B2, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). | Done |
+| 2 | B. Sending: does the game take our keys? | 1 | A3. | B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`). Re-test B2 (2026-12-09: characters are typed as code page bytes, SEC-045); B6 new (characters the game can't take). | Before |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
 | 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
@@ -164,10 +164,26 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 Every A check passed (A2 to A6 with the `95b3a16` build): their text is in
 [Done](#done-passed-checks). A2 and A3 made the `Test` folder and macros the other sessions use.
 
-### B. Sending: does the game take our keys? (most important)
+### B. Sending: does the game take our keys? (most important) (before release)
 
-Every B check passed (B4 after the leftover-text fix in PR #142): their text is in
-[Done](#done-passed-checks).
+B1, B3, B3b, B4 and B5 passed: their text is in [Done](#done-passed-checks). Make the `Accents`
+macro's line match A3 again first (`€` at the end instead of `日本`).
+
+**B2. More lines and kinds.** *(re-test, 2026-12-09: lines are now typed as your Windows code
+page's bytes, as a keyboard types them (SEC-045); before, – and “ ” were lost and 日本 arrived as
+other letters)* `Two`: both lines arrive, in order, in the right channels. `Emote`: your character
+waves. `Long`: arrives in full. `Accents`: every character arrives exactly as written, – , “ ”
+and € included.
+
+**B6. Characters the game can't take (new 2026-12-09).** With **Advanced options** off. In `Test`,
+make a macro `Stars`, Say: `x!★Hop ♥ č`. Under the line, in red: "Characters that can't be typed
+into chat on this PC: ★ (U+2605), ♥ (U+2665), č (U+010D). This line won't be sent." (on a
+Western PC; the stars may show as `?` in the addon's font, the codes are right); its tooltip says
+why. **Preview** and **Send now**: the error window ("Line 1: it has characters that can't be
+typed into chat on this PC: ..."), chat never opens and nothing is sent. Take the three
+characters out: `x!Hop` is sent. If you imported Blish HUD macros with ★ or ☀ (J12), they're
+refused the same way. Then tick **Advanced options**: the same red line under the line in the
+**Lines** tab.
 
 ### C. Whispers and Tab
 
@@ -829,6 +845,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
+B2 (did – , “ ” and € arrive?):  B6
 W4
 G3 (where did it appear?):
 R7
@@ -862,7 +879,6 @@ Progress table.
 | A5 | Passed | `95b3a16` | Saving: the tree, lines, expanded folders and selection after a restart; `macros.json.bak`. |
 | A6 | Passed | `95b3a16` | A broken `macros.json`: restored from the backup, the error shown, the unreadable file kept. |
 | B1 | Passed | `95b3a16` | Send now types `test 1` in Say and chat closes. |
-| B2 | Passed | `95b3a16` | Two lines in order and channels, an emote, a 196-character line, accents. |
 | B3 | Passed | `95b3a16` | Right-click > Send now. |
 | B3b | Passed | `95b3a16` | Preview: each line's channel and text, placeholders filled in, the too-long error. |
 | B4 | Passed after a fix | `757aa8a` | Leftover chat text is cleared before typing (failed with `95b3a16`: `leftover/s test 1` was sent; fixed in PR #142). |
@@ -1072,7 +1088,7 @@ under their old names, and start again: your own library, no examples added.
 | `Whisper` | Whisper to **your own character name**: `test whisper` |
 | `Emote` | Current channel: `/wave` |
 | `Long` | Say: 196 characters (paste `1234567890` 20 times and delete 4) |
-| `Accents` | Say: `héllo wörld ñ ü – “quotes” 日本` |
+| `Accents` | Say: `héllo wörld ñ ü – “quotes” €` |
 | `Fill` | Say: `fill` (B3b, F8 and session I change its line) |
 
 **A4. The line editor.** On `Two`:
@@ -1102,10 +1118,6 @@ copy it, and say which part:
 - chat didn't open at all ("chat didn't open"), or
 - chat opened but stayed empty (the game ignores our typed text: we'd need the clipboard way), or
 - the text was typed but not sent ("the game didn't take the message").
-
-**B2. More lines and kinds.** `Two`: both lines arrive, in order, in the right channels.
-`Emote`: your character waves. `Long`: arrives in full. `Accents`: every character arrives exactly
-as written (including `日本`, if your chat font shows it).
 
 **B3. Right-click.** Right-click `Say` in the tree > **Send now**: same as the button.
 
