@@ -170,16 +170,58 @@ yourself if you want both lines as emotes.
 
 ## Special characters
 
-The game only takes typed characters from your Windows code page, the set your keyboard types
-(on most Western PCs, "Western European": letters with accents, – , “ ” and €). The addon types
-every character of that set as written. A character outside it, like ★, ☀, ♥ or an emoji on a
-Western PC, can't be typed into chat at all, so a line with one isn't sent: a red line under it
-names the characters (for example "★ (U+2605)"), and **Preview** and **Send now** say the same.
-Take them out, or use other characters.
+The game only takes typed characters from your Windows **code page**: the set of about 200
+characters your PC's language setting gives the keyboard. On most Western PCs that's "Western
+European" (Windows-1252): letters with accents, – , “ ” , €, © and a few dozen more. The addon
+types every character of that set as written.
 
-Blish HUD's Chat Shorts can send some of them because it pastes the line from the clipboard.
-This addon never touches your clipboard, so it can't; the game itself also drops some of them
-(☀, for example) even when pasted.
+A character outside it, like ★, ♥, ☺ or an emoji on a Western PC, can't be typed into chat at
+all, so a line with one isn't sent: a red line under it names the characters (for example
+"★ (U+2605)"), and **Preview** and **Send now** say the same. Take them out, or use one from the
+chart below. Why Blish HUD's Chat Shorts can send some of them and this addon can't is in the
+[FAQ](FAQ#why-cant-i-send-stars-hearts-and-other-symbols-when-blish-hud-can).
+
+### Characters you can use (Western PCs)
+
+Everything in this chart is in Windows-1252 and shows in the game's chat. Every one counts as one
+of the 199 characters.
+
+| Group | Characters | Alt code (hold **Alt**, type the number on the **number pad**, let go of Alt) |
+|---|---|---|
+| Dashes and dots | – — • … · | 0150 0151 0149 0133 0183 |
+| Quotes | “ ” ‘ ’ „ ‚ « » ‹ › | 0147 0148 0145 0146 0132 0130 0171 0187 0139 0155 |
+| Marks | † ‡ § ¶ ¿ ¡ | 0134 0135 0167 0182 0191 0161 |
+| Money | € £ ¥ ¢ | 0128 0163 0165 0162 |
+| Signs | © ® ™ ° | 0169 0174 0153 0176 |
+| Maths | ± × ÷ ½ ¼ ¾ ² ³ ¹ ‰ µ | 0177 0215 0247 0189 0188 0190 0178 0179 0185 0137 0181 |
+| Letters with accents | à á â ä å æ ç è é ê ë ñ ö ø œ ß ü | 0224 0225 0226 0228 0229 0230 0231 0232 0233 0234 0235 0241 0246 0248 0156 0223 0252 |
+
+Capital letters with accents work too (for example É is 0201, Ü is 0220).
+
+**Other PCs:** the chart is for Western European Windows. A PC set to another language has
+another set: a Central European PC (Polish, Czech, Hungarian...) can type č ř ž ł ő but not
+some of the Western ones. A macro shared between such PCs may be refused on one of them, with the
+same red line. Cyrillic, Japanese and colour emoji don't show in the game's chat on any PC.
+
+### How to put them into a macro
+
+- **Alt codes:** click into the line's text, hold **Alt**, type the four digits on the number pad
+  (with Num Lock on), then let go of Alt.
+- **Copy and paste:** copy the character from this page (or from Windows' **Character Map**) and
+  press **Ctrl+V** in the line's text. That's your own paste into the editor; it has nothing to do
+  with how the addon sends.
+- **Raw text:** the same works in the Raw text editor, or in a `.txt` file you import.
+
+If an Alt code gives a different character than the chart says, copy and paste it instead, and
+please [report it](Reporting-a-Problem).
+
+### Coming later
+
+- **A special character picker:** a button by the line's text that opens a grid of characters to
+  click in. It will only let you pick what your PC can send, and dim the rest with the reason.
+- **More characters:** the game's chat can show more than your keyboard's set: arrows (← →),
+  stars (★ ☆), hearts (♥), shapes (■ ● ▲), circled numbers (① ②) and more. I'm looking at safe
+  ways to send them (see the FAQ). Until one is found, they're refused as described above.
 
 ## Chat links
 

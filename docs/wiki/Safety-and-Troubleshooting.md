@@ -10,7 +10,8 @@ is built so that can't happen:
 - Chat is opened with **your own Chat key** from Nexus. The addon never guesses a key.
 - Your Shift, Ctrl, Alt and Tab are **never pressed or released for you**. If you're holding a
   modifier when a macro starts, it waits briefly and otherwise doesn't send.
-- Text is typed character by character. Your clipboard is never used.
+- Text is typed character by character. Your clipboard is never used (why, and what that means
+  for symbols like ★: [FAQ](FAQ#why-cant-i-send-stars-hearts-and-other-symbols-when-blish-hud-can)).
 - If you left text in the chat box (typed, then closed chat with Escape), the addon clears it with
   End and Backspace before typing, so your line isn't added to the end of it.
 - Every step is checked (chat opened, line sent, chat closed). If something goes wrong, it stops,
