@@ -90,35 +90,36 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
-| 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
-| 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
-| 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
-| 5 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
-| 6 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
-| 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
-| 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
-| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
-| 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (new, 2026-12-10: Alt codes and pasting in the editor) not run yet. | Can wait |
-| 12 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
-| 13 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
-| 14 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 15 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
-| 16 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 17 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 18 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
-| 19 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 20 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
-| 21 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Can wait |
-| 22 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 23 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 24 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
-| 25 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
-| 26 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
-| 27 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet | Can wait |
-| 28 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet | Can wait |
-| 29 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet | Can wait |
+| 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Not run yet | Can wait |
+| 2 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
+| 3 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
+| 4 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
+| 5 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
+| 6 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
+| 7 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
+| 8 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
+| 9 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
+| 10 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
+| 11 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
+| 12 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (new, 2026-12-10: Alt codes and pasting in the editor) not run yet. | Can wait |
+| 13 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
+| 14 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
+| 15 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 16 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
+| 17 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 18 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 19 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
+| 20 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 21 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
+| 22 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Can wait |
+| 23 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 24 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 25 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
+| 26 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
+| 27 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
+| 28 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet | Can wait |
+| 29 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet | Can wait |
+| 30 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -158,6 +159,55 @@ describe what you saw even if nothing went wrong. A copy-paste template is at th
 ## Priority 1: game input and sending
 
 If these fail, the addon can't be trusted in game: it might disturb normal input or not send. Run them first, in this order; if B1 fails, stop and report it.
+
+### AE. Characters the game shows
+
+*(owner, 2026-12-10: the highest priority, run it first.)* Which characters of your PC's code
+page the game's chat shows. The addon can type every one of them (SEC-045); this finds the ones
+the game's font shows as a box, a blank or another character, at the smallest and the largest
+chat font size. The results fill in `docs/reference/gw2-chat-characters.md`, the wiki's chart
+(Editing macros, "Special characters") and the special character picker's list. The test set,
+`docs/reference/charset-test-1252.json`, has every printable Windows-1252 character above
+ASCII (121), ten to a line, each line starting with an id (`S1:` to `S5:` signs, `C1:` to `C4:`
+capitals, `L1:` to `L4:` small letters), in four Say macros. Advanced options can be off or on.
+Everything is sent in **Say** in your home instance, so nobody else sees it.
+
+**AE1. Import the test set.**
+1. Copy `docs\reference\charset-test-1252.json` from the repository into
+   `<GW2>\addons\GW2_Chat_Messages\imports\`.
+2. Open the library, click **Import...**, choose **Macros**, and click
+   `charset-test-1252.json` in the list (**Refresh** if it isn't there).
+3. **Import into:** the top level. The preview shows a folder `Charset test 1252` with four
+   macros: `Signs S1-S4`, `Signs S5`, `Capitals C1-C4`, `Small letters L1-L4`. Click
+   **Import**.
+4. Click each of the four macros: no line has a red line under it (every character can be typed
+   on a Western PC). The addon's own font may show some as `?`; that's expected. If a line *does*
+   have a red line, note its id and the characters it names: your PC isn't on Windows-1252.
+
+**AE2. Send at the smallest chat font size.**
+1. Go to your **home instance** and check that nobody else is in it (no other player names
+   around you).
+2. In the game's chat options, set the chat **font size** to the **smallest**.
+3. Make the chat window tall enough for about 15 lines, and switch to a chat tab that shows Say.
+4. Click `Signs S1-S4`, then **Send now**. Wait until all four lines are in chat.
+5. Press **Print Screen** (the game saves the picture in `Documents\Guild Wars 2\Screens\`).
+6. Do the same for `Signs S5`, `Capitals C1-C4` and `Small letters L1-L4`, one at a time.
+7. Compare each line in chat with the same line in the editor. For every character that shows
+   as a box, a blank or another character, write its line id and the character (for example
+   "S1: ˆ shows as a box"). If every character showed, write "all shown".
+
+**AE3. Send at the largest chat font size.** The same as AE2, steps 3 to 7, with the chat font
+size set to the **largest**. Note the differences from AE2 the same way. Then set the font size
+back to the one you use.
+
+**AE4. What another player sees** *(optional: needs a friend or a second account).* In a
+party with the other player (no one else in it), change the four macros' lines to **Party**
+(or make a copy of the folder first), send them, and ask what they see, or look at it on the
+second account. Anything different from AE2 or AE3? Change the lines back to Say afterwards.
+
+**AE5. Clean up.** Delete the `Charset test 1252` folder (it goes to the trash bin if that's
+on) and the file in the `imports` folder. Send the screenshots with your report if anything
+didn't show.
 
 ### A. Loading and the library
 
@@ -839,6 +889,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
+AE1 (any red lines?):  AE2 (ids and characters not shown, smallest size):  AE3 (largest size):  AE4 (optional):  AE5
 A7
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):

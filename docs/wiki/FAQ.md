@@ -67,6 +67,7 @@ Even pasted, the game doesn't show every character: some (☀, ♫, ⚔, emoji, 
 blanks or boxes for everyone.
 
 I'm looking at safe ways to send the symbols the game can show (arrows, stars, hearts, shapes,
-circled numbers): first ways that don't need the clipboard at all, and only if none works, an
-opt-in paste behind [Advanced options](Advanced-Options) that keeps your clipboard safe. Until
-then, use the characters in the [chart](Editing-Macros#special-characters).
+circled numbers): first ways that don't need the clipboard at all. Only if none works, the
+addon would paste just the lines that need it, keep your clipboard safe, and say so in red under
+each such line in the editor. Until then, use the characters in the
+[chart](Editing-Macros#special-characters).
