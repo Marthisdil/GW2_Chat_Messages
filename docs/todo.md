@@ -10,19 +10,10 @@ priority order too.
 
 ## 1. Next, after the first release
 
-The first public release, 2026.12.09.0548.Rel, came out on 2026-12-09 (a regular GitHub release,
-presented as a beta). These are left over from getting there:
-
-### Frame rate: the library window and a small library (added 2026-12-07)
-
-The results are on the wiki page `Frame-Rate.md` (2026-12-07: X6 passed with `b01dbfd`, 0.96%
-of the frame; a table instead of a chart, so no screenshot). Left from it:
-- the library window costs about 0.55 ms a frame while it's open (0.04 ms while you play with it
-  closed): see what it draws each frame that could be kept, then record X6 again;
-- a recording with a small, everyday library (a few dozen macros), whose numbers go on the page
-  next to the sample library's.
-
-**Advanced option:** no. It's how the addon works for everyone.
+Two releases are out: 2026.12.09.0548 (the first, a regular GitHub release presented as a beta)
+and 2026.12.09.1951 (the SEC-045 fix and the LGPL licence; numbers-only versions from now on).
+The addon was submitted to Raidcore's library on 2026-12-09 and is waiting on approval
+(`docs/nexus-library-listing.md`). What's left over from getting there:
 
 ### In-game testing
 
@@ -113,6 +104,49 @@ Proposed, to confirm when it's built (my calls):
   hotkeys still follow them.
 - In-game checks: a new session for pinning (the menus, the boxes, the order, the 10 limit, with
   Advanced options off and on); screenshots of the pinned rows with their icon.
+
+### Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
+
+The library window costs about 0.55 ms a frame while it's open (0.04 ms while you play with it
+closed): X6 with `b01dbfd`, 0.96% of the frame. The numbers are on the wiki page `Frame-Rate.md`
+and the rules in `docs/performance.md`. **Model:** Opus (a bigger change in `Ui.cpp`, per
+`CLAUDE.md`'s model rule).
+
+Process:
+1. Read `docs/performance.md` (the render-thread rules and "The frame recorder").
+2. Find which parts of the library window cost the time: add or use the recorder's timed parts
+   (`src/PerfRecorder.*`, `src/Perf.*`) around the window's pieces (toolbar, tree, details pane
+   or editor, status line) on a local build (the recorder only exists in builds made on the
+   owner's PC).
+3. The owner records with the sample library (X7), Advanced options on: the library window open
+   and idle, then while scrolling and selecting, then closed. `tools\perf_report.ps1` sums each
+   recording up.
+4. Look for per-frame work that can be cached (key on what it depends on: `s_TreeGen`, the
+   selection, the text size; rebuild at least every `kCacheRefreshSec`), or skipped when nothing
+   changed. Behaviour and texts stay the same.
+5. Build, `toolsun_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
+   body has the before/after numbers and the "Render-thread budget:" line; `/code-review`
+   medium; update `Frame-Rate.md` with the new numbers; X6 goes back as a re-test in
+   `docs/in-game-tests.md` in that PR.
+
+**Advanced option:** no. It's how the addon works for everyone.
+
+### Frame rate B: numbers for an everyday library (moved from section 1, 2026-12-09)
+
+A recording with a small library (a few dozen macros), whose numbers go on `Frame-Rate.md` next
+to the ~1,050-macro sample library's. **Model:** Sonnet (the owner records; the PR is docs only).
+Best done after A, so both libraries are measured on the build with A's fix.
+
+Process:
+1. Use a small library: the examples plus about 30 to 50 of the owner's own macros (or a saved
+   copy of their real `macros.json`), not the sample library.
+2. The owner records it exactly as X6 (same steps and length, Advanced options on, a local
+   build), on the same build as the sample-library numbers so they compare.
+3. `tools\perf_report.ps1` on the CSV; put the numbers in `docs/wiki/Frame-Rate.md`'s table next
+   to the sample library's, with the build and the library's size.
+4. A docs-only PR.
+
+**Advanced option:** no. It's how the addon works for everyone.
 
 ## 3. Bigger features
 

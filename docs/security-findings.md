@@ -17,55 +17,55 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 
 | ID | Found (UTC) | Severity | Where | Finding | Status | Fixed in |
 |---|---|---|---|---|---|---|
-| [SEC-001](#sec-001) | 2026-11-21 20:07 | High | `src/Sender.cpp` (`OnWndProc`, `Type`) | An exception in our call inside the game's window procedure would end the game | Fixed | PR #29, build `29feb1d` |
-| [SEC-002](#sec-002) | 2026-11-21 20:22 | High | `src/Sender.cpp` (`WorkerMain`) | No exception handling on the sender thread: any exception during a send would end the game | Fixed | PR #29, build `29feb1d` |
-| [SEC-003](#sec-003) | 2026-11-21 20:07 | Info | `src/Sender.cpp:401` | Optional job read without a check | Fixed | PR #29, build `29feb1d` |
-| [SEC-004](#sec-004) | 2026-11-21 20:07 | Low | `src/MapNames.cpp:57` | Map ids from the cache parsed with `stoul` inside an empty `catch` | Fixed | PR #29, build `29feb1d` |
-| [SEC-005](#sec-005) | 2026-11-21 20:07 | Info | `src/Ui.cpp:1319` | Implicit `uint32_t` to `float` conversions (x3) | Fixed | PR #29, build `29feb1d` |
-| [SEC-006](#sec-006) | 2026-11-21 20:13 | Info | `tests/MacroTreeTests.cpp:32` | Test uses a pointer after a failed null check | Fixed | PR #29, build `29feb1d` |
-| [SEC-007](#sec-007) | 2026-11-22 00:00 (approx.) | Info | `src/Search.h:27` (`Search::Result`) | The search result's implicit move could throw (MSVC's `unordered_set` move allocates) | Fixed | PR #30, commit `afab95b`, build `afab95b` |
-| [SEC-008](#sec-008) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:700` (`Tree::FromJson`) | A deeply nested trash item was deep-copied recursively: stack overflow, the game closes | Fixed | PR #33 (merged via #34), commit `5b97f25`, build `1dcd3c0` |
-| [SEC-009](#sec-009) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:258` (`MakeNamesUnique`) | Renaming repeated names took cubic time, and never ended for names near 100 bytes: the game freezes | Fixed | PR #33 (merged via #34), commit `dc2cba4`, build `1dcd3c0` |
-| [SEC-010](#sec-010) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:185` (`ParseChildren`) | A wrongly typed `"expanded"` threw `type_error` out of the render callback | Fixed | PR #33 (merged via #34), commit `f8f58b1`, build `1dcd3c0` |
-| [SEC-011](#sec-011) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:662` (`Tree::FromJson`) | A wrongly typed `"format"` threw `type_error` out of the render callback | Fixed | PR #33 (merged via #34), commit `36e562c`, build `1dcd3c0` |
-| [SEC-012](#sec-012) | 2026-11-22 01:59 | Medium | `src/Placeholders.cpp:181` (`{json}`) | An imported `{json}` can fetch this PC's or the LAN's addresses and type the answer into chat | Fixed | PR #37, commits `9f7d407`, `07fcc1a`, build `1c64321` |
-| [SEC-013](#sec-013) | 2026-11-22 01:59 | Medium | `src/Sender.cpp:149` (`TypeUtf8`) | Placeholder values can add control characters or start a line with a `/` command | Fixed | PR #36, commit `727675a`, build `15aba71` |
-| [SEC-014](#sec-014) | 2026-11-22 01:59 | High | `src/Exchange.cpp:445` (`ExportJsonText`) | Non-UTF-8 text from a `.txt` made every save fail and a JSON export close the game | Fixed | PR #33 (merged via #34), commit `8ea6ce0`, build `1dcd3c0` |
-| [SEC-015](#sec-015) | 2026-11-22 01:59 | Medium | `src/Sender.cpp:149` (`TypeUtf8`) | Control characters in imported lines were typed into chat as `WM_CHAR` | Fixed | PR #33 (merged via #34), commit `d7435e2`, build `1dcd3c0` |
-| [SEC-016](#sec-016) | 2026-11-22 01:59 | Medium | `src/Exchange.cpp:350` (`CopyMacro`) | Imported macros kept their hotkeys by default | Fixed | PR #33 (merged via #34), commit `11e0ab7`, build `1dcd3c0` |
-| [SEC-017](#sec-017) | 2026-11-22 (approx.) | High | `src/MacroTree.cpp` (`Tree::FromJson`, `NewId`) | Giving ids to many id-less imported nodes takes quadratic time: the game freezes | Fixed | PR #35, commit `644f9ed`, build `f055144` |
-| [SEC-018](#sec-018) | 2026-11-22 (approx.) | High | `src/Exchange.cpp:179`, `src/MacroTree.cpp:414` (`FreeName`) | Rename (import) and trash Restore loop forever on a taken name of 99-100 bytes | Fixed | PR #35, commit `644f9ed`, build `f055144` |
-| [SEC-019](#sec-019) | 2026-11-22 (approx.) | Low | `src/MacroTree.cpp` (`MakeNamesUnique`, after SEC-009) | Names crafted to share a hash bucket still cost about 13 s | Fixed | PR #38, commit `5d1d31f`, build `b76b291` |
-| [SEC-020](#sec-020) | 2026-11-22 (approx.) | Low | `src/Exchange.cpp:65` (`Utf8Name`) | `path::u8string()` throws on a file name with an unpaired surrogate, outside any `try` | Fixed | PR #38, commit `7bc9411`, build `b76b291` |
-| [SEC-021](#sec-021) | 2026-11-22 (approx.) | Low | `src/MapNames.cpp:51` (`LoadFile`) | `json::value()` on `maps.json` throws on a wrongly typed value | Fixed | PR #38, commit `92381e8`, build `b76b291` |
-| [SEC-022](#sec-022) | 2026-11-22 (approx.) | Low | `src/Ui.cpp:2471` (import preview) | Every import warning is drawn each frame; a crafted file can have about 2 million | Fixed | PR #38, commit `82e86e0`, build `b76b291` |
-| [SEC-023](#sec-023) | 2026-11-22 (approx.) | Low | `src/Ui.cpp:1636` (link files, after SEC-014) | A repaired non-UTF-8 link file can grow past the 256 KB limit and stop syncing | Fixed | PR #38, commit `973b231`, build `b76b291` |
-| [SEC-024](#sec-024) | 2026-11-22 (approx.) | Low | `src/Storage.cpp:98`, `LinkSync.cpp:47`, `Ui.cpp:2401` | A typed name or path with a lone surrogate makes `fs::u8path` throw in the render callback | Fixed | PR #38, commit `7bc9411`, build `b76b291` |
-| [SEC-025](#sec-025) | 2026-11-22 (approx.) | Low | `src/Exchange.cpp` (folder import) | A crafted folder import can hold about 1.5 GB; an out-of-memory error there isn't caught | Fixed | PR #38, commit `7afa630`, build `b76b291` |
-| [SEC-026](#sec-026) | 2026-11-22 (approx.) | Info | `src/Ui.cpp:1404` (`InputString`) | A C1 control character pasted into the editor stays in the line until the next load | Fixed | PR #38, commit `4716bfe`, build `b76b291` |
-| [SEC-027](#sec-027) | 2026-11-22 22:05 | High | `src/Exchange.cpp` (`ApplyItems`), `src/MacroTree.cpp` (`CheckName`) | Importing many macros into one folder, and its preview on a re-import, took quadratic time: the game freezes | Fixed | PR #35, commit `1247a73`, build `f055144` |
-| [SEC-028](#sec-028) | 2026-11-23 01:14 | High | `src/Placeholders.cpp` (`Uses`, `HasPlaceholders`, `Expand`) | Finding placeholder names took quadratic time on a line full of `{`, every frame in the import preview and the editor: the game freezes | Fixed | PR #39, commit `83be7f6`, build `aa37a53`; `Expand`: PR #40, commit `f225118`, build `ce420d7` |
-| [SEC-029](#sec-029) | 2026-11-23 05:00 | Medium | `src/MapNames.cpp` (`ThreadMain`) | The map-names worker thread had no `try`: an exception there (out of memory, a bad answer) would end the game | Fixed | PR #45, commit `0bdcc55`, build `c52820b` |
+| [SEC-001](#sec-001) | 2026-11-21 20:07 | High | `src/Sender.cpp` (`OnWndProc`, `Type`) | An exception in our call inside the game's window procedure would end the game | Fixed | PR #29, build `29feb1d`; released in 2026.12.09.0548 |
+| [SEC-002](#sec-002) | 2026-11-21 20:22 | High | `src/Sender.cpp` (`WorkerMain`) | No exception handling on the sender thread: any exception during a send would end the game | Fixed | PR #29, build `29feb1d`; released in 2026.12.09.0548 |
+| [SEC-003](#sec-003) | 2026-11-21 20:07 | Info | `src/Sender.cpp:401` | Optional job read without a check | Fixed | PR #29, build `29feb1d`; released in 2026.12.09.0548 |
+| [SEC-004](#sec-004) | 2026-11-21 20:07 | Low | `src/MapNames.cpp:57` | Map ids from the cache parsed with `stoul` inside an empty `catch` | Fixed | PR #29, build `29feb1d`; released in 2026.12.09.0548 |
+| [SEC-005](#sec-005) | 2026-11-21 20:07 | Info | `src/Ui.cpp:1319` | Implicit `uint32_t` to `float` conversions (x3) | Fixed | PR #29, build `29feb1d`; released in 2026.12.09.0548 |
+| [SEC-006](#sec-006) | 2026-11-21 20:13 | Info | `tests/MacroTreeTests.cpp:32` | Test uses a pointer after a failed null check | Fixed | PR #29, build `29feb1d`; released in 2026.12.09.0548 |
+| [SEC-007](#sec-007) | 2026-11-22 00:00 (approx.) | Info | `src/Search.h:27` (`Search::Result`) | The search result's implicit move could throw (MSVC's `unordered_set` move allocates) | Fixed | PR #30, commit `afab95b`, build `afab95b`; released in 2026.12.09.0548 |
+| [SEC-008](#sec-008) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:700` (`Tree::FromJson`) | A deeply nested trash item was deep-copied recursively: stack overflow, the game closes | Fixed | PR #33 (merged via #34), commit `5b97f25`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-009](#sec-009) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:258` (`MakeNamesUnique`) | Renaming repeated names took cubic time, and never ended for names near 100 bytes: the game freezes | Fixed | PR #33 (merged via #34), commit `dc2cba4`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-010](#sec-010) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:185` (`ParseChildren`) | A wrongly typed `"expanded"` threw `type_error` out of the render callback | Fixed | PR #33 (merged via #34), commit `f8f58b1`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-011](#sec-011) | 2026-11-22 01:59 | High | `src/MacroTree.cpp:662` (`Tree::FromJson`) | A wrongly typed `"format"` threw `type_error` out of the render callback | Fixed | PR #33 (merged via #34), commit `36e562c`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-012](#sec-012) | 2026-11-22 01:59 | Medium | `src/Placeholders.cpp:181` (`{json}`) | An imported `{json}` can fetch this PC's or the LAN's addresses and type the answer into chat | Fixed | PR #37, commits `9f7d407`, `07fcc1a`, build `1c64321`; released in 2026.12.09.0548 |
+| [SEC-013](#sec-013) | 2026-11-22 01:59 | Medium | `src/Sender.cpp:149` (`TypeUtf8`) | Placeholder values can add control characters or start a line with a `/` command | Fixed | PR #36, commit `727675a`, build `15aba71`; released in 2026.12.09.0548 |
+| [SEC-014](#sec-014) | 2026-11-22 01:59 | High | `src/Exchange.cpp:445` (`ExportJsonText`) | Non-UTF-8 text from a `.txt` made every save fail and a JSON export close the game | Fixed | PR #33 (merged via #34), commit `8ea6ce0`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-015](#sec-015) | 2026-11-22 01:59 | Medium | `src/Sender.cpp:149` (`TypeUtf8`) | Control characters in imported lines were typed into chat as `WM_CHAR` | Fixed | PR #33 (merged via #34), commit `d7435e2`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-016](#sec-016) | 2026-11-22 01:59 | Medium | `src/Exchange.cpp:350` (`CopyMacro`) | Imported macros kept their hotkeys by default | Fixed | PR #33 (merged via #34), commit `11e0ab7`, build `1dcd3c0`; released in 2026.12.09.0548 |
+| [SEC-017](#sec-017) | 2026-11-22 (approx.) | High | `src/MacroTree.cpp` (`Tree::FromJson`, `NewId`) | Giving ids to many id-less imported nodes takes quadratic time: the game freezes | Fixed | PR #35, commit `644f9ed`, build `f055144`; released in 2026.12.09.0548 |
+| [SEC-018](#sec-018) | 2026-11-22 (approx.) | High | `src/Exchange.cpp:179`, `src/MacroTree.cpp:414` (`FreeName`) | Rename (import) and trash Restore loop forever on a taken name of 99-100 bytes | Fixed | PR #35, commit `644f9ed`, build `f055144`; released in 2026.12.09.0548 |
+| [SEC-019](#sec-019) | 2026-11-22 (approx.) | Low | `src/MacroTree.cpp` (`MakeNamesUnique`, after SEC-009) | Names crafted to share a hash bucket still cost about 13 s | Fixed | PR #38, commit `5d1d31f`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-020](#sec-020) | 2026-11-22 (approx.) | Low | `src/Exchange.cpp:65` (`Utf8Name`) | `path::u8string()` throws on a file name with an unpaired surrogate, outside any `try` | Fixed | PR #38, commit `7bc9411`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-021](#sec-021) | 2026-11-22 (approx.) | Low | `src/MapNames.cpp:51` (`LoadFile`) | `json::value()` on `maps.json` throws on a wrongly typed value | Fixed | PR #38, commit `92381e8`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-022](#sec-022) | 2026-11-22 (approx.) | Low | `src/Ui.cpp:2471` (import preview) | Every import warning is drawn each frame; a crafted file can have about 2 million | Fixed | PR #38, commit `82e86e0`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-023](#sec-023) | 2026-11-22 (approx.) | Low | `src/Ui.cpp:1636` (link files, after SEC-014) | A repaired non-UTF-8 link file can grow past the 256 KB limit and stop syncing | Fixed | PR #38, commit `973b231`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-024](#sec-024) | 2026-11-22 (approx.) | Low | `src/Storage.cpp:98`, `LinkSync.cpp:47`, `Ui.cpp:2401` | A typed name or path with a lone surrogate makes `fs::u8path` throw in the render callback | Fixed | PR #38, commit `7bc9411`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-025](#sec-025) | 2026-11-22 (approx.) | Low | `src/Exchange.cpp` (folder import) | A crafted folder import can hold about 1.5 GB; an out-of-memory error there isn't caught | Fixed | PR #38, commit `7afa630`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-026](#sec-026) | 2026-11-22 (approx.) | Info | `src/Ui.cpp:1404` (`InputString`) | A C1 control character pasted into the editor stays in the line until the next load | Fixed | PR #38, commit `4716bfe`, build `b76b291`; released in 2026.12.09.0548 |
+| [SEC-027](#sec-027) | 2026-11-22 22:05 | High | `src/Exchange.cpp` (`ApplyItems`), `src/MacroTree.cpp` (`CheckName`) | Importing many macros into one folder, and its preview on a re-import, took quadratic time: the game freezes | Fixed | PR #35, commit `1247a73`, build `f055144`; released in 2026.12.09.0548 |
+| [SEC-028](#sec-028) | 2026-11-23 01:14 | High | `src/Placeholders.cpp` (`Uses`, `HasPlaceholders`, `Expand`) | Finding placeholder names took quadratic time on a line full of `{`, every frame in the import preview and the editor: the game freezes | Fixed | PR #39, commit `83be7f6`, build `aa37a53`; `Expand`: PR #40, commit `f225118`, build `ce420d7`; released in 2026.12.09.0548 |
+| [SEC-029](#sec-029) | 2026-11-23 05:00 | Medium | `src/MapNames.cpp` (`ThreadMain`) | The map-names worker thread had no `try`: an exception there (out of memory, a bad answer) would end the game | Fixed | PR #45, commit `0bdcc55`, build `c52820b`; released in 2026.12.09.0548 |
 | [SEC-030](#sec-030) | 2026-11-23 04:59 | Info | `src/Exchange.h` (`Package`), `src/MacroTree.h` (`Tree`), `src/MapCatalog.h` (`Cache`) | Moving these can throw (MSVC's `std::set` allocates when moved), only when out of memory | Accepted | - |
-| [SEC-031](#sec-031) | 2026-11-23 04:59 | Info | `src/GameKeys.h` (`Bind::Use`) | Field without a default value | Fixed | PR #45, commit `0bdcc55`, build `c52820b` |
-| [SEC-032](#sec-032) | 2026-11-23 04:59 | Info | `src/Ui.cpp` (`DrawMapPicker`) | `size_t` to `float` without a cast | Fixed | PR #45, commit `0bdcc55`, build `c52820b` |
-| [SEC-033](#sec-033) | 2026-11-24 03:34 | High | `src/MacroTree.cpp` (`ParseFilter`, `ReachOf`) | A file (an import, a shared library) could give a folder a huge map list; with folder filters, every item inside it sorted that list every frame: the game freezes | Fixed | PR #63, commit `5cf4246`, build `3070952` |
-| [SEC-034](#sec-034) | 2026-11-24 05:01 | High | `src/MacroTree.cpp:289` (`ParseMacro`) | A JSON import (or a shared library) skipped the 50-line limit: one macro can hold about 1.4 million lines, and selecting it freezes the game | Fixed | PR #67, commit `7389e5d`, build `7d9876e` |
-| [SEC-035](#sec-035) | 2026-11-24 12:58 | High | `src/SendPlan.cpp:110` (`Build`), `src/Sender.cpp:146` (`TypeUtf8`) | A whisper recipient from a file has no length limit: sending it types every character on the game's window thread (the game freezes) and leaves chat open | Fixed | PR #70, commit `7f3167e`, build `e1d33cf` |
-| [SEC-036](#sec-036) | 2026-11-24 22:12 | Low | `src/MapNames.cpp:291` (`Shutdown`), `src/Sender.cpp:406` (`Shutdown`) | The stop flag is set and the worker woken without its mutex: a wakeup lost at exactly the wrong moment would hang unloading the addon (the game freezes) | Fixed | PR #73, commit `134714d`, build `b4815cd` |
-| [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2` |
-| [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810` |
-| [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158 |
-| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Fixed | PR #178, commit `7df5c0c`, build `90a959c` |
-| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
-| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixed | PR #178, commit `dbb9a83`, build `90a959c` |
-| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c` |
-| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c` |
-| [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90` |
+| [SEC-031](#sec-031) | 2026-11-23 04:59 | Info | `src/GameKeys.h` (`Bind::Use`) | Field without a default value | Fixed | PR #45, commit `0bdcc55`, build `c52820b`; released in 2026.12.09.0548 |
+| [SEC-032](#sec-032) | 2026-11-23 04:59 | Info | `src/Ui.cpp` (`DrawMapPicker`) | `size_t` to `float` without a cast | Fixed | PR #45, commit `0bdcc55`, build `c52820b`; released in 2026.12.09.0548 |
+| [SEC-033](#sec-033) | 2026-11-24 03:34 | High | `src/MacroTree.cpp` (`ParseFilter`, `ReachOf`) | A file (an import, a shared library) could give a folder a huge map list; with folder filters, every item inside it sorted that list every frame: the game freezes | Fixed | PR #63, commit `5cf4246`, build `3070952`; released in 2026.12.09.0548 |
+| [SEC-034](#sec-034) | 2026-11-24 05:01 | High | `src/MacroTree.cpp:289` (`ParseMacro`) | A JSON import (or a shared library) skipped the 50-line limit: one macro can hold about 1.4 million lines, and selecting it freezes the game | Fixed | PR #67, commit `7389e5d`, build `7d9876e`; released in 2026.12.09.0548 |
+| [SEC-035](#sec-035) | 2026-11-24 12:58 | High | `src/SendPlan.cpp:110` (`Build`), `src/Sender.cpp:146` (`TypeUtf8`) | A whisper recipient from a file has no length limit: sending it types every character on the game's window thread (the game freezes) and leaves chat open | Fixed | PR #70, commit `7f3167e`, build `e1d33cf`; released in 2026.12.09.0548 |
+| [SEC-036](#sec-036) | 2026-11-24 22:12 | Low | `src/MapNames.cpp:291` (`Shutdown`), `src/Sender.cpp:406` (`Shutdown`) | The stop flag is set and the worker woken without its mutex: a wakeup lost at exactly the wrong moment would hang unloading the addon (the game freezes) | Fixed | PR #73, commit `134714d`, build `b4815cd`; released in 2026.12.09.0548 |
+| [SEC-037](#sec-037) | 2026-11-28 13:30 | Low | `src/ChatShorts.cpp` (`Build`) | The new Blish HUD import didn't clean lines as every other import does: control characters stayed in messages and whisper recipients, and a recipient had no length limit (SEC-035's cap) | Fixed | PR #107, commit `ae83fa2`; released in 2026.12.09.0548 |
+| [SEC-038](#sec-038) | 2026-11-28 18:30 | Low | `src/ChatLine.cpp` (`SplitLong`) | The new "Split into two lines" could leave the new line starting with an invisible or other non-ASCII space and then `/`, which the game may read as a command the user didn't write | Fixed | PR #109, commit `3703810`; released in 2026.12.09.0548 |
+| [SEC-039](#sec-039) | 2026-12-05 14:55 | Low | `src/Checklist.cpp` (`FillCommand`) | The In-game tests window's new Copy button put the addon folder in double quotes, so a `$`, `;` or `&` in the folder's name would be run by PowerShell when the copied command is pasted | Fixed | PR #158; released in 2026.12.09.0548 |
+| [SEC-040](#sec-040) | 2026-12-07 20:19 | High | `src/ChatLine.cpp:323` (`SplitLong`) | "Split into two lines" looked for the closing bracket from every `{` or `[` to the end of the line (quadratic), every frame in the editor: an imported line full of `{` freezes the game | Fixed | PR #178, commit `7df5c0c`, build `90a959c`; released in 2026.12.09.0548 |
+| [SEC-041](#sec-041) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:160` (`FixPlaceholders`) | The Blish HUD import looked for `}` from every `{` to the end of the message (quadratic): a crafted `macros.db` freezes the game | Fixed | PR #178, commit `27e8f5f`, build `90a959c`; released in 2026.12.09.0548 |
+| [SEC-042](#sec-042) | 2026-12-08 22:15 | High | `src/LiteDb.cpp:316` (`Read`) | Many documents of a crafted `macros.db` can share one 1 MB block chain: the reader rebuilds it each time (about 20 GB, or hundreds of GB copied), so the game freezes or runs out of memory | Fixed | PR #178, commit `dbb9a83`, build `90a959c`; released in 2026.12.09.0548 |
+| [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c`; released in 2026.12.09.0548 |
+| [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c`; released in 2026.12.09.0548 |
+| [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
 
-"Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). Until a
-release is tagged, it's the PR's commit; the release that first ships a fix is added when it's
-made.
+"Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
+release that first shipped a fix is added to its row and to its "Release:" line when the release
+is made (2026.12.09.0548 was the first release, 2026.12.09.1951 the second).
 
 ## Findings
 
@@ -83,7 +83,8 @@ made.
   still open). The lambda's own text copy happens on the worker thread, covered by SEC-002; it
   keeps a `NOLINT(bugprone-exception-escape)` with that reason.
 - **Status:** Fixed in **PR #29** (`feature/audit-fixes`, commit `29feb1d`), first build
-  `29feb1d`. Release: not released yet.
+  `29feb1d`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-002
 
@@ -96,8 +97,8 @@ made.
 - **Decision (2026-11-21):** fix. Catch `std::exception` and everything else around
   `Prepare`/`Run` and treat it as a failed send: `CloseChatIfOpen`, status Failed with "Internal
   error while sending", logged.
-- **Status:** Fixed in **PR #29**, commit `29feb1d`, first build `29feb1d`. Release: not
-  released yet.
+- **Status:** Fixed in **PR #29**, commit `29feb1d`, first build `29feb1d`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-003
 
@@ -108,6 +109,7 @@ made.
 - **Decision (2026-11-21):** fix anyway (one line, and safer if the wait ever changes):
   `if (!s_Job) continue;`.
 - **Status:** Fixed in **PR #29**, commit `29feb1d`, first build `29feb1d`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-004
 
@@ -119,6 +121,7 @@ made.
 - **Decision (2026-11-21):** fix. Parse with `std::from_chars`, which can't throw, and accept only
   a whole number that fits in 32 bits.
 - **Status:** Fixed in **PR #29**, commit `29feb1d`, first build `29feb1d`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-005
 
@@ -128,6 +131,7 @@ made.
   Harmless: the values always fit.
 - **Decision (2026-11-21):** fix with explicit `static_cast<float>`, so the audit stays clean.
 - **Status:** Fixed in **PR #29**, commit `29feb1d`, first build `29feb1d`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-006
 
@@ -139,6 +143,7 @@ made.
   followed by `*deepest`.
 - **Decision (2026-11-21):** fix: return after the failed check.
 - **Status:** Fixed in **PR #29**, commit `29feb1d`, first build `29feb1d`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-007
 
@@ -154,7 +159,8 @@ made.
 - **Decision (2026-11-22):** fix. `Search::Run` now fills the caller's `Result` in place (cleared
   first), so nothing is moved and the sets keep their memory.
 - **Status:** Fixed in **PR #30** (`feature/search-import-mouse`), commit `afab95b`, first build
-  `afab95b`. Release: not released yet.
+  `afab95b`.
+- **Release:** 2026.12.09.0548.
 - The same audit's `/security-review` (the branch diff, with `docs/security-review.md`) found
   nothing: the checked candidates (search range maths, UTF-8 folding at string ends, highlight
   pointers, `WrapInFolder` ownership and the import package's lifetime, link files from an
@@ -172,7 +178,7 @@ made.
   an independent verifier and an adversarial reviewer; one revision was allowed. F5 and F6 were
   declined (see SEC-012, SEC-013). SEC-017 to SEC-026 were found by those reviewers while
   checking the patches; they aren't in the scan report.
-- **Release:** none of these is released yet.
+- **Release:** SEC-008 to SEC-026 are released in 2026.12.09.0548 (each finding names it).
 
 ### SEC-008
 
@@ -183,6 +189,7 @@ made.
   nested about 200,000 levels deep overflowed the stack, and the game closed.
 - **Decision (2026-11-22):** fix. The item is read in place through `Parser::ParseNode`.
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `5b97f25`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-009
 
@@ -196,6 +203,7 @@ made.
   names as before; a name too long for its number is cut shorter. Output was compared with the old
   code on 20,000 random libraries.
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `dc2cba4`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-010
 
@@ -207,6 +215,7 @@ made.
 - **Decision (2026-11-22):** fix. `find` plus `is_boolean`; a wrongly typed value reads as open,
   like a missing one. A `macros.json` with such a value now loads instead of being set aside.
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `f8f58b1`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-011
 
@@ -219,6 +228,7 @@ made.
   `Exchange::FromJsonText` also catches `std::exception` and shows "It couldn't be read.". A first
   attempt that loaded these files with a warning was rejected for changing more than needed.
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `36e562c`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-012
 
@@ -258,6 +268,7 @@ made.
   is refused for its name. With a dead proxy: "couldn't connect". Not checked: a redirect through
   a proxy, and a bypass-list host (in-game check I5).
 - **Status:** Fixed in PR #37, commits `9f7d407` and `07fcc1a`; first build `1c64321`.
+- **Release:** 2026.12.09.0548.
 - **Later (2026-11-23, owner):** `{json}` was removed altogether (branch `feature/remove-txt-json`,
   commit `b606a93`), and with it `Http::GetPublic` and `src/NetAddress.*`: no macro can make the
   addon fetch an address now. A line that still has `{json}` is refused. The finding stays Fixed.
@@ -281,6 +292,7 @@ made.
   refused. Tests: `TestControlCharacters`, `TestFromValue` (placeholders), `TestControlCharacters`,
   `TestPlaceholderCommand` (send plan); in-game check I8.
 - **Status:** Fixed in PR #36, commit `727675a`; first build `15aba71`.
+- **Release:** 2026.12.09.0548.
 - **Later (2026-11-23, owner):** `{txt}` and `{json}` were removed (branch
   `feature/remove-txt-json`, commit `b606a93`). The guard stays: `{map}` and `{today}` still bring
   outside text into a line.
@@ -297,6 +309,7 @@ made.
   catch exceptions and go through `ShowError`. Checked against Python's decoder on about 2.9
   million inputs.
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `8ea6ce0`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-015
 
@@ -309,6 +322,7 @@ made.
   into a space where text comes in. Control-free lines parse exactly as before (200,000 inputs
   compared).
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `d7435e2`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-016
 
@@ -320,6 +334,7 @@ made.
   shows each hotkey. Left for later: flagging `{txt}`/`{json}` in the preview, and imported
   hotkeys without Ctrl/Alt/Shift or that clash with one of yours.
 - **Status:** Fixed in PR #33 (into `feature/localization`, brought to `main` by PR #34), commit `11e0ab7`; first build `1dcd3c0`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-017
 
@@ -332,6 +347,7 @@ made.
   now load in well under a second (test `TestManyMissingIds`). Importing many items into one
   folder was also slow for another reason, fixed in the same PR: see SEC-027.
 - **Status:** Fixed in PR #35, commit `644f9ed`; first build `f055144`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-018
 
@@ -346,6 +362,7 @@ made.
   tries) now use `Tree::NumberedName`, the shortened-name rule from SEC-009: the name is cut so
   all of " (n)" fits, so every number gives a new name. A 100-byte name becomes 96 bytes + " (2)".
 - **Status:** Fixed in PR #35, commit `644f9ed`; first build `f055144`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-019
 
@@ -354,6 +371,7 @@ made.
   take about 13 s (the old code: about 217 s). `std::set` would bound it at N log N.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. Ordered `std::set`/`std::map` for the names and ids read from files: `MakeNamesUnique`, the parser's `SeenIds` and the tree's `m_UsedIds`, and the import's `Dest` and `NameIndex` maps (from SEC-027), so crafted hash collisions can't slow them. Language-file keys must already be known English texts, so those sets stay hashed.
 - **Status:** Fixed in PR #38, commit `5d1d31f`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-020
 
@@ -365,6 +383,7 @@ made.
   Getting such a name onto the disk is not verified.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. New `src/PathText.*` converts paths to and from UTF-8 without throwing (a bad sequence becomes U+FFFD); every `u8string()` (also in log lines inside `catch` blocks) uses it. Tested by `tests/PathTextTests.cpp`.
 - **Status:** Fixed in PR #38, commit `7bc9411`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-021
 
@@ -374,6 +393,7 @@ made.
   `maps.json`, outside any `try`. Local file only.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. `format` and `lang` are read with `find` plus a type check; a wrongly typed cache is thrown away and rebuilt. No other `json::value()` call is left.
 - **Status:** Fixed in PR #38, commit `92381e8`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-022
 
@@ -383,6 +403,7 @@ made.
   (for example non-object entries). Older than the audited changes.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. At most `kMaxWarnings` (200) are kept: the tree parser counts the rest while reading (so memory stays small too), and the folder reader is cut the same way; the last line says how many more there were. Test `TestWarningsCapped`.
 - **Status:** Fixed in PR #38, commit `82e86e0`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-023
 
@@ -393,6 +414,7 @@ made.
   `.txt` export of it can't be imported again.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. A link file over 256 KB once repaired is refused (the editor says why), a macro whose file text would be over 256 KB isn't written to its link (a warning, tried again after the next edit), and a `.txt` import over its limit once repaired is left out. Tests in `LinkSyncTests` and `ExchangeTests`. A typed macro over 256 KB can still be exported as `.txt` and then not imported; accepted, as no chat macro needs that much.
 - **Status:** Fixed in PR #38, commit `973b231`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-024
 
@@ -403,6 +425,7 @@ made.
   then throws in the render callback. Needs a crafted keypress or a faulty input method.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. Fixed with SEC-020: every `fs::u8path` uses `PathText::FromUtf8` (an encoded surrogate from ImGui becomes U+FFFD).
 - **Status:** Fixed in PR #38, commit `7bc9411`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-025
 
@@ -412,6 +435,7 @@ made.
   `FromPath` or `Apply` on the render thread isn't caught. Needs a crafted 512 MB folder.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. A folder import reads at most `kMaxFolderBytes` (16 MB) of text, `FromPath` turns anything thrown into the package's error, and if `Apply` throws, the library is put back from the Undo import copy and the error window says nothing was imported. With SEC-023 each file stays within 256 KB after repair.
 - **Status:** Fixed in PR #38, commit `7afa630`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-026
 
@@ -422,6 +446,7 @@ made.
   user's own paste. Fix: use `ChatLine::ControlsToSpaces` there.
 - **Decision (2026-11-22, the owner):** fix them in a batch (PR 3), one commit per finding. `InputString` uses `ChatLine::ControlsToSpaces`.
 - **Status:** Fixed in PR #38, commit `4716bfe`; first build `b76b291`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-027
 
@@ -443,6 +468,7 @@ made.
   scan; `Dest` keeps the existing items by lower-case name. Test `TestApplyMany`: 5,000 macros
   into one folder, again (all renamed), then with Replace.
 - **Status:** Fixed in PR #35, commit `1247a73`; first build `f055144`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-028
 
@@ -467,6 +493,7 @@ made.
   growing in step with the length.
 - **Status:** Fixed for `Uses` and `HasPlaceholders` in PR #39, commit `83be7f6`, first build
   `aa37a53`. `Expand` fixed in PR #40, commit `f225118`, first build `ce420d7`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-029
 
@@ -482,7 +509,8 @@ made.
   inside `try`; a throw is logged, "loading" is cleared and the queued ids may be asked for
   again, and the thread carries on.
 - **Status:** Fixed in **PR #45** (`feature/todo-section-2`), commit `0bdcc55`, first build
-  `c52820b`. Release: not released yet.
+  `c52820b`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-030
 
@@ -510,6 +538,7 @@ made.
 - **Decision (2026-11-23):** fix: `= nullptr`.
 - **Status:** Fixed in **PR #45** (`feature/todo-section-2`), commit `0bdcc55`, first build
   `c52820b`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-032
 
@@ -520,6 +549,7 @@ made.
 - **Decision (2026-11-23):** fix with an explicit `static_cast<float>`.
 - **Status:** Fixed in **PR #45** (`feature/todo-section-2`), commit `0bdcc55`, first build
   `c52820b`.
+- **Release:** 2026.12.09.0548.
 - The same audit's `/security-review` of the branch found nothing else: the GW2 API responses
   and `maps.json` (ids checked, names at most 200 bytes and `SafeText`, file read up to 4 MB,
   the request language from a fixed list), map names drawn as `%s` arguments or labels (never as
@@ -545,6 +575,7 @@ made.
   (`TestFolderFilterJson`).
 - **Status:** Fixed in **PR #63** (`feature/folder-filters`), commit `5cf4246`, first build
   `3070952`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-034
 
@@ -566,6 +597,7 @@ made.
 - **Decision (2026-11-24):** fix it as suggested (owner), in `feature/security-lines-cap`.
 - **Status:** Fixed in **PR #67** (`feature/security-lines-cap`), commit `7389e5d`, first build
   `7d9876e`. Tested in `tests/MacroTreeTests.cpp` (`TestJsonLineLimit`); in-game check J9.
+- **Release:** 2026.12.09.0548.
 - The same scan's panel rejected six candidates: a trashed item's `from_ids` list (any length)
   rebuilding that many folders on Restore (3 variants), and a `link_file` path loaded without
   `CheckPath` reaching `ShellExecuteW` or a write (3 variants). Both are real gaps in the code but
@@ -605,6 +637,7 @@ made.
   build `e1d33cf`. Tested in `tests/SendPlanTests.cpp`
   (`TestRecipientTooLong`), `tests/ChatLineTests.cpp` (`TestCutRecipient`) and
   `tests/MacroTreeTests.cpp` (`TestJsonRecipientLimit`); in-game check J9.
+- **Release:** 2026.12.09.0548.
 - The same scan's panel rejected one candidate (1 of 3): a language file in `localization\`
   changing the Examples folder's lines; no real impact, since the example lines are checked and
   sent like any other line.
@@ -633,6 +666,7 @@ made.
 - **Status:** Fixed in **PR #73** (`feature/security-shutdown-wakeup`), commit `134714d`,
   first build `b4815cd`. No unit test (`Sender` and `MapNames` need Nexus); in-game check L2
   (idle unload/load).
+- **Release:** 2026.12.09.0548.
 
 ### SEC-037
 
@@ -650,6 +684,7 @@ made.
 - **Status:** Fixed on `feature/blish-import` before its first commit: both fields are cleaned,
   the recipient is cut with a warning, tested in `tests/ChatShortsTests.cpp`. **PR #107**,
   commit `ae83fa2` (the first build with it is that commit).
+- **Release:** 2026.12.09.0548.
 
 ### SEC-038
 
@@ -669,6 +704,7 @@ made.
   and `SplitLong` skips every space-like character before looking for `/`. Tested in
   `tests/ChatLineTests.cpp`. **PR #109**, commit `3703810` (the first build with it is
   that commit).
+- **Release:** 2026.12.09.0548.
 
 ### SEC-039
 
@@ -686,6 +722,7 @@ made.
 - **Status:** Fixed on `feature/tree-row-clipping`: the word goes in single quotes (a `'` inside
   doubled) whenever it has anything but letters, digits and `_-.:\/`. Tested in
   `tests/ChecklistTests.cpp` (`TestCommands`). **PR #158**.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-040
 
@@ -730,6 +767,7 @@ made.
   second slow spot: `restStart` and `startsCommand` carried forward, the `{` search too, so a 4
   MB line of `{`, spaces or U+200B takes about 10 ms, what any 4 MB line costs; the split is the
   same as before on 200,000 random lines). Tests in `tests/ChatLineTests.cpp`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-041
 
@@ -764,6 +802,7 @@ made.
   go on their own branch, one commit per finding, before the release.
 - **Status:** Fixed: PR #178 (first build `90a959c`), commit `27e8f5f` (`F1.patch` as
   written, plus the CHANGELOG line).
+- **Release:** 2026.12.09.0548.
 
 ### SEC-042
 
@@ -794,6 +833,7 @@ made.
   it. The fixes go on their own branch, one commit per finding, before the release.
 - **Status:** Fixed: PR #178 (first build `90a959c`), commit `dbb9a83` (`F2.patch` as
   written).
+- **Release:** 2026.12.09.0548.
 
 ### SEC-043
 
@@ -820,6 +860,7 @@ made.
 - **Decision (2026-12-09):** fixed by SEC-041's `F1.patch` (each line read once, the 16 MB
   budget); `F3.patch` is not used. No per-line length cap for now.
 - **Status:** Fixed with SEC-041: PR #178 (first build `90a959c`), commit `27e8f5f`.
+- **Release:** 2026.12.09.0548.
 
 ### SEC-044
 
@@ -853,6 +894,7 @@ made.
   random imports (titles that clash, differ in case, are too long, empty or another's numbered
   name); 4,999 macros with one title now take milliseconds instead of 58 s. Test in
   `tests/ChatShortsTests.cpp`.
+- **Release:** 2026.12.09.0548.
 
 
 ### SEC-045
@@ -888,8 +930,9 @@ made.
 - **Status:** Fixed: PR #185 (first build `1a03e90`), commits `139cf25` (the fix) and `092f3e3`
   (code review: a repeated character listed once without re-checking it). In-game checks B2
   (accents, – , “ ” and € arrive as written) and B6 (★ ♥ č refused and named, Advanced
-  options off and on) passed on 2026-12-09. Not yet released. Not checked: other code pages
+  options off and on) passed on 2026-12-09. Not checked: other code pages
   and keyboard layouts (`docs/design.md`, "Typed as code page bytes").
+- **Release:** 2026.12.09.1951.
 
 ## Scan log
 
@@ -942,13 +985,14 @@ Area A's scan of them (2026-12-09, `aa0e5ba`..`861032a`) and area B's (2026-12-0
 `e005818`..`861032a`) found nothing, so both are covered for the release at `861032a`, and
 every area (A-D) is covered.
 
-**The next release after 2026.12.09.0548.Rel:** PR #185 (SEC-045) changed the input path, so
-it's a major release and needs a changes-only scan of each area since its last scan. Area B's
-(2026-12-09, `861032a`..`ace5c7c`, high) found nothing. **Owner's decision (2026-12-09):**
-areas A and C are **not scanned** for this release. Their only change since their last scans
-(A at `861032a`; C at `a5730ea`, with no change to its files up to `861032a`) is PR #186's SPDX
-licence comment line at the top of each file. Area D's scan (2026-12-09, `3acef0c`..`ace5c7c`,
-low) found nothing too, so every area is covered for this release at `ace5c7c`.
+**The second release, 2026.12.09.1951 (published 2026-12-09):** PR #185 (SEC-045) changed the
+input path, so it was a major release and needed a changes-only scan of each area since its last
+scan. Area B's (2026-12-09, `861032a`..`ace5c7c`, high; PR #190) and area D's (2026-12-09,
+`3acef0c`..`ace5c7c`, low; PR #189) found nothing. **Owner's decision (2026-12-09):** areas A and
+C were **not scanned** for this release. Their only change since their last scans (A at
+`861032a`; C at `a5730ea`, with no change to its files up to `861032a`) is PR #186's SPDX
+licence comment line at the top of each file. So every area was covered at `ace5c7c`, except A
+and C, skipped by the owner for that one comment line.
 
 ## Tuning decisions (checks turned off)
 
