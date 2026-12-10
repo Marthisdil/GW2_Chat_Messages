@@ -34,7 +34,7 @@ A **Rel** release that changes neither gets the quick audit since the last tag (
 when a release is mentioned, read the Scan log in `docs/security-findings.md` and propose the
 schedule without asking whether to scan; log each scan there with its usage (`/usage` before
 and after). Hold the release until every area is covered and findings are fixed or accepted by
-the user. CI runs the clang part (`run_audit.ps1 -Tests`) on every push; keep it clean.
+the user. CI runs the clang part (`run_audit.ps1 -Tests`) on every PR that changes code; keep it clean.
 Before a **minor release** (a Dev pre-release that changes neither), ask: full audit, quick
 audit since the last tag, or skip. When opening a PR that changes code (not docs-only), ask: code review and
 quick audit, code review only, or skip (see "Code review" under Git workflow).
@@ -517,7 +517,11 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   2 findings fixed" or "none"), next to the audit line. Docs-only PRs get neither.
 - **Wait for CI (owner, 2026-11-25):** never ask whether a PR is merged while its CI is still
   running or failing. All green: ask. Still running (normal runs take 7-12 minutes): say so and
-  check again when the user asks. Failing: fix it on the branch first. The build job stops
+  check again when the user asks. Failing: fix it on the branch first. CI runs once per PR
+  commit and skips a PR that only changes docs that aren't built in or tested (owner,
+  2026-12-10; the list is in `build.yml`): with no run, there's nothing to wait for, so ask
+  straight away. A branch without a PR builds only by hand (`gh workflow run build.yml --ref
+  <branch>`). The build job stops
   itself after 30 minutes (`timeout-minutes` in `.github/workflows/build.yml`); a run that hit
   it or hangs is re-run (`gh run rerun`) or cancelled only on the user's OK.
 - **`/simplify`:** not on the existing code, and not on every PR. Only on a larger feature PR,

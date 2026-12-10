@@ -940,7 +940,7 @@ Every claude-security scan, for planning the next one ([security-audit.md](secur
 "The full audit"). Areas: **A** untrusted files, **B** input path, **C** network, **D**
 everything else. **Usage** is the session's tokens and the share of the Pro plan's usage window
 (`/usage` before and after), and how long it ran. The clang part isn't logged here: CI runs it
-on every push.
+on every pull request that changes code.
 
 | Date (UTC) | Area | Kind | Commit | Effort | Usage | Findings |
 |---|---|---|---|---|---|---|
