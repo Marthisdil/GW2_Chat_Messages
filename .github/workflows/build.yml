@@ -1,9 +1,21 @@
 name: Build
 
+# Once per pull request commit (it used to run on push too, so every commit built twice), and
+# by hand ("Run workflow") for a branch without a pull request. Skipped when a pull request only
+# changes docs that aren't built into the DLL or read by the tests: the paths below, in order
+# (a later line wins). Built in or tested: CHANGELOG.md (What's new), docs/in-game-tests.md and
+# docs/screenshots.md (the local test checklists, read by tests/ChecklistTests.cpp). Nothing
+# requires this check on main, so a skipped run never blocks a merge.
 on:
-  push:
-    branches-ignore: [main]
   pull_request:
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**.md'
+      - 'docs/in-game-tests.md'
+      - 'docs/screenshots.md'
+      - 'CHANGELOG.md'
+  workflow_dispatch:
 
 jobs:
   build:

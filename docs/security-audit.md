@@ -5,8 +5,8 @@ How to check the code (including code written by Claude) for security bugs with 
 - **clang-tidy and clangd** (LLVM, `C:\Program Files\LLVM\bin`): fast and free to run. They
   compile our code the way the real build does and report bug patterns such as use after move,
   dangling pointers, unchecked results and data races. **CI runs them on all of `src/` and
-  `tests/` for every push and pull request** (the "Clang audit" step), so this half of the full
-  audit is always current.
+  `tests/` for every pull request that changes code** (the "Clang audit" step; docs-only pull
+  requests skip CI), so this half of the full audit is always current.
 - **claude-security** (a Claude Code plugin): AI agents that read the code like a reviewer. It
   finds what tools can't, such as a path check that can be bypassed or an imported file that
   can make the addon type something unexpected. Its findings are checked by other agents before
