@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.10.1514] - 2026-12-10 (Rel)
+
 ### Added
 - **A damaged `settings.json` no longer resets your settings silently.** Every save now keeps
   the previous file as `settings.json.bak`. If `settings.json` can't be read when the game
