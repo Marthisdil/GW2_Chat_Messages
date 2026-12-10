@@ -124,7 +124,8 @@ Process:
 4. Look for per-frame work that can be cached (key on what it depends on: `s_TreeGen`, the
    selection, the text size; rebuild at least every `kCacheRefreshSec`), or skipped when nothing
    changed. Behaviour and texts stay the same.
-5. Build, `toolsun_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
+5. Build, `tools
+un_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
    body has the before/after numbers and the "Render-thread budget:" line; `/code-review`
    medium; update `Frame-Rate.md` with the new numbers; X6 goes back as a re-test in
    `docs/in-game-tests.md` in that PR.
@@ -147,6 +148,39 @@ Process:
 4. A docs-only PR.
 
 **Advanced option:** no. It's how the addon works for everyone.
+
+### Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21)
+
+Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
+older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
+ranges). **Model:** Opus for the code (font loading in `UiFont`/`entry.cpp`, a resource in the
+`.rc`, `Ui.cpp`); the measuring step is small and comes first.
+
+Found in in-game check B6: `č` shows as `?` in the macro editor, so Nexus' font has Western
+accents (Latin-1) but not the Central European letters (Latin Extended-A: č ě ł ő ś ž ...).
+A Czech or Polish player, whose code page (1250) can type those letters, can't read their own
+line in the addon, though it's sent correctly (SEC-045). Same for Cyrillic (1251), Greek (1253),
+Turkish (1254) and the East Asian code pages. **Cyrillic and Greek are covered by the same
+merge** (they show `?` today too), so Russian and Greek players are served as well.
+
+- **First, measure:** with `ImFont::FindGlyphNoFallback`, log which ranges each Nexus font
+  really has (Latin Extended-A, Cyrillic, Greek, ...), once at load. Maybe only some sizes lack
+  them.
+- **The ranges to cover:** at least the letters of the PC's own code page (`GetACP`), since only
+  those can be typed (`CodePage::CanType`); Latin Extended-A covers 1250 and 1254 and most of the
+  Baltic page (1257).
+- **Fonts, if Nexus' lack them:** a font with an open licence (Noto Sans, OFL), embedded as a
+  resource (the updater ships only the DLL), loaded with `Fonts_AddFromMemory` and merged into the
+  font we use (`MergeMode`, glyph ranges limited to what's needed to keep the atlas small); the
+  `ImFont*` arrives through a callback and is never kept (`CLAUDE.md`). Latin Extended-A, Greek
+  and Cyrillic together add maybe 100-200 KB; Chinese, Japanese and Korean stay a later, separate
+  decision (fonts of several MB; see "Brainstorm: languages that need other fonts").
+- **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
+  dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
+- Together with the picker's font plan in section 3. "More text sizes from a font of our own"
+  (section 4) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
+- **Advanced options:** suggested **no**: it's about reading your own text, for every player on
+  such a PC, and changes no behaviour.
 
 ## 3. Bigger features
 
@@ -566,7 +600,9 @@ the box is off.
 
 ### More text sizes from a font of our own (added 2026-11-21)
 
-Build together with "Fonts for other scripts" (next). The Text size dropdown (built, see
+Separate from "Show every letter a player can type, in our own windows" (section 2): merging
+glyphs into Nexus' fonts doesn't need a font of our own for sizes, though this could reuse the
+font that item embeds. The Text size dropdown (built, see
 `docs/design.md`, "Text size") offers only the fonts Nexus provides, so there are usually just
 2-4 sizes. If that's not enough:
 
@@ -574,37 +610,6 @@ Build together with "Fonts for other scripts" (next). The Text size dropdown (bu
   `Fonts_Resize` (it arrives through a callback; never keep the `ImFont*`), offering for example
   12-28 px, or a slider.
 - Whether to follow the game's own interface size (MumbleLink's identity `uisz`) as the default.
-
-### Fonts for other scripts (added 2026-11-21)
-
-Nexus' fonts cover Latin with accents. Chinese, Korean, Russian, etc. would show `?` boxes. Load a
-font of our own with those glyph ranges (ties in with "More text sizes from a font of our own").
-
-### Show every letter a player can type, in our own windows (added 2026-12-09, from B6)
-
-Found in in-game check B6: `č` shows as `?` in the macro editor, so Nexus' font has Western
-accents (Latin-1) but not the Central European letters (Latin Extended-A: č ě ł ő ś ž ...).
-A Czech or Polish player, whose code page (1250) can type those letters, can't read their own
-line in the addon, though it's sent correctly (SEC-045). Same for Cyrillic (1251), Greek (1253),
-Turkish (1254) and the East Asian code pages.
-
-- **First, measure:** with `ImFont::FindGlyphNoFallback`, log which ranges each Nexus font
-  really has (Latin Extended-A, Cyrillic, Greek, ...), once at load. Maybe only some sizes lack
-  them.
-- **The ranges to cover:** at least the letters of the PC's own code page (`GetACP`), since only
-  those can be typed (`CodePage::CanType`); Latin Extended-A covers 1250 and 1254 and most of the
-  Baltic page (1257).
-- **Fonts, if Nexus' lack them:** a font with an open licence (Noto Sans, OFL), embedded as a
-  resource (the updater ships only the DLL), loaded with `Fonts_AddFromMemory` and merged into the
-  font we use (`MergeMode`, glyph ranges limited to what's needed to keep the atlas small); the
-  `ImFont*` arrives through a callback and is never kept (`CLAUDE.md`). Latin Extended-A, Greek
-  and Cyrillic together add maybe 100-200 KB; East Asian fonts are several MB, so those need their
-  own decision (see "Fonts for other scripts", "Brainstorm: languages that need other fonts").
-- **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
-  dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
-- Together with the picker's font plan in section 3 and "More text sizes from a font of our own".
-- **Advanced options:** suggested **no**: it's about reading your own text, for every player on
-  such a PC, and changes no behaviour.
 
 ### Brainstorm: more languages that need no new fonts (added 2026-11-23)
 
@@ -618,8 +623,9 @@ Brainstorm a list of languages that would need fonts of their own (for example C
 Japanese, Russian and other Cyrillic, Greek, Arabic or Hebrew), and for each: where to get a font
 with a licence that allows shipping it (Noto, for example), how big it is, how the addon would
 store it (embedded as a resource, since the updater ships only the DLL, or downloaded into the
-addon folder), and how it's loaded (`Fonts_AddFromMemory`, glyph ranges; see "Fonts for other
-scripts" above).
+addon folder), and how it's loaded (`Fonts_AddFromMemory`, glyph ranges; see "Show every letter a
+player can type, in our own windows" in section 2, which covers Latin Extended-A, Greek and
+Cyrillic).
 
 ### Signed language files (added 2026-11-21)
 
