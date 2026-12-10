@@ -807,6 +807,16 @@ Shift break our input rules, so its way is not an option as it is.
 - **Opt-in:** its own checkbox, off by default, shown only with Advanced options on. Only lines
   `CodePage::Missing` flags are pasted; the channel command is still typed, only the message
   pasted. Whisper recipients are still typed.
+- **Only where it's needed, and said so (owner, 2026-12-10):** pasting is limited to the macros
+  with a character that *requires* it (one the PC's code page lacks), and within such a macro to
+  the lines that have one; every other macro and line is typed as today, whatever the setting.
+  Under each line that will be pasted, the editor shows a **red** warning: "This line will be
+  pasted into chat, not typed: it has ★ (U+2605) ..., which can't be typed on this PC." with a
+  link, **Why?**, to the wiki (Editing macros, "Special characters", and the FAQ entry; a new
+  section there on pasting once it's built). The link uses `Storage::OpenWebPage` (built-in
+  `https://` addresses only, as the error window's report link). While the option is off, the
+  same line keeps today's red "won't be sent" text instead. The quick menu and the library tree
+  could mark such macros too (a small "pasted" tag), to be decided with the UI.
 - **The player's clipboard is never lost:** paste only when the clipboard is empty or holds text
   only; otherwise refuse with an error ("Your clipboard holds an image or a file..."). No copying
   every format (delay-rendered formats, as Excel's, can hang or be huge).
