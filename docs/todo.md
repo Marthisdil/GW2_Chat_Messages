@@ -554,9 +554,9 @@ be clicked into a message.
   Western PC (1252) gets – — • … “ ” « » € £ © ® ™ ° ± × ÷ ½ and the accented letters; a
   Central European one (1250) also č ř ž ł ő. The wiki's chart (`docs/wiki/Editing-Macros.md`,
   "Special characters") is the starting list for 1252.
-- **If the paste option is built** ("Special characters the code page lacks", section 5): while
-  it's on, the dimmed characters the game's chat font draws (★ ♥ ← → ■ ● ① ...) become clickable,
-  marked as "sent by pasting". The picker is the natural way to use it.
+- **If the paste path is built** ("Special characters the code page lacks", section 5): the
+  dimmed characters the game's chat font draws (★ ♥ ← → ■ ● ① ...) become clickable, marked
+  "will be pasted" (no setting: owner, 2026-12-10). The picker is the natural way to use it.
 - The wiki already says a picker is planned (FAQ, Editing macros).
 
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
@@ -804,9 +804,21 @@ Shift break our input rules, so its way is not an option as it is.
 
 **The paste path, if step 3 allows it:**
 
-- **Opt-in:** its own checkbox, off by default, shown only with Advanced options on. Only lines
-  `CodePage::Missing` flags are pasted; the channel command is still typed, only the message
-  pasted. Whisper recipients are still typed.
+- **No setting (owner, 2026-12-10):** no checkbox to turn pasting on or off, and not behind
+  Advanced options. A line that needs it is pasted; the red warning below tells the player.
+  Only lines `CodePage::Missing` flags are pasted; the channel command is still typed, only the
+  message pasted. Whisper recipients are still typed.
+- **Only where it's needed, and said so (owner, 2026-12-10):** pasting is limited to the macros
+  with a character that *requires* it (one the PC's code page lacks), and within such a macro to
+  the lines that have one; every other macro and line is typed as today.
+  Under each line that will be pasted, the editor shows a **red** warning: "This line will be
+  pasted into chat, not typed: it has ★ (U+2605) ..., which can't be typed on this PC." with a
+  link, **Why?**, to the wiki (Editing macros, "Special characters", and the FAQ entry; a new
+  section there on pasting once it's built). The link uses `Storage::OpenWebPage` (built-in
+  `https://` addresses only, as the error window's report link). This replaces today's red
+  "won't be sent" text for those lines; a character the game can't show even pasted (outside the
+  tested groups) could get its own warning, to decide when it's built. The quick menu and the
+  library tree could mark such macros too (a small "pasted" tag), to be decided with the UI.
 - **The player's clipboard is never lost:** paste only when the clipboard is empty or holds text
   only; otherwise refuse with an error ("Your clipboard holds an image or a file..."). No copying
   every format (delay-rendered formats, as Excel's, can hang or be huge).
@@ -827,9 +839,10 @@ Shift break our input rules, so its way is not an option as it is.
   Hooking the game's `GetClipboardData` instead (no real clipboard change) was ruled out: it
   changes the game's memory.
 
-**Advanced option?** The paste path: **yes** (2026-12-10): it touches the clipboard (surprising),
-few players need it, and how it behaves depends on the PC. A `WM_UNICHAR`-style typing path, if
-E1 finds one: **no** (it's ordinary typing).
+**Advanced option?** The paste path: **no** (owner, 2026-12-10, replacing that day's earlier
+"yes"): no on/off at all; it only acts on lines that can't be sent otherwise, and the red warning
+with its **Why?** link says so under each one. A `WM_UNICHAR`-style typing path, if E1 finds one:
+**no** (it's ordinary typing).
 
 ### Copy to clipboard as a fallback
 

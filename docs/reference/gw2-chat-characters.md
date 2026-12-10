@@ -96,12 +96,19 @@ Punctuation, so covered) and `© ™ ®`. These are one player's list, more than
 
 ## Still to check in game
 
-When the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
+**Typed characters first (2026-12-10):** in-game session AE (`docs/in-game-tests.md`, run first)
+sends every printable Windows-1252 character above ASCII from
+[charset-test-1252.json](charset-test-1252.json) (an export file of four Say macros, lines with
+ids `S1`-`S5`, `C1`-`C4`, `L1`-`L4`) at the smallest and the largest chat font size. Its results
+go here, into the wiki's chart and into the picker's list. The file was generated from Python's
+`cp1252` codec (the five undefined codes, the no-break space and the soft hyphen left out).
+
+**The picker's other groups** (outside the code page, so only sendable if the paste path in
+`docs/todo.md` is built): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
 priority tier 4, "looks, languages and rare cases"): for each group the picker offers, send a
 line of its characters in say chat at the **smallest and the largest** chat font size and note
 any that show as boxes or blanks; also check the unknown groups above (Dingbats, Hangul, Greek)
-before adding them. Until then the in-game check A3 (`Accents`, with `日本`) is the only one
-that touches non-ASCII text.
+before adding them.
 
 ## Sources
 

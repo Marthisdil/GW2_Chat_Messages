@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "saved_by": "charset-test generator",
+  "kind": "export",
+  "root": {
+    "children": [
+      {
+        "type": "folder",
+        "name": "Charset test 1252",
+        "children": [
+          {
+            "type": "macro",
+            "name": "Signs S1-S4",
+            "note": "Character test (docs/in-game-tests.md, session AE). Send only where nobody else is.",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "S1: € ‚ „ … † ‡ ˆ ‰ ‹ ‘"
+              },
+              {
+                "channel": "say",
+                "message": "S2: ’ “ ” • – — ˜ ™ › ¡"
+              },
+              {
+                "channel": "say",
+                "message": "S3: ¢ £ ¤ ¥ ¦ § ¨ © ª «"
+              },
+              {
+                "channel": "say",
+                "message": "S4: ¬ ® ¯ ° ± ² ³ ´ ¶ ·"
+              }
+            ]
+          },
+          {
+            "type": "macro",
+            "name": "Signs S5",
+            "note": "Character test (docs/in-game-tests.md, session AE). Send only where nobody else is.",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "S5: ¸ ¹ º » ¼ ½ ¾ ¿ × ÷"
+              }
+            ]
+          },
+          {
+            "type": "macro",
+            "name": "Capitals C1-C4",
+            "note": "Character test (docs/in-game-tests.md, session AE). Send only where nobody else is.",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "C1: Š Œ Ž Ÿ À Á Â Ã Ä Å"
+              },
+              {
+                "channel": "say",
+                "message": "C2: Æ Ç È É Ê Ë Ì Í Î Ï"
+              },
+              {
+                "channel": "say",
+                "message": "C3: Ð Ñ Ò Ó Ô Õ Ö Ø Ù Ú"
+              },
+              {
+                "channel": "say",
+                "message": "C4: Û Ü Ý Þ"
+              }
+            ]
+          },
+          {
+            "type": "macro",
+            "name": "Small letters L1-L4",
+            "note": "Character test (docs/in-game-tests.md, session AE). Send only where nobody else is.",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "L1: ƒ š œ ž µ ß à á â ã"
+              },
+              {
+                "channel": "say",
+                "message": "L2: ä å æ ç è é ê ë ì í"
+              },
+              {
+                "channel": "say",
+                "message": "L3: î ï ð ñ ò ó ô õ ö ø"
+              },
+              {
+                "channel": "say",
+                "message": "L4: ù ú û ü ý þ ÿ"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
