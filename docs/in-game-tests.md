@@ -100,7 +100,7 @@ current build.
 | 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
-| 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | Done: V9 passed (`757aa8a`), V1 to V8 passed (`2ca43dd`). | Done |
+| 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (new, 2026-12-10: Alt codes and pasting in the editor) not run yet. | Can wait |
 | 12 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
 | 13 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
 | 14 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
@@ -241,7 +241,18 @@ Run W1 to W4 with **Advanced options** off (the default on a new install), then 
 
 ### V. The macro editor layout
 
-Every V check passed (V9 with `757aa8a`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
+V1 to V9 passed (V9 with `757aa8a`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
+
+**V10. Special characters from Alt codes and pasting.** *(new, 2026-12-10)* Checks what the
+wiki's chart says (Editing macros, "Special characters"). Advanced options off, then on (the same
+result). In `Test`, make a macro `Chars`, Say:
+- click into its message box, hold **Alt**, type `0149` on the number pad (Num Lock on), let go:
+  `•` appears; do the same with `0128` (`€`), `0150` (`–`), `0169` (`©`) and `0233` (`é`). Note
+  any that give another character, or nothing;
+- copy `★` from the wiki page and paste it with **Ctrl+V**: it's inserted (it may show as `?` in
+  the addon's font) and the red line names "★ (U+2605)"; take it out again;
+- **Send now**: `•€–©é` arrives in Say as written;
+- the same Alt codes in **Raw text** (Advanced options on: **Edit the lines as: Raw text**).
 
 The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V9 with
 **Advanced options** off, then V5 with it on.
@@ -829,6 +840,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 A7
+V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
