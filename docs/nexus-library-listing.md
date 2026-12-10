@@ -6,6 +6,10 @@ The text for the addon's page in Nexus' addon library, to paste into Raidcore's
 guide, "Listing your addon in the Nexus library". Raidcore reviews every addon before it's
 listed; only approved, public addons with a signature and a release source show in the game.
 
+**Status (2026-12-09):** submitted to Raidcore on 2026-12-09 (steps 1 to 4 are done), waiting on
+approval. After approval, do step 5: check the addon shows in Nexus' in-game library and
+installs from it.
+
 ## Steps
 
 1. Wait until the first Rel release is published on GitHub (its DLL is the download below).
