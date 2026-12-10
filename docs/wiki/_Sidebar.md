@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [Uninstalling](Uninstalling)
 - [The macro library](The-Macro-Library)
 - [Editing macros](Editing-Macros)
 - [Sending macros](Sending-Macros)
@@ -14,6 +15,7 @@
 - [Backups and restore](Backups-and-Restore)
 - [Advanced options](Advanced-Options)
 - [Safety and troubleshooting](Safety-and-Troubleshooting)
+- [FAQ](FAQ)
 - [Reporting a problem](Reporting-a-Problem)
 - [Frame rate](Frame-Rate)
 - [ArenaNet's policies](ArenaNet-Policies)

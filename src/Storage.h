@@ -120,7 +120,10 @@ namespace Storage
     // Reads a backup into aTree; aTree is only changed on success. aError says why not.
     bool ReadBackup(const std::string& aName, MacroTree::Tree& aTree, std::string& aError);
 
-    // settings.json as an object; an empty object if it's missing or can't be read (logged).
+    // settings.json as an object; an empty object if it's missing. One that can't be read is
+    // renamed to "settings.json.unreadable-<time>" and settings.json.bak is used instead (or the
+    // defaults, if that can't be read either): TakeSettingsLoadNote says so. Every write keeps
+    // the previous file as settings.json.bak.
     // It has "format" (kSettingsFormat). Settings never need a new number: a changed setting
     // gets a new name instead (docs/design.md, "Saved files").
     // The file is read once and kept in memory; SaveSetting changes it there (at once: the next
@@ -131,4 +134,16 @@ namespace Storage
     // by the writer thread, which logs a failed write.
     bool SaveSetting(const char* aKey, const nlohmann::json& aValue); // changes one key; written soon
     bool SaveSettings(const nlohmann::json& aSettings);
+    constexpr size_t kMaxSettingsBytes = 16 * 1024 * 1024; // a bigger settings.json counts as unreadable
+
+    // What happened when settings.json was read at load, for the error window: taken once (the
+    // next call returns an empty note until the addon is loaded again). After an unreadable file
+    // it also writes the settings in use right away (on the writer thread).
+    struct SettingsLoadNote
+    {
+        bool        Unreadable = false; // settings.json was there but couldn't be read
+        bool        FromBackup = false; // settings.json.bak was used instead (else the defaults)
+        std::string KeptAs;             // the name the unreadable file was kept under ("" if it couldn't be renamed)
+    };
+    SettingsLoadNote TakeSettingsLoadNote();
 }

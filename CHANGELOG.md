@@ -5,6 +5,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **A damaged `settings.json` no longer resets your settings silently.** Every save now keeps
+  the previous file as `settings.json.bak`. If `settings.json` can't be read when the game
+  starts, it's kept aside as `settings.json.unreadable-<date>`, your settings come back from the
+  backup, and the error window tells you. Only if the backup can't be read either does the
+  addon start with the default settings. Your macros were never affected.
+- **New wiki pages:** Uninstalling (through Nexus or by hand: your macros and settings stay in
+  their folder until you delete it) and a FAQ.
+
 ## [2026.12.09.1951] - 2026-12-09 (Rel)
 
 ### Changed

@@ -14,6 +14,7 @@ void RunLinkSyncTests();
 void RunTextSizeTests();
 void RunErrorReportTests();
 void RunSetupCheckTests();
+void RunSettingsFileTests();
 void RunChecklistTests();
 void RunSendLogTests();
 void RunPieThemeTests();
@@ -55,6 +56,7 @@ int main()
     RunTextSizeTests();
     RunErrorReportTests();
     RunSetupCheckTests();
+    RunSettingsFileTests();
     RunChecklistTests();
     RunSendLogTests();
     RunPieThemeTests();

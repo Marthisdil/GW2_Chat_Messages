@@ -90,7 +90,7 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). | Done |
+| 1 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
 | 2 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 3 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 4 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
@@ -99,7 +99,7 @@ current build.
 | 7 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 8 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 9 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
-| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1 to W3 and W5 passed (`2ca43dd`, in Done). W4 not run yet (needs a test build with a changelog section). | Can wait |
+| 10 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
 | 11 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V7's toolbar has a **Send log** button now (2026-12-02). | Done: V9 passed (`757aa8a`), V1 to V8 passed (`2ca43dd`). | Done |
 | 12 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
 | 13 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
@@ -161,8 +161,25 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 
 ### A. Loading and the library
 
-Every A check passed (A2 to A6 with the `95b3a16` build): their text is in
+A1 to A6 passed (A2 to A6 with the `95b3a16` build): their text is in
 [Done](#done-passed-checks). A2 and A3 made the `Test` folder and macros the other sessions use.
+
+**A7. A broken `settings.json`.** Needs this build or newer. Close the game and keep a copy of
+`settings.json`. Start the game once, change a setting (the text size) and close it again:
+`settings.json.bak` is now in the folder.
+- Open `settings.json` in Notepad, delete the first `{` and save. Start the game: the error window
+  says your settings were restored from the backup (What you did: "Started the game (the addon
+  loaded settings.json)") and names the `settings.json.unreadable-<date>` file kept in the folder;
+  your settings (language, text size, Advanced options) are as they were; the Nexus log says the
+  same. Your macros are untouched. A new `settings.json` is in the folder at once (close the game
+  without changing anything and start it again: no error, your settings as they were).
+- Close the game, break `settings.json` again and also delete the first `{` in
+  `settings.json.bak`. Start the game: the error window says neither file could be read and the
+  addon started with the default settings; your macros are all there, and no welcome or
+  examples appear.
+- Delete `settings.json` (don't break it). Start the game: no error, the default settings (a
+  deleted file is a reset, so the backup isn't used).
+- Put your copy of `settings.json` back and delete the `.unreadable-` files.
 
 ### B. Sending: does the game take our keys? (most important)
 
@@ -217,29 +234,10 @@ Losing or damaging macros, and the screens every player meets: the first run, th
 
 ### W. First-run welcome, tour and What's new
 
+Every W check passed (W4 with the 2026.12.09.1951 release, `b07d110`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
+
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run W1 to W4 with **Advanced options** off (the default on a new install), then W5.
-
-**W4. What's new.** Needs a build whose `CHANGELOG.md` has a section for its version (run
-`tools\set_version.ps1` on a test branch and build, or wait for the first release). In
-`settings.json` delete `"notes_seen"`, or set it to an older version (`"2026.11.21.1412"`). Start
-the game and load a character:
-- **What's new in Chat Messages** opens once in game (not at character select), about half the
-  screen at most, with the version's title, headings, bullets (nested ones indented) and a
-  scrollbar when it's long; no `**` or backticks show;
-- in German, French or Spanish it says the notes are in English;
-- **Close**: `"notes_seen"` is this version; restart: it doesn't open again;
-- set `"notes_seen"` back, untick **Show what's new after each update** in the window and close:
-  the options page's box is unticked too; set `"notes_seen"` back again and restart: it doesn't
-  open, and `"notes_seen"` is updated;
-- by channel: on a test branch, add hand-made sections to `CHANGELOG.md` between `"notes_seen"`
-  and this version, one each ending `(Dev)`, `(Beta)` and `(Rel)`, plus one older than
-  `"notes_seen"`, then run `tools\set_version.ps1 -Channel Beta` and build. The window shows the
-  Beta and Rel sections and this version's, newest first, but not the Dev one or the older one.
-  Set `"notes_seen"` back each time, and run it again with `-Channel Rel`: the Rel ones only;
-  with `-Channel Dev`: all but the older one;
-- an older DLL: with `"notes_seen"` set to a newer version (`"2099.01.01.0000"`), start the
-  game: nothing opens, and `"notes_seen"` is now this version.
 
 ### V. The macro editor layout
 
@@ -830,7 +828,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-W4
+A7
 G3 (where did it appear?):
 R7
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
@@ -932,6 +930,7 @@ Progress table.
 | W1 | Passed | `2ca43dd` | The welcome. |
 | W2 | Passed | `2ca43dd` | The tour. |
 | W3 | Passed | `2ca43dd` | An update. |
+| W4 | Passed | `b07d110` | What's new: opened at launch after the update to the 2026.12.09.1951 release, showing that release's changes. |
 | W5 | Passed | `2ca43dd` | Advanced options on. |
 | V1 | Passed | `2ca43dd` | The header. |
 | V2 | Passed | `2ca43dd` | Line rows. |
@@ -1572,6 +1571,27 @@ Start the game and load a character:
 no `"welcome_shown"` in it yet). Start the game: no welcome (you have a library), and
 `settings.json` gets `"welcome_shown": true`. This Dev build has no section of its own in the
 changelog, so What's new doesn't open and `"notes_seen"` is set to this version.
+
+**W4. What's new.** Needs a build whose `CHANGELOG.md` has a section for its version (run
+`tools\set_version.ps1` on a test branch and build, or wait for the first release). In
+`settings.json` delete `"notes_seen"`, or set it to an older version (`"2026.11.21.1412"`). Start
+the game and load a character:
+- **What's new in Chat Messages** opens once in game (not at character select), about half the
+  screen at most, with the version's title, headings, bullets (nested ones indented) and a
+  scrollbar when it's long; no `**` or backticks show;
+- in German, French or Spanish it says the notes are in English;
+- **Close**: `"notes_seen"` is this version; restart: it doesn't open again;
+- set `"notes_seen"` back, untick **Show what's new after each update** in the window and close:
+  the options page's box is unticked too; set `"notes_seen"` back again and restart: it doesn't
+  open, and `"notes_seen"` is updated;
+- by channel: on a test branch, add hand-made sections to `CHANGELOG.md` between `"notes_seen"`
+  and this version, one each ending `(Dev)`, `(Beta)` and `(Rel)`, plus one older than
+  `"notes_seen"`, then run `tools\set_version.ps1 -Channel Beta` and build. The window shows the
+  Beta and Rel sections and this version's, newest first, but not the Dev one or the older one.
+  Set `"notes_seen"` back each time, and run it again with `-Channel Rel`: the Rel ones only;
+  with `-Channel Dev`: all but the older one;
+- an older DLL: with `"notes_seen"` set to a newer version (`"2099.01.01.0000"`), start the
+  game: nothing opens, and `"notes_seen"` is now this version.
 
 **W5. Advanced options on.** Tick **Advanced options** and take the tour again: the same 8
 steps; none points at the Advanced section; step 8 names the box.

@@ -11,6 +11,7 @@ when it loads.
 which version's "What's new" you saw last (and whether to show it), the **Advanced options** box, Pie UI's colours,
 waiting until you've finished typing in chat (and its delay), whether to use your own language files, and which of the
 macro editor's sections are open. Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |
+| `settings.json.bak` | The previous version of `settings.json`, kept on every save. |
 | `maps.json` | Map names and regions from the GW2 API (in the addon's language) and the API's full list of map ids for the map search. Safe to delete: it's fetched again. |
 | `exports\` | Files saved by Export. Created when the addon loads; **Import and export** > **Exports folder** in the toolbar opens it. |
 | `imports\` | Put files here to see them in the Import window. Created when the addon loads; **Open imports folder** in the Import window opens it. |
@@ -22,7 +23,7 @@ macro editor's sections are open. Safe to delete (back to the defaults; the "Map
 
 - Changes are saved automatically, a moment after you make them, and when the addon unloads.
 - Saving is safe against crashes: the new file is written first and then swapped in, and the
-  old one is kept as `macros.json.bak`.
+  old one is kept as `macros.json.bak` (and `settings.json.bak` for the settings).
 - If saving fails, the library window says so and keeps retrying. Check the Nexus log for the
   reason.
 
@@ -44,6 +45,20 @@ macro editor's sections are open. Safe to delete (back to the defaults; the "Map
 The addon never overwrites a file it can't read. It renames it aside (so you can fix or recover
 it) and starts with an empty library. Your `macros.json.bak` may hold the previous version, and
 the **Restore** tab lists your backups (see [Backups and restore](Backups-and-Restore)).
+
+## If `settings.json` can't be read
+
+The addon renames it aside (`settings.json.unreadable-<date>`), uses `settings.json.bak` instead,
+and tells you in the error window; changes from the last save may be missing. If the backup
+can't be read either, it starts with the default settings. Your macros aren't affected either
+way. A `settings.json` you deleted yourself isn't treated as damaged: the addon starts with the
+defaults, as before.
+
+## When you uninstall
+
+Uninstalling (in Nexus or by deleting the DLL) never removes this folder: your macros and
+settings are still here if you install the addon again. Delete the folder yourself to remove
+them (see [Uninstalling](Uninstalling)).
 
 ## Backups and moving to another PC
 

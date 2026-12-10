@@ -293,15 +293,17 @@ static void TestFoldCacheGen()
     Search::Run(t.Root(), "hello", Search::Where{}, r, &cache);
     CHECK(r.Matches.size() == 19 && r.Matches.count(macros[3]->Id) == 0);
 
-    // Changes without a new generation: every one found within kCheckEvery runs.
+    // Changes without a new generation: every one found within kCheckEvery runs. Searched for
+    // the new text, so a macro still cached with an old text other than "hello" (macros[3]'s
+    // "goodbye") counts as not found yet (node ids are random, so which run finds it varies).
     for (Node* m : macros) m->Lines[0].Message = "changed";
     size_t runs = 0;
     do
     {
-        Search::Run(t.Root(), "hello", Search::Where{}, r, &cache);
+        Search::Run(t.Root(), "changed", Search::Where{}, r, &cache);
         runs++;
-    } while (!r.Matches.empty() && runs < 100);
-    CHECK(r.Matches.empty());
+    } while (r.Matches.size() < macros.size() && runs < 100);
+    CHECK(r.Matches.size() == macros.size());
     CHECK(runs <= Search::FoldCache::kCheckEvery);
     CHECK(runs > 1); // not all at once: most nodes were trusted on the first run
 

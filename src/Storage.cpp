@@ -22,6 +22,7 @@
 #include "Localization.h"
 #include "MacroTree.h"
 #include "PathText.h"
+#include "SettingsFile.h"
 #include "WorkQueue.h"
 
 namespace fs = std::filesystem;
@@ -30,6 +31,7 @@ namespace
 {
     constexpr const char* kLibraryFile  = "macros.json";
     constexpr const char* kSettingsFile = "settings.json";
+    constexpr const char* kSettingsBackupFile = "settings.json.bak";
 
     // Set by Init (before any other thread starts) and cleared by Shutdown: read-only between.
     fs::path  s_Dir;
@@ -39,6 +41,13 @@ namespace
     std::mutex     s_SettingsMutex;
     nlohmann::json s_Settings = nlohmann::json::object();
     bool           s_SettingsLoaded = false;
+    // What the player should be told about the first read (guarded by s_SettingsMutex).
+    Storage::SettingsLoadNote s_SettingsNote;
+    // settings.json couldn't be read and couldn't be renamed aside: until a save replaces it, a
+    // save must not copy it over settings.json.bak (the good copy we may have just read).
+    std::atomic<bool> s_SettingsBackupHeld{false};
+    // The same for macros.json (LoadMacros / WriteLibrary).
+    std::atomic<bool> s_MacrosBackupHeld{false};
 
     // The macros.json saves (SaveMacrosLater).
     std::atomic<uint64_t> s_MacrosSeq{0};
@@ -135,7 +144,10 @@ void Storage::Init()
         std::lock_guard<std::mutex> lock(s_SettingsMutex);
         s_Settings = nlohmann::json::object();
         s_SettingsLoaded = false;
+        s_SettingsNote = {};
     }
+    s_SettingsBackupHeld = false;
+    s_MacrosBackupHeld = false;
     s_Writer.Start();
 }
 
@@ -148,7 +160,10 @@ void Storage::Shutdown()
         std::lock_guard<std::mutex> lock(s_SettingsMutex);
         s_Settings = nlohmann::json::object();
         s_SettingsLoaded = false; // a reload reads the file again
+        s_SettingsNote = {};
     }
+    s_SettingsBackupHeld = false;
+    s_MacrosBackupHeld = false;
     s_Dir.clear();
 }
 
@@ -324,6 +339,8 @@ bool Storage::LoadMacros(MacroTree::Tree& aTree, std::vector<std::string>& aMess
         const fs::path aside = WithSuffix(file, ".unreadable-" + TimeStamp());
         std::error_code ec;
         fs::rename(file, aside, ec);
+        // Still there: until a save replaces it, a save must not copy it over macros.json.bak.
+        if (ec) s_MacrosBackupHeld = true;
         aMessages.push_back(Localization::Fmt(TR("Your macros file couldn't be read. It was kept as \"%s\"."),
                                               PathText::Utf8(aside.filename()).c_str()));
         break;
@@ -361,7 +378,9 @@ namespace
                              ec.message().c_str());
             }
         }
-        return Storage::WriteJson(file, aJson, true);
+        const bool ok = Storage::WriteJson(file, aJson, !s_MacrosBackupHeld);
+        if (ok) s_MacrosBackupHeld = false; // macros.json is ours now
+        return ok;
     }
 }
 
@@ -645,6 +664,21 @@ nlohmann::json Storage::LoadSettings()
     return s_Settings;
 }
 
+Storage::SettingsLoadNote Storage::TakeSettingsLoadNote()
+{
+    SettingsLoadNote note;
+    {
+        std::lock_guard<std::mutex> lock(s_SettingsMutex);
+        EnsureSettingsLoaded();
+        note = s_SettingsNote;
+        s_SettingsNote = {};
+    }
+    // The unreadable file was moved aside: write the settings we use now at once, so a crash
+    // before the next change doesn't leave no settings.json (a missing one means the defaults).
+    if (note.Unreadable) PostSettingsWrite();
+    return note;
+}
+
 bool Storage::SaveSetting(const char* aKey, const nlohmann::json& aValue)
 {
     {
@@ -671,25 +705,42 @@ bool Storage::SaveSettings(const nlohmann::json& aSettings)
 namespace
 {
     // settings.json from disk (LoadSettings keeps it in memory after the first read).
+    // Caller holds s_SettingsMutex. Never loses the player's settings: a settings.json that can't
+    // be read is renamed aside ("settings.json.unreadable-<time>") and settings.json.bak is used
+    // instead; s_SettingsNote says what happened (docs/design.md, "Saved files").
     nlohmann::json ReadSettingsFile()
     {
         const fs::path dir = Storage::AddonDir();
         if (dir.empty()) return nlohmann::json::object();
         const fs::path file = dir / kSettingsFile;
+
+        std::string mainText, backupText;
+        bool mainMissing = false, backupMissing = false;
+        const bool mainRead   = Storage::ReadAddonFile(kSettingsFile, Storage::kMaxSettingsBytes, mainText, mainMissing);
+        const bool backupRead = Storage::ReadAddonFile(kSettingsBackupFile, Storage::kMaxSettingsBytes, backupText, backupMissing);
+        if (!mainRead) mainText.clear(); // there but unreadable (or too big): an empty text
+        SettingsFile::Result r = SettingsFile::Choose(mainMissing ? nullptr : &mainText, backupRead ? &backupText : nullptr);
+        if (!r.MainUnreadable) return std::move(r.Settings);
+
+        s_SettingsNote.Unreadable = true;
+        s_SettingsNote.FromBackup = r.From == SettingsFile::EFrom::Backup;
+        const fs::path aside = WithSuffix(file, ".unreadable-" + TimeStamp());
         std::error_code ec;
-        if (!fs::exists(file, ec)) return nlohmann::json::object();
-        try
+        fs::rename(file, aside, ec);
+        if (ec)
         {
-            std::ifstream in(file, std::ios::binary);
-            nlohmann::json j = nlohmann::json::parse(in);
-            if (j.is_object()) return j;
-            LogF(LOGL_WARNING, "%s isn't a settings file; using the default settings.", PathText::Utf8(file).c_str());
+            s_SettingsBackupHeld = true;
+            LogF(LOGL_WARNING, "%s couldn't be read or renamed aside (%s).", PathText::Utf8(file).c_str(), ec.message().c_str());
         }
-        catch (const std::exception& e)
+        else
         {
-            LogF(LOGL_WARNING, "Could not read %s: %s. Using the default settings.", PathText::Utf8(file).c_str(), e.what());
+            s_SettingsNote.KeptAs = PathText::Utf8(aside.filename());
+            LogF(LOGL_WARNING, "%s couldn't be read; it was kept as %s.", PathText::Utf8(file).c_str(), s_SettingsNote.KeptAs.c_str());
         }
-        return nlohmann::json::object();
+        LogF(LOGL_WARNING, s_SettingsNote.FromBackup ? "The settings were restored from %s."
+                                                     : "%s couldn't be read either: using the default settings.",
+             kSettingsBackupFile);
+        return std::move(r.Settings);
     }
 
     void WriteSettingsFile(const nlohmann::json& aSettings)
@@ -698,15 +749,20 @@ namespace
         if (dir.empty()) return;
         // "format": added when missing; a newer number is kept (each setting is checked on its own
         // and unknown ones are kept, so a newer file reads fine).
+        // The previous file is kept as settings.json.bak, unless it's one we couldn't read.
+        const bool keepBackup = !s_SettingsBackupHeld;
+        bool ok;
         if (aSettings.is_object() && !aSettings.contains("format"))
         {
             nlohmann::json withFormat = aSettings;
             withFormat["format"] = Storage::kSettingsFormat;
-            if (!Storage::WriteJson(dir / kSettingsFile, withFormat, false))
-                LogF(LOGL_WARNING, "settings.json couldn't be written; your settings are kept until the next change or unload.");
-            return;
+            ok = Storage::WriteJson(dir / kSettingsFile, withFormat, keepBackup);
         }
-        if (!Storage::WriteJson(dir / kSettingsFile, aSettings, false))
+        else
+            ok = Storage::WriteJson(dir / kSettingsFile, aSettings, keepBackup);
+        if (ok)
+            s_SettingsBackupHeld = false; // settings.json is ours now
+        else
             LogF(LOGL_WARNING, "settings.json couldn't be written; your settings are kept until the next change or unload.");
     }
 }
