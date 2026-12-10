@@ -64,5 +64,6 @@ None has a key by default. Your macro hotkeys are set in the addon itself (see
 
 <!-- screenshot: whats-new.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the What's new window after an update.*
-- To remove the addon, delete the DLL. Delete `<GW2>\addons\GW2_Chat_Messages\` too if you don't want
-  to keep your macros.
+- To remove the addon, uninstall it in Nexus or delete the DLL. Your macros and settings stay in
+  `<GW2>\addons\GW2_Chat_Messages\` (they're back if you install it again) until you delete that
+  folder: see [Uninstalling](Uninstalling).

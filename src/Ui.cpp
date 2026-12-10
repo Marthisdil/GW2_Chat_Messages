@@ -8530,6 +8530,19 @@ void Ui::Init()
         ShowError(T("Started the game (the addon loaded macros.json)"), m);
     }
     s_LoadMessages.clear();
+    // settings.json couldn't be read (Storage renamed it aside and used the .bak or the defaults).
+    const Storage::SettingsLoadNote settingsNote = Storage::TakeSettingsLoadNote();
+    if (settingsNote.Unreadable)
+    {
+        std::string m = settingsNote.FromBackup
+                            ? std::string(T("Your settings file couldn't be read, so your settings were restored from "
+                                            "its backup (settings.json.bak). Changes from the last save may be missing."))
+                            : std::string(T("Your settings file couldn't be read, and neither could its backup, so the "
+                                            "addon started with the default settings. Your macros aren't affected."));
+        if (!settingsNote.KeptAs.empty())
+            m += " " + Fmt(T("The unreadable file was kept as \"%s\"."), settingsNote.KeptAs.c_str());
+        ShowError(T("Started the game (the addon loaded settings.json)"), m);
+    }
     ShowLanguageProblems();
     s_Dirty  = examplesNow; // the examples just added are saved on the first frame
     s_SaveAt = 0.0;

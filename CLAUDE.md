@@ -216,7 +216,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   memory and written by the writer. An unreadable `macros.json` is renamed aside, never
   overwritten; a newer one is never saved over, and an older one is copied to
   `macros.json.v<N>.bak` before its first save. `settings.json` has `"format"`
-  (`kSettingsFormat`). Don't name functions `LoadLibrary` etc.: `windows.h` macros clash.
+  (`kSettingsFormat`), keeps `settings.json.bak` on every write, and one that can't be read is
+  renamed aside and the `.bak` used (`TakeSettingsLoadNote` for the error window; the choice is
+  `src/SettingsFile.*`, no Nexus or ImGui dependency, tested by `tests/SettingsFileTests.cpp`). Don't name functions `LoadLibrary` etc.: `windows.h` macros clash.
 - `src/Hotkey.*`: the hotkey combo (key + Ctrl/Alt/Shift), its text form for `macros.json`, and
   which keys are refused (`Refusal`; plain Mouse 3/4/5 are kept on load but never fire:
   `KeepOnLoad`, `Fires`), `MissedKey` (a key pressed while setting a hotkey that never

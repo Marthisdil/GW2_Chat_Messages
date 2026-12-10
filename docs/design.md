@@ -70,6 +70,13 @@ reading a newer one (someone going back a version, or importing a friend's expor
   warns, and the preview marks such items **NEWER VERSION**.
 - **`settings.json`** has `"format": 1` (`Storage::kSettingsFormat`), added when it's missing;
   a newer number is kept. Unknown settings are always kept (the file is read and written whole).
+  Every write keeps the previous file as `settings.json.bak` (2026-12-10). At load, a
+  `settings.json` that can't be read (not a JSON object, or over `Storage::kMaxSettingsBytes`) is
+  renamed to `settings.json.unreadable-<time>` and the `.bak` is used; if that can't be read
+  either, the defaults. The error window says which (`Storage::TakeSettingsLoadNote`, shown by
+  `Ui.cpp` at load). A missing `settings.json` is a reset (the defaults; the `.bak` isn't used).
+  If the unreadable file can't be renamed, saves don't copy it over the `.bak` until one
+  replaces it. The choice is `SettingsFile::Choose`, tested by `tests/SettingsFileTests.cpp`.
 - **Format 1** (the first release's) is:
   - top level: `format`, `saved_by` (the addon version that wrote it), `kind` (`"library"` or
     `"export"`), `root`, `trash` (left out when empty);

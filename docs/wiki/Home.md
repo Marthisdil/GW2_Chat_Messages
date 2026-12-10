@@ -11,6 +11,8 @@ chat macros in folders and types them into chat for you.
 ## Pages
 
 - [Installation](Installation): install the addon and set the keys it needs.
+- [Uninstalling](Uninstalling): remove the addon through Nexus or by hand; your macros and
+  settings stay unless you delete their folder.
 - [The macro library](The-Macro-Library): folders, macros, drag and drop.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys and the quick menu.
@@ -28,6 +30,8 @@ chat macros in folders and types them into chat for you.
   cooldowns, Raw text and more), and why.
 - [Safety and troubleshooting](Safety-and-Troubleshooting): how sending stays safe, and what the
   error messages mean.
+- [FAQ](FAQ): what happens to your macros when you uninstall or update, damaged files, and
+  moving to another PC.
 - [Reporting a problem](Reporting-a-Problem): how to send a bug report or an idea, and what to put in it.
 - [Frame rate](Frame-Rate): how the addon keeps from costing the game frames, how that's
   measured, and the results.
