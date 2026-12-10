@@ -46,6 +46,8 @@ namespace
     // settings.json couldn't be read and couldn't be renamed aside: until a save replaces it, a
     // save must not copy it over settings.json.bak (the good copy we may have just read).
     std::atomic<bool> s_SettingsBackupHeld{false};
+    // The same for macros.json (LoadMacros / WriteLibrary).
+    std::atomic<bool> s_MacrosBackupHeld{false};
 
     // The macros.json saves (SaveMacrosLater).
     std::atomic<uint64_t> s_MacrosSeq{0};
@@ -145,6 +147,7 @@ void Storage::Init()
         s_SettingsNote = {};
     }
     s_SettingsBackupHeld = false;
+    s_MacrosBackupHeld = false;
     s_Writer.Start();
 }
 
@@ -160,6 +163,7 @@ void Storage::Shutdown()
         s_SettingsNote = {};
     }
     s_SettingsBackupHeld = false;
+    s_MacrosBackupHeld = false;
     s_Dir.clear();
 }
 
@@ -335,6 +339,8 @@ bool Storage::LoadMacros(MacroTree::Tree& aTree, std::vector<std::string>& aMess
         const fs::path aside = WithSuffix(file, ".unreadable-" + TimeStamp());
         std::error_code ec;
         fs::rename(file, aside, ec);
+        // Still there: until a save replaces it, a save must not copy it over macros.json.bak.
+        if (ec) s_MacrosBackupHeld = true;
         aMessages.push_back(Localization::Fmt(TR("Your macros file couldn't be read. It was kept as \"%s\"."),
                                               PathText::Utf8(aside.filename()).c_str()));
         break;
@@ -372,7 +378,9 @@ namespace
                              ec.message().c_str());
             }
         }
-        return Storage::WriteJson(file, aJson, true);
+        const bool ok = Storage::WriteJson(file, aJson, !s_MacrosBackupHeld);
+        if (ok) s_MacrosBackupHeld = false; // macros.json is ours now
+        return ok;
     }
 }
 
