@@ -137,7 +137,8 @@ namespace Storage
     constexpr size_t kMaxSettingsBytes = 16 * 1024 * 1024; // a bigger settings.json counts as unreadable
 
     // What happened when settings.json was read at load, for the error window: taken once (the
-    // next call returns an empty note until the addon is loaded again).
+    // next call returns an empty note until the addon is loaded again). After an unreadable file
+    // it also writes the settings in use right away (on the writer thread).
     struct SettingsLoadNote
     {
         bool        Unreadable = false; // settings.json was there but couldn't be read

@@ -74,7 +74,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
   `settings.json` that can't be read (not a JSON object, or over `Storage::kMaxSettingsBytes`) is
   renamed to `settings.json.unreadable-<time>` and the `.bak` is used; if that can't be read
   either, the defaults. The error window says which (`Storage::TakeSettingsLoadNote`, shown by
-  `Ui.cpp` at load). A missing `settings.json` is a reset (the defaults; the `.bak` isn't used).
+  `Ui.cpp` at load), and the settings in use are written at once, so a crash before the next
+  change can't leave no `settings.json`. A missing `settings.json` is a reset (the defaults; the `.bak` isn't used).
   If the unreadable file can't be renamed, saves don't copy it over the `.bak` until one
   replaces it. The choice is `SettingsFile::Choose`, tested by `tests/SettingsFileTests.cpp`.
 - **Format 1** (the first release's) is:

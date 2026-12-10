@@ -171,7 +171,8 @@ A1 to A6 passed (A2 to A6 with the `95b3a16` build): their text is in
   says your settings were restored from the backup (What you did: "Started the game (the addon
   loaded settings.json)") and names the `settings.json.unreadable-<date>` file kept in the folder;
   your settings (language, text size, Advanced options) are as they were; the Nexus log says the
-  same. Your macros are untouched.
+  same. Your macros are untouched. A new `settings.json` is in the folder at once (close the game
+  without changing anything and start it again: no error, your settings as they were).
 - Close the game, break `settings.json` again and also delete the first `{` in
   `settings.json.bak`. Start the game: the error window says neither file could be read and the
   addon started with the default settings; your macros are all there, and no welcome or

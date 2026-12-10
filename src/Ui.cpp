@@ -8541,6 +8541,9 @@ void Ui::Init()
                                             "addon started with the default settings. Your macros aren't affected."));
         if (!settingsNote.KeptAs.empty())
             m += " " + Fmt(T("The unreadable file was kept as \"%s\"."), settingsNote.KeptAs.c_str());
+        else
+            m += " " + std::string(T("The unreadable file couldn't be kept aside, so it's replaced with the settings "
+                                     "in use now."));
         ShowError(T("Started the game (the addon loaded settings.json)"), m);
     }
     ShowLanguageProblems();

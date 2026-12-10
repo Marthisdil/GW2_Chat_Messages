@@ -801,6 +801,7 @@
     "Your settings file couldn't be read, so your settings were restored from its backup (settings.json.bak). Changes from the last save may be missing.": "No se pudo leer tu archivo de ajustes, así que tus ajustes se restauraron desde su copia de seguridad (settings.json.bak). Puede que falten los cambios desde el último guardado.",
     "Your settings file couldn't be read, and neither could its backup, so the addon started with the default settings. Your macros aren't affected.": "No se pudo leer tu archivo de ajustes ni su copia de seguridad, así que el addon se inició con los ajustes predeterminados. Tus macros no se ven afectadas.",
     "The unreadable file was kept as \"%s\".": "El archivo ilegible se guardó como \"%s\".",
+    "The unreadable file couldn't be kept aside, so it's replaced with the settings in use now.": "No se pudo apartar el archivo ilegible, así que se sustituye por los ajustes actuales.",
     "Started the game (the addon loaded settings.json)": "Juego iniciado (el addon cargó settings.json)",
     "Settings": "Ajustes",
     "Imported macro": "Macro importada",

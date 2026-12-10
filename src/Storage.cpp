@@ -658,10 +658,16 @@ nlohmann::json Storage::LoadSettings()
 
 Storage::SettingsLoadNote Storage::TakeSettingsLoadNote()
 {
-    std::lock_guard<std::mutex> lock(s_SettingsMutex);
-    EnsureSettingsLoaded();
-    SettingsLoadNote note = s_SettingsNote;
-    s_SettingsNote = {};
+    SettingsLoadNote note;
+    {
+        std::lock_guard<std::mutex> lock(s_SettingsMutex);
+        EnsureSettingsLoaded();
+        note = s_SettingsNote;
+        s_SettingsNote = {};
+    }
+    // The unreadable file was moved aside: write the settings we use now at once, so a crash
+    // before the next change doesn't leave no settings.json (a missing one means the defaults).
+    if (note.Unreadable) PostSettingsWrite();
     return note;
 }
 

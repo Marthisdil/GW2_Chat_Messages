@@ -801,6 +801,7 @@
     "Your settings file couldn't be read, so your settings were restored from its backup (settings.json.bak). Changes from the last save may be missing.": "Deine Einstellungsdatei konnte nicht gelesen werden, daher wurden deine Einstellungen aus ihrer Sicherung (settings.json.bak) wiederhergestellt. Änderungen seit dem letzten Speichern fehlen eventuell.",
     "Your settings file couldn't be read, and neither could its backup, so the addon started with the default settings. Your macros aren't affected.": "Deine Einstellungsdatei konnte nicht gelesen werden, ihre Sicherung ebenso wenig, daher hat das Addon mit den Standardeinstellungen gestartet. Deine Makros sind nicht betroffen.",
     "The unreadable file was kept as \"%s\".": "Die unlesbare Datei wurde als \"%s\" aufbewahrt.",
+    "The unreadable file couldn't be kept aside, so it's replaced with the settings in use now.": "Die unlesbare Datei konnte nicht beiseitegelegt werden, daher wird sie durch die aktuellen Einstellungen ersetzt.",
     "Started the game (the addon loaded settings.json)": "Spiel gestartet (das Addon hat settings.json geladen)",
     "Settings": "Einstellungen",
     "Imported macro": "Importiertes Makro",
