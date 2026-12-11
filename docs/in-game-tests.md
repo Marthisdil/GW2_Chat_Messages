@@ -90,7 +90,7 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Not run yet | Can wait |
+| 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done). AE4 (optional) and AE5 not done yet. | Can wait |
 | 2 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
 | 3 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 4 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -172,38 +172,12 @@ ASCII (121), ten to a line, each line starting with an id (`S1:` to `S5:` signs,
 capitals, `L1:` to `L4:` small letters), in four Say macros. Advanced options can be off or on.
 Everything is sent in **Say** in your home instance, so nobody else sees it.
 
-**AE1. Import the test set.**
-1. Copy `docs\reference\charset-test-1252.json` from the repository into
-   `<GW2>\addons\GW2_Chat_Messages\imports\`.
-2. Open the library, click **Import...**, choose **Macros**, and click
-   `charset-test-1252.json` in the list (**Refresh** if it isn't there).
-3. **Import into:** the top level. The preview shows a folder `Charset test 1252` with four
-   macros: `Signs S1-S4`, `Signs S5`, `Capitals C1-C4`, `Small letters L1-L4`. Click
-   **Import**.
-4. Click each of the four macros: no line has a red line under it (every character can be typed
-   on a Western PC). The addon's own font may show some as `?`; that's expected. If a line *does*
-   have a red line, note its id and the characters it names: your PC isn't on Windows-1252.
-
-**AE2. Send at the smallest chat font size.**
-1. Go to your **home instance** and check that nobody else is in it (no other player names
-   around you).
-2. In the game's chat options, set the chat **font size** to the **smallest**.
-3. Make the chat window tall enough for about 15 lines, and switch to a chat tab that shows Say.
-4. Click `Signs S1-S4`, then **Send now**. Wait until all four lines are in chat.
-5. Press **Print Screen** (the game saves the picture in `Documents\Guild Wars 2\Screens\`).
-6. Do the same for `Signs S5`, `Capitals C1-C4` and `Small letters L1-L4`, one at a time.
-7. Compare each line in chat with the same line in the editor. For every character that shows
-   as a box, a blank or another character, write its line id and the character (for example
-   "S1: ˆ shows as a box"). If every character showed, write "all shown".
-
-**AE3. Send at the largest chat font size.** The same as AE2, steps 3 to 7, with the chat font
-size set to the **largest**. Note the differences from AE2 the same way. Then set the font size
-back to the one you use.
+AE1 to AE3 passed (2026-12-10): see [Done](#done-passed-checks).
 
 **AE4. What another player sees** *(optional: needs a friend or a second account).* In a
 party with the other player (no one else in it), change the four macros' lines to **Party**
 (or make a copy of the folder first), send them, and ask what they see, or look at it on the
-second account. Anything different from AE2 or AE3? Change the lines back to Say afterwards.
+second account. Anything different from AE2 or AE3 (in [Done](#done-passed-checks))? Change the lines back to Say afterwards.
 
 **AE5. Clean up.** Delete the `Charset test 1252` folder (it goes to the trash bin if that's
 on) and the file in the `imports` folder. Send the screenshots with your report if anything
@@ -889,7 +863,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AE1 (any red lines?):  AE2 (ids and characters not shown, smallest size):  AE3 (largest size):  AE4 (optional):  AE5
+AE4 (optional):  AE5
 A7
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
@@ -916,6 +890,9 @@ Progress table.
 
 | Check | Result | Build | Notes |
 |---|---|---|---|
+| AE1 | Passed | `a8017f3` | The test set imported; no red line on a Western PC (Windows-1252). |
+| AE2 | Passed | `a8017f3` | Smallest chat font: 115 of 121 shown; `ˆ ˜ · ¸ ƒ ÿ` show as blanks. |
+| AE3 | Passed | `a8017f3` | Largest chat font: 115 of 121 shown; `ˆ ˜ ¤ · ƒ ÿ` show as blanks (`¤` shows only at the smallest size, `¸` only, barely, at the largest). Results in `docs/reference/gw2-chat-characters.md` and the wiki chart. |
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
 | A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |
