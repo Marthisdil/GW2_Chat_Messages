@@ -106,13 +106,25 @@ namespace
 
     // Puts aText on the clipboard (owned by aOwner, which must be ours) with the marks that keep
     // it out of Windows' clipboard history and the cloud clipboard (docs/todo.md, "No ghost
-    // copies"). The sequence number after the write goes to aSeq.
+    // copies"). Once the clipboard was emptied, the sequence number after the write goes to aSeq
+    // even when the write failed, so E3's restore still puts the player's text back.
     bool WriteClip(HWND aOwner, const std::u16string& aText, DWORD& aSeq)
     {
         if (!OpenClip(aOwner)) return false;
+        bool emptied = false;
+        struct SeqAfter
+        {
+            const bool& Emptied;
+            DWORD&      Seq;
+            ~SeqAfter()
+            {
+                if (Emptied) Seq = GetClipboardSequenceNumber(); // after CloseClipboard: the closer's block ends first
+            }
+        } seqAfter{emptied, aSeq};
         {
             ClipCloser closer;
             if (!EmptyClipboard()) return false;
+            emptied = true;
             HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE, (aText.size() + 1) * sizeof(char16_t));
             if (!g) return false;
             auto* p = static_cast<char16_t*>(GlobalLock(g));
@@ -145,7 +157,6 @@ namespace
                 GlobalFree(d);
             }
         }
-        aSeq = GetClipboardSequenceNumber();
         return true;
     }
 
@@ -159,10 +170,30 @@ namespace
         {
             if (Hwnd) DestroyWindow(Hwnd);
         }
+        void Destroy()
+        {
+            if (Hwnd) DestroyWindow(Hwnd);
+            Hwnd = nullptr;
+        }
         OwnerWindow() = default;
         OwnerWindow(const OwnerWindow&) = delete;
         OwnerWindow& operator=(const OwnerWindow&) = delete;
     };
+
+    // E3's wait while our text is on the clipboard. The owner window's thread (this one) handles
+    // its messages meanwhile: another program's EmptyClipboard sends it WM_DESTROYCLIPBOARD and
+    // waits for the answer. Then the frames, as Sender::Lab::Wait does.
+    void WaitPumping(int aMs, int aFrames)
+    {
+        const auto until = std::chrono::steady_clock::now() + std::chrono::milliseconds(aMs);
+        while (std::chrono::steady_clock::now() < until && !Sender::Lab::Stopping())
+        {
+            MSG m;
+            while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) DispatchMessageW(&m);
+            Sender::Lab::Wait(10, 0);
+        }
+        Sender::Lab::Wait(0, aFrames);
+    }
 
     // --- On the game's window thread (inside Sender::Lab::OnWindow) ----------------------------
 
@@ -200,7 +231,11 @@ namespace
             // Ctrl down in this (the window) thread's own key state only, never the physical or
             // async state (SetKeyboardState). Only the two Ctrl bytes are put back, whatever happens.
             BYTE saved[256] = {};
-            if (!GetKeyboardState(saved)) return;
+            if (!GetKeyboardState(saved))
+            {
+                aFacts.CtrlRestored = true; // nothing was changed (and nothing pasted)
+                return;
+            }
             struct Restore
             {
                 BYTE Ctrl, LCtrl;
@@ -330,7 +365,7 @@ namespace
         const Clip clip = ReadClip();
         std::string what = "with " + WayText(aWay) + "; the clipboard holds " +
                            (clip.Opened ? CharLab::Describe(clip.Text, clip.HasText) : std::string("(couldn't be read)"));
-        if (aTry == ETry::PasteText && !(clip.HasText && CharLab::Holds(clip.Text, aTextUtf8)))
+        if (aTry == ETry::PasteText && !clip.TooBig && !(clip.HasText && CharLab::Holds(clip.Text, aTextUtf8)))
         {
             Report(aTry, aTextCode + " " + what, "Not done: copy the " + aTextCode + " text first (its Copy button)", true);
             return;
@@ -338,7 +373,7 @@ namespace
         if (aTry == ETry::PasteText) what = aTextCode + " " + what;
         if (!clip.HasText)
         {
-            Report(aTry, what, "Not done: copy the E2 text from Notepad first", true);
+            Report(aTry, what, clip.TooBig ? "Not done: the clipboard's text is too big" : "Not done: copy the E2 text from Notepad first", true);
             return;
         }
         if (!Open(aTry, what) || !StillOpen(aTry, what)) return;
@@ -374,7 +409,7 @@ namespace
             Report(t, what, clip.TooBig ? "Not done: the clipboard's text is too big to keep" : "Not done: copy the E2 text from Notepad first", true);
             return;
         }
-        const OwnerWindow owner;
+        OwnerWindow owner;
         if (!owner.Hwnd)
         {
             Report(t, what, "Not done: no clipboard owner window", true);
@@ -429,8 +464,9 @@ namespace
             const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - pasted).count();
             changed = std::string("the clipboard was changed to \"") + CharLab::kE3After + "\" " + std::to_string(ms) + " ms after the paste";
         }
-        Sender::Lab::Wait(kE3ReadWaitMs, kE3ReadWaitFrames); // a game that reads it later gets the new text
+        WaitPumping(kE3ReadWaitMs, kE3ReadWaitFrames); // a game that reads it later gets the new text
         restore.Run();
+        owner.Destroy(); // ours no more: nobody waits on it
         Report(t, what + StateText(aWay, *facts) + "; " + changed + "; " + restore.Result,
                "Chat left open, nothing sent: the E2 text in the box means the game read the clipboard at once, \"" +
                    std::string(CharLab::kE3After) + "\" means later. Then press Escape",

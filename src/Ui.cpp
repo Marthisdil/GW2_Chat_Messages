@@ -8728,9 +8728,13 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Tests);
         DrawTestsWindow();
         DrawShotsWindow();
-#ifdef CHATMSG_CHAR_LAB
-        CharLabUi::Draw(s_AdvancedOn, [](const std::string& aAction, const std::string& aMessage) { ShowError(aAction, aMessage); });
+    }
 #endif
+#ifdef CHATMSG_CHAR_LAB
+    {
+        // The character lab (CharLab.h): local builds only, timed with the test windows.
+        const PerfRec::Scope perf(Perf::Section::Tests);
+        CharLabUi::Draw(s_AdvancedOn, [](const std::string& aAction, const std::string& aMessage) { ShowError(aAction, aMessage); });
     }
 #endif
     {
