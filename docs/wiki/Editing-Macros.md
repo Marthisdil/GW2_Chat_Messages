@@ -183,12 +183,13 @@ chart below. Why Blish HUD's Chat Shorts can send some of them and this addon ca
 
 ### Characters you can use (Western PCs)
 
-Everything in this chart is in Windows-1252 and shows in the game's chat. Every one counts as one
-of the 199 characters.
+Everything in this chart is in Windows-1252 and shows in the game's chat at the smallest and the
+largest chat font size (tested in game, 2026-12-10). Every one counts as one of the 199
+characters.
 
 | Group | Characters | Alt code (hold **Alt**, type the number on the **number pad**, let go of Alt) |
 |---|---|---|
-| Dashes and dots | – — • … · | 0150 0151 0149 0133 0183 |
+| Dashes and dots | – — • … | 0150 0151 0149 0133 |
 | Quotes | “ ” ‘ ’ „ ‚ « » ‹ › | 0147 0148 0145 0146 0132 0130 0171 0187 0139 0155 |
 | Marks | † ‡ § ¶ ¿ ¡ | 0134 0135 0167 0182 0191 0161 |
 | Money | € £ ¥ ¢ | 0128 0163 0165 0162 |
@@ -197,6 +198,11 @@ of the 199 characters.
 | Letters with accents | à á â ä å æ ç è é ê ë ñ ö ø œ ß ü | 0224 0225 0226 0228 0229 0230 0231 0232 0233 0234 0235 0241 0246 0248 0156 0223 0252 |
 
 Capital letters with accents work too (for example É is 0201, Ü is 0220).
+
+**Leave these out:** `ˆ ˜ ¤ · ¸ ƒ ÿ` (Alt 0136, 0152, 0164, 0183, 0184, 0131, 0255) are in
+Windows-1252, so the addon types them, but the game's chat font has no picture for them: they
+show as a blank space (`¤` shows only at the smallest font size, `¸` only, barely, at the
+largest). Other players most likely see the same blank. The capital `Ÿ` (0159) shows.
 
 **Other PCs:** the chart is for Western European Windows. A PC set to another language has
 another set: a Central European PC (Polish, Czech, Hungarian...) can type č ř ž ł ő but not

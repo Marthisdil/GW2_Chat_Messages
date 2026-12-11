@@ -553,7 +553,9 @@ be clicked into a message.
   clickable; the rest are dimmed with a tooltip ("Can't be typed into chat on this PC"). A
   Western PC (1252) gets – — • … “ ” « » € £ © ® ™ ° ± × ÷ ½ and the accented letters; a
   Central European one (1250) also č ř ž ł ő. The wiki's chart (`docs/wiki/Editing-Macros.md`,
-  "Special characters") is the starting list for 1252.
+  "Special characters") is the list for 1252, tested in game (session AE, 2026-12-10). Never
+  offer `ˆ ˜ ¤ · ¸ ƒ ÿ`: they can be typed, but the chat font draws them as blanks
+  (`docs/reference/gw2-chat-characters.md`, "Tested in game: Windows-1252").
 - **If the paste path is built** ("Special characters the code page lacks", section 5): the
   dimmed characters the game's chat font draws (★ ♥ ← → ■ ● ① ...) become clickable, marked
   "will be pasted" (no setting: owner, 2026-12-10). The picker is the natural way to use it.

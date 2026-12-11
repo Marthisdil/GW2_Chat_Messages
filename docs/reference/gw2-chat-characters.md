@@ -7,8 +7,8 @@ the picker offers still needs an in-game check** (see "Still to check in game" b
 
 ## The short version
 
-- **Works (community-tested):** everything in Latin-1 (accented letters, `£ ¥ ¢ © ® ° ± × ÷ ¿ ¡`
-  ...), general punctuation (`– — ‘ ’ “ ” • … ‰ ′ ″ ‹ › ‼`), letterlike symbols (`™ № ℃ Ω`),
+- **Works (community-tested):** almost everything in Latin-1 (accented letters,
+  `£ ¥ ¢ © ® ° ± × ÷ ¿ ¡` ...; our own test found `¤ · ¸ ÿ` blank, see below), general punctuation (`– — ‘ ’ “ ” • … ‰ ′ ″ ‹ › ‼`), letterlike symbols (`™ № ℃ Ω`),
   arrows, maths operators, technical symbols, circled and bracketed numbers and letters
   (`① ⑳ Ⓐ ⓩ`), box drawing, geometric shapes (`■ □ ▲ ▼ ◆ ● ○`), the first part of
   Miscellaneous Symbols up to ♪ (`☀ ☁ ★ ☆ ☠ ☮ ☯ ☺ ♀ ♂ ♔-♟ ♠ ♣ ♥ ♦ ♪`), a few currency signs
@@ -35,9 +35,9 @@ of the 199.
 | Block | Range | Result | Notes |
 |---|---|---|---|
 | Basic Latin (ASCII) | U+0020-007E | Works | Plain keyboard text. |
-| Latin-1 Supplement | U+00A0-00FF | All work | U+0080-009F (control codes) turn into other letters: never offer them. |
+| Latin-1 Supplement | U+00A0-00FF | All but `¤ · ¸ ÿ` (our test, 2026-12-10) | U+0080-009F (control codes) turn into other letters: never offer them. |
 | General Punctuation | U+2000-206F | All work | U+2000-200F and U+2028-202F (spaces, joiners, direction marks) turn into letters: never offer them. |
-| Currency Symbols | U+20A0-20CF | Listed ones work | `₣ ₤ ₧ € ₸ ₹ ₺ ₻ ₼ ₽ ₾`, plus `£ ¥ ¢ ¤ $` from Latin-1/ASCII. |
+| Currency Symbols | U+20A0-20CF | Listed ones work | `₣ ₤ ₧ € ₸ ₹ ₺ ₻ ₼ ₽ ₾`, plus `£ ¥ ¢ $` from Latin-1/ASCII (`¤` only at the smallest size, in our test). |
 | Letterlike Symbols | U+2100-214F | Whole block listed | `℃ ℉ № ™ Ω ℮ ℹ ⅋` ... |
 | Arrows | U+2190-21FF | Whole block listed | `← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ ⇐ ⇒ ⇦ ⇧ ⇨ ⇩ ↺ ↻` ... |
 | Mathematical Operators | U+2200-22FF | Whole block listed | `∞ √ ≈ ≠ ≤ ≥ ∑ ∆ ∴ ⊕ ⋆` ... |
@@ -52,6 +52,34 @@ of the 199.
 A guild forum post (doncpauli.com, 2015) also lists, as usable, a few characters from groups the
 wiki page doesn't cover: `✓ ✯` (Dingbats), `웃 유` (Hangul), `٩ ۶` (Arabic-Indic), `†` (General
 Punctuation, so covered) and `© ™ ®`. These are one player's list, more than ten years old.
+
+## Tested in game: Windows-1252
+
+In-game session AE (`docs/in-game-tests.md`, 2026-12-10, build `a8017f3`, a Western PC) sent
+every printable Windows-1252 character above ASCII (121) from
+[charset-test-1252.json](charset-test-1252.json) in Say, at the smallest and the largest chat
+font size. The file was generated from Python's `cp1252` codec (the five undefined codes, the
+no-break space and the soft hyphen left out). The addon typed all of them (no red line); what
+the chat font drew:
+
+| Character | Code | Alt code | Smallest size | Largest size |
+|---|---|---|---|---|
+| `ˆ` modifier circumflex | U+02C6 | 0136 | Blank | Blank |
+| `˜` small tilde | U+02DC | 0152 | Blank | Blank |
+| `¤` currency sign | U+00A4 | 0164 | Shown | Blank |
+| `·` middle dot | U+00B7 | 0183 | Blank | Blank |
+| `¸` cedilla | U+00B8 | 0184 | Blank | Barely (a tiny mark) |
+| `ƒ` florin | U+0192 | 0131 | Blank | Blank |
+| `ÿ` y with diaeresis | U+00FF | 0255 | Blank | Blank |
+
+The other 114 showed at both sizes: `€ ‚ „ … † ‡ ‰ ‹ ‘ ’ “ ” • – — ™ › ¡ ¢ £ ¥ ¦ § ¨ © ª « ¬ ® ¯
+° ± ² ³ ´ ¶ ¹ º » ¼ ½ ¾ ¿ × ÷`, `Š Œ Ž Ÿ` and `À` to `Þ`, `š œ ž µ ß` and `à` to `þ`. `‚ ‹ ›`
+are small and easy to mistake for a comma or `< >`. A missing character shows as a blank space,
+not a box. What another player sees (AE4) isn't checked yet; it's most likely the same, as the
+font is the game's.
+
+So the picker and the wiki's chart leave those seven out. The addon still types them (they're in
+the code page); a later idea could warn about them in the editor.
 
 ## What doesn't show, and the reports behind it
 
@@ -96,12 +124,7 @@ Punctuation, so covered) and `© ™ ®`. These are one player's list, more than
 
 ## Still to check in game
 
-**Typed characters first (2026-12-10):** in-game session AE (`docs/in-game-tests.md`, run first)
-sends every printable Windows-1252 character above ASCII from
-[charset-test-1252.json](charset-test-1252.json) (an export file of four Say macros, lines with
-ids `S1`-`S5`, `C1`-`C4`, `L1`-`L4`) at the smallest and the largest chat font size. Its results
-go here, into the wiki's chart and into the picker's list. The file was generated from Python's
-`cp1252` codec (the five undefined codes, the no-break space and the soft hyphen left out).
+**Typed characters: done (2026-12-10).** See "Tested in game: Windows-1252" below.
 
 **The picker's other groups** (outside the code page, so only sendable if the paste path in
 `docs/todo.md` is built): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
