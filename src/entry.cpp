@@ -12,6 +12,9 @@
 #include "imgui.h"
 
 #include "BuildStamp.h"
+#ifdef CHATMSG_CHAR_LAB
+#include "CharLabRun.h"
+#endif
 #include "HostInfo.h"
 #include "KeyFiles.h"
 #include "GameCursor.h"
@@ -109,6 +112,9 @@ namespace
         Sender::Init();  // its WndProc hook only reacts to our own private message
         Hotkeys::Init(); // its WndProc hook only reads key presses, never blocks them
         PerfRec::Init(); // the frame recorder: only in builds made on the owner's PC (PerfRecorder.h)
+#ifdef CHATMSG_CHAR_LAB
+        CharLabRun::Init(); // the character lab (CharLab.h): the same, after Sender, which runs its tries
+#endif
         GameCursor::Init(); // looks at the game's cursor on its own thread (tooltips clear of it)
         PieUi::Init();   // Pie UI's theme, if it's loaded: its handlers only copy the checked payload
 

@@ -315,6 +315,9 @@ reading a newer one (someone going back a version, or importing a friend's expor
     - the **test checklists** (2026-12-02), in the same local builds only: the buttons on the
       options page and the two Quick Access menu items are hidden, and the windows close. A tool
       for testing, not a feature (see "Test checklists").
+    - the **character lab** (2026-12-10), in the same local builds only (`CHATMSG_CHAR_LAB`):
+      its button is hidden and its window closes. Experiments for `docs/todo.md`, "Special
+      characters the code page lacks" (in-game session AF), not a feature.
     The options page counts the macros that use one (linked, with a cooldown) while it's off.
   - Your own language files were behind it from 2026-11-25 to 2026-11-26; they now have their
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file

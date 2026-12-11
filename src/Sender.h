@@ -12,6 +12,9 @@
 //  - One macro at a time, on a dedicated thread. Triggers while busy are refused.
 #include <string>
 #include <vector>
+#ifdef CHATMSG_CHAR_LAB
+#include <functional>
+#endif
 
 #include "MacroTree.h"
 #include "SendPlan.h"
@@ -48,4 +51,29 @@ namespace Sender
     // in now, and every check of a real send runs. {map} only uses map names already known: an
     // unknown one is looked up in the background and the plan says to try again.
     SendPlan::Plan Preview(const std::vector<MacroTree::Line>& aLines);
+
+#ifdef CHATMSG_CHAR_LAB
+    // The character lab (CharLab.h; only in builds made on the owner's PC). A try runs on this
+    // thread like a macro, so the two never overlap, and reaches the game the same way. Lab::*
+    // may only be called from inside a try.
+    namespace Lab
+    {
+        // A send's checks (no modifier held, the game ready, the Chat bind known), then the
+        // user's Chat bind, then waits for the box. "" when it's open, else why not.
+        std::string OpenChat();
+        bool ChatOpen();
+        // Runs aCall on the game's window thread with the game's window (an HWND) and waits for
+        // it. aCall must own its data. False if it couldn't run in time.
+        bool OnWindow(std::function<void(void* aHwnd)> aCall);
+        // One Escape, only if we opened chat and it's still open (as after a failed send).
+        void CloseChatIfOpen();
+        bool Stopping(); // the addon is unloading: end the try
+        // Waits aMs, then until aFrames more frames are drawn. False if stopping or the frames
+        // didn't come.
+        bool Wait(int aMs, int aFrames);
+    }
+    // Starts aTry on the sender thread (returns at once). Refused while a macro or a try runs, or
+    // when the game isn't ready. The sender's Status isn't touched: the try reports itself.
+    bool StartLab(std::function<void()> aTry, std::string& aError);
+#endif
 }

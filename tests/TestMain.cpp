@@ -28,6 +28,7 @@ void RunMapCatalogTests();
 void RunCooldownTests();
 void RunRandomLineTests();
 void RunCodePageTests();
+void RunCharLabTests();
 void RunCursorSizeTests();
 void RunChatWaitTests();
 void RunExamplesTests();
@@ -70,6 +71,7 @@ int main()
     RunCooldownTests();
     RunRandomLineTests();
     RunCodePageTests();
+    RunCharLabTests();
     RunCursorSizeTests();
     RunChatWaitTests();
     RunExamplesTests();
