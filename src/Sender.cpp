@@ -197,6 +197,12 @@ namespace
     std::condition_variable s_JobCv;
     std::optional<std::vector<MacroTree::Line>> s_Job; // the macro's lines, placeholders not filled in yet
     uint64_t                s_JobMacro = 0;
+#ifdef CHATMSG_CHAR_LAB
+    std::function<void()>   s_LabJob; // a character lab try (Sender::StartLab), instead of a macro
+    bool HasLabJob() { return static_cast<bool>(s_LabJob); }
+#else
+    constexpr bool HasLabJob() { return false; }
+#endif
 
     std::mutex      s_StatusMutex;
     Sender::Status  s_Status;
@@ -405,18 +411,46 @@ namespace
         {
             std::vector<MacroTree::Line> lines;
             uint64_t macro = 0;
+#ifdef CHATMSG_CHAR_LAB
+            std::function<void()> lab;
+#endif
             {
                 std::unique_lock<std::mutex> lock(s_JobMutex);
-                s_JobCv.wait(lock, [] { return s_Stop.load() || s_Job.has_value(); });
+                s_JobCv.wait(lock, [] { return s_Stop.load() || s_Job.has_value() || HasLabJob(); });
                 if (s_Stop) return;
-                if (!s_Job) continue; // can't happen (the wait checks it), but never read an empty job
-                lines = std::move(*s_Job);
-                s_Job.reset();
-                macro = s_JobMacro;
+#ifdef CHATMSG_CHAR_LAB
+                if (s_LabJob)
+                {
+                    lab = std::move(s_LabJob);
+                    s_LabJob = nullptr;
+                }
+                else
+#endif
+                {
+                    if (!s_Job) continue; // can't happen (the wait checks it), but never read an empty job
+                    lines = std::move(*s_Job);
+                    s_Job.reset();
+                    macro = s_JobMacro;
+                }
             }
 
             s_EscapeSent   = false;
             s_WeOpenedChat = false;
+#ifdef CHATMSG_CHAR_LAB
+            if (lab)
+            {
+                // The try reports and cleans up itself (CharLabRun); this only keeps an exception
+                // from ending the game, and closes the chat box it may have left open.
+                try { lab(); }
+                catch (...)
+                {
+                    CloseChatIfOpen();
+                    LogF(LOGL_WARNING, "Char lab: the try stopped with an internal error.");
+                }
+                s_Busy = false;
+                continue;
+            }
+#endif
             SendPlan::Plan plan;
             std::string error;
             // An exception escaping this thread would end the game (std::terminate). Treat it as a
@@ -481,6 +515,12 @@ void Sender::Shutdown()
         std::lock_guard<std::mutex> lock(s_CallMutex);
         s_Call = nullptr;
     }
+#ifdef CHATMSG_CHAR_LAB
+    {
+        std::lock_guard<std::mutex> lock(s_JobMutex);
+        s_LabJob = nullptr; // one that never started
+    }
+#endif
     s_Hwnd = nullptr;
     s_Mumble = nullptr;
     s_Identity = nullptr;
@@ -547,3 +587,80 @@ SendPlan::Plan Sender::Preview(const std::vector<MacroTree::Line>& aLines)
     };
     return SendPlan::Prepare(aLines, IsCommander(), ctx);
 }
+
+#ifdef CHATMSG_CHAR_LAB
+// --- The character lab (CharLabRun.cpp): only in builds made on the owner's PC ---------------------
+
+std::string Sender::Lab::OpenChat()
+{
+    // The same checks and order as a macro's OpenChat and WaitChatOpen steps (Run, above).
+    if (!WaitUntil([] { return !AnyModifierHeld(); }, kModifierWaitMs, s_Stop))
+        return "a Shift, Ctrl, Alt or Windows key is held down";
+    const std::string why = NotReadyReason();
+    if (!why.empty()) return why;
+    if (!g_Api->GameBinds_IsBound(GB_UiChatFocus)) return "Nexus doesn't know your Chat key (Nexus > Options > Game Keybinds)";
+    g_Api->GameBinds_Press(GB_UiChatFocus);
+    std::this_thread::sleep_for(std::chrono::milliseconds(kBindHoldMs));
+    g_Api->GameBinds_Release(GB_UiChatFocus);
+    s_WeOpenedChat = true;
+    if (!WaitUntil(TextboxFocused, kChatOpenTimeoutMs, s_Stop)) return "chat didn't open";
+    // Leftover text from the last try (the game keeps what's in a box closed with Escape): End,
+    // then Backspace in chunks a frame apart, as SendPlan's ClearBox does for a macro.
+    if (!Key(VK_END, 0)) return "couldn't reach the game window";
+    for (int left = SendPlan::kClearBackspaces; left > 0; left -= SendPlan::kClearChunk)
+    {
+        if (!TextboxFocused()) return "chat closed before the try";
+        const uint64_t start = s_Frames.load();
+        if (!Backspaces(std::min(left, SendPlan::kClearChunk))) return "couldn't reach the game window";
+        if (!WaitUntil([start] { return s_Frames.load() >= start + SendPlan::kFramesAfterClearChunk; },
+                       kFrameWaitTimeoutMs, s_Stop))
+            return "the game stopped drawing frames";
+    }
+    if (!TextboxFocused()) return "chat closed before the try";
+    return {};
+}
+
+bool Sender::Lab::ChatOpen() { return TextboxFocused(); }
+
+bool Sender::Lab::OnWindow(std::function<void(void*)> aCall)
+{
+    const HWND h = s_Hwnd.load();
+    if (!h || !aCall) return false;
+    return OnWindowThread([h, call = std::move(aCall)] { call(h); });
+}
+
+void Sender::Lab::CloseChatIfOpen() { ::CloseChatIfOpen(); }
+
+bool Sender::Lab::Stopping() { return s_Stop.load(); }
+
+bool Sender::Lab::Wait(int aMs, int aFrames)
+{
+    const uint64_t start = s_Frames.load();
+    WaitUntil([] { return false; }, aMs, s_Stop);
+    if (s_Stop) return false;
+    return aFrames <= 0 ||
+           WaitUntil([start, n = static_cast<uint64_t>(aFrames)] { return s_Frames.load() >= start + n; }, kFrameWaitTimeoutMs, s_Stop);
+}
+
+bool Sender::StartLab(std::function<void()> aTry, std::string& aError)
+{
+    if (s_Busy.exchange(true))
+    {
+        aError = "A macro or another try is running.";
+        return false;
+    }
+    const std::string why = NotReadyReason();
+    if (!why.empty())
+    {
+        s_Busy = false;
+        aError = why;
+        return false;
+    }
+    {
+        std::lock_guard<std::mutex> lock(s_JobMutex);
+        s_LabJob = std::move(aTry);
+    }
+    s_JobCv.notify_one();
+    return true;
+}
+#endif

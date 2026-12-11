@@ -797,6 +797,10 @@ Shift break our input rules, so its way is not an option as it is.
    - **E5:** which pasted characters show (fills in the reference doc for the picker).
    - Optional, knowledge only: whether the game reads UTF-8 bytes when Windows' "Use Unicode
      UTF-8" beta setting is on (never asked of players).
+   - **Built 2026-12-10** (`feature/char-lab`): `src/CharLab*.*` (`CHATMSG_CHAR_LAB`, local
+     builds only), run as in-game session AF (`docs/in-game-tests.md`). E4 and E5's texts are put
+     on the clipboard by the owner's click on a Copy button, as Copy report does; E3 is the only
+     try that writes it.
 3. **Decide from the results:**
    - `WM_UNICHAR` (or another message) works: that's plain typing, no clipboard. Type the
      characters the code page lacks with it; **not** behind Advanced options.

@@ -73,6 +73,9 @@
 #include "PerfRecorder.h"
 #include "PerfSample.h"
 #include "Checklist.h"
+#ifdef CHATMSG_CHAR_LAB
+#include "CharLabUi.h"
+#endif
 #include "Storage.h"
 #include "UiFont.h"
 #include "Welcome.h"
@@ -7391,6 +7394,9 @@ namespace
         }
         DrawFrameRecorder();
         DrawChecklistButtons();
+#ifdef CHATMSG_CHAR_LAB
+        CharLabUi::DrawButton(s_AdvancedOn); // the character lab (CharLab.h), only in builds made on the owner's PC
+#endif
     }
 
     // The options page's map list: when the GW2 API's list was last fetched, and a button to do
@@ -8722,6 +8728,9 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Tests);
         DrawTestsWindow();
         DrawShotsWindow();
+#ifdef CHATMSG_CHAR_LAB
+        CharLabUi::Draw(s_AdvancedOn, [](const std::string& aAction, const std::string& aMessage) { ShowError(aAction, aMessage); });
+#endif
     }
 #endif
     {

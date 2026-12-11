@@ -207,6 +207,16 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   ImGui dependency. Tested by `tests/ChecklistTests.cpp`, which also parses the real docs: keep
   their format. `check_no_recorder.ps1` looks for its `kMarker` too (`docs/design.md`, "Test
   checklists").
+- `src/CharLab.*`: the character lab's rules (`docs/todo.md`, "Special characters the code page
+  lacks", step 2; in-game session AF): the tries E1 to E5, the texts it pastes, the clipboard
+  check (`OnlyText`) and log lines that never hold the clipboard's text. No Nexus or ImGui
+  dependency; tested by `tests/CharLabTests.cpp`. `src/CharLabRun.*`: the tries, each a job on
+  `Sender`'s thread (`Sender::StartLab`, `Sender::Lab::*`): chat opened the normal way, one
+  message or paste on the window thread, **never Enter**; E2c's thread key state and E2d's Ctrl
+  down undone by scope guards; only E3 writes the clipboard (text only, put back). `src/CharLabUi.*`:
+  its window, behind Advanced options. All three only where the `.vcxproj` defines
+  `CHATMSG_CHAR_LAB` (with `CHATMSG_PERF_RECORDER`: never on GitHub Actions); English only.
+  `check_no_recorder.ps1` looks for its `kMarker`.
 - `src/Storage.*`: the addon folder (looked up once in `Storage::Init`), the writer thread
   (`Init`/`Shutdown`, `Post`, `Flush`: `docs/design.md`, "Saving off the render thread"; writer
   jobs only use `Storage`/`Backups` and what they're given, never the tree or ImGui), atomic
