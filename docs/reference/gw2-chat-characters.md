@@ -127,7 +127,8 @@ the code page); a later idea could warn about them in the editor.
 **Typed characters: done (2026-12-10).** See "Tested in game: Windows-1252" below.
 
 **The picker's other groups** (outside the code page, so only sendable if the paste path in
-`docs/todo.md` is built): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
+`docs/todo.md` is built; it isn't, in-game session AF found no paste without `SendInput`,
+2026-12-11): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
 priority tier 4, "looks, languages and rare cases"): for each group the picker offers, send a
 line of its characters in say chat at the **smallest and the largest** chat font size and note
 any that show as boxes or blanks; also check the unknown groups above (Dingbats, Hangul, Greek)
