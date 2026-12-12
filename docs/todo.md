@@ -978,8 +978,10 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
 5. **Decide after AG and E6** (owner, 2026-12-12): worth it, yes (AG at the largest size:
    about 1,130 characters outside the code page show); **B**, the automatic paste with
    `SendInput` (AH: it works with Ctrl held past the next frame); **not** behind Advanced
-   options. Still open: the allow-list (the draft is the list in the reference doc, less what
-   AG2 finds blank at the smallest size), so AG2 runs before the paste path is built.
+   options. The allow-list: the list in the reference doc as drafted (AG2, 2026-12-12: the
+   smallest size draws everything the largest does, and more; only what shows at both is
+   allowed). The chat input box draws like the largest size, so a pasted character can look
+   blank there and still show once sent: the paste path's help text could say so.
 
 **The paste path's rules** (written 2026-12-10 for a paste without `SendInput`; they hold for
 step 4's A and B, except where B says otherwise):
