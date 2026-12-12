@@ -13,6 +13,9 @@ the picker offers still needs an in-game check** (see "Still to check in game" b
   (`① ⑳ Ⓐ ⓩ`), box drawing, geometric shapes (`■ □ ▲ ▼ ◆ ● ○`), the first part of
   Miscellaneous Symbols up to ♪ (`☀ ☁ ★ ☆ ☠ ☮ ☯ ☺ ♀ ♂ ♔-♟ ♠ ♣ ♥ ♦ ♪`), a few currency signs
   (`€ ₣ ₤ ₹ ₽ ...`), and CJK ideographs U+4E00 to U+9FA5.
+- **Our own paste test disagrees in places** (2026-12-12, see "Pasted by hand" below): ☀ ☺
+  and Dingbats blank, box drawing small and not joined. The players' tests were done at the
+  smallest chat font size, which may be why.
 - **Doesn't work:** Miscellaneous Symbols from U+266B on (`♫ ♬ ♭ ♮ ♯ ⚔ ⚡ ⛔ ...`), Cyrillic,
   Japanese kana, and colour emoji (😀 🎉 👍 and the rest of U+1F000 and up).
 - **Unknown, test before offering:** Dingbats (`✓ ✔ ✗ ✦ ✯ ❤`), Hangul (`웃 유`), Greek,
@@ -81,6 +84,25 @@ font is the game's.
 So the picker and the wiki's chart leave those seven out. The addon still types them (they're in
 the code page); a later idea could warn about them in the editor.
 
+## Pasted by hand (2026-12-12)
+
+The owner pasted four batches into Say with a real Ctrl+V (Windows-1252 PC; chat font size not
+noted). None of these characters is on the code page, so the addon can't type them (session AF).
+
+| Group | Showed | Blank or broken |
+|---|---|---|
+| Miscellaneous Symbols | ★ ☆ ♥ ♠ ♣ ♦ ♪ ☠ ☮ ☯ (☠ in another style) | ☀ ☺ ♫ ♬ ♭ ♯ ⚔ ⚡ ⚠ ⛔ |
+| Arrows | ← ↑ → ↓ ↔ ⇒ | |
+| Mathematical Operators | ∞ √ ≈ ≠ ≤ ≥ (√ in another style) | |
+| Enclosed Alphanumerics | ① ⑳ Ⓐ ⓩ | |
+| Box Drawing | ─ ┌ ╔ ═, small and not joined | │ |
+| Geometric Shapes | ■ □ ▲ ● ◆ ○ | |
+| Dingbats | | ✓ ✔ ✗ ✦ ✯ ❤ |
+| Hangul, Greek, Hebrew, Thai, Arabic | | 웃 유, α β γ Ω, א, ก, ا (five showed a small mark, the rest nothing) |
+
+Fuller results come from in-game session AG, which pastes `paste-test.txt` (every character of
+the promising blocks, labelled by code point) at the largest and the smallest chat font size.
+
 ## What doesn't show, and the reports behind it
 
 - **Cyrillic:** Russian- and Ukrainian-speaking players report having to switch to an English
@@ -126,9 +148,9 @@ the code page); a later idea could warn about them in the editor.
 
 **Typed characters: done (2026-12-10).** See "Tested in game: Windows-1252" below.
 
-**The picker's other groups** (outside the code page, so only sendable if the paste path in
-`docs/todo.md` is built; it isn't, in-game session AF found no paste without `SendInput`,
-2026-12-11): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
+**The picker's other groups** (outside the code page, so only sendable if a paste path in
+`docs/todo.md` is built: AF found no paste without `SendInput`, 2026-12-11; a guarded
+`SendInput` paste is being weighed, step 4 there, with session AG's results): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
 priority tier 4, "looks, languages and rare cases"): for each group the picker offers, send a
 line of its characters in say chat at the **smallest and the largest** chat font size and note
 any that show as boxes or blanks; also check the unknown groups above (Dingbats, Hangul, Greek)

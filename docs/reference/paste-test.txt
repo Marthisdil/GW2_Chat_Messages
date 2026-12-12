@@ -1,0 +1,230 @@
+Paste test: which characters GW2's chat shows when pasted
+============================================================
+
+For docs/todo.md, "Special characters the code page lacks" (in-game session AG).
+Every line below is sent in Say: it starts with /s. Go to your home instance first.
+
+How to paste a line:
+1. In Notepad, click a line that starts with /s, press Home, then Shift+End, then Ctrl+C.
+2. In the game, press Enter, then Ctrl+V, then Enter.
+3. Paste several lines, then take one screenshot of the chat.
+
+How to read a line: each character has a label in front of it, the last hex digit of its
+code point (0-9, A-F), so a blank still shows which character it was:
+"P01 U+2600: 0☀ 1☁ 2☂" means U+2600 is ☀, U+2601 is ☁, and so on. A label with nothing
+after it, or a box, means the game can't show that character. Codes Unicode leaves empty
+(or invisible characters) are left out, so a line can skip labels.
+
+Font size: do Part 1 at the LARGEST chat font size and again at the SMALLEST
+(Options > General > Chat font size). Part 2 only at the largest is enough.
+Players' tests on the GW2 wiki were done at the smallest size and found ☀ and ☺
+working, which were blank in the owner's first test: the size may be why.
+
+Report: the screenshots, the font size of each, and which lines you skipped.
+Also say whether the /s at the start worked (the line went to Say, not your
+current channel): that tells whether the game reads a pasted chat command.
+
+
+PART 1: the most useful groups
+------------------------------
+
+# Miscellaneous Symbols, U+2600 to U+26FF
+# By hand (2026-12-12): ★ ☆ ♥ ♠ ♣ ♦ ♪ ☠ ☮ ☯ showed; ☀ ☺ ♫ ♬ ♭ ♯ ⚔ ⚡ ⚠ ⛔ blank.
+/s P01 U+2600: 0☀ 1☁ 2☂ 3☃ 4☄ 5★ 6☆ 7☇ 8☈ 9☉ A☊ B☋ C☌ D☍ E☎ F☏
+/s P02 U+2610: 0☐ 1☑ 2☒ 3☓ 4☔ 5☕ 6☖ 7☗ 8☘ 9☙ A☚ B☛ C☜ D☝ E☞ F☟
+/s P03 U+2620: 0☠ 1☡ 2☢ 3☣ 4☤ 5☥ 6☦ 7☧ 8☨ 9☩ A☪ B☫ C☬ D☭ E☮ F☯
+/s P04 U+2630: 0☰ 1☱ 2☲ 3☳ 4☴ 5☵ 6☶ 7☷ 8☸ 9☹ A☺ B☻ C☼ D☽ E☾ F☿
+/s P05 U+2640: 0♀ 1♁ 2♂ 3♃ 4♄ 5♅ 6♆ 7♇ 8♈ 9♉ A♊ B♋ C♌ D♍ E♎ F♏
+/s P06 U+2650: 0♐ 1♑ 2♒ 3♓ 4♔ 5♕ 6♖ 7♗ 8♘ 9♙ A♚ B♛ C♜ D♝ E♞ F♟
+/s P07 U+2660: 0♠ 1♡ 2♢ 3♣ 4♤ 5♥ 6♦ 7♧ 8♨ 9♩ A♪ B♫ C♬ D♭ E♮ F♯
+/s P08 U+2670: 0♰ 1♱ 2♲ 3♳ 4♴ 5♵ 6♶ 7♷ 8♸ 9♹ A♺ B♻ C♼ D♽ E♾ F♿
+/s P09 U+2680: 0⚀ 1⚁ 2⚂ 3⚃ 4⚄ 5⚅ 6⚆ 7⚇ 8⚈ 9⚉ A⚊ B⚋ C⚌ D⚍ E⚎ F⚏
+/s P10 U+2690: 0⚐ 1⚑ 2⚒ 3⚓ 4⚔ 5⚕ 6⚖ 7⚗ 8⚘ 9⚙ A⚚ B⚛ C⚜ D⚝ E⚞ F⚟
+/s P11 U+26A0: 0⚠ 1⚡ 2⚢ 3⚣ 4⚤ 5⚥ 6⚦ 7⚧ 8⚨ 9⚩ A⚪ B⚫ C⚬ D⚭ E⚮ F⚯
+/s P12 U+26B0: 0⚰ 1⚱ 2⚲ 3⚳ 4⚴ 5⚵ 6⚶ 7⚷ 8⚸ 9⚹ A⚺ B⚻ C⚼ D⚽ E⚾ F⚿
+/s P13 U+26C0: 0⛀ 1⛁ 2⛂ 3⛃ 4⛄ 5⛅ 6⛆ 7⛇ 8⛈ 9⛉ A⛊ B⛋ C⛌ D⛍ E⛎ F⛏
+/s P14 U+26D0: 0⛐ 1⛑ 2⛒ 3⛓ 4⛔ 5⛕ 6⛖ 7⛗ 8⛘ 9⛙ A⛚ B⛛ C⛜ D⛝ E⛞ F⛟
+/s P15 U+26E0: 0⛠ 1⛡ 2⛢ 3⛣ 4⛤ 5⛥ 6⛦ 7⛧ 8⛨ 9⛩ A⛪ B⛫ C⛬ D⛭ E⛮ F⛯
+/s P16 U+26F0: 0⛰ 1⛱ 2⛲ 3⛳ 4⛴ 5⛵ 6⛶ 7⛷ 8⛸ 9⛹ A⛺ B⛻ C⛼ D⛽ E⛾ F⛿
+
+# Geometric Shapes, U+25A0 to U+25FF
+# By hand: ■ □ ▲ ● ◆ ○ showed.
+/s P17 U+25A0: 0■ 1□ 2▢ 3▣ 4▤ 5▥ 6▦ 7▧ 8▨ 9▩ A▪ B▫ C▬ D▭ E▮ F▯
+/s P18 U+25B0: 0▰ 1▱ 2▲ 3△ 4▴ 5▵ 6▶ 7▷ 8▸ 9▹ A► B▻ C▼ D▽ E▾ F▿
+/s P19 U+25C0: 0◀ 1◁ 2◂ 3◃ 4◄ 5◅ 6◆ 7◇ 8◈ 9◉ A◊ B○ C◌ D◍ E◎ F●
+/s P20 U+25D0: 0◐ 1◑ 2◒ 3◓ 4◔ 5◕ 6◖ 7◗ 8◘ 9◙ A◚ B◛ C◜ D◝ E◞ F◟
+/s P21 U+25E0: 0◠ 1◡ 2◢ 3◣ 4◤ 5◥ 6◦ 7◧ 8◨ 9◩ A◪ B◫ C◬ D◭ E◮ F◯
+/s P22 U+25F0: 0◰ 1◱ 2◲ 3◳ 4◴ 5◵ 6◶ 7◷ 8◸ 9◹ A◺ B◻ C◼ D◽ E◾ F◿
+
+# Arrows, U+2190 to U+21FF
+# By hand: ← ↑ → ↓ ↔ ⇒ showed.
+/s P23 U+2190: 0← 1↑ 2→ 3↓ 4↔ 5↕ 6↖ 7↗ 8↘ 9↙ A↚ B↛ C↜ D↝ E↞ F↟
+/s P24 U+21A0: 0↠ 1↡ 2↢ 3↣ 4↤ 5↥ 6↦ 7↧ 8↨ 9↩ A↪ B↫ C↬ D↭ E↮ F↯
+/s P25 U+21B0: 0↰ 1↱ 2↲ 3↳ 4↴ 5↵ 6↶ 7↷ 8↸ 9↹ A↺ B↻ C↼ D↽ E↾ F↿
+/s P26 U+21C0: 0⇀ 1⇁ 2⇂ 3⇃ 4⇄ 5⇅ 6⇆ 7⇇ 8⇈ 9⇉ A⇊ B⇋ C⇌ D⇍ E⇎ F⇏
+/s P27 U+21D0: 0⇐ 1⇑ 2⇒ 3⇓ 4⇔ 5⇕ 6⇖ 7⇗ 8⇘ 9⇙ A⇚ B⇛ C⇜ D⇝ E⇞ F⇟
+/s P28 U+21E0: 0⇠ 1⇡ 2⇢ 3⇣ 4⇤ 5⇥ 6⇦ 7⇧ 8⇨ 9⇩ A⇪ B⇫ C⇬ D⇭ E⇮ F⇯
+/s P29 U+21F0: 0⇰ 1⇱ 2⇲ 3⇳ 4⇴ 5⇵ 6⇶ 7⇷ 8⇸ 9⇹ A⇺ B⇻ C⇼ D⇽ E⇾ F⇿
+
+# Enclosed Alphanumerics, U+2460 to U+24FF
+# By hand: ① ⑳ Ⓐ ⓩ showed (the ends of their ranges only).
+/s P30 U+2460: 0① 1② 2③ 3④ 4⑤ 5⑥ 6⑦ 7⑧ 8⑨ 9⑩ A⑪ B⑫ C⑬ D⑭ E⑮ F⑯
+/s P31 U+2470: 0⑰ 1⑱ 2⑲ 3⑳ 4⑴ 5⑵ 6⑶ 7⑷ 8⑸ 9⑹ A⑺ B⑻ C⑼ D⑽ E⑾ F⑿
+/s P32 U+2480: 0⒀ 1⒁ 2⒂ 3⒃ 4⒄ 5⒅ 6⒆ 7⒇ 8⒈ 9⒉ A⒊ B⒋ C⒌ D⒍ E⒎ F⒏
+/s P33 U+2490: 0⒐ 1⒑ 2⒒ 3⒓ 4⒔ 5⒕ 6⒖ 7⒗ 8⒘ 9⒙ A⒚ B⒛ C⒜ D⒝ E⒞ F⒟
+/s P34 U+24A0: 0⒠ 1⒡ 2⒢ 3⒣ 4⒤ 5⒥ 6⒦ 7⒧ 8⒨ 9⒩ A⒪ B⒫ C⒬ D⒭ E⒮ F⒯
+/s P35 U+24B0: 0⒰ 1⒱ 2⒲ 3⒳ 4⒴ 5⒵ 6Ⓐ 7Ⓑ 8Ⓒ 9Ⓓ AⒺ BⒻ CⒼ DⒽ EⒾ FⒿ
+/s P36 U+24C0: 0Ⓚ 1Ⓛ 2Ⓜ 3Ⓝ 4Ⓞ 5Ⓟ 6Ⓠ 7Ⓡ 8Ⓢ 9Ⓣ AⓊ BⓋ CⓌ DⓍ EⓎ FⓏ
+/s P37 U+24D0: 0ⓐ 1ⓑ 2ⓒ 3ⓓ 4ⓔ 5ⓕ 6ⓖ 7ⓗ 8ⓘ 9ⓙ Aⓚ Bⓛ Cⓜ Dⓝ Eⓞ Fⓟ
+/s P38 U+24E0: 0ⓠ 1ⓡ 2ⓢ 3ⓣ 4ⓤ 5ⓥ 6ⓦ 7ⓧ 8ⓨ 9ⓩ A⓪ B⓫ C⓬ D⓭ E⓮ F⓯
+/s P39 U+24F0: 0⓰ 1⓱ 2⓲ 3⓳ 4⓴ 5⓵ 6⓶ 7⓷ 8⓸ 9⓹ A⓺ B⓻ C⓼ D⓽ E⓾ F⓿
+
+# Latin Extended-A, U+0100 to U+017F (Czech, Polish, Hungarian, Turkish ... letters)
+# Not on a Western PC's code page, so only pasting could send them there.
+/s P40 U+0100: 0Ā 1ā 2Ă 3ă 4Ą 5ą 6Ć 7ć 8Ĉ 9ĉ AĊ Bċ CČ Dč EĎ Fď
+/s P41 U+0110: 0Đ 1đ 2Ē 3ē 4Ĕ 5ĕ 6Ė 7ė 8Ę 9ę AĚ Bě CĜ Dĝ EĞ Fğ
+/s P42 U+0120: 0Ġ 1ġ 2Ģ 3ģ 4Ĥ 5ĥ 6Ħ 7ħ 8Ĩ 9ĩ AĪ Bī CĬ Dĭ EĮ Fį
+/s P43 U+0130: 0İ 1ı 2Ĳ 3ĳ 4Ĵ 5ĵ 6Ķ 7ķ 8ĸ 9Ĺ Aĺ BĻ Cļ DĽ Eľ FĿ
+/s P44 U+0140: 0ŀ 1Ł 2ł 3Ń 4ń 5Ņ 6ņ 7Ň 8ň 9ŉ AŊ Bŋ CŌ Dō EŎ Fŏ
+/s P45 U+0150: 0Ő 1ő 2Œ 3œ 4Ŕ 5ŕ 6Ŗ 7ŗ 8Ř 9ř AŚ Bś CŜ Dŝ EŞ Fş
+/s P46 U+0160: 0Š 1š 2Ţ 3ţ 4Ť 5ť 6Ŧ 7ŧ 8Ũ 9ũ AŪ Bū CŬ Dŭ EŮ Fů
+/s P47 U+0170: 0Ű 1ű 2Ų 3ų 4Ŵ 5ŵ 6Ŷ 7ŷ 8Ÿ 9Ź Aź BŻ Cż DŽ Ež Fſ
+
+# Dingbats, U+2700 to U+27BF
+# By hand: ✓ ✔ ✗ ✦ ✯ ❤ blank.
+/s P48 U+2700: 0✀ 1✁ 2✂ 3✃ 4✄ 5✅ 6✆ 7✇ 8✈ 9✉ A✊ B✋ C✌ D✍ E✎ F✏
+/s P49 U+2710: 0✐ 1✑ 2✒ 3✓ 4✔ 5✕ 6✖ 7✗ 8✘ 9✙ A✚ B✛ C✜ D✝ E✞ F✟
+/s P50 U+2720: 0✠ 1✡ 2✢ 3✣ 4✤ 5✥ 6✦ 7✧ 8✨ 9✩ A✪ B✫ C✬ D✭ E✮ F✯
+/s P51 U+2730: 0✰ 1✱ 2✲ 3✳ 4✴ 5✵ 6✶ 7✷ 8✸ 9✹ A✺ B✻ C✼ D✽ E✾ F✿
+/s P52 U+2740: 0❀ 1❁ 2❂ 3❃ 4❄ 5❅ 6❆ 7❇ 8❈ 9❉ A❊ B❋ C❌ D❍ E❎ F❏
+/s P53 U+2750: 0❐ 1❑ 2❒ 3❓ 4❔ 5❕ 6❖ 7❗ 8❘ 9❙ A❚ B❛ C❜ D❝ E❞ F❟
+/s P54 U+2760: 0❠ 1❡ 2❢ 3❣ 4❤ 5❥ 6❦ 7❧ 8❨ 9❩ A❪ B❫ C❬ D❭ E❮ F❯
+/s P55 U+2770: 0❰ 1❱ 2❲ 3❳ 4❴ 5❵ 6❶ 7❷ 8❸ 9❹ A❺ B❻ C❼ D❽ E❾ F❿
+/s P56 U+2780: 0➀ 1➁ 2➂ 3➃ 4➄ 5➅ 6➆ 7➇ 8➈ 9➉ A➊ B➋ C➌ D➍ E➎ F➏
+/s P57 U+2790: 0➐ 1➑ 2➒ 3➓ 4➔ 5➕ 6➖ 7➗ 8➘ 9➙ A➚ B➛ C➜ D➝ E➞ F➟
+/s P58 U+27A0: 0➠ 1➡ 2➢ 3➣ 4➤ 5➥ 6➦ 7➧ 8➨ 9➩ A➪ B➫ C➬ D➭ E➮ F➯
+/s P59 U+27B0: 0➰ 1➱ 2➲ 3➳ 4➴ 5➵ 6➶ 7➷ 8➸ 9➹ A➺ B➻ C➼ D➽ E➾ F➿
+
+# Miscellaneous Symbols and Arrows, U+2B00 to U+2B5F
+# Not tried yet.
+/s P60 U+2B00: 0⬀ 1⬁ 2⬂ 3⬃ 4⬄ 5⬅ 6⬆ 7⬇ 8⬈ 9⬉ A⬊ B⬋ C⬌ D⬍ E⬎ F⬏
+/s P61 U+2B10: 0⬐ 1⬑ 2⬒ 3⬓ 4⬔ 5⬕ 6⬖ 7⬗ 8⬘ 9⬙ A⬚ B⬛ C⬜ D⬝ E⬞ F⬟
+/s P62 U+2B20: 0⬠ 1⬡ 2⬢ 3⬣ 4⬤ 5⬥ 6⬦ 7⬧ 8⬨ 9⬩ A⬪ B⬫ C⬬ D⬭ E⬮ F⬯
+/s P63 U+2B30: 0⬰ 1⬱ 2⬲ 3⬳ 4⬴ 5⬵ 6⬶ 7⬷ 8⬸ 9⬹ A⬺ B⬻ C⬼ D⬽ E⬾ F⬿
+/s P64 U+2B40: 0⭀ 1⭁ 2⭂ 3⭃ 4⭄ 5⭅ 6⭆ 7⭇ 8⭈ 9⭉ A⭊ B⭋ C⭌ D⭍ E⭎ F⭏
+/s P65 U+2B50: 0⭐ 1⭑ 2⭒ 3⭓ 4⭔ 5⭕ 6⭖ 7⭗ 8⭘ 9⭙ A⭚ B⭛ C⭜ D⭝ E⭞ F⭟
+
+
+PART 2: optional
+----------------
+
+# General Punctuation, U+2010 to U+205F (the invisible and direction characters left out)
+# Some are on the code page already (– — ‘ ’ “ ” • … ‰ ‹ ›).
+/s P66 U+2010: 0‐ 1‑ 2‒ 3– 4— 5― 6‖ 7‗ 8‘ 9’ A‚ B‛ C“ D” E„ F‟
+/s P67 U+2020: 0† 1‡ 2• 3‣ 4․ 5‥ 6… 7‧
+/s P68 U+2030: 0‰ 1‱ 2′ 3″ 4‴ 5‵ 6‶ 7‷ 8‸ 9‹ A› B※ C‼ D‽ E‾ F‿
+/s P69 U+2040: 0⁀ 1⁁ 2⁂ 3⁃ 4⁄ 5⁅ 6⁆ 7⁇ 8⁈ 9⁉ A⁊ B⁋ C⁌ D⁍ E⁎ F⁏
+/s P70 U+2050: 0⁐ 1⁑ 2⁒ 3⁓ 4⁔ 5⁕ 6⁖ 7⁗ 8⁘ 9⁙ A⁚ B⁛ C⁜ D⁝ E⁞
+
+# Letterlike Symbols, U+2100 to U+214F
+# Not tried yet.
+/s P71 U+2100: 0℀ 1℁ 2ℂ 3℃ 4℄ 5℅ 6℆ 7ℇ 8℈ 9℉ Aℊ Bℋ Cℌ Dℍ Eℎ Fℏ
+/s P72 U+2110: 0ℐ 1ℑ 2ℒ 3ℓ 4℔ 5ℕ 6№ 7℗ 8℘ 9ℙ Aℚ Bℛ Cℜ Dℝ E℞ F℟
+/s P73 U+2120: 0℠ 1℡ 2™ 3℣ 4ℤ 5℥ 6Ω 7℧ 8ℨ 9℩ AK BÅ Cℬ Dℭ E℮ Fℯ
+/s P74 U+2130: 0ℰ 1ℱ 2Ⅎ 3ℳ 4ℴ 5ℵ 6ℶ 7ℷ 8ℸ 9ℹ A℺ B℻ Cℼ Dℽ Eℾ Fℿ
+/s P75 U+2140: 0⅀ 1⅁ 2⅂ 3⅃ 4⅄ 5ⅅ 6ⅆ 7ⅇ 8ⅈ 9ⅉ A⅊ B⅋ C⅌ D⅍ Eⅎ F⅏
+
+# Number Forms, U+2150 to U+218F
+# Not tried yet.
+/s P76 U+2150: 0⅐ 1⅑ 2⅒ 3⅓ 4⅔ 5⅕ 6⅖ 7⅗ 8⅘ 9⅙ A⅚ B⅛ C⅜ D⅝ E⅞ F⅟
+/s P77 U+2160: 0Ⅰ 1Ⅱ 2Ⅲ 3Ⅳ 4Ⅴ 5Ⅵ 6Ⅶ 7Ⅷ 8Ⅸ 9Ⅹ AⅪ BⅫ CⅬ DⅭ EⅮ FⅯ
+/s P78 U+2170: 0ⅰ 1ⅱ 2ⅲ 3ⅳ 4ⅴ 5ⅵ 6ⅶ 7ⅷ 8ⅸ 9ⅹ Aⅺ Bⅻ Cⅼ Dⅽ Eⅾ Fⅿ
+/s P79 U+2180: 0ↀ 1ↁ 2ↂ 3Ↄ 4ↄ 5ↅ 6ↆ 7ↇ 8ↈ 9↉ A↊ B↋
+
+# Superscripts and Subscripts, U+2070 to U+209F
+# Not tried yet.
+/s P80 U+2070: 0⁰ 1ⁱ 4⁴ 5⁵ 6⁶ 7⁷ 8⁸ 9⁹ A⁺ B⁻ C⁼ D⁽ E⁾ Fⁿ
+/s P81 U+2080: 0₀ 1₁ 2₂ 3₃ 4₄ 5₅ 6₆ 7₇ 8₈ 9₉ A₊ B₋ C₌ D₍ E₎
+/s P82 U+2090: 0ₐ 1ₑ 2ₒ 3ₓ 4ₔ 5ₕ 6ₖ 7ₗ 8ₘ 9ₙ Aₚ Bₛ Cₜ
+
+# Currency Symbols, U+20A0 to U+20C0
+# € is on the code page.
+/s P83 U+20A0: 0₠ 1₡ 2₢ 3₣ 4₤ 5₥ 6₦ 7₧ 8₨ 9₩ A₪ B₫ C€ D₭ E₮ F₯
+/s P84 U+20B0: 0₰ 1₱ 2₲ 3₳ 4₴ 5₵ 6₶ 7₷ 8₸ 9₹ A₺ B₻ C₼ D₽ E₾ F₿
+/s P85 U+20C0: 0⃀
+
+# Mathematical Operators, U+2200 to U+22FF
+# By hand: ∞ √ ≈ ≠ ≤ ≥ showed.
+/s P86 U+2200: 0∀ 1∁ 2∂ 3∃ 4∄ 5∅ 6∆ 7∇ 8∈ 9∉ A∊ B∋ C∌ D∍ E∎ F∏
+/s P87 U+2210: 0∐ 1∑ 2− 3∓ 4∔ 5∕ 6∖ 7∗ 8∘ 9∙ A√ B∛ C∜ D∝ E∞ F∟
+/s P88 U+2220: 0∠ 1∡ 2∢ 3∣ 4∤ 5∥ 6∦ 7∧ 8∨ 9∩ A∪ B∫ C∬ D∭ E∮ F∯
+/s P89 U+2230: 0∰ 1∱ 2∲ 3∳ 4∴ 5∵ 6∶ 7∷ 8∸ 9∹ A∺ B∻ C∼ D∽ E∾ F∿
+/s P90 U+2240: 0≀ 1≁ 2≂ 3≃ 4≄ 5≅ 6≆ 7≇ 8≈ 9≉ A≊ B≋ C≌ D≍ E≎ F≏
+/s P91 U+2250: 0≐ 1≑ 2≒ 3≓ 4≔ 5≕ 6≖ 7≗ 8≘ 9≙ A≚ B≛ C≜ D≝ E≞ F≟
+/s P92 U+2260: 0≠ 1≡ 2≢ 3≣ 4≤ 5≥ 6≦ 7≧ 8≨ 9≩ A≪ B≫ C≬ D≭ E≮ F≯
+/s P93 U+2270: 0≰ 1≱ 2≲ 3≳ 4≴ 5≵ 6≶ 7≷ 8≸ 9≹ A≺ B≻ C≼ D≽ E≾ F≿
+/s P94 U+2280: 0⊀ 1⊁ 2⊂ 3⊃ 4⊄ 5⊅ 6⊆ 7⊇ 8⊈ 9⊉ A⊊ B⊋ C⊌ D⊍ E⊎ F⊏
+/s P95 U+2290: 0⊐ 1⊑ 2⊒ 3⊓ 4⊔ 5⊕ 6⊖ 7⊗ 8⊘ 9⊙ A⊚ B⊛ C⊜ D⊝ E⊞ F⊟
+/s P96 U+22A0: 0⊠ 1⊡ 2⊢ 3⊣ 4⊤ 5⊥ 6⊦ 7⊧ 8⊨ 9⊩ A⊪ B⊫ C⊬ D⊭ E⊮ F⊯
+/s P97 U+22B0: 0⊰ 1⊱ 2⊲ 3⊳ 4⊴ 5⊵ 6⊶ 7⊷ 8⊸ 9⊹ A⊺ B⊻ C⊼ D⊽ E⊾ F⊿
+/s P98 U+22C0: 0⋀ 1⋁ 2⋂ 3⋃ 4⋄ 5⋅ 6⋆ 7⋇ 8⋈ 9⋉ A⋊ B⋋ C⋌ D⋍ E⋎ F⋏
+/s P99 U+22D0: 0⋐ 1⋑ 2⋒ 3⋓ 4⋔ 5⋕ 6⋖ 7⋗ 8⋘ 9⋙ A⋚ B⋛ C⋜ D⋝ E⋞ F⋟
+/s P100 U+22E0: 0⋠ 1⋡ 2⋢ 3⋣ 4⋤ 5⋥ 6⋦ 7⋧ 8⋨ 9⋩ A⋪ B⋫ C⋬ D⋭ E⋮ F⋯
+/s P101 U+22F0: 0⋰ 1⋱ 2⋲ 3⋳ 4⋴ 5⋵ 6⋶ 7⋷ 8⋸ 9⋹ A⋺ B⋻ C⋼ D⋽ E⋾ F⋿
+
+# Miscellaneous Technical, U+2300 to U+23FF
+# Not tried yet.
+/s P102 U+2300: 0⌀ 1⌁ 2⌂ 3⌃ 4⌄ 5⌅ 6⌆ 7⌇ 8⌈ 9⌉ A⌊ B⌋ C⌌ D⌍ E⌎ F⌏
+/s P103 U+2310: 0⌐ 1⌑ 2⌒ 3⌓ 4⌔ 5⌕ 6⌖ 7⌗ 8⌘ 9⌙ A⌚ B⌛ C⌜ D⌝ E⌞ F⌟
+/s P104 U+2320: 0⌠ 1⌡ 2⌢ 3⌣ 4⌤ 5⌥ 6⌦ 7⌧ 8⌨ 9〈 A〉 B⌫ C⌬ D⌭ E⌮ F⌯
+/s P105 U+2330: 0⌰ 1⌱ 2⌲ 3⌳ 4⌴ 5⌵ 6⌶ 7⌷ 8⌸ 9⌹ A⌺ B⌻ C⌼ D⌽ E⌾ F⌿
+/s P106 U+2340: 0⍀ 1⍁ 2⍂ 3⍃ 4⍄ 5⍅ 6⍆ 7⍇ 8⍈ 9⍉ A⍊ B⍋ C⍌ D⍍ E⍎ F⍏
+/s P107 U+2350: 0⍐ 1⍑ 2⍒ 3⍓ 4⍔ 5⍕ 6⍖ 7⍗ 8⍘ 9⍙ A⍚ B⍛ C⍜ D⍝ E⍞ F⍟
+/s P108 U+2360: 0⍠ 1⍡ 2⍢ 3⍣ 4⍤ 5⍥ 6⍦ 7⍧ 8⍨ 9⍩ A⍪ B⍫ C⍬ D⍭ E⍮ F⍯
+/s P109 U+2370: 0⍰ 1⍱ 2⍲ 3⍳ 4⍴ 5⍵ 6⍶ 7⍷ 8⍸ 9⍹ A⍺ B⍻ C⍼ D⍽ E⍾ F⍿
+/s P110 U+2380: 0⎀ 1⎁ 2⎂ 3⎃ 4⎄ 5⎅ 6⎆ 7⎇ 8⎈ 9⎉ A⎊ B⎋ C⎌ D⎍ E⎎ F⎏
+/s P111 U+2390: 0⎐ 1⎑ 2⎒ 3⎓ 4⎔ 5⎕ 6⎖ 7⎗ 8⎘ 9⎙ A⎚ B⎛ C⎜ D⎝ E⎞ F⎟
+/s P112 U+23A0: 0⎠ 1⎡ 2⎢ 3⎣ 4⎤ 5⎥ 6⎦ 7⎧ 8⎨ 9⎩ A⎪ B⎫ C⎬ D⎭ E⎮ F⎯
+/s P113 U+23B0: 0⎰ 1⎱ 2⎲ 3⎳ 4⎴ 5⎵ 6⎶ 7⎷ 8⎸ 9⎹ A⎺ B⎻ C⎼ D⎽ E⎾ F⎿
+/s P114 U+23C0: 0⏀ 1⏁ 2⏂ 3⏃ 4⏄ 5⏅ 6⏆ 7⏇ 8⏈ 9⏉ A⏊ B⏋ C⏌ D⏍ E⏎ F⏏
+/s P115 U+23D0: 0⏐ 1⏑ 2⏒ 3⏓ 4⏔ 5⏕ 6⏖ 7⏗ 8⏘ 9⏙ A⏚ B⏛ C⏜ D⏝ E⏞ F⏟
+/s P116 U+23E0: 0⏠ 1⏡ 2⏢ 3⏣ 4⏤ 5⏥ 6⏦ 7⏧ 8⏨ 9⏩ A⏪ B⏫ C⏬ D⏭ E⏮ F⏯
+/s P117 U+23F0: 0⏰ 1⏱ 2⏲ 3⏳ 4⏴ 5⏵ 6⏶ 7⏷ 8⏸ 9⏹ A⏺ B⏻ C⏼ D⏽ E⏾ F⏿
+
+# Box Drawing and Block Elements, U+2500 to U+259F
+# By hand: ─ ┌ ╔ ═ small and not joined, │ blank.
+/s P118 U+2500: 0─ 1━ 2│ 3┃ 4┄ 5┅ 6┆ 7┇ 8┈ 9┉ A┊ B┋ C┌ D┍ E┎ F┏
+/s P119 U+2510: 0┐ 1┑ 2┒ 3┓ 4└ 5┕ 6┖ 7┗ 8┘ 9┙ A┚ B┛ C├ D┝ E┞ F┟
+/s P120 U+2520: 0┠ 1┡ 2┢ 3┣ 4┤ 5┥ 6┦ 7┧ 8┨ 9┩ A┪ B┫ C┬ D┭ E┮ F┯
+/s P121 U+2530: 0┰ 1┱ 2┲ 3┳ 4┴ 5┵ 6┶ 7┷ 8┸ 9┹ A┺ B┻ C┼ D┽ E┾ F┿
+/s P122 U+2540: 0╀ 1╁ 2╂ 3╃ 4╄ 5╅ 6╆ 7╇ 8╈ 9╉ A╊ B╋ C╌ D╍ E╎ F╏
+/s P123 U+2550: 0═ 1║ 2╒ 3╓ 4╔ 5╕ 6╖ 7╗ 8╘ 9╙ A╚ B╛ C╜ D╝ E╞ F╟
+/s P124 U+2560: 0╠ 1╡ 2╢ 3╣ 4╤ 5╥ 6╦ 7╧ 8╨ 9╩ A╪ B╫ C╬ D╭ E╮ F╯
+/s P125 U+2570: 0╰ 1╱ 2╲ 3╳ 4╴ 5╵ 6╶ 7╷ 8╸ 9╹ A╺ B╻ C╼ D╽ E╾ F╿
+/s P126 U+2580: 0▀ 1▁ 2▂ 3▃ 4▄ 5▅ 6▆ 7▇ 8█ 9▉ A▊ B▋ C▌ D▍ E▎ F▏
+/s P127 U+2590: 0▐ 1░ 2▒ 3▓ 4▔ 5▕ 6▖ 7▗ 8▘ 9▙ A▚ B▛ C▜ D▝ E▞ F▟
+
+# CJK Symbols and Punctuation, U+3000 to U+303F
+# Not tried yet.
+/s P128 U+3000: 1、 2。 3〃 4〄 5々 6〆 7〇 8〈 9〉 A《 B》 C「 D」 E『 F』
+/s P129 U+3010: 0【 1】 2〒 3〓 4〔 5〕 6〖 7〗 8〘 9〙 A〚 B〛 C〜 D〝 E〞 F〟
+/s P130 U+3020: 0〠 1〡 2〢 3〣 4〤 5〥 6〦 7〧 8〨 9〩
+/s P131 U+3030: 0〰 1〱 2〲 3〳 4〴 5〵 6〶 7〷 8〸 9〹 A〺 B〻 C〼 D〽 E〾 F〿
+
+# Halfwidth and Fullwidth Forms, U+FF01 to U+FF5E
+# Not tried yet.
+/s P132 U+FF00: 1！ 2＂ 3＃ 4＄ 5％ 6＆ 7＇ 8（ 9） A＊ B＋ C， D－ E． F／
+/s P133 U+FF10: 0０ 1１ 2２ 3３ 4４ 5５ 6６ 7７ 8８ 9９ A： B； C＜ D＝ E＞ F？
+/s P134 U+FF20: 0＠ 1Ａ 2Ｂ 3Ｃ 4Ｄ 5Ｅ 6Ｆ 7Ｇ 8Ｈ 9Ｉ AＪ BＫ CＬ DＭ EＮ FＯ
+/s P135 U+FF30: 0Ｐ 1Ｑ 2Ｒ 3Ｓ 4Ｔ 5Ｕ 6Ｖ 7Ｗ 8Ｘ 9Ｙ AＺ B［ C＼ D］ E＾ F＿
+/s P136 U+FF40: 0｀ 1ａ 2ｂ 3ｃ 4ｄ 5ｅ 6ｆ 7ｇ 8ｈ 9ｉ Aｊ Bｋ Cｌ Dｍ Eｎ Fｏ
+/s P137 U+FF50: 0ｐ 1ｑ 2ｒ 3ｓ 4ｔ 5ｕ 6ｖ 7ｗ 8ｘ 9ｙ Aｚ B｛ C｜ D｝ E～ F｟
+
+# Other scripts and faces, one line each
+# By hand: α β γ Ω, 웃 유, א, ก, ا blank. Labels here are the position in the line.
+/s P138: 0α 1β 2γ 3δ 4ε 5ζ 6η 7θ 8λ 9μ Aπ Bσ Cφ Dψ Eω FΩ
+/s P139: 0А 1Б 2В 3Г 4Д 5Ж 6З 7И 8К 9Л AМ BН CП DР EС FЯ
+/s P140: 0人 1大 2中 3日 4月 5山 6火 7水 8木 9金 A土 B王 C心 D力 E口 F女
+/s P141: 0웃 1유 2가 3나 4다 5라 6마 7바 8사 9아 A자 B차 C카 D타 E파 F하
+/s P142: 0ʖ 1ಠ 2ツ 3¯ 4° 5ᐛ 6( 7ノ 8) 9ヽ A┻ B━ C┳ Dᕕ Eᕗ
+/s P143: 0😀 1😁 2😂 3😃 4😄 5😅 6😆 7😇 8😈 9😉 A😊 B😋 C😌 D😍 E😎 F😏
