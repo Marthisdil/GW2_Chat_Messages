@@ -765,13 +765,21 @@ itself holds Unicode: pasted text arrives whole. The game still drops some chara
 pasted (☀ in the owner's test), so no way makes every line work; only what the chat font draws
 (`docs/reference/gw2-chat-characters.md`) is worth sending. **Model:** Opus (input path).
 
-**How Chat Shorts does it** (read 2026-12-10, `bhud-extended` `ChatUtil.cs`/`KeyboardUtil.cs`):
-it saves only the clipboard's text (`CF_UNICODETEXT`: an image or a copied file is lost; with no
-text, the line stays on the clipboard), sets the line, opens chat and presses Ctrl+V with
-**`SendInput`** (left Ctrl down, V, Ctrl up), first releasing both Shift keys with `SendInput`,
-then Enter, and puts the text back after Enter. A failure while opening chat skips the restore;
-whispers put the recipient on the clipboard too. Both `SendInput` and releasing the player's
-Shift break our input rules, so its way is not an option as it is.
+**How Chat Shorts does it** (read 2026-12-10; source read again line by line 2026-12-12:
+`agaertner/bhud-extended`, `Utils/ChatUtil.cs` and `Utils/KeyboardUtil.cs`): every line is
+pasted, its chat command included (`/p text`; a whisper pastes `/w text`, then the recipient,
+then Tab and Enter), so the game reads a command from pasted text. `Send` saves only the
+clipboard's text (`CF_UNICODETEXT`: an image or a copied file is lost; with no text, the line
+stays on the clipboard), puts the line there, and opens chat with **`SendInput`** after
+releasing both Shift keys with `SendInput`. `Paste` is separate `SendInput` calls: left Ctrl
+down, V down, V up, a 50 ms sleep, Ctrl up (each retried for up to 500 ms); a failed V returns
+early and leaves Ctrl down. Enter follows at once, and the text is put back in a `finally`
+straight after Enter, without checking that the game has read the clipboard or that nothing
+else changed it. It never checks that the game is the foreground window (only MumbleLink's
+text focus) or that the player's keys are up, and it marks nothing to keep out of clipboard
+history. Both `SendInput` and releasing the player's Shift break our input rules, so its way is
+not an option as it is; step 4's B below takes its working core (a real Ctrl+V through
+`SendInput`) and closes each gap.
 
 **The plan, in order:**
 
@@ -816,8 +824,87 @@ Shift break our input rules, so its way is not an option as it is.
      makes an exception to the input rules, or Nexus adds a way to send Unicode text to the
      game. The lab (`src/CharLab*.*`, `Sender::StartLab`) stays in local builds for now: remove
      it in a later cleanup, or keep it to retry after a Nexus or game update.
+4. **Reopened (owner, 2026-12-12): pasting by hand works, so is a safe `SendInput` paste
+   possible?** The owner pasted four batches into chat with a real Ctrl+V
+   (`docs/reference/gw2-chat-characters.md`, "Pasted by hand"): about 32 useful symbols show
+   (★ ☆ ♥ ♠ ♣ ♦ ♪ ☠ ☮ ☯, arrows, ∞ √ ≈ ≠ ≤ ≥, circled numbers and letters, shapes); ☀ ☺, music
+   signs from ♫ on, ⚔ ⚡ ⚠ ⛔, Dingbats, Greek, Hangul, Hebrew, Thai and Arabic don't; box drawing
+   shows small and doesn't join. The game's font is patchy within a block (☠ shows, ☀ doesn't),
+   so only characters tested one by one can be allowed. Typing them is closed for good: E1c showed
+   that a Unicode `WM_CHAR` arrives as `?` (the window isn't a Unicode window), and `SendInput`'s
+   own Unicode typing (`KEYEVENTF_UNICODE`) ends in the same `WM_CHAR`. Only the clipboard and a
+   real Ctrl+V get them in, so the clipboard is now proven necessary.
+   - **Fuller results first:** in-game session AG pastes `docs/reference/paste-test.txt` by hand
+     (every character of the promising blocks, labelled so a blank still shows which it was, at
+     the largest and smallest chat font size). It also tells whether a pasted `/s` works.
+   - **Both ways below need an allow-list:** a small table (a new pure module with tests) of
+     exactly the characters AG finds showing at every font size. A line's character is typed (on
+     the code page, as now), pasted (on the list) or refused (anything else: sending a blank is
+     pointless). The special character picker offers the list as its own group, marked
+     "pasted"; the wiki chart gets a "Pasted symbols" section.
+   - **A. Assisted paste, no `SendInput`** (recorded 2026-12-12; the owner finds it unfriendly:
+     extra key presses just for some characters): the sender opens chat and types the channel
+     command as now, puts the message on the clipboard (the rules below), and a small box says
+     "Press Ctrl+V, then Enter". The player presses both (real keys, nothing injected); when the
+     chat box closes, the clipboard is put back and the next line goes. Escape or 30 s: clipboard
+     back, macro stopped. **Advanced option?** No: the player presses the keys.
+   - **B. Automatic paste with `SendInput`** (the owner leans to it, 2026-12-12). Only lines with
+     a character on the allow-list; the channel command and a whisper's recipient still typed,
+     only the message pasted. The rules below, plus:
+     - **Only Ctrl+V uses `SendInput`.** Chat still opens with `GameBinds_Press`, text is still
+       typed with `WM_CHAR`, Enter and Escape are still messages. Each event carries our tag in
+       `dwExtraInfo`; our hotkey hook ignores tagged events.
+     - **Nothing held down:** right before, no key or mouse button is physically down
+       (`GetAsyncKeyState`, read only, as `PopMissed` does). Wait up to 2 s for a hotkey's keys
+       to be let go, else abort. Never release a key of the player's.
+     - **Only into our chat box:** the game window is the foreground window and focused,
+       `IsGameplay`, and our chat box is focused (`IsTextboxFocused`), all checked right before
+       the call.
+     - **Ctrl+V must be free:** refuse if Ctrl+V is bound in the game's or Nexus' key files
+       (`GameBinds`, `InputBinds.json`), so the paste can't also fire something.
+     - **Ctrl never left down:** if `SendInput` inserts fewer events than asked, the missing
+       key-ups go at once, in a scope guard.
+     - **One call if the game allows it.** Microsoft documents that one `SendInput` call's events
+       are never interleaved with the player's own keys. But AF's E2c (Ctrl in the thread's key
+       state) and E2d (Ctrl as messages) failed, so the game reads Ctrl from the async key state
+       or raw input: if it asks `GetAsyncKeyState` when it handles V, a single call may already
+       have put Ctrl back up (likely why Chat Shorts holds Ctrl 50 ms). So the lab tries both:
+       **E6a** one call (Ctrl down, V down, V up, Ctrl up); **E6b** Ctrl down, V down and up,
+       then Ctrl up after the game's next frame. If only E6b works, the hold is the shortest that
+       works; our chat box is focused throughout, so a key the player presses in it goes into the
+       chat box as Ctrl+key.
+     - **Clipboard back only after the box closes** (Enter handled, `IsTextboxFocused` false), and
+       only if it's still ours, never straight after Enter (the game may not have read it yet,
+       and the player's own text would be sent).
+     - **The lab first** (local builds, never Enter): E6a, E6b, then E3 (when the game reads the
+       clipboard), E4 (a line break, a long text) and a whisper (recipient typed, message pasted).
+     - **Rules change:** `CLAUDE.md`'s "Never use `SendInput`" gets one written exception: Ctrl+V
+       for a pasted line, under these rules. `docs/security-review.md` and a full audit of the
+       input path before the release that ships it. **Model:** Opus.
+     - **Compared with Chat Shorts:**
 
-**The paste path, if step 3 allows it** (it didn't, 2026-12-11: kept for the record):
+       | | Chat Shorts | B |
+       |---|---|---|
+       | Opening chat | `SendInput` chat key, releases both Shifts first | `GameBinds_Press`; the player's keys never touched |
+       | What's pasted | every line, command included | only lines that need it, message only |
+       | Ctrl+V | separate calls, Ctrl held 50 ms | one call if E6a works, else the shortest hold |
+       | Player holding keys | not checked | must be up, else wait, then abort |
+       | Game in front | not checked | checked right before |
+       | Failure halfway | can leave Ctrl down | key-ups guaranteed |
+       | Clipboard holding an image or file | lost | refused, with an error |
+       | Clipboard history and cloud | recorded | kept out |
+       | Clipboard put back | straight after Enter | after the box closes, only if still ours |
+       | Clipboard changed by something else | not checked | aborts before Enter |
+
+     - **Advanced option?** Suggested **yes**: it presses keys through Windows' input, which
+       other programs' keyboard hooks see, and it takes over the clipboard (surprising
+       behaviour, closer to ArenaNet's policy). The owner decides at step 5; the 2026-12-10 "no"
+       below was for a paste without `SendInput`.
+5. **Decide after AG and E6:** whether enough characters show to be worth it, then A or B, B's
+   Advanced options question, and the allow-list.
+
+**The paste path's rules** (written 2026-12-10 for a paste without `SendInput`; they hold for
+step 4's A and B, except where B says otherwise):
 
 - **No setting (owner, 2026-12-10):** no checkbox to turn pasting on or off, and not behind
   Advanced options. A line that needs it is pasted; the red warning below tells the player.
@@ -857,7 +944,8 @@ Shift break our input rules, so its way is not an option as it is.
 **Advanced option?** The paste path: **no** (owner, 2026-12-10, replacing that day's earlier
 "yes"): no on/off at all; it only acts on lines that can't be sent otherwise, and the red warning
 with its **Why?** link says so under each one. A `WM_UNICHAR`-style typing path, if E1 finds one:
-**no** (it's ordinary typing).
+**no** (it's ordinary typing). Step 4's assisted paste (A): **no**. Step 4's automatic paste
+with `SendInput` (B): suggested **yes**, the owner decides at step 5.
 
 ### Copy to clipboard as a fallback
 
