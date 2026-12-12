@@ -907,7 +907,7 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
      "Press Ctrl+V, then Enter". The player presses both (real keys, nothing injected); when the
      chat box closes, the clipboard is put back and the next line goes. Escape or 30 s: clipboard
      back, macro stopped. **Advanced option?** No: the player presses the keys.
-   - **B. Automatic paste with `SendInput`** (the owner leans to it, 2026-12-12). Only lines with
+   - **B. Automatic paste with `SendInput`** (**chosen**, owner, 2026-12-12, step 5). Only lines with
      a character on the allow-list; the channel command and a whisper's recipient still typed,
      only the message pasted. The rules below, plus:
      - **Only Ctrl+V uses `SendInput`.** Chat still opens with `GameBinds_Press`, text is still
@@ -961,7 +961,7 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
        |---|---|---|
        | Opening chat | `SendInput` chat key, releases both Shifts first | `GameBinds_Press`; the player's keys never touched |
        | What's pasted | every line, command included | only lines that need it, message only |
-       | Ctrl+V | separate calls, Ctrl held 50 ms | one call if E6a works, else the shortest hold |
+       | Ctrl+V | separate calls, Ctrl held 50 ms | Ctrl held past the game's next frame plus a minimum time (E6a's one call didn't paste) |
        | Player holding keys | not checked | must be up, else wait, then abort |
        | Game in front | not checked | checked right before |
        | Failure halfway | can leave Ctrl down | key-ups guaranteed |
@@ -970,15 +970,16 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
        | Clipboard put back | straight after Enter | after the box closes, only if still ours |
        | Clipboard changed by something else | not checked | aborts before Enter |
 
-     - **Advanced option?** Suggested **yes**: it presses keys through Windows' input, which
-       other programs' keyboard hooks see, and it takes over the clipboard (surprising
-       behaviour, closer to ArenaNet's policy). The owner decides at step 5; the 2026-12-10 "no"
-       below was for a paste without `SendInput`.
-5. **Decide after AG and E6:** whether enough characters show to be worth it (AG at the largest
-   size says yes for symbols, 2026-12-12), then A or B (AH, 2026-12-12: B works with Ctrl held
-   past the next frame), B's Advanced options question, and the
-   allow-list (the draft is the list in the reference doc, less what AG2 finds blank at the
-   smallest size).
+     - **Advanced option?** **No** (owner, 2026-12-12, step 5). Suggested yes (it presses keys
+       through Windows' input, which other programs' keyboard hooks see, and it takes over the
+       clipboard); the owner kept the 2026-12-10 rule for the paste path: no on/off, it only acts
+       on lines that can't be sent otherwise, and the red warning with its **Why?** link says so
+       under each one.
+5. **Decide after AG and E6** (owner, 2026-12-12): worth it, yes (AG at the largest size:
+   about 1,130 characters outside the code page show); **B**, the automatic paste with
+   `SendInput` (AH: it works with Ctrl held past the next frame); **not** behind Advanced
+   options. Still open: the allow-list (the draft is the list in the reference doc, less what
+   AG2 finds blank at the smallest size), so AG2 runs before the paste path is built.
 
 **The paste path's rules** (written 2026-12-10 for a paste without `SendInput`; they hold for
 step 4's A and B, except where B says otherwise):
@@ -1022,7 +1023,7 @@ step 4's A and B, except where B says otherwise):
 "yes"): no on/off at all; it only acts on lines that can't be sent otherwise, and the red warning
 with its **Why?** link says so under each one. A `WM_UNICHAR`-style typing path, if E1 finds one:
 **no** (it's ordinary typing). Step 4's assisted paste (A): **no**. Step 4's automatic paste
-with `SendInput` (B): suggested **yes**, the owner decides at step 5.
+with `SendInput` (B): **no** (owner, 2026-12-12, step 5; it was suggested yes).
 
 ### Copy to clipboard as a fallback
 
