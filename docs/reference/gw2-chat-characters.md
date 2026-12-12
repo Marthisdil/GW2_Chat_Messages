@@ -292,7 +292,7 @@ lacks is hidden and logged. Never keep an `ImFont*` (`CLAUDE.md`).
 
 **Advanced option?** No (already decided in `docs/todo.md`, kept 2026-12-12 for the tabs and
 the hover): it only inserts text, and the dimming keeps it from offering what can't be sent.
-Pasted characters follow whatever step 5 decides for the paste path.
+Pasted characters follow the paste path, which step 5 put outside Advanced options too (owner, 2026-12-12).
 
 ## Still to check in game
 
