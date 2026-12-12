@@ -5,6 +5,7 @@
 #include <set>
 #include <sstream>
 #include <string>
+#include <vector>
 
 #include "CharLab.h"
 #include "ChatLine.h"
@@ -120,6 +121,68 @@ namespace
         CHECK(CharLab::LogLine(ETry::UniChar, "x", "") == "Char lab E1a (WM_UNICHAR U+2605): x");
     }
 
+    void TestSendInput()
+    {
+        using CharLab::KeyEvent;
+        // Which tries use SendInput, and that they're ways E3 to E5 can paste with.
+        CHECK(CharLab::UsesSendInput(ETry::SendOne) && CharLab::UsesSendInput(ETry::SendFrame) && CharLab::UsesSendInput(ETry::SendHold));
+        CHECK(!CharLab::UsesSendInput(ETry::PasteKeys) && !CharLab::UsesSendInput(ETry::PasteChange) && !CharLab::UsesSendInput(ETry::UniChar));
+        CHECK(CharLab::IsWay(ETry::SendOne) && CharLab::IsWay(ETry::SendHold));
+        for (int i = 0; i < CharLab::kE2Ways; i++) CHECK(!CharLab::UsesSendInput(CharLab::kWays[i]));
+        for (size_t i = CharLab::kE2Ways; i < sizeof(CharLab::kWays) / sizeof(CharLab::kWays[0]); i++)
+            CHECK(CharLab::UsesSendInput(CharLab::kWays[i]));
+        CHECK(std::string(CharLab::Code(ETry::SendOne)) == "E6a");
+        CHECK(std::string(CharLab::Code(ETry::SendFrame)) == "E6b");
+        CHECK(std::string(CharLab::Code(ETry::SendHold)) == "E6c");
+
+        // Only Ctrl and V, every key that goes down comes up, Ctrl down first and up last.
+        for (ETry t : {ETry::SendOne, ETry::SendFrame, ETry::SendHold})
+        {
+            std::vector<KeyEvent> all = CharLab::Events(t, true);
+            const std::vector<KeyEvent> second = CharLab::Events(t, false);
+            all.insert(all.end(), second.begin(), second.end());
+            CHECK(all.size() == 4);
+            CHECK(all.front().Vk == 0xA2 && !all.front().Up); // left Ctrl down
+            CHECK(all.back().Vk == 0xA2 && all.back().Up);    // left Ctrl up
+            for (const KeyEvent& e : all) CHECK(e.Vk == 0xA2 || e.Vk == 'V');
+            std::vector<uint16_t> down;
+            CHECK(CharLab::StillDown(all, all.size(), down).empty());
+        }
+        CHECK(CharLab::Events(ETry::SendOne, false).empty()); // one call
+        CHECK(CharLab::Events(ETry::SendFrame, true).size() == 3);
+        CHECK(CharLab::Events(ETry::PasteKeys, true).empty());
+
+        // The guard's key-ups after a short insert.
+        const std::vector<KeyEvent> one = CharLab::Events(ETry::SendOne, true);
+        std::vector<uint16_t> down;
+        CHECK(CharLab::StillDown(one, 0, down).empty());            // nothing went in: nothing owed
+        down.clear();
+        CHECK((CharLab::StillDown(one, 1, down) == std::vector<uint16_t>{0xA2}));      // Ctrl only
+        down.clear();
+        CHECK((CharLab::StillDown(one, 2, down) == std::vector<uint16_t>{'V', 0xA2})); // V first, then Ctrl
+        down.clear();
+        CHECK((CharLab::StillDown(one, 3, down) == std::vector<uint16_t>{0xA2}));
+        down.clear();
+        CHECK(CharLab::StillDown(one, 99, down).empty());            // more than sent counts as all
+        // E6b: Ctrl stays down between the calls, then the second call lets it go.
+        down.clear();
+        const std::vector<KeyEvent> first = CharLab::Events(ETry::SendFrame, true);
+        CHECK((CharLab::StillDown(first, first.size(), down) == std::vector<uint16_t>{0xA2}));
+        const std::vector<KeyEvent> second = CharLab::Events(ETry::SendFrame, false);
+        CHECK((CharLab::StillDown(second, 0, down) == std::vector<uint16_t>{0xA2})); // still owed
+        CHECK(CharLab::StillDown(second, 1, down).empty());
+        // A key-up for a key we never pressed changes nothing (the player's keys are never ours).
+        down.clear();
+        CHECK(CharLab::StillDown({{'V', true}}, 1, down).empty());
+
+        CHECK(CharLab::KeyNames({0x10, 0xA0, 'V', 0x01}) == "Shift, V, mouse left");
+        CHECK(CharLab::KeyNames({0xA2, 0xA3, 0x11}) == "Ctrl");
+        CHECK(CharLab::KeyNames({0x70, 0x87, '7'}) == "F1, F24, 7");
+        CHECK(CharLab::KeyNames({0xBA}) == "key 0xBA");
+        CHECK(CharLab::KeyNames({}).empty());
+        CHECK(CharLab::kInputTag != 0);
+    }
+
     // tools\check_no_recorder.ps1 must look for the same text (run from the repository root).
     void TestMarker()
     {
@@ -141,5 +204,6 @@ void RunCharLabTests()
     TestOnlyText();
     TestDescribe();
     TestNames();
+    TestSendInput();
     TestMarker();
 }

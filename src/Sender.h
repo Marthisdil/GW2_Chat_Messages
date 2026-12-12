@@ -68,6 +68,7 @@ namespace Sender
         // One Escape, only if we opened chat and it's still open (as after a failed send).
         void CloseChatIfOpen();
         bool Stopping(); // the addon is unloading: end the try
+        void* Window();  // the game's window (an HWND), for E6's foreground check
         // Waits aMs, then until aFrames more frames are drawn. False if stopping or the frames
         // didn't come.
         bool Wait(int aMs, int aFrames);

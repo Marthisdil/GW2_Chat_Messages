@@ -2,16 +2,18 @@
 #pragma once
 
 // The character lab's rules (docs/todo.md, "Special characters the code page lacks", step 2;
-// docs/in-game-tests.md, session AF): experiments E1 to E5 that find whether the game takes a
-// character its code page lacks by some message, or by a paste that needs no SendInput.
+// docs/in-game-tests.md, sessions AF and AH): experiments E1 to E5 that find whether the game
+// takes a character its code page lacks by some message, or by a paste that needs no SendInput,
+// and E6 (step 4's B): a real Ctrl+V through SendInput, guarded (owner's exception, 2026-12-12,
+// for these local builds only).
 //
 // Only in builds made on the owner's PC, like the frame recorder: the .vcxproj defines
 // CHATMSG_CHAR_LAB only where it defines CHATMSG_PERF_RECORDER (never on GitHub Actions), and CI
 // checks every DLL for kMarker (tools\check_no_recorder.ps1). The unit tests compile it with
 // CHATMSG_UNIT_TESTS. English only: it's a test tool.
 //
-// This part: the tries' names, the texts the lab pastes, the clipboard check (text only) and
-// the log's wording, which never holds the clipboard's own text. No Nexus, ImGui or windows.h
+// This part: the tries' names, the texts the lab pastes, the clipboard check (text only), E6's
+// key-up rule and the log's wording, which never holds the clipboard's own text. No Nexus, ImGui or windows.h
 // dependency. Tested by tests/CharLabTests.cpp. The tries themselves: CharLabRun.*; the window:
 // CharLabUi.*.
 
@@ -40,11 +42,42 @@ namespace CharLab
         PasteKeys,    // E2d: Ctrl down, V down and up, Ctrl up, as messages
         PasteChange,  // E3: paste, then change the clipboard at once
         PasteText,    // E4, E5: paste one of Texts() (the owner copies it first)
+        SendOne,      // E6a: SendInput, one call: Ctrl down, V down, V up, Ctrl up
+        SendFrame,    // E6b: SendInput Ctrl down, V down, V up; Ctrl up after the game's next frame
+        SendHold,     // E6c: the same, Ctrl up after kHoldMs (Chat Shorts holds it 50 ms)
     };
 
-    // E2's ways to paste, in the order of the window's rows.
-    constexpr ETry kWays[] = {ETry::PasteMsg, ETry::PasteCtrlV, ETry::PasteState, ETry::PasteKeys};
+    // The ways to paste, in the order of the window's rows: E2's four, then E6's three.
+    constexpr ETry kWays[] = {ETry::PasteMsg, ETry::PasteCtrlV, ETry::PasteState, ETry::PasteKeys,
+                              ETry::SendOne,  ETry::SendFrame,  ETry::SendHold};
+    constexpr int  kE2Ways = 4; // kWays[0..3] are E2's, the rest E6's
     bool IsWay(ETry aTry);
+    bool UsesSendInput(ETry aTry); // E6a to E6c
+
+    // --- E6: Ctrl+V through SendInput ------------------------------------------------------------
+
+    constexpr int kHoldMs = 50;           // E6c's hold
+    constexpr int kKeysUpWaitMs = 2000;   // how long E6 waits for the player's keys to be let go
+    // dwExtraInfo of every event E6 sends, so a hook can tell them apart ("CHMG").
+    constexpr uintptr_t kInputTag = 0x43484D47u;
+
+    struct KeyEvent
+    {
+        uint16_t Vk = 0;
+        bool     Up = false;
+    };
+    // The events E6 sends: aFirst true for the first call (E6a: all four; E6b and E6c: Ctrl down,
+    // V down, V up), false for E6b and E6c's second (Ctrl up; E6a has none).
+    std::vector<KeyEvent> Events(ETry aTry, bool aFirst);
+    // The key-ups still owed after SendInput inserted only aInserted of aSent (it inserts from the
+    // front): one for every key that went down and didn't come up, the last pressed first.
+    // aDown carries the keys still down from an earlier call (E6b's Ctrl) and is updated, so the
+    // guard can always let go of exactly what we pressed.
+    std::vector<uint16_t> StillDown(const std::vector<KeyEvent>& aSent, size_t aInserted, std::vector<uint16_t>& aDown);
+
+    // The keys and buttons held, for the log: "Shift, V, mouse left"; a key without a name "key
+    // 0x5B". aVks: virtual-key codes.
+    std::string KeyNames(const std::vector<uint16_t>& aVks);
 
     const char* Code(ETry aTry);  // "E1a", "E2c", "E3"; "E4/E5" for PasteText
     const char* Title(ETry aTry); // what the button does, in a few words

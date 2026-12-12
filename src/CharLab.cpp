@@ -22,6 +22,81 @@ namespace CharLab
         return false;
     }
 
+    bool UsesSendInput(ETry aTry) { return aTry == ETry::SendOne || aTry == ETry::SendFrame || aTry == ETry::SendHold; }
+
+    namespace
+    {
+        constexpr uint16_t kVkLCtrl = 0xA2; // VK_LCONTROL (no windows.h here)
+        constexpr uint16_t kVkV     = 'V';
+    }
+
+    std::vector<KeyEvent> Events(ETry aTry, bool aFirst)
+    {
+        if (!UsesSendInput(aTry)) return {};
+        if (aTry == ETry::SendOne)
+            return aFirst ? std::vector<KeyEvent>{{kVkLCtrl, false}, {kVkV, false}, {kVkV, true}, {kVkLCtrl, true}}
+                          : std::vector<KeyEvent>{};
+        return aFirst ? std::vector<KeyEvent>{{kVkLCtrl, false}, {kVkV, false}, {kVkV, true}}
+                      : std::vector<KeyEvent>{{kVkLCtrl, true}};
+    }
+
+    std::vector<uint16_t> StillDown(const std::vector<KeyEvent>& aSent, size_t aInserted, std::vector<uint16_t>& aDown)
+    {
+        const size_t n = aInserted < aSent.size() ? aInserted : aSent.size();
+        for (size_t i = 0; i < n; i++)
+        {
+            const KeyEvent& e = aSent[i];
+            auto it = aDown.begin();
+            while (it != aDown.end() && *it != e.Vk) ++it;
+            if (e.Up)
+            {
+                if (it != aDown.end()) aDown.erase(it);
+            }
+            else if (it == aDown.end()) aDown.push_back(e.Vk);
+        }
+        return std::vector<uint16_t>(aDown.rbegin(), aDown.rend());
+    }
+
+    std::string KeyNames(const std::vector<uint16_t>& aVks)
+    {
+        std::string s;
+        std::vector<std::string> seen; // the left/right and the generic code are one key to the player
+        for (uint16_t vk : aVks)
+        {
+            std::string name;
+            switch (vk)
+            {
+            case 0x01: name = "mouse left"; break;
+            case 0x02: name = "mouse right"; break;
+            case 0x04: name = "mouse middle"; break;
+            case 0x05: name = "mouse 4"; break;
+            case 0x06: name = "mouse 5"; break;
+            case 0x10: case 0xA0: case 0xA1: name = "Shift"; break;
+            case 0x11: case 0xA2: case 0xA3: name = "Ctrl"; break;
+            case 0x12: case 0xA4: case 0xA5: name = "Alt"; break;
+            case 0x5B: case 0x5C: name = "Windows"; break;
+            case 0x20: name = "Space"; break;
+            default:
+                if ((vk >= '0' && vk <= '9') || (vk >= 'A' && vk <= 'Z')) name = std::string(1, static_cast<char>(vk));
+                else if (vk >= 0x70 && vk <= 0x87) name = "F" + std::to_string(vk - 0x70 + 1);
+                else
+                {
+                    char buf[16];
+                    std::snprintf(buf, sizeof(buf), "key 0x%02X", static_cast<unsigned>(vk));
+                    name = buf;
+                }
+            }
+            bool dup = false;
+            for (const std::string& n : seen)
+                if (n == name) dup = true;
+            if (dup) continue;
+            seen.push_back(name);
+            if (!s.empty()) s += ", ";
+            s += name;
+        }
+        return s;
+    }
+
     const char* Code(ETry aTry)
     {
         switch (aTry)
@@ -35,6 +110,9 @@ namespace CharLab
         case ETry::PasteKeys:   return "E2d";
         case ETry::PasteChange: return "E3";
         case ETry::PasteText:   return "E4/E5";
+        case ETry::SendOne:     return "E6a";
+        case ETry::SendFrame:   return "E6b";
+        case ETry::SendHold:    return "E6c";
         }
         return "?";
     }
@@ -52,6 +130,9 @@ namespace CharLab
         case ETry::PasteKeys:   return "(d) Ctrl down, V down and up, Ctrl up, as messages";
         case ETry::PasteChange: return "paste, then change the clipboard";
         case ETry::PasteText:   return "paste a text";
+        case ETry::SendOne:     return "(a) SendInput Ctrl+V in one call";
+        case ETry::SendFrame:   return "(b) SendInput Ctrl+V, Ctrl up after the next frame";
+        case ETry::SendHold:    return "(c) SendInput Ctrl+V, Ctrl held 50 ms";
         }
         return "?";
     }

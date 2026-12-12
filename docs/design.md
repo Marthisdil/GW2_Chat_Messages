@@ -317,7 +317,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
       for testing, not a feature (see "Test checklists").
     - the **character lab** (2026-12-10), in the same local builds only (`CHATMSG_CHAR_LAB`):
       its button is hidden and its window closes. Experiments for `docs/todo.md`, "Special
-      characters the code page lacks" (in-game session AF), not a feature.
+      characters the code page lacks" (in-game sessions AF and AH; E6 presses Ctrl+V with
+      `SendInput`, the owner's exception for the lab, 2026-12-12), not a feature.
     The options page counts the macros that use one (linked, with a cooldown) while it's off.
   - Your own language files were behind it from 2026-11-25 to 2026-11-26; they now have their
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file

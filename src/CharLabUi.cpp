@@ -66,8 +66,8 @@ void CharLabUi::DrawButton(bool aAdvancedOn)
     ImGui::Spacing();
     ImGui::Separator();
     ImGui::TextUnformatted("Character lab (only in builds made on your own PC)");
-    ImGui::TextWrapped("Experiments E1 to E5 for characters this PC's code page lacks (docs/in-game-tests.md, session AF). "
-                       "Each one opens chat and stops before Enter.");
+    ImGui::TextWrapped("Experiments E1 to E6 for characters this PC's code page lacks (docs/in-game-tests.md, sessions AF "
+                       "and AH). Each one opens chat and stops before Enter.");
     if (ImGui::Button("Character lab")) s_Open = true;
 }
 
@@ -90,7 +90,7 @@ void CharLabUi::Draw(bool aAdvancedOn, ShowErrorFn aShowError)
     ImGui::PushTextWrapPos(0.0f);
     if (s_CodePages.empty()) s_CodePages = CharLabRun::CodePageInfo();
     ImGui::TextColored(kWarnColor, "Each button opens chat (your Chat key), clears it, does one thing and stops: it never "
-                                   "presses Enter. Read the chat box, then press Escape. Steps: docs/in-game-tests.md, session AF.");
+                                   "presses Enter. Read the chat box, then press Escape. Steps: docs/in-game-tests.md, sessions AF and AH.");
     ImGui::TextDisabled("%s", s_CodePages.c_str());
     const bool running = CharLabRun::Running();
     if (running) ImGui::TextColored(kWarnColor, "Running (or a macro is being sent)...");
@@ -106,7 +106,23 @@ void CharLabUi::Draw(bool aAdvancedOn, ShowErrorFn aShowError)
     {
         ImGui::TextWrapped("First copy the E2 text from Notepad (star, heart, c with caron, \"test\"): the lab doesn't write "
                            "the clipboard here. Tick \"It worked\" for a way that put the text in the box.");
-        for (int i = 0; i < kWayCount; i++)
+        for (int i = 0; i < CharLab::kE2Ways; i++)
+        {
+            ImGui::PushID(100 + i);
+            TryButton(CharLab::kWays[i], aShowError);
+            ImGui::SameLine();
+            ImGui::Checkbox("It worked", &s_Worked[i]);
+            ImGui::PopID();
+        }
+    }
+
+    if (ImGui::CollapsingHeader("E6. Ctrl+V with SendInput (guarded)", ImGuiTreeNodeFlags_DefaultOpen))
+    {
+        ImGui::TextWrapped("Copy the E2 text from Notepad first, as for E2. Each button opens chat, waits until no key or "
+                           "mouse button is held (up to 2 s), checks that the game is in front and chat is open, then presses "
+                           "Ctrl+V through Windows' input (SendInput) and lets go of Ctrl again, whatever happens. Refused if "
+                           "Ctrl+V is a game or Nexus key. Keep your hands off the keyboard and mouse until the log line shows.");
+        for (int i = CharLab::kE2Ways; i < kWayCount; i++)
         {
             ImGui::PushID(100 + i);
             TryButton(CharLab::kWays[i], aShowError);
@@ -119,7 +135,7 @@ void CharLabUi::Draw(bool aAdvancedOn, ShowErrorFn aShowError)
     FixWay();
     if (s_Way < 0)
     {
-        ImGui::TextDisabled("E3, E4 and E5 show once an E2 way is ticked as working.");
+        ImGui::TextDisabled("E3, E4 and E5 show once an E2 or E6 way is ticked as working.");
     }
     else
     {
