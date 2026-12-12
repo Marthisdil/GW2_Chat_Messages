@@ -242,7 +242,7 @@ let go of the mouse. Chat opens: is `★♥č test` in the chat box? Then type `
 **AH4. E6c.** *(question)* The same with **E6c**.
 
 **AH5. A held key stops it.** Click **E6a**, then at once press and hold a key that does nothing
-in the game (for example **Pause**) for 3 seconds. The log says "a key or button was still held
+in the game (for example **Pause**) for about 5 seconds, until the log line shows. The log says "a key or button was still held
 after 2 s (key 0x13)" (Pause), nothing is pasted, and chat closes again. Let go.
 
 **AH6. When does the game read the clipboard? (E3)** *(question; needs a way from AH2 to AH4)*

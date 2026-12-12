@@ -56,7 +56,8 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - Never use `SendInput`/`keybd_event`. Send only to the game window (`WndProc_SendToGameOnly` or
   `PostMessage` to the game HWND). One exception (owner, 2026-12-12): the character lab's E6
   presses Ctrl+V with `SendInput`, in local builds only (`CHATMSG_CHAR_LAB`), under the guards in
-  `src/CharLabRun.h`. A shipped paste path needs its own decision (`docs/todo.md`, "Special
+  `src/CharLabRun.h`. Its Ctrl up can let go of a Ctrl the player presses during the try, so the
+  player keeps their hands off the keyboard (in-game session AH says so). A shipped paste path needs its own decision (`docs/todo.md`, "Special
   characters the code page lacks", step 4's B). Type text with `WM_CHAR`; don't use the clipboard unless that's proven necessary.
 - Open chat with `GameBinds_Press/Release` (`GB_UiChatFocus`, `GB_UiSquadBroadcastChatFocus`);
   check `GameBinds_IsBound` first. Never guess keys.
