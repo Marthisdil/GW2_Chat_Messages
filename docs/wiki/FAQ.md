@@ -8,6 +8,12 @@ and backups, stays where it is. If you install the addon again, your macros and 
 back as you left them. To remove them too, delete that folder yourself. See
 [Uninstalling](Uninstalling).
 
+## Where do I report a problem or suggest a feature?
+
+On GitHub. In game, click the **?** button at the end of the library's toolbar (just before the
+gear): **Report a problem** opens the bug report form, **Suggest a feature** the idea form. You
+need a (free) GitHub account to send one. See [Reporting a problem](Reporting-a-Problem).
+
 ## Do updates keep my macros?
 
 Yes. An update only replaces the DLL; your macros and settings are in their own folder (see

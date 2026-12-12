@@ -229,7 +229,16 @@ The buttons are in groups:
   **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see
   [Sending macros](Sending-Macros#send-log)).
+- **?** (Help): a menu of links, each opened in your web browser: **Report a problem** (the bug
+  report form, see [Reporting a problem](Reporting-a-Problem)), **Suggest a feature** (the idea
+  form), the **FAQ** and the **Wiki** (this wiki). Hover one to see its address. In full screen,
+  the browser opens behind the game: switch to it with Alt+Tab.
 - **The gear** (last): opens and closes the [Settings window](#settings).
+
+When the window is too narrow, the buttons that don't fit continue on the next line.
+
+<!-- screenshot: help-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the toolbar's Help (?) menu open.*
 
 With nothing in the library yet, the tree says so and points to **New macro**, and to the
 example macros in the settings (**Add the example macros**, Library tab).

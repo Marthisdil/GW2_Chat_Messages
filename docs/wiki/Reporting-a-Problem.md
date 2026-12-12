@@ -4,6 +4,9 @@ Found a bug, or have an idea? Tell me on GitHub, in the addon's
 [issues](https://github.com/Marthisdil/GW2_Chat_Messages/issues/new/choose). You need a (free)
 GitHub account to send one.
 
+In game, the **?** button at the end of the library's toolbar (just before the gear) opens the
+forms too: **Report a problem** for a bug, **Suggest a feature** for an idea.
+
 ## From an error in game
 
 When the addon shows an error, its window has **Copy to clipboard**. Click it, and a small

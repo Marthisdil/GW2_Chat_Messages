@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 67).
+  next one (the last given is 68).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -71,6 +71,7 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 | 6 | `tree-context-menu.png` | Right-click menu on a folder in the library tree (shows **Move up** / **Move down**, the new **Move to...**, Export, Import into this folder, Sort...). The menu has a new item (2026-11-30). | The macro library | Captured (2026-11-30), retake |
 | 50 | `move-to.png` | Right-click a macro inside a folder > **Move to...**: the **Move to...** window (its first line names the macro) with **Top level** and the folders indented as a tree, one folder picked (highlighted), the folder it's in now greyed out (hover it so the tooltip "It's in this folder now." shows), and **Move** / **Cancel** at the bottom. | The macro library | Needed |
 | 52 | `import-export-menu.png` | The toolbar's **Import and export** menu open (**Import...**, **Export all**, **Export some...**, **Exports folder**), the mouse over one so its tooltip shows, with the toolbar's groups visible behind it (since 2026-12-02 the last group is **Send log** and the gear). | Import and export | Needed |
+| 68 | `help-menu.png` | The toolbar's **?** (Help) menu open, just before the gear: **Report a problem**, **Suggest a feature**, **FAQ**, **Wiki**, the mouse over **Report a problem** so its tooltip shows the address. With **Advanced options** off. Crop to the library window's top. | The macro library | Needed |
 | 58 | `channel-tags.png` | With **Show each macro's channels after its name** ticked (gear > Library tab): the library tree with four or five macros showing their channels in grey after the name, e.g. `[Squad broadcast]`, `[Party + Say]`, `[Map]`, `[W: Name]` (blur the name, or use a made-up one), one with a hotkey and one favourite (`*`) so the order shows. Crop to the tree. | The macro library | Needed |
 | 53 | `tree-preview.png` | The mouse resting on a macro in the library tree (one with two channels and a short note, e.g. **Two channels**): its preview tooltip with the note in grey and each line with its channel. Crop to the tree and the tooltip. | The macro library | Needed |
 | 17 | `text-size.png` | The library window at the biggest text size, with the Settings window's **Text size** dropdown (gear > Look and language tab) open in front of it. The dropdown left the toolbar (2026-11-30). | The macro library | Captured (2026-11-30), retake |
