@@ -895,6 +895,11 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
        and the player's own text would be sent).
      - **The lab first** (local builds, never Enter): E6a, E6b, then E3 (when the game reads the
        clipboard), E4 (a line break, a long text) and a whisper (recipient typed, message pasted).
+       **Built 2026-12-12** (`feature/char-lab-e6`, owner's exception for the lab only): E6a, E6b
+       and E6c (Ctrl held 50 ms, as Chat Shorts), with the guards above (no key held for up to
+       2 s, game in front, chat open, Ctrl+V unbound, key-ups in a scope guard, events tagged).
+       E3 to E5 can paste with them. In-game session AH runs it. The whisper isn't in the lab:
+       it waits for the paste path itself.
      - **Rules change:** `CLAUDE.md`'s "Never use `SendInput`" gets one written exception: Ctrl+V
        for a pasted line, under these rules. `docs/security-review.md` and a full audit of the
        input path before the release that ships it. **Model:** Opus.

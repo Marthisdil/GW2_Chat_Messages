@@ -13,7 +13,10 @@
 #include <mutex>
 #include <thread>
 
+#include "GameBinds.h"
 #include "Globals.h"
+#include "Hotkey.h"
+#include "KeyFiles.h"
 #include "Sender.h"
 
 namespace
@@ -206,12 +209,23 @@ namespace
         return l;
     }
 
+    // E6's facts, for the log.
+    struct SendFacts
+    {
+        size_t      First = 0, FirstOf = 0;   // SendInput's first call: inserted, asked
+        size_t      Second = 0, SecondOf = 0; // its second (E6b, E6c)
+        long long   HeldMs = 0;               // from the first call to the last
+        bool        CtrlUpAfter = true;       // Ctrl up as Windows sees it, a frame after
+        std::string Owed;                     // key-ups the guard had to send ("" if none)
+    };
+
     struct WindowFacts
     {
-        LRESULT R1 = 0, R2 = 0;
-        bool    Unicode = false;
-        bool    CtrlTook = false;     // E2c: the thread's key state said Ctrl down after the change
-        bool    CtrlRestored = false; // E2c: and as it was after the guard
+        LRESULT   R1 = 0, R2 = 0;
+        bool      Unicode = false;
+        bool      CtrlTook = false;     // E2c: the thread's key state said Ctrl down after the change
+        bool      CtrlRestored = false; // E2c: and as it was after the guard
+        SendFacts Send;                 // E6
     };
 
     // E2's four ways (also used by E3 to E5). Undoes what it changed before it returns.
@@ -278,6 +292,103 @@ namespace
         }
     }
 
+    // --- E6: Ctrl+V through SendInput (sender thread) -------------------------------------------
+
+    // Every key and mouse button physically down now (GetAsyncKeyState, read only).
+    std::vector<uint16_t> HeldKeys()
+    {
+        std::vector<uint16_t> held;
+        for (int vk = 1; vk < 0xFF; vk++)
+        {
+            if (vk == VK_PACKET) continue;
+            if (GetAsyncKeyState(vk) & 0x8000) held.push_back(static_cast<uint16_t>(vk));
+        }
+        return held;
+    }
+
+    // One SendInput call; how many events it inserted.
+    size_t SendKeys(const std::vector<CharLab::KeyEvent>& aEvents)
+    {
+        if (aEvents.empty()) return 0;
+        std::vector<INPUT> in(aEvents.size());
+        for (size_t i = 0; i < aEvents.size(); i++)
+        {
+            INPUT& x = in[i];
+            x.type           = INPUT_KEYBOARD;
+            x.ki.wVk         = aEvents[i].Vk;
+            x.ki.wScan       = static_cast<WORD>(MapVirtualKeyW(aEvents[i].Vk, MAPVK_VK_TO_VSC));
+            x.ki.dwFlags     = aEvents[i].Up ? KEYEVENTF_KEYUP : 0;
+            x.ki.time        = 0;
+            x.ki.dwExtraInfo = CharLab::kInputTag;
+        }
+        return SendInput(static_cast<UINT>(in.size()), in.data(), static_cast<int>(sizeof(INPUT)));
+    }
+
+    // Lets go of every key E6 pressed and hasn't let go yet, whatever happens.
+    struct KeysUp
+    {
+        std::vector<uint16_t> Down; // pressed by us, still down (CharLab::StillDown keeps it)
+        std::string&          Owed;
+        explicit KeysUp(std::string& aOwed) : Owed(aOwed) {}
+        KeysUp(const KeysUp&) = delete;
+        KeysUp& operator=(const KeysUp&) = delete;
+        ~KeysUp() { Release(); }
+        void Release()
+        {
+            for (auto it = Down.rbegin(); it != Down.rend(); ++it)
+            {
+                const std::vector<CharLab::KeyEvent> up{{*it, true}};
+                const bool ok = SendKeys(up) == 1 || SendKeys(up) == 1; // one retry
+                if (!Owed.empty()) Owed += ", ";
+                Owed += CharLab::KeyNames({*it}) + (ok ? " up sent by the guard" : " up could NOT be sent");
+                if (!ok) LogF(LOGL_WARNING, "Char lab E6: a key-up could not be sent (%s).", CharLab::KeyNames({*it}).c_str());
+            }
+            Down.clear();
+        }
+    };
+
+    // E6a to E6c. "" when the events went in, else why not (nothing left pressed either way).
+    std::string SendCtrlV(ETry aWay, SendFacts& aFacts)
+    {
+        // Nothing held down: wait for a hotkey's keys or a click to be let go, never let go of them.
+        const auto until = std::chrono::steady_clock::now() + std::chrono::milliseconds(CharLab::kKeysUpWaitMs);
+        std::vector<uint16_t> held = HeldKeys();
+        while (!held.empty() && std::chrono::steady_clock::now() < until && !Sender::Lab::Stopping())
+        {
+            Sender::Lab::Wait(20, 0);
+            held = HeldKeys();
+        }
+        if (!held.empty()) return "a key or button was still held after 2 s (" + CharLab::KeyNames(held) + ")";
+        // Only into our chat box.
+        const HWND game = static_cast<HWND>(Sender::Lab::Window());
+        if (!game || GetForegroundWindow() != game) return "the game isn't the window in front";
+        if (!Sender::Lab::ChatOpen()) return "chat closed before the try";
+
+        KeysUp keys(aFacts.Owed);
+        const std::vector<CharLab::KeyEvent> first = CharLab::Events(aWay, true);
+        const auto start = std::chrono::steady_clock::now();
+        aFacts.FirstOf = first.size();
+        aFacts.First   = SendKeys(first);
+        CharLab::StillDown(first, aFacts.First, keys.Down);
+        std::string why;
+        if (aFacts.First != first.size())
+            why = "SendInput inserted " + std::to_string(aFacts.First) + " of " + std::to_string(first.size()) + " events";
+        const std::vector<CharLab::KeyEvent> second = CharLab::Events(aWay, false);
+        if (why.empty() && !second.empty())
+        {
+            if (aWay == ETry::SendFrame) Sender::Lab::Wait(0, 1);
+            else Sender::Lab::Wait(CharLab::kHoldMs, 0);
+            aFacts.SecondOf = second.size();
+            aFacts.Second   = SendKeys(second);
+            CharLab::StillDown(second, aFacts.Second, keys.Down);
+        }
+        aFacts.HeldMs = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
+        keys.Release();
+        Sender::Lab::Wait(0, 1);
+        aFacts.CtrlUpAfter = (GetAsyncKeyState(VK_CONTROL) & 0x8000) == 0;
+        return why;
+    }
+
     // Runs aWhat on the window thread with the facts kept in a shared copy (the call may still
     // run after a timeout).
     template <class F>
@@ -290,6 +401,14 @@ namespace
         });
     }
 
+    // Pastes with aWay: E2's on the window thread, E6's here. "" when done, else why not.
+    std::string DoPaste(ETry aWay, const std::shared_ptr<WindowFacts>& aFacts)
+    {
+        if (CharLab::UsesSendInput(aWay)) return SendCtrlV(aWay, aFacts->Send);
+        if (OnWindow(aFacts, [aWay](HWND h, WindowFacts& f) { PasteOn(h, aWay, f); })) return {};
+        return "couldn't reach the game window";
+    }
+
     std::string WayText(ETry aWay) { return std::string(CharLab::Code(aWay)) + " " + CharLab::Title(aWay); }
 
     std::string StateText(ETry aWay, const WindowFacts& f)
@@ -298,6 +417,16 @@ namespace
             return std::string("; the thread's Ctrl ") + (f.CtrlTook ? "went down" : "did NOT go down") + " and " +
                    (f.CtrlRestored ? "is back as it was" : "may NOT be back as it was");
         if (aWay == ETry::PasteKeys) return "; Ctrl up sent";
+        if (CharLab::UsesSendInput(aWay))
+        {
+            const SendFacts& s = f.Send;
+            std::string t = "; SendInput inserted " + std::to_string(s.First) + " of " + std::to_string(s.FirstOf);
+            if (s.SecondOf) t += ", then " + std::to_string(s.Second) + " of " + std::to_string(s.SecondOf);
+            t += "; Ctrl down for " + std::to_string(s.HeldMs) + " ms";
+            if (!s.Owed.empty()) t += "; " + s.Owed;
+            t += s.CtrlUpAfter ? "; Ctrl is up again" : "; Ctrl still reads as DOWN (check your keyboard)";
+            return t;
+        }
         return {};
     }
 
@@ -378,10 +507,11 @@ namespace
         }
         if (!Open(aTry, what) || !StillOpen(aTry, what)) return;
         auto facts = std::make_shared<WindowFacts>();
-        if (!OnWindow(facts, [aWay](HWND h, WindowFacts& f) { PasteOn(h, aWay, f); }))
+        const std::string why = DoPaste(aWay, facts);
+        if (!why.empty())
         {
             Sender::Lab::CloseChatIfOpen();
-            Report(aTry, what, "Not done: couldn't reach the game window", true);
+            Report(aTry, what + StateText(aWay, *facts), "Not done: " + why, true);
             return;
         }
         Report(aTry, what + StateText(aWay, *facts), kLeftOpen, false);
@@ -448,10 +578,11 @@ namespace
             Report(t, what, "Not done: the clipboard changed after it was read", true);
             return;
         }
-        if (!OnWindow(facts, [aWay](HWND h, WindowFacts& f) { PasteOn(h, aWay, f); }))
+        const std::string why = DoPaste(aWay, facts);
+        if (!why.empty())
         {
             Sender::Lab::CloseChatIfOpen();
-            Report(t, what, "Not done: couldn't reach the game window", true);
+            Report(t, what + StateText(aWay, *facts), "Not done: " + why, true);
             return;
         }
         const auto pasted = std::chrono::steady_clock::now();
@@ -483,7 +614,10 @@ namespace
         case ETry::PasteMsg:
         case ETry::PasteCtrlV:
         case ETry::PasteState:
-        case ETry::PasteKeys:   RunPaste(aTry, aTry, {}, {}); break;
+        case ETry::PasteKeys:
+        case ETry::SendOne:
+        case ETry::SendFrame:
+        case ETry::SendHold:    RunPaste(aTry, aTry, {}, {}); break;
         case ETry::PasteChange: RunChange(aWay); break;
         case ETry::PasteText:   RunPaste(aTry, aWay, aTextCode, aTextUtf8); break;
         }
@@ -499,13 +633,32 @@ bool CharLabRun::Start(CharLab::ETry aTry, CharLab::ETry aWay, const CharLab::Te
 {
     if ((aTry == ETry::PasteChange || aTry == ETry::PasteText) && !CharLab::IsWay(aWay))
     {
-        aError = "Mark an E2 way as working first.";
+        aError = "Mark an E2 or E6 way as working first.";
         return false;
     }
     if (aTry == ETry::PasteText && !aText)
     {
         aError = "No text picked.";
         return false;
+    }
+    if (CharLab::UsesSendInput(aTry) || ((aTry == ETry::PasteChange || aTry == ETry::PasteText) && CharLab::UsesSendInput(aWay)))
+    {
+        // Ctrl+V must do nothing else (docs/todo.md, step 4's B): not a game key, not Nexus' or an addon's.
+        const std::shared_ptr<const GameBinds::Table> table = KeyFiles::Current();
+        Hotkey::Combo ctrlV;
+        ctrlV.Key  = 'V';
+        ctrlV.Ctrl = true;
+        const std::vector<GameBinds::Use> uses = GameBinds::FindGames(*table, ctrlV);
+        if (!uses.empty())
+        {
+            aError = "Ctrl+V is a game key here (" + uses[0].Name + "): free it in the game's Control Options first.";
+            return false;
+        }
+        if (const GameBinds::AddonBind* bind = GameBinds::FindAddon(*table, ctrlV))
+        {
+            aError = "Ctrl+V is a Nexus or addon key here (" + bind->Identifier + "): free it in Nexus first.";
+            return false;
+        }
     }
     std::string code = aText ? aText->Code : std::string();
     std::string utf8 = aText ? aText->Utf8 : std::string();

@@ -633,6 +633,8 @@ void Sender::Lab::CloseChatIfOpen() { ::CloseChatIfOpen(); }
 
 bool Sender::Lab::Stopping() { return s_Stop.load(); }
 
+void* Sender::Lab::Window() { return s_Hwnd.load(); }
+
 bool Sender::Lab::Wait(int aMs, int aFrames)
 {
     const uint64_t start = s_Frames.load();

@@ -54,7 +54,10 @@ to the todo list", add it there (don't start building it). Move agreed items int
 ## Input safety (top priority: never break normal game input)
 
 - Never use `SendInput`/`keybd_event`. Send only to the game window (`WndProc_SendToGameOnly` or
-  `PostMessage` to the game HWND). Type text with `WM_CHAR`; don't use the clipboard unless that's proven necessary.
+  `PostMessage` to the game HWND). One exception (owner, 2026-12-12): the character lab's E6
+  presses Ctrl+V with `SendInput`, in local builds only (`CHATMSG_CHAR_LAB`), under the guards in
+  `src/CharLabRun.h`. A shipped paste path needs its own decision (`docs/todo.md`, "Special
+  characters the code page lacks", step 4's B). Type text with `WM_CHAR`; don't use the clipboard unless that's proven necessary.
 - Open chat with `GameBinds_Press/Release` (`GB_UiChatFocus`, `GB_UiSquadBroadcastChatFocus`);
   check `GameBinds_IsBound` first. Never guess keys.
 - Never release or press the user's physical modifiers. Any modifier we press is released in a
@@ -208,12 +211,14 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   their format. `check_no_recorder.ps1` looks for its `kMarker` too (`docs/design.md`, "Test
   checklists").
 - `src/CharLab.*`: the character lab's rules (`docs/todo.md`, "Special characters the code page
-  lacks", step 2; in-game session AF): the tries E1 to E5, the texts it pastes, the clipboard
-  check (`OnlyText`) and log lines that never hold the clipboard's text. No Nexus or ImGui
-  dependency; tested by `tests/CharLabTests.cpp`. `src/CharLabRun.*`: the tries, each a job on
-  `Sender`'s thread (`Sender::StartLab`, `Sender::Lab::*`): chat opened the normal way, one
-  message or paste on the window thread, **never Enter**; E2c's thread key state and E2d's Ctrl
-  down undone by scope guards; only E3 writes the clipboard (text only, put back). `src/CharLabUi.*`:
+  lacks", steps 2 and 4; in-game sessions AF and AH): the tries E1 to E6, the texts it pastes,
+  the clipboard check (`OnlyText`), E6's key events and key-up rule (`Events`, `StillDown`) and
+  log lines that never hold the clipboard's text. No Nexus or ImGui dependency; tested by
+  `tests/CharLabTests.cpp`. `src/CharLabRun.*`: the tries, each a job on `Sender`'s thread
+  (`Sender::StartLab`, `Sender::Lab::*`): chat opened the normal way, one message or paste,
+  **never Enter**; E2c's thread key state and E2d's Ctrl down undone by scope guards; E6's
+  `SendInput` Ctrl+V only with no key held, the game in front, chat open and Ctrl+V unbound, every
+  key it pressed let go by a scope guard; only E3 writes the clipboard (text only, put back). `src/CharLabUi.*`:
   its window, behind Advanced options. All three only where the `.vcxproj` defines
   `CHATMSG_CHAR_LAB` (with `CHATMSG_PERF_RECORDER`: never on GitHub Actions); English only.
   `check_no_recorder.ps1` looks for its `kMarker`.
