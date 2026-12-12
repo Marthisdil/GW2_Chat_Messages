@@ -942,6 +942,16 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
        2 s, game in front, chat open, Ctrl+V unbound, key-ups in a scope guard, events tagged).
        E3 to E5 can paste with them. In-game session AH runs it. The whisper isn't in the lab:
        it waits for the paste path itself.
+       **AH results** (`643d72d`, 2026-12-12): E6a pasted nothing (Ctrl down 1 to 2 ms); E6b
+       (33 ms) and E6c (50 ms) pasted, and Ctrl was up again every time. So one call isn't
+       enough: the game reads the keys once a frame. The game reads the clipboard during the
+       Ctrl+V itself (E3), a pasted line break becomes a space and nothing is sent (E4a), and a
+       paste stops at 199 characters, as typing does (E4b). For step 5: hold Ctrl for a number
+       of frames (as E6b does) and at least a minimum time, not a fixed 50 ms (that fails below
+       about 40 fps); the player's clipboard could go back right after the paste instead of
+       after the box closes (to decide at step 5). E3's clipboard check (`CharLab::OnlyText`)
+       refuses text copied from Windows 11 Notepad or a Chromium browser (their extra formats);
+       the paste path needs a check that accepts them.
      - **Rules change:** `CLAUDE.md`'s "Never use `SendInput`" gets one written exception: Ctrl+V
        for a pasted line, under these rules. `docs/security-review.md` and a full audit of the
        input path before the release that ships it. **Model:** Opus.
@@ -965,7 +975,8 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
        behaviour, closer to ArenaNet's policy). The owner decides at step 5; the 2026-12-10 "no"
        below was for a paste without `SendInput`.
 5. **Decide after AG and E6:** whether enough characters show to be worth it (AG at the largest
-   size says yes for symbols, 2026-12-12), then A or B, B's Advanced options question, and the
+   size says yes for symbols, 2026-12-12), then A or B (AH, 2026-12-12: B works with Ctrl held
+   past the next frame), B's Advanced options question, and the
    allow-list (the draft is the list in the reference doc, less what AG2 finds blank at the
    smallest size).
 
