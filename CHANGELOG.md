@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Help (?) button** at the end of the library's toolbar, just before the gear. It opens a menu
+  with **Report a problem** (the bug report form), **Suggest a feature** (the idea form), the
+  **FAQ** and the **Wiki**, each opened in your browser. Hover one to see its address.
+
 ## [2026.12.10.1514] - 2026-12-10 (Rel)
 
 ### Added

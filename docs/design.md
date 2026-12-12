@@ -1422,6 +1422,31 @@ channel summary, unit tested in `tests/SendLogTests.cpp`), the window and the en
   finished only when a send starts, is refused or ignored, or ends (a few short strings); the
   window draws at most 50 table rows, only while it's open.
 
+## Help menu
+
+*(Built 2026-12-12 from the todo list (section 1, "Help (?) button in the library's toolbar",
+added by the owner the same day); all in `Ui.cpp`'s `DrawToolbar`.)*
+
+- **Where:** a **?** button at the end of the library window's toolbar, just before the settings
+  gear (the gear stays last). A square button a frame high, like the gear, in the same wrapping
+  row (`UiFont::Row`), so it moves to the next line with the gear when the window is narrow.
+  Its tooltip: "Help: report a problem, suggest a feature, or read the FAQ and the wiki."
+- **The menu** (`##help_menu`, the pop-up style of **Import and export**: `BeginPopup` and
+  `MenuItem`, opened at the main window's ID level) has four links, each opened in the browser by
+  `Storage::OpenWebPage` (`https://` only), with a tooltip saying what opens and showing the
+  address:
+  1. **Report a problem**: the bug report form (`kReportIssueUrl`, the same address as the error
+     window's "Report it on GitHub?");
+  2. **Suggest a feature**: the idea form (`kSuggestIdeaUrl`, `.github/ISSUE_TEMPLATE/idea.yml`);
+  3. **FAQ**: the wiki's FAQ page (`kFaqUrl`);
+  4. **Wiki**: the wiki's Home page (`kWikiUrl`).
+  The addresses are built in; nothing from the library, the settings or the game goes into them.
+- **Advanced options (owner, 2026-12-12):** **not** behind the box. It's help for everyone, sends
+  none of the user's data, and touches no input. The same four links show with the box off (the
+  default) and on.
+- **Saved files:** no change. **Render-thread budget:** one more button per frame (and its
+  tooltip while hovered); the menu's four items are drawn only while it's open.
+
 ## Waiting for chat
 
 *(Agreed with the owner 2026-12-03, from the todo list (1.3, "Wait for the player to finish
