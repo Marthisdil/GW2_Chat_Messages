@@ -19,7 +19,7 @@ the picker offers still needs an in-game check** (see "Still to check in game" b
   the CJK ideographs tried), and it disagrees with the players' list in places: ☀ ☺ ☎ the
   zodiac signs, half the chess pieces, Dingbats, fractions, Roman numerals, most currency signs
   and most box drawing are blank. The players' tests were done at the smallest chat font size,
-  which may be why (AG2 checks it).
+  which draws more of them (AG2, see "The smallest font size" below).
 - **Doesn't work:** Miscellaneous Symbols from U+266B on (`♫ ♬ ♭ ♮ ♯ ⚔ ⚡ ⛔ ...`), Dingbats
   (`✓ ✔ ✗ ✦ ✯ ❤`), Cyrillic, Greek, Hangul, Japanese kana, fullwidth letters, and colour emoji
   (😀 🎉 👍 and the rest of U+1F000 and up). Hebrew, Arabic and Thai were blank in the first
@@ -27,9 +27,11 @@ the picker offers still needs an in-game check** (see "Still to check in game" b
 - **A character the font can't draw** shows as an empty space, a small rectangle or a tall
   rectangle. It's still sent: a player who copies the line out of chat gets the real character
   back. So a wrong pick doesn't fail the send, it just looks broken to everyone.
-- **Font size matters:** the tests were done at the **smallest** chat font size. A character
-  missing there may still show at a larger size (different font files), but the picker can only
-  rely on what works at every size.
+- **Font size matters:** the two sizes use different fonts, and the **smallest** draws more
+  (AG2: ☀ ☎, all box drawing, Hangul ...). Everything that showed at the largest size also
+  showed at the smallest, so the largest size's list is what works at every size, and that's
+  all the picker can rely on. The chat input box draws like the largest size, so a pasted
+  character can look blank while typing and still show once sent.
 - **Other boxes:** most of the working characters also show in the LFG panel, the squad message
   and the guild message of the day.
 
@@ -155,8 +157,8 @@ can send them.
 | CJK ideographs (人 大 中 日 月 山 火 水 木 金 土 王 心 力 口 女) | 16 of 16 | |
 | Face pieces (ʖ ಠ ツ ¯ ° ᐛ ( ノ ) ヽ ┻ ━ ┳ ᕕ ᕗ) | ¯ ° ( ) ━ ┳ | the rest |
 
-**The characters that showed, outside Windows-1252** (the draft of a paste path's allow-list;
-the smallest font size, AG2, may still take some out):
+**The characters that showed, outside Windows-1252** (a paste path's allow-list; AG2 found
+none of them blank at the smallest size):
 
 ```
 Misc Symbols    ☁ ☂ ☃ ☄ ★ ☆ ☇ ☈ ☉ ☊ ☋ ☌ ☍ ☏ ☐ ☑ ☒ ☓ ☖ ☗ ☘ ☙ ☚ ☛ ☜ ☝ ☞ ☟ ☠ ☡ ☢ ☣ ☤ ☥
@@ -185,6 +187,41 @@ Box and blocks  ─ ━ ┄ ┅ ┈ ┉ ┌ ┍ ┎ ┏ ┐ ┑ ┒ ┓ ┬ ┭ 
 CJK             、 。 〃 〄 々 〆 〇 〈 〉 《 》 「 」 『 』 【 】 〒 〓 〔 〕 〖 〗 〘 〙 〚 〛 〜 〝 〞 〟
                 人 大 中 日 月 山 火 水 木 金 土 王 心 力 口 女 (only these 16 tried)
 ```
+
+## The smallest font size (session AG2, 2026-12-12)
+
+The owner pasted the 22 lines with blanks or tall characters again at the **smallest** chat font
+size: P01 to P07, P11, P39, P83, P118 to P127, P138 and P141. **The smallest size draws more,
+not less:** every character that showed at the largest size showed here too, and many that were
+blank there show here. So the two sizes use different fonts, and the players' lists (made at the
+smallest size) aren't wrong, only made at the other size.
+
+| Line | Blank at the largest size (AG4) | At the smallest size (AG2) |
+|---|---|---|
+| P01 (U+2600) | ☀ ☎ | all 16 show |
+| P02 (U+2610) | ☔ ☕ | ☔ ☕ still blank |
+| P03 (U+2620) | none | all 16 show |
+| P04 (U+2630) | ☹ ☺ ☻ ☼ | ☻ ☼ show; ☹ ☺ still blank |
+| P05 (U+2640) | ♄ ♈ ♉ ♊ ♋ ♌ ♍ ♎ ♏ | ♄ ♊ ♌ ♍ ♏ show; ♈ ♉ ♋ ♎ still blank |
+| P06 (U+2650) | ♐ ♓ ♔ ♕ ♗ ♘ ♚ ♛ ♝ ♞ | ♕ ♘ ♛ ♞ show; ♐ ♓ ♔ ♗ ♚ ♝ still blank |
+| P07 (U+2660) | ♫ ♬ ♭ ♮ ♯ | still blank |
+| P11 (U+26A0) | all | still all blank |
+| P39 (U+24F0) | ⓵ to ⓾ | all 16 show |
+| P83 (U+20A0) | all but € | ₣ ₤ ₧ show too; the rest still blank |
+| P118 to P125 (U+2500-257F) | the tall ones (│ └ ┘ ├ ┤ ┴ ┼ ║ ╚ ╝ ...) | all 128 show |
+| P126 (U+2580) | ▀ █ ▉ ▊ ▋ ▌ ▍ ▎ ▏ | all 16 show |
+| P127 (U+2590) | all but ▖ ▗ | all but ▓ show |
+| P138 (Greek) | all | still all blank |
+| P141 (Hangul) | all | all 16 show |
+
+- **The allow-list stays as drafted** (the list above): nothing on it was blank at the smallest
+  size. A character that shows only at the smallest size (☀ ☎, the tall box drawing, Hangul
+  ...) isn't added, because a player at a larger size would see a blank. The other 121 lines
+  weren't pasted at the smallest size; going by these 22, they show there too.
+- **The chat input box draws like the largest size:** at the smallest size, P127 typed into the
+  box showed only ▖ ▗ (the largest size's pattern), while the sent line showed all but ▓. So a
+  pasted character can look blank in the box and still show once sent. The paste path's help
+  text could say so.
 
 ## What doesn't show, and the reports behind it
 
@@ -233,8 +270,8 @@ CJK             、 。 〃 〄 々 〆 〇 〈 〉 《 》 「 」 『 』 【 
 **What it offers:**
 
 - **Only tested characters:** the 114 Windows-1252 characters that show (session AE), and, if a
-  paste path is built, the list from "Pasted, every character" above (session AG; the smallest
-  font size, AG2, may still take some out). Hand-picked, not whole blocks: leave out the
+  paste path is built, the list from "Pasted, every character" above (session AG; AG2 took
+  none out at the smallest size). Hand-picked, not whole blocks: leave out the
   near-duplicates (‐ ‑ ‒ beside – —), the political and religious symbols that can offend
   (☭ ☪ ☦ ... are a call for the owner), and the CJK ideographs (too many, and the addon's font
   would need them: see below).
@@ -298,11 +335,10 @@ Pasted characters follow the paste path, which step 5 put outside Advanced optio
 
 **Typed characters: done (2026-12-10).** See "Tested in game: Windows-1252" above.
 
-**Pasted characters: largest font done (2026-12-12),** see "Pasted, every character" above.
+**Pasted characters: largest font done, smallest font checked (AG2) (2026-12-12),** see
+"Pasted, every character" and "The smallest font size" above.
 Still open in `docs/in-game-tests.md`, session AG:
 
-- **AG2:** the lines with blanks or tall characters at the **smallest** chat font size (the
-  players' tests found ☀ ☺ and box drawing working there).
 - **AG5:** what another player sees: Part 3 of `paste-test.txt` is one line of characters that
   showed and one of characters that didn't, to paste in a party or squad with a friend.
 - **AG6:** Alt codes typed straight into the game's chat (Alt+0169, and the DOS-style Alt+3).

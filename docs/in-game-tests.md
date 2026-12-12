@@ -68,7 +68,7 @@ All of that passed with `2ca43dd` except five checks, which the owner moved to *
 changelog section), G3 (action camera), R7 (a linked macro, needs session K), I6 (offline) and
 J9 (crafted files). One check came back after that: **J12** (the Blish HUD import), a re-test
 because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner decided on
-2026-12-09 that it doesn't hold up the release either (Can wait).
+2026-12-09 that it doesn't hold up the release either (Can wait); it passed with `24b8ded` (2026-12-12).
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -92,9 +92,9 @@ current build.
 |---|---|---|---|---|---|
 | 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
-| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1, AG3 and AG4 answered (2026-12-12, largest font: about 1,130 characters outside the code page show, see Done). AG2 (smallest font, 22 lines), AG5 (new: a friend) and AG6 (new: Alt codes in chat) not run yet. | Can wait |
+| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) and AG6 (Alt codes in chat) not run yet. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
+| 5 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 6 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 7 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 8 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
@@ -114,7 +114,7 @@ current build.
 | 22 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
 | 23 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 24 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
-| 25 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J9 (crafted files) not run yet. J12 re-test (2026-12-09: the Blish HUD import changed for SEC-041 to SEC-044). | Can wait |
+| 25 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files) not run yet. | Can wait |
 | 26 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 27 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 28 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
@@ -195,22 +195,17 @@ hand from `docs/reference/paste-test.txt` (its top says how). Every line starts 
 goes to Say; do it in your home instance. Each character has a label in front (the last hex
 digit of its code point), so a blank still shows which one it was.
 
-AG1, AG3 and AG4 were answered on 2026-12-12 at the largest chat font size (in
-[Done](#done-passed-checks)); the results are in `docs/reference/gw2-chat-characters.md`,
-"Pasted, every character".
-
-**AG2. Some lines at the smallest chat font size.** *(question)* Set the chat font size to the
-smallest (Options > General). Paste only these lines: P01 to P07, P11, P39, P83, P118 to P127,
-P138 and P141 (the ones with blanks or tall characters at the largest size). Players' tests found
-☀, ☺, box drawing and currency signs working at the smallest size. Which of their blanks show
-now?
+AG1, AG3 and AG4 were answered on 2026-12-12 at the largest chat font size, and AG2 at the
+smallest (in [Done](#done-passed-checks)); the results are in
+`docs/reference/gw2-chat-characters.md`, "Pasted, every character" and "The smallest font
+size".
 
 **AG5. What another player sees.** *(question; new, 2026-12-12)* With a friend in a party (or a
 squad: change `/p` to `/d`), paste Part 3's two lines (F1 showed for you, F2 didn't). Ask the
 friend for a screenshot of their chat and their chat font size, and take your own. Does the
 friend see the same characters as you?
 
-**AG6. Alt codes straight into the game's chat.** *(question; new, 2026-12-12)* Press Enter to
+**AG6. Alt codes straight into the game's chat.** *(question; new, 2026-12-12; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Press Enter to
 open chat, then with Num Lock on, hold **Alt**, type the number on the number pad and let go:
 `0169` (`©` expected), `0149` (`•`), then `3` (♥ in old DOS codes), `1` (☺) and `14` (♫).
 Escape to close chat without sending. What appeared for each (the character, `?`, another
@@ -227,25 +222,8 @@ typing. Results in [Done](#done-passed-checks); what they mean for step 5 is in 
 
 ### A. Loading and the library
 
-A1 to A6 passed (A2 to A6 with the `95b3a16` build): their text is in
+A1 to A6 passed (A2 to A6 with the `95b3a16` build), and A7 with `24b8ded`: their text is in
 [Done](#done-passed-checks). A2 and A3 made the `Test` folder and macros the other sessions use.
-
-**A7. A broken `settings.json`.** Needs this build or newer. Close the game and keep a copy of
-`settings.json`. Start the game once, change a setting (the text size) and close it again:
-`settings.json.bak` is now in the folder.
-- Open `settings.json` in Notepad, delete the first `{` and save. Start the game: the error window
-  says your settings were restored from the backup (What you did: "Started the game (the addon
-  loaded settings.json)") and names the `settings.json.unreadable-<date>` file kept in the folder;
-  your settings (language, text size, Advanced options) are as they were; the Nexus log says the
-  same. Your macros are untouched. A new `settings.json` is in the folder at once (close the game
-  without changing anything and start it again: no error, your settings as they were).
-- Close the game, break `settings.json` again and also delete the first `{` in
-  `settings.json.bak`. Start the game: the error window says neither file could be read and the
-  addon started with the default settings; your macros are all there, and no welcome or
-  examples appear.
-- Delete `settings.json` (don't break it). Start the game: no error, the default settings (a
-  deleted file is a reset, so the backup isn't used).
-- Put your copy of `settings.json` back and delete the `.unreadable-` files.
 
 ### B. Sending: does the game take our keys? (most important)
 
@@ -309,7 +287,7 @@ Run W1 to W4 with **Advanced options** off (the default on a new install), then 
 
 V1 to V9 passed (V9 with `757aa8a`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
 
-**V10. Special characters from Alt codes and pasting.** *(new, 2026-12-10)* Checks what the
+**V10. Special characters from Alt codes and pasting.** *(new, 2026-12-10; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Checks what the
 wiki's chart says (Editing macros, "Special characters"). Advanced options off, then on (the same
 result). In `Test`, make a macro `Chars`, Say:
 - click into its message box, hold **Alt**, type `0149` on the number pad (Num Lock on), let go:
@@ -519,27 +497,6 @@ PowerShell in the addon folder:
   **Send now** is refused without opening chat. Delete the macro.
 
 Delete `broken.json`, `braces.txt`, `spaces.txt`, `long.json` and `far.json` afterwards.
-
-**J12. From Blish HUD.** *(re-test, 2026-12-09: the import was rewritten for SEC-041, SEC-043 and SEC-044 (each line is read once, at most 16 MB of line text in all, repeated titles numbered a faster way); a real Chat Shorts file should import exactly as before)* You need Blish HUD's Chat Shorts module with a few macros (or a copy of
-its `macros.db`). Close Blish HUD. With **Advanced options** off, open **Import...**: step 1
-shows **Macros** and **From Blish HUD** (no **A whole library**). Choose **From Blish HUD** (no
-**Paste from clipboard**), click **Load from Blish HUD**:
-- step 2 asks for the new folder's name, filled in as `Imported`;
-- the preview has one new folder, `Imported`, with every Chat Shorts macro in it, A to Z (make the
-  window as short as it goes: the list stays at least eight rows tall and the window scrolls);
-  untick one macro and import: it's left out; select
-  one after importing and compare it with Chat Shorts: the same lines, channels (Guild 1-6,
-  Squad, Map...), whisper names, squad broadcast, and where it's active;
-- no hotkeys come along (turn **Advanced options** on and tick **Keep hotkeys**: a macro that had
-  one in Chat Shorts shows it, e.g. `Name  [Ctrl+F1]`);
-- with Blish HUD running (or a non-empty `macros-log.db` next to the file), a warning says the
-  newest changes may be missing.
-Click **Import selected**, then send one imported macro: it arrives as it did from Chat Shorts.
-**Undo import**. Rename `Documents\Guild Wars 2\addons\blishhud\chat_shorts` for a moment and
-click **Load from Blish HUD**: the error window names the path it looked in. Put a copy of
-`macros.db` in `imports\`: it's listed (a `macros-log.db` isn't) and loads when clicked. Rename
-the folder back. Keys and Tab still work in the game afterwards. Two macros with the same
-title in Chat Shorts come in as `Title` and `Title (2)`.
 
 ### U. Duplicate, notes, and the map list after a game update
 
@@ -905,15 +862,14 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AG2 (screenshots; which blanks show at the smallest size?):  AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-A7
+AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I6
-J9  J12
+J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 K1  K2  K3  K4  K5  K6  K7
 S1  S2  S3  S4
@@ -939,6 +895,7 @@ Progress table.
 | AE5 | Passed | `625d6dc` | The test folder and its import file deleted. |
 | AG1 | Answered | - | Pasted by hand, no build (2026-12-12, largest font). The pasted `/s` worked: every line went to Say. After about a dozen lines the game suppressed messages ("excessive messaging"), so the owner made a squad and pasted the rest there. |
 | AG3 | Answered | - | Part 2 pasted in full (P66 to P143), nothing skipped. |
+| AG2 | Answered | - | The 22 lines at the smallest chat font size (5 screenshots, 2026-12-12): everything that showed at the largest size showed here too, and many of its blanks show (☀ ☎, all box drawing, all but ▓ of the blocks, ⓵ to ⓾, ₣ ₤ ₧, Hangul). The allow-list stays as drafted. The chat input box draws like the largest size: a character can look blank there and show once sent. |
 | AG4 | Answered | - | 29 screenshots, all at the largest chat font size: 1,162 of 2,245 characters showed, about 1,130 of them outside Windows-1252. Results in `docs/reference/gw2-chat-characters.md`, "Pasted, every character". |
 | AF1 | Passed | `625d6dc` | The lab is in a local build, behind Advanced options, with the code page line. |
 | AF2 | Answered | `625d6dc` | E1a (`WM_UNICHAR` ★): nothing in the box, though the call returned 1 (also to `UNICODE_NOCHAR`); E1b (`WM_IME_CHAR` ★): nothing; E1c (`PostMessageW` `WM_CHAR` ★): `?`. The game's window isn't a Unicode window. No message types ★. |
@@ -961,6 +918,7 @@ Progress table.
 | A4 | Passed | `95b3a16` | The line editor: raw text, the counter (yellow and red are easy to see), 50 lines at most. |
 | A5 | Passed | `95b3a16` | Saving: the tree, lines, expanded folders and selection after a restart; `macros.json.bak`. |
 | A6 | Passed | `95b3a16` | A broken `macros.json`: restored from the backup, the error shown, the unreadable file kept. |
+| A7 | Passed | `24b8ded` | A broken `settings.json`: restored from `settings.json.bak` with the error shown; both broken: defaults, macros untouched; a deleted file is a reset. |
 | B1 | Passed | `95b3a16` | Send now types `test 1` in Say and chat closes. |
 | B2 | Passed | `c474e28` | Two lines in order and channels, an emote, a 196-character line; accents, – , “ ” and € typed as code page bytes (re-tested after SEC-045). |
 | B3 | Passed | `95b3a16` | Right-click > Send now. |
@@ -1103,6 +1061,7 @@ Progress table.
 | J10 | Passed | `2ca43dd` | Preview marks. |
 | J11 | Passed | `2ca43dd` | Export a selection. |
 | J13 | Passed | `2ca43dd` | Where it came from. |
+| J12 | Passed | `24b8ded` | From Blish HUD, re-tested after the import was rewritten for SEC-041, SEC-043 and SEC-044: imports as before. |
 | N1 | Passed | `2ca43dd` | Looks and buttons. |
 | N2 | Passed | `2ca43dd` | Queue and the game. |
 | N3 | Passed | `2ca43dd` | Text size. |
