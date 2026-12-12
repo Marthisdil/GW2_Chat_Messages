@@ -13,13 +13,17 @@ the picker offers still needs an in-game check** (see "Still to check in game" b
   (`① ⑳ Ⓐ ⓩ`), box drawing, geometric shapes (`■ □ ▲ ▼ ◆ ● ○`), the first part of
   Miscellaneous Symbols up to ♪ (`☀ ☁ ★ ☆ ☠ ☮ ☯ ☺ ♀ ♂ ♔-♟ ♠ ♣ ♥ ♦ ♪`), a few currency signs
   (`€ ₣ ₤ ₹ ₽ ...`), and CJK ideographs U+4E00 to U+9FA5.
-- **Our own paste test disagrees in places** (2026-12-12, see "Pasted by hand" below): ☀ ☺
-  and Dingbats blank, box drawing small and not joined. The players' tests were done at the
-  smallest chat font size, which may be why.
-- **Doesn't work:** Miscellaneous Symbols from U+266B on (`♫ ♬ ♭ ♮ ♯ ⚔ ⚡ ⛔ ...`), Cyrillic,
-  Japanese kana, and colour emoji (😀 🎉 👍 and the rest of U+1F000 and up).
-- **Unknown, test before offering:** Dingbats (`✓ ✔ ✗ ✦ ✯ ❤`), Hangul (`웃 유`), Greek,
-  Hebrew, Arabic, Thai, and the "lenny face" pieces (`͡° ͜ʖ`, `ಠ_ಠ`).
+- **Our own test of every character (session AG, 2026-12-12, largest font, see "Pasted, every
+  character" below) is the list to trust:** about 1,130 characters outside the code page show
+  when pasted (shapes, arrows, maths, circled numbers and letters, ★ ♥ ♪ ☠, CJK brackets and
+  the CJK ideographs tried), and it disagrees with the players' list in places: ☀ ☺ ☎ the
+  zodiac signs, half the chess pieces, Dingbats, fractions, Roman numerals, most currency signs
+  and most box drawing are blank. The players' tests were done at the smallest chat font size,
+  which may be why (AG2 checks it).
+- **Doesn't work:** Miscellaneous Symbols from U+266B on (`♫ ♬ ♭ ♮ ♯ ⚔ ⚡ ⛔ ...`), Dingbats
+  (`✓ ✔ ✗ ✦ ✯ ❤`), Cyrillic, Greek, Hangul, Japanese kana, fullwidth letters, and colour emoji
+  (😀 🎉 👍 and the rest of U+1F000 and up). Hebrew, Arabic and Thai were blank in the first
+  test by hand.
 - **A character the font can't draw** shows as an empty space, a small rectangle or a tall
   rectangle. It's still sent: a player who copies the line out of chat gets the real character
   back. So a wrong pick doesn't fail the send, it just looks broken to everyone.
@@ -100,8 +104,87 @@ noted). None of these characters is on the code page, so the addon can't type th
 | Dingbats | | ✓ ✔ ✗ ✦ ✯ ❤ |
 | Hangul, Greek, Hebrew, Thai, Arabic | | 웃 유, α β γ Ω, א, ก, ا (five showed a small mark, the rest nothing) |
 
-Fuller results come from in-game session AG, which pastes `paste-test.txt` (every character of
-the promising blocks, labelled by code point) at the largest and the smallest chat font size.
+The fuller test below (session AG) agrees with every one of these.
+
+## Pasted, every character (session AG, 2026-12-12)
+
+The owner pasted all 143 lines of [paste-test.txt](paste-test.txt) by hand (Notepad, Ctrl+C,
+then Ctrl+V in the game's chat), at the **largest** chat font size, on a Western PC
+(Windows-1252). Each character has a label in front of it, so a blank still shows which one it
+was. Of 2,245 characters tried, 1,162 showed and 1,083 were blank (nothing drawn, only the
+label). About 1,130 of those that showed aren't on the Windows-1252 code page, so only a paste
+can send them.
+
+- **A pasted chat command works:** every line starts with `/s` and went to Say, the `/s` taken
+  as the command and not shown. After about a dozen lines the game said "Your message was
+  suppressed due to excessive messaging"; the owner then made a squad and the rest went there
+  (with "No one hears you." when they were alone in it). Pasting many lines quickly hits the
+  game's spam limit, as typing would.
+- **The font is patchy inside a block:** ☠ shows but ☀ doesn't; ♖ ♙ ♜ ♟ show, the other chess
+  pieces don't. Only characters tested one by one can be allowed.
+- **Tall box and block characters are missing:** in Box Drawing and Block Elements, characters
+  that reach the top of the line (│ └ ┘ ├ ┤ ┴ ┼ ║ ╚ ╝ ▀ █ ░ ▒ ▓, the left and right blocks)
+  are blank, while those that stay in the middle or lower part show (─ ┌ ┐ ┬ ═ ╔ ╗ ▁ to ▇ ▖ ▗);
+  ┳ shows and ┻ doesn't. It looks as if the game drops glyphs taller than a chat line (a guess
+  from the pattern). Lines drawn with box characters therefore can't be joined.
+- **A look-alike can stand in:** the ohm sign Ω (U+2126) shows, Greek Ω (U+03A9) doesn't; the
+  Kelvin sign K (U+212A) shows. The "nearest character" idea (`docs/todo.md`) could use this.
+- **Thin pieces:** the bracket pieces in U+239B to U+23B3 (⎛ ⎜ ⎝ ...) are thin or blank; only
+  the ones listed below as showing were clearly seen.
+
+| Group (range) | Showed | Blank |
+|---|---|---|
+| Miscellaneous Symbols (U+2600-26FF) | 80 of 256 | ☀ ☎ ☔ ☕ ☹ ☺ ☻ ☼ ♄, the zodiac ♈-♐ ♓, ♔ ♕ ♗ ♘ ♚ ♛ ♝ ♞, everything from ♫ (U+266B) on |
+| Geometric Shapes (U+25A0-25FF) | 95 of 96 | ◯ |
+| Arrows (U+2190-21FF) | 109 of 112 | ↨ ↩ ↪ |
+| Enclosed Alphanumerics (U+2460-24FF) | 150 of 160 | ⓵ to ⓾ (double-circled) |
+| Latin Extended-A (U+0100-017F) | 10 of 128 | all but ı Ł ł and the seven already on Windows-1252 (Œ œ Š š Ÿ Ž ž) |
+| Dingbats (U+2700-27BF) | 0 of 192 | all |
+| Misc Symbols and Arrows (U+2B00-2B5F) | 0 of 96 | all (⬅ ⬆ ⭐ ...) |
+| General Punctuation (U+2010-205E) | 65 of 71 | ‖ ‾ ⁀ ⁂ ⁐ ⁑ |
+| Letterlike Symbols (U+2100-214F) | 69 of 80 | ℌ ℏ ℔ ℟ ℣ ℨ Å (U+212B) ⅆ ⅈ ⅉ ⅊ |
+| Number Forms (U+2150-218B) | 0 of 60 | all (⅓ ⅛ Ⅰ Ⅻ ...) |
+| Superscripts and Subscripts (U+2070-209C) | 32 of 42 | ⁰ ⁱ ⁵ ⁶ ⁷ ⁸ ⁹ ⁺ ⁽ ⁾ (shown: ⁴ ⁻ ⁼ ⁿ and every subscript) |
+| Currency Symbols (U+20A0-20C0) | 1 of 33 | all but € (₣ ₤ ₹ ₽ too, which the players listed) |
+| Mathematical Operators (U+2200-22FF) | 243 of 256 | ∄ ∛ ∜ ∬ ∭ ∮ ∯ ∰ ∱ ∲ ∳ ⋚ ⋛ |
+| Miscellaneous Technical (U+2300-23FF) | 199 of 256 | ⌃ ⌇ ⌚ ⌛ ⌠ ⌡ ⌬ ⌽ ⍉ ⍋ ⍑ ⍒ ⍡ ⍢ ⍥ ⍭ ⍻ ⍼ ⎅ ⎈ ⎙, most bracket pieces, ⏐ ⏚ ⏜-⏡ ⏰-⏳ ⏻-⏿ |
+| Box Drawing and Block Elements (U+2500-259F) | 56 of 160 | the tall ones (see above) |
+| CJK Symbols and Punctuation (U+3000-303F) | 31 of 57 | U+3020 to U+303F (〠 〡 ... 〰 〽) |
+| Halfwidth and Fullwidth Forms (U+FF01-FF5F) | 0 of 95 | all |
+| Greek, Cyrillic, Hangul, kana, emoji (one line each) | 0 | all |
+| CJK ideographs (人 大 中 日 月 山 火 水 木 金 土 王 心 力 口 女) | 16 of 16 | |
+| Face pieces (ʖ ಠ ツ ¯ ° ᐛ ( ノ ) ヽ ┻ ━ ┳ ᕕ ᕗ) | ¯ ° ( ) ━ ┳ | the rest |
+
+**The characters that showed, outside Windows-1252** (the draft of a paste path's allow-list;
+the smallest font size, AG2, may still take some out):
+
+```
+Misc Symbols    ☁ ☂ ☃ ☄ ★ ☆ ☇ ☈ ☉ ☊ ☋ ☌ ☍ ☏ ☐ ☑ ☒ ☓ ☖ ☗ ☘ ☙ ☚ ☛ ☜ ☝ ☞ ☟ ☠ ☡ ☢ ☣ ☤ ☥
+                ☦ ☧ ☨ ☩ ☪ ☫ ☬ ☭ ☮ ☯ ☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷ ☸ ☽ ☾ ☿ ♀ ♁ ♂ ♃ ♅ ♆ ♇ ♑ ♒ ♖ ♙ ♜
+                ♟ ♠ ♡ ♢ ♣ ♤ ♥ ♦ ♧ ♨ ♩ ♪
+Shapes          ■ □ ▢ ▣ ▤ ▥ ▦ ▧ ▨ ▩ ▪ ▫ ▬ ▭ ▮ ▯ ▰ ▱ ▲ △ ▴ ▵ ▶ ▷ ▸ ▹ ► ▻ ▼ ▽ ▾ ▿ ◀ ◁
+                ◂ ◃ ◄ ◅ ◆ ◇ ◈ ◉ ◊ ○ ◌ ◍ ◎ ● ◐ ◑ ◒ ◓ ◔ ◕ ◖ ◗ ◘ ◙ ◚ ◛ ◜ ◝ ◞ ◟ ◠ ◡ ◢ ◣
+                ◤ ◥ ◦ ◧ ◨ ◩ ◪ ◫ ◬ ◭ ◮ ◰ ◱ ◲ ◳ ◴ ◵ ◶ ◷ ◸ ◹ ◺ ◻ ◼ ◽ ◾ ◿
+Arrows          U+2190 to U+21FF except ↨ ↩ ↪
+Enclosed        U+2460 to U+24FF except ⓵ to ⓾
+Latin           ı Ł ł
+Punctuation     ‐ ‑ ‒ ― ‗ ‛ ‟ ‣ ․ ‥ ‧ ‱ ′ ″ ‴ ‵ ‶ ‷ ‸ ※ ‼ ‽ ‿ ⁁ ⁃ ⁄ ⁅ ⁆ ⁇ ⁈ ⁉ ⁊ ⁋ ⁌
+                ⁍ ⁎ ⁏ ⁒ ⁓ ⁔ ⁕ ⁖ ⁗ ⁘ ⁙ ⁚ ⁛ ⁜ ⁝ ⁞
+Letterlike      U+2100 to U+214F except ℌ ℏ ℔ ℟ ℣ ℨ Å ⅆ ⅈ ⅉ ⅊
+Super/subscript ⁴ ⁻ ⁼ ⁿ ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ₊ ₋ ₌ ₍ ₎ ₐ ₑ ₒ ₓ ₔ ₕ ₖ ₗ ₘ ₙ ₚ ₛ ₜ
+Maths           U+2200 to U+22FF except ∄ ∛ ∜ ∬ ∭ ∮ ∯ ∰ ∱ ∲ ∳ ⋚ ⋛
+Technical       ⌀ ⌁ ⌂ ⌄ ⌅ ⌆ ⌈ ⌉ ⌊ ⌋ ⌌ ⌍ ⌎ ⌏ ⌐ ⌑ ⌒ ⌓ ⌔ ⌕ ⌖ ⌗ ⌘ ⌙ ⌜ ⌝ ⌞ ⌟ ⌢ ⌣ ⌤ ⌥ ⌦ ⌧
+                ⌨ 〈 〉 ⌫ ⌭ ⌮ ⌯ ⌰ ⌱ ⌲ ⌳ ⌴ ⌵ ⌶ ⌷ ⌸ ⌹ ⌺ ⌻ ⌼ ⌾ ⌿ ⍀ ⍁ ⍂ ⍃ ⍄ ⍅ ⍆ ⍇ ⍈ ⍊ ⍌
+                ⍍ ⍎ ⍏ ⍐ ⍓ ⍔ ⍕ ⍖ ⍗ ⍘ ⍙ ⍚ ⍛ ⍜ ⍝ ⍞ ⍟ ⍠ ⍣ ⍤ ⍦ ⍧ ⍨ ⍩ ⍪ ⍫ ⍬ ⍮ ⍯ ⍰ ⍱ ⍲
+                ⍳ ⍴ ⍵ ⍶ ⍷ ⍸ ⍹ ⍺ ⍽ ⍾ ⍿ ⎀ ⎁ ⎂ ⎃ ⎄ ⎆ ⎇ ⎉ ⎊ ⎋ ⎌ ⎍ ⎎ ⎏ ⎐ ⎑ ⎒ ⎓ ⎔ ⎕ ⎖
+                ⎗ ⎘ ⎚ ⎛ ⎞ ⎡ ⎤ ⎧ ⎫ ⎯ ⎰ ⎱ ⎲ ⎵ ⎶ ⎺ ⎻ ⎼ ⎽ ⎾ ⎿ ⏀ ⏁ ⏂ ⏃ ⏄ ⏅ ⏆ ⏇ ⏈ ⏉
+                ⏊ ⏋ ⏌ ⏍ ⏎ ⏏ ⏑ ⏒ ⏓ ⏔ ⏕ ⏖ ⏗ ⏘ ⏙ ⏛ ⏢ ⏣ ⏤ ⏥ ⏦ ⏧ ⏨ ⏩ ⏪ ⏫ ⏬ ⏭ ⏮ ⏯
+                ⏴ ⏵ ⏶ ⏷ ⏸ ⏹ ⏺
+Box and blocks  ─ ━ ┄ ┅ ┈ ┉ ┌ ┍ ┎ ┏ ┐ ┑ ┒ ┓ ┬ ┭ ┮ ┯ ┰ ┱ ┲ ┳ ╌ ╍ ═ ╒ ╓ ╔ ╕ ╖ ╗ ╤
+                ╥ ╦ ╭ ╮ ╱ ╲ ╳ ╴ ╶ ╷ ╸ ╺ ╻ ╼ ╾ ▁ ▂ ▃ ▄ ▅ ▆ ▇ ▖ ▗
+CJK             、 。 〃 〄 々 〆 〇 〈 〉 《 》 「 」 『 』 【 】 〒 〓 〔 〕 〖 〗 〘 〙 〚 〛 〜 〝 〞 〟
+                人 大 中 日 月 山 火 水 木 金 土 王 心 力 口 女 (only these 16 tried)
+```
 
 ## What doesn't show, and the reports behind it
 
@@ -122,39 +205,109 @@ the promising blocks, labelled by code point) at the largest and the smallest ch
   into it. A game update can change the font, so the picker's list may need re-checking after
   big patches.
 
+## How a player can type them
+
+- **Alt codes give only the PC's code page.** Hold **Alt**, type `0` and the character's number
+  on the **number pad** (Num Lock on), let go of Alt: Windows gives the character with that
+  number in the PC's code page (Windows-1252 on a Western PC: Alt+0149 is `•`, Alt+0169 is `©`).
+  That works in any program, so also in the addon's editor (in-game check V10) and most likely in
+  the game's own chat (AG6 checks it). The wiki's chart (Editing macros, "Special characters")
+  lists the useful ones with their codes.
+- **A code without the leading 0** (Alt+3, Alt+14) uses the old DOS code page (437 on a Western
+  PC: ♥ ♫ ☺ ► ...). The game's window isn't a Unicode window, so Windows turns that into the
+  Windows-1252 byte it hands the game: most likely a `?`, nothing, or a look-alike, not ♥. AG6
+  checks it; until then the picker and the wiki show no such codes.
+- **Characters outside the code page have no Alt code that works in the game.** Windows' Unicode
+  Alt input (Alt + `+` + hex, with the `EnableHexNumpad` registry setting) only reaches Unicode
+  windows, and `KEYEVENTF_UNICODE` typing ends as a `?` (session AF). A player can only copy
+  such a character and paste it with Ctrl+V; the addon could do the same only with a paste path
+  (`docs/todo.md`, "Special characters the code page lacks", step 4).
+- **Every code page is different:** Alt+0163 is `£` on a Western PC but `Ł` on a Central European
+  one, and a Chinese or Japanese PC's code page uses two bytes for most characters above 127
+  (no Alt+0 code for them). So the picker works out each character's Alt code on the player's own PC
+  (`CodePage::ToBytes`: one byte from 128 up gives "Alt+0" and its number; anything else, no
+  code), never from a table.
+
 ## What this means for the picker
 
-- **Offer only the tested groups** above (Latin-1 extras, punctuation, letterlike, arrows,
-  maths, technical, enclosed numbers and letters, box drawing, geometric shapes, Misc Symbols up
-  to ♪, currency), and only after each group passes in game. Leave out Cyrillic, kana, emoji and
-  U+266B-26FF; leave the "unknown" groups out until a check says yes.
+**What it offers:**
+
+- **Only tested characters:** the 114 Windows-1252 characters that show (session AE), and, if a
+  paste path is built, the list from "Pasted, every character" above (session AG; the smallest
+  font size, AG2, may still take some out). Hand-picked, not whole blocks: leave out the
+  near-duplicates (‐ ‑ ‒ beside – —), the political and religious symbols that can offend
+  (☭ ☪ ☦ ... are a call for the owner), and the CJK ideographs (too many, and the addon's font
+  would need them: see below).
 - **Never offer** control codes (U+0000-001F, U+007F-009F), the invisible spaces, joiners and
-  direction marks (U+2000-200F, U+2028-202F, U+2060-206F), or variation selectors (U+FE00-FE0F).
-  `ChatLine` should probably refuse them in typed text too; that's a separate decision.
-- **Length:** every character in the tested groups is one UTF-16 unit, so `ChatLine`'s
-  199-unit count already handles it. Emoji and other characters above U+FFFF would count two.
-- **The addon's own font:** the picker draws in Nexus' ImGui font. That font must have these
-  glyph ranges, or the picker shows "?" even where the game shows the character. Check which
-  ranges Nexus loads (the fonts are Nexus', not ours), and whether the addon can add a font with
-  the extra ranges without changing `imconfig.h` or keeping an `ImFont*` (both forbidden in
-  `CLAUDE.md`). The game's own font can't be used (it's packed inside `Gw2.dat`); the plan, a
-  built-in open-licence font loaded with just the picker's glyph ranges, is in the todo item.
-- **Be careful with what gets offered:** some characters in these blocks are offensive (the
-  forum list above includes a swastika); the picker's list is hand-picked, not a whole block
-  dump.
-- **Advanced option?** No (already decided in `docs/todo.md`): it only inserts text.
+  direction marks (U+2000-200F, U+2028-202F, U+2060-206F), variation selectors (U+FE00-FE0F), or
+  the seven Windows-1252 characters that show blank (`ˆ ˜ ¤ · ¸ ƒ ÿ`).
+- **Each cell says whether this PC can send it** (owner, 2026-12-10): a character on the PC's
+  code page is clickable ("typed"); one on the paste list is clickable and marked "pasted" only
+  once a paste path exists; anything else is dimmed and can't be clicked.
+- **Length:** every offered character is one UTF-16 unit, one of the 199.
+
+**Layout (owner, 2026-12-12: tabbed and grouped):**
+
+- A small window opened from an icon beside the line's message box. A **Recent** row at the
+  top (the last 16 picked, saved in `settings.json`), then **tabs**, one per family, so no tab
+  needs paging; a tab longer than the window scrolls.
+- **The tabs, in this order**, each split into small headed groups, in Unicode order within a
+  group:
+
+  | Tab | Groups (examples) |
+  |---|---|
+  | Punctuation | dashes and dots `– — • … ‣`; quotes `“ ” ‘ ’ „ « » ‹ ›`; marks `† ‡ § ¶ ¿ ¡ ‼ ‽ ※` |
+  | Money and signs | money `€ £ ¥ ¢`; signs `© ® ™ ° № ℃ ℉ ℗ ℮` |
+  | Maths | basic `± × ÷ ½ ¼ ¾ ‰ µ`; relations `≈ ≠ ≤ ≥ ≡ ∝`; sets and logic `∈ ∉ ⊂ ⊃ ∩ ∪ ∧ ∨ ∀ ∃`; operators `∑ ∏ √ ∞ ∫ ∂ ∆ ∇ ⊕ ⊗` |
+  | Arrows | simple `← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙`; double `⇐ ⇑ ⇒ ⇓ ⇔`; round `↺ ↻ ↶ ↷`; others |
+  | Shapes | squares `■ □ ▪ ▫ ▣`; triangles `▲ △ ▶ ▷ ▼ ▽ ◀ ◁`; diamonds and circles `◆ ◇ ◈ ● ○ ◎ ◐ ◑`; technical `⌂ ⌘ ⏎ ⏏ ⏩ ⏪ ⏸ ⏹` |
+  | Symbols | cards `♠ ♥ ♦ ♣ ♤ ♡ ♢ ♧`; stars `★ ☆`; music `♩ ♪`; weather and sky `☁ ☂ ☃ ☄ ☽ ☾`; signs `☠ ☢ ☣ ☮ ☯ ♀ ♂`; chess `♖ ♙ ♜ ♟`; hands `☚ ☛ ☜ ☝ ☞ ☟`; boxes `☐ ☑ ☒` |
+  | Numbers | circled `① - ⑳ ⓪ ⓫ - ⓴`; in brackets `⑴ - ⒇`; with a dot `⒈ - ⒛`; small `¹ ² ³ ⁴ ₀ - ₉` |
+  | Letters | accented letters (the code page's); circled `Ⓐ - Ⓩ ⓐ - ⓩ`; in brackets `⒜ - ⒵`; letterlike `ℂ ℕ ℝ ℤ ℓ ℵ ℯ` |
+  | Lines | box pieces that show `─ ━ ┌ ┐ ┬ ═ ╔ ╗ ╱ ╲ ╳`; blocks `▁ ▂ ▃ ▄ ▅ ▆ ▇` |
+  | CJK | brackets and marks `、 。 「 」 『 』 【 】 〈 〉 《 》 〒` |
+
+  On a Western PC without a paste path, most of Maths, Arrows, Shapes, Symbols, Numbers, Lines
+  and CJK is dimmed: the tab still shows them (so a player sees what exists), and its name says
+  how many can be used ("Arrows (0 of 109)"). A tab with nothing usable could also be hidden: to
+  decide when it's built.
+- **Hovering a character** shows a tooltip with:
+  - the character, large, and its English name and code ("Black heart suit, U+2665");
+  - how it gets into chat: **"Alt + 0 1 6 9"** (the keys to press on the number pad, worked
+    out for this PC's code page) for a typed one; "Pasted into chat (no Alt code)" for a pasted
+    one; "Can't be sent from this PC" for a dimmed one;
+  - "1 of the 199 characters".
+- **Clicking** inserts the character at the text cursor of the message box the picker was
+  opened from (not at the end), and adds it to Recent. The window stays open until it loses
+  focus or Escape, so several can be picked in a row.
+- **Names:** the tooltip's names are a built-in table of short English names; they're `TX`
+  texts like every other UI text, so translators can translate them (a few hundred short names; a
+  name missing in a language falls back to English).
+
+**The addon's own font:** the picker draws in Nexus' ImGui font. That font must have these glyph
+ranges, or the picker shows "?" even where the game shows the character. The plan (`docs/todo.md`,
+"Special character picker") is a built-in open-licence font loaded with just the picker's
+characters; at start each one is checked with `ImFont::FindGlyphNoFallback` and any the font
+lacks is hidden and logged. Never keep an `ImFont*` (`CLAUDE.md`).
+
+**Advanced option?** No (already decided in `docs/todo.md`, kept 2026-12-12 for the tabs and
+the hover): it only inserts text, and the dimming keeps it from offering what can't be sent.
+Pasted characters follow whatever step 5 decides for the paste path.
 
 ## Still to check in game
 
-**Typed characters: done (2026-12-10).** See "Tested in game: Windows-1252" below.
+**Typed characters: done (2026-12-10).** See "Tested in game: Windows-1252" above.
 
-**The picker's other groups** (outside the code page, so only sendable if a paste path in
-`docs/todo.md` is built: AF found no paste without `SendInput`, 2026-12-11; a guarded
-`SendInput` paste is being weighed, step 4 there, with session AG's results): when the picker is built, add a session to `docs/in-game-tests.md` (the next free letter, in
-priority tier 4, "looks, languages and rare cases"): for each group the picker offers, send a
-line of its characters in say chat at the **smallest and the largest** chat font size and note
-any that show as boxes or blanks; also check the unknown groups above (Dingbats, Hangul, Greek)
-before adding them.
+**Pasted characters: largest font done (2026-12-12),** see "Pasted, every character" above.
+Still open in `docs/in-game-tests.md`, session AG:
+
+- **AG2:** the lines with blanks or tall characters at the **smallest** chat font size (the
+  players' tests found ☀ ☺ and box drawing working there).
+- **AG5:** what another player sees: Part 3 of `paste-test.txt` is one line of characters that
+  showed and one of characters that didn't, to paste in a party or squad with a friend.
+- **AG6:** Alt codes typed straight into the game's chat (Alt+0169, and the DOS-style Alt+3).
+- When the picker is built, its own session (the next free letter, priority tier 4) checks each
+  tab's characters in chat at both font sizes.
 
 ## Sources
 

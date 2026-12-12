@@ -15,10 +15,14 @@ code point (0-9, A-F), so a blank still shows which character it was:
 after it, or a box, means the game can't show that character. Codes Unicode leaves empty
 (or invisible characters) are left out, so a line can skip labels.
 
-Font size: do Part 1 at the LARGEST chat font size and again at the SMALLEST
-(Options > General > Chat font size). Part 2 only at the largest is enough.
+Font size: Parts 1 and 2 were pasted at the LARGEST chat font size on 2026-12-12
+(results in gw2-chat-characters.md, "Pasted, every character"). At the SMALLEST size
+(Options > General > Chat font size) only these lines are still needed: P01 to P07,
+P11, P39, P83, P118 to P127, P138 and P141 (the ones with blanks or tall characters).
 Players' tests on the GW2 wiki were done at the smallest size and found ☀ and ☺
-working, which were blank in the owner's first test: the size may be why.
+working, which were blank at the largest: the size may be why.
+
+Part 3, at the end, is for when a friend is online: it checks what another player sees.
 
 Report: the screenshots, the font size of each, and which lines you skipped.
 Also say whether the /s at the start worked (the line went to Say, not your
@@ -228,3 +232,13 @@ PART 2: optional
 /s P141: 0웃 1유 2가 3나 4다 5라 6마 7바 8사 9아 A자 B차 C카 D타 E파 F하
 /s P142: 0ʖ 1ಠ 2ツ 3¯ 4° 5ᐛ 6( 7ノ 8) 9ヽ A┻ B━ C┳ Dᕕ Eᕗ
 /s P143: 0😀 1😁 2😂 3😃 4😄 5😅 6😆 7😇 8😈 9😉 A😊 B😋 C😌 D😍 E😎 F😏
+
+
+PART 3: what another player sees (with a friend)
+------------------------------------------------
+
+# In a party with a friend (or change /p to /d for squad chat). Paste both lines, then ask
+# the friend for a screenshot of their chat and their chat font size, and take your own.
+# F1 showed for the owner (largest font), F2 didn't. Labels are a to z, then A to D.
+/p F1: a★ b♥ c♪ d☠ e☯ f■ g▲ h● i◆ j← k→ l⇒ m↺ n① o⑳ pⒶ q∞ r≈ s≠ t⊕ u⌘ v⏩ w℃ x№ y「 z人 A₂ B┌ C▄ DŁ
+/p F2: a☀ b☺ c♫ d⚔ e✓ f❤ g⭐ h⅓ i│ j█ kα lЯ m웃 nツ o😀
