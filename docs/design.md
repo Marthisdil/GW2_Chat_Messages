@@ -1754,8 +1754,10 @@ Rules this addon follows:
   the bytes a keyboard would give (East Asian code pages: two per character). A character the
   PC's code page doesn't have (★, ♥, emoji on a Western PC) can't be typed at all:
   `SendPlan::Build` refuses the line and names the characters, the editor marks them under the
-  line, and the sender refuses again before typing. Only pasting could send them (Blish HUD
-  does); that's an idea in `docs/todo.md`, not built. **Not checked yet** (code review of
+  line, and the sender refuses again before typing. Only pasting with `SendInput` could send
+  them (Blish HUD does), which our input rules forbid: in-game session AF (2026-12-11) found
+  no message that types them (`WM_UNICHAR`, `WM_IME_CHAR`) and no paste without `SendInput`
+  (`docs/todo.md`, "Special characters the code page lacks"). **Not checked yet** (code review of
   SEC-045, 2026-12-09; only a Western PC with code page 1252 was tested):
   - Windows converts an ANSI window's `WM_CHAR` with the code page of the active keyboard
     layout, and we use the PC's ANSI code page (`GetACP`). A player whose layout's code page

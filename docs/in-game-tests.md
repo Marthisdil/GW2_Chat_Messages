@@ -90,8 +90,8 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done). AE4 (optional) and AE5 not done yet. | Can wait |
-| 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Not run yet | Can wait |
+| 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
+| 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
 | 4 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 5 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -173,85 +173,15 @@ ASCII (121), ten to a line, each line starting with an id (`S1:` to `S5:` signs,
 capitals, `L1:` to `L4:` small letters), in four Say macros. Advanced options can be off or on.
 Everything is sent in **Say** in your home instance, so nobody else sees it.
 
-AE1 to AE3 passed (2026-12-10): see [Done](#done-passed-checks).
-
-**AE4. What another player sees** *(optional: needs a friend or a second account).* In a
-party with the other player (no one else in it), change the four macros' lines to **Party**
-(or make a copy of the folder first), send them, and ask what they see, or look at it on the
-second account. Anything different from AE2 or AE3 (in [Done](#done-passed-checks))? Change the lines back to Say afterwards.
-
-**AE5. Clean up.** Delete the `Charset test 1252` folder (it goes to the trash bin if that's
-on) and the file in the `imports` folder. Send the screenshots with your report if anything
-didn't show.
+Every AE check passed (AE1 to AE3 with `a8017f3`, AE4 and AE5 with `625d6dc`): their text is in
+[Done](#done-passed-checks).
 
 ### AF. Character lab (local builds only)
 
-*(new, 2026-12-10: step 2 of `docs/todo.md`, "Special characters the code page lacks".)*
-Experiments, not checks of a feature: they find whether the game takes a character this PC's
-code page lacks (★ ♥ č on a Western PC) by a message, or by a paste that needs no `SendInput`.
-The results decide step 3 of that plan. Every check here is a **(question)**: mark it **Pass**
-once you've noted what happened, whatever it was, and write what you saw in its note.
-
-Only in a build made on your own PC (like the frame recorder): a DLL from GitHub doesn't have
-it. Turn **Advanced options** on; **Character lab** is under the test checklists' buttons on the
-options page (General tab). Every button opens chat with your Chat key, clears leftover text,
-does one thing and **stops before Enter**: nothing is sent. Read the chat box, note what it
-shows, then press **Escape** before the next button. Each try writes a line to the Nexus log
-(filter by "Char lab"), also shown at the bottom of the lab window: paste those lines with your
-report. Stand in your home instance, not in a party.
-
-**AF1. The lab is there.** The Nexus log says "Character lab: in this build
-(CHATMSG-CHAR-LAB: built locally)". With Advanced options off there's no **Character lab**
-button, and an open lab window closes; on, the button opens it. Its top line names this PC's
-code page and says whether Windows' "Use Unicode UTF-8" beta setting is on: note it.
-
-**AF2. E1, messages.** *(question)* Click **E1a** (`WM_UNICHAR` ★), read the box, Escape; then
-**E1b** (`WM_IME_CHAR` ★) and **E1c** (`PostMessageW` `WM_CHAR` ★). For each: does the box show
-★, `?`, nothing, or another character? Expected: E1b and E1c show `?` or nothing. The log line
-also says whether the game's window is a Unicode window and what `WM_UNICHAR` returned.
-
-**AF3. E2, Ctrl+V without SendInput.** *(question)* Open `docs\in-game-tests.md` in Notepad,
-select `★♥č test` in this check and copy it (Ctrl+C): the lab never writes the clipboard in
-E2. Back in game, click **E2a** (`WM_PASTE`), read the box,
-Escape; the same for **E2b** (`WM_CHAR` 0x16), **E2c** (Ctrl in the window thread's own key
-state, V down and up) and **E2d** (Ctrl down, V, Ctrl up, as messages). For each: does the box
-show `★♥č test`, part of it, a `v`, or nothing? Tick **It worked** next to each way that pasted
-the whole text. The log line after E2c must say the thread's Ctrl went down and "is back as it
-was". After E2c and E2d, open chat yourself and type `abc`: three small letters, nothing
-else happens (no Ctrl stuck). If no way worked, mark AF4 to AF6 **Skip**: they need one, and
-the lab hides them.
-
-**AF4. E3, when the game reads the clipboard.** *(question; needs a way ticked in AF3)* Copy
-`★♥č test` from Notepad again. Under **Paste with**, pick a way that worked, click **E3**, read
-the box, Escape. `★♥č test` means the game read the clipboard at once; `E3 AFTER` means it read
-it later. Then, in Notepad, press Ctrl+V: `★♥č test` comes back (the log says "your text is
-back on the clipboard"), and Windows' clipboard history (Win+V, if it's on) has no "E3 AFTER".
-Then copy a picture (Win+Shift+S, any snip) and click **E3**: the lab's log says "Not done:
-the clipboard holds more than text" and names its formats; chat doesn't open, nothing is typed,
-and the picture is still on the clipboard.
-
-**AF5. E4, a line break and a long text.** *(question; needs a way ticked in AF3)* Make sure
-you're **not in a party**: a pasted line break may send `/p abc` at once, and then the game only
-says you're not in a party. **E4a**: click **Copy**, then **Paste**: does the box show
-`/p abc` and `def` together (on one line or two), only `/p abc`, or was `/p abc` sent? Escape.
-**E4b**: **Copy**, then **Paste**: the text is a ruler (every tenth character is the tens digit,
-100 and 200 show `0`). Where does the box cut it (a typed line stops at 199)? Escape.
-
-**AF6. E5, which pasted characters show.** *(question; needs a way ticked in AF3)* At the
-smallest chat font size, for each E5 text: **Copy**, **Paste**, note which characters show as a
-box, a blank or another character, Escape. A screenshot of each helps (save it anywhere, not in
-`docs\images\`). Then the same at the largest size, if time allows. The results go into
-`docs/reference/gw2-chat-characters.md`.
-
-**AF7. Windows' UTF-8 beta setting.** *(optional, knowledge only: skip it unless you want to
-know)* Turn on Windows' "Beta: Use Unicode UTF-8 for worldwide language support" (Settings >
-Time & language > Language & region > Administrative language settings > Change system
-locale), restart, and check the lab's top line says it's ON. Make a Say macro with `★ test` (the
-editor shouldn't mark it red now) and send it in your home instance: does ★ show, or something
-else? Turn the setting off again and restart. Never asked of players.
-
-**AF8. Report.** Copy the "Char lab" lines from the Nexus log (or the lab window) into your
-report, with the code page line from AF1.
+Done (`625d6dc`, 2026-12-11): the experiments for `docs/todo.md`, "Special characters the code
+page lacks", step 2. No message put ★ in the chat box (E1a and E1b nothing, E1c `?`) and none of
+the four ways to paste without `SendInput` pasted anything, so AF4 to AF6 (they need a way that
+works) weren't needed. Results in [Done](#done-passed-checks); the decision is in `docs/todo.md`.
 
 ### A. Loading and the library
 
@@ -933,8 +863,6 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AE4 (optional):  AE5
-AF1 (code page line):  AF2 (E1a, E1b, E1c: what showed?):  AF3 (E2a to E2d: what showed? which worked?):  AF4 (the E2 text or E3 AFTER? your text back?):  AF5 (E4a; E4b cut where?):  AF6 (which groups had boxes or blanks?):  AF7 (optional):  AF8 (Char lab log lines):
 A7
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
@@ -964,6 +892,14 @@ Progress table.
 | AE1 | Passed | `a8017f3` | The test set imported; no red line on a Western PC (Windows-1252). |
 | AE2 | Passed | `a8017f3` | Smallest chat font: 115 of 121 shown; `ˆ ˜ · ¸ ƒ ÿ` show as blanks. |
 | AE3 | Passed | `a8017f3` | Largest chat font: 115 of 121 shown; `ˆ ˜ ¤ · ƒ ÿ` show as blanks (`¤` shows only at the smallest size, `¸` only, barely, at the largest). Results in `docs/reference/gw2-chat-characters.md` and the wiki chart. |
+| AE4 | Passed | `625d6dc` | Another player in the party sees the same as AE2 and AE3 showed in Say. |
+| AE5 | Passed | `625d6dc` | The test folder and its import file deleted. |
+| AF1 | Passed | `625d6dc` | The lab is in a local build, behind Advanced options, with the code page line. |
+| AF2 | Answered | `625d6dc` | E1a (`WM_UNICHAR` ★): nothing in the box, though the call returned 1 (also to `UNICODE_NOCHAR`); E1b (`WM_IME_CHAR` ★): nothing; E1c (`PostMessageW` `WM_CHAR` ★): `?`. The game's window isn't a Unicode window. No message types ★. |
+| AF3 | Answered | `625d6dc` | E2a to E2d (`WM_PASTE`, `WM_CHAR` 0x16, Ctrl in the window thread's key state + V, Ctrl + V as messages), each run twice with `★♥č test` on the clipboard: nothing pasted. E2c's Ctrl went down and came back. No paste without `SendInput`. |
+| AF4 to AF6 | Not needed | `625d6dc` | They paste with a way from AF3, and none worked. |
+| AF7 | Skipped | - | Optional; the owner chose not to change Windows' settings. |
+| AF8 | Passed | `625d6dc` | The "Char lab" log lines came with the report. |
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
 | A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |

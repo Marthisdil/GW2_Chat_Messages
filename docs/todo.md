@@ -807,8 +807,17 @@ Shift break our input rules, so its way is not an option as it is.
    - Only E2 (c) or (d) works: build the paste path below.
    - Only `SendInput` works: don't build it. Pasting stays out unless the owner makes an
      exception to the input rules.
+   - **Result (in-game session AF, `625d6dc`, 2026-12-11): the last case.** No message put ★
+     in the box (`WM_UNICHAR` and `WM_IME_CHAR` nothing, `PostMessageW` `WM_CHAR` a `?`), and
+     none of E2's four ways pasted anything. Only `SendInput`'s Ctrl+V is left (Chat Shorts
+     shows it works), and it breaks the input rules, so **the paste path isn't built**:
+     characters the PC's code page lacks stay refused, and step 1 (the nearest character) is
+     the answer. E3 to E5 never ran (they need a working way). Reopen this only if the owner
+     makes an exception to the input rules, or Nexus adds a way to send Unicode text to the
+     game. The lab (`src/CharLab*.*`, `Sender::StartLab`) stays in local builds for now: remove
+     it in a later cleanup, or keep it to retry after a Nexus or game update.
 
-**The paste path, if step 3 allows it:**
+**The paste path, if step 3 allows it** (it didn't, 2026-12-11: kept for the record):
 
 - **No setting (owner, 2026-12-10):** no checkbox to turn pasting on or off, and not behind
   Advanced options. A line that needs it is pasted; the red warning below tells the player.

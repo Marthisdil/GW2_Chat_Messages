@@ -66,8 +66,9 @@ This addon types and never uses your clipboard to send, because pasting a macro 
 Even pasted, the game doesn't show every character: some (☀, ♫, ⚔, emoji, Cyrillic) show as
 blanks or boxes for everyone.
 
-I'm looking at safe ways to send the symbols the game can show (arrows, stars, hearts, shapes,
-circled numbers): first ways that don't need the clipboard at all. Only if none works, the
-addon would paste just the lines that need it, keep your clipboard safe, and say so in red under
-each such line in the editor. Until then, use the characters in the
+I tested other ways to send the symbols the game can show (arrows, stars, hearts, shapes,
+circled numbers) in December 2026: none works. The game takes no other kind of typed message
+for them, and it only pastes on a real Ctrl+V key press, which this addon will never fake (that
+would mean pressing keys for you, as above). So characters your PC's code page doesn't have
+can't be sent by this addon: use the characters in the
 [chart](Editing-Macros#special-characters).
