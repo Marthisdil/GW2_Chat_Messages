@@ -93,7 +93,7 @@ current build.
 | 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1, AG3 and AG4 answered (2026-12-12, largest font: about 1,130 characters outside the code page show, see Done). AG2 (smallest font, 22 lines), AG5 (new: a friend) and AG6 (new: Alt codes in chat) not run yet. | Can wait |
-| 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Not run yet | Can wait |
+| 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
 | 5 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
 | 6 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 7 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -218,45 +218,12 @@ character, or nothing)?
 
 ### AH. Character lab: Ctrl+V with SendInput (local builds only)
 
-*(new, 2026-12-12.)* Whether a real Ctrl+V sent through Windows' input (`SendInput`) pastes into
-the game's chat, the last way left after session AF (`docs/todo.md`, "Special characters the
-code page lacks", step 4's B). The owner made an exception to the input rules for this lab only:
-it's in builds made on your own PC, never in a release. Each button opens chat with your Chat
-key, waits until no key or mouse button is held (up to 2 s), checks that the game is in front and
-chat is open, presses Ctrl+V and lets go of Ctrl again whatever happens. It **never presses
-Enter**: read the chat box, then press **Escape**. Keep your hands off the keyboard and mouse
-from the click until the log line shows. Ctrl+V must not be a game key or a Nexus or addon key
-(the lab refuses otherwise). Open the lab from the options page (**Character lab**, Advanced
-options on); every try writes a "Char lab" line to its log and the Nexus log.
-
-**AH1. The lab has E6.** In the Character lab window there's an **E6. Ctrl+V with SendInput
-(guarded)** section with three buttons: E6a (one call), E6b (Ctrl up after the next frame) and
-E6c (Ctrl held 50 ms).
-
-**AH2. E6a.** *(question)* In Notepad, type `★♥č test` and copy it (Ctrl+C). Click **E6a**, then
-let go of the mouse. Chat opens: is `★♥č test` in the chat box? Then type `a`: an `a` appears
-(Ctrl isn't stuck). Press Escape. If the text came, tick **It worked** next to E6a.
-
-**AH3. E6b.** *(question)* The same with **E6b**.
-
-**AH4. E6c.** *(question)* The same with **E6c**.
-
-**AH5. A held key stops it.** Click **E6a**, then at once press and hold a key that does nothing
-in the game (for example **Pause**) for about 5 seconds, until the log line shows. The log says "a key or button was still held
-after 2 s (key 0x13)" (Pause), nothing is pasted, and chat closes again. Let go.
-
-**AH6. When does the game read the clipboard? (E3)** *(question; needs a way from AH2 to AH4)*
-Under **Paste with**, pick the way that worked (the fastest of them). Copy `★♥č test` from
-Notepad again (only text), click **E3**. Which text is in the box: `★♥č test` (the game read the
-clipboard at once) or `E3 AFTER` (later)? The log says your text is back on the clipboard: paste
-it into Notepad to check. Escape.
-
-**AH7. A line break and a long text (E4).** *(question; needs a way from AH2 to AH4)* Not in a
-party. Under **E4 and E5**, click **Copy** next to E4a, then **Paste**: does the box show
-`/p abc` and `def`, only `/p abc`, or did the game send it (it then says you're not in a party)?
-Escape. Then E4b's **Copy** and **Paste**: where does the ruler stop (199 when typed)? Escape.
-
-**AH8. Report.** Paste the "Char lab" lines from the lab's log (or the Nexus log) into the report.
+Done (`643d72d`, 2026-12-12): the lab tries for `docs/todo.md`, "Special characters the code page
+lacks", step 4's B. A real Ctrl+V through `SendInput` pastes, but only when Ctrl stays down past
+the game's next frame: E6a (one call, Ctrl down 1 to 2 ms) pasted nothing, E6b (Ctrl up after two
+frames, 33 ms) and E6c (50 ms) pasted. The game reads the clipboard during the Ctrl+V itself, a
+pasted line break becomes a space (nothing is sent), and a paste stops at 199 characters, like
+typing. Results in [Done](#done-passed-checks); what they mean for step 5 is in `docs/todo.md`.
 
 ### A. Loading and the library
 
@@ -939,7 +906,6 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG2 (screenshots; which blanks show at the smallest size?):  AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-AH1  AH2 (pasted?):  AH3 (pasted?):  AH4 (pasted?):  AH5  AH6 (which text?):  AH7 (line break? where cut?):  AH8 (log lines):
 A7
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
@@ -980,6 +946,14 @@ Progress table.
 | AF4 to AF6 | Not needed | `625d6dc` | They paste with a way from AF3, and none worked. |
 | AF7 | Skipped | - | Optional; the owner chose not to change Windows' settings. |
 | AF8 | Passed | `625d6dc` | The "Char lab" log lines came with the report. |
+| AH1 | Passed | `643d72d` | The lab has the E6 section with E6a, E6b and E6c. |
+| AH2 | Answered | `643d72d` | E6a (one `SendInput` call): nothing pasted. Windows took all 4 events, Ctrl was down only 1 to 2 ms and up again afterwards. The game seems to read the keys once a frame, so Ctrl was already up. |
+| AH3 | Answered | `643d72d` | E6b (Ctrl up after two frames): `★♥č test` pasted. Ctrl down 33 ms, up again afterwards. |
+| AH4 | Answered | `643d72d` | E6c (Ctrl held 50 ms): pasted. Ctrl down 53 to 54 ms, up again afterwards. |
+| AH5 | Passed | `643d72d` | Holding Pause: "a key or button was still held after 2 s (key 0x13)", nothing pasted. |
+| AH6 | Answered | `643d72d` | With E6b, the box showed the text copied before E3, not `E3 AFTER`: the game reads the clipboard during the Ctrl+V itself (E3 put `E3 AFTER` on 0 ms after the paste), and the text was back on the clipboard. E3 refused text copied from Windows 11 Notepad (it adds "DataObject", "Ole Private Data" and "EnterpriseDataProtectionId") or a Chromium browser ("HTML Format"); the text from E4b's **Copy** (text only) was used instead. |
+| AH7 | Answered | `643d72d` | E4a (`/p abc`, a line break, `def`): the box switched to party chat and showed `abc def`; the line break became a space and nothing was sent. E4b (250 characters): the ruler stopped at 199, the same limit as typing. |
+| AH8 | Passed | `643d72d` | The "Char lab" log lines came with the report. |
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
 | A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |
