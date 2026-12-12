@@ -92,7 +92,7 @@ current build.
 |---|---|---|---|---|---|
 | 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
-| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | Not run yet | Can wait |
+| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1, AG3 and AG4 answered (2026-12-12, largest font: about 1,130 characters outside the code page show, see Done). AG2 (smallest font, 22 lines), AG5 (new: a friend) and AG6 (new: Alt codes in chat) not run yet. | Can wait |
 | 4 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix). A7 (new, 2026-12-10: a broken `settings.json`) not run yet. | Can wait |
 | 5 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 6 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -194,18 +194,26 @@ hand from `docs/reference/paste-test.txt` (its top says how). Every line starts 
 goes to Say; do it in your home instance. Each character has a label in front (the last hex
 digit of its code point), so a blank still shows which one it was.
 
-**AG1. Part 1 at the largest chat font size.** *(question)* Set the chat font size to the
-largest (Options > General). Paste Part 1's lines (P01 to P65), a few at a time, and take a
-screenshot after each few. Did the first line go to Say (the `/s` at its start worked)?
+AG1, AG3 and AG4 were answered on 2026-12-12 at the largest chat font size (in
+[Done](#done-passed-checks)); the results are in `docs/reference/gw2-chat-characters.md`,
+"Pasted, every character".
 
-**AG2. Part 1 at the smallest chat font size.** *(question)* The same at the smallest size.
-Players' tests found ☀ and ☺ working at the smallest size; they were blank in your first test.
-If that's too many lines, paste only the lines where AG1 showed blanks.
+**AG2. Some lines at the smallest chat font size.** *(question)* Set the chat font size to the
+smallest (Options > General). Paste only these lines: P01 to P07, P11, P39, P83, P118 to P127,
+P138 and P141 (the ones with blanks or tall characters at the largest size). Players' tests found
+☀, ☺, box drawing and currency signs working at the smallest size. Which of their blanks show
+now?
 
-**AG3. Part 2.** *(question; optional)* Part 2's lines (P66 to P143) at the largest size. Skip
-any group you don't care about and say which.
+**AG5. What another player sees.** *(question; new, 2026-12-12)* With a friend in a party (or a
+squad: change `/p` to `/d`), paste Part 3's two lines (F1 showed for you, F2 didn't). Ask the
+friend for a screenshot of their chat and their chat font size, and take your own. Does the
+friend see the same characters as you?
 
-**AG4. Report.** Attach the screenshots and say which font size each was taken at.
+**AG6. Alt codes straight into the game's chat.** *(question; new, 2026-12-12)* Press Enter to
+open chat, then with Num Lock on, hold **Alt**, type the number on the number pad and let go:
+`0169` (`©` expected), `0149` (`•`), then `3` (♥ in old DOS codes), `1` (☺) and `14` (♫).
+Escape to close chat without sending. What appeared for each (the character, `?`, another
+character, or nothing)?
 
 ### A. Loading and the library
 
@@ -887,7 +895,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AG1 (did /s work?):  AG2:  AG3 (groups skipped?):  AG4 (screenshots and font sizes):
+AG2 (screenshots; which blanks show at the smallest size?):  AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 A7
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
@@ -919,6 +927,9 @@ Progress table.
 | AE3 | Passed | `a8017f3` | Largest chat font: 115 of 121 shown; `ˆ ˜ ¤ · ƒ ÿ` show as blanks (`¤` shows only at the smallest size, `¸` only, barely, at the largest). Results in `docs/reference/gw2-chat-characters.md` and the wiki chart. |
 | AE4 | Passed | `625d6dc` | Another player in the party sees the same as AE2 and AE3 showed in Say. |
 | AE5 | Passed | `625d6dc` | The test folder and its import file deleted. |
+| AG1 | Answered | - | Pasted by hand, no build (2026-12-12, largest font). The pasted `/s` worked: every line went to Say. After about a dozen lines the game suppressed messages ("excessive messaging"), so the owner made a squad and pasted the rest there. |
+| AG3 | Answered | - | Part 2 pasted in full (P66 to P143), nothing skipped. |
+| AG4 | Answered | - | 29 screenshots, all at the largest chat font size: 1,162 of 2,245 characters showed, about 1,130 of them outside Windows-1252. Results in `docs/reference/gw2-chat-characters.md`, "Pasted, every character". |
 | AF1 | Passed | `625d6dc` | The lab is in a local build, behind Advanced options, with the code page line. |
 | AF2 | Answered | `625d6dc` | E1a (`WM_UNICHAR` ★): nothing in the box, though the call returned 1 (also to `UNICODE_NOCHAR`); E1b (`WM_IME_CHAR` ★): nothing; E1c (`PostMessageW` `WM_CHAR` ★): `?`. The game's window isn't a Unicode window. No message types ★. |
 | AF3 | Answered | `625d6dc` | E2a to E2d (`WM_PASTE`, `WM_CHAR` 0x16, Ctrl in the window thread's key state + V, Ctrl + V as messages), each run twice with `★♥č test` on the clipboard: nothing pasted. E2c's Ctrl went down and came back. No paste without `SendInput`. |

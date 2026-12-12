@@ -556,6 +556,13 @@ be clicked into a message.
   "Special characters") is the list for 1252, tested in game (session AE, 2026-12-10). Never
   offer `ˆ ˜ ¤ · ¸ ƒ ÿ`: they can be typed, but the chat font draws them as blanks
   (`docs/reference/gw2-chat-characters.md`, "Tested in game: Windows-1252").
+- **Layout and tooltip (owner, 2026-12-12):** a Recent row, then tabs by family (Punctuation,
+  Money and signs, Maths, Arrows, Shapes, Symbols, Numbers, Letters, Lines, CJK), each split into
+  small headed groups. Hovering a character shows it large with its name and code, and how it
+  gets into chat: the Alt code worked out for this PC's code page ("Alt + 0 1 6 9", typed on the
+  number pad), "Pasted into chat (no Alt code)", or "Can't be sent from this PC". The full design
+  and how Alt codes work: `docs/reference/gw2-chat-characters.md`, "How a player can type them"
+  and "What this means for the picker". **Advanced option?** No (the same as the picker).
 - **If the paste path is built** ("Special characters the code page lacks", section 5): the
   dimmed characters the game's chat font draws (★ ♥ ← → ■ ● ① ...) become clickable, marked
   "will be pasted" (no setting: owner, 2026-12-10). The picker is the natural way to use it.
@@ -837,6 +844,16 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
    - **Fuller results first:** in-game session AG pastes `docs/reference/paste-test.txt` by hand
      (every character of the promising blocks, labelled so a blank still shows which it was, at
      the largest and smallest chat font size). It also tells whether a pasted `/s` works.
+     **Result at the largest size (2026-12-12):** a pasted `/s` works, and about 1,130
+     characters outside Windows-1252 show: nearly all geometric shapes, arrows, circled and
+     bracketed numbers and letters, maths operators and technical symbols, ★ ☆ ♥ ♠ ♣ ♦ ♪ ☠ ☯,
+     subscripts, CJK brackets and the CJK ideographs tried. Blank: Dingbats, ☀ ☺ ☎, the zodiac,
+     fractions, Roman numerals, currency but €, Greek, Cyrillic, Hangul, kana, fullwidth letters,
+     emoji, and the box and block characters that reach the top of the line. Latin Extended-A
+     adds only ı Ł ł, so other languages' letters gain almost nothing: the paste path is for
+     symbols. The list and the details: `docs/reference/gw2-chat-characters.md`, "Pasted, every
+     character". Still open: AG2 (22 lines at the smallest size), AG5 (what a friend sees) and
+     AG6 (Alt codes in the game's chat).
    - **Both ways below need an allow-list:** a small table (a new pure module with tests) of
      exactly the characters AG finds showing at every font size. A line's character is typed (on
      the code page, as now), pasted (on the list) or refused (anything else: sending a blank is
@@ -900,8 +917,10 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
        other programs' keyboard hooks see, and it takes over the clipboard (surprising
        behaviour, closer to ArenaNet's policy). The owner decides at step 5; the 2026-12-10 "no"
        below was for a paste without `SendInput`.
-5. **Decide after AG and E6:** whether enough characters show to be worth it, then A or B, B's
-   Advanced options question, and the allow-list.
+5. **Decide after AG and E6:** whether enough characters show to be worth it (AG at the largest
+   size says yes for symbols, 2026-12-12), then A or B, B's Advanced options question, and the
+   allow-list (the draft is the list in the reference doc, less what AG2 finds blank at the
+   smallest size).
 
 **The paste path's rules** (written 2026-12-10 for a paste without `SendInput`; they hold for
 step 4's A and B, except where B says otherwise):
