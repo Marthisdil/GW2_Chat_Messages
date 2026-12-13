@@ -155,13 +155,19 @@ namespace Checklist
     std::string HashOf(const std::string& aText);
 
     // The commands to run in a text, for the windows' Copy buttons: each `...` span that is a
-    // PowerShell script call ("powershell ...", or one naming a .ps1 file), in order, once each.
+    // PowerShell script call ("powershell ...", or one naming a .ps1 file first) or a PowerShell
+    // line on a file in the addon folder (it has "-LiteralPath <addon>"), in order, once each, at
+    // most 8.
     std::vector<std::string> Commands(const std::string& aMarkdown);
+
+    // A script call (run it in the repository folder: the scripts are tools\...); otherwise a
+    // PowerShell line, which runs in any PowerShell window once <addon> is filled in.
+    bool ScriptCall(const std::string& aCommand);
 
     // A command ready to paste: a bare script call gets "powershell -NoProfile -ExecutionPolicy
     // Bypass -File " in front, and "<addon>" becomes the addon folder (the word in single quotes if
     // it then has anything but letters, digits and _-.:\/, so PowerShell reads it as plain text:
-    // SEC-039). Run it in the repository folder (the scripts are tools\...).
+    // SEC-039). A PowerShell line gets nothing in front.
     std::string FillCommand(const std::string& aCommand, const std::string& aAddonDir);
 
     // A note cut to kMaxNote bytes (at a whole UTF-8 character) with control characters removed.
