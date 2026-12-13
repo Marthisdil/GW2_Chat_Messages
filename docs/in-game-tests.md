@@ -98,7 +98,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) and AG6 (Alt codes in chat) not run yet. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1). All new (2026-12-12). | Not run yet | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | Not run yet | Before |
 | 6 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 7 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 8 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -302,6 +302,18 @@ window is in front when it would paste (it may take a few tries to catch it). Ei
 sent before you left, or the error says the game window wasn't in front (or a key was held), and
 nothing was pasted into the other window. Back in the game, chat is closed and the clipboard is
 `my own text`. Pass if the paste never lands in another window.
+
+**AJ12. Replacing characters that can't be sent.** Make `Fix` (Guild 2) with
+the line `▀☆Squirrels!★ join  us!▀`. Under it, the red line names ▀ (U+2580) and ends with
+"Replace characters that can't be sent with a space?", **Yes** and **No**. Hover each: tooltips.
+Click **No**: the question goes, the red line stays. Type `x` at the end of the line: the
+question is back. Click **Yes**: the line reads `☆Squirrels!★ join  us! x` (both ▀ gone, no space
+left at the start, the double space kept), the "can't show" line is gone and the "will be
+pasted" line names ☆ and ★. **Send now** (Say instead of Guild if you have no guild): sent. On
+the **Raw text** tab, add `/s a☀b` as a second row: "Will send" shows the question under it;
+**Yes** makes the row `/s a b`. Add a third row `/s ▀/w Name hi` and click its **Yes**: nothing
+changes, and the status line says "Not replaced: the message would then start with "/"..." (SEC-046).
+The same with Advanced options off and on. Pass if every step reads as described.
 
 ### A. Loading and the library
 
@@ -966,7 +978,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-AJ1  AJ2  AJ3  AJ4  AJ5  AJ6  AJ7  AJ8  AJ9 (which action did you bind?):  AJ10 (fps):  AJ11 (tries needed):
+AJ1  AJ2  AJ3  AJ4  AJ5  AJ6  AJ7  AJ8  AJ9 (which action did you bind?):  AJ10 (fps):  AJ11 (tries needed):  AJ12
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
