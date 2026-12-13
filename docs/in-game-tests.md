@@ -65,7 +65,7 @@ the addon:
 
 All of that passed with `2ca43dd` except five checks, which the owner moved to **Can wait** on
 2026-12-07 (still to run, not needed for the release): W4 (What's new, needs a test build with a
-changelog section), G3 (action camera), R7 (a linked macro, needs session K), I6 (offline) and
+changelog section), G3 (action camera), R7 (a linked macro, needs session K), I6 (offline; rewritten, passed with `6baa4ee`) and
 J9 (crafted files). One check came back after that: **J12** (the Blish HUD import), a re-test
 because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner decided on
 2026-12-09 that it doesn't hold up the release either (Can wait); it passed with `24b8ded` (2026-12-12).
@@ -100,7 +100,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) not run yet. AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 passed (`a5a22d0`, 2026-12-13), all in Done. AJ9 failed with `a5a22d0` (pasted while Ctrl+V was Dodge): re-test with the fix (`feature/aj9-ctrlv-fresh-keys` or newer). AJ12 not run yet (needs `089130c` or newer). | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | Done: AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
@@ -122,7 +122,7 @@ current build.
 | 24 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
 | 25 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
 | 26 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 27 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 failed (2026-12-13): GW2 can't be played offline, so it was rewritten to block only the API's address; not run yet. | Can wait |
+| 27 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 28 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
 | 29 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 30 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
@@ -239,27 +239,9 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 `my own text` in Notepad, unless the check says otherwise; after it, press Ctrl+V in Notepad to
 see what's on the clipboard.
 
-**AJ9. Ctrl+V as a game key.** *(re-test, 2026-12-13: it pasted with `a5a22d0`; every send now
-reads the key files again first)* In the game's Options, Control Options, bind Ctrl+V to an
-action you don't use (note what it was), then click **Save Bindings** at the bottom and save
-them (any name). The game writes your keys to that file only then: a key changed without Save
-Bindings can't be seen by the addon. Right away (no **Read them again**, no waiting), send
-`Paste`: the error says Ctrl+V is a key here and names the action; nothing is sent, chat
-doesn't open and your character doesn't do the action. Put the action back as it was, save the
-bindings again, and send right away: sent. Pass if it's refused while bound and sent once
-free, both on the first send after saving.
-
-**AJ12. Replacing characters that can't be sent.** Make `Fix` (Guild 2) with
-the line `▀☆Squirrels!★ join  us!▀`. Under it, the red line names ▀ (U+2580) and ends with
-"Replace characters that can't be sent with a space?", **Yes** and **No**. Hover each: tooltips.
-Click **No**: the question goes, the red line stays. Type `x` at the end of the line: the
-question is back. Click **Yes**: the line reads `☆Squirrels!★ join  us! x` (both ▀ gone, no space
-left at the start, the double space kept), the "can't show" line is gone and the "will be
-pasted" line names ☆ and ★. **Send now** (Say instead of Guild if you have no guild): sent. On
-the **Raw text** tab, add `/s a☀b` as a second row: "Will send" shows the question under it;
-**Yes** makes the row `/s a b`. Add a third row `/s ▀/w Name hi` and click its **Yes**: nothing
-changes, and the status line says "Not replaced: the message would then start with "/"..." (SEC-046).
-The same with Advanced options off and on. Pass if every step reads as described.
+Every AJ check passed (AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
+`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13): their text is in
+[Done](#done-passed-checks).
 
 ### AK. Typing in the addon's text fields (before release)
 
@@ -478,17 +460,8 @@ still there. Move `Say` back out of `Roam` and delete the test folders.
 
 Use `Fill` from A3 and change its line for each check.
 
-**I6. The GW2 API can't be reached.** *(rewritten 2026-12-13: GW2 can't be played offline, so
-only the API's address is blocked; the game's own servers still work)* Close the game and delete
-`maps.json` in the addon folder. Open Notepad as administrator, open
-`C:\Windows\System32\drivers\etc\hosts`, add the line `0.0.0.0 api.guildwars2.com` at the end
-and save. In PowerShell run `ipconfig /flushdns`, then `ping api.guildwars2.com`: it shows
-`0.0.0.0` (the block works). Start the game, log in and enter a map. Send `Fill` with `{map}` in
-its line: `{map}` fails, the error window says the GW2 API "couldn't be reached", and nothing is
-sent. The game doesn't stutter while it tries. Note any other error the addon shows (the map
-list's refresh may fail too). Afterwards remove the line from `hosts`, save, and run
-`ipconfig /flushdns` again; `{map}` works again within about 5 minutes (a failed map is asked
-for again after 5 minutes).
+Every I check passed (I1 to I5 and I7 to I9 with `2ca43dd`, I6 with `6baa4ee`): their text is in
+[Done](#done-passed-checks).
 
 ### J. Import and export
 
@@ -779,13 +752,11 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-AJ9 (which action did you bind?):  AJ12
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
 Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
-I6
 J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 K1  K2  K3  K4  K5  K6  K7
@@ -835,8 +806,10 @@ Progress table.
 | AJ6 | Passed | `107273f` | Text copied from Windows 11 Notepad and a Chromium browser. |
 | AJ7 | Passed | `107273f` | Kept out of clipboard history. |
 | AJ8 | Passed | `a5a22d0` | Two pasted lines in order, and a whisper with a typed name and a pasted message; the clipboard back after each. |
+| AJ9 | Passed after a fix | `6baa4ee` | Ctrl+V as a game key: with Dodge on Ctrl+V (bindings saved), Send now on a pasted line was refused and named the action. It pasted with `a5a22d0`: the check used the key files' previous read (fixed in PR #218). |
 | AJ10 | Passed | `107273f` | A low frame rate. |
 | AJ11 | Passed | `107273f` | Alt-Tab away: never pasted into another window. |
+| AJ12 | Passed | `6baa4ee` | Replacing characters that can't be sent: Yes/No, Raw text rows, and no "/" brought to the start (SEC-046), Advanced options off and on. |
 | AK1 | Passed | `44fe326` | Fast typing: every character arrived, in order, in every field listed, Advanced options off and on. |
 | AK2 | Passed | `44fe326` | Keys and characters reached the game after a field (Enter, Escape, a click, Alt+Tab). |
 | AK3 | Passed | `44fe326` | Typing in Nexus' own text fields works as before. |
@@ -984,6 +957,7 @@ Progress table.
 | I3 | Passed | `2ca43dd` | Left alone. |
 | I4 | Passed | `2ca43dd` | Too long once filled in. |
 | I5 | Passed | `2ca43dd` | Map name. |
+| I6 | Passed | `6baa4ee` | The GW2 API blocked in `hosts`: `{map}` refused with "couldn't be reached", nothing sent; fine again once unblocked. (Rewritten 2026-12-13: the game can't be played offline.) |
 | I7 | Passed | `2ca43dd` | Typing while it prepares. |
 | I8 | Passed | `2ca43dd` | A damaged map cache. |
 | I9 | Passed | `2ca43dd` | Map names in another language. |
