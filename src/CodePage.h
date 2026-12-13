@@ -8,8 +8,8 @@
 // whole UTF-16 unit kept only its low byte there (in-game test, 2026-12-09: ★ U+2605 became
 // nothing, ♥ U+2665 an "e", 日 U+65E5 an "å"; č U+010D would have been Enter, ě U+011B Escape and
 // į U+012F a "/"). So the sender types the code page's bytes, and a character the code page
-// doesn't have can't be typed at all: SendPlan refuses such a line, and the editor marks it.
-// Pasting (what Blish HUD does) could send it, but the sender never uses the clipboard.
+// doesn't have can't be typed at all. SendPlan pastes the message instead when every such
+// character is on PasteRules' allow-list, and refuses the line otherwise; the editor marks both.
 //
 // No Nexus or ImGui dependency (windows.h only in CodePage.cpp). Tested by tests/CodePageTests.cpp.
 

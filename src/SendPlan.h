@@ -23,6 +23,7 @@ namespace SendPlan
         KeyEnd,              // move the cursor to the end of the box (before ClearBox)
         ClearBox,            // press Backspace Keys times, then wait until Frames more frames are drawn
         Type,                // type Text into the focused box
+        Paste,               // paste Text into the focused box with Ctrl+V (characters the code page lacks)
         KeyTab,              // whisper: move from the recipient box to the message box
         KeyEnter,            // send
         WaitChatClosed,      // wait until the text box loses focus (the message went out)
@@ -43,6 +44,7 @@ namespace SendPlan
     {
         std::vector<Step> Steps;
         size_t            LinesToSend = 0;
+        size_t            LinesPasted = 0; // lines whose message is pasted (a Paste step)
         std::string       Error; // non-empty: nothing may be sent
     };
 
@@ -56,6 +58,8 @@ namespace SendPlan
     constexpr int kFramesAfterWhisperCommand  = 2;
     constexpr int kPauseAfterTabMs            = 200;
     constexpr int kFramesAfterTab             = 3;
+    // Before a paste: the typed channel command ("/s ") has been read as the box redraws.
+    constexpr int kFramesBeforePaste          = 1;
 
     // Leftover text: the game keeps what was typed in a chat box closed with Escape, and our text
     // went after it, so "/s test" was no longer a command ("leftover/s test 1" was sent to the
@@ -84,8 +88,11 @@ namespace SendPlan
     //    reads commands as the text arrives and a channel command ("/g ") empties the box, so that's
     //    a "/" at the start of a box we type into, or right after a command word and its spaces
     //    ("/g /w Name"), on any channel, after any kind of space.
-    // Refused (SEC-045): typed text with a character code page aCodePage doesn't have (CodePage):
-    // the game only takes typed text as that code page's bytes, so it can't be typed.
+    // SEC-045: the game only takes typed text as the code page's bytes, so a character code page
+    // aCodePage doesn't have (CodePage) can't be typed. A message with such characters is pasted
+    // instead (a Paste step; PasteRules) when every one of them is on PasteRules' allow-list and
+    // it doesn't start with "/" (PasteRules::StartsCommand); otherwise it's refused. A whisper
+    // recipient is always typed: such a character there is refused.
     // aOrigins: empty, or one per line. aCodePage: this PC's unless a test gives one.
     Plan Build(const std::vector<MacroTree::Line>& aLines, bool aIsCommander,
                const std::vector<Origin>& aOrigins = {}, unsigned aCodePage = CodePage::kThisPc);
@@ -109,6 +116,7 @@ namespace SendPlan
         std::string        Text;                  // what's typed before Enter (whispers: "/w Name")
         std::string        AfterTab;              // whispers: the message, typed after Tab
         bool               Tab = false;           // a Tab is pressed between Text and AfterTab
+        bool               Pasted = false;        // the message (the end of Text, or AfterTab) is pasted
     };
     std::vector<Typed> Describe(const Plan& aPlan, const std::vector<MacroTree::Line>& aLines);
 }

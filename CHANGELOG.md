@@ -5,6 +5,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Stars, hearts, arrows and about 1,100 other symbols can be sent.** Your keyboard can't type
+  ★ ♥ → ① ∞ ■ and the like into the game's chat, so a line with them used to be refused. Now
+  such a line is pasted instead: the channel command is still typed, the message is put on your
+  clipboard for a moment, the addon presses Ctrl+V, and your clipboard's text is put back right
+  away. Only lines that need it are pasted, and only with symbols the game's chat can show (a
+  red line in the editor says so, with a **Why?** link to the wiki). It never pastes while you
+  hold a key, never into another window, never loses an image or file on your clipboard (it
+  refuses instead), and keeps the line out of Windows' clipboard history. Symbols the game
+  can't show even pasted (☀, emoji, Greek, Cyrillic...) are still refused.
+
 ## [2026.12.10.1514] - 2026-12-10 (Rel)
 
 ### Added

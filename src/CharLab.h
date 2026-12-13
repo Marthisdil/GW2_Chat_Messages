@@ -24,6 +24,8 @@
 #include <string>
 #include <vector>
 
+#include "PasteRules.h"
+
 namespace CharLab
 {
     // In the DLL's text, so tools\check_no_recorder.ps1 can tell a build has the lab. Keep it the
@@ -58,8 +60,8 @@ namespace CharLab
 
     constexpr int kHoldMs = 50;           // E6c's hold
     constexpr int kKeysUpWaitMs = 2000;   // how long E6 waits for the player's keys to be let go
-    // dwExtraInfo of every event E6 sends, so a hook can tell them apart ("CHMG").
-    constexpr uintptr_t kInputTag = 0x43484D47u;
+    // dwExtraInfo of every event E6 sends, so a hook can tell them apart: the paste path's tag.
+    constexpr uintptr_t kInputTag = PasteRules::kInputTag;
 
     struct KeyEvent
     {

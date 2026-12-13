@@ -10,6 +10,7 @@
 
 #include "Globals.h"
 #include "Mumble.h"
+#include "PasteRules.h"
 #include "PerfRecorder.h"
 #include "WorkQueue.h"
 
@@ -128,6 +129,9 @@ namespace
         [[maybe_unused]] const PerfRec::WndProcTimer perf; // the frame recorder (only while recording)
         const uint16_t key = KeyOf(uMsg, wParam, lParam);
         if (key == 0 || Hotkey::IsModifierKey(key)) return uMsg;
+        // Our own paste's Ctrl+V (SendInput, tagged: PasteRules::kInputTag) is never a hotkey
+        // press, nor a key for Set... to capture.
+        if (static_cast<uintptr_t>(GetMessageExtraInfo()) == PasteRules::kInputTag) return uMsg;
 
         Hotkey::Combo c;
         c.Key   = key;

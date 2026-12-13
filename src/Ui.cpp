@@ -56,6 +56,7 @@
 #include "MapNames.h"
 #include "MacroTree.h"
 #include "Mumble.h"
+#include "PasteRules.h"
 #include "PieTheme.h"
 #include "PieUi.h"
 #include "Placeholders.h"
@@ -1149,6 +1150,33 @@ namespace
         if (aAlert) Alert(Fmt(ChatWait::DropAlert(aResult.Why), ("\"" + s_ChatWaitName + "\"").c_str()));
     }
 
+    // Whether Ctrl+V is free in the player's key files, for a pasted line (Sender::CtrlV). Once per
+    // send, on the render thread (KeyFiles::Current).
+    Sender::CtrlV CtrlVNow()
+    {
+        Sender::CtrlV c;
+        const std::shared_ptr<const GameBinds::Table> table = KeyFiles::Current();
+        if (table->Source == GameBinds::ESource::Defaults && KeyFiles::Reading()) return c; // still being read
+        Hotkey::Combo ctrlV;
+        ctrlV.Key  = 'V';
+        ctrlV.Ctrl = true;
+        const std::vector<GameBinds::Use> uses = GameBinds::FindGames(*table, ctrlV);
+        if (!uses.empty())
+        {
+            c.State = Sender::ECtrlV::Bound;
+            c.Bound = uses[0].Translated ? std::string(Localization::LookupText(uses[0].Name)) : uses[0].Name;
+            return c;
+        }
+        if (const GameBinds::AddonBind* bind = GameBinds::FindAddon(*table, ctrlV))
+        {
+            c.State = Sender::ECtrlV::Bound;
+            c.Bound = bind->Identifier;
+            return c;
+        }
+        c.State = Sender::ECtrlV::Free;
+        return c;
+    }
+
     // aWaitedSec >= 0: a macro held by ChatWait, now due (it's never held again).
     void SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
     {
@@ -1240,7 +1268,7 @@ namespace
                 pickedLines = RandomLine::Only(aMacro.Lines, pick);
             }
         }
-        if (error.empty() && Sender::Start(aMacro.Id, aMacro.RandomLine ? pickedLines : aMacro.Lines, error))
+        if (error.empty() && Sender::Start(aMacro.Id, aMacro.RandomLine ? pickedLines : aMacro.Lines, error, CtrlVNow()))
         {
             s_SendPick = {};
             if (aMacro.RandomLine)
@@ -2069,6 +2097,7 @@ namespace
                 ImGui::TextWrapped("%s", t.AfterTab.c_str());
             }
             ImGui::PopStyleColor();
+            if (t.Pasted) ImGui::TextDisabled("%s", T("(the message is pasted with Ctrl+V, not typed)"));
             ImGui::Unindent();
         }
         if (s_Preview.HasPlaceholders)
@@ -3540,6 +3569,9 @@ namespace
                                                                     "and the real length is checked then.")).c_str() : "");
     }
 
+    void DrawLink(const char* aLabel, const char* aUrl);
+    constexpr const char* kPasteHelpUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Editing-Macros#pasted-lines";
+
     void LineWarnings(const Line& aLine)
     {
         if (!aLine.UnknownChannel.empty())
@@ -3562,17 +3594,44 @@ namespace
         if (aLine.Message.size() <= kMaxScanBytes && (!whisper || aLine.WhisperTo.size() <= kMaxScanBytes))
         {
             constexpr size_t kListed = 8;
-            std::vector<uint32_t> missing = CodePage::Missing(aLine.Message, CodePage::kThisPc, kListed + 1);
-            if (whisper)
-                for (uint32_t cp : CodePage::Missing(aLine.WhisperTo, CodePage::kThisPc, kListed + 1))
-                    if (std::find(missing.begin(), missing.end(), cp) == missing.end()) missing.push_back(cp);
-            if (!missing.empty())
+            // A recipient is always typed; the message's missing characters are pasted when every
+            // one of them is on the allow-list (PasteRules, as SendPlan decides).
+            const std::vector<uint32_t> to = whisper ? CodePage::Missing(aLine.WhisperTo, CodePage::kThisPc, kListed + 1)
+                                                     : std::vector<uint32_t>{};
+            const PasteRules::Sorted message = PasteRules::Sort(CodePage::Missing(aLine.Message, CodePage::kThisPc));
+            if (!to.empty())
             {
-                ImGui::TextColored(kErrorColor, T("Characters that can't be typed into chat on this PC: %s. This line won't be sent."),
-                                   CodePage::Describe(missing, kListed).c_str());
+                ImGui::TextColored(kErrorColor, T("The recipient has characters that can't be typed into chat on this PC: %s. This line won't be sent."),
+                                   CodePage::Describe(to, kListed).c_str());
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard),\n"
+                                      "and a whisper's recipient is always typed."));
+            }
+            if (!message.Refused.empty())
+            {
+                ImGui::TextColored(kErrorColor, T("Characters the game can't show in chat, not even pasted: %s. This line won't be sent."),
+                                   CodePage::Describe(message.Refused, kListed).c_str());
                 if (ImGui::IsItemHovered())
                     ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard).\n"
-                                      "Characters such as stars or hearts can only be pasted, and the addon never uses the clipboard."));
+                                      "Others can only be pasted, and only those the game's chat font draws are pasted: not these."));
+                ImGui::SameLine();
+                DrawLink(T("Why?"), kPasteHelpUrl);
+            }
+            else if (!message.Pasted.empty())
+            {
+                if (PasteRules::StartsCommand(aLine.Message))
+                    ImGui::TextColored(kErrorColor, T("This line would be pasted, and pasted text can't start with \"/\": pick the channel "
+                                                      "in the list instead of writing a chat command. This line won't be sent."));
+                else
+                    ImGui::TextColored(kErrorColor, T("This line will be pasted into chat, not typed: it has %s, which can't be typed on this PC. "
+                                                      "Your clipboard is used for a moment and then put back."),
+                                       CodePage::Describe(message.Pasted, kListed).c_str());
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard).\n"
+                                      "This line is pasted with Ctrl+V instead, and your clipboard is put back right after.\n"
+                                      "The chat box may show a pasted symbol as blank: it still shows once sent."));
+                ImGui::SameLine();
+                DrawLink(T("Why?"), kPasteHelpUrl);
             }
         }
     }
