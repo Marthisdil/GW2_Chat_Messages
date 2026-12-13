@@ -7245,8 +7245,9 @@ namespace
     }
 
     // The commands a check (or a session's intro) asks you to run, each with a Copy button, since
-    // the window's text can't be selected. The copy is ready to paste in PowerShell in the
-    // repository folder: "<addon>" is filled in (built only on hover or click).
+    // the window's text can't be selected. The copy is ready to paste in PowerShell (a script call
+    // in the repository folder, a line on the addon folder's files anywhere): "<addon>" is filled
+    // in (built only on hover or click).
     void DrawCommands(const std::vector<std::string>& aCommands)
     {
         for (size_t i = 0; i < aCommands.size(); ++i)
@@ -7260,9 +7261,11 @@ namespace
             {
                 const std::string filled = Checklist::FillCommand(aCommands[i], PathText::Utf8(Storage::AddonDir()));
                 if (copy) ImGui::SetClipboardText(filled.c_str());
-                if (hover)
+                if (hover && Checklist::ScriptCall(aCommands[i]))
                     ImGui::SetTooltip(T("Copies this command, ready to paste in PowerShell in the repository folder:\n%s"),
                                       filled.c_str());
+                else if (hover)
+                    ImGui::SetTooltip(T("Copies this command, ready to paste in any PowerShell window:\n%s"), filled.c_str());
             }
             ImGui::PopID();
         }

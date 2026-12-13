@@ -302,6 +302,12 @@ namespace
                 const bool fresh = ids.insert(c.Id).second;
                 CHECK(fresh);
                 if (!fresh) std::printf("  duplicate check id %s\n", c.Id.c_str());
+                // J9's crafted files: a Copy button for each file it makes, and one to delete them.
+                if (c.Id == "J9")
+                {
+                    CHECK(c.Commands.size() == 6);
+                    for (const std::string& cmd : c.Commands) CHECK(!ScriptCall(cmd));
+                }
             }
         }
         for (const std::string& line : t.Template)
@@ -352,6 +358,21 @@ namespace
         CHECK(FillCommand("tools/x.ps1 -Dir <addon>", "C:/$(calc);x&y's") ==
               "powershell -NoProfile -ExecutionPolicy Bypass -File tools/x.ps1 -Dir 'C:/$(calc);x&y''s'");
         CHECK(Commands("no commands `here`").empty());
+        CHECK(ScriptCall("tools/x.ps1 -F") && ScriptCall("powershell -File x.ps1") && !ScriptCall("x.ps1x -F"));
+        // J9: a PowerShell line on a file in the addon folder, pasted as it is, the path filled in.
+        {
+            const auto l = Commands("Run `'/s ' + ('{' * 3) | Set-Content -Encoding ascii -LiteralPath <addon>\\imports\\b.txt`\n"
+                                    "and `Set-Content -Path <addon>\\x.txt` (not a -LiteralPath line).");
+            CHECK(l.size() == 1);
+            if (l.size() == 1)
+            {
+                CHECK(!ScriptCall(l[0]));
+                CHECK(FillCommand(l[0], "C:\\GW2\\addons\\Chat") ==
+                      "'/s ' + ('{' * 3) | Set-Content -Encoding ascii -LiteralPath C:\\GW2\\addons\\Chat\\imports\\b.txt");
+                CHECK(FillCommand(l[0], "C:\\Program Files\\GW2's") ==
+                      "'/s ' + ('{' * 3) | Set-Content -Encoding ascii -LiteralPath 'C:\\Program Files\\GW2''s\\imports\\b.txt'");
+            }
+        }
         const Tests t = ParseTests("## Priority 1: x\n\n### X. Rec\n\nIntro `tools/a.ps1`.\n\n**X1. One.** Run `tools/b.ps1 -F`.\n\n## Report template\n");
         CHECK(t.Sessions.size() == 1);
         if (t.Sessions.size() == 1)

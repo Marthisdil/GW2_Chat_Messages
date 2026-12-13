@@ -241,17 +241,25 @@ namespace Checklist
             const size_t ps1 = squeezed.find(".ps1");
             const bool isScript = ps1 != std::string::npos && (ps1 + 4 == squeezed.size() || squeezed[ps1 + 4] == ' ') &&
                                   squeezed.find(' ') >= ps1; // the script comes first: "tools\x.ps1 -Key F1"
-            if (!isPs && !isScript) continue;
+            // A PowerShell line that works on a file in the addon folder (J9's crafted files).
+            const bool isLine = squeezed.find("-LiteralPath <addon>") != std::string::npos;
+            if (!isPs && !isScript && !isLine) continue;
             if (std::find(out.begin(), out.end(), squeezed) == out.end()) out.push_back(squeezed);
         }
         return out;
     }
 
+    bool ScriptCall(const std::string& aCommand)
+    {
+        if (aCommand.compare(0, 11, "powershell ") == 0) return true;
+        const std::string first = aCommand.substr(0, aCommand.find(' '));
+        return first.size() >= 4 && first.compare(first.size() - 4, 4, ".ps1") == 0;
+    }
+
     std::string FillCommand(const std::string& aCommand, const std::string& aAddonDir)
     {
-        std::string cmd = aCommand.compare(0, 11, "powershell ") == 0
-                              ? aCommand
-                              : "powershell -NoProfile -ExecutionPolicy Bypass -File " + aCommand;
+        const bool bare = aCommand.compare(0, 11, "powershell ") != 0 && ScriptCall(aCommand);
+        std::string cmd = bare ? "powershell -NoProfile -ExecutionPolicy Bypass -File " + aCommand : aCommand;
         std::string out;
         size_t i = 0;
         while (i < cmd.size())
