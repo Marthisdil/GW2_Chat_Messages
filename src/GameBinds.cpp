@@ -508,6 +508,26 @@ const GameBinds::AddonBind* GameBinds::FindAddon(const Table& aTable, const Comb
     return nullptr;
 }
 
+bool GameBinds::CtrlVTaken(const Table& aTable, Use& aOut)
+{
+    Combo ctrlV;
+    ctrlV.Key  = 'V';
+    ctrlV.Ctrl = true;
+    const std::vector<Use> uses = FindGames(aTable, ctrlV);
+    if (!uses.empty())
+    {
+        aOut = uses[0];
+        return true;
+    }
+    if (const AddonBind* bind = FindAddon(aTable, ctrlV))
+    {
+        aOut.Name       = bind->Identifier;
+        aOut.Translated = false;
+        return true;
+    }
+    return false;
+}
+
 bool GameBinds::Stale(const Table& aTable, int64_t aNow)
 {
     return aTable.Source == ESource::Defaults || aNow - aTable.SourceTime > kStaleSec;

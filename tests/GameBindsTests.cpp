@@ -277,6 +277,50 @@ static void TestPickAndStale()
     CHECK(Stale(t, 1001 + kStaleSec));
 }
 
+// The paste path's check (AJ9): Ctrl+V on a game action or an addon key, as the files write it.
+static void TestCtrlVTaken()
+{
+    Use use;
+    Table defaults; // GW2's defaults: Ctrl+V is free
+    CHECK(!CtrlVTaken(defaults, use));
+
+    // The game's saved file after binding Dodge's second key to Ctrl+V (made up, in the game's form).
+    const std::string saved =
+        "<InputBindings>\r\n"
+        "    <action name=\"Dodge\" id=\"6\" device2=\"Keyboard\" button2=\"86\" mod2=\"2\"/>\r\n"
+        "</InputBindings>\r\n";
+    std::vector<Action> a;
+    CHECK(Parse(saved, a));
+    const Table t = TableOf(ESource::Saved, FromSaved(a));
+    CHECK(CtrlVTaken(t, use) && use.Name == "Dodge" && use.Translated);
+
+    // Ctrl+Shift+V or plain V (Dodge's default) isn't Ctrl+V.
+    const std::string other =
+        "<InputBindings>\r\n"
+        "    <action name=\"Dodge\" id=\"6\" device2=\"Keyboard\" button2=\"86\" mod2=\"3\"/>\r\n"
+        "</InputBindings>\r\n";
+    CHECK(Parse(other, a));
+    CHECK(!CtrlVTaken(TableOf(ESource::Saved, FromSaved(a)), use));
+
+    // Nexus' file: every action as it is.
+    const std::string nexus =
+        "<InputBindings>\r\n"
+        "  <action name=\"((UiSomethingNew))\" id=\"300\" device=\"Keyboard\" button=\"86\" mod=\"2\" />\r\n"
+        "</InputBindings>\r\n";
+    CHECK(Parse(nexus, a));
+    CHECK(CtrlVTaken(TableOf(ESource::Nexus, FromFull(a)), use) && use.Name == "Ui Something New" && !use.Translated);
+
+    // An addon's Nexus keybind on Ctrl+V.
+    Table addon;
+    AddonBind b;
+    b.Identifier = "KB_PASTE_THING";
+    b.Combo      = K('V', true);
+    addon.Addons.push_back(b);
+    CHECK(CtrlVTaken(addon, use) && use.Name == "KB_PASTE_THING" && !use.Translated);
+    addon.Addons[0].Combo = K('V', true, false, true); // Ctrl+Shift+V
+    CHECK(!CtrlVTaken(addon, use));
+}
+
 void RunGameBindsTests()
 {
     TestParseNexus();
@@ -286,4 +330,5 @@ void RunGameBindsTests()
     TestDefaults();
     TestAddonBinds();
     TestPickAndStale();
+    TestCtrlVTaken();
 }

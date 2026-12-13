@@ -130,8 +130,9 @@ were read, and any file that couldn't be used. Its buttons:
   saved some).
 
 The files are also read when the game starts, when you click **Set...** or look at a hotkey and
-the last read is over a minute old, and when you click **Check now** in Check my setup. A file
-that hasn't changed isn't read again.
+the last read is over a minute old, when you click **Check now** in Check my setup, and at
+every send (a pasted line checks that Ctrl+V isn't one of your keys). A file that hasn't changed
+isn't read again.
 
 <!-- screenshot: game-keys-settings.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Game keys section in the settings' General tab.*

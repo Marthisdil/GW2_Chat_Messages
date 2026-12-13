@@ -1155,42 +1155,6 @@ namespace
         if (aAlert) Alert(Fmt(ChatWait::DropAlert(aResult.Why), ("\"" + s_ChatWaitName + "\"").c_str()));
     }
 
-    // Whether Ctrl+V is free in the player's key files, for a pasted line (Sender::CtrlV). Once per
-    // send, on the render thread (KeyFiles::Current). The files are read again (on the writer
-    // thread) when the last read is over a minute old, so a key changed since counts from the
-    // next send on, also while the library is closed.
-    Sender::CtrlV CtrlVNow()
-    {
-        Sender::CtrlV c;
-        KeyFiles::Refresh(ImGui::GetTime(), KeyFiles::kMaxAgeSec);
-        const std::shared_ptr<const GameBinds::Table> table = KeyFiles::Current();
-        if (table->Source == GameBinds::ESource::Defaults && KeyFiles::Reading()) return c; // still being read
-        Hotkey::Combo ctrlV;
-        ctrlV.Key  = 'V';
-        ctrlV.Ctrl = true;
-        const std::vector<GameBinds::Use> uses = GameBinds::FindGames(*table, ctrlV);
-        if (!uses.empty())
-        {
-            c.State = Sender::ECtrlV::Bound;
-            c.Bound = uses[0].Translated ? std::string(Localization::LookupText(uses[0].Name)) : uses[0].Name;
-            return c;
-        }
-        if (const GameBinds::AddonBind* bind = GameBinds::FindAddon(*table, ctrlV))
-        {
-            c.State = Sender::ECtrlV::Bound;
-            c.Bound = bind->Identifier;
-            return c;
-        }
-        static bool s_LoggedNoAddonKeys = false; // once per session
-        if (!table->AddonsRead && !s_LoggedNoAddonKeys)
-        {
-            s_LoggedNoAddonKeys = true;
-            LogF(LOGL_WARNING, "Nexus' InputBinds.json couldn't be read, so a pasted line's Ctrl+V can't rule out a Nexus or addon key on Ctrl+V.");
-        }
-        c.State = Sender::ECtrlV::Free;
-        return c;
-    }
-
     // aWaitedSec >= 0: a macro held by ChatWait, now due (it's never held again).
     void SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
     {
@@ -1282,7 +1246,12 @@ namespace
                 pickedLines = RandomLine::Only(aMacro.Lines, pick);
             }
         }
-        if (error.empty() && Sender::Start(aMacro.Id, aMacro.RandomLine ? pickedLines : aMacro.Lines, error, CtrlVNow()))
+        // The key files read again now, whatever the last read's age: a macro with a pasted line
+        // checks Ctrl+V in this read on the sender thread (Sender::Start), so a key saved in the
+        // game a moment ago counts (in-game check AJ9). Only file dates are looked at unless one
+        // changed, and that on the writer thread.
+        if (error.empty()) KeyFiles::Refresh(ImGui::GetTime(), 0.0);
+        if (error.empty() && Sender::Start(aMacro.Id, aMacro.RandomLine ? pickedLines : aMacro.Lines, error))
         {
             s_SendPick = {};
             if (aMacro.RandomLine)

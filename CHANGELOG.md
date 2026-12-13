@@ -13,7 +13,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   away. Only lines that need it are pasted, and only with symbols the game's chat can show (a
   red line in the editor says so, with a **Why?** link to the wiki). It never pastes while you
   hold a key, never into another window, never loses an image or file on your clipboard (it
-  refuses instead), and keeps the line out of Windows' clipboard history. Symbols the game
+  refuses instead), and keeps the line out of Windows' clipboard history. If Ctrl+V is one of
+  your keys in the game (saved with **Save Bindings**) or in Nexus, the line is refused, and
+  that's checked again at every send, so a key you've just saved counts. Symbols the game
   can't show even pasted (☀, emoji, Greek, Cyrillic...) are still refused.
 - **One click to fix a line with characters that can't be sent.** The red line under such a
   line now asks "Replace characters that can't be sent with a space?". **Yes** turns each of
