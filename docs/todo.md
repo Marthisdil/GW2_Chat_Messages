@@ -39,9 +39,9 @@ Notepad's and Chromium's extra formats, the Ctrl+V events and hold), `src/Clipbo
 `SendPlan`'s `Paste` step and `Sender.cpp`'s `PasteText`, the editor's red lines with **Why?**,
 in-game session AJ. Decided when built (owner's go, 2026-12-12): the player's clipboard goes back
 right after the paste, before Enter (AH's E3); Ctrl is held 2 drawn frames and at least 30 ms,
-at most 500 ms. **Still to do:** the picker's paste list (section 3), the "pasted" tags in the
-quick menu and the tree (to decide with the UI), and the full audit of the input path before the
-release that ships it. The rest of this item is the history of the decision.
+at most 500 ms. **Still to do:** the full audit of the input path before the release that ships
+it; the "pasted" tags and the picker's paste list are in section 2 ("Pasted lines: the
+follow-ups"). The rest of this item is the history of the decision.
 
 The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
 (on a Western PC) is refused (`docs/design.md`, "Typed as code page bytes"). The game's chat box
@@ -234,8 +234,8 @@ step 4's A and B, except where B says otherwise):
   section there on pasting once it's built). The link uses `Storage::OpenWebPage` (built-in
   `https://` addresses only, as the error window's report link). This replaces today's red
   "won't be sent" text for those lines; a character the game can't show even pasted (outside the
-  tested groups) could get its own warning, to decide when it's built. The quick menu and the
-  library tree could mark such macros too (a small "pasted" tag), to be decided with the UI.
+  tested groups) could get its own warning, to decide when it's built. The quick menu's and the
+  library tree's "pasted" tags: section 2, "Pasted lines: the follow-ups".
 - **The player's clipboard is never lost:** paste only when the clipboard is empty or holds text
   only; otherwise refuse with an error ("Your clipboard holds an image or a file..."). No copying
   every format (delay-rendered formats, as Excel's, can hang or be huge).
@@ -338,6 +338,28 @@ Proposed, to confirm when it's built (my calls):
   hotkeys still follow them.
 - In-game checks: a new session for pinning (the menus, the boxes, the order, the 10 limit, with
   Advanced options off and on); screenshots of the pinned rows with their icon.
+
+### Pasted lines: the follow-ups (added 2026-12-12, owner: left out of the paste path's PR)
+
+The paste path (section 1, "Special characters the code page lacks"; `docs/design.md`, "Pasting
+characters the code page lacks") sends a line with symbols the code page lacks by pasting it.
+Two things were left out of its PR:
+
+1. **"Pasted" tags in the quick menu and the library tree.** A macro with a line that will be
+   pasted gets a small tag (like the channel tags), so the player knows before sending that the
+   clipboard is used for a moment; its tooltip says why and links nowhere (the editor's red line
+   has the **Why?** link). A macro whose line is refused (a character not even pastable) could get
+   the error colour instead. Cached per macro with the other per-macro strings (`s_TreeGen`,
+   `CLAUDE.md`, "Frame rate"): never `CodePage::Missing` per macro per frame. To decide with the
+   UI: the tag's text (`pasted`, a clipboard icon), and whether the quick menu shows it or only
+   the tree. **Advanced option?** No: it only says what already happens, like the editor's red
+   line.
+2. **The special character picker's paste list** (needs the picker itself: section 3, "Special
+   character picker"; it can be built with it, or right after). The characters on
+   `PasteRules::Allowed` that this PC's code page lacks (★ ♥ ← → ■ ● ① ...) are clickable instead
+   of dimmed, in their own group marked "pasted" ("will be pasted", no setting: owner,
+   2026-12-10), and the hover says "Pasted into chat (no Alt code)". Characters on neither list
+   stay dimmed ("Can't be sent from this PC"). **Advanced option?** No: the same as the picker.
 
 ### Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
 
@@ -797,9 +819,8 @@ be clicked into a message.
   number pad), "Pasted into chat (no Alt code)", or "Can't be sent from this PC". The full design
   and how Alt codes work: `docs/reference/gw2-chat-characters.md`, "How a player can type them"
   and "What this means for the picker". **Advanced option?** No (the same as the picker).
-- **If the paste path is built** ("Special characters the code page lacks", section 1): the
-  dimmed characters the game's chat font draws (★ ♥ ← → ■ ● ① ...) become clickable, marked
-  "will be pasted" (no setting: owner, 2026-12-10). The picker is the natural way to use it.
+- **The paste list** (the paste path is built, 2026-12-12): section 2, "Pasted lines: the
+  follow-ups", part 2.
 - The wiki already says a picker is planned (FAQ, Editing macros).
 
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
