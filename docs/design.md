@@ -1847,8 +1847,8 @@ Rules this addon follows:
     sender thread waits for it (`CtrlVNow` in `Sender.cpp`, up to 2 s, else refused as "still being
     read") before anything is sent, then checks Ctrl+V in that table (`GameBinds::CtrlVTaken`).
     In-game check AJ9 found that the table from an earlier read let a Ctrl+V saved just before
-    the send through (2026-12-13). A read only looks at the files' dates and sizes and parses a
-    file again only when one changed. The game writes its keys only on **Save Bindings**, so a
+    the send through (2026-12-13). A read lists the InputBinds folder, looks at the files' dates
+    and sizes, and parses a file again only when one changed. The game writes its keys only on **Save Bindings**, so a
     key changed without saving can't be seen. It logs once when Nexus' `InputBinds.json` can't be
     read (an addon key on Ctrl+V can't be ruled out then).
   - **The Ctrl+V** (`Sender.cpp`, `PasteText`, sender thread): `SendInput` with left Ctrl down,

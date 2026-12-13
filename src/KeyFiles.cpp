@@ -38,9 +38,11 @@ namespace
     // A file's identity, so an unchanged one isn't read again (writer thread only).
     struct Stamp
     {
-        int64_t  Time = 0; // Unix seconds, 0: missing
+        int64_t  Time = 0;  // Unix seconds, 0: missing
+        uint64_t Ticks = 0; // the full last-write time (100 ns steps): a re-save within the same
+                            // second at the same size (Ctrl+V -> Alt+V) is still a change
         uint64_t Size = 0;
-        bool operator==(const Stamp& o) const { return Time == o.Time && Size == o.Size; }
+        bool operator==(const Stamp& o) const { return Time == o.Time && Ticks == o.Ticks && Size == o.Size; }
     };
     struct Cached
     {
@@ -64,7 +66,8 @@ namespace
         t.HighPart = d.ftLastWriteTime.dwHighDateTime;
         // 100 ns steps since 1601 -> seconds since 1970.
         const int64_t secs = static_cast<int64_t>(t.QuadPart / 10000000ULL) - 11644473600LL;
-        s.Time = secs > 0 ? secs : 1;
+        s.Time  = secs > 0 ? secs : 1;
+        s.Ticks = t.QuadPart;
         s.Size = (static_cast<uint64_t>(d.nFileSizeHigh) << 32) | d.nFileSizeLow;
         return s;
     }
