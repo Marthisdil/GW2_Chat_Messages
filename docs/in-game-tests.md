@@ -96,9 +96,9 @@ current build.
 |---|---|---|---|---|---|
 | 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
-| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) and AG6 (Alt codes in chat) not run yet. | Can wait |
+| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) not run yet. AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | Not run yet | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13, in Done). AJ3, AJ8 and AJ9 not run yet; AJ12 new (needs `089130c` or newer). | Before |
 | 6 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 7 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 8 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -109,15 +109,15 @@ current build.
 | 13 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 14 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 15 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
-| 16 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (new, 2026-12-10: Alt codes and pasting in the editor) not run yet. | Can wait |
+| 16 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 17 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
 | 18 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
 | 19 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 20 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
 | 21 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 22 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 23 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Not run yet | Can wait |
-| 24 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
+| 23 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
+| 24 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
 | 25 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 26 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
 | 27 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files) not run yet. | Can wait |
@@ -236,22 +236,6 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 `my own text` in Notepad, unless the check says otherwise; after it, press Ctrl+V in Notepad to
 see what's on the clipboard.
 
-**AJ1. The editor's red lines.** Open `Paste`: under its line, a red line says it will be pasted
-and names ★ (U+2605), ♥ (U+2665), → (U+2192), with a **Why?** link; hovering the red line shows
-the tooltip (the chat box may show a pasted symbol as blank). Click **Why?**: the wiki's Editing
-macros page opens at "Pasted lines". Add a second line `sun ☀`: its red line says ☀ can't show
-in chat, not even pasted, and won't be sent. Make it a whisper to `Na★me`: the recipient's own
-red line. Change it to the current channel with the text `/s ★`: "pasted text can't start with
-/". Delete that second line. **Preview** shows "(the message is pasted with Ctrl+V, not typed)".
-The same with Advanced options off and on. Pass if every line reads as described.
-
-**AJ2. Sending it.** **Send now** on `Paste`: chat opens, `/s ` is typed, the message appears
-and is sent: ★ ♥ → show in Say. Notepad's Ctrl+V gives `my own text`. Then set the hotkey
-Ctrl+Shift+F2 on `Paste` and press it (let go normally): sent the same way, and your clipboard
-is back. Afterwards Tab still targets, and Ctrl, Shift and Alt aren't stuck (Ctrl+click and
-Shift+click do what they normally do). Pass if both send, the clipboard is back both times, and
-no key is stuck.
-
 **AJ3. Keys held.** (Holding Ctrl, Shift or Alt for more than half a second stops any send before
 chat opens, as before: hold the other keys here.) Press Ctrl+Shift+F2, let go of Ctrl and Shift
 at once but keep F2 down for about 1 second, then let go: it waits, then pastes and sends. Do it
@@ -260,25 +244,6 @@ closes, nothing is sent, and Notepad's Ctrl+V gives `my own text`. Hold the righ
 (camera turn) and press the hotkey with the other hand, keep the button down 3 seconds: the
 same error. Pass if nothing is ever sent or
 pasted while a key or button is held, and no key is stuck after.
-
-**AJ4. A picture on the clipboard.** Take a screenshot with Win+Shift+S (it goes on the
-clipboard). Send `Paste`: the error window says your clipboard holds something that isn't plain
-text, before chat opens; nothing is sent. Paste into Paint: the screenshot is still there. Then
-copy a file in Explorer and send again: the same refusal. Pass if both are refused and nothing is
-lost.
-
-**AJ5. An empty clipboard.** Clear the clipboard (Win+V, **Clear all**; or restart the PC
-and copy nothing), then send `Paste`: it's sent, and afterwards Notepad's Ctrl+V pastes
-nothing. Pass if it's sent and the clipboard is empty again.
-
-**AJ6. Text from other programs.** Copy a sentence in Windows 11 Notepad and send `Paste`: sent,
-and the sentence is back. Copy a sentence from a web page in Edge or Chrome and send again: sent,
-and the sentence is back (as plain text: its formatting is gone). Pass if both send and the
-text is back.
-
-**AJ7. Clipboard history.** With clipboard history on (Win+V), send `Paste` twice, then open
-Win+V: `★ paste test ♥ →` isn't in the list (your own copies are). Pass if the line never shows
-there.
 
 **AJ8. A whisper and two lines.** Make `Paste2` with two Say lines: `plain line`, then `→ second
 ★`. Send it: both arrive, in order. Make a whisper macro to someone (or your alt) with the
@@ -292,16 +257,6 @@ them again when they're older, and the next send uses them). Send `Paste`: the e
 Ctrl+V is a key here and names the action; nothing is sent. Put the action back as it was, save
 the bindings again, read them again, and send: sent. Pass if it's refused while bound and sent
 once free.
-
-**AJ10. A low frame rate.** In the game's Graphics Options, set the frame limiter to its lowest
-(30 fps, or "Low"), then send `Paste` three times, a few seconds apart: each is pasted and sent.
-Put the limiter back. Pass if all three arrive whole.
-
-**AJ11. Alt-Tab away.** Click **Send now** on `Paste` and press Alt+Tab at once, so another
-window is in front when it would paste (it may take a few tries to catch it). Either it was
-sent before you left, or the error says the game window wasn't in front (or a key was held), and
-nothing was pasted into the other window. Back in the game, chat is closed and the clipboard is
-`my own text`. Pass if the paste never lands in another window.
 
 **AJ12. Replacing characters that can't be sent.** Make `Fix` (Guild 2) with
 the line `▀☆Squirrels!★ join  us!▀`. Under it, the red line names ▀ (U+2580) and ends with
@@ -445,76 +400,18 @@ Options. Start with **Advanced options** off.
 
 ### AI. Help menu
 
-All new (2026-12-12). The **?** button at the end of the library's toolbar opens a menu of four
-links. Start with **Advanced options** off.
-
-**AI1. The links.** In the library's toolbar, **?** sits just before the gear (the gear stays
-last), as tall as the gear; its tooltip says "Help: report a problem, suggest a feature, or read
-the FAQ and the wiki." Click it: a menu opens under it with **Report a problem**, **Suggest a
-feature**, **FAQ** and **Wiki**. Hover each: its tooltip says what opens and shows its address.
-Click each in turn (in full screen the browser opens behind the game: Alt+Tab to it):
-**Report a problem** opens the addon's bug report form on GitHub, **Suggest a feature** the idea
-form, **FAQ** the wiki's FAQ page, **Wiki** the wiki's Home page. The game keeps running, and no
-key reaches the game. Click outside the menu: it closes. Tick **Advanced options**: the same
-button and the same four links. Untick it again.
-
-**AI2. It fits or wraps.** At the smallest text size, then the biggest (gear > Look and language >
-**Text size**), with the library window wide, then narrow: the toolbar's buttons stay whole, and
-what doesn't fit moves to the next line, **?** and the gear together at the end (never cut off or
-overlapping). The menu opens fully on screen at both sizes, with its texts whole.
+AI1 and AI2 passed (`107273f`): their text is in [Done](#done-passed-checks).
 
 ### Z. Send log
 
-All new (2026-12-02). The **Send log** lists your last 50 sends and what happened to each. Use
-the `Test` folder from A3 (`Say` on Ctrl+F1 from F1, `Two`, `Whisper`).
-
-**Z1. Opening it.** In the library's toolbar, **Send log** sits just before the gear; its tooltip
-says "Your last sends and what happened to each: sent, or why not." Click it: the **Send log**
-window opens in front, with a grey line saying what it lists and that it's kept until the game
-closes without what your lines say, **Copy to clipboard**, **Clear**, and (before any send)
-"Nothing sent yet." with a grey note about hotkeys pressed while a text box is open. Close it
-with its x. Right-click the chat bubble icon: **Send log** is under **Settings** and opens it
-too. Move and resize it, close it and open it again: it keeps its place and size. At the biggest
-text size its text and buttons fit, and the window grows to match.
-
-**Z2. Sends listed.** With the Send log open, send `Say` with **Send now**, `Two` from the quick
-menu, and `Say` with Ctrl+F1. Newest first, each row has:
-- the time (your clock, `14:03:22`), the macro's name, **Send now** / **Quick menu** /
-  **Hotkey** with `Ctrl+F1` in grey under it, the channels (`Say`; `Two`'s two), and **Sent** in
-  green with "Sent 1 line." or "Sent 2 lines.";
-- while `Two` is going out, its row says **Sending** in grey, then turns into **Sent**;
-- `Whisper` (send it): its channels say "Whisper", without the name;
-- the game keeps its input while the window is open: move, turn the camera, use skills.
-
-**Z3. Refused, failed and ignored.**
-- Hold Shift and click **Send now** on `Say` (as in D2): a **Refused** row in yellow with the
-  "Shift, Ctrl, Alt or Windows key is held down" reason (and the error window, as before);
-- send `Two` and press Escape while it's going out (as in D5): its row becomes **Failed** in red,
-  with the reason;
-- send `Two` from the library and press Ctrl+F1 while it's still going out: a grey **Ignored**
-  row for `Say` (Hotkey), "Another macro was still sending.";
-- press Ctrl+F1 three times quickly: one **Sent** row, then one **Ignored x2** row ("Pressed again
-  within a second of its last send."), not two rows;
-- *(advanced option)* with **Cooldown:** 10 on `Say` (F9), press Ctrl+F1 twice: **Sent**, then
-  **Ignored** "Its cooldown wasn't over yet."; set it back to 0;
-- open chat and press Ctrl+F1 while typing: nothing is sent and nothing is listed (the hotkey
-  went to the chat box).
-
-**Z4. Copy, clear and privacy.** Click **Copy to clipboard** ("Copied." shows) and paste into
-Notepad: one line per row, newest first, like `14:03:22  Sent  "Say" (Hotkey Ctrl+F1, Say): Sent 1
-line.`; the text of your lines (`test 1`...) and the whisper's name appear nowhere. Click
-**Clear**: "Nothing sent yet." again. Fill it again, then restart the game (or reload the addon in
-Nexus): it's empty. In the addon folder, no new file holds the log.
+All new (2026-12-02). The **Send log** lists your last 50 sends and what happened to each. Z1 to
+Z4 and Z6 passed (`107273f`, in [Done](#done-passed-checks)); Z5 is left (it needs session K's
+link).
 
 **Z5. From a failed send.** *(Advanced options off)* **Send now** on a macro linked to a text file
 (session K): a **Refused** row with the "advanced option" reason. Then do N5's failed send: the
 error window's **Send log** opens the window in front of the library (or brings it forward if
 it's open behind), and the error window stays in front of it until you click **OK**.
-
-**Z6. Many sends.** Send macros (or press a hotkey) until the log has more than 50 rows' worth:
-it shows 50, the oldest dropped, and the window scrolls with the column titles staying at the
-top. With 50 rows shown, the game doesn't stutter while the window is open (watch the frame rate,
-or use the frame recorder, session X).
 
 ### H. Filters (where a macro is active)
 
@@ -978,12 +875,11 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-AJ1  AJ2  AJ3  AJ4  AJ5  AJ6  AJ7  AJ8  AJ9 (which action did you bind?):  AJ10 (fps):  AJ11 (tries needed):  AJ12
+AJ3  AJ8  AJ9 (which action did you bind?):  AJ12
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
-AI1  AI2 (both sizes: anything cut off?):
-Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
+Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I6
 J9
@@ -1028,6 +924,14 @@ Progress table.
 | AH6 | Answered | `643d72d` | With E6b, the box showed the text copied before E3, not `E3 AFTER`: the game reads the clipboard during the Ctrl+V itself (E3 put `E3 AFTER` on 0 ms after the paste), and the text was back on the clipboard. E3 refused text copied from Windows 11 Notepad (it adds "DataObject", "Ole Private Data" and "EnterpriseDataProtectionId") or a Chromium browser ("HTML Format"); the text from E4b's **Copy** (text only) was used instead. |
 | AH7 | Answered | `643d72d` | E4a (`/p abc`, a line break, `def`): the box switched to party chat and showed `abc def`; the line break became a space and nothing was sent. E4b (250 characters): the ruler stopped at 199, the same limit as typing. |
 | AH8 | Passed | `643d72d` | The "Char lab" log lines came with the report. |
+| AJ1 | Passed | `107273f` | The editor's red lines, Advanced options off and on. |
+| AJ2 | Passed | `107273f` | Sent by Send now and by hotkey; ★ ♥ → show in Say, the clipboard back. |
+| AJ4 | Passed | `107273f` | A picture and a file on the clipboard refused, nothing lost. Note: the error text shows on screen, but may be cut off at smaller resolutions (owner, 2026-12-13; to look into). |
+| AJ5 | Passed | `107273f` | An empty clipboard. |
+| AJ6 | Passed | `107273f` | Text copied from Windows 11 Notepad and a Chromium browser. |
+| AJ7 | Passed | `107273f` | Kept out of clipboard history. |
+| AJ10 | Passed | `107273f` | A low frame rate. |
+| AJ11 | Passed | `107273f` | Alt-Tab away: never pasted into another window. |
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
 | A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |
@@ -1158,6 +1062,13 @@ Progress table.
 | Y7 | Passed | `2ca43dd` | Tabs and sections. |
 | Y8 | Passed | `2ca43dd` | Check my setup. |
 | Y9 | Passed | `2ca43dd` | Channel names after macros. |
+| AI1 | Passed | `107273f` | The Help menu's four links, Advanced options off and on. |
+| AI2 | Passed | `107273f` | The toolbar fits or wraps at both text sizes. |
+| Z1 | Passed | `107273f` | Opening the Send log. |
+| Z2 | Passed | `107273f` | Sends listed. |
+| Z3 | Passed | `107273f` | Refused, failed and ignored. |
+| Z4 | Passed | `107273f` | Copy, clear and privacy. |
+| Z6 | Passed | `107273f` | Many sends. |
 | I1 | Passed | `2ca43dd` | Time and random. |
 | I2 | Passed | `2ca43dd` | Removed placeholders. |
 | I3 | Passed | `2ca43dd` | Left alone. |
