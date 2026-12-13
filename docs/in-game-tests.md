@@ -499,7 +499,8 @@ and save. In PowerShell run `ipconfig /flushdns`, then `ping api.guildwars2.com`
 its line: `{map}` fails, the error window says the GW2 API "couldn't be reached", and nothing is
 sent. The game doesn't stutter while it tries. Note any other error the addon shows (the map
 list's refresh may fail too). Afterwards remove the line from `hosts`, save, and run
-`ipconfig /flushdns` again; `{map}` works after the next map change.
+`ipconfig /flushdns` again; `{map}` works again within about 5 minutes (a failed map is asked
+for again after 5 minutes).
 
 ### J. Import and export
 
