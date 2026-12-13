@@ -38,8 +38,8 @@ namespace Sender
     void Init();     // in AddonLoad, after g_Api is set
     void Shutdown(); // in AddonUnload: stops and joins the thread, removes the WndProc hook
 
-    // Whether Ctrl+V is free in the player's key files (KeyFiles, render thread only), handed to
-    // the sender with the macro: a pasted line is refused unless it's Free.
+    // Whether Ctrl+V is free in the player's key files (KeyFiles), checked on the sender thread
+    // before a macro with a pasted line sends anything: refused unless it's Free.
     enum class ECtrlV { Reading, Free, Bound };
     struct CtrlV
     {
@@ -48,8 +48,10 @@ namespace Sender
     };
 
     // Starts sending (returns at once). False with aError set if it can't start.
-    // Safe to call from any thread (render thread, keybind threads).
-    bool Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError, const CtrlV& aCtrlV = {});
+    // Safe to call from any thread (render thread, keybind threads). A macro that may paste a
+    // line needs KeyFiles::Refresh(now, 0) on the render thread right before: the sender waits
+    // for that read and checks Ctrl+V in what it read.
+    bool Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError);
 
     // Render thread, once per frame: the sender's whisper pauses count drawn frames.
     void FrameRendered();

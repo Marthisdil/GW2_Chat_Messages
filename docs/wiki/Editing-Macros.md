@@ -258,7 +258,10 @@ A pasted line can't be sent when:
 
 - your **clipboard holds a picture, a file** or anything that isn't plain text (it would be
   lost): copy some text, or clear the clipboard, and send again;
-- **Ctrl+V is one of your keys** in the game or in Nexus: give that action another key;
+- **Ctrl+V is one of your keys** in the game or in Nexus: give that action another key. The
+  addon reads your game keys from the file the game writes when you click **Save Bindings**
+  (Options > Control Options), again at every send, so save them after changing a key (see
+  [Game keys](Game-Keys));
 - you **hold a key** for more than 2 seconds after starting it (let go of the hotkey);
 - its message **starts with `/`**: pick the channel in the list instead of writing the command;
 - a **whisper's name** has such a character (names are always typed).

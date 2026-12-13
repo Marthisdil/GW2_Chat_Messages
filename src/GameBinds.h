@@ -140,6 +140,9 @@ namespace GameBinds
     bool FindGame(const Table& aTable, const Hotkey::Combo& aCombo, std::string& aName, bool& aTranslated);
     // The addon bind on aCombo, or nullptr.
     const AddonBind* FindAddon(const Table& aTable, const Hotkey::Combo& aCombo);
+    // What Ctrl+V does (the paste path's check, Sender.cpp): the first game action on it, else
+    // the Nexus or addon bind on it (its Identifier, never translated). False: Ctrl+V is free.
+    bool CtrlVTaken(const Table& aTable, Use& aOut);
     // Check my setup's note: only the defaults are known, or the file is older than kStaleSec.
     bool Stale(const Table& aTable, int64_t aNow);
 }

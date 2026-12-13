@@ -17,7 +17,9 @@
 
 #include "Clipboard.h"
 #include "CodePage.h"
+#include "GameBinds.h"
 #include "Globals.h"
+#include "KeyFiles.h"
 #include "Localization.h"
 #include "MapNames.h"
 #include "Mumble.h"
@@ -37,6 +39,7 @@ namespace
     constexpr int kBindHoldMs          = 30;
     constexpr int kPollMs              = 10;
     constexpr int kFrameWaitTimeoutMs  = 1500; // a pause's frames must be drawn within this
+    constexpr int kKeyFilesWaitMs      = 2000; // a pasted line waits this long for the key files' read
 
     // --- Game state ----------------------------------------------------------------------------
 
@@ -199,7 +202,6 @@ namespace
     std::condition_variable s_JobCv;
     std::optional<std::vector<MacroTree::Line>> s_Job; // the macro's lines, placeholders not filled in yet
     uint64_t                s_JobMacro = 0;
-    Sender::CtrlV           s_JobCtrlV;   // Ctrl+V in the key files, as the render thread saw it at the start
 #ifdef CHATMSG_CHAR_LAB
     std::function<void()>   s_LabJob; // a character lab try (Sender::StartLab), instead of a macro
     bool HasLabJob() { return static_cast<bool>(s_LabJob); }
@@ -341,6 +343,30 @@ namespace
         return {};
     }
 
+    // Whether Ctrl+V is free in the player's key files, for a macro with a pasted line. Sender
+    // thread, once per send, before anything is sent. The render thread asked for a fresh read
+    // right before Start (KeyFiles::Refresh), so this waits for that read (bounded) and checks
+    // the table it made: a key saved in the game just before the send counts (AJ9), never the
+    // table from an earlier read. Still reading after kKeyFilesWaitMs: refused (Reading).
+    Sender::CtrlV CtrlVNow()
+    {
+        Sender::CtrlV c;
+        if (!WaitUntil([] { return !KeyFiles::Reading(); }, kKeyFilesWaitMs, s_Stop)) return c;
+        const std::shared_ptr<const GameBinds::Table> table = KeyFiles::Current();
+        GameBinds::Use use;
+        if (GameBinds::CtrlVTaken(*table, use))
+        {
+            c.State = Sender::ECtrlV::Bound;
+            c.Bound = use.Translated ? std::string(Localization::Translate(use.Name.c_str())) : use.Name;
+            return c;
+        }
+        static std::atomic<bool> s_LoggedNoAddonKeys{false}; // once per session
+        if (!table->AddonsRead && !s_LoggedNoAddonKeys.exchange(true))
+            LogF(LOGL_WARNING, "Nexus' InputBinds.json couldn't be read, so a pasted line's Ctrl+V can't rule out a Nexus or addon key on Ctrl+V.");
+        c.State = Sender::ECtrlV::Free;
+        return c;
+    }
+
     // Why Ctrl+V can't be pressed (it would also do something else), or "" when it's free.
     std::string CtrlVRefusal(const Sender::CtrlV& aCtrlV)
     {
@@ -460,8 +486,10 @@ namespace
         return {};
     }
 
-    std::string Run(const SendPlan::Plan& aPlan, uint64_t aMacro, const Sender::CtrlV& aCtrlV)
+    std::string Run(const SendPlan::Plan& aPlan, uint64_t aMacro)
     {
+        // Ctrl+V in the key files: read once, before anything is sent, only for a pasted line.
+        const Sender::CtrlV ctrlV = aPlan.LinesPasted > 0 ? CtrlVNow() : Sender::CtrlV{};
         // Before anything is sent: a macro with a pasted line needs Ctrl+V free and a clipboard
         // that can be put back (checked again before each paste).
         if (aPlan.LinesPasted > 0)
@@ -474,7 +502,7 @@ namespace
                     break;
                 }
             const std::string where = Localization::Fmt(TR("Line %zu: "), static_cast<size_t>(first + 1));
-            if (std::string why = CtrlVRefusal(aCtrlV); !why.empty()) return where + why;
+            if (std::string why = CtrlVRefusal(ctrlV); !why.empty()) return where + why;
             if (std::string why = ClipboardRefusal(Clipboard::Read()); !why.empty()) return where + why;
         }
 
@@ -555,7 +583,7 @@ namespace
             case EStep::Paste:
             {
                 if (!TextboxFocused()) return where + TR("chat closed while typing.");
-                if (std::string why = CtrlVRefusal(aCtrlV); !why.empty()) return where + why;
+                if (std::string why = CtrlVRefusal(ctrlV); !why.empty()) return where + why;
                 std::string why = PasteText(step.Text);
                 if (!why.empty())
                 {
@@ -656,7 +684,6 @@ namespace
         {
             std::vector<MacroTree::Line> lines;
             uint64_t macro = 0;
-            Sender::CtrlV ctrlV;
 #ifdef CHATMSG_CHAR_LAB
             std::function<void()> lab;
 #endif
@@ -677,7 +704,6 @@ namespace
                     lines = std::move(*s_Job);
                     s_Job.reset();
                     macro = s_JobMacro;
-                    ctrlV = s_JobCtrlV;
                 }
             }
 
@@ -705,7 +731,7 @@ namespace
             try
             {
                 error = Prepare(lines, plan);
-                if (error.empty()) error = Run(plan, macro, ctrlV);
+                if (error.empty()) error = Run(plan, macro);
             }
             catch (const std::exception& e)
             {
@@ -774,7 +800,7 @@ void Sender::Shutdown()
     s_Nexus = nullptr;
 }
 
-bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError, const CtrlV& aCtrlV)
+bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError)
 {
     if (s_Busy.exchange(true))
     {
@@ -796,7 +822,6 @@ bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines
         std::lock_guard<std::mutex> lock(s_JobMutex);
         s_Job = aLines;
         s_JobMacro = aMacroId;
-        s_JobCtrlV = aCtrlV;
     }
     s_JobCv.notify_one();
     return true;

@@ -1313,7 +1313,7 @@ but no getter), so the keys are read from files:
 - **When they're read** (on the writer thread, `Storage::Post` keyed "game_keys"): at load, on
   **Read them again** and **Done, read them now**, on **Check now**, and when **Set...** is
   clicked or a hotkey is on screen and the last read started over `KeyFiles::kMaxAgeSec` (60 s)
-  ago. A file whose time and size didn't change isn't read again, and a new table (with
+  ago, and at every send (the paste path's Ctrl+V check waits for that read). A file whose time and size didn't change isn't read again, and a new table (with
   `KeyFiles::Gen`) only comes when something changed. A request made while a read runs makes it
   read once more (a just-saved file is never missed). The Documents folder is looked up once at
   load, never per frame. The render thread only swaps a
@@ -1842,16 +1842,22 @@ Rules this addon follows:
     path (a stall, a stop at unload): a stalled game could otherwise still handle the queued
     Ctrl+V and paste the player's own text into the box. If no frame comes within 1.5 s, our
     line is left on the clipboard (the player's copy is lost, never pasted) and the error says
-    so. The Ctrl+V check reads the key files again when the last read is over a minute old
-    (`KeyFiles::Refresh`, from `CtrlVNow`), and logs once when Nexus' `InputBinds.json` can't be
+    so. The Ctrl+V check uses a fresh read of the key files: every send asks for one
+    (`KeyFiles::Refresh(now, 0)` in `Ui.cpp`'s `SendMacro`, right before `Sender::Start`), and the
+    sender thread waits for it (`CtrlVNow` in `Sender.cpp`, up to 2 s, else refused as "still being
+    read") before anything is sent, then checks Ctrl+V in that table (`GameBinds::CtrlVTaken`).
+    In-game check AJ9 found that the table from an earlier read let a Ctrl+V saved just before
+    the send through (2026-12-13). A read lists the InputBinds folder, looks at the files' dates
+    and sizes, and parses a file again only when one changed. The game writes its keys only on **Save Bindings**, so a
+    key changed without saving can't be seen. It logs once when Nexus' `InputBinds.json` can't be
     read (an addon key on Ctrl+V can't be ruled out then).
   - **The Ctrl+V** (`Sender.cpp`, `PasteText`, sender thread): `SendInput` with left Ctrl down,
     V down, V up, each tagged `PasteRules::kInputTag` in `dwExtraInfo` (`Hotkeys.cpp` ignores
     tagged messages), then left Ctrl up. Right before: no key or mouse button physically down
     (`GetAsyncKeyState`, read only; up to 2 s, else abort), the game the foreground window,
     `IsGameplay`, `IsGameFocused`, `IsTextboxFocused`. Ctrl+V must be unbound in the game's and
-    Nexus' key files (`Sender::CtrlV`, from `KeyFiles` on the render thread at the start;
-    refused while they're still being read). **Ctrl is held for 2 drawn frames and at least
+    Nexus' key files (`Sender::CtrlV`, from a fresh `KeyFiles` read on the sender thread before
+    anything is sent; refused while they're still being read). **Ctrl is held for 2 drawn frames and at least
     30 ms, at most 500 ms** (`PasteRules::Hold`): AH's E6a (Ctrl up in the same call, 1-2 ms)
     pasted nothing, E6b (2 frames, 33 ms) and E6c (50 ms) pasted; a fixed time would fail at a
     low frame rate, and the cap keeps the time short in which a key the player presses reaches

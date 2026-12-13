@@ -100,7 +100,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) not run yet. AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13, in Done). AJ3, AJ8 and AJ9 not run yet; AJ12 new (needs `089130c` or newer). | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 passed (`a5a22d0`, 2026-12-13), all in Done. AJ9 failed with `a5a22d0` (pasted while Ctrl+V was Dodge): re-test with the fix (`feature/aj9-ctrlv-fresh-keys` or newer). AJ12 not run yet (needs `089130c` or newer). | Before |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
@@ -239,27 +239,15 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 `my own text` in Notepad, unless the check says otherwise; after it, press Ctrl+V in Notepad to
 see what's on the clipboard.
 
-**AJ3. Keys held.** (Holding Ctrl, Shift or Alt for more than half a second stops any send before
-chat opens, as before: hold the other keys here.) Press Ctrl+Shift+F2, let go of Ctrl and Shift
-at once but keep F2 down for about 1 second, then let go: it waits, then pastes and sends. Do it
-again and keep F2 down for 3 seconds: an error says a key was still held 2 seconds later, chat
-closes, nothing is sent, and Notepad's Ctrl+V gives `my own text`. Hold the right mouse button
-(camera turn) and press the hotkey with the other hand, keep the button down 3 seconds: the
-same error. Pass if nothing is ever sent or
-pasted while a key or button is held, and no key is stuck after.
-
-**AJ8. A whisper and two lines.** Make `Paste2` with two Say lines: `plain line`, then `→ second
-★`. Send it: both arrive, in order. Make a whisper macro to someone (or your alt) with the
-message `♥ thanks`: the name is typed, the message pasted, and it arrives as a whisper. Pass if
-every line arrives as written and the clipboard is back after each.
-
-**AJ9. Ctrl+V as a game key.** In the game's Options, Control Options, bind Ctrl+V to an action
-you don't use (note what it was), then click **Save Bindings** at the bottom. On the addon's
-settings, click **Read them again** under the game keys (or wait over a minute: a send reads
-them again when they're older, and the next send uses them). Send `Paste`: the error says
-Ctrl+V is a key here and names the action; nothing is sent. Put the action back as it was, save
-the bindings again, read them again, and send: sent. Pass if it's refused while bound and sent
-once free.
+**AJ9. Ctrl+V as a game key.** *(re-test, 2026-12-13: it pasted with `a5a22d0`; every send now
+reads the key files again first)* In the game's Options, Control Options, bind Ctrl+V to an
+action you don't use (note what it was), then click **Save Bindings** at the bottom and save
+them (any name). The game writes your keys to that file only then: a key changed without Save
+Bindings can't be seen by the addon. Right away (no **Read them again**, no waiting), send
+`Paste`: the error says Ctrl+V is a key here and names the action; nothing is sent, chat
+doesn't open and your character doesn't do the action. Put the action back as it was, save the
+bindings again, and send right away: sent. Pass if it's refused while bound and sent once
+free, both on the first send after saving.
 
 **AJ12. Replacing characters that can't be sent.** Make `Fix` (Guild 2) with
 the line `▀☆Squirrels!★ join  us!▀`. Under it, the red line names ▀ (U+2580) and ends with
@@ -791,7 +779,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-AJ3  AJ8  AJ9 (which action did you bind?):  AJ12
+AJ9 (which action did you bind?):  AJ12
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
@@ -841,10 +829,12 @@ Progress table.
 | AH8 | Passed | `643d72d` | The "Char lab" log lines came with the report. |
 | AJ1 | Passed | `107273f` | The editor's red lines, Advanced options off and on. |
 | AJ2 | Passed | `107273f` | Sent by Send now and by hotkey; ★ ♥ → show in Say, the clipboard back. |
+| AJ3 | Passed | `a5a22d0` | Keys held: it waited for F2, refused after 2 s with F2 or the right mouse button held, nothing sent or pasted, no key stuck. |
 | AJ4 | Passed | `107273f` | A picture and a file on the clipboard refused, nothing lost. Note: the error text shows on screen, but may be cut off at smaller resolutions (owner, 2026-12-13; to look into). |
 | AJ5 | Passed | `107273f` | An empty clipboard. |
 | AJ6 | Passed | `107273f` | Text copied from Windows 11 Notepad and a Chromium browser. |
 | AJ7 | Passed | `107273f` | Kept out of clipboard history. |
+| AJ8 | Passed | `a5a22d0` | Two pasted lines in order, and a whisper with a typed name and a pasted message; the clipboard back after each. |
 | AJ10 | Passed | `107273f` | A low frame rate. |
 | AJ11 | Passed | `107273f` | Alt-Tab away: never pasted into another window. |
 | AK1 | Passed | `44fe326` | Fast typing: every character arrived, in order, in every field listed, Advanced options off and on. |
