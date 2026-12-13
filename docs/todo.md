@@ -33,6 +33,16 @@ The "Progress" table has where each session stands.
 B, not behind Advanced options, the allow-list settled by AG and AG2), so it's ready to build:
 the paste path on the input path (**Model:** Opus), then the picker's paste list.
 
+**The paste path: built 2026-12-12** (`feature/paste-path`; `docs/design.md`, "Pasting characters
+the code page lacks"): `src/PasteRules.*` (the allow-list, the clipboard check that accepts
+Notepad's and Chromium's extra formats, the Ctrl+V events and hold), `src/Clipboard.*`,
+`SendPlan`'s `Paste` step and `Sender.cpp`'s `PasteText`, the editor's red lines with **Why?**,
+in-game session AI. Decided when built (owner's go, 2026-12-12): the player's clipboard goes back
+right after the paste, before Enter (AH's E3); Ctrl is held 2 drawn frames and at least 30 ms,
+at most 500 ms. **Still to do:** the picker's paste list (section 3), the "pasted" tags in the
+quick menu and the tree (to decide with the UI), and the full audit of the input path before the
+release that ships it. The rest of this item is the history of the decision.
+
 The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
 (on a Western PC) is refused (`docs/design.md`, "Typed as code page bytes"). The game's chat box
 itself holds Unicode: pasted text arrives whole. The game still drops some characters even when

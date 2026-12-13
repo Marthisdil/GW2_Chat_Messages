@@ -157,7 +157,8 @@ can send them.
 | CJK ideographs (人 大 中 日 月 山 火 水 木 金 土 王 心 力 口 女) | 16 of 16 | |
 | Face pieces (ʖ ಠ ツ ¯ ° ᐛ ( ノ ) ヽ ┻ ━ ┳ ᕕ ᕗ) | ¯ ° ( ) ━ ┳ | the rest |
 
-**The characters that showed, outside Windows-1252** (a paste path's allow-list; AG2 found
+**The characters that showed, outside Windows-1252** (the paste path's allow-list,
+`PasteRules::Allowed` in `src/PasteRules.cpp`, 1,132 characters: change both together; AG2 found
 none of them blank at the smallest size):
 
 ```

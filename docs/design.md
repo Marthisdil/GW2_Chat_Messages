@@ -1743,7 +1743,8 @@ Rules this addon follows:
 
 - **Never use `SendInput` / `keybd_event`.** Keys and text go only to the game window, through
   `WndProc_SendToGameOnly` (or `PostMessage` to the game HWND). The OS keyboard state is never
-  touched.
+  touched. **One exception** (owner, 2026-12-12): the Ctrl+V of a pasted line, under the guards in
+  "Pasting characters the code page lacks" below.
 - **Type text with `WM_CHAR`**, not the clipboard. This leaves the user's clipboard alone and
   needs no Ctrl presses. If testing shows the game ignores `WM_CHAR`, the fallback is
   clipboard + paste with the clipboard restored afterwards. Any modifier we press is released in
@@ -1755,10 +1756,10 @@ Rules this addon follows:
   the bytes a keyboard would give (East Asian code pages: two per character). A character the
   PC's code page doesn't have (★, ♥, emoji on a Western PC) can't be typed at all:
   `SendPlan::Build` refuses the line and names the characters, the editor marks them under the
-  line, and the sender refuses again before typing. Only pasting with `SendInput` could send
-  them (Blish HUD does), which our input rules forbid: in-game session AF (2026-12-11) found
-  no message that types them (`WM_UNICHAR`, `WM_IME_CHAR`) and no paste without `SendInput`
-  (`docs/todo.md`, "Special characters the code page lacks"). **Not checked yet** (code review of
+  line, and the sender refuses again before typing. Only pasting with `SendInput` can send
+  them (Blish HUD does): in-game session AF (2026-12-11) found no message that types them
+  (`WM_UNICHAR`, `WM_IME_CHAR`) and no paste without `SendInput`, so those on the allow-list are
+  pasted (below) and the rest stay refused. **Not checked yet** (code review of
   SEC-045, 2026-12-09; only a Western PC with code page 1252 was tested):
   - Windows converts an ANSI window's `WM_CHAR` with the code page of the active keyboard
     layout, and we use the PC's ANSI code page (`GetACP`). A player whose layout's code page
@@ -1770,6 +1771,55 @@ Rules this addon follows:
     sent as its own `WM_CHAR`; the game must pair the bytes, as it does for a keyboard.
   If a player reports wrong letters, these are the places to look (and the keyboard layout's
   code page the likely fix).
+- **Pasting characters the code page lacks (owner, 2026-12-12; `docs/todo.md`, "Special
+  characters the code page lacks", step 4's B and step 5).** No setting, and not behind Advanced
+  options: it only acts on lines that can't be sent otherwise.
+  - **Which lines:** a message with characters `CodePage::Missing` flags, every one of them on
+    `PasteRules::Allowed` (the 1,132 characters of `docs/reference/gw2-chat-characters.md`,
+    "Pasted, every character": shown at the largest chat font size in session AG, none blank at
+    the smallest in AG2). Anything off the list refuses the line, as before. The channel command
+    (`/s `) and a whisper's recipient are still typed (a recipient with such a character is
+    refused); only the message is pasted (`SendPlan`'s `EStep::Paste`, after one drawn frame).
+    A pasted message may not start with `/` (`PasteRules::StartsCommand`; the game reads a
+    pasted command, AG). The 199-unit limit, control characters and SEC-013's placeholder rule
+    apply as for typed text (a pasted line break becomes a space, AH's E4a; a paste stops at
+    199, E4b).
+  - **The editor:** a red line under each such line ("This line will be pasted into chat, not
+    typed: it has ★ (U+2605) ...") with a **Why?** link to the wiki (Editing-Macros, "Pasted
+    lines"); characters off the list get their own red line ("... can't show in chat, not even
+    pasted ..."). Preview marks a pasted message.
+  - **The clipboard** (`src/Clipboard.*`, sender thread): checked before the macro starts and
+    again before each paste. Refused when it holds anything that isn't text
+    (`PasteRules::Check`: text formats, the history and cloud marks, and what Windows 11 Notepad
+    and Chromium add: "DataObject", "Ole Private Data", "EnterpriseDataProtectionId", "HTML
+    Format"; only the plain text is put back) or text over 4 M units. Our text goes on owned by a
+    message-only window of ours, with `ExcludeClipboardContentFromMonitorProcessing`,
+    `CanIncludeInClipboardHistory` = 0 and `CanUploadToCloudClipboard` = 0; the thread handles
+    that window's messages while it waits. The sequence number is checked right before the
+    press and once the paste is done: anything else changing it stops the macro (Escape, nothing
+    sent). **The player's text goes back right after the paste, before Enter** (one drawn frame
+    after Ctrl up): AH's E3 showed the game reads the clipboard during the Ctrl+V itself, so
+    this holds the player's clipboard for a few frames instead of the whole line, and it's
+    already back if a later step fails. Only if the clipboard is still ours; if it can't be put
+    back, the line isn't sent.
+  - **The Ctrl+V** (`Sender.cpp`, `PasteText`, sender thread): `SendInput` with left Ctrl down,
+    V down, V up, each tagged `PasteRules::kInputTag` in `dwExtraInfo` (`Hotkeys.cpp` ignores
+    tagged messages), then left Ctrl up. Right before: no key or mouse button physically down
+    (`GetAsyncKeyState`, read only; up to 2 s, else abort), the game the foreground window,
+    `IsGameplay`, `IsGameFocused`, `IsTextboxFocused`. Ctrl+V must be unbound in the game's and
+    Nexus' key files (`Sender::CtrlV`, from `KeyFiles` on the render thread at the start;
+    refused while they're still being read). **Ctrl is held for 2 drawn frames and at least
+    30 ms, at most 500 ms** (`PasteRules::Hold`): AH's E6a (Ctrl up in the same call, 1-2 ms)
+    pasted nothing, E6b (2 frames, 33 ms) and E6c (50 ms) pasted; a fixed time would fail at a
+    low frame rate, and the cap keeps the time short in which a key the player presses reaches
+    the chat box as Ctrl+key. A game that draws no frames by then: Ctrl up, Escape, nothing
+    sent. A `KeysUp` scope guard sends every key-up `SendInput` didn't take. Known limit: if the
+    player presses and holds left Ctrl during the hold, our Ctrl up lets it go (Windows keeps
+    one key state); the hold is a few frames.
+  - **Compared with Chat Shorts** (`docs/todo.md`): only these lines, only the message, chat
+    opened with the game bind, no Shift released, the game in front checked, keys checked up,
+    Ctrl never left down, no image or file lost, no history entry, the clipboard checked before
+    and after.
 - **Open chat through Nexus game binds** (`GameBinds_Press/Release` with `GB_UiChatFocus` /
   `GB_UiSquadBroadcastChatFocus`), using the user's real game keys. If a bind is not set, show an
   alert telling the user to set it in Nexus. Never guess a key.

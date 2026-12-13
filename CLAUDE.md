@@ -57,8 +57,23 @@ to the todo list", add it there (don't start building it). Move agreed items int
   `PostMessage` to the game HWND). One exception (owner, 2026-12-12): the character lab's E6
   presses Ctrl+V with `SendInput`, in local builds only (`CHATMSG_CHAR_LAB`), under the guards in
   `src/CharLabRun.h`. Its Ctrl up can let go of a Ctrl the player presses during the try, so the
-  player keeps their hands off the keyboard (in-game session AH says so). A shipped paste path needs its own decision (`docs/todo.md`, "Special
-  characters the code page lacks", step 4's B). Type text with `WM_CHAR`; don't use the clipboard unless that's proven necessary.
+  player keeps their hands off the keyboard (in-game session AH says so).
+- **The paste path's `SendInput` exception (owner, 2026-12-12, `docs/todo.md` step 5: B, not
+  behind Advanced options):** a message with characters the PC's code page lacks, all on
+  `PasteRules`' allow-list, is pasted, and only its Ctrl+V uses `SendInput` (`Sender.cpp`,
+  `PasteText`). Every guard stays: only left Ctrl and V, tagged `PasteRules::kInputTag` (the
+  hotkey hook ignores tagged events); no key or mouse button held (wait up to 2 s, else abort;
+  never release one); the game in front, `IsGameplay`, our chat box focused and the clipboard
+  still ours, all checked right before the press; Ctrl+V unbound in the game's and Nexus' key
+  files (refused while they're still being read); Ctrl held `PasteRules::Hold` (2 drawn frames
+  and 30 ms, at most 500 ms); every key-up guaranteed by a scope guard. Chat still opens with
+  `GameBinds_Press`, the command and a whisper recipient are still typed with `WM_CHAR`, Enter
+  and Escape are still messages. Nothing else may use `SendInput`, and no other line is pasted.
+- **The clipboard (paste path only, `src/Clipboard.*`, sender thread):** refuse when it holds
+  anything but text (`PasteRules::Check`); our text carries the history and cloud marks; check
+  `GetClipboardSequenceNumber` before the press and after; put the player's text back right after
+  the paste (before Enter; AH's E3: the game reads it during the Ctrl+V), only if it's still ours.
+  Everything else is typed with `WM_CHAR`.
 - Open chat with `GameBinds_Press/Release` (`GB_UiChatFocus`, `GB_UiSquadBroadcastChatFocus`);
   check `GameBinds_IsBound` first. Never guess keys.
 - Never release or press the user's physical modifiers. Any modifier we press is released in a
@@ -405,6 +420,13 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   cached per character for the editor), and `SendPlan` refuses the line. windows.h only in the
   .cpp; no Nexus or ImGui dependency. Tested by `tests/CodePageTests.cpp` with explicit code
   pages.
+- `src/PasteRules.*`: the paste path's rules (`docs/design.md`, "Pasting characters the code page
+  lacks"): the allow-list (`Allowed`, from `docs/reference/gw2-chat-characters.md`, "Pasted,
+  every character": change both together), `Sort`, `StartsCommand`, the clipboard check
+  (`Check`), the Ctrl+V events and key-up rule (`PressEvents`, `StillDown`) and the hold
+  (`Hold`). No Nexus, ImGui or windows.h dependency. Tested by `tests/PasteRulesTests.cpp` (with
+  `SendPlan`'s `Paste` steps). `src/Clipboard.*`: the Windows clipboard for it (read, write with
+  the marks, put back, the owner window), sender thread only.
 - `src/Sender.*`: runs a plan on its own thread. Keys and text are executed on the game's window
   thread via a private posted message handled in our WndProc hook (`WndProc_SendToGameOnly`).
   In-game checks live in `docs/in-game-tests.md`.

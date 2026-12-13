@@ -31,10 +31,12 @@ other PC (see [Import and export](Import-and-Export)).
 Any character in your Windows code page: on a Western PC, letters with accents, – — • … “ ” « »
 € £ © ® ™ ° ± × ½ and a few more. The chart, with each one's Alt code and how to put it into a
 macro, is in [Editing macros](Editing-Macros#special-characters). A line with a character
-outside that set (★, ♥, emoji...) gets a red line in the editor and isn't sent. A special
+outside that set (★, ♥, ←...) is pasted instead, if the game's chat can show it (a red line in
+the editor says so); one it can't show (☀, emoji...) gets a red line and isn't sent (see
+[the next question](#how-does-the-addon-send-stars-hearts-and-other-symbols)). A special
 character picker for the macro editor is planned.
 
-## Why can't I send stars, hearts and other symbols when Blish HUD can?
+## How does the addon send stars, hearts and other symbols?
 
 Guild Wars 2 takes characters in two ways:
 
@@ -42,33 +44,43 @@ Guild Wars 2 takes characters in two ways:
   of about 200 characters (on Western PCs: letters with accents, € and some punctuation). The
   game's window still works the old way, so Windows turns every typed character into that set
   first. ★ or ♥ aren't in it, so they can't be typed: not on your keyboard, and not by an addon.
-  (An early version tried, and the game read other characters instead; č even acted as Enter.
-  That was fixed by refusing such lines.)
 - **Pasted:** with Ctrl+V the game reads the whole text from the clipboard itself, in full
-  Unicode, so ★ arrives as it is. That's what Blish HUD's Chat Shorts does: it puts each line on
-  your clipboard and presses Ctrl+V for you.
+  Unicode, so ★ arrives as it is.
 
-This addon types and never uses your clipboard to send, because pasting a macro means:
+So the addon types every line it can, and **pastes only the lines that need it**: a line with a
+symbol your code page doesn't have, when the game's chat can show every such symbol in it (about
+1,130 of them, tested one by one: arrows, stars, hearts, shapes, circled numbers, maths and
+technical signs and more; the list is in
+[Editing macros](Editing-Macros#pasted-lines)). The macro editor shows a red line under each such
+line, so you always know. There's no setting: a line is pasted only when it can't be sent
+otherwise.
 
-- **Taking over your clipboard.** Whatever you had copied is replaced while the macro is sent. A
-  tool can put text back afterwards, but not always an image or a copied file (Chat Shorts only
-  puts text back).
-- **A risk of pasting the wrong thing.** If the timing goes wrong, or another program changes
-  the clipboard in between, the game pastes what's on it, which could be something you copied
-  yourself (even a password) into a public chat.
-- **Clipboard history.** Windows' clipboard history (Win+V) and clipboard managers would record
-  every line you send.
-- **Pressing keys through Windows.** Chat Shorts presses Ctrl+V the way a real keyboard does.
-  Keys pressed that way can mix with the ones you're holding, which is how some macro tools leave
-  keys stuck. This addon only sends keys to the game's window and never presses or releases your
-  Ctrl, Shift or Alt (see [Safety and troubleshooting](Safety-and-Troubleshooting#how-sending-stays-safe)).
+Pasting means using your clipboard and pressing Ctrl+V through Windows, which this addon avoids
+everywhere else. That's why it's done with care:
 
-Even pasted, the game doesn't show every character: some (☀, ♫, ⚔, emoji, Cyrillic) show as
-blanks or boxes for everyone.
+- **Your clipboard comes back.** The addon keeps what you had copied, puts the line there for a
+  moment, and puts your text back right after the paste (before the line is sent). If your
+  clipboard holds a picture, a file or anything that isn't plain text, the addon refuses instead
+  of losing it, and tells you. (Text copied from a web page loses its formatting, not its text.)
+- **Nothing in your clipboard history.** The pasted line is marked so Windows' clipboard history
+  (Win+V), the cloud clipboard and clipboard managers that honour the mark skip it.
+- **Never your own text into chat.** If another program changes the clipboard just before or
+  during the paste, the addon stops and sends nothing.
+- **Only Ctrl+V, only into its own chat box.** It presses only Ctrl and V, and only when you're
+  not holding any key or mouse button (it waits up to 2 seconds for a hotkey's keys to be let
+  go), the game is the window in front and the chat box it opened is still open. Ctrl stays down
+  for two of the game's frames (the game reads keys once a frame) and is always let go, also if
+  something goes wrong. If Ctrl+V does something in your game or Nexus keys, the line is refused.
+  Your own Shift, Ctrl and Alt are never pressed or released for you. One limit: if you press
+  and hold the left Ctrl key during those few frames, the addon's Ctrl up lets it go too.
+- **The chat command is still typed.** Only the message is pasted; `/s `, `/p ` or a whisper's
+  name are typed as always, and a pasted message can't start with `/`.
 
-I tested other ways to send the symbols the game can show (arrows, stars, hearts, shapes,
-circled numbers) in December 2026: none works. The game takes no other kind of typed message
-for them, and it only pastes on a real Ctrl+V key press, which this addon will never fake (that
-would mean pressing keys for you, as above). So characters your PC's code page doesn't have
-can't be sent by this addon: use the characters in the
-[chart](Editing-Macros#special-characters).
+Even pasted, the game doesn't show every character: some (☀, ♫, ⚔, emoji, Greek, Cyrillic)
+show as blanks for everyone, so a line with one of those is still refused, with a red line that
+names them. The chat box itself may show a pasted symbol as blank while you type: it still shows
+once the line is sent.
+
+Blish HUD's Chat Shorts pastes every line, command included, and doesn't check most of the
+above; the comparison is in the project's design notes.
+
