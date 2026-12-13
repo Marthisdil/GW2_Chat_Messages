@@ -725,6 +725,11 @@ namespace
     // user pastes the copied text into the form.
     constexpr const char* kReportIssueUrl =
         "https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml";
+    // The toolbar's Help (?) menu (docs/design.md, "Help menu"): built-in addresses only.
+    constexpr const char* kSuggestIdeaUrl =
+        "https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=idea.yml";
+    constexpr const char* kFaqUrl  = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/FAQ";
+    constexpr const char* kWikiUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki";
     bool s_ReportAsk   = false; // the question is up (until answered or closed)
     bool s_ReportFocus = false; // bring it forward once, when Copy was clicked
 
@@ -5893,6 +5898,23 @@ namespace
         nextGroup(UiFont::ButtonWidth(T("Send log")));
         if (ImGui::Button(T("Send log"))) OpenSendLog();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Your last sends and what happened to each: sent, or why not."));
+        // Help (?): links to the forms and the wiki, for everyone (not behind Advanced options).
+        row.Next(ImGui::GetFrameHeight());
+        if (ImGui::Button("?##help_menu", ImVec2(ImGui::GetFrameHeight(), 0.0f))) ImGui::OpenPopup("##help_menu");
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Help: report a problem, suggest a feature, or read the FAQ and the wiki."));
+        if (ImGui::BeginPopup("##help_menu"))
+        {
+            const auto link = [](const char* aLabel, const char* aUrl, const char* aWhat)
+            {
+                if (ImGui::MenuItem(aLabel)) Storage::OpenWebPage(aUrl);
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", aWhat, aUrl);
+            };
+            link(T("Report a problem"), kReportIssueUrl, T("Opens the bug report form on GitHub in your browser:"));
+            link(T("Suggest a feature"), kSuggestIdeaUrl, T("Opens the idea form on GitHub in your browser:"));
+            link(T("FAQ"), kFaqUrl, T("Opens the wiki's FAQ in your browser:"));
+            link(T("Wiki"), kWikiUrl, T("Opens the wiki's home page in your browser:"));
+            ImGui::EndPopup();
+        }
         row.Next(ImGui::GetFrameHeight());
         if (GearButton("##settings_gear")) OpenSettingsWindow(!s_ShowSettings);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Settings: the same as this addon's page in Nexus > Options."));

@@ -37,7 +37,7 @@ the paste path on the input path (**Model:** Opus), then the picker's paste list
 the code page lacks"): `src/PasteRules.*` (the allow-list, the clipboard check that accepts
 Notepad's and Chromium's extra formats, the Ctrl+V events and hold), `src/Clipboard.*`,
 `SendPlan`'s `Paste` step and `Sender.cpp`'s `PasteText`, the editor's red lines with **Why?**,
-in-game session AI. Decided when built (owner's go, 2026-12-12): the player's clipboard goes back
+in-game session AJ. Decided when built (owner's go, 2026-12-12): the player's clipboard goes back
 right after the paste, before Enter (AH's E3); Ctrl is held 2 drawn frames and at least 30 ms,
 at most 500 ms. **Still to do:** the picker's paste list (section 3), the "pasted" tags in the
 quick menu and the tree (to decide with the UI), and the full audit of the input path before the
@@ -271,48 +271,6 @@ stays the same (texts, popup IDs, JSON keys, the `Action` queue), the input path
 then the build, the tests, `/code-review`, and the in-game checks of every screen it touched,
 named in the PR. Not before the in-game testing, so a break can't be mixed up with a feature
 bug.
-
-### Help (?) button in the library's toolbar (added 2026-12-12, owner)
-
-**Not built yet:** an idea for later discussion.
-
-A **?** button at the end of the library window's button row, just before the settings gear (the
-gear stays on the far right). Clicking it opens a small menu of four links, each opened in the
-browser:
-1. **Report a problem**: the bug report form,
-   `https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml`
-   (`.github/ISSUE_TEMPLATE/bug_report.yml`);
-2. **Suggest a feature**: the idea form,
-   `https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=idea.yml`
-   (`.github/ISSUE_TEMPLATE/idea.yml`);
-3. **FAQ**: `https://github.com/Marthisdil/GW2_Chat_Messages/wiki/FAQ`;
-4. **Wiki**: `https://github.com/Marthisdil/GW2_Chat_Messages/wiki` (Home).
-
-What's there today (`src/Ui.cpp`):
-- The toolbar's last buttons are **Send log** and then the gear (`GearButton("##settings_gear")`,
-  the `IDB_GEAR` picture, a frame high, opens Settings), in the wrapping row (`row.Next(...)`), so
-  a **?** button fits in as one more entry before the gear.
-- Links are opened by `Storage::OpenWebPage` (`src/Storage.cpp`): `https://` only, `ShellExecuteW`
-  on the click, nothing read from the user's data. Built-in addresses already exist:
-  `kReportIssueUrl` (the bug report form, used by the error window's "Report it on GitHub?") and
-  `kAdvancedHelpUrl` (the wiki's Advanced options page, behind a small `[?]`).
-  New ones: the idea form, the FAQ and Home. The menu would reuse the pop-up style of **Import and
-  export** (`BeginPopup`, `MenuItem`, a tooltip showing the address).
-
-**Advanced options (decision to confirm, owner):** recommended **not** behind the box. It's help
-for everyone, sends nothing from the user's data, and touches no input. The design must work with
-the box off (the default) and on: the same four links in both cases.
-
-**What a later build needs** (only listed, not done):
-- translations: the button's tooltip and the four menu texts as `T("...")`, then
-  `tools\localization.ps1 -Write` and the de/fr/es texts;
-- a row in `docs/screenshots.md` (the toolbar with the menu open, text size small and large) and a
-  placeholder in the wiki page that describes the toolbar;
-- an in-game check in `docs/in-game-tests.md` (each of the four links opens the right page; the
-  toolbar still fits or wraps at both text sizes);
-- the wiki: mention the button on the page that describes the library's toolbar, and in the FAQ's
-  "where do I report a problem" answer, if there is one.
-- the PR needs "Render-thread budget": one more button per frame, no per-frame work.
 
 ## 2. Quick wins
 

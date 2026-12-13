@@ -15,6 +15,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   hold a key, never into another window, never loses an image or file on your clipboard (it
   refuses instead), and keeps the line out of Windows' clipboard history. Symbols the game
   can't show even pasted (☀, emoji, Greek, Cyrillic...) are still refused.
+- **Help (?) button** at the end of the library's toolbar, just before the gear. It opens a menu
+  with **Report a problem** (the bug report form), **Suggest a feature** (the idea form), the
+  **FAQ** and the **Wiki**, each opened in your browser. Hover one to see its address.
 
 ## [2026.12.10.1514] - 2026-12-10 (Rel)
 

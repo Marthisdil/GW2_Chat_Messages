@@ -70,7 +70,7 @@ J9 (crafted files). One check came back after that: **J12** (the Blish HUD impor
 because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner decided on
 2026-12-09 that it doesn't hold up the release either (Can wait); it passed with `24b8ded` (2026-12-12).
 
-**Since the first release:** **AI** (pasted lines, new 2026-12-12) is **Before**: the release that
+**Since the first release:** **AJ** (pasted lines, new 2026-12-12) is **Before**: the release that
 ships the paste path waits until it passes (it's the one place the addon presses a key through
 Windows), as does the full audit of the input path.
 
@@ -98,7 +98,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) and AG6 (Alt codes in chat) not run yet. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AI. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AI2: a hotkey free (Ctrl+Shift+F2). AI6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AI7: clipboard history on (Win+V). AI8: someone to whisper (or yourself on an alt). AI10: a free action in Control Options to bind Ctrl+V to for a moment. AI11: the game's frame limiter. Advanced options off, then on (AI1). All new (2026-12-12). | Not run yet | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1). All new (2026-12-12). | Not run yet | Before |
 | 6 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 7 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 8 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -116,18 +116,19 @@ current build.
 | 20 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
 | 21 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 22 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 23 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
-| 24 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 25 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
-| 26 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files) not run yet. | Can wait |
-| 27 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 28 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 29 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
-| 30 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
-| 31 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
-| 32 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet | Can wait |
-| 33 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet | Can wait |
-| 34 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet | Can wait |
+| 23 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Not run yet | Can wait |
+| 24 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Not run yet | Can wait |
+| 25 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 26 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
+| 27 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files) not run yet. | Can wait |
+| 28 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 29 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 30 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
+| 31 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
+| 32 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
+| 33 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet | Can wait |
+| 34 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet | Can wait |
+| 35 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -225,7 +226,7 @@ frames, 33 ms) and E6c (50 ms) pasted. The game reads the clipboard during the C
 pasted line break becomes a space (nothing is sent), and a paste stops at 199 characters, like
 typing. Results in [Done](#done-passed-checks); what they mean for step 5 is in `docs/todo.md`.
 
-### AI. Pasted lines (before release)
+### AJ. Pasted lines (before release)
 
 *(new, 2026-12-12: the paste path, `docs/todo.md`, "Special characters the code page lacks",
 step 5's B.)* A message with characters your code page lacks, all on the allow-list, is pasted
@@ -235,7 +236,7 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 `my own text` in Notepad, unless the check says otherwise; after it, press Ctrl+V in Notepad to
 see what's on the clipboard.
 
-**AI1. The editor's red lines.** Open `Paste`: under its line, a red line says it will be pasted
+**AJ1. The editor's red lines.** Open `Paste`: under its line, a red line says it will be pasted
 and names ★ (U+2605), ♥ (U+2665), → (U+2192), with a **Why?** link; hovering the red line shows
 the tooltip (the chat box may show a pasted symbol as blank). Click **Why?**: the wiki's Editing
 macros page opens at "Pasted lines". Add a second line `sun ☀`: its red line says ☀ can't show
@@ -244,14 +245,14 @@ red line. Change it to the current channel with the text `/s ★`: "pasted text 
 /". Delete that second line. **Preview** shows "(the message is pasted with Ctrl+V, not typed)".
 The same with Advanced options off and on. Pass if every line reads as described.
 
-**AI2. Sending it.** **Send now** on `Paste`: chat opens, `/s ` is typed, the message appears
+**AJ2. Sending it.** **Send now** on `Paste`: chat opens, `/s ` is typed, the message appears
 and is sent: ★ ♥ → show in Say. Notepad's Ctrl+V gives `my own text`. Then set the hotkey
 Ctrl+Shift+F2 on `Paste` and press it (let go normally): sent the same way, and your clipboard
 is back. Afterwards Tab still targets, and Ctrl, Shift and Alt aren't stuck (Ctrl+click and
 Shift+click do what they normally do). Pass if both send, the clipboard is back both times, and
 no key is stuck.
 
-**AI3. Keys held.** (Holding Ctrl, Shift or Alt for more than half a second stops any send before
+**AJ3. Keys held.** (Holding Ctrl, Shift or Alt for more than half a second stops any send before
 chat opens, as before: hold the other keys here.) Press Ctrl+Shift+F2, let go of Ctrl and Shift
 at once but keep F2 down for about 1 second, then let go: it waits, then pastes and sends. Do it
 again and keep F2 down for 3 seconds: an error says a key was still held 2 seconds later, chat
@@ -260,31 +261,31 @@ closes, nothing is sent, and Notepad's Ctrl+V gives `my own text`. Hold the righ
 same error. Pass if nothing is ever sent or
 pasted while a key or button is held, and no key is stuck after.
 
-**AI4. A picture on the clipboard.** Take a screenshot with Win+Shift+S (it goes on the
+**AJ4. A picture on the clipboard.** Take a screenshot with Win+Shift+S (it goes on the
 clipboard). Send `Paste`: the error window says your clipboard holds something that isn't plain
 text, before chat opens; nothing is sent. Paste into Paint: the screenshot is still there. Then
 copy a file in Explorer and send again: the same refusal. Pass if both are refused and nothing is
 lost.
 
-**AI5. An empty clipboard.** Clear the clipboard (Win+V, **Clear all**; or restart the PC
+**AJ5. An empty clipboard.** Clear the clipboard (Win+V, **Clear all**; or restart the PC
 and copy nothing), then send `Paste`: it's sent, and afterwards Notepad's Ctrl+V pastes
 nothing. Pass if it's sent and the clipboard is empty again.
 
-**AI6. Text from other programs.** Copy a sentence in Windows 11 Notepad and send `Paste`: sent,
+**AJ6. Text from other programs.** Copy a sentence in Windows 11 Notepad and send `Paste`: sent,
 and the sentence is back. Copy a sentence from a web page in Edge or Chrome and send again: sent,
 and the sentence is back (as plain text: its formatting is gone). Pass if both send and the
 text is back.
 
-**AI7. Clipboard history.** With clipboard history on (Win+V), send `Paste` twice, then open
+**AJ7. Clipboard history.** With clipboard history on (Win+V), send `Paste` twice, then open
 Win+V: `★ paste test ♥ →` isn't in the list (your own copies are). Pass if the line never shows
 there.
 
-**AI8. A whisper and two lines.** Make `Paste2` with two Say lines: `plain line`, then `→ second
+**AJ8. A whisper and two lines.** Make `Paste2` with two Say lines: `plain line`, then `→ second
 ★`. Send it: both arrive, in order. Make a whisper macro to someone (or your alt) with the
 message `♥ thanks`: the name is typed, the message pasted, and it arrives as a whisper. Pass if
 every line arrives as written and the clipboard is back after each.
 
-**AI9. Ctrl+V as a game key.** In the game's Options, Control Options, bind Ctrl+V to an action
+**AJ9. Ctrl+V as a game key.** In the game's Options, Control Options, bind Ctrl+V to an action
 you don't use (note what it was), then click **Save Bindings** at the bottom. On the addon's
 settings, click **Read them again** under the game keys (or wait over a minute: a send reads
 them again when they're older, and the next send uses them). Send `Paste`: the error says
@@ -292,11 +293,11 @@ Ctrl+V is a key here and names the action; nothing is sent. Put the action back 
 the bindings again, read them again, and send: sent. Pass if it's refused while bound and sent
 once free.
 
-**AI10. A low frame rate.** In the game's Graphics Options, set the frame limiter to its lowest
+**AJ10. A low frame rate.** In the game's Graphics Options, set the frame limiter to its lowest
 (30 fps, or "Low"), then send `Paste` three times, a few seconds apart: each is pasted and sent.
 Put the limiter back. Pass if all three arrive whole.
 
-**AI11. Alt-Tab away.** Click **Send now** on `Paste` and press Alt+Tab at once, so another
+**AJ11. Alt-Tab away.** Click **Send now** on `Paste` and press Alt+Tab at once, so another
 window is in front when it would paste (it may take a few tries to catch it). Either it was
 sent before you left, or the error says the game window wasn't in front (or a key was held), and
 nothing was pasted into the other window. Back in the game, chat is closed and the clipboard is
@@ -429,6 +430,26 @@ Every Y check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
+
+### AI. Help menu
+
+All new (2026-12-12). The **?** button at the end of the library's toolbar opens a menu of four
+links. Start with **Advanced options** off.
+
+**AI1. The links.** In the library's toolbar, **?** sits just before the gear (the gear stays
+last), as tall as the gear; its tooltip says "Help: report a problem, suggest a feature, or read
+the FAQ and the wiki." Click it: a menu opens under it with **Report a problem**, **Suggest a
+feature**, **FAQ** and **Wiki**. Hover each: its tooltip says what opens and shows its address.
+Click each in turn (in full screen the browser opens behind the game: Alt+Tab to it):
+**Report a problem** opens the addon's bug report form on GitHub, **Suggest a feature** the idea
+form, **FAQ** the wiki's FAQ page, **Wiki** the wiki's Home page. The game keeps running, and no
+key reaches the game. Click outside the menu: it closes. Tick **Advanced options**: the same
+button and the same four links. Untick it again.
+
+**AI2. It fits or wraps.** At the smallest text size, then the biggest (gear > Look and language >
+**Text size**), with the library window wide, then narrow: the toolbar's buttons stay whole, and
+what doesn't fit moves to the next line, **?** and the gear together at the end (never cut off or
+overlapping). The menu opens fully on screen at both sizes, with its texts whole.
 
 ### Z. Send log
 
@@ -945,10 +966,11 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-AI1  AI2  AI3  AI4  AI5  AI6  AI7  AI8  AI9 (which action did you bind?):  AI10 (fps):  AI11 (tries needed):
+AJ1  AJ2  AJ3  AJ4  AJ5  AJ6  AJ7  AJ8  AJ9 (which action did you bind?):  AJ10 (fps):  AJ11 (tries needed):
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
+AI1  AI2 (both sizes: anything cut off?):
 Z1  Z2  Z3  Z4 (pasted log lines):  Z5  Z6
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 I6
