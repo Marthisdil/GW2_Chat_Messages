@@ -27,6 +27,7 @@
 #include "PieUi.h"
 #include "Sender.h"
 #include "Storage.h"
+#include "TextInput.h"
 #include "Ui.h"
 #include "resource.h"
 
@@ -111,6 +112,7 @@ namespace
         Ui::Init();
         Sender::Init();  // its WndProc hook only reacts to our own private message
         Hotkeys::Init(); // its WndProc hook only reads key presses, never blocks them
+        TextInput::Init(); // its WndProc hook takes WM_CHAR only while our text field has the keyboard
         PerfRec::Init(); // the frame recorder: only in builds made on the owner's PC (PerfRecorder.h)
 #ifdef CHATMSG_CHAR_LAB
         CharLabRun::Init(); // the character lab (CharLab.h): the same, after Sender, which runs its tries
@@ -155,6 +157,7 @@ namespace
         PieUi::Shutdown(); // no Pie UI event reaches us after this
 
         PerfRec::Shutdown(); // a recording stops (its last rows go to the writer thread)
+        TextInput::Shutdown(); // first: nothing more is taken from the game's messages
         Hotkeys::Shutdown(); // no new presses from here on
         GameCursor::Shutdown(); // no frame draws any more: stops and joins the cursor thread
         Sender::Shutdown(); // joins the send thread, then removes the WndProc hook
@@ -179,19 +182,25 @@ namespace
             const PerfRec::Scope perf(Perf::Section::Languages);
             Languages::Update(); // a language change or reload takes effect here, before anything is drawn
         }
-        Ui::Render();
+        TextInput::BeginFrame(); // characters typed into our text fields since the last frame
+        {
+            const TextInput::Watch typing;
+            Ui::Render();
+        }
         PerfRec::FrameEnd();
     }
 
     void AddonOptions()
     {
         const PerfRec::Scope perf(Perf::Section::Options, true);
+        const TextInput::Watch typing;
         Ui::RenderOptions();
     }
 
     void AddonQuickAccessMenu()
     {
         const PerfRec::Scope perf(Perf::Section::QuickMenu, true);
+        const TextInput::Watch typing;
         Ui::RenderQuickAccessMenu();
     }
 

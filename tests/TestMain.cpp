@@ -44,6 +44,7 @@ void RunPerfTests();
 void RunLiteDbTests();
 void RunChatShortsTests();
 void RunPerfSampleTests();
+void RunTextQueueTests();
 
 int main()
 {
@@ -88,6 +89,7 @@ int main()
     RunLiteDbTests();
     RunChatShortsTests();
     RunPerfSampleTests();
+    RunTextQueueTests();
     std::printf("%d checks, %d failures\n", g_TestChecks, g_TestFailures);
     return g_TestFailures == 0 ? 0 : 1;
 }
