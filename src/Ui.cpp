@@ -3646,13 +3646,16 @@ namespace
                 const size_t key = KeepRefusedKey(aMacroId, aLine.Message);
                 if (s_KeepRefused.count(key) == 0)
                 {
+                    // A Row: when the question wraps (narrow pane, a longer translation), the
+                    // buttons go under it instead of past the edge.
+                    UiFont::Row row;
                     ImGui::TextUnformatted(T("Replace characters that can't be sent with a space?"));
-                    ImGui::SameLine();
+                    row.Next(UiFont::ButtonWidth(T("Yes")));
                     if (ImGui::SmallButton(T("Yes"))) replace = true;
                     if (ImGui::IsItemHovered())
                         ImGui::SetTooltip(T("Each character listed above becomes a space, and spaces at the start and end are removed.\n"
                                           "Characters that can be typed or pasted are kept."));
-                    ImGui::SameLine();
+                    row.Next(UiFont::ButtonWidth(T("No")));
                     if (ImGui::SmallButton(T("No"))) s_KeepRefused.insert(key);
                     if (ImGui::IsItemHovered())
                         ImGui::SetTooltip(T("Leaves the line as it is: it still won't be sent."));
