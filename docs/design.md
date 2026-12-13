@@ -1801,7 +1801,13 @@ Rules this addon follows:
     after Ctrl up): AH's E3 showed the game reads the clipboard during the Ctrl+V itself, so
     this holds the player's clipboard for a few frames instead of the whole line, and it's
     already back if a later step fails. Only if the clipboard is still ours; if it can't be put
-    back, the line isn't sent.
+    back, the line isn't sent. Never before the game has drawn a frame after Ctrl up, on every
+    path (a stall, a stop at unload): a stalled game could otherwise still handle the queued
+    Ctrl+V and paste the player's own text into the box. If no frame comes within 1.5 s, our
+    line is left on the clipboard (the player's copy is lost, never pasted) and the error says
+    so. The Ctrl+V check reads the key files again when the last read is over a minute old
+    (`KeyFiles::Refresh`, from `CtrlVNow`), and logs once when Nexus' `InputBinds.json` can't be
+    read (an addon key on Ctrl+V can't be ruled out then).
   - **The Ctrl+V** (`Sender.cpp`, `PasteText`, sender thread): `SendInput` with left Ctrl down,
     V down, V up, each tagged `PasteRules::kInputTag` in `dwExtraInfo` (`Hotkeys.cpp` ignores
     tagged messages), then left Ctrl up. Right before: no key or mouse button physically down

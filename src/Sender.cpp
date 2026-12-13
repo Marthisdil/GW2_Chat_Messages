@@ -424,14 +424,31 @@ namespace
         }
         PasteRules::StillDown(release, SendKeys(release), keys.Down);
         keys.Release(); // the key-ups SendInput didn't take, at once
+        // One more drawn frame, whatever happened (a stop too): the game has handled the queued keys
+        // and read the clipboard. Only then may the player's text go back, or a stalled game could
+        // still paste it into the chat box.
+        const uint64_t after = s_Frames.load();
+        bool drawn = false;
+        for (const auto until = Clock::now() + std::chrono::milliseconds(kFrameWaitTimeoutMs); Clock::now() < until;)
+        {
+            owner.Pump();
+            if (s_Frames.load() >= after + 1)
+            {
+                drawn = true;
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        if (!drawn)
+        {
+            back.Ours = 0; // the game may still read it: leave our line there, never the player's text
+            LogF(LOGL_WARNING, "Paste: the game drew no frame after Ctrl+V, so the clipboard was left holding the line.");
+            return TR("the game stopped drawing frames during the paste. Nothing was sent, and to be safe your clipboard still holds "
+                      "the line: what you had copied couldn't be put back.");
+        }
         if (s_Stop) return TR("Stopped.");
         if (hold == PasteRules::EHold::TooLong)
             return TR("the game didn't draw its frames while Ctrl+V was held, so the paste may not have worked. Nothing was sent.");
-        // One more drawn frame: the game has handled the keys and read the clipboard.
-        const uint64_t after = s_Frames.load();
-        if (!WaitPumping(owner, [after] { return s_Frames.load() >= after + 1; }, kFrameWaitTimeoutMs))
-            return s_Stop ? std::string(TR("Stopped."))
-                          : std::string(TR("the game stopped drawing frames while typing; nothing more was typed and chat was closed."));
         if (Clipboard::Sequence() != back.Ours)
         {
             back.Ours = 0; // not ours any more: leave it

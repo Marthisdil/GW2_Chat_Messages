@@ -1151,10 +1151,13 @@ namespace
     }
 
     // Whether Ctrl+V is free in the player's key files, for a pasted line (Sender::CtrlV). Once per
-    // send, on the render thread (KeyFiles::Current).
+    // send, on the render thread (KeyFiles::Current). The files are read again (on the writer
+    // thread) when the last read is over a minute old, so a key changed since counts from the
+    // next send on, also while the library is closed.
     Sender::CtrlV CtrlVNow()
     {
         Sender::CtrlV c;
+        KeyFiles::Refresh(ImGui::GetTime(), KeyFiles::kMaxAgeSec);
         const std::shared_ptr<const GameBinds::Table> table = KeyFiles::Current();
         if (table->Source == GameBinds::ESource::Defaults && KeyFiles::Reading()) return c; // still being read
         Hotkey::Combo ctrlV;
@@ -1172,6 +1175,12 @@ namespace
             c.State = Sender::ECtrlV::Bound;
             c.Bound = bind->Identifier;
             return c;
+        }
+        static bool s_LoggedNoAddonKeys = false; // once per session
+        if (!table->AddonsRead && !s_LoggedNoAddonKeys)
+        {
+            s_LoggedNoAddonKeys = true;
+            LogF(LOGL_WARNING, "Nexus' InputBinds.json couldn't be read, so a pasted line's Ctrl+V can't rule out a Nexus or addon key on Ctrl+V.");
         }
         c.State = Sender::ECtrlV::Free;
         return c;

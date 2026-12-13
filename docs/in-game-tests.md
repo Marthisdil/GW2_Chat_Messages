@@ -251,11 +251,13 @@ is back. Afterwards Tab still targets, and Ctrl, Shift and Alt aren't stuck (Ctr
 Shift+click do what they normally do). Pass if both send, the clipboard is back both times, and
 no key is stuck.
 
-**AI3. Keys held.** Press Ctrl+Shift+F2 and keep holding all three keys for about 1 second, then
-let go: it waits, then pastes and sends. Press it again and keep holding for 3 seconds: an error
-says a key was still held 2 seconds later, chat closes, nothing is sent, and Notepad's Ctrl+V
-gives `my own text`. Hold the right mouse button (camera turn) and press the hotkey with the
-other hand, keep the button down 3 seconds: the same error. Pass if nothing is ever sent or
+**AI3. Keys held.** (Holding Ctrl, Shift or Alt for more than half a second stops any send before
+chat opens, as before: hold the other keys here.) Press Ctrl+Shift+F2, let go of Ctrl and Shift
+at once but keep F2 down for about 1 second, then let go: it waits, then pastes and sends. Do it
+again and keep F2 down for 3 seconds: an error says a key was still held 2 seconds later, chat
+closes, nothing is sent, and Notepad's Ctrl+V gives `my own text`. Hold the right mouse button
+(camera turn) and press the hotkey with the other hand, keep the button down 3 seconds: the
+same error. Pass if nothing is ever sent or
 pasted while a key or button is held, and no key is stuck after.
 
 **AI4. A picture on the clipboard.** Take a screenshot with Win+Shift+S (it goes on the
@@ -283,9 +285,12 @@ message `♥ thanks`: the name is typed, the message pasted, and it arrives as a
 every line arrives as written and the clipboard is back after each.
 
 **AI9. Ctrl+V as a game key.** In the game's Options, Control Options, bind Ctrl+V to an action
-you don't use (note what it was). Wait a few seconds, then send `Paste`: the error says Ctrl+V
-is a key here and names the action; nothing is sent. Put the action back as it was, wait a few
-seconds, and send again: sent. Pass if it's refused while bound and sent once free.
+you don't use (note what it was), then click **Save Bindings** at the bottom. On the addon's
+settings, click **Read them again** under the game keys (or wait over a minute: a send reads
+them again when they're older, and the next send uses them). Send `Paste`: the error says
+Ctrl+V is a key here and names the action; nothing is sent. Put the action back as it was, save
+the bindings again, read them again, and send: sent. Pass if it's refused while bound and sent
+once free.
 
 **AI10. A low frame rate.** In the game's Graphics Options, set the frame limiter to its lowest
 (30 fps, or "Low"), then send `Paste` three times, a few seconds apart: each is pasted and sent.
