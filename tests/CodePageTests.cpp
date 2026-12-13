@@ -103,11 +103,12 @@ static void TestDescribe()
 
 static void TestSendPlanRefuses()
 {
-    // A line with a character the game can't take when typed is refused before anything is sent,
-    // and the error names it.
-    SendPlan::Plan p = SendPlan::Build({SayLine(u8"x!★Hop")}, false, {}, 1252);
+    // A line with a character the game can't take when typed, and that isn't on the paste
+    // allow-list (☀ doesn't show even pasted), is refused before anything is sent, and the error
+    // names it. ★ (on the list) is pasted instead: tests/PasteRulesTests.cpp.
+    SendPlan::Plan p = SendPlan::Build({SayLine(u8"x!☀Hop")}, false, {}, 1252);
     CHECK(!p.Error.empty() && p.Steps.empty());
-    CHECK(p.Error.find("U+2605") != std::string::npos && p.Error.find("Line 1") != std::string::npos);
+    CHECK(p.Error.find("U+2600") != std::string::npos && p.Error.find("Line 1") != std::string::npos);
 
     // The whole macro: a bad second line stops the first one too.
     p = SendPlan::Build({SayLine("fine"), SayLine(u8"č")}, false, {}, 1252);
@@ -120,7 +121,7 @@ static void TestSendPlanRefuses()
     p = SendPlan::Build({SayLine(u8"héllo – “quotes”")}, false, {}, 1252);
     CHECK(p.Error.empty() && p.LinesToSend == 1);
 
-    // A whisper recipient is typed too.
+    // A whisper recipient is always typed: ★ there is refused, though it's on the paste list.
     Line w;
     w.Channel   = EChannel::Whisper;
     w.WhisperTo = u8"Na★me";

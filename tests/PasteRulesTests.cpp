@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+// Standalone tests for src/PasteRules.cpp (the paste path: docs/design.md, "Pasting characters the
+// code page lacks") and the paste steps SendPlan builds with it. Code pages are given explicitly.
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+#include "ChatLine.h"
+#include "PasteRules.h"
+#include "SendPlan.h"
+#include "TestCheck.h"
+
+using MacroTree::EChannel;
+using MacroTree::Line;
+using PasteRules::EClip;
+using PasteRules::Format;
+using SendPlan::EStep;
+
+namespace
+{
+    Line MakeLine(EChannel aChannel, const std::string& aMessage, const std::string& aTo = {})
+    {
+        Line l;
+        l.Channel   = aChannel;
+        l.Message   = aMessage;
+        l.WhisperTo = aTo;
+        return l;
+    }
+
+    // The steps of a plan, without the leftover-clearing ones, as short text: "T:/s |P1|V:★ hi|E|W".
+    std::string Shape(const SendPlan::Plan& aPlan)
+    {
+        std::string s;
+        for (const SendPlan::Step& st : aPlan.Steps)
+        {
+            std::string one;
+            switch (st.Type)
+            {
+            case EStep::OpenChat:           one = "O"; break;
+            case EStep::OpenSquadBroadcast: one = "B"; break;
+            case EStep::WaitChatOpen:
+            case EStep::KeyEnd:
+            case EStep::ClearBox:           continue; // the waits and the leftover clearing
+            case EStep::Type:               one = "T:" + st.Text; break;
+            case EStep::Paste:              one = "V:" + st.Text; break;
+            case EStep::KeyTab:             one = "Tab"; break;
+            case EStep::KeyEnter:           one = "E"; break;
+            case EStep::WaitChatClosed:     one = "W"; break;
+            case EStep::Pause:              one = "P" + std::to_string(st.Frames); break;
+            }
+            if (!s.empty()) s += "|";
+            s += one;
+        }
+        return s;
+    }
+}
+
+static void TestAllowList()
+{
+    // What sessions AG and AG2 found showing at every chat font size.
+    CHECK(PasteRules::Allowed(0x2605)); // ★
+    CHECK(PasteRules::Allowed(0x2665)); // ♥
+    CHECK(PasteRules::Allowed(0x2620)); // ☠
+    CHECK(PasteRules::Allowed(0x2190)); // ←
+    CHECK(PasteRules::Allowed(0x2460)); // ①
+    CHECK(PasteRules::Allowed(0x0141)); // Ł
+    CHECK(PasteRules::Allowed(0x2126)); // Ω (the ohm sign)
+    CHECK(PasteRules::Allowed(0x4E2D)); // 中
+    CHECK(PasteRules::Allowed(0x2581) && PasteRules::Allowed(0x2587)); // ▁ to ▇
+    // Blank at the largest size, or never tested: refused.
+    CHECK(!PasteRules::Allowed(0x2600)); // ☀
+    CHECK(!PasteRules::Allowed(0x263A)); // ☺
+    CHECK(!PasteRules::Allowed(0x21A8)); // ↨
+    CHECK(!PasteRules::Allowed(0x24F5)); // ⓵
+    CHECK(!PasteRules::Allowed(0x266B)); // ♫
+    CHECK(!PasteRules::Allowed(0x03A9)); // Greek Ω
+    CHECK(!PasteRules::Allowed(0x010D)); // č
+    CHECK(!PasteRules::Allowed(0x2502)); // │ (tall)
+    CHECK(!PasteRules::Allowed(0x2588)); // █ (tall)
+    CHECK(!PasteRules::Allowed(0x1F600)); // an emoji
+    CHECK(!PasteRules::Allowed(0x4E00)); // 一: only the 16 ideographs tried
+    CHECK(!PasteRules::Allowed(0) && !PasteRules::Allowed('a') && !PasteRules::Allowed(0x10FFFF));
+    // The reference doc's count ("about 1,130").
+    CHECK(PasteRules::AllowedCount() == 1132);
+    // Nothing on it is a control character, a space-like character (SEC-013) or a line break.
+    for (uint32_t cp = 0; cp < 0x10000; cp++)
+    {
+        if (!PasteRules::Allowed(cp)) continue;
+        CHECK(cp >= 0x100);
+        CHECK(!ChatLine::IsSpaceLike(cp));
+        CHECK(cp != 0x2028 && cp != 0x2029 && cp != 0xFFFD);
+    }
+
+    const PasteRules::Sorted s = PasteRules::Sort({0x2605, 0x2600, 0x2665, 0x010D});
+    CHECK(s.Pasted == std::vector<uint32_t>({0x2605, 0x2665}));
+    CHECK(s.Refused == std::vector<uint32_t>({0x2600, 0x010D}));
+    CHECK(PasteRules::Sort({}).Pasted.empty() && PasteRules::Sort({}).Refused.empty());
+}
+
+static void TestStartsCommand()
+{
+    CHECK(PasteRules::StartsCommand("/s hi"));
+    CHECK(PasteRules::StartsCommand("  /s hi"));
+    CHECK(PasteRules::StartsCommand(u8"\u3000/w x")); // an ideographic space is skipped too
+    CHECK(PasteRules::StartsCommand(u8"\u200B/g")); // and a zero-width space
+    CHECK(!PasteRules::StartsCommand(u8"★ /s"));
+    CHECK(!PasteRules::StartsCommand("a/b"));
+    CHECK(!PasteRules::StartsCommand(u8"\u2044 fraction slash"));
+    CHECK(!PasteRules::StartsCommand(""));
+}
+
+static void TestClipboardCheck()
+{
+    std::string others;
+    // Nothing on it: emptied again afterwards.
+    CHECK(PasteRules::Check({}, others) == EClip::Empty && others.empty());
+    // Text from a classic program: Windows adds the other text formats and the locale.
+    CHECK(PasteRules::Check({{13, ""}, {16, ""}, {1, ""}, {7, ""}}, others) == EClip::Text);
+    // Windows 11 Notepad and Chromium browsers (in-game session AH: refused by the lab's check).
+    CHECK(PasteRules::Check({{13, ""}, {0xC001, "DataObject"}, {0xC002, "Ole Private Data"}, {16, ""}, {1, ""}, {7, ""}}, others) == EClip::Text);
+    CHECK(PasteRules::Check({{0xC010, "HTML Format"}, {13, ""}, {0xC011, "EnterpriseDataProtectionId"}}, others) == EClip::Text);
+    // Our own marks with the text.
+    CHECK(PasteRules::Check({{13, ""}, {0xC020, PasteRules::kExcludeFromMonitors}, {0xC021, PasteRules::kNoHistory},
+                             {0xC022, PasteRules::kNoCloud}}, others) == EClip::Text);
+    // Marks only, no text: nothing to lose.
+    CHECK(PasteRules::Check({{0xC021, PasteRules::kNoHistory}}, others) == EClip::Empty);
+    // A picture, a file or rich text would be lost: refused, and named.
+    CHECK(PasteRules::Check({{2, ""}}, others) == EClip::Other && others == "CF 2");         // CF_BITMAP
+    CHECK(PasteRules::Check({{15, ""}, {13, ""}}, others) == EClip::Other && others == "CF 15"); // CF_HDROP
+    CHECK(PasteRules::Check({{13, ""}, {0xC030, "Rich Text Format"}, {0xC031, "PNG"}}, others) == EClip::Other &&
+          others == "Rich Text Format, PNG");
+    // A registered format with no name isn't trusted as text.
+    CHECK(PasteRules::Check({{13, ""}, {0xC040, ""}}, others) == EClip::Other);
+}
+
+static void TestKeys()
+{
+    using PasteRules::KeyEvent;
+    const std::vector<KeyEvent> press = PasteRules::PressEvents();
+    CHECK(press.size() == 3);
+    CHECK(press[0].Vk == 0xA2 && !press[0].Up); // left Ctrl down
+    CHECK(press[1].Vk == 'V' && !press[1].Up && press[2].Vk == 'V' && press[2].Up);
+    const std::vector<KeyEvent> release = PasteRules::ReleaseEvents();
+    CHECK(release.size() == 1 && release[0].Vk == 0xA2 && release[0].Up);
+    // Ctrl is never pressed again by the release, and V never stays down after the press.
+
+    std::vector<uint16_t> down;
+    CHECK(PasteRules::StillDown(press, 0, down).empty() && down.empty());
+    down.clear();
+    CHECK(PasteRules::StillDown(press, 1, down) == std::vector<uint16_t>({0xA2}));
+    down.clear();
+    CHECK(PasteRules::StillDown(press, 2, down) == std::vector<uint16_t>({'V', 0xA2})); // the last pressed first
+    down.clear();
+    CHECK(PasteRules::StillDown(press, 3, down) == std::vector<uint16_t>({0xA2}));
+    // The release: taken, nothing owed; not taken, Ctrl still owed.
+    std::vector<uint16_t> held = down;
+    CHECK(PasteRules::StillDown(release, 1, held).empty() && held.empty());
+    held = down;
+    CHECK(PasteRules::StillDown(release, 0, held) == std::vector<uint16_t>({0xA2}));
+    // More inserted than asked can't count twice.
+    held = down;
+    CHECK(PasteRules::StillDown(release, 5, held).empty());
+}
+
+static void TestHold()
+{
+    using PasteRules::EHold;
+    CHECK(PasteRules::Hold(0, 0) == EHold::Holding);
+    CHECK(PasteRules::Hold(2, 0) == EHold::Holding);      // session AH's E6a: 1-2 ms didn't paste
+    CHECK(PasteRules::Hold(30, 1) == EHold::Holding);     // one frame isn't enough
+    CHECK(PasteRules::Hold(29, 2) == EHold::Holding);     // two frames, but too soon
+    CHECK(PasteRules::Hold(30, 2) == EHold::Done);
+    CHECK(PasteRules::Hold(33, 2) == EHold::Done);        // AH's E6b
+    CHECK(PasteRules::Hold(120, 5) == EHold::Done);       // a slow frame rate: done at its frames
+    CHECK(PasteRules::Hold(499, 1) == EHold::Holding);
+    CHECK(PasteRules::Hold(500, 1) == EHold::TooLong);    // the game stopped drawing
+    CHECK(PasteRules::Hold(500, 2) == EHold::Done);
+}
+
+static void TestSendPlanPastes()
+{
+    // A Say line: the command typed, a drawn frame, then the message pasted.
+    SendPlan::Plan p = SendPlan::Build({MakeLine(EChannel::Say, u8"★ hi")}, false, {}, 1252);
+    CHECK(p.Error.empty() && p.LinesToSend == 1 && p.LinesPasted == 1);
+    CHECK(Shape(p) == u8"O|T:/s |P1|V:★ hi|E|W");
+    std::vector<SendPlan::Typed> typed = SendPlan::Describe(p, {MakeLine(EChannel::Say, u8"★ hi")});
+    CHECK(typed.size() == 1 && typed[0].Pasted && typed[0].Text == u8"/s ★ hi");
+
+    // The current channel: no command, only the paste.
+    p = SendPlan::Build({MakeLine(EChannel::Current, u8"go ★")}, false, {}, 1252);
+    CHECK(p.Error.empty() && Shape(p) == u8"O|V:go ★|E|W");
+
+    // A whisper: the recipient typed, the message pasted after Tab.
+    p = SendPlan::Build({MakeLine(EChannel::Whisper, u8"♥ thanks", "Some Name")}, false, {}, 1252);
+    CHECK(p.Error.empty() && p.LinesPasted == 1);
+    CHECK(Shape(p) == u8"O|T:/w |P2|T:Some Name|Tab|P3|V:♥ thanks|E|W");
+    typed = SendPlan::Describe(p, {MakeLine(EChannel::Whisper, u8"♥ thanks", "Some Name")});
+    CHECK(typed.size() == 1 && typed[0].Pasted && typed[0].Text == "/w Some Name" && typed[0].AfterTab == u8"♥ thanks");
+
+    // Squad broadcast (as commander): the message pasted into the broadcast box.
+    Line b = MakeLine(EChannel::Squad, u8"★ stack ★");
+    b.SquadBroadcast = true;
+    p = SendPlan::Build({b}, true, {}, 1252);
+    CHECK(p.Error.empty() && Shape(p) == u8"B|V:★ stack ★|E|W");
+
+    // Only the lines that need it: the others are typed as before.
+    p = SendPlan::Build({MakeLine(EChannel::Say, "plain"), MakeLine(EChannel::Party, u8"→ here")}, false, {}, 1252);
+    CHECK(p.Error.empty() && p.LinesToSend == 2 && p.LinesPasted == 1);
+    CHECK(Shape(p) == u8"O|T:/s plain|E|W|P0|O|T:/p |P1|V:→ here|E|W");
+
+    // Ł is typed on a Central European PC (its code page has it), pasted on a Western one.
+    p = SendPlan::Build({MakeLine(EChannel::Say, u8"Łódź")}, false, {}, 1250);
+    CHECK(p.Error.empty() && p.LinesPasted == 0);
+    p = SendPlan::Build({MakeLine(EChannel::Say, u8"Łx")}, false, {}, 1252);
+    CHECK(p.Error.empty() && p.LinesPasted == 1);
+
+    // One character off the list refuses the whole macro, and the error names only it.
+    p = SendPlan::Build({MakeLine(EChannel::Say, "fine"), MakeLine(EChannel::Say, u8"★☀♥")}, false, {}, 1252);
+    CHECK(!p.Error.empty() && p.Steps.empty());
+    CHECK(p.Error.find("Line 2") != std::string::npos && p.Error.find("U+2600") != std::string::npos &&
+          p.Error.find("U+2605") == std::string::npos);
+    // Every character is checked, not only the first few listed.
+    p = SendPlan::Build({MakeLine(EChannel::Say, u8"★★★★★★★★★★★★☀")}, false, {}, 1252);
+    CHECK(!p.Error.empty() && p.Error.find("U+2600") != std::string::npos);
+
+    // Pasted text never starts a chat command.
+    p = SendPlan::Build({MakeLine(EChannel::Current, u8"/s ★")}, false, {}, 1252);
+    CHECK(!p.Error.empty() && p.Steps.empty());
+    p = SendPlan::Build({MakeLine(EChannel::Say, u8" /w x ★")}, false, {}, 1252);
+    CHECK(!p.Error.empty());
+    // A typed line may still (the user's own "/", as before).
+    p = SendPlan::Build({MakeLine(EChannel::Current, "/s hi")}, false, {}, 1252);
+    CHECK(p.Error.empty() && p.LinesPasted == 0);
+
+    // The 199-character limit and control characters hold for pasted lines too.
+    std::string star199;
+    for (int i = 0; i < 197; i++) star199 += u8"★";
+    p = SendPlan::Build({MakeLine(EChannel::Say, star199)}, false, {}, 1252); // "/s " + 197 = 200
+    CHECK(!p.Error.empty());
+    p = SendPlan::Build({MakeLine(EChannel::Say, star199.substr(0, 196 * 3))}, false, {}, 1252); // 199
+    CHECK(p.Error.empty() && p.LinesPasted == 1);
+    p = SendPlan::Build({MakeLine(EChannel::Say, u8"★\nx")}, false, {}, 1252);
+    CHECK(!p.Error.empty());
+
+    // A whisper recipient is always typed: ★ there is refused.
+    p = SendPlan::Build({MakeLine(EChannel::Whisper, "hi", u8"Na★me")}, false, {}, 1252);
+    CHECK(!p.Error.empty() && p.Error.find("U+2605") != std::string::npos);
+
+    // A placeholder value can't start a command in a pasted message either (SEC-013 still runs).
+    SendPlan::Origin o;
+    o.Message = std::vector<bool>(5, true); // "/g ★" + ...: from a value
+    p = SendPlan::Build({MakeLine(EChannel::Say, u8"/g ★")}, false, {o}, 1252);
+    CHECK(!p.Error.empty());
+}
+
+void RunPasteRulesTests()
+{
+    TestAllowList();
+    TestStartsCommand();
+    TestClipboardCheck();
+    TestKeys();
+    TestHold();
+    TestSendPlanPastes();
+}

@@ -48,6 +48,17 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
 4. **Text typed into the game** (`src/ChatLine.*`, `src/SendPlan.*`, `src/Sender.*`): a value
    from a placeholder must not add a newline, an extra Enter, a Tab or a channel
    command it didn't have. Check UTF-8 to UTF-16 conversion and the 199-unit limit.
+   **Text pasted into the game** (since 2026-12-12: `src/PasteRules.*`, `src/Clipboard.*`,
+   `SendPlan`'s `EStep::Paste`, `Sender.cpp`'s `PasteText`; `docs/design.md`, "Pasting
+   characters the code page lacks"): an imported macro's message goes onto the player's
+   clipboard and into the game with a real Ctrl+V. Check that only a message whose every
+   missing character is on the allow-list is pasted; that pasted text never starts a command
+   (`StartsCommand`, after any space-like character), has no control character and fits 199
+   units; that the player's clipboard is never lost (anything but text refused, the text put
+   back only while the sequence number is ours) and never pasted into chat (the sequence number
+   checked right before the press and after it); and the `SendInput` guards below. The
+   player's own clipboard text is read only to be put back: never logged, sent or kept after
+   the line.
 5. **Language files** (`src/Localization.*`, `src/Languages.*`): `.json` files in
    `<addon>\localization\`, likely written by other people and passed around. Their texts are
    drawn in our windows and many are **printf format strings** (`Fmt(T("...%s..."), ...)`), so
@@ -91,6 +102,14 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
   could press or release the user's physical modifiers, leave a key down, use `SendInput`,
   `keybd_event` or the clipboard for typing, type while a text box is focused, or block or
   consume a hotkey. A "fix" that breaks one of these rules is worse than the bug.
+  **The one `SendInput` (the paste path's Ctrl+V, owner's exception 2026-12-12):** report any
+  way it could run without its guards (a key or button held, the game not in front, our chat
+  box not focused, Ctrl+V bound, the clipboard not ours), press anything but left Ctrl and V,
+  send an untagged event, leave Ctrl or V down on any path (an early return, an exception, a
+  stop at unload, `SendInput` inserting fewer events), hold Ctrl past `PasteRules::kHoldMaxMs`,
+  or be reached from any other code. Its known limit (accepted): a left Ctrl the player presses
+  during the few-frame hold is let go by our Ctrl up. **The release that ships the paste path
+  needs the full audit of the input path** (`docs/security-audit.md`).
 - **Threads:** the render thread (owns the tree and ImGui), the sender thread, the WndProc hook,
   Nexus keybind callbacks and the HTTP/map-name workers. Look for shared state without a lock or
   atomic, ImGui calls off the render thread, the tree changed while drawn (it must go through a

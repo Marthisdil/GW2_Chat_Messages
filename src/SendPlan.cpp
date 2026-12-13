@@ -6,6 +6,7 @@
 
 #include "ChatLine.h"
 #include "Localization.h"
+#include "PasteRules.h"
 
 namespace SendPlan
 {
@@ -98,6 +99,7 @@ namespace SendPlan
         }
 
         // Validate everything before planning anything.
+        std::vector<bool> pasted(aLines.size(), false); // the line's message is pasted
         for (size_t i = 0; i < aLines.size(); i++)
         {
             const Line& l = aLines[i];
@@ -139,18 +141,37 @@ namespace SendPlan
                 return plan;
             }
             // SEC-045: the game takes typed text only as the code page's bytes. A character the
-            // code page doesn't have can't be typed (the sender refuses it too).
+            // code page doesn't have can't be typed (the sender refuses it too). In the message,
+            // characters on the paste allow-list are pasted instead; a recipient is always typed.
             {
-                std::vector<uint32_t> missing = CodePage::Missing(l.Message, aCodePage, kMissingListed + 1);
-                if (whisper)
-                    for (uint32_t cp : CodePage::Missing(l.WhisperTo, aCodePage, kMissingListed + 1))
-                        if (std::find(missing.begin(), missing.end(), cp) == missing.end()) missing.push_back(cp);
-                if (!missing.empty())
+                const std::vector<uint32_t> to = whisper ? CodePage::Missing(l.WhisperTo, aCodePage, kMissingListed + 1)
+                                                         : std::vector<uint32_t>{};
+                if (!to.empty())
                 {
-                    plan.Error = where + Localization::Fmt(TR("it has characters that can't be typed into chat on this PC: %s. "
-                                                              "Take them out, or use other characters."),
-                                                           CodePage::Describe(missing, kMissingListed).c_str());
+                    plan.Error = where + Localization::Fmt(TR("the whisper recipient has characters that can't be typed into chat on "
+                                                              "this PC: %s. Take them out, or use other characters."),
+                                                           CodePage::Describe(to, kMissingListed).c_str());
                     return plan;
+                }
+                // Every missing character, not only the first few: one off the list refuses the line.
+                const PasteRules::Sorted sorted = PasteRules::Sort(CodePage::Missing(l.Message, aCodePage));
+                if (!sorted.Refused.empty())
+                {
+                    plan.Error = where + Localization::Fmt(TR("it has characters that can't be sent into chat on this PC, not even "
+                                                              "pasted: %s. Take them out, or use other characters."),
+                                                           CodePage::Describe(sorted.Refused, kMissingListed).c_str());
+                    return plan;
+                }
+                if (!sorted.Pasted.empty())
+                {
+                    if (PasteRules::StartsCommand(l.Message))
+                    {
+                        plan.Error = where + TR("it's pasted into chat (it has characters that can't be typed on this PC), and "
+                                                "pasted text can't start with \"/\". Pick the channel in the list instead of "
+                                                "writing a chat command.");
+                        return plan;
+                    }
+                    pasted[i] = true;
                 }
             }
             if (!aOrigins.empty())
@@ -200,10 +221,27 @@ namespace SendPlan
                 cleared = true;
             }
 
+            // The message: typed, or pasted after a drawn frame (so the command typed before it is
+            // read first).
+            auto message = [&](const std::string& aPrefix) {
+                if (!pasted[i])
+                {
+                    Add(plan, EStep::Type, i, aPrefix + l.Message);
+                    return;
+                }
+                if (!aPrefix.empty())
+                {
+                    Add(plan, EStep::Type, i, aPrefix);
+                    Add(plan, EStep::Pause, i, {}, 0, kFramesBeforePaste);
+                }
+                Add(plan, EStep::Paste, i, l.Message);
+            };
+            if (pasted[i]) plan.LinesPasted++;
+
             if (broadcast)
             {
                 // The broadcast box has no channels: just the message.
-                Add(plan, EStep::Type, i, l.Message);
+                message({});
             }
             else if (l.Channel == EChannel::Whisper)
             {
@@ -214,11 +252,13 @@ namespace SendPlan
                 Add(plan, EStep::Type, i, l.WhisperTo);
                 Add(plan, EStep::KeyTab, i);
                 Add(plan, EStep::Pause, i, {}, kPauseAfterTabMs, kFramesAfterTab);
-                Add(plan, EStep::Type, i, l.Message);
+                message({});
             }
             else
             {
-                Add(plan, EStep::Type, i, ChatLine::TypedText(l)); // "/s hello", or "hello"
+                // "/s hello", or "hello": the command is what TypedText puts before the message.
+                const std::string typed = ChatLine::TypedText(l);
+                message(typed.substr(0, typed.size() - l.Message.size()));
             }
 
             Add(plan, EStep::KeyEnter, i);
@@ -282,8 +322,11 @@ namespace SendPlan
                 continue; // every line starts by opening chat; nothing to attach this to
             else if (s.Type == EStep::KeyTab)
                 out.back().Tab = true;
-            else if (s.Type == EStep::Type)
+            else if (s.Type == EStep::Type || s.Type == EStep::Paste)
+            {
                 (out.back().Tab ? out.back().AfterTab : out.back().Text) += s.Text;
+                if (s.Type == EStep::Paste) out.back().Pasted = true;
+            }
         }
         return out;
     }

@@ -15,11 +15,13 @@
 
 #include <random>
 
+#include "Clipboard.h"
 #include "CodePage.h"
 #include "Globals.h"
 #include "Localization.h"
 #include "MapNames.h"
 #include "Mumble.h"
+#include "PasteRules.h"
 #include "Placeholders.h"
 #include "SendPlan.h"
 
@@ -197,6 +199,7 @@ namespace
     std::condition_variable s_JobCv;
     std::optional<std::vector<MacroTree::Line>> s_Job; // the macro's lines, placeholders not filled in yet
     uint64_t                s_JobMacro = 0;
+    Sender::CtrlV           s_JobCtrlV;   // Ctrl+V in the key files, as the render thread saw it at the start
 #ifdef CHATMSG_CHAR_LAB
     std::function<void()>   s_LabJob; // a character lab try (Sender::StartLab), instead of a macro
     bool HasLabJob() { return static_cast<bool>(s_LabJob); }
@@ -243,8 +246,238 @@ namespace
         Key(VK_ESCAPE, 0x1B);
     }
 
-    std::string Run(const SendPlan::Plan& aPlan, uint64_t aMacro)
+    // --- Pasting (docs/design.md, "Pasting characters the code page lacks") -------------------
+    // Only for a message with characters the PC's code page lacks, all on PasteRules' allow-list
+    // (SendPlan's Paste step). The one place the addon uses SendInput (CLAUDE.md, "Input safety"):
+    // only Ctrl+V, tagged, with no key held, the game in front and our chat box focused right
+    // before, Ctrl+V free in the key files, and every key it pressed let go by a scope guard.
+
+    // Every key and mouse button physically down now (GetAsyncKeyState, read only).
+    bool AnyKeyHeld()
     {
+        for (int vk = 1; vk < 0xFF; vk++)
+        {
+            if (vk == VK_PACKET) continue;
+            if (GetAsyncKeyState(vk) & 0x8000) return true;
+        }
+        return false;
+    }
+
+    // One SendInput call with our tag; how many events Windows inserted.
+    size_t SendKeys(const std::vector<PasteRules::KeyEvent>& aEvents)
+    {
+        if (aEvents.empty()) return 0;
+        std::vector<INPUT> in(aEvents.size());
+        for (size_t i = 0; i < aEvents.size(); i++)
+        {
+            INPUT& x = in[i];
+            x.type           = INPUT_KEYBOARD;
+            x.ki.wVk         = aEvents[i].Vk;
+            x.ki.wScan       = static_cast<WORD>(MapVirtualKeyW(aEvents[i].Vk, MAPVK_VK_TO_VSC));
+            x.ki.dwFlags     = aEvents[i].Up ? KEYEVENTF_KEYUP : 0;
+            x.ki.dwExtraInfo = PasteRules::kInputTag;
+        }
+        return SendInput(static_cast<UINT>(in.size()), in.data(), static_cast<int>(sizeof(INPUT)));
+    }
+
+    // Lets go of every key the paste pressed and hasn't let go yet, whatever happens.
+    struct KeysUp
+    {
+        std::vector<uint16_t> Down; // pressed by us, still down (PasteRules::StillDown keeps it)
+        KeysUp() { Down.reserve(4); } // so StillDown never allocates while a key is down
+        KeysUp(const KeysUp&) = delete;
+        KeysUp& operator=(const KeysUp&) = delete;
+        ~KeysUp() { Release(); }
+        static bool Up(uint16_t aVk) noexcept
+        {
+            INPUT x{};
+            x.type           = INPUT_KEYBOARD;
+            x.ki.wVk         = aVk;
+            x.ki.wScan       = static_cast<WORD>(MapVirtualKeyW(aVk, MAPVK_VK_TO_VSC));
+            x.ki.dwFlags     = KEYEVENTF_KEYUP;
+            x.ki.dwExtraInfo = PasteRules::kInputTag;
+            return SendInput(1, &x, static_cast<int>(sizeof(INPUT))) == 1 || SendInput(1, &x, static_cast<int>(sizeof(INPUT))) == 1;
+        }
+        // True when every owed key-up went in. Nothing allocated: it runs from the destructor.
+        bool Release() noexcept
+        {
+            bool ok = true;
+            for (size_t i = Down.size(); i > 0; i--) ok = Up(Down[i - 1]) && ok;
+            if (!ok) LogF(LOGL_WARNING, "Paste: a key-up could not be sent to Windows.");
+            Down.clear();
+            return ok;
+        }
+    };
+
+    bool GameInFront()
+    {
+        const HWND game = s_Hwnd.load();
+        return game && GetForegroundWindow() == game;
+    }
+
+    // Waits up to aTimeoutMs for aPred, handling the clipboard owner's messages meanwhile.
+    template <class Pred>
+    bool WaitPumping(Clipboard::Owner& aOwner, Pred aPred, int aTimeoutMs)
+    {
+        const auto until = Clock::now() + std::chrono::milliseconds(aTimeoutMs);
+        for (;;)
+        {
+            aOwner.Pump();
+            if (aPred()) return true;
+            if (s_Stop || Clock::now() >= until) return false;
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+    }
+
+    // Why the player's clipboard can't be used for a paste, or "" when it can (it's put back whole).
+    std::string ClipboardRefusal(const Clipboard::Saved& aSaved)
+    {
+        if (!aSaved.Opened) return TR("it's pasted into chat, and the clipboard couldn't be opened (another program is using it). Try again in a moment.");
+        if (aSaved.Kind == PasteRules::EClip::Other)
+            return TR("it's pasted into chat, and your clipboard holds something that isn't plain text (a picture or a file, for example), "
+                      "which the paste would lose. Copy some text instead, or clear the clipboard, then send it again.");
+        if (aSaved.TooBig) return TR("it's pasted into chat, and the text on your clipboard is too big to keep. Copy something shorter, then send it again.");
+        if (aSaved.Unreadable) return TR("it's pasted into chat, and the text on your clipboard couldn't be read, so it couldn't be put back.");
+        return {};
+    }
+
+    // Why Ctrl+V can't be pressed (it would also do something else), or "" when it's free.
+    std::string CtrlVRefusal(const Sender::CtrlV& aCtrlV)
+    {
+        switch (aCtrlV.State)
+        {
+        case Sender::ECtrlV::Free:    return {};
+        case Sender::ECtrlV::Reading: return TR("it's pasted into chat with Ctrl+V, and your key files are still being read. Try again in a moment.");
+        case Sender::ECtrlV::Bound:
+            return Localization::Fmt(TR("it's pasted into chat with Ctrl+V, and Ctrl+V is a key here (%s), so the paste would do that too. "
+                                        "Give that action another key in the game's Control Options or in Nexus."),
+                                     aCtrlV.Bound.c_str());
+        }
+        return TR("it's pasted into chat with Ctrl+V, and your key files are still being read. Try again in a moment.");
+    }
+
+    // Pastes aUtf8 into our focused chat box. "" when it's in the box and the player's clipboard
+    // is back, else why not (the caller closes chat). The clipboard goes back right after the
+    // paste, before Enter: in-game session AH (E3) showed the game reads it during the Ctrl+V.
+    std::string PasteText(const std::string& aUtf8)
+    {
+        const Clipboard::Saved saved = Clipboard::Read();
+        if (std::string why = ClipboardRefusal(saved); !why.empty()) return why;
+        Clipboard::Owner owner;
+        if (!owner.Hwnd()) return TR("it's pasted into chat, and the clipboard couldn't be used.");
+
+        // From our write on: the player's clipboard goes back on every way out, if it's still ours.
+        struct PutBack
+        {
+            Clipboard::Owner&       Owner;
+            const Clipboard::Saved& Saved;
+            uint32_t                Ours   = 0; // 0: nothing of ours on the clipboard
+            bool                    Failed = false;
+            ~PutBack() { Run(); }
+            void Run()
+            {
+                if (Ours == 0) return;
+                uint32_t seq = 0;
+                if (Clipboard::Sequence() != Ours) LogF(LOGL_INFO, "Paste: the clipboard was changed by something else, so it was left as it is.");
+                else if (!Clipboard::PutBack(Owner.Hwnd(), Saved, seq))
+                {
+                    Failed = true;
+                    LogF(LOGL_WARNING, "Paste: the clipboard's previous contents could not be put back.");
+                }
+                Ours = 0;
+            }
+        } back{owner, saved};
+
+        if (!Clipboard::Write(owner.Hwnd(), Clipboard::FromUtf8(aUtf8), back.Ours))
+            return TR("the line couldn't be put on the clipboard to paste it.");
+
+        // Nothing held down: a hotkey's keys or a click are waited for, never let go of.
+        if (!WaitPumping(owner, [] { return !AnyKeyHeld(); }, PasteRules::kKeysUpWaitMs))
+            return s_Stop ? std::string(TR("Stopped."))
+                          : std::string(TR("a key or mouse button was still held down 2 seconds later, so nothing was pasted. Let go of every key, then send it again."));
+        // Right before the press: only into our chat box, and only our text.
+        if (!InGameplay() || !GameFocused() || !GameInFront()) return TR("the game window wasn't in front when the line was to be pasted.");
+        if (!TextboxFocused()) return TR("chat closed before pasting.");
+        if (Clipboard::Sequence() != back.Ours) return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
+
+        KeysUp keys;
+        const std::vector<PasteRules::KeyEvent> press   = PasteRules::PressEvents();
+        const std::vector<PasteRules::KeyEvent> release = PasteRules::ReleaseEvents();
+        const auto     start   = Clock::now();
+        const uint64_t frames0 = s_Frames.load();
+        const size_t   pressed = SendKeys(press);
+        PasteRules::StillDown(press, pressed, keys.Down);
+        if (pressed != press.size())
+        {
+            keys.Release();
+            return TR("Windows didn't take the Ctrl+V (another program may block simulated keys), so nothing was pasted.");
+        }
+        // Ctrl held past the game's next frames and a minimum time (PasteRules::Hold).
+        PasteRules::EHold hold = PasteRules::EHold::Holding;
+        while (!s_Stop)
+        {
+            owner.Pump();
+            const long long ms = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
+            hold = PasteRules::Hold(ms, s_Frames.load() - frames0);
+            if (hold != PasteRules::EHold::Holding) break;
+            std::this_thread::sleep_for(std::chrono::milliseconds(2));
+        }
+        PasteRules::StillDown(release, SendKeys(release), keys.Down);
+        keys.Release(); // the key-ups SendInput didn't take, at once
+        // One more drawn frame, whatever happened (a stop too): the game has handled the queued keys
+        // and read the clipboard. Only then may the player's text go back, or a stalled game could
+        // still paste it into the chat box.
+        const uint64_t after = s_Frames.load();
+        bool drawn = false;
+        for (const auto until = Clock::now() + std::chrono::milliseconds(kFrameWaitTimeoutMs); Clock::now() < until;)
+        {
+            owner.Pump();
+            if (s_Frames.load() >= after + 1)
+            {
+                drawn = true;
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+        if (!drawn)
+        {
+            back.Ours = 0; // the game may still read it: leave our line there, never the player's text
+            LogF(LOGL_WARNING, "Paste: the game drew no frame after Ctrl+V, so the clipboard was left holding the line.");
+            return TR("the game stopped drawing frames during the paste. Nothing was sent, and to be safe your clipboard still holds "
+                      "the line: what you had copied couldn't be put back.");
+        }
+        if (s_Stop) return TR("Stopped.");
+        if (hold == PasteRules::EHold::TooLong)
+            return TR("the game didn't draw its frames while Ctrl+V was held, so the paste may not have worked. Nothing was sent.");
+        if (Clipboard::Sequence() != back.Ours)
+        {
+            back.Ours = 0; // not ours any more: leave it
+            return TR("another program changed the clipboard during the paste, so the line wasn't sent (it might not be what was pasted).");
+        }
+        back.Run();
+        owner.Destroy(); // ours no more: nobody waits on it
+        if (back.Failed) return TR("the line was pasted, but what was on your clipboard before couldn't be put back, so the line wasn't sent.");
+        return {};
+    }
+
+    std::string Run(const SendPlan::Plan& aPlan, uint64_t aMacro, const Sender::CtrlV& aCtrlV)
+    {
+        // Before anything is sent: a macro with a pasted line needs Ctrl+V free and a clipboard
+        // that can be put back (checked again before each paste).
+        if (aPlan.LinesPasted > 0)
+        {
+            size_t first = 0;
+            for (const SendPlan::Step& step : aPlan.Steps)
+                if (step.Type == EStep::Paste)
+                {
+                    first = step.Line;
+                    break;
+                }
+            const std::string where = Localization::Fmt(TR("Line %zu: "), static_cast<size_t>(first + 1));
+            if (std::string why = CtrlVRefusal(aCtrlV); !why.empty()) return where + why;
+            if (std::string why = ClipboardRefusal(Clipboard::Read()); !why.empty()) return where + why;
+        }
+
         size_t sent = 0;
         size_t currentLine = static_cast<size_t>(-1);
         size_t lineNumber = 0;
@@ -317,6 +550,18 @@ namespace
                     return where + TR("it has characters that can't be typed into chat on this PC. Nothing more was typed and chat was closed.");
                 }
                 if (typed != ETyped::Done) { CloseChatIfOpen(); return where + TR("couldn't reach the game window."); }
+                break;
+            }
+            case EStep::Paste:
+            {
+                if (!TextboxFocused()) return where + TR("chat closed while typing.");
+                if (std::string why = CtrlVRefusal(aCtrlV); !why.empty()) return where + why;
+                std::string why = PasteText(step.Text);
+                if (!why.empty())
+                {
+                    CloseChatIfOpen();
+                    return where + why;
+                }
                 break;
             }
             case EStep::KeyTab:
@@ -411,6 +656,7 @@ namespace
         {
             std::vector<MacroTree::Line> lines;
             uint64_t macro = 0;
+            Sender::CtrlV ctrlV;
 #ifdef CHATMSG_CHAR_LAB
             std::function<void()> lab;
 #endif
@@ -431,6 +677,7 @@ namespace
                     lines = std::move(*s_Job);
                     s_Job.reset();
                     macro = s_JobMacro;
+                    ctrlV = s_JobCtrlV;
                 }
             }
 
@@ -458,7 +705,7 @@ namespace
             try
             {
                 error = Prepare(lines, plan);
-                if (error.empty()) error = Run(plan, macro);
+                if (error.empty()) error = Run(plan, macro, ctrlV);
             }
             catch (const std::exception& e)
             {
@@ -527,7 +774,7 @@ void Sender::Shutdown()
     s_Nexus = nullptr;
 }
 
-bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError)
+bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError, const CtrlV& aCtrlV)
 {
     if (s_Busy.exchange(true))
     {
@@ -549,6 +796,7 @@ bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines
         std::lock_guard<std::mutex> lock(s_JobMutex);
         s_Job = aLines;
         s_JobMacro = aMacroId;
+        s_JobCtrlV = aCtrlV;
     }
     s_JobCv.notify_one();
     return true;

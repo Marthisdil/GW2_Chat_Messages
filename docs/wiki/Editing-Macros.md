@@ -175,11 +175,12 @@ characters your PC's language setting gives the keyboard. On most Western PCs th
 European" (Windows-1252): letters with accents, – , “ ” , €, © and a few dozen more. The addon
 types every character of that set as written.
 
-A character outside it, like ★, ♥, ☺ or an emoji on a Western PC, can't be typed into chat at
-all, so a line with one isn't sent: a red line under it names the characters (for example
-"★ (U+2605)"), and **Preview** and **Send now** say the same. Take them out, or use one from the
-chart below. Why Blish HUD's Chat Shorts can send some of them and this addon can't is in the
-[FAQ](FAQ#why-cant-i-send-stars-hearts-and-other-symbols-when-blish-hud-can).
+A character outside it, like ★, ♥ or → on a Western PC, can't be typed into chat. A line with
+one is **pasted** instead, if the game's chat can show every such character in it (see
+[Pasted lines](#pasted-lines)). A character the game can't show even pasted, like ☀, ☺ or an
+emoji, can't be sent at all: a red line under the line names it (for example "☀ (U+2600)"), and
+**Preview** and **Send now** say the same. Take it out, or use one from the charts below. How
+pasting works and why it's done this way is in the [FAQ](FAQ#how-does-the-addon-send-stars-hearts-and-other-symbols).
 
 ### Characters you can use (Western PCs)
 
@@ -221,13 +222,67 @@ same red line. Cyrillic, Japanese and colour emoji don't show in the game's chat
 If an Alt code gives a different character than the chart says, copy and paste it instead, and
 please [report it](Reporting-a-Problem).
 
+### Pasted lines
+
+The game's chat can show more than your keyboard's set: arrows, stars, hearts, shapes, circled
+numbers and about 1,130 other symbols, tested one by one at the smallest and the largest chat
+font size. A line with any of them is sent by **pasting** its message instead of typing it.
+There's nothing to turn on: only lines that need it are pasted, every other line is typed as
+always.
+
+Under each such line the editor shows a red line: "This line will be pasted into chat, not
+typed: it has ★ (U+2605), which can't be typed on this PC...". Its **Why?** link opens this
+section. **Preview** says "(the message is pasted with Ctrl+V, not typed)".
+
+<!-- screenshot: editor-pasted-line.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a line with ★ and its red "will be pasted" line with the Why? link.*
+
+What happens when it's sent:
+
+1. Chat opens with your Chat key, and the channel command (`/s `, a whisper's name) is typed as
+   always.
+2. Your clipboard's text is kept, and the message is put on the clipboard (marked so Windows'
+   clipboard history and the cloud clipboard skip it).
+3. Once you hold no key or mouse button, the addon presses **Ctrl+V** (Ctrl held for two of the
+   game's frames), only if the game is in front and its chat box is still open.
+4. Your clipboard's text is put back at once, then the line is sent with Enter.
+
+A pasted line can't be sent when:
+
+- your **clipboard holds a picture, a file** or anything that isn't plain text (it would be
+  lost): copy some text, or clear the clipboard, and send again;
+- **Ctrl+V is one of your keys** in the game or in Nexus: give that action another key;
+- you **hold a key** for more than 2 seconds after starting it (let go of the hotkey);
+- its message **starts with `/`**: pick the channel in the list instead of writing the command;
+- a **whisper's name** has such a character (names are always typed).
+
+The error says which. The chat box may draw a pasted symbol as blank while it's in the box: it
+still shows once sent (the box uses the largest font size's characters).
+
+**The symbols that are pasted** (on a Western PC; ı Ł ł are typed on a Central European one):
+
+| Group | Examples |
+|---|---|
+| Stars, hearts, cards, weather | ★ ☆ ♥ ♡ ♠ ♣ ♦ ♪ ♩ ☁ ☂ ☃ ☠ ☮ ☯ ☢ ☣ ☘ ☚ ☛ ☜ ☞ ♀ ♂ ♜ ♟ |
+| Shapes | ■ □ ▲ △ ▶ ▼ ◀ ◆ ◇ ○ ● ◎ ◐ ◑ ▪ ▫ ◢ ◣ ◤ ◥ (all of U+25A0-25FF but ◯) |
+| Arrows | ← ↑ → ↓ ↔ ↕ ⇐ ⇒ ⇔ ↖ ↗ ↘ ↙ (all of U+2190-21FF but ↨ ↩ ↪) |
+| Circled and bracketed | ① ② ③ ⑳ ⑴ ⒜ Ⓐ ⓐ ⓿ (all of U+2460-24FF but ⓵ to ⓾) |
+| Maths | ∞ √ ≈ ≠ ≤ ≥ ∑ ∏ ∫ ∂ ∆ ∇ ∈ ∩ ∪ ⊂ ⊃ ⊕ ⊗ ⊥ (nearly all of U+2200-22FF) |
+| Technical | ⌂ ⌘ ⏎ ⏩ ⏪ ⏸ ⏹ ⏺ ⌨ ⎋ (most of U+2300-23FF) |
+| Punctuation and letterlike | ‼ ‽ ※ ′ ″ ‣ ℃ ℉ № ℗ ℠ Ω K ℮ |
+| Subscripts | ₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉ ₊ ₋ ₌ ₍ ₎ ⁴ ⁻ ⁿ |
+| Box drawing (the low ones) | ─ ━ ┌ ┐ ┬ ═ ╔ ╗ ╭ ╮ ╱ ╲ ╳ ▁ ▂ ▃ ▄ ▅ ▆ ▇ |
+| CJK punctuation | 、 。 「 」 『 』 【 】 〈 〉 《 》 〜 |
+
+The complete list is in the project's
+[character reference](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/docs/reference/gw2-chat-characters.md#pasted-every-character-session-ag-2026-12-12).
+Not on it, so refused even pasted: ☀ ☺ ♫ ⚔ ⚡, Dingbats (✓ ✔ ❤), emoji, Greek, Cyrillic, most
+currency signs, fractions, and the tall box and block characters (│ █).
+
 ### Coming later
 
 - **A special character picker:** a button by the line's text that opens a grid of characters to
   click in. It will only let you pick what your PC can send, and dim the rest with the reason.
-- **More characters:** the game's chat can show more than your keyboard's set: arrows (← →),
-  stars (★ ☆), hearts (♥), shapes (■ ● ▲), circled numbers (① ②) and more. I'm looking at safe
-  ways to send them (see the FAQ). Until one is found, they're refused as described above.
 
 ## Chat links
 

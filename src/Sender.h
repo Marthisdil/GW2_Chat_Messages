@@ -4,8 +4,10 @@
 // Sends a macro's lines into Guild Wars 2's chat, following docs/design.md "Input safety":
 //  - Chat is opened with the user's own game binds (Nexus GameBinds), never a guessed key.
 //  - Text and keys go only to the game window, on the game's window thread, through
-//    WndProc_SendToGameOnly. Nothing goes through SendInput, so the OS keyboard state (and
-//    the user's real Tab, Shift, Ctrl...) is never touched.
+//    WndProc_SendToGameOnly, so the OS keyboard state (and the user's real Tab, Shift, Ctrl...)
+//    is never touched. The one exception: a message with characters the PC's code page lacks
+//    (on PasteRules' allow-list) is pasted with a SendInput Ctrl+V, under PasteRules' guards
+//    (CLAUDE.md, "Input safety"; docs/design.md, "Pasting characters the code page lacks").
 //  - Every step is checked against Mumble's "text box focused" flag, with short time limits.
 //    On any failure chat is closed with one Escape (only if it's still open) and the rest of
 //    the macro is dropped.
@@ -36,9 +38,18 @@ namespace Sender
     void Init();     // in AddonLoad, after g_Api is set
     void Shutdown(); // in AddonUnload: stops and joins the thread, removes the WndProc hook
 
+    // Whether Ctrl+V is free in the player's key files (KeyFiles, render thread only), handed to
+    // the sender with the macro: a pasted line is refused unless it's Free.
+    enum class ECtrlV { Reading, Free, Bound };
+    struct CtrlV
+    {
+        ECtrlV      State = ECtrlV::Reading;
+        std::string Bound; // ECtrlV::Bound: the action on it, for the error
+    };
+
     // Starts sending (returns at once). False with aError set if it can't start.
     // Safe to call from any thread (render thread, keybind threads).
-    bool Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError);
+    bool Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError, const CtrlV& aCtrlV = {});
 
     // Render thread, once per frame: the sender's whisper pauses count drawn frames.
     void FrameRendered();
