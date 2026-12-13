@@ -3681,11 +3681,15 @@ namespace
         return replace;
     }
 
-    // Yes on that question: the line's characters that can't be sent become spaces.
+    // Yes on that question: the line's characters that can't be sent become spaces, unless that
+    // would bring a chat command to its start (SEC-046).
     bool ReplaceRefused(Line& aLine)
     {
         size_t n = 0;
-        std::string fixed = PasteRules::SpacesForRefused(aLine.Message, CodePage::kThisPc, &n);
+        bool command = false;
+        std::string fixed = PasteRules::SpacesForRefused(aLine.Message, CodePage::kThisPc, &n, &command);
+        if (command)
+            SetInfo(T("Not replaced: the message would then start with \"/\", a chat command. Take those characters out yourself."));
         if (n == 0) return false;
         aLine.Message = std::move(fixed);
         return true;

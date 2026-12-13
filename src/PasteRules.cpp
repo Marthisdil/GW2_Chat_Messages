@@ -75,8 +75,9 @@ namespace PasteRules
         return s;
     }
 
-    std::string SpacesForRefused(const std::string& aUtf8, unsigned aCodePage, size_t* aChanged)
+    std::string SpacesForRefused(const std::string& aUtf8, unsigned aCodePage, size_t* aChanged, bool* aCommand)
     {
+        if (aCommand) *aCommand = false;
         std::string out;
         out.reserve(aUtf8.size());
         size_t changed = 0;
@@ -99,6 +100,12 @@ namespace PasteRules
         const size_t first = out.find_first_not_of(' ');
         if (first == std::string::npos) out.clear();
         else out = out.substr(first, out.find_last_not_of(' ') - first + 1);
+        if (StartsCommand(out) && !StartsCommand(aUtf8))
+        {
+            if (aChanged) *aChanged = 0;
+            if (aCommand) *aCommand = true;
+            return aUtf8;
+        }
         return out;
     }
 

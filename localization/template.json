@@ -332,6 +332,7 @@
     "This line would be pasted, and pasted text can't start with \"/\": pick the channel in the list instead of writing a chat command. This line won't be sent.": "",
     "This line will be pasted into chat, not typed: it has %s, which can't be typed on this PC. Your clipboard is used for a moment and then put back.": "",
     "The game only takes typed characters from your Windows code page (like a keyboard).\nThis line is pasted with Ctrl+V instead, and your clipboard is put back right after.\nThe chat box may show a pasted symbol as blank: it still shows once sent.": "",
+    "Not replaced: the message would then start with \"/\", a chat command. Take those characters out yourself.": "",
     "Lines (%zu)": "",
     "Placeholders (?)": "",
     "Type these in a message; they're filled in when it's sent:": "",

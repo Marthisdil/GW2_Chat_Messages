@@ -284,6 +284,16 @@ static void TestSpacesForRefused()
     // On a code page that has č, it's typed and kept.
     CHECK(PasteRules::SpacesForRefused(u8"č☀", 1250) == u8"č");
     CHECK(PasteRules::SpacesForRefused(u8"č☀", 1252) == "");
+
+    // SEC-046: never a "/" brought to the start: unchanged, and said so.
+    bool command = false;
+    CHECK(PasteRules::SpacesForRefused(u8"▀/w Name hi", 1252, &n, &command) == u8"▀/w Name hi");
+    CHECK(n == 0 && command);
+    CHECK(PasteRules::SpacesForRefused(u8"▀ /g hi", 1252, &n, &command) == u8"▀ /g hi" && n == 0 && command);
+    CHECK(PasteRules::SpacesForRefused(u8"\u200B▀/g", 1252, &n, &command) == u8"\u200B▀/g" && command); // after a zero-width space
+    // A "/" further in, or one the message already started with, is fine.
+    CHECK(PasteRules::SpacesForRefused(u8"a▀/w x", 1252, &n, &command) == "a /w x" && n == 1 && !command);
+    CHECK(PasteRules::SpacesForRefused(u8"/wave ▀", 1252, &n, &command) == "/wave" && n == 1 && !command);
 }
 
 void RunPasteRulesTests()
