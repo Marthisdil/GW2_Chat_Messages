@@ -745,6 +745,29 @@ review the above feature request, analyze its feasibility, ask me as many clarif
 the quick menu; nothing sends by itself, and a chain's window is off until the user turns it on.
 Leading a meta train isn't a rare need.
 
+**Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
+"setting up a separate repo for chained macro packs - where users can submit them, they get
+reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
+pack for an event, raid, whatever."
+- **The pack repository:** a separate GitHub repository. Players submit a pack through an issue or
+  PR form. Each pack is reviewed and checked before it's published: validated against the export
+  format, channel and placeholder checks, size limits, and no text that breaks ArenaNet's macro
+  policy.
+- **Browsing in the addon:** the player opens a list of packs (an event, a raid, ...) from the
+  library and picks one.
+  - It's fetched only from an address built into the addon, never one written in a macro
+    (CLAUDE.md's rule), through `Http` on a worker thread, never the render thread.
+  - It goes through the existing import preview (`Exchange::BuildPlan`), so nothing is added
+    unseen.
+  - A downloaded pack is an untrusted input: `docs/security-review.md` gets it added when it's
+    built, with an area C/A scan.
+- **Advanced option?** Proposed **no** for picking a reviewed pack through the import preview: the
+  player sees everything before it's added, and nothing sends by itself. The chained parts inside
+  a pack follow whatever chained macros decide (also no); a pack with a feature that is behind
+  Advanced options is blocked while the box is off, like any macro.
+- **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
+  are versioned and updated (and what happens to a pack the player already imported).
+
 ## 3. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
