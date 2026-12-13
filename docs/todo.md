@@ -339,6 +339,90 @@ Proposed, to confirm when it's built (my calls):
 - In-game checks: a new session for pinning (the menus, the boxes, the order, the 10 limit, with
   Advanced options off and on); screenshots of the pinned rows with their icon.
 
+### Keep the quick menu open after sending a macro (added 2026-12-13, owner)
+
+**The owner's request (2026-12-13, verbatim):**
+
+```text
+feature - checkbox in the settings to keep the quick menu (right click on icon) open after sending a macro (default to yes).  when unchecked, after clicking a quick menu macro, the quick menu closes.  perhaps have a timer box associated to it if unchecked?
+```
+
+**Why section 2:** one new setting and a change in how the menu's entries close it; no new
+window, no change to `Sender` or `SendPlan`. It sits next to the quick menu's other settings
+(`docs/design.md`, "Favourites and recently sent", "Quick menu search"; the Library tab's *Quick
+menu* group).
+
+Proposed:
+- **Setting:** **Keep the quick menu open after sending a macro** in the Library tab's *Quick
+  menu* group, **on by default** (owner). On: a click on a macro sends it and the menu stays
+  open, so several macros can be sent one after another (the usual use: a few callouts in a row).
+  Off: today's behaviour, the menu closes on the click.
+- **The timer box (the owner's "perhaps"), made concrete:** shown only while the box is off, **Close
+  it after [ 0 ] seconds**, **0 to 10 seconds in whole seconds, 0 = at once** (today's
+  behaviour, the default). It times the **delay between a send and the menu closing**: the
+  menu shows the macro as sent (the send log entry is there) and a click on another macro in that
+  time sends it and restarts the delay. This is the part that only matters when the box is off, so
+  it fits the owner's wording. A different use of a timer (not asked, so left out unless the owner
+  prefers it): with the box **on**, close the menu after N idle seconds with the pointer outside
+  it, so a forgotten open menu doesn't stay over the game. Worth deciding with the setting;
+  proposed default for that one is "never".
+- **Both menus:** the hotkey pop-up is ours, so it's easy. The Quick Access right-click menu is
+  Nexus' own pop-up with our entries in it: whether our entries can keep it open (ImGui's
+  `MenuItem` closes the open menus; a `Selectable` with `DontClosePopups` doesn't) has to be
+  tried in the game first. If Nexus' menu can't be held open, the setting works for the pop-up
+  only and the Quick Access menu keeps closing, and the setting's text says so.
+- **Input safety (checks first):** a kept-open menu with its search box focused must not take the
+  sender's typed text or hold the keyboard: the search box loses focus when a send starts, the
+  send's own checks (`IsTextboxFocused`, `IsGameplay`, game in front) are unchanged, and
+  `TextInput` only takes `WM_CHAR` while one of our fields has the keyboard, so none of that
+  changes. One macro at a time, the 1-second guard and the cooldown apply to every click as now;
+  a click while busy is ignored with the usual note, and the menu stays open. The menu closes
+  anyway on Escape, a click outside it, a map change or the game losing focus.
+- **Saved files: additive.** `"quick_menu_keep_open"` (true when missing) and
+  `"quick_menu_close_sec"` (0-10) in `settings.json`; an older build ignores them and closes the
+  menu as before. Default yes **changes how the menu behaves for everyone** on update, so a line
+  in "What's new" says so and where to untick it.
+- **Frame rate:** one boolean and a timestamp checked while the menu is open; nothing otherwise.
+- **Advanced option?** **No.** It's a convenience setting for the everyday way of sending; it
+  isn't a rare need, it isn't surprising once the menu visibly stays open, and every click still
+  sends exactly one macro the player chose, the same as before. It works with Advanced options
+  off and on.
+
+### Open the quick menu at the mouse pointer (added 2026-12-13, owner)
+
+**The owner's request (2026-12-13, verbatim):**
+
+```text
+feature - hotkey to display the quick menu at the mouse pointer position - section 2 of todo
+```
+
+**Check this first: it may already work this way.** The hotkey pop-up is a Nexus InputBind,
+"Open Chat Messages quick menu", registered with `"(null)"` (no default key: `docs/design.md`,
+"Quick menu"). Its handler sets an atomic and the render thread calls `ImGui::OpenPopup`
+(`s_QuickMenuOpenRequest` in `Ui.cpp`), and ImGui opens a pop-up **at the mouse pointer**. So a
+player who binds a key to it should already see the menu where the pointer is. The Quick Access
+**right-click** menu opens at the icon (Nexus'), which is the other way to open it. Before
+building anything: in the game, bind a key to the pop-up and note where it opens (also near the
+screen edges, where ImGui moves it back inside the screen, and with the pointer hidden while the
+camera turns).
+
+**How it would differ, if the owner wants something more:**
+- **Not a second bind.** A second InputBind ("at the pointer" and "at the icon") only fits if
+  there were two places to choose from, and Nexus' bind list would grow with two entries that do
+  the same thing for most players. The existing bind is the one key.
+- **A setting for where the pop-up opens**, in the Library tab's *Quick menu* group: **At the
+  mouse pointer** (today), **Under the Quick Access icon**, or **In the middle of the screen**.
+  Only needed if the owner finds the current spot wrong (for example the pointer is hidden by
+  mouse-look, so "the pointer" is where the game left it). It would be a few lines in the open
+  request (`SetNextWindowPos` with a pivot) plus the setting.
+- If the owner means a key that opens it **with the pointer on its first entry** or keeps the
+  pointer where it is: that's the same bind, nothing to build.
+
+**Saved files:** nothing for the check; additive (`"quick_menu_place"`) if the setting is built.
+**Input safety:** unchanged, the key is read by Nexus as an InputBind, never by us, and never
+blocked or consumed. **Advanced option?** **No:** it's the existing bind and a placement choice;
+it isn't rare, surprising or near the macro policy.
+
 ### Pasted lines: the follow-ups (added 2026-12-12, owner: left out of the paste path's PR)
 
 The paste path (section 1, "Special characters the code page lacks"; `docs/design.md`, "Pasting
@@ -454,13 +538,90 @@ the characters.
 - **Model:** Sonnet for the table and tests is fine; the button is a small `Ui.cpp` change.
 - **Advanced options:** **no** (2026-12-10): it only edits the macro's text, which the player sees.
 
-## 3. Bigger features
+### A button on the screen for one macro (added 2026-12-13, owner; planned together with chained macros)
 
-Medium and large items. Order (owner, 2026-12-04): chained macros first (they replace the
-step-by-step macros), then what most players see or use, then the bigger pickers, then the
-items that need more brainstorming and sit closest to ArenaNet's macro policy.
+**The owner's request (2026-12-13, verbatim):**
 
-### Chained macros: one button that steps through a list (added 2026-12-04, owner)
+```text
+feature - create an on-screen button associated to a macro (put in section 2 - and let's be sure to code it where it's code can be re-used for the chained macro feature we have in section 3 - if you think doing both of these together would be beneficial, let's plan that and move the chained macro feature to section 2 and link to this one)
+```
+
+A small window on the screen with one button that sends one chosen macro when clicked; the
+player turns it on per macro (a **Show a button on the screen** box in the editor, or the tree's
+right-click menu), moves it where they want, and can have several. It is the single-button
+version of "On-screen icon bar for macros" (section 3, which stays as the many-buttons idea) and
+the base for chained macros (below).
+
+**Doing both together: yes, recommended (2026-12-13).** The two are the same thing at different
+sizes, and building the chain's window on a one-off would mean writing the window twice. What
+they share:
+- **One window kind** (`OnScreenButton`: a small ImGui window with a title or none, a button, its
+  position saved, **Lock** and **Hide while not in gameplay** (loading screens, cutscenes,
+  `IsGameplay`), and a click that never reaches the game). The chain adds two small buttons and a
+  position counter to it; nothing else.
+- **A macro reference by id** (the 16-digit hex id, so a rename, a move or a reorder keeps it),
+  resolved each frame through a cached lookup keyed on `s_TreeGen`, never a walk of the library.
+  A reference to a macro that is gone, in the trash bin or **blocked** (linked macros while
+  Advanced options is off) shows the button greyed with the reason on hover, as the quick menu
+  does; one that isn't **active here** (filters) shows dimmed and doesn't send.
+- **One send path:** a click calls `SendMacro`, like **Send now** and the quick menu, so
+  `Sender`/`SendPlan` don't change, and the send log, "Wait until I've finished typing in chat"
+  and the refusal rules (every line checked first, a line the code page can't type, the
+  blocked-macro rule) apply with no new code.
+- **One saved list of windows** in `settings.json` (`"screen_buttons"`: id of the macro or
+  chain, position, locked, shown), additive: an older build ignores it and shows nothing. The
+  macro's own entry in `macros.json` doesn't change. Exports leave it out (a position is the
+  player's).
+- **The tooltip on hover** (the exact lines with their channels, as **Preview** shows them) is the
+  chain's "review against going off script" too: one function.
+- **Cooldown and the guard:** the hotkey cooldown doesn't apply to a click (as with Send now); the
+  1-second guard after a send does, and a click while the sender is busy is ignored with the
+  usual note. Nothing sends on its own.
+
+Where they differ, so it isn't forced into one: a chain keeps a **position** (`settings.json`,
+`"chain_positions"`), has Prev/Next/Start over, and lives under a **Chains** node in the library;
+the single button has none of that. Hotkeys: a macro with a button keeps its hotkey (it's an
+ordinary macro); a macro inside a chain has none, as decided for chains.
+
+**Order of building:** the single button first (the window, the saved list, the tooltip, the
+on/off box, the in-game checks), then chains as buttons plus a position on the same window. The
+single button ships alone if the chain plan needs more settling (its "Still to settle" list is
+still open). Chained macros, with everything decided about them, are the next item, moved here
+from section 3.
+
+**Input safety and ArenaNet's macro policy:** a click sends one macro once, started by the
+player, the same as the quick menu or Send now: nothing sends by itself, on a timer or on a
+condition, and there is no hotkey for a chain. One macro at a time on the sender thread (a click
+while busy is ignored), never while the game's text box is focused (`IsTextboxFocused`), the game
+isn't in front or `!IsGameplay` (the send's own checks, unchanged), and the button never takes
+keyboard input (our window uses no text field; a click must not move the camera or steal a game
+click: the same window rules as the chains item, tested in game). A button that sits near the
+game's own buttons must not hide a game control the player needs: the position is the player's
+and the window can be hidden by a Nexus-style toggle. Mention both with the multi-line sending
+when registering with Raidcore.
+
+**Frame rate:** per button one lookup and one `Button` per frame; the tooltip lines are built only
+while hovered; the macro lookup is cached on `s_TreeGen`. No walk of the library.
+
+**Advanced option?** **No** (consistent with the chains and icon bar decisions, 2026-11-26 and
+2026-12-04): it's a way to send, like the quick menu; it's off until the player turns a button on;
+it isn't rare or surprising, and each click is one macro the player started, so it's no closer to
+ArenaNet's policy than the quick menu. It works with Advanced options off and on; a macro using an
+Advanced feature (linked macros) shows blocked while the box is off, as in the quick menu.
+
+**Points to settle when it's built:** the button's look (macro name, channel colour, optional
+icon from the icon bar's set, size from the text size setting), whether a button can send a
+**random line** macro and how its tooltip shows that (the lines it *could* send), the window's
+name for Nexus' window list, and where the **Show a button** box goes in the editor's folding
+sections. In-game checks and screenshots: a new session for on-screen buttons (move, lock,
+hide while loading, click-through, blocked and dimmed states).
+
+### Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
+
+**Moved here from section 3 (owner, 2026-12-13) to be planned and built together with "A button on
+the screen for one macro" (just above)**: the two share one window kind, one way to point at a
+macro and one send path (see "Doing both together" there). Build the single button first; a
+chain's window is then that button plus Prev/Next and a position.
 
 A **chain** is a named, re-orderable list of macros with one button to send the current one,
 and smaller **Prev** / **Next** buttons that move along the list. For meta trains and other
@@ -565,9 +726,9 @@ review the above feature request, analyze its feasibility, ask me as many clarif
 - **ArenaNet's macro policy:** each click sends one macro once, started by the player, the same
   as the quick menu or Send now. Nothing sends on its own or moves by itself, and there are no
   hotkeys. Mention chains with the multi-line sending when registering with Raidcore.
-- **Related:** the on-screen icon bar (below) is also a small window with a button per macro;
-  build the two with the same window rules (move, lock, hide during loading screens and
-  cutscenes, a click never reaches the game).
+- **Related:** "A button on the screen for one macro" (above) and the on-screen icon bar (section
+  3) are also small windows with a button per macro; build them with the same window rules
+  (move, lock, hide during loading screens and cutscenes, a click never reaches the game).
 
 **Still to settle when we build it:**
 - The folder depth inside Chains: does the 6-level limit count the Chains node and the chain?
@@ -583,6 +744,69 @@ review the above feature request, analyze its feasibility, ask me as many clarif
 **Advanced option?** No (owner, 2026-12-04): each click sends one macro the player started, like
 the quick menu; nothing sends by itself, and a chain's window is off until the user turns it on.
 Leading a meta train isn't a rare need.
+
+## 3. Bigger features
+
+Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
+bigger pickers, then the items that need more brainstorming and sit closest to ArenaNet's
+macro policy. (Chained macros moved to section 2 on 2026-12-13, to be built with the
+on-screen button.)
+
+### Sort A-Z by default, manual order as a setting (added 2026-12-13, owner)
+
+**The owner's request (2026-12-13, verbatim):**
+
+```text
+feature - enable sorting a-z by default - folders at top, standalone macros after, at every level.  checkbox in the appropriate tab in settings to enable manual sorting (which would enable the drag/drop handles).  if manual sorting is enabled, clicking the Sort A-Z button at the top of the window would display a confirmation warning along the lines of "You have enabled manual sorting. Clicking this button could move folders/macros from where you set them.  Is this what you want to do?" with a Confirm/Cancel selection.  If confirmed, sort as directed (and leave manual sorting enabled in settings).  section 3 of todo
+```
+
+What's there today (`docs/design.md`, "Grab handles", "Moving items"): the tree is in the order
+the player makes, by dragging (the row or its grab handle), **Move up / Move down** and **Move
+to...**. The toolbar's **Sort A-Z** (and the tree-end right-click menu's) runs `EAction::Sort`
+once, `Tree::SortChildren`: folders first, then macros, each by name without regard to case, at
+every level. That is already exactly the order asked for; the idea is to make it the **rule**
+instead of a one-off button.
+
+Proposed (to settle when it's built):
+- **Setting:** **Arrange the library by hand** (off by default), in the settings' **Library** tab
+  under *How macros look*. Off: the tree is always A-Z, folders first; new, renamed, moved and
+  imported items land in their place, and the drag handles, the row drag, **Move up / Move down**
+  and the drop lines are greyed out with a tooltip pointing at the setting (dropping a macro **into
+  a folder** and **Move to...** stay: the item just takes its sorted place there). On: today's
+  behaviour, unchanged.
+- **The Sort A-Z button with it on:** a confirmation window (**Confirm** / **Cancel**, not the
+  error window) with the owner's wording, "You have enabled manual sorting. Clicking this button
+  could move folders and macros from where you set them. Is this what you want to do?". Confirm
+  sorts and leaves the setting on. With it off the button isn't needed: hide it (the toolbar
+  keeps its place for the others) rather than leave a button that does nothing.
+- **Not sorted, because the order is the point:** a macro's lines, the Favourites' **pinned**
+  order, a chain's macros (`Chained macros`, section 2), the Trash bin and the **Chains** node's
+  place at the bottom. Only the library tree is sorted.
+- **Existing libraries when this ships** (the one real question): never reshuffle a library on
+  update. On the first start of the version that has the setting, the library is looked at once:
+  already in A-Z order (or the Examples folder only) -> the setting stays off; any other order is
+  a hand-made one -> **Arrange the library by hand is turned on for them** and a one-time line in
+  "What's new" says so and where to turn it off (and that turning it off sorts the library, so it
+  asks first, like the button). The choice is written to `settings.json` at once, so it's made
+  once. A new install starts sorted.
+- **Saved files: additive.** Only a new `settings.json` key (`"manual_sorting"`); `macros.json`
+  keeps the same format (the order is still the children's order in the file, now simply kept
+  sorted by us when the setting is off). An older build ignores the key and shows the order in
+  the file. Nothing about the meaning of an old name changes. A test for the first-start
+  decision (sorted, hand-made, empty, only Examples) in `tests/MacroTreeTests.cpp` or a small
+  module.
+- **Frame rate:** sorting happens when the tree changes (the `Action` queue's apply step), never
+  per frame; the existing sort is a stable sort of one folder's children, cheap for a few
+  thousand items. Import of a big package sorts once at the end.
+- **Advanced option?** **No.** Sorting by default is the everyday, expected behaviour, and the
+  checkbox that turns it off is itself the switch: hiding "arrange by hand" behind Advanced
+  options would hide drag and drop from everyone who has used it. It isn't surprising (the
+  default is the common one), and it has nothing to do with ArenaNet's macro policy. It works
+  with Advanced options off and on.
+- In-game checks and screenshots when it's built: sorted default, the greyed handles with their
+  tooltip, the setting, the confirmation window, and an existing hand-ordered library keeping its
+  order after the update.
+
 
 ### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
 
@@ -682,6 +906,10 @@ is missing and where. `CONTRIBUTING.md` points to it.
 **Advanced option?** No: it sits under the language files' own opt-in.
 
 ### On-screen icon bar for macros (added 2026-11-20)
+
+**Related (2026-12-13):** "A button on the screen for one macro" in section 2 is the single-button
+version of this; its window code is the base for the bar (one window per button, or one window
+with many).
 
 Explore a small on-screen window that shows macros as icons, so a macro can be sent with one
 click.
