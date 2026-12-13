@@ -86,6 +86,12 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - Macro hotkeys are built in (`src/Hotkeys.*`): read in a WndProc hook, **never blocked or
   consumed**, ignored while any text box is focused. Only the library toggle and the quick-menu
   pop-up are Nexus InputBinds, registered with `"(null)"` (no default key).
+- **The one message we stop (owner, 2026-12-12):** `src/TextInput.*` takes `WM_CHAR` (and nothing
+  else) into its own queue, only while one of our ImGui text fields has the keyboard, and hands
+  it to ImGui at the start of our render callback: released Nexus lost characters typed fast
+  (`docs/design.md`, "Typing in our text fields"). Nexus stops `WM_CHAR` there anyway, so the
+  game never saw it. Enter, Escape, Tab, a mouse press or the game losing focus stop the taking
+  at once (`TextQueue::Decide`). No other message is ever stopped.
 
 ## Frame rate (owner, 2026-11-27: the addon must never cost the game frames)
 
@@ -282,6 +288,13 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `WindowsShortcut` (render thread, cached) checks on its own probe thread whether another
   program holds a combo as a Windows global shortcut (`RegisterHotKey`, let go at once); its
   thread starts in `Init` and is joined in `Shutdown`.
+- `src/TextQueue.*`: the rules for typing in our own text fields (`docs/design.md`, "Typing in
+  our text fields"): which messages are taken or stop the taking (`Decide`), whether a field
+  drawn by us has the keyboard (`OursDuringDraw`), the `Gate` (opened by the render thread once
+  a frame, closed by the window thread at once) and the single-producer `Ring`. No Nexus, ImGui
+  or windows.h dependency. Tested by `tests/TextQueueTests.cpp`. `src/TextInput.*`: its WndProc
+  hook (registered after `Hotkeys`, removed first on unload), `BeginFrame` (start of
+  `AddonRender`) and `Watch` around each of our draws in `entry.cpp`.
 - `src/Examples.*`: the starter library (the Examples folder added on the first run and by
   "Add the example macros"); its names and lines are `TR` texts. Its top folder has the reserved
   id `MacroTree::kReservedExamplesId`, which nothing else may ever get: never hand it out
