@@ -73,7 +73,8 @@ because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner 
 **Since the first release:** **AJ** (pasted lines, new 2026-12-12) is **Before**: the release that
 ships the paste path waits until it passes (it's the one place the addon presses a key through
 Windows), as does the full audit of the input path. **AK** (typing in the addon's text
-fields, new 2026-12-12) is **Before** too: it's the one place the addon stops a game message.
+fields, new 2026-12-12) is **Before** too: it's the one place the addon stops a game message. It
+passed with `44fe326` (2026-12-13).
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -100,7 +101,7 @@ current build.
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) not run yet. AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
 | 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ10: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13, in Done). AJ3, AJ8 and AJ9 not run yet; AJ12 new (needs `089130c` or newer). | Before |
-| 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Not run yet | Before |
+| 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 9 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
@@ -121,16 +122,16 @@ current build.
 | 24 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
 | 25 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
 | 26 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 27 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 (offline) not run yet. | Can wait |
-| 28 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files) not run yet. | Can wait |
+| 27 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | I1 to I5 and I7 to I9 passed (`2ca43dd`, in Done). I6 failed (2026-12-13): GW2 can't be played offline, so it was rewritten to block only the API's address; not run yet. | Can wait |
+| 28 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
 | 29 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 30 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 31 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
-| 32 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | Not run yet | Can wait |
-| 33 | M. Text size | 4 | Nothing. | Not run yet | Can wait |
-| 34 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Not run yet | Can wait |
-| 35 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | Not run yet | Can wait |
-| 36 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | Not run yet | Can wait |
+| 32 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
+| 33 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 34 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 35 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 36 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -281,29 +282,8 @@ its own text fields has the keyboard), so these checks make sure every typed cha
 and nothing goes missing in the game afterwards. Use your home instance. A typing test: type
 `the quick brown fox jumps over the lazy dog 1234567890` as fast as you can.
 
-**AK1. Fast typing.** Do the typing test three times in each of these: the **New macro** title
-pop-up, the library's search box, a macro's line in the editor, a macro's note, the quick menu's
-search box, and (local builds, Advanced options on) a note in the In-game tests window. Use
-Backspace and the arrow keys in between. The same with Advanced options off and on. Pass if
-every character arrives, in order, every time.
-
-**AK2. Keys reach the game after a field.** Type in the library's search box, press Enter, and
-at once press Enter again to open the game's chat and type `hello`: chat shows `hello`. The same
-after Escape instead of the first Enter (the field closes), and after clicking the game world.
-Type in a field, Alt+Tab away and back, and type in the game's chat: all of it arrives. Walk and
-use a skill key after each. Pass if no key or character goes missing in the game.
-
-**AK3. Other text fields.** With the library open, type the typing test in a text field of Nexus
-itself (its addon list's search) and of another addon if you have one. Pass if typing there
-works as before (the addon only takes characters for its own fields).
-
-**AK4. Hotkeys while typing.** With `Say` on Ctrl+Shift+F1 (F1), press Ctrl+Shift+F1 while
-typing in the library's search box: nothing is sent. Click the game world and press it: sent.
-Pass if a hotkey never fires while you type in a field, and fires after.
-
-**AK5. Accents and symbols.** In a macro's line, type an accented letter your keyboard has
-(é, or a dead key such as ´ then e), and paste `★ ♥` with Ctrl+V from Notepad. Pass if they
-arrive as typed and pasted.
+Every AK check passed (AK1 to AK5 with `44fe326`, 2026-12-13): their text is in
+[Done](#done-passed-checks).
 
 ### A. Loading and the library
 
@@ -510,40 +490,53 @@ still there. Move `Say` back out of `Roam` and delete the test folders.
 
 Use `Fill` from A3 and change its line for each check.
 
-**I6. Offline.** Close the game, delete `maps.json`, disconnect from the internet, start the game
-(Nexus may complain about updates; that's fine) and enter a map. `{map}` fails, the error window says the API
-"couldn't be reached", and nothing is sent. The game doesn't stutter while it tries. Reconnect.
+**I6. The GW2 API can't be reached.** *(rewritten 2026-12-13: GW2 can't be played offline, so
+only the API's address is blocked; the game's own servers still work)* Close the game and delete
+`maps.json` in the addon folder. Open Notepad as administrator, open
+`C:\Windows\System32\drivers\etc\hosts`, add the line `0.0.0.0 api.guildwars2.com` at the end
+and save. In PowerShell run `ipconfig /flushdns`, then `ping api.guildwars2.com`: it shows
+`0.0.0.0` (the block works). Start the game, log in and enter a map. Send `Fill` with `{map}` in
+its line: `{map}` fails, the error window says the GW2 API "couldn't be reached", and nothing is
+sent. The game doesn't stutter while it tries. Note any other error the addon shows (the map
+list's refresh may fail too). Afterwards remove the line from `hosts`, save, and run
+`ipconfig /flushdns` again; `{map}` works after the next map change.
 
 ### J. Import and export
 
-**J9. Crafted files.** Five files made to slow the game down; none should. Run these in
-PowerShell in the addon folder:
+**J9. Crafted files.** *(re-test, 2026-12-13: a Copy button for each command)* Five files made
+to slow the game down; none should. Open the Import window once first (it makes the `imports`
+folder). In **In-game tests** (local builds), each command below has a **Copy** button: it copies
+the whole command with your addon folder filled in, ready to paste into any PowerShell window.
+Hover **Copy** to see it. Without the window, replace `<addon>` with your addon folder (in single
+quotes if it has a space).
 - 5000 broken entries:
-  `'{"format":1,"root":{"children":[' + ((1..5000 | % { '1' }) -join ',') + ']}}' | Set-Content -Encoding ascii imports\broken.json`.
+  `'{"format":1,"root":{"children":[' + ((1..5000 | % { '1' }) -join ',') + ']}}' | Set-Content -Encoding ascii -LiteralPath <addon>\imports\broken.json`.
   Open it in the Import window: it lists 200 warnings, then "...and 4800 more problem(s) like
   these.", and says there's nothing to import. The game doesn't slow down while the window is
   open. Close it.
-- A line full of `{`: `'/s ' + ('{' * 200000) | Set-Content -Encoding ascii imports\braces.txt`.
+- A line full of `{`: `'/s ' + ('{' * 200000) | Set-Content -Encoding ascii -LiteralPath <addon>\imports\braces.txt`.
   Open it in the Import window and leave the preview up for a few seconds: no stutter. Import it,
   select the macro so the editor shows it: still no stutter. **Send now**: refused at once as
   too long. Delete the macro.
 - A line with a huge run of spaces *(new, 2026-12-09: SEC-040)*:
-  `'/s x' + (' ' * 200000) + 'y' | Set-Content -Encoding ascii imports\spaces.txt`. Import it and
+  `'/s x' + (' ' * 200000) + 'y' | Set-Content -Encoding ascii -LiteralPath <addon>\imports\spaces.txt`. Import it and
   select the macro: no stutter while the editor shows it, and **Split into two lines** is offered.
   Delete the macro.
 - A macro with 100,000 lines (SEC-034):
-  `'{"format":1,"root":{"children":[{"type":"macro","name":"Long","lines":[' + ((1..100000 | % { '{"channel":"say","message":"x"}' }) -join ',') + ']}]}}' | Set-Content -Encoding ascii imports\long.json`.
+  `'{"format":1,"root":{"children":[{"type":"macro","name":"Long","lines":[' + ((1..100000 | % { '{"channel":"say","message":"x"}' }) -join ',') + ']}]}}' | Set-Content -Encoding ascii -LiteralPath <addon>\imports\long.json`.
   Open it in the Import window: a warning says `"Long" has more than 50 lines. Only the first 50
   were kept.` Import it and select `Long`: the editor shows 50 lines and the game doesn't
   stutter. Delete the macro.
 - A whisper with a 1,000,000-character recipient (SEC-035):
-  `'{"format":1,"root":{"children":[{"type":"macro","name":"Far","lines":[{"channel":"whisper","whisper_to":"Bob' + ('x' * 1000000) + '","message":"hi"}]}]}}' | Set-Content -Encoding ascii imports\far.json`.
+  `'{"format":1,"root":{"children":[{"type":"macro","name":"Far","lines":[{"channel":"whisper","whisper_to":"Bob' + ('x' * 1000000) + '","message":"hi"}]}]}}' | Set-Content -Encoding ascii -LiteralPath <addon>\imports\far.json`.
   Open it in the Import window: a warning says `"Far": a whisper recipient was longer than 29
   characters and was shortened.` Import it and select `Far`: the recipient is `Bob` and 26 `x`.
   Type one more letter in **Recipient**: a red note says it's longer than 29 characters, and
   **Send now** is refused without opening chat. Delete the macro.
 
-Delete `broken.json`, `braces.txt`, `spaces.txt`, `long.json` and `far.json` afterwards.
+Delete the five files afterwards:
+`Set-Location -LiteralPath <addon>\imports ; Remove-Item broken.json, braces.txt, spaces.txt, long.json, far.json`.
+Also pass if each **Copy** button's command, pasted into PowerShell, makes its file.
 
 ### U. Duplicate, notes, and the map list after a game update
 
@@ -710,78 +703,19 @@ same one. Untick **Advanced options**:
   its buttons are as they were (this box doesn't change them);
 - click **[?]** next to the box: the browser opens the wiki's **Advanced options** page.
 
-**S4. Off by default.** Close the game. In `<GW2>\addons\GW2_Chat_Messages\settings.json`,
-delete the `"advanced_options"` entry (keep the JSON valid). Start the game: **Advanced options**
-is unticked, even though `Two` is linked (a new install, or a settings file without it, starts
-with it off). Tick it again if you have more checks to do.
-
 ## Priority 4: looks, languages and rare cases
 
 Text size and the languages. Rare cases inside other sessions (U3 on a patch day, the **(question)** checks) can be skipped when time is short.
 
 ### M. Text size
 
-**M1. The choices.** On a first run (no `"text_size"` in `settings.json`; rename the addon folder
-as in W1, or delete that line with the game closed), the library starts with **Nexus font** shown
-in the **Text size** dropdown (the gear at the end of the library's toolbar > Look and language tab; it
-left the toolbar on 2026-11-30), the same size as Nexus' own
-text (about 20 px), not **Default** (new, 2026-11-29). On a small screen (or a small game
-window), the library, Settings and Import windows open no bigger than the screen, with their
-bottom edge and resize corner on screen. Open the dropdown. Note
-every entry and its size (question: which fonts and sizes does your Nexus offer?). Pick the
-biggest: within a frame the library's text, buttons, title bar and window all get bigger, and the
-window stays on screen. Pick the smallest, then the biggest again: the window shrinks and grows
-back to about the same size.
-
-**M2. Everything follows.** At the biggest size, check: the tree, the macro editor (the header and its **...** menu, lines,
-Where it's active, Hotkey and favourite, Note, and Advanced with Raw text and the text file link), the Rename and Delete pop-ups, the Import window, the
-quick menu pop-up, the Quick Access right-click menu, the welcome window and What's new (session
-W), the Settings window (session Y), the Send log window (session Z; new 2026-12-02), and tooltips (hover a macro in the quick menu, the Placeholders (?) label). All use the big text. Nexus' own options page doesn't.
-
-**M3. Nothing cut off.** At the biggest size, make the library window narrow:
-- toolbar buttons that don't fit move to a second row (fewer now: four groups, 2026-11-30);
-- status messages, long hints and the error window's text wrap instead of running off the edge;
-- a macro with 6+ maps in its filter shows the map buttons over several rows;
-- a long macro name deep in the tree can be reached with the tree's sideways scrollbar;
-- with **Advanced options** on, select `Two channels` and open its Hotkey and Note sections,
-  then slowly make the library window taller and shorter: when the scrollbar of the macro
-  editor comes or goes, the pane stays still (it jiggled every frame, 2026-11-30), and
-  **Placeholders (?)** stays on one line.
-Report anything that's still cut off, with a screenshot.
-
-**M4. Saved.** Restart the game: the same size is used. `settings.json` in the addon folder has
-`"text_size"`. Pick **Default** and restart: it stays on **Default** (a saved choice isn't
-replaced by the start size). Change the size from the addon's page in Nexus options: the library follows.
-
-**M5. Font reload.** Change Nexus' own font or UI settings (if it has any) while the library is
-open: no crash, and the library keeps working (it may show the default size for a moment).
+Every M check passed (M1 to M5 with `44fe326`, 2026-12-13): their text is in
+[Done](#done-passed-checks).
 
 ### Q. Languages
 
 Languages are on the addon's page in **Nexus > Options** (the **Look and language** tab), under **Text size**. The German, French
 and Spanish texts were made by AI: if you speak one of them, note any text that reads oddly.
-
-**Q1. Following Nexus.** The **Language** dropdown shows **Follow Nexus (English (US))**. In
-Nexus' own options, switch Nexus to Deutsch: within a second or two the addon's windows (library,
-quick menu, this page) switch to German, and the dropdown shows **Nexus folgen (Deutsch)**. Switch
-Nexus back to English: the addon follows. Set Nexus to a language the addon doesn't have (e.g.
-Italiano): the addon stays in English, the dropdown shows **Follow Nexus (it)**, and a line under it says there's no translation yet. Set Nexus back.
-
-**Q2. Picking a language.** Pick **Français**: everything switches to French at once, while
-Nexus stays in English. Restart the game: still French. Pick **Follow Nexus** again afterwards.
-
-**Q3. German in the windows.** With German on, open the library, the macro editor, the Import
-window, the trash bin's pop-ups, the error window (e.g. a duplicate name), the tour (options
-page, **Take the tour**) and the Send log (new 2026-12-02: its column titles, results and
-reasons, after a send or two). With the channel names on (Y9), the tree shows German channel
-names, and a whisper as `[F: Name]`. Note anything cut
-off, overlapping or running out of a window, at the default and the biggest text size.
-
-**Q4. Accented letters.** In French and German, letters like é, è, à, ç, ö, ü and ß show
-correctly (no `?` boxes) in the library, the menus and the tooltips.
-
-**Q5. Names in Nexus.** With Nexus set to Deutsch, **Nexus > Options > Keybinds** shows the
-addon's two keybinds in German, and hovering the chat bubble icon shows a German tooltip.
 
 **Q6. A file of your own.** Run it with **Advanced options** off (it no longer matters). Under the
 Language dropdown, **Use language files from the localization folder** is unticked (the default),
@@ -799,12 +733,6 @@ it: that one text is in Dutch, the rest in English.
 says one text was left out, and that text shows in English. Then break the file (delete the last
 `}`) and reload: the error window says the file wasn't loaded and why, and the dropdown falls
 back. Put the last `}` back and reload, for Q9.
-
-**Q8. Messages and key names.** With German on, the hotkey row and the tree show key names in
-German: **Ctrl+Mouse 4** shows as `Ctrl+Maus 4` and Page Up as `Bild auf` (Ctrl, Alt and Shift
-keep their names). Make a duplicate name, send a macro with the Chat key cleared, and import a
-damaged file: each error window message is in German. Searching the library for `maus 4` and for
-`mouse 4` both find the macro with that hotkey. `macros.json` still stores the hotkey in English.
 
 **Q9. Files from other versions, and the opt-in (new 2026-11-26).** With Q6's `nl.json` (fixed
 again) and **Nederlands** picked:
@@ -825,28 +753,8 @@ Delete `nl.json`, reload, and untick the box afterwards.
 
 ### AA. Folder colours and Pie UI's colours
 
-New, 2026-12-04. Start with **Advanced options** off; AA1 runs again with it on at the end. For
+New, 2026-12-04. AA1 and AA2 passed with `44fe326` (2026-12-13, in Done). For
 AA2, Pie UI isn't installed (or is turned off in Nexus' addon list); AA3 and AA4 need it.
-
-**AA1. A folder's colour.** Select the `Test` folder. Under **Favourite** there's a **Colour:**
-row: a pale yellow **Default** square with a frame around it, then eight squares (hover each: Red,
-Orange, Yellow, Green, Teal, Blue, Purple, Pink). Click **Blue**: the frame moves to it and the
-folder's name in the tree turns blue at once; the macros inside keep their channel colours, and a
-folder inside `Test` (make one if there's none) keeps the default colour. Give a second folder
-**Red**. Check the colours in: the quick menu (both folders), the quick menu's favourites (mark
-`Test` as a favourite, then untick it), **Move to...** on a macro (both folders in colour),
-**Export some...**, and importing that export (the preview and the imported folder: blue). Set a filter on the red folder that's off here: its name is dimmed red. At the
-biggest **Text size**, make the library narrow: the squares wrap onto a second row, nothing is cut
-off. Restart the game: both colours are kept (`macros.json` has `"colour": "blue"` on `Test`).
-Click **Default** on the red folder: it's pale yellow again and its `"colour"` is gone from
-`macros.json`. Tick **Advanced options** and check the row again: the same.
-
-**AA2. Without Pie UI.** Settings window (gear), **Look and language** tab: after *Text size*
-there's a *Colours* section with **Use Pie UI's colours in this addon's windows** (unticked) and a
-**(?)** (hover it: what it does, and that Nexus' page isn't changed), and a grey line "Pie UI isn't
-loaded, so this addon's windows keep Nexus' look." Tick it: nothing in our windows changes,
-`settings.json` has `"pie_ui_theme": true`, and the addon's page in Nexus > Options shows it
-ticked too. Untick it.
 
 **AA3. With Pie UI.** Install Pie UI and pick a theme in it (a colourful one shows it best).
 Restart the game. The grey "isn't loaded" line is gone. Tick the box: the library, the quick menu,
@@ -866,35 +774,7 @@ log mentioning Pie UI or `Chat Messages`.
 
 ### AC. Settings tabs and tooltips
 
-New, 2026-12-04. Start with **Advanced options** off; AC1 runs again with it on at the end. AC3
-changes the game's **Interface Size** and mouse contrast (Options > General): note yours first
-and set them back at the end.
-
-**AC1. Framed tabs.** Open the Settings window (gear). The five tabs at the top (General, Look and
-language, Library, Backups, Restore) are boxes with a thin border and rounded top corners, with
-a bit of space inside; the selected one is filled in a stronger colour and joins a thicker line
-running under the whole bar, so it's plain they're tabs. Hover an unselected tab: it lights up.
-Click each tab: the fill and the join follow. The same in the addon's page in Nexus > Options.
-At the biggest **Text size**, make the Settings window narrow: the tabs scroll with arrows, the
-line still runs under them, nothing is cut off. With Pie UI's colours on (session AA, if you
-have Pie UI): the tabs take the theme's colours and are still easy to tell apart. Tick
-**Advanced options** and check again: the same.
-
-**AC2. Version and links at the bottom.** In the Settings window and in Nexus' page, the top
-starts with the tabs (Nexus' page keeps its grey "also under the gear" line above them). At the
-bottom of every tab, under a line: the version, "Build ...", **Chat Messages on GitHub**,
-**ArenaNet's macro policy** and "This addon only sends chat messages you start yourself...".
-Both links still open their pages (as in A1). On a long tab (General), scroll down to see them.
-
-**AC3. Tooltips clear of the cursor.** Set **Interface Size** to **Larger** and mouse contrast
-to **Low**. In the Settings window, **Look and language** tab, hover the **(?)** after **Use Pie
-UI's colours in this addon's windows**: the tooltip opens beside or below the cursor, and none
-of its text is under it. Do the same with mouse contrast on **High**, then off, and at
-**Small** interface size (the gap gets smaller, but nothing is covered). Also try: a (?) in the
-General tab, a toolbar button's tooltip in the library, a macro in the quick menu, and a (?) in
-Nexus' page. Move the Settings window to the screen's right edge and bottom edge and hover a
-(?): the tooltip flips to the left or above, still clear of the cursor. Nexus' own tooltips and
-other addons' don't change. Set the interface size and contrast back.
+New, 2026-12-04. AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
 
 **AC4. Restore tab columns.** *(new, 2026-12-04)* Needs at least one backup and one safety copy
 (session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
@@ -911,7 +791,6 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 AJ3  AJ8  AJ9 (which action did you bind?):  AJ12
-AK1 (any character lost? where?):  AK2  AK3 (which fields?):  AK4  AK5
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):
 R7
@@ -921,11 +800,10 @@ I6
 J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 K1  K2  K3  K4  K5  K6  K7
-S1  S2  S3  S4
-M1 (entries and sizes):  M2  M3  M4  M5
-Q1  Q2  Q3 (anything cut off?):  Q4  Q5  Q6  Q7  Q8  Q9   Translations that read oddly:
-AA1  AA2  AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
-AC1  AC2  AC3 (any tooltip text under the cursor? which size and contrast?):  AC4
+S1  S2  S3
+Q6  Q7  Q9   Translations that read oddly:
+AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
+AC4
 Nexus log warnings:
 ```
 
@@ -968,6 +846,11 @@ Progress table.
 | AJ7 | Passed | `107273f` | Kept out of clipboard history. |
 | AJ10 | Passed | `107273f` | A low frame rate. |
 | AJ11 | Passed | `107273f` | Alt-Tab away: never pasted into another window. |
+| AK1 | Passed | `44fe326` | Fast typing: every character arrived, in order, in every field listed, Advanced options off and on. |
+| AK2 | Passed | `44fe326` | Keys and characters reached the game after a field (Enter, Escape, a click, Alt+Tab). |
+| AK3 | Passed | `44fe326` | Typing in Nexus' own text fields works as before. |
+| AK4 | Passed | `44fe326` | A hotkey never fired while typing in a field, and fired after. |
+| AK5 | Passed | `44fe326` | Accented letters, a dead key and pasted `★ ♥` arrived as typed and pasted. |
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
 | A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |
@@ -1131,6 +1014,23 @@ Progress table.
 | N3 | Passed | `2ca43dd` | Text size. |
 | N4 | Passed | `2ca43dd` | Report it on GitHub. |
 | N5 | Passed | `2ca43dd` | Check my setup from a failed send. |
+| S4 | Passed | `44fe326` | Off by default: with `"advanced_options"` deleted from `settings.json`, the box starts unticked. |
+| M1 | Passed | `44fe326` | The choices: **Nexus font** on a first run, the windows on screen, the sizes change within a frame (no entries noted). |
+| M2 | Passed | `44fe326` | Everything follows the chosen size. |
+| M3 | Passed | `44fe326` | Nothing cut off at the biggest size. |
+| M4 | Passed | `44fe326` | The size is saved. |
+| M5 | Passed | `44fe326` | Font reload. |
+| Q1 | Passed | `44fe326` | Following Nexus. |
+| Q2 | Passed | `44fe326` | Picking a language. |
+| Q3 | Passed | `44fe326` | German in the windows: nothing cut off reported. |
+| Q4 | Passed | `44fe326` | Accented letters. |
+| Q5 | Passed | `44fe326` | Names in Nexus. |
+| Q8 | Passed | `44fe326` | Messages and key names. No translation reported as reading oddly. |
+| AA1 | Passed | `44fe326` | A folder's colour. |
+| AA2 | Passed | `44fe326` | Without Pie UI. |
+| AC1 | Passed | `44fe326` | Framed tabs. |
+| AC2 | Passed | `44fe326` | Version and links at the bottom. |
+| AC3 | Passed | `44fe326` | Tooltips clear of the cursor (no notes on sizes or contrast). |
 
 **A1. Loading.** Start the game. In the Nexus log: `Loaded 2026.MM.DD.HHMM (build abc1234, 2026-MM-DD HH:MM UTC).`
 (the build's version and stamp; `+changes` after the commit if it was built with uncommitted
