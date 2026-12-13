@@ -3,6 +3,9 @@
 
 #include <windows.h>
 
+#include <atomic>
+#include <cstdint>
+
 #include "imgui.h"
 #include "imgui_internal.h" // ActiveId, ActiveIdIsAlive, InputTextState: which item has the keyboard
 
@@ -11,21 +14,19 @@
 #include "TextQueue.h"
 
 static_assert(TextQueue::kMsgKillFocus == WM_KILLFOCUS && TextQueue::kMsgActivateApp == WM_ACTIVATEAPP &&
-              TextQueue::kMsgKeyDown == WM_KEYDOWN && TextQueue::kMsgChar == WM_CHAR &&
-              TextQueue::kMsgSysKeyDown == WM_SYSKEYDOWN && TextQueue::kMsgLButtonDown == WM_LBUTTONDOWN &&
+              TextQueue::kMsgChar == WM_CHAR && TextQueue::kMsgLButtonDown == WM_LBUTTONDOWN &&
               TextQueue::kMsgLButtonDbl == WM_LBUTTONDBLCLK && TextQueue::kMsgRButtonDown == WM_RBUTTONDOWN &&
               TextQueue::kMsgRButtonDbl == WM_RBUTTONDBLCLK && TextQueue::kMsgMButtonDown == WM_MBUTTONDOWN &&
               TextQueue::kMsgMButtonDbl == WM_MBUTTONDBLCLK && TextQueue::kMsgXButtonDown == WM_XBUTTONDOWN &&
               TextQueue::kMsgXButtonDbl == WM_XBUTTONDBLCLK,
               "TextQueue's message numbers must match windows.h");
-static_assert(TextQueue::kVkTab == VK_TAB && TextQueue::kVkReturn == VK_RETURN && TextQueue::kVkEscape == VK_ESCAPE,
-              "TextQueue's key codes must match windows.h");
 static_assert(sizeof(ImGuiID) == sizeof(unsigned int), "Watch keeps an ImGuiID");
 
 namespace
 {
     TextQueue::Gate s_Gate; // window thread: Taking, Stop; render thread: Mark, Publish
     TextQueue::Ring s_Ring; // window thread pushes, render thread pops
+    std::atomic<uint64_t> s_LastFrameMs{0}; // GetTickCount64 at our last BeginFrame (0: none yet)
 
     // Render thread only: what this frame's draws saw.
     uint32_t s_Mark   = 0;     // the gate's generation when the frame began
@@ -37,7 +38,9 @@ namespace
         (void)hWnd;
         (void)lParam;
         [[maybe_unused]] const PerfRec::WndProcTimer perf; // the frame recorder (only while recording)
-        switch (TextQueue::Decide(s_Gate.Taking(), uMsg, static_cast<uint64_t>(wParam)))
+        const bool taking = uMsg == WM_CHAR &&
+                            TextQueue::Taking(s_Gate.Taking(), s_Ring.Queued(), GetTickCount64(), s_LastFrameMs.load());
+        switch (TextQueue::Decide(taking, uMsg, static_cast<uint64_t>(wParam)))
         {
         case TextQueue::EAction::Take:
             // Full (never in practice): passed on, the way Nexus handles it without us.
@@ -58,6 +61,7 @@ void TextInput::Init()
     s_Mark   = s_Gate.Mark();
     s_Seen   = false;
     s_SeenId = 0;
+    s_LastFrameMs = 0;
     g_Api->WndProc_Register(OnWndProc);
 }
 
@@ -65,6 +69,7 @@ void TextInput::Shutdown()
 {
     g_Api->WndProc_Deregister(OnWndProc);
     s_Gate.Stop();
+    s_LastFrameMs = 0;
     uint16_t unit = 0;
     while (s_Ring.Pop(unit)) {} // nothing draws any more: what's left goes nowhere
 }
@@ -85,6 +90,7 @@ void TextInput::BeginFrame()
     ImGuiIO& io = ImGui::GetIO();
     uint16_t unit = 0;
     while (s_Ring.Pop(unit)) io.AddInputCharacterUTF16(unit);
+    s_LastFrameMs = GetTickCount64();
 }
 
 TextInput::Watch::Watch()

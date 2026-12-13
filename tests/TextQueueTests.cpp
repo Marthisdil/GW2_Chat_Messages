@@ -24,10 +24,6 @@ static void TestDecideStops()
 {
     for (const bool taking : {true, false})
     {
-        CHECK(Decide(taking, kMsgKeyDown, kVkReturn) == EAction::Stop);
-        CHECK(Decide(taking, kMsgKeyDown, kVkEscape) == EAction::Stop);
-        CHECK(Decide(taking, kMsgKeyDown, kVkTab) == EAction::Stop);
-        CHECK(Decide(taking, kMsgSysKeyDown, kVkReturn) == EAction::Stop);
         CHECK(Decide(taking, kMsgLButtonDown, 0) == EAction::Stop);
         CHECK(Decide(taking, kMsgLButtonDbl, 0) == EAction::Stop);
         CHECK(Decide(taking, kMsgRButtonDown, 0) == EAction::Stop);
@@ -43,15 +39,35 @@ static void TestDecideStops()
 
 static void TestDecidePassOn()
 {
-    // Every other key, key-up and message goes on unchanged (Backspace, letters, arrows...).
-    CHECK(Decide(true, kMsgKeyDown, 0x08) == EAction::PassOn);
-    CHECK(Decide(true, kMsgKeyDown, 'A') == EAction::PassOn);
-    CHECK(Decide(true, 0x0101, kVkReturn) == EAction::PassOn); // WM_KEYUP
+    // Every key, key-up and other message goes on unchanged. Enter, Escape and Tab don't stop
+    // the taking: in a multiline field Enter keeps it active, and the next characters must not
+    // overtake the queued ones.
+    CHECK(Decide(true, 0x0100, 0x0D) == EAction::PassOn);      // WM_KEYDOWN Enter
+    CHECK(Decide(true, 0x0100, 0x1B) == EAction::PassOn);      // Escape
+    CHECK(Decide(true, 0x0100, 0x09) == EAction::PassOn);      // Tab
+    CHECK(Decide(true, 0x0104, 0x0D) == EAction::PassOn);      // WM_SYSKEYDOWN Alt+Enter
+    CHECK(Decide(true, 0x0100, 0x08) == EAction::PassOn);      // Backspace
+    CHECK(Decide(true, 0x0100, 'A') == EAction::PassOn);
+    CHECK(Decide(true, 0x0101, 0x0D) == EAction::PassOn);      // WM_KEYUP
     CHECK(Decide(true, 0x0200, 0) == EAction::PassOn);         // WM_MOUSEMOVE
     CHECK(Decide(true, 0x0202, 0) == EAction::PassOn);         // WM_LBUTTONUP
     CHECK(Decide(true, 0x020A, 0) == EAction::PassOn);         // WM_MOUSEWHEEL
     CHECK(Decide(true, 0x0103, 'a') == EAction::PassOn);       // WM_DEADCHAR
     CHECK(Decide(true, 0x0106, 'a') == EAction::PassOn);       // WM_SYSCHAR
+}
+
+static void TestTaking()
+{
+    // Our render callback ran recently: taken while the gate is open, or while characters wait.
+    CHECK(Taking(true, false, 1000, 900));
+    CHECK(Taking(false, true, 1000, 900));
+    CHECK(Taking(true, true, 1000, 1000));
+    CHECK(!Taking(false, false, 1000, 900));
+    // Not fresh: nothing drains the queue, so nothing is taken.
+    CHECK(!Taking(true, true, 1000 + kFreshMs, 1000));
+    CHECK(Taking(true, true, 1000 + kFreshMs - 1, 1000));
+    CHECK(!Taking(true, true, 1000, 0));    // no frame yet
+    CHECK(!Taking(true, true, 900, 1000));  // a clock that went back
 }
 
 static void TestOursDuringDraw()
@@ -96,11 +112,11 @@ static void TestRing()
 {
     Ring r;
     uint16_t u = 0;
-    CHECK(!r.Pop(u));
-    CHECK(r.Push('a') && r.Push('b'));
+    CHECK(!r.Pop(u) && !r.Queued());
+    CHECK(r.Push('a') && r.Push('b') && r.Queued());
     CHECK(r.Pop(u) && u == 'a');
     CHECK(r.Pop(u) && u == 'b');
-    CHECK(!r.Pop(u));
+    CHECK(!r.Pop(u) && !r.Queued());
 
     // Full after kCapacity units; order kept across the wrap.
     for (size_t i = 0; i < kCapacity; i++) CHECK(r.Push(static_cast<uint16_t>(i + 1)));
@@ -143,6 +159,7 @@ void RunTextQueueTests()
     TestDecideChar();
     TestDecideStops();
     TestDecidePassOn();
+    TestTaking();
     TestOursDuringDraw();
     TestGate();
     TestRing();

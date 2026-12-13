@@ -9,9 +9,6 @@ TextQueue::EAction TextQueue::Decide(bool aTaking, uint32_t aMsg, uint64_t aWPar
     {
     case kMsgChar:
         return aTaking && aWParam > 0 && aWParam < 0x10000 ? EAction::Take : EAction::PassOn;
-    case kMsgKeyDown:
-    case kMsgSysKeyDown:
-        return aWParam == kVkReturn || aWParam == kVkEscape || aWParam == kVkTab ? EAction::Stop : EAction::PassOn;
     case kMsgLButtonDown:
     case kMsgLButtonDbl:
     case kMsgRButtonDown:
@@ -26,6 +23,12 @@ TextQueue::EAction TextQueue::Decide(bool aTaking, uint32_t aMsg, uint64_t aWPar
     default:
         return EAction::PassOn;
     }
+}
+
+bool TextQueue::Taking(bool aGateOpen, bool aQueued, uint64_t aNowMs, uint64_t aLastFrameMs)
+{
+    const bool fresh = aLastFrameMs != 0 && aNowMs >= aLastFrameMs && aNowMs - aLastFrameMs < kFreshMs;
+    return fresh && (aGateOpen || aQueued);
 }
 
 bool TextQueue::OursDuringDraw(uint32_t aActiveId, uint32_t aAliveBefore, uint32_t aAliveAfter, uint32_t aTextStateId)
@@ -68,6 +71,11 @@ bool TextQueue::Ring::Push(uint16_t aUnit)
     m_Units[write & (kCapacity - 1)] = aUnit;
     m_Write.store(write + 1u, std::memory_order_release);
     return true;
+}
+
+bool TextQueue::Ring::Queued() const
+{
+    return m_Read.load(std::memory_order_acquire) != m_Write.load(std::memory_order_acquire);
 }
 
 bool TextQueue::Ring::Pop(uint16_t& aUnit)

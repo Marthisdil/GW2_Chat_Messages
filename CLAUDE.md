@@ -90,8 +90,9 @@ to the todo list", add it there (don't start building it). Move agreed items int
   else) into its own queue, only while one of our ImGui text fields has the keyboard, and hands
   it to ImGui at the start of our render callback: released Nexus lost characters typed fast
   (`docs/design.md`, "Typing in our text fields"). Nexus stops `WM_CHAR` there anyway, so the
-  game never saw it. Enter, Escape, Tab, a mouse press or the game losing focus stop the taking
-  at once (`TextQueue::Decide`). No other message is ever stopped.
+  game never saw it. A mouse press or the game losing focus stops the taking at once
+  (`TextQueue::Decide`), and nothing is taken when our render callback hasn't run for 250 ms
+  (`TextQueue::Taking`). No other message is ever stopped.
 
 ## Frame rate (owner, 2026-11-27: the addon must never cost the game frames)
 

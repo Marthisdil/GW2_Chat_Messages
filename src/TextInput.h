@@ -5,8 +5,8 @@
 // src/TextQueue.*, tested by tests/TextQueueTests.cpp.
 //
 // The WndProc hook takes only WM_CHAR, and only while one of our ImGui text fields has the
-// keyboard (Nexus stops WM_CHAR there anyway: the game never gets it while any ImGui text field is
-// typed in). Every other message, and every key, is passed on unchanged. It never presses,
+// keyboard, or characters it took still wait for the next frame (Nexus stops WM_CHAR there
+// anyway: the game never gets it while any ImGui text field is typed in). Every other message, and every key, is passed on unchanged. It never presses,
 // releases or sends anything, and never touches ImGui (the window thread doesn't own it).
 
 namespace TextInput

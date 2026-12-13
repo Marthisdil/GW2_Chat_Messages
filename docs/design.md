@@ -1980,9 +1980,17 @@ The workaround (owner, 2026-12-12; not behind Advanced options: a fix nobody see
   `AddonRender`) when the last frame saw one of our fields with the keyboard (`Watch` around the
   render callback, the options page and the Quick Access menu: the active item was drawn during
   our draw and is a text field) and that field is still active. The window thread closes it at
-  once on Enter, Escape or Tab, any mouse button press, and the game losing focus; a frame that
-  looked before such a stop can't open it again. Closing is always safe: the keys then go the
-  way Nexus sends them without us.
+  once on any mouse button press and when the game loses focus; a frame that looked before such
+  a stop can't open it again. Enter, Escape and Tab don't close it (code review, 2026-12-12):
+  Enter keeps a multiline field active, and the characters after it, sent the other way, would
+  overtake the queued ones; Nexus eats `WM_CHAR` for a frame after a field ends anyway, and the
+  next frame closes the gate when the field is gone.
+- **One feeder, and never stale.** While characters still wait in the queue, `WM_CHAR` keeps
+  being taken even with the gate closed (`TextQueue::Taking`), so they keep their order and
+  only the render thread hands characters to ImGui (Nexus does it from the window thread
+  without a lock; two threads at once could break ImGui's queue). Nothing is taken when our
+  render callback hasn't run for 250 ms (`kFreshMs`: Nexus' UI hidden, the game minimised), so
+  typing can't vanish into a queue nobody empties.
 - **Handing over.** `BeginFrame` pops the queue into `io.AddInputCharacterUTF16` (render thread,
   after `NewFrame`, before any of our fields is drawn), so the characters wait in our queue, not
   in ImGui's, until a field reads them. A field on the options page or in the Quick Access menu
