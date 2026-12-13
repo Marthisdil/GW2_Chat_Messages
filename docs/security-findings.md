@@ -62,6 +62,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c`; released in 2026.12.09.0548 |
 | [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c`; released in 2026.12.09.0548 |
 | [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
+| [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix) |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -933,6 +934,28 @@ is made (2026.12.09.0548 was the first release, 2026.12.09.1951 the second).
   options off and on) passed on 2026-12-09. Not checked: other code pages
   and keyboard layouts (`docs/design.md`, "Typed as code page bytes").
 - **Release:** 2026.12.09.1951.
+
+### SEC-046
+
+- **Found:** 2026-12-13 02:16 UTC, by the quick audit of PR #214 (`feature/replace-unsendable`;
+  `run_audit.ps1 -Changed -Tests` found nothing; the diff review against
+  `docs/security-review.md` found this), before the branch was merged.
+- **Severity:** Low (never reached `main` or a release; the player clicks **Yes** and sees the
+  new text in the editor before any send). The text can come from an untrusted file (an import,
+  a shared macro, a link file).
+  **Where:** `src/PasteRules.cpp` (`PasteRules::SpacesForRefused`), the editor's **Yes** on
+  "Replace characters that can't be sent with a space?" (`src/Ui.cpp`, `ReplaceRefused`).
+- **Finding:** the replacement turns each character that can't be sent into a space and trims
+  the ends. A message like `▀/w Name hi` became `/w Name hi`: a "/" at the start (also when only
+  spaces were left before it, which the game skips, SEC-013) starts a chat command, so the line
+  would send a whisper (or another command, typed after the channel's own `/g2 `) that the
+  original only had as text. The same kind of change as SEC-038 (Split into two lines).
+- **Decision (2026-12-13):** fix it on the same branch, as SEC-038 was.
+- **Status:** Fixed on `feature/replace-unsendable` before merging: when the result would start
+  with "/" (after space-like characters, `PasteRules::StartsCommand`) and the original didn't,
+  nothing is replaced and the library's status line says why ("Not replaced: the message would
+  then start with "/", a chat command..."). A "/" the message already started with, or one
+  further in, is fine. Tested in `tests/PasteRulesTests.cpp`. **PR #214**, commit `c03671b`.
 
 ## Scan log
 

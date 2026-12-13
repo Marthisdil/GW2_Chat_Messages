@@ -183,7 +183,8 @@ emoji, can't be sent at all: a red line under the line names it (for example "�
 **Yes** to the question at the end of that red line, "Replace characters that can't be sent with
 a space?": each character it names becomes a space (spaces left at the start or end are
 removed), and the line can be sent. ★, é and the other characters that can be typed or pasted
-stay as they are. **No** leaves the line as it is (it still won't be sent) and hides the
+stay as they are. If that would make the message start with `/` (a chat command), nothing is
+replaced: take those characters out yourself. **No** leaves the line as it is (it still won't be sent) and hides the
 question until you change the line's text. How
 pasting works and why it's done this way is in the [FAQ](FAQ#how-does-the-addon-send-stars-hearts-and-other-symbols).
 

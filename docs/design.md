@@ -1821,7 +1821,9 @@ Rules this addon follows:
     (`PasteRules::SpacesForRefused`). Applied after the lines loop, saved like any edit (a
     linked macro's file too); Raw text is rebuilt from the lines. **No** changes nothing and
     hides the question for that macro's line until its text changes (memory only, not saved).
-    A whisper's recipient isn't changed. **Advanced options:** not behind the box: it only edits
+    A whisper's recipient isn't changed. Never when the result would start with "/" (after
+    space-like characters) and the original didn't (SEC-046: `▀/w Name hi` would become a
+    whisper): nothing is replaced, and the status line says why. **Advanced options:** not behind the box: it only edits
     the player's own text when they click. **Saved files:** no change.
   - **The clipboard** (`src/Clipboard.*`, sender thread): checked before the macro starts and
     again before each paste. Refused when it holds anything that isn't text

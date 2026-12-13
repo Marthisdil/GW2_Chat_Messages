@@ -311,8 +311,9 @@ question is back. Click **Yes**: the line reads `☆Squirrels!★ join  us! x` (
 left at the start, the double space kept), the "can't show" line is gone and the "will be
 pasted" line names ☆ and ★. **Send now** (Say instead of Guild if you have no guild): sent. On
 the **Raw text** tab, add `/s a☀b` as a second row: "Will send" shows the question under it;
-**Yes** makes the row `/s a b`. Close and reopen the library: the changes were saved. The same
-with Advanced options off and on. Pass if every step reads as described.
+**Yes** makes the row `/s a b`. Add a third row `/s ▀/w Name hi` and click its **Yes**: nothing
+changes, and the status line says "Not replaced: the message would then start with "/"..." (SEC-046).
+The same with Advanced options off and on. Pass if every step reads as described.
 
 ### A. Loading and the library
 
