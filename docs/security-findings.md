@@ -62,7 +62,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-043](#sec-043) | 2026-12-08 22:15 | High | `src/ChatShorts.cpp:227` (`Build`) | The Blish HUD import copies a line's text once per reference, with no total limit: 5,000 macros x 50 references to one 1 MB line is about 250 GB on the render thread | Fixed | PR #178, commit `27e8f5f`, build `90a959c`; released in 2026.12.09.0548 |
 | [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c`; released in 2026.12.09.0548 |
 | [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
-| [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix) |
+| [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix); released in 2026.12.13.2018 |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -933,7 +933,7 @@ is made (2026.12.09.0548 was the first release, 2026.12.09.1951 the second).
   (accents, – , “ ” and € arrive as written) and B6 (★ ♥ č refused and named, Advanced
   options off and on) passed on 2026-12-09. Not checked: other code pages
   and keyboard layouts (`docs/design.md`, "Typed as code page bytes").
-- **Release:** 2026.12.09.1951.
+- **Release:** 2026.12.13.2018.
 
 ### SEC-046
 
@@ -1022,7 +1022,7 @@ C were **not scanned** for this release. Their only change since their last scan
 licence comment line at the top of each file. So every area was covered at `ace5c7c`, except A
 and C, skipped by the owner for that one comment line.
 
-**The next release (after 2026.12.10.1514):** PRs #213, #216 and #218 changed the input path (the paste path's `SendInput` Ctrl+V, the `TextInput` queue), so it's a major release and needs the full audit: a changes-only scan of areas A, B and D since their last scans (C's only change since `a5730ea` is PR #186's SPDX comment line, which the owner skipped for the last release). Area B's (2026-12-13, `ace5c7c`..`917780b`, high) found nothing, so B is covered at `917780b`. Area A's (2026-12-13, `e815085`..`8bd53a9`, medium) found nothing, so A is covered at `8bd53a9`. Area D's (2026-12-13, `e815085`..`79c0578`, low) found nothing, so D is covered at `79c0578`. Every required area (A, B, D) is now covered; C is the owner's call.
+**The next release (after 2026.12.10.1514):** PRs #213, #216 and #218 changed the input path (the paste path's `SendInput` Ctrl+V, the `TextInput` queue), so it's a major release and needs the full audit: a changes-only scan of areas A, B and D since their last scans (C's only change since `a5730ea` is PR #186's SPDX comment line, which the owner skipped for the last release). Area B's (2026-12-13, `ace5c7c`..`917780b`, high) found nothing, so B is covered at `917780b`. Area A's (2026-12-13, `e815085`..`8bd53a9`, medium) found nothing, so A is covered at `8bd53a9`. Area D's (2026-12-13, `e815085`..`79c0578`, low) found nothing, so D is covered at `79c0578`. Every required area (A, B, D) is now covered. **Owner's decision (2026-12-13):** area C was **not scanned** for this release. Its only change since its last scan (`a5730ea`) is PR #186's SPDX licence comment line, one line in each of `Http.*`, `MapNames.*`, `MapCatalog.*` and `tests/MapCatalogTests.cpp`. The full audit for this release is complete: B `ace5c7c`..`917780b` (PR #220), A `e815085`..`8bd53a9` (PR #221) and D `e815085`..`79c0578` (PR #222) found nothing, and C was skipped by the owner for that one comment line. SEC-046 was fixed before it reached `main` and is released in 2026.12.13.2018.
 
 ## Tuning decisions (checks turned off)
 

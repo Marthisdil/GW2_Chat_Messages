@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.13.2018] - 2026-12-13 (Rel)
+
 ### Added
 - **Stars, hearts, arrows and about 1,100 other symbols can be sent.** Your keyboard can't type
   ★ ♥ → ① ∞ ■ and the like into the game's chat, so a line with them used to be refused. Now
@@ -24,6 +26,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Help (?) button** at the end of the library's toolbar, just before the gear. It opens a menu
   with **Report a problem** (the bug report form), **Suggest a feature** (the idea form), the
   **FAQ** and the **Wiki**, each opened in your browser. Hover one to see its address.
+
+### Fixed
+- **No more lost letters when typing fast in the addon's windows.** A key typed quickly into a
+  text field (a new macro's title, a line, a note, the search boxes) could go missing, because
+  Nexus sometimes threw a typed character away before the field read it. The addon now collects
+  what you type into its own fields itself, so every character arrives. Typing in the game's
+  chat and in other addons is unchanged.
 
 ## [2026.12.10.1514] - 2026-12-10 (Rel)
 
@@ -45,11 +54,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   on. The DLL's Properties show it under Copyright. The 2026.12.09.0548 release keeps the GPLv3.
 
 ### Fixed
-- **No more lost letters when typing fast in the addon's windows.** A key typed quickly into a
-  text field (a new macro's title, a line, a note, the search boxes) could go missing, because
-  Nexus sometimes threw a typed character away before the field read it. The addon now collects
-  what you type into its own fields itself, so every character arrives. Typing in the game's
-  chat and in other addons is unchanged.
 - **Special characters are typed the way the game takes them.** The game only accepts typed
   characters from your Windows code page (as from a keyboard), and characters such as – or “ ”
   were lost, ♥ arrived as "e", and a few letters (like č or ě) could even act as Enter or Escape
