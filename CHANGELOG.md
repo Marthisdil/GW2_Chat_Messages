@@ -15,6 +15,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   hold a key, never into another window, never loses an image or file on your clipboard (it
   refuses instead), and keeps the line out of Windows' clipboard history. Symbols the game
   can't show even pasted (☀, emoji, Greek, Cyrillic...) are still refused.
+- **One click to fix a line with characters that can't be sent.** The red line under such a
+  line now asks "Replace characters that can't be sent with a space?". **Yes** turns each of
+  them into a space (and trims spaces at the start and end), so the line can be sent; symbols
+  that can be pasted, like ★, stay. **No** leaves the line as it is.
 - **Help (?) button** at the end of the library's toolbar, just before the gear. It opens a menu
   with **Report a problem** (the bug report form), **Suggest a feature** (the idea form), the
   **FAQ** and the **Wiki**, each opened in your browser. Hover one to see its address.

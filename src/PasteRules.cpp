@@ -5,6 +5,7 @@
 #include <iterator>
 
 #include "ChatLine.h"
+#include "CodePage.h"
 
 namespace PasteRules
 {
@@ -72,6 +73,33 @@ namespace PasteRules
         Sorted s;
         for (uint32_t cp : aMissing) (Allowed(cp) ? s.Pasted : s.Refused).push_back(cp);
         return s;
+    }
+
+    std::string SpacesForRefused(const std::string& aUtf8, unsigned aCodePage, size_t* aChanged)
+    {
+        std::string out;
+        out.reserve(aUtf8.size());
+        size_t changed = 0;
+        for (size_t i = 0; i < aUtf8.size();)
+        {
+            uint32_t cp = 0;
+            size_t len = ChatLine::CodePointAt(aUtf8, i, cp);
+            if (len == 0) len = 1;
+            // As SendPlan decides: typed when the code page has it, else pasted when it's allowed.
+            if (CodePage::CanType(cp, aCodePage) || Allowed(cp)) out.append(aUtf8, i, len);
+            else
+            {
+                out += ' ';
+                changed++;
+            }
+            i += len;
+        }
+        if (aChanged) *aChanged = changed;
+        if (changed == 0) return aUtf8;
+        const size_t first = out.find_first_not_of(' ');
+        if (first == std::string::npos) out.clear();
+        else out = out.substr(first, out.find_last_not_of(' ') - first + 1);
+        return out;
     }
 
     bool StartsCommand(const std::string& aUtf8)

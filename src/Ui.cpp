@@ -3586,8 +3586,19 @@ namespace
     void DrawLink(const char* aLabel, const char* aUrl);
     constexpr const char* kPasteHelpUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Editing-Macros#pasted-lines";
 
-    void LineWarnings(const Line& aLine)
+    // Lines whose "Replace characters that can't be sent with a space?" got No: macro id and message
+    // hashed together, so the question comes back once the text changes. Memory only.
+    std::unordered_set<size_t> s_KeepRefused;
+    size_t KeepRefusedKey(uint64_t aMacroId, const std::string& aMessage)
     {
+        return std::hash<std::string>{}(aMessage) ^ (std::hash<uint64_t>{}(aMacroId) * 0x9E3779B97F4A7C15ull);
+    }
+
+    // Returns true when the player clicked Yes on "Replace characters that can't be sent with a
+    // space?": the caller applies PasteRules::SpacesForRefused after its loop (never while drawing).
+    bool LineWarnings(const Line& aLine, uint64_t aMacroId)
+    {
+        bool replace = false;
         if (!aLine.UnknownChannel.empty())
             ImGui::TextColored(kErrorColor, T("Its channel \"%s\" is from a newer version of the addon: this line won't be sent. "
                                               "Pick a channel to change it."), aLine.UnknownChannel.c_str());
@@ -3630,6 +3641,22 @@ namespace
                                       "Others can only be pasted, and only those the game's chat font draws are pasted: not these."));
                 ImGui::SameLine();
                 DrawLink(T("Why?"), kPasteHelpUrl);
+                // The one-click fix (owner, 2026-12-13; not behind Advanced options: it only edits
+                // the player's own text when they ask). No hides it for this text.
+                const size_t key = KeepRefusedKey(aMacroId, aLine.Message);
+                if (s_KeepRefused.count(key) == 0)
+                {
+                    ImGui::TextUnformatted(T("Replace characters that can't be sent with a space?"));
+                    ImGui::SameLine();
+                    if (ImGui::SmallButton(T("Yes"))) replace = true;
+                    if (ImGui::IsItemHovered())
+                        ImGui::SetTooltip(T("Each character listed above becomes a space, and spaces at the start and end are removed.\n"
+                                          "Characters that can be typed or pasted are kept."));
+                    ImGui::SameLine();
+                    if (ImGui::SmallButton(T("No"))) s_KeepRefused.insert(key);
+                    if (ImGui::IsItemHovered())
+                        ImGui::SetTooltip(T("Leaves the line as it is: it still won't be sent."));
+                }
             }
             else if (!message.Pasted.empty())
             {
@@ -3648,6 +3675,17 @@ namespace
                 DrawLink(T("Why?"), kPasteHelpUrl);
             }
         }
+        return replace;
+    }
+
+    // Yes on that question: the line's characters that can't be sent become spaces.
+    bool ReplaceRefused(Line& aLine)
+    {
+        size_t n = 0;
+        std::string fixed = PasteRules::SpacesForRefused(aLine.Message, CodePage::kThisPc, &n);
+        if (n == 0) return false;
+        aLine.Message = std::move(fixed);
+        return true;
     }
 
     enum class EEditMode { Lines, Raw };
@@ -3706,7 +3744,7 @@ namespace
     void DrawLinesEditor(Node& aMacro)
     {
         auto& lines = aMacro.Lines;
-        int moveFrom = -1, moveTo = -1, removeAt = -1, splitAt = -1;
+        int moveFrom = -1, moveTo = -1, removeAt = -1, splitAt = -1, replaceAt = -1;
         int dragFrom = -1, dragTo = -1; // a line dropped by its handle: taken out at dragFrom, put in before dragTo
         const float sp     = ImGui::GetStyle().ItemSpacing.x;
         const float frame  = ImGui::GetFrameHeight();
@@ -3807,7 +3845,7 @@ namespace
                     }
                 }
             }
-            LineWarnings(l);
+            if (LineWarnings(l, aMacro.Id)) replaceAt = i;
 
             // The whole row is a drop target: the top half puts the dragged line above it, the
             // bottom half below it. No marker where it wouldn't move.
@@ -3848,6 +3886,10 @@ namespace
             MarkDirty();
         }
         else if (moveFrom >= 0) { std::swap(lines[static_cast<size_t>(moveFrom)], lines[static_cast<size_t>(moveTo)]); MarkDirty(); }
+        else if (replaceAt >= 0 && replaceAt < static_cast<int>(lines.size()))
+        {
+            if (ReplaceRefused(lines[static_cast<size_t>(replaceAt)])) MarkDirty();
+        }
         else if (splitAt >= 0 && lines.size() < kMaxLinesPerMacro)
         {
             Line first, second;
@@ -3905,6 +3947,7 @@ namespace
         ImGui::Spacing();
         ImGui::TextDisabled(T("Will send:"));
         if (aMacro.Lines.empty()) ImGui::TextDisabled(T("(nothing)"));
+        int replaceAt = -1;
         for (size_t i = 0; i < aMacro.Lines.size(); i++)
         {
             const Line& l = aMacro.Lines[i];
@@ -3924,8 +3967,15 @@ namespace
             LengthLabel(l);
             ImGui::SameLine();
             ImGui::TextWrapped("%s", l.Message.c_str());
-            LineWarnings(l);
+            if (LineWarnings(l, aMacro.Id)) replaceAt = static_cast<int>(i);
             ImGui::PopID();
+        }
+        // Applied after the loop; the raw text is rebuilt from the lines.
+        if (replaceAt >= 0 && replaceAt < static_cast<int>(aMacro.Lines.size()) &&
+            ReplaceRefused(aMacro.Lines[static_cast<size_t>(replaceAt)]))
+        {
+            s_RawForId = 0;
+            MarkDirty();
         }
         if (aMacro.Lines.size() >= kMaxLinesPerMacro)
             ImGui::TextColored(kWarnColor, T("Only the first %zu lines are kept."), kMaxLinesPerMacro);

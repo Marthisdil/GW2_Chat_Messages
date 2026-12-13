@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "ChatLine.h"
+#include "CodePage.h"
 #include "PasteRules.h"
 #include "SendPlan.h"
 #include "TestCheck.h"
@@ -254,8 +255,40 @@ static void TestSendPlanPastes()
     CHECK(!p.Error.empty());
 }
 
+static void TestSpacesForRefused()
+{
+    size_t n = 99;
+    // The owner's guild message (2026-12-13): ▀ (U+2580) can't be sent; ★ and ☆ are pasted and stay,
+    // and so does the double space typed inside.
+    const std::string guild = u8"▀☆Calling all squirrels!★[ViP] Squirrel Nut Fever  is happening!☆Join!▀";
+    CHECK(PasteRules::SpacesForRefused(guild, 1252, &n) ==
+          u8"☆Calling all squirrels!★[ViP] Squirrel Nut Fever  is happening!☆Join!");
+    CHECK(n == 2);
+    // The result is sent: SendPlan pastes it.
+    CHECK(PasteRules::Sort(CodePage::Missing(PasteRules::SpacesForRefused(guild, 1252), 1252)).Refused.empty());
+
+    // Inside, each becomes one space; typable (é) and pasted (♥) characters are kept.
+    CHECK(PasteRules::SpacesForRefused(u8"a☀b☀☀c é ♥", 1252, &n) == u8"a b  c é ♥");
+    CHECK(n == 3);
+    // Nothing to replace: unchanged, its own spaces too.
+    CHECK(PasteRules::SpacesForRefused("  plain  ", 1252, &n) == "  plain  " && n == 0);
+    // But once something is replaced, the ends are trimmed.
+    CHECK(PasteRules::SpacesForRefused(u8" ☀ hi ", 1252) == "hi");
+    // Only refused characters: empty.
+    CHECK(PasteRules::SpacesForRefused(u8"☀☀", 1252, &n).empty() && n == 2);
+    CHECK(PasteRules::SpacesForRefused("", 1252, &n).empty() && n == 0);
+    // Broken UTF-8 can't be sent either.
+    CHECK(PasteRules::SpacesForRefused(std::string("a\xFF") + "b", 1252) == "a b");
+    // An emoji (4 bytes) becomes one space.
+    CHECK(PasteRules::SpacesForRefused(u8"go\U0001F600go", 1252) == "go go");
+    // On a code page that has č, it's typed and kept.
+    CHECK(PasteRules::SpacesForRefused(u8"č☀", 1250) == u8"č");
+    CHECK(PasteRules::SpacesForRefused(u8"č☀", 1252) == "");
+}
+
 void RunPasteRulesTests()
 {
+    TestSpacesForRefused();
     TestAllowList();
     TestStartsCommand();
     TestClipboardCheck();

@@ -36,6 +36,14 @@ namespace PasteRules
     };
     Sorted Sort(const std::vector<uint32_t>& aMissing);
 
+    // The editor's "Replace characters that can't be sent with a space?" (owner, 2026-12-13): aUtf8
+    // with every character that can't be sent by any method (not typable in code page aCodePage and
+    // not on the allow-list: Sort's Refused, broken UTF-8 included) turned into one space, then the
+    // spaces at the start and end trimmed (only when something was replaced). Other characters, and
+    // spaces inside, are kept as they are.
+    // aChanged (optional): how many characters were replaced.
+    std::string SpacesForRefused(const std::string& aUtf8, unsigned aCodePage, size_t* aChanged = nullptr);
+
     // Whether a pasted message starts with "/" (after any space-like characters): the game reads a
     // pasted chat command too (session AG), so pasted text may never start one (SEC-013's rule;
     // the channel command is always typed by us).

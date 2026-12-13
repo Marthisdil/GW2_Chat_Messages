@@ -1813,6 +1813,16 @@ Rules this addon follows:
     typed: it has ★ (U+2605) ...") with a **Why?** link to the wiki (Editing-Macros, "Pasted
     lines"); characters off the list get their own red line ("... can't show in chat, not even
     pasted ..."). Preview marks a pasted message.
+  - **Replacing them (owner, 2026-12-13):** that last red line ends with "Replace characters that
+    can't be sent with a space?" and **Yes** / **No**, on the Lines tab and in Raw text's "Will
+    send" list, for every macro (imported ones too). **Yes** turns each character it lists (not
+    typable and not on the allow-list, broken UTF-8 included; never a typed or pasted one) into
+    one space, then trims the spaces at the start and end; spaces inside stay
+    (`PasteRules::SpacesForRefused`). Applied after the lines loop, saved like any edit (a
+    linked macro's file too); Raw text is rebuilt from the lines. **No** changes nothing and
+    hides the question for that macro's line until its text changes (memory only, not saved).
+    A whisper's recipient isn't changed. **Advanced options:** not behind the box: it only edits
+    the player's own text when they click. **Saved files:** no change.
   - **The clipboard** (`src/Clipboard.*`, sender thread): checked before the macro starts and
     again before each paste. Refused when it holds anything that isn't text
     (`PasteRules::Check`: text formats, the history and cloud marks, and what Windows 11 Notepad

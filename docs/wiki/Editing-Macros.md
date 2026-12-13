@@ -179,7 +179,12 @@ A character outside it, like ★, ♥ or → on a Western PC, can't be typed int
 one is **pasted** instead, if the game's chat can show every such character in it (see
 [Pasted lines](#pasted-lines)). A character the game can't show even pasted, like ☀, ☺ or an
 emoji, can't be sent at all: a red line under the line names it (for example "☀ (U+2600)"), and
-**Preview** and **Send now** say the same. Take it out, or use one from the charts below. How
+**Preview** and **Send now** say the same. Take it out, use one from the charts below, or answer
+**Yes** to the question at the end of that red line, "Replace characters that can't be sent with
+a space?": each character it names becomes a space (spaces left at the start or end are
+removed), and the line can be sent. ★, é and the other characters that can be typed or pasted
+stay as they are. **No** leaves the line as it is (it still won't be sent) and hides the
+question until you change the line's text. How
 pasting works and why it's done this way is in the [FAQ](FAQ#how-does-the-addon-send-stars-hearts-and-other-symbols).
 
 ### Characters you can use (Western PCs)
@@ -235,7 +240,8 @@ typed: it has ★ (U+2605), which can't be typed on this PC...". Its **Why?** li
 section. **Preview** says "(the message is pasted with Ctrl+V, not typed)".
 
 <!-- screenshot: editor-pasted-line.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a line with ★ and its red "will be pasted" line with the Why? link.*
+> 📷 *Screenshot to come: a line with ★ and its red "will be pasted" line with the Why? link, and a
+> line with ☀ whose red line asks to replace it with a space.*
 
 What happens when it's sent:
 
