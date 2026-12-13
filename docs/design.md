@@ -1955,6 +1955,52 @@ Rules this addon follows:
   - Only the addon's own window keybinds (show/hide the library, open the quick menu) stay Nexus
     InputBinds (`"(null)"`).
 
+## Typing in our text fields (2026-12-12)
+
+The owner found that our ImGui text fields (a new macro's title, a note in the In-game tests
+window) sometimes lost a key typed fast, while the game's chat and other programs didn't. The
+cause is in Nexus (v2026.12.8.1165, the release at the time): its WndProc hands each `WM_CHAR` to
+ImGui (`io.AddInputCharacterUTF16`) on the game's window thread, without a lock, while the render
+thread draws the frame from the Present hook. ImGui 1.80's `EndFrame` empties the character
+queue (`InputQueueCharacters.resize(0)`), so a character that came after our text field read
+the queue, but before the frame ended (other addons and Nexus' own windows draw in between), was
+thrown away. Nexus' own source already queues them for the render thread (`PushInput` and
+`FlushInput` before `NewFrame`, 2026-11/12), not yet released. So every addon's text fields can
+lose characters; ours lose more the more is drawn after them.
+
+The workaround (owner, 2026-12-12; not behind Advanced options: a fix nobody sees):
+
+- **Only `WM_CHAR`, only for our fields.** `src/TextInput.*` registers a WndProc hook (after
+  `Hotkeys`, so our other hooks still see every message). While the gate is open it takes
+  `WM_CHAR` (a UTF-16 unit, 1 to 0xFFFF, as Nexus takes) into a single-producer queue and
+  returns 0. Nexus stops `WM_CHAR` while any ImGui text field has the keyboard, so the game
+  never got these. An addon whose hook comes after ours no longer sees them either, only while
+  our field is typed in. A full queue (256) passes the message on, the way it went before.
+- **The gate.** The render thread opens it once a frame (`TextInput::BeginFrame`, the start of
+  `AddonRender`) when the last frame saw one of our fields with the keyboard (`Watch` around the
+  render callback, the options page and the Quick Access menu: the active item was drawn during
+  our draw and is a text field) and that field is still active. The window thread closes it at
+  once on any mouse button press and when the game loses focus; a frame that looked before such
+  a stop can't open it again. Enter, Escape and Tab don't close it (code review, 2026-12-12):
+  Enter keeps a multiline field active, and the characters after it, sent the other way, would
+  overtake the queued ones; Nexus eats `WM_CHAR` for a frame after a field ends anyway, and the
+  next frame closes the gate when the field is gone.
+- **One feeder, and never stale.** While characters still wait in the queue, `WM_CHAR` keeps
+  being taken even with the gate closed (`TextQueue::Taking`), so they keep their order and
+  only the render thread hands characters to ImGui (Nexus does it from the window thread
+  without a lock; two threads at once could break ImGui's queue). Nothing is taken when our
+  render callback hasn't run for 250 ms (`kFreshMs`: Nexus' UI hidden, the game minimised), so
+  typing can't vanish into a queue nobody empties.
+- **Handing over.** `BeginFrame` pops the queue into `io.AddInputCharacterUTF16` (render thread,
+  after `NewFrame`, before any of our fields is drawn), so the characters wait in our queue, not
+  in ImGui's, until a field reads them. A field on the options page or in the Quick Access menu
+  reads them later in the same frame.
+- **Not covered.** Backspace, the arrows and other keys go to ImGui as key states, set by Nexus
+  on the window thread: a press and release inside one frame can still be missed. The addon
+  doesn't touch those.
+- Once a Nexus release queues characters itself, this changes nothing (we take them before it
+  sees them) and can be removed. In-game session AK checks it.
+
 ## Policy note
 
 Raidcore's guide quotes ArenaNet's macro policy ("one user action may lead to one game action"),

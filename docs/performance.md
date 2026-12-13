@@ -99,7 +99,8 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   library or the quick menu, so `perf_report.ps1` doesn't add it to them: `Perf::Nested`). The
   report shows what's left as **in no part**: the addon's time outside every section. The
   recorder's own once-a-second work (the second's row) isn't counted as the addon's. Also the
-  slowest pass through the hotkey hook (`Hotkeys.cpp`) each second (not Sender's hook: its
+  slowest pass through the hotkey hook (`Hotkeys.cpp`) or the typing hook (`TextInput.cpp`) each
+  second (not Sender's hook: its
   passes are the send steps, mostly the game handling our keys). Not recording costs one `bool` check
   per scope.
 - **The file:** `<addon>\perf\perf_YYYY-MM-DD_HH-MM-SS_UTC.csv` (`..._SS_2_UTC.csv` for a
