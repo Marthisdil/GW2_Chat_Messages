@@ -3,6 +3,7 @@
 - [Home](Home)
 - [Installation](Installation)
 - [Uninstalling](Uninstalling)
+- [Building from source](Building-From-Source)
 - [The macro library](The-Macro-Library)
 - [Editing macros](Editing-Macros)
 - [Sending macros](Sending-Macros)
