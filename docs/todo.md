@@ -10,40 +10,49 @@ priority order too.
 
 ## 1. Next, after the first release
 
-Two releases are out: 2026.12.09.0548 (the first, a regular GitHub release presented as a beta)
-and 2026.12.09.1951 (the SEC-045 fix and the LGPL licence; numbers-only versions from now on).
-The addon was submitted to Raidcore's library on 2026-12-09 and is waiting on approval
-(`docs/nexus-library-listing.md`). What's left over from getting there:
+Four releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
+2026.12.10.1514, and 2026.12.13.2018 (2026-12-13: the paste path, the replace-with-a-space
+question and the typing fix). The addon was submitted to Raidcore's library on 2026-12-09 and
+`docs/nexus-library-listing.md` still lists it as waiting on approval. What's left over from
+getting there (refreshed 2026-12-14):
 
 ### In-game testing
 
 Work through `docs/in-game-tests.md`. Everything the first release needed has passed, and so
-have the special-character sessions AE, AF and AH, most of AG, A7 and the J12 re-test
-(2026-12-12). Still to run, none of them holding anything up (updated 2026-12-12):
+have the special-character sessions AE, AF, AH and AJ, the typing session AK, sessions I (I6
+passed at `6baa4ee`) and M (M1 to M5 at `44fe326`), A7 and the J12 re-test. Still to run, all
+marked "Can wait" in the Progress table, none of them holding anything up (updated 2026-12-14):
 - **AG5** (pasted characters, what a friend sees);
 - **AG6** and **V10** (Alt codes: need a keyboard with a number pad, which the owner's lacks);
-- **G3** (action camera), **R7** (needs session K), **I6** (offline), **J9** (crafted files);
-- then sessions Z, H, U, K, S and priority 4 (M, Q, AA, AC).
+- **G3** (action camera), **R7** (needs session K), **Z5** (needs session K), **J9** (crafted
+  files: re-test with the Copy buttons);
+- sessions **H** (filters), **U** (the rest after U7), **K** (text file links) and **S1 to S3**
+  (Advanced options);
+- priority 4: **Q6, Q7, Q9** (languages), **AA3, AA4** (Pie UI) and **AC4** (a backup and a safety
+  copy).
+
+One thing to look into from AJ4 (2026-12-13): the error text for a clipboard that holds a picture
+or a file shows on screen but may be cut off at smaller resolutions.
 
 The "Progress" table has where each session stands.
 
 ### Special characters the code page lacks (added 2026-12-09 as "Paste lines the game can't take when typed", from SEC-045; plan agreed 2026-12-10, owner)
 
-**Moved here from section 5 (2026-12-12):** the plan is decided (step 5: the automatic paste,
-B, not behind Advanced options, the allow-list settled by AG and AG2), so it's ready to build:
-the paste path on the input path (**Model:** Opus), then the picker's paste list.
+**Status (2026-12-14): shipped.** The plan was decided in step 5 (the automatic paste, B, not
+behind Advanced options, the allow-list settled by AG and AG2). The paste path was built
+2026-12-12 and released in **2026.12.13.2018** (Rel, 2026-12-13), together with the
+replace-with-a-space question (PR #214, SEC-046) and the typing fix (PR #216). What it does is in
+`docs/design.md`, "Pasting characters the code page lacks": `src/PasteRules.*`, `src/Clipboard.*`,
+`SendPlan`'s `Paste` step, `Sender.cpp`'s `PasteText`, the editor's red lines with **Why?**; the
+in-game checks are session AJ (all passed). The full audit of the input path is done: areas A, B
+and D were scanned clean (PRs #220 to #222), and area C was skipped by the owner (its only
+change is the licence line). **Still open, kept in section 2:** the "pasted" tags and the
+picker's paste list ("Pasted lines: the follow-ups"), and "Replace a character the game can't
+take with the nearest one". The rest of this item is the record of the decision, kept because
+`CLAUDE.md`, `docs/design.md` and the lab docs refer to its steps by number.
 
-**The paste path: built 2026-12-12** (`feature/paste-path`; `docs/design.md`, "Pasting characters
-the code page lacks"): `src/PasteRules.*` (the allow-list, the clipboard check that accepts
-Notepad's and Chromium's extra formats, the Ctrl+V events and hold), `src/Clipboard.*`,
-`SendPlan`'s `Paste` step and `Sender.cpp`'s `PasteText`, the editor's red lines with **Why?**,
-in-game session AJ. Decided when built (owner's go, 2026-12-12): the player's clipboard goes back
-right after the paste, before Enter (AH's E3); Ctrl is held 2 drawn frames and at least 30 ms,
-at most 500 ms. **Still to do:** the full audit of the input path before the release that ships
-it; the "pasted" tags and the picker's paste list are in section 2 ("Pasted lines: the
-follow-ups"). The rest of this item is the history of the decision.
-
-The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
+*(History from here: how the decision was reached.)* The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
 (on a Western PC) is refused (`docs/design.md`, "Typed as code page bytes"). The game's chat box
 itself holds Unicode: pasted text arrives whole. The game still drops some characters even when
 pasted (☀ in the owner's test), so no way makes every line work; only what the chat font draws
@@ -251,7 +260,7 @@ step 4's A and B, except where B says otherwise):
   (`OnWindowThread`), `AnyModifierHeld` still checked first. A failure halfway: Escape if our box
   is open, clipboard back, error report. Never on the render thread.
 - **Security:** a new path for untrusted text into the game: tests, `docs/security-review.md`,
-  and a full audit of the input path before the release that ships it.
+  and a full audit of the input path before the release that ships it (done, see the status).
 - **Policy:** the same one line per key press as typing; no change for ArenaNet's macro policy.
   Hooking the game's `GetClipboardData` instead (no real clipboard change) was ruled out: it
   changes the game's memory.
@@ -264,8 +273,8 @@ with `SendInput` (B): **no** (owner, 2026-12-12, step 5; it was suggested yes).
 
 ### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
-**Reminder (owner):** once every session in `docs/in-game-tests.md` has been run and passed,
-make one cleanup PR for `src/Ui.cpp` alone (about 4,200 lines, no unit tests): run `/simplify`
+**Reminder (owner), still held (2026-12-14: the sessions above are still open):** once every session in `docs/in-game-tests.md` has been run and passed,
+make one cleanup PR for `src/Ui.cpp` alone (about 8,900 lines at 2026-12-14, no unit tests): run `/simplify`
 on it, with no feature changes in the same PR. Rules from `CLAUDE.md` ("`/simplify`"): behaviour
 stays the same (texts, popup IDs, JSON keys, the `Action` queue), the input path is left out,
 then the build, the tests, `/code-review`, and the in-game checks of every screen it touched,
@@ -273,6 +282,10 @@ named in the PR. Not before the in-game testing, so a break can't be mixed up wi
 bug.
 
 ### Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
+
+**Status (2026-12-14):** not started; nothing decided yet (no `docs/videos.md`, no clips, and many
+screenshot rows in `docs/screenshots.md` are still "Needed"). The suggested first step below
+awaits the owner's go.
 
 **The owner's words:** "add to the todo in section 1 - if possible, create an video (or
 videos), walking through all features/usage - even if it's just generated and not recorded in
