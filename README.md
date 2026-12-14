@@ -114,7 +114,8 @@ git clone --recurse-submodules https://github.com/Marthisdil/GW2_Chat_Messages.g
 msbuild GW2_Chat_Messages.sln /p:Configuration=Release /p:Platform=x64
 ```
 
-The DLL is written to `build\Release\GW2_Chat_Messages.dll`. Copy it into `<GW2>\addons\`.
+The DLL is written to `build\Release\GW2_Chat_Messages.dll`. Copy it into `<GW2>\addons\`. (The
+full steps for players are under "Building it yourself" below.)
 
 For editors that use clangd, each build also writes `build\compile_commands.json` (or run
 `tools\compile_commands.ps1` yourself). It's never committed.
@@ -133,6 +134,13 @@ uncommitted edits) and the build time, also UTC, for example
 `build db84a1e, 2026-11-21 19:20 UTC`. It's in the Nexus log line, under the version on the
 addon's options page, in copied error reports and in the DLL's Properties (Comments), so two
 builds with the same version can be told apart.
+
+## Building it yourself
+
+If you'd rather compile the addon than download a release, I wrote a step-by-step guide for
+players: [Building from source](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Building-From-Source).
+It covers what to install, fetching the code and its libraries, building, putting your DLL in
+`<GW2>\addons\` and what's different about a build you made.
 
 ## Contributing
 

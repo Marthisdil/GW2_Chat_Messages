@@ -13,6 +13,8 @@ chat macros in folders and types them into chat for you.
 - [Installation](Installation): install the addon and set the keys it needs.
 - [Uninstalling](Uninstalling): remove the addon through Nexus or by hand; your macros and
   settings stay unless you delete their folder.
+- [Building from source](Building-From-Source): compile the addon yourself and install your own
+  build.
 - [The macro library](The-Macro-Library): folders, macros, drag and drop.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys and the quick menu.
