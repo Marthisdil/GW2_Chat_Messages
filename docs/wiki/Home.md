@@ -13,8 +13,6 @@ chat macros in folders and types them into chat for you.
 - [Installation](Installation): install the addon and set the keys it needs.
 - [Uninstalling](Uninstalling): remove the addon through Nexus or by hand; your macros and
   settings stay unless you delete their folder.
-- [Building from source](Building-From-Source): compile the addon yourself and install your own
-  build.
 - [The macro library](The-Macro-Library): folders, macros, drag and drop.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys and the quick menu.
@@ -37,6 +35,8 @@ chat macros in folders and types them into chat for you.
 - [Reporting a problem](Reporting-a-Problem): how to send a bug report or an idea, and what to put in it.
 - [Frame rate](Frame-Rate): how the addon keeps from costing the game frames, how that's
   measured, and the results.
+- [Building from source](Building-From-Source): compile the addon yourself and install your own
+  build.
 - [ArenaNet's policies](ArenaNet-Policies): the macro policy, what the addon is for (and not
   for), and the disclaimer.
 
