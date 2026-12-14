@@ -272,6 +272,81 @@ then the build, the tests, `/code-review`, and the in-game checks of every scree
 named in the PR. Not before the in-game testing, so a break can't be mixed up with a feature
 bug.
 
+### Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
+
+**The owner's words:** "add to the todo in section 1 - if possible, create an video (or
+videos), walking through all features/usage - even if it's just generated and not recorded in
+game. brainstorm possibilities"
+
+**Format**
+- **One long overview** (8-12 min). Pro: one thing to make and link. Con: goes stale as soon as
+  one screen changes, and the whole video has to be redone; few people watch to the end. Effort:
+  medium to make, high to keep current.
+- **Short clips per feature** (1-3 min, one per wiki page: The macro library, Editing macros,
+  Sending macros, the quick menu, hotkeys, Filters, Import and Export, Backups, the paste path),
+  plus a 60-second "what is this" first. Pro: a change redoes one clip; each links from its own
+  wiki page. Con: more files to track. Effort: a few hours each at first, minutes to redo.
+- **Where they live:** hosted on YouTube (free, captions, no repo weight; never committed to the
+  repo), linked from the README, the wiki Home page, the matching wiki page and the Help (?)
+  menu. The addon never fetches or plays one itself (it only opens the link, as the other Help
+  links do). Recommended: short clips, with the overview as a playlist of them.
+
+**Ways to make them**
+- **(a) Recorded in game with OBS**, with captions or voice-over. Pro: the real thing, and
+  shows the chat box and the sending. Con: needs the game and a quiet instance, takes retakes,
+  shows other players' names and chat (must be a private instance, names hidden or blurred), and
+  every UI change means re-recording. Effort: high per clip.
+- **(b) Generated without the game**: a mock-up of the addon's windows, animated as a slideshow
+  (pan, zoom, highlight boxes, captions). Sources: the existing screenshots in `docs/images/`
+  (no new work), or screens rendered from the real UI by a small test harness (the ImGui code
+  draws to an image; more work, never out of date). Tools: a scripted HTML/CSS page recorded
+  headless (Playwright or similar; easy to script and re-run), **Manim** (good for diagrams, heavy
+  for screenshots), or **ffmpeg** from stills and a text file of captions (simplest, no extra
+  tools, repeatable from a script in `tools\`). Pro: re-run on a changed screenshot; no game, no
+  other players. Con: it shows pictures, not the game reacting, so the sending itself is shown by
+  a diagram. Effort: a script once (a day), then minutes per clip.
+- **(c) Animated GIFs or WebM loops** embedded in the wiki pages (a 5-10 s loop per action:
+  open the quick menu, drag a macro, pick a hotkey). Pro: no hosting, plays inline, no
+  sound to make. Con: wiki images are linked from `docs/images/` (size limits for the repo; keep
+  each loop small, WebM or an optimised GIF, or host it elsewhere); no narration. Effort: low per
+  loop, from (a) or (b).
+- **(d) Narration:** **captions only** (recommended: no sound to make, works in any language,
+  a clip can ship with captions in English, German, French and Spanish like the addon), or
+  **text-to-speech** (a free local or cloud voice; pro: spoken, cheap to redo; con: sounds
+  synthetic, and one voice per language). Voice-over by the owner: best sound, hard to keep
+  current.
+
+**Keeping them current:** tie each clip to its screenshot rows in `docs/screenshots.md` (a column
+or a list of the screens it uses). When a screen's row goes back to "Needed", every clip using
+it is marked **out of date** in that file, the same way a picture is today, and the clip is
+re-run (for (b) that is just the script on the new screenshot). Add the clips as a short section
+at the bottom of `docs/screenshots.md` (or its own `docs/videos.md`) with the script that builds
+each one and its source rows; the wiki links are changed with the clip.
+
+**Constraints**
+- **ArenaNet's assets:** nothing beyond what their content terms allow for fan videos; check
+  the current terms before using anything from the game (game footage, the logo, the UI art,
+  music). The addon's own screens and the owner's own artwork are fine. Music: none, or music
+  with a licence that allows it (never a track from the game).
+- **No real player names or chat** in the footage; the game's own names only through made-up
+  ones (the example macros' names and the sample library).
+- **Advanced options:** a feature behind the box is shown in a clip of its own or labelled
+  "Advanced options on" in the caption; the clips for everyday features are shot with the box off
+  (the default), then the same screens again with it on where they differ (the project's rule
+  that UI designs work both ways).
+- No account, key or personal path on screen (the screenshots list's usual rule).
+
+**Advanced option?** **No:** it's documentation, not a feature of the addon.
+
+**Suggested first step (a recommendation to confirm):** 4-6 short captioned clips made with
+approach (b) from the existing screenshots with ffmpeg: *What it is*, *Make a macro*, *Send it
+(hotkey and quick menu)*, *Filters*, *Import and export*, and *Backups*. Captions only, English
+first, YouTube, linked from the README, Home and the wiki pages. It costs no game time and shows
+at once whether the format is worth keeping; in-game recording (a) is a later add-on for the
+paste path and the quick menu, where seeing the game react matters. Open: which screenshot set
+(many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
+and the channel's name and owner.
+
 ## 2. Quick wins
 
 Small, low-risk items, smallest and safest first. Everything built from this section so far is
