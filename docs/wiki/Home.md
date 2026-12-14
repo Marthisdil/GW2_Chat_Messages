@@ -28,13 +28,13 @@ chat macros in folders and types them into chat for you.
   one back.
 - [Advanced options](Advanced-Options): the features kept behind one checkbox (text file links,
   cooldowns, Raw text and more), and why.
+- [Frame rate](Frame-Rate): how the addon keeps from costing the game frames, how that's
+  measured, and the results.
 - [Safety and troubleshooting](Safety-and-Troubleshooting): how sending stays safe, and what the
   error messages mean.
 - [FAQ](FAQ): what happens to your macros when you uninstall or update, damaged files, and
   moving to another PC.
 - [Reporting a problem](Reporting-a-Problem): how to send a bug report or an idea, and what to put in it.
-- [Frame rate](Frame-Rate): how the addon keeps from costing the game frames, how that's
-  measured, and the results.
 - [Building from source](Building-From-Source): compile the addon yourself and install your own
   build.
 - [ArenaNet's policies](ArenaNet-Policies): the macro policy, what the addon is for (and not
