@@ -5,6 +5,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- **Link files can't point at a network share any more.** A text file link (Advanced options)
+  that starts with `\\` (or `//`), such as `\\server\share\calls.txt`, is refused, whether
+  you type it or it comes from a `macros.json` or backup someone else made. A link like that in
+  your library is kept as it is but never read, written or opened: the editor says why, and
+  **Unlink** removes it. **Open file** now only opens a `.txt` file.
+
 ### Fixed
 - **Names with `##` show in full.** A macro, folder or import file named like `Hello##x` was
   shown as just "Hello" in the quick menu, the import file list and the import target. They now

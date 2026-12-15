@@ -4020,10 +4020,28 @@ namespace
         }
     }
 
+    // A link path that CheckPath refuses (only one loaded from macros.json or a backup: typed
+    // paths are checked when linked): why, for the editor. "" if it's fine (SEC-048).
+    std::string RefusedLinkProblem(const std::string& aPath)
+    {
+        const std::string bad = LinkSync::CheckPath(aPath);
+        if (bad.empty()) return {};
+        return Fmt(T("This link can't be used, so it isn't kept in step and can't be opened: %s Unlink it, then link a file again."), bad.c_str());
+    }
+
     // Checks one linked macro against its file (and writes or loads it when one side changed).
     void SyncOne(Node* m, const std::filesystem::path& aDir)
     {
         if (m->LinkFile.empty()) return; // unlinked since the round began
+        // A loaded path the addon refuses (a network share, not a .txt) is kept but never
+        // touched: no stat, read or write (SEC-048).
+        const std::string refused = RefusedLinkProblem(m->LinkFile);
+        if (!refused.empty())
+        {
+            s_LinkStates.erase(m->Id);
+            s_LinkProblems[m->Id] = refused;
+            return;
+        }
         // Its file is raw text, which can't hold a newer version's channel: syncing would turn
         // that line into a current-channel line. Paused until the line gets another channel.
         const std::filesystem::path file = LinkSync::Resolve(aDir, m->LinkFile);
@@ -4181,6 +4199,23 @@ namespace
         SyncLinks(true);
     }
 
+    // Open file: the path is checked again right before Windows gets it, and only a .txt is
+    // opened (ShellExecute "open" runs a program if it's given one: SEC-048).
+    void OpenLinkFile(const Node& aMacro)
+    {
+        const std::string action = Fmt(T("Clicked Open file for \"%s\""), aMacro.Name.c_str());
+        const std::string refused = RefusedLinkProblem(aMacro.LinkFile);
+        if (!refused.empty()) { ShowError(action, refused); return; }
+        const std::filesystem::path dir = Storage::AddonDir();
+        if (dir.empty()) { ShowError(action, T("The addon folder isn't available.")); return; }
+        const std::filesystem::path file = LinkSync::Resolve(dir, aMacro.LinkFile);
+        std::wstring ext = file.extension().wstring();
+        for (wchar_t& c : ext)
+            if (c >= L'A' && c <= L'Z') c = static_cast<wchar_t>(c - L'A' + L'a');
+        if (ext != L".txt") { ShowError(action, T("The file name must end in \".txt\".")); return; }
+        Storage::OpenFolder(file);
+    }
+
     void DrawLinkFile(Node& aMacro)
     {
         if (!s_AdvancedOn) return; // an advanced option: hidden while they're off
@@ -4190,11 +4225,14 @@ namespace
             s_LinkPath.clear();
         }
         const auto problem = s_LinkProblems.find(aMacro.Id);
+        // Checked here too, so the buttons are gone before the next sync round notices (SEC-048).
+        const std::string refused = aMacro.LinkFile.empty() ? std::string() : RefusedLinkProblem(aMacro.LinkFile);
+        const bool attention = problem != s_LinkProblems.end() || !refused.empty();
         const std::string header = aMacro.LinkFile.empty()
             ? std::string(T("Text file link: none"))
             : Fmt(T("Text file link: %s"), aMacro.LinkFile.c_str()) +
-                  (problem != s_LinkProblems.end() ? std::string(" ") + T("(needs attention)") : std::string());
-        if (problem != s_LinkProblems.end()) ImGui::TextColored(kWarnColor, "%s", header.c_str());
+                  (attention ? std::string(" ") + T("(needs attention)") : std::string());
+        if (attention) ImGui::TextColored(kWarnColor, "%s", header.c_str());
         else ImGui::TextUnformatted(header.c_str());
         ImGui::Indent();
 
@@ -4220,14 +4258,20 @@ namespace
             const std::filesystem::path dir  = Storage::AddonDir();
             const std::filesystem::path file = LinkSync::Resolve(dir, aMacro.LinkFile);
             ImGui::TextWrapped(T("File: %s"), PathText::Utf8(file).c_str());
-            const bool missing = problem != s_LinkProblems.end() && problem->second == T(kLinkMissing);
-            if (problem != s_LinkProblems.end()) ImGui::TextColored(kWarnColor, "%s", problem->second.c_str());
+            const bool missing = refused.empty() && problem != s_LinkProblems.end() && problem->second == T(kLinkMissing);
+            if (!refused.empty()) ImGui::TextColored(kWarnColor, "%s", refused.c_str());
+            else if (problem != s_LinkProblems.end()) ImGui::TextColored(kWarnColor, "%s", problem->second.c_str());
             else ImGui::TextDisabled(T("In step. Changes on either side show up within a second."));
             UiFont::Row row;
-            if (ImGui::SmallButton(T("Open file"))) Storage::OpenFolder(file);
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens it in your text editor (Notepad, unless you chose another)."));
-            row.Next(UiFont::ButtonWidth(T("Open folder")));
-            if (ImGui::SmallButton(T("Open folder"))) Storage::OpenFolder(file.parent_path());
+            // A refused path (SEC-048): only Unlink. Open file and Open folder would contact a
+            // network share, or hand Windows something that isn't a .txt.
+            if (refused.empty())
+            {
+                if (ImGui::SmallButton(T("Open file"))) OpenLinkFile(aMacro);
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens it in your text editor (Notepad, unless you chose another)."));
+                row.Next(UiFont::ButtonWidth(T("Open folder")));
+                if (ImGui::SmallButton(T("Open folder"))) Storage::OpenFolder(file.parent_path());
+            }
             if (missing)
             {
                 row.Next(UiFont::ButtonWidth(T("Recreate the file")));
@@ -4237,7 +4281,7 @@ namespace
                     else ShowError(Fmt(T("Clicked Recreate the file for \"%s\""), aMacro.Name.c_str()), T("The file couldn't be created. Check the Nexus log."));
                 }
             }
-            row.Next(UiFont::ButtonWidth(T("Unlink")));
+            if (refused.empty()) row.Next(UiFont::ButtonWidth(T("Unlink"))); // else it's alone, under the warning
             if (ImGui::SmallButton(T("Unlink")))
             {
                 aMacro.LinkFile.clear();

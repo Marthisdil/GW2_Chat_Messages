@@ -259,6 +259,26 @@ static void TestJsonRoundTrip()
     CHECK(m2 && m2->Parent->Parent && m2->Parent->Parent->Parent == &u.Root());
 }
 
+// A link path the addon refuses (a network share, not a .txt: SEC-048) is still loaded and saved
+// as it was: the UI never syncs or opens it, but nothing in the player's file is lost.
+static void TestJsonKeepsRefusedLink()
+{
+    const std::string unc = "\\\\host\\share\\calls.txt";
+    Tree t;
+    Node* a = t.AddMacro(nullptr, "Share").Target;
+    Node* b = t.AddMacro(nullptr, "Program").Target;
+    a->LinkFile = unc;
+    b->LinkFile = "C:\\Windows\\System32\\calc.exe";
+    const json j = t.ToJson();
+    Tree u;
+    CHECK(u.FromJson(j));
+    const Node* a2 = u.Find(a->Id);
+    const Node* b2 = u.Find(b->Id);
+    CHECK(a2 && a2->LinkFile == unc);
+    CHECK(b2 && b2->LinkFile == "C:\\Windows\\System32\\calc.exe");
+    CHECK(u.ToJson() == j);
+}
+
 static void TestJsonDamaged()
 {
     Tree t;
@@ -898,6 +918,7 @@ void RunMacroTreeTests()
     TestDeleteAndCount();
     TestSort();
     TestJsonRoundTrip();
+    TestJsonKeepsRefusedLink();
     TestJsonDamaged();
     TestDuplicateNames();
     TestJsonFormat();

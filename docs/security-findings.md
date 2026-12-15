@@ -64,7 +64,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
 | [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix); released in 2026.12.13.2018 |
 | [SEC-047](#sec-047) | 2026-12-15 23:08 | Low | `src/PieTheme.cpp:19` (`Copy`) | Pie UI's theme payload is copied whole (396 bytes) before its count is checked: a sender with a shorter buffer is over-read | Fixed | PR #237, commit `9159046`, build `b385a17` |
-| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Open | - |
+| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Fixing | - |
 | [SEC-049](#sec-049) | 2026-12-15 23:08 | - | `src/KeyFiles.cpp` | Key file caches not reset on unload | Not a bug | - |
 | [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Open | - |
 | [SEC-051](#sec-051) | 2026-12-15 23:08 | - | `src/entry.cpp`, `src/Localization.cpp` and others | Unchecked null API pointers, keybind identifiers and format strings | Not a bug | - |
@@ -1040,7 +1040,18 @@ triage stands as first written.
   `macros.json` (no data lost), but never sync or open it, and show it as "needs attention" with
   the reason. **Open file** checks the path again and only opens a `.txt`. Tests in
   `tests/LinkSyncTests.cpp` and `tests/MacroTreeTests.cpp`. The saved format doesn't change.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix as proposed, and UNC paths are refused everywhere, typed
+  paths too. Done on `feature/security-link-files`: `LinkSync::CheckPath` refuses a path that
+  starts with any two of `\` and `/` after trimming (`\\host\...`, `//host/...`, `\\?\...`,
+  `\\.\...`), with its own message. `Ui.cpp`'s `SyncOne` checks every link first: a refused one
+  is never stat'ed, read or written, its agreed state is dropped, and it shows as "needs
+  attention" with the reason (`s_LinkProblems`). The editor checks it too, so it hides **Open
+  file**, **Open folder** and **Recreate the file** at once and leaves only **Unlink**. **Open
+  file** (`OpenLinkFile`) checks the path again and the resolved file's extension (`.txt`)
+  right before `ShellExecuteW`. The value stays in the macro and in `macros.json`. Tests:
+  `tests/LinkSyncTests.cpp` (UNC, `//`, mixed slashes, `\\?\`, `\\.\`, a program, one leading
+  slash still allowed) and `tests/MacroTreeTests.cpp` (`TestJsonKeepsRefusedLink`).
+- **Status:** Fixing.
 
 ### SEC-049
 

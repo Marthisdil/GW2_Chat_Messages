@@ -52,6 +52,27 @@ namespace
         CHECK(!CheckPath("bad?.txt").empty());
         CHECK(!CheckPath("a\"b.txt").empty());
 
+        // Network and device paths are refused, typed or loaded (SEC-048), with / or \.
+        const std::string unc = CheckPath("\\\\host\\share\\calls.txt");
+        CHECK(!unc.empty());
+        CHECK(unc != CheckPath("notes.md")); // its own reason, not the extension's
+        CHECK(!CheckPath("  \\\\host\\share\\calls.txt ").empty());
+        CHECK(!CheckPath("//host/share/calls.txt").empty());
+        CHECK(!CheckPath("\\/host/share/calls.txt").empty());
+        CHECK(!CheckPath("/\\host\\share\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\.\\C:\\notes\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\.\\pipe\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\?\\C:\\notes\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\?\\UNC\\host\\share\\calls.txt").empty());
+        CHECK(!CheckPath("\\??\\UNC\\host\\share\\calls.txt").empty()); // '?' isn't allowed anyway
+        // One leading slash is the current drive's root, a local path: still fine.
+        CHECK(CheckPath("\\notes\\calls.txt").empty());
+        CHECK(CheckPath("/notes/calls.txt").empty());
+        CHECK(CheckPath("raids\\\\wing 3.txt").empty()); // a doubled slash inside isn't a share
+        // What a hand-edited macros.json might hold: not a .txt, or a program.
+        CHECK(!CheckPath("C:\\Windows\\System32\\calc.exe").empty());
+        CHECK(!CheckPath("C:\\notes\\calls.txt.lnk").empty());
+
         const fs::path addon = fs::u8path("C:\\GW2\\addons\\GW2_Chat_Messages");
         CHECK(Resolve(addon, "callouts.txt") == fs::u8path("C:\\GW2\\addons\\GW2_Chat_Messages\\links\\callouts.txt"));
         CHECK(Resolve(addon, " raids/x.txt ") == fs::u8path("C:\\GW2\\addons\\GW2_Chat_Messages\\links\\raids\\x.txt"));

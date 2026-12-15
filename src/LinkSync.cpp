@@ -34,6 +34,12 @@ namespace LinkSync
         const size_t first = aPath.find_first_not_of(" \t");
         if (first == std::string::npos) return TR("Type a file name, like \"callouts.txt\".");
         const std::string p = aPath.substr(first, aPath.find_last_not_of(" \t") - first + 1);
+        // A network share (\\host\share\...) would be contacted every second, which can send the
+        // player's Windows sign-in to that host, and \\?\ and \\.\ reach devices (SEC-048).
+        // Windows takes / and \ alike, so any two of them at the start are refused.
+        const auto slash = [](char c) { return c == '\\' || c == '/'; };
+        if (p.size() >= 2 && slash(p[0]) && slash(p[1]))
+            return TR("Network and device paths (starting with \\\\) can't be linked. Use a file on this PC.");
         for (char c : p)
             if (static_cast<unsigned char>(c) < 0x20 || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|')
                 return TR("The file name has a character Windows doesn't allow.");

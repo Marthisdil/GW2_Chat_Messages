@@ -20,8 +20,10 @@ namespace LinkSync
 
     constexpr size_t kMaxFileBytes = 256 * 1024;
 
-    // Checks a link path typed by the user. Must end in ".txt". A path without a drive or
-    // leading slash is relative to <addon>\links\. Returns "" if fine, else why not.
+    // Checks a link path, typed by the user or loaded from macros.json (SEC-048). Must end in
+    // ".txt", and never a network or device path (\\host\..., \\?\..., \\.\..., or with /). A
+    // path without a drive or leading slash is relative to <addon>\links\. Returns "" if fine,
+    // else why not. A loaded link that fails it is kept, but never synced or opened.
     std::string CheckPath(const std::string& aPath);
     // Where a stored link path points: absolute paths as they are, others in aAddonDir\links.
     std::filesystem::path Resolve(const std::filesystem::path& aAddonDir, const std::string& aPath);
