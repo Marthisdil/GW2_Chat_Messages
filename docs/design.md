@@ -281,7 +281,15 @@ reading a newer one (someone going back a version, or importing a friend's expor
 - **`.txt` link file**: optional two-way sync of one macro with a text file in raw format.
   *(Built in phase 7 part 2; `src/LinkSync.*`, unit tested in `tests/LinkSyncTests.cpp`.)*
   - Set in the macro editor ("Text file link"). A path without a drive is relative to
-    `<addon>\links\`; it must end in `.txt`. Two macros can't link the same file.
+    `<addon>\links\`; it must end in `.txt`. Two macros can't link the same file. Never a
+    network or device path: anything starting with two of `\` and `/` (`\\host\...`,
+    `\\?\...`, `\\.\...`) is refused, typed or loaded (SEC-048, owner 2026-12-15).
+  - A `link_file` loaded from `macros.json` or a backup is checked with the same rule
+    (`LinkSync::CheckPath`) before every use. One that fails is kept in the macro and the file
+    (no data lost) but never stat'ed, read, written or opened; the editor shows the reason as
+    "needs attention" and offers only **Unlink**. **Open file** checks the path and the `.txt`
+    extension again right before `ShellExecuteW`, and a failure to open shows in the error
+    window (SEC-062).
   - Linking: a file that already has lines replaces the macro's lines; a missing or empty file is
     created from the macro.
   - The render thread checks linked files once a second (a stat each; a file is only read when
