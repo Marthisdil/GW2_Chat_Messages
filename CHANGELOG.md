@@ -5,6 +5,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- **Names with `##` show in full.** A macro, folder or import file named like `Hello##x` was
+  shown as just "Hello" in the quick menu, the import file list and the import target. They now
+  show as `Hello# #x` (a space between the two `#`); the saved names don't change.
+
 ## [2026.12.13.2018] - 2026-12-13 (Rel)
 
 ### Added

@@ -68,7 +68,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-049](#sec-049) | 2026-12-15 23:08 | - | `src/KeyFiles.cpp` | Key file caches not reset on unload | Not a bug | - |
 | [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Open | - |
 | [SEC-051](#sec-051) | 2026-12-15 23:08 | - | `src/entry.cpp`, `src/Localization.cpp` and others | Unchecked null API pointers, keybind identifiers and format strings | Not a bug | - |
-| [SEC-052](#sec-052) | 2026-12-15 23:08 | Low | `src/Ui.cpp` (quick menu, map list, import list) | A `##` in a macro, folder or file name hides the rest of it where the name is an ImGui label | Open | - |
+| [SEC-052](#sec-052) | 2026-12-15 23:08 | Low | `src/Ui.cpp` (quick menu, map list, import list) | A `##` in a macro, folder or file name hides the rest of it where the name is an ImGui label | Fixing | - |
 | [SEC-053](#sec-053) | 2026-12-15 23:08 | - | `src/Ui.cpp:2161` (`MakeExportText`) | `aNodes.front()` on an empty list | Not a bug | - |
 | [SEC-054](#sec-054) | 2026-12-15 23:08 | - | `src/Checklist.cpp` (`FillCommand`) | `<addon>` inside double quotes; locale-dependent `<cctype>` | Not a bug | - |
 | [SEC-055](#sec-055) | 2026-12-15 23:08 | - | `src/Storage.cpp:682` (`SaveSetting`) | Null key or a non-object `settings.json` | Not a bug | - |
@@ -1091,7 +1091,10 @@ triage stands as first written.
 - **Proposed fix:** a display helper that breaks `##` (for example `#` + U+2060 or `# #`)
   for every label built from a name, so the saved names don't change. Or refuse `##` in
   `Tree::CleanName` like `SafeText` does, which changes names on load: the owner chooses.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix it only where names are drawn (`src/LabelText.*`:
+  a space after the first `#` of every `##`, so `A##B` shows as `A# #B`); saved names never
+  change. A space, not a zero-width character, because Nexus' fonts may lack that glyph.
+- **Status:** Fixing (branch `feature/security-pie-labels`).
 
 ### SEC-053
 
