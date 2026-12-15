@@ -159,6 +159,7 @@ namespace
     double s_SaveAt     = 0.0;
     uint64_t s_TreeGen  = 0; // counts the library's changes (MarkDirty), for the backups
     bool   s_SaveFailed = false;
+    bool   s_Unloading  = false; // in Ui::Shutdown, outside a frame: no ImGui clock (SEC-050)
 
     // Messages from loading, shown until dismissed.
     std::vector<std::string> s_LoadMessages;
@@ -381,7 +382,7 @@ namespace
     void MarkDirty()
     {
         s_Dirty  = true;
-        s_SaveAt = ImGui::GetTime() + kSaveDelaySec;
+        s_SaveAt = s_Unloading ? 0.0 : ImGui::GetTime() + kSaveDelaySec; // unloading: saved at once anyway
         ++s_TreeGen;
     }
 
@@ -4096,7 +4097,6 @@ namespace
     void SyncLinks(bool aNow)
     {
         if (!s_AdvancedOn) return; // paused; the agreed states are kept for when it's back on
-        const double now = ImGui::GetTime();
         // The listed pointers are only good while the library is unchanged: list them again if it
         // changed, and go on from the same place (typing in a macro changes it every few frames).
         if (s_LinkRoundGen != s_TreeGen)
@@ -4106,9 +4106,20 @@ namespace
             s_LinkRoundGen = s_TreeGen;
             s_LinkRoundAt  = std::min(s_LinkRoundAt, s_LinkRound.size());
         }
-        if (aNow || (s_LinkRoundAt >= s_LinkRound.size() && now >= s_NextLinkSync))
+        // aNow never reads the clock: Ui::Shutdown calls it outside a frame (SEC-050). The time
+        // only schedules the next regular round, which keeps its old time then.
+        bool newRound = aNow;
+        if (!aNow && s_LinkRoundAt >= s_LinkRound.size())
         {
-            s_NextLinkSync = now + kLinkSyncEverySec;
+            const double now = ImGui::GetTime();
+            if (now >= s_NextLinkSync)
+            {
+                s_NextLinkSync = now + kLinkSyncEverySec;
+                newRound = true;
+            }
+        }
+        if (newRound)
+        {
             s_LinkRound.clear();
             s_LinkRoundAt  = 0;
             s_LinkRoundGen = s_TreeGen;
@@ -8731,7 +8742,9 @@ void Ui::Shutdown()
     s_GearTexture = nullptr; // looked up again after a reload
     s_GearTries   = 0;
     s_GearNextTry = 0.0;
+    s_Unloading   = true; // a file loaded into its macro here marks it dirty without the clock
     SyncLinks(true); // last edits to linked macros reach their files
+    s_Unloading   = false;
     s_StopBackupReads = true; // Restore tab reads still waiting are skipped: the unload doesn't wait for them
     // A copy still being made: its save is done below, at once; its backup is dropped (the next
     // load's schedule makes it).
