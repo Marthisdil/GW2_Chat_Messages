@@ -3,6 +3,7 @@
 // addon) is checked before it's read, and the setting is off unless saved as true.
 
 #include <cstring>
+#include <memory>
 #include <string>
 
 #include <nlohmann/json.hpp>
@@ -42,6 +43,31 @@ namespace
         // Exactly the cap is fine.
         p = Sample(kMaxColors);
         CHECK(Copy(&p, 200, t) && t.Count == kMaxColors);
+    }
+
+    // SEC-047: a buffer of exactly 12 + count * 4 bytes (heap, so a read past it is caught by a
+    // sanitizer or the debug heap) is read without going past it.
+    void TestShortBuffer()
+    {
+        Theme t;
+        for (uint32_t count : {1u, 40u, 53u, 58u})
+        {
+            const size_t bytes = 12 + static_cast<size_t>(count) * 4;
+            std::unique_ptr<uint8_t[]> buf(new uint8_t[bytes]);
+            const Payload full = Sample(count);
+            std::memcpy(buf.get(), &full, bytes);
+            CHECK(Copy(buf.get(), 53, t));
+            CHECK(t.Count == (count < 53 ? count : 53u));
+            CHECK(t.Colors[0] == 0xFF000000u && t.Colors[t.Count - 1] == 0xFF000000u + t.Count - 1);
+        }
+        // A bad count is refused from the header alone: a 12-byte buffer.
+        std::unique_ptr<uint8_t[]> head(new uint8_t[12]);
+        Payload p = Sample(0);
+        std::memcpy(head.get(), &p, 12);
+        CHECK(!Copy(head.get(), 53, t));
+        p = Sample(kMaxColors + 1);
+        std::memcpy(head.get(), &p, 12);
+        CHECK(!Copy(head.get(), 53, t));
     }
 
     void TestRefused()
@@ -87,6 +113,7 @@ namespace
 void RunPieThemeTests()
 {
     TestCopy();
+    TestShortBuffer();
     TestRefused();
     TestSetting();
 }

@@ -42,7 +42,9 @@ namespace PieTheme
 
     // Checks a payload and copies it into aOut. Refused (false, aOut unchanged): null, another
     // version, a count of 0 or above kMaxColors. aOurCount is this build's ImGuiCol_COUNT; only the
-    // first min(count, aOurCount) colours are kept. The pointer is never kept.
+    // first min(count, aOurCount) colours are kept. The pointer is never kept. Reads only the
+    // 4-byte version, then the 12-byte header, then those colours: a sender's buffer may be as
+    // short as 12 + count * 4 bytes (SEC-047), never the whole Payload.
     bool Copy(const void* aPayload, size_t aOurCount, Theme& aOut);
 
     // The "pie_ui_theme" setting (settings.json): off unless saved as true.
