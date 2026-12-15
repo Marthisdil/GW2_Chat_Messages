@@ -348,7 +348,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
 B, one column, most-used first. Built in `Ui.cpp` (`DrawDetailsHeader`, `DrawMacroEditor`,
 `DrawAdvanced`); the folding state is `src/EditorLayout.*`, saved as `"editor_sections"` in
 `settings.json` (`where`, `hotkey`, `note`, `advanced`; Hotkey and Note open by default). A tabbed layout as a choice on the options page is in `docs/todo.md`, section
-5.)*
+4.)*
 
 The details pane for a selected macro, top to bottom:
 
@@ -396,8 +396,8 @@ works with the box off and on.
 
 - **Kept as they are, on purpose:** Nexus' ImGui theme (every addon shares it, so a palette of
   our own would look foreign; Pie UI's theme is the player's own opt-in, see "Pie UI theme"), Nexus' fonts
-  (until a font of our own, `docs/todo.md` section 4), and no animation (it would cost frames).
-  The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 3).
+  (until a font of our own, `docs/todo.md` section 5), and no animation (it would cost frames).
+  The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 4).
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
   than the item spacing, none at the start of a wrapped row): **New folder**, **New macro** |
   **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** (2026-12-02)

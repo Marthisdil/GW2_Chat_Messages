@@ -4,9 +4,11 @@ A place to collect ideas, brainstorming and possible features before they are de
 Items here are **not decided**. Once an item is agreed, move it into `docs/design.md` (or a PR)
 and remove it here.
 
-The sections are in priority order: what comes next after the first release, then quick wins,
-bigger features, later items, and new ideas still to discuss. Within each section, items are in
-priority order too.
+The sections are in priority order: what comes next after the first release, then requests from
+players, quick wins, bigger features, later items, and new ideas still to discuss. Within each
+section, items are in priority order too. (On 2026-12-14 "Requests from players" became section 2
+and the later sections moved up by one; dated "moved from section N" notes written before that
+use the old numbers.)
 
 ## 1. Next, after the first release
 
@@ -47,7 +49,7 @@ replace-with-a-space question (PR #214, SEC-046) and the typing fix (PR #216). W
 `SendPlan`'s `Paste` step, `Sender.cpp`'s `PasteText`, the editor's red lines with **Why?**; the
 in-game checks are session AJ (all passed). The full audit of the input path is done: areas A, B
 and D were scanned clean (PRs #220 to #222), and area C was skipped by the owner (its only
-change is the licence line). **Still open, kept in section 2:** the "pasted" tags and the
+change is the licence line). **Still open, kept in section 3:** the "pasted" tags and the
 picker's paste list ("Pasted lines: the follow-ups"), and "Replace a character the game can't
 take with the nearest one". The rest of this item is the record of the decision, kept because
 `CLAUDE.md`, `docs/design.md` and the lab docs refer to its steps by number.
@@ -77,7 +79,7 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
 **The plan, in order:**
 
 1. **No new sending path:** "Replace a character the game can't take with the nearest one"
-   (section 2) and the clearer red line; the picker (section 3) offers only what this PC can
+   (section 3) and the clearer red line; the picker (section 4) offers only what this PC can
    type. Done in the wiki 2026-12-10: the chart of usable characters with Alt codes, and the FAQ's
    why.
 2. **Experiments, no clipboard code of ours.** A local-only lab (a compile-time switch like the
@@ -244,7 +246,7 @@ step 4's A and B, except where B says otherwise):
   `https://` addresses only, as the error window's report link). This replaces today's red
   "won't be sent" text for those lines; a character the game can't show even pasted (outside the
   tested groups) could get its own warning, to decide when it's built. The quick menu's and the
-  library tree's "pasted" tags: section 2, "Pasted lines: the follow-ups".
+  library tree's "pasted" tags: section 3, "Pasted lines: the follow-ups".
 - **The player's clipboard is never lost:** paste only when the clipboard is empty or holds text
   only; otherwise refuse with an error ("Your clipboard holds an image or a file..."). No copying
   every format (delay-rendered formats, as Excel's, can hang or be huge).
@@ -398,7 +400,7 @@ Proposed (to settle when it's built):
   sorts and leaves the setting on. With it off the button isn't needed: hide it (the toolbar
   keeps its place for the others) rather than leave a button that does nothing.
 - **Not sorted, because the order is the point:** a macro's lines, the Favourites' **pinned**
-  order, a chain's macros (`Chained macros`, section 2), the Trash bin and the **Chains** node's
+  order, a chain's macros (`Chained macros`, section 3), the Trash bin and the **Chains** node's
   place at the bottom. Only the library tree is sorted.
 - **Existing libraries when this ships** (the one real question): never reshuffle a library on
   update. On the first start of the version that has the setting, the library is looked at once:
@@ -427,7 +429,18 @@ Proposed (to settle when it's built):
 
 
 
-## 2. Quick wins
+## 2. Requests from players
+
+Ideas and requests from players: GitHub issues (the **Idea or request** form in
+`.github/ISSUE_TEMPLATE/`), the Nexus or Raidcore listing, or in-game. Each entry says where it
+came from (an issue link, or "player, in-game") and the date, and gets the usual Advanced
+options decision (`CLAUDE.md`: whether it goes behind the box, and why). When one is agreed, it
+moves into the section where it fits, or into `docs/design.md`.
+
+None yet (the issue log was empty on 2026-12-14).
+
+
+## 3. Quick wins
 
 Small, low-risk items, smallest and safest first. Everything built from this section so far is
 in `docs/design.md`, under the names the items had here.
@@ -502,7 +515,7 @@ Proposed, to confirm when it's built (my calls):
 feature - checkbox in the settings to keep the quick menu (right click on icon) open after sending a macro (default to yes).  when unchecked, after clicking a quick menu macro, the quick menu closes.  perhaps have a timer box associated to it if unchecked?
 ```
 
-**Why section 2:** one new setting and a change in how the menu's entries close it; no new
+**Why section 3:** one new setting and a change in how the menu's entries close it; no new
 window, no change to `Sender` or `SendPlan`. It sits next to the quick menu's other settings
 (`docs/design.md`, "Favourites and recently sent", "Quick menu search"; the Library tab's *Quick
 menu* group).
@@ -593,7 +606,7 @@ Two things were left out of its PR:
    UI: the tag's text (`pasted`, a clipboard icon), and whether the quick menu shows it or only
    the tree. **Advanced option?** No: it only says what already happens, like the editor's red
    line.
-2. **The special character picker's paste list** (needs the picker itself: section 3, "Special
+2. **The special character picker's paste list** (needs the picker itself: section 4, "Special
    character picker"; it can be built with it, or right after). The characters on
    `PasteRules::Allowed` that this PC's code page lacks (★ ♥ ← → ■ ● ① ...) are clickable instead
    of dimmed, in their own group marked "pasted" ("will be pasted", no setting: owner,
@@ -672,8 +685,8 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
   decision (fonts of several MB; see "Brainstorm: languages that need other fonts").
 - **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
   dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
-- Together with the picker's font plan in section 3. "More text sizes from a font of our own"
-  (section 4) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
+- Together with the picker's font plan in section 4. "More text sizes from a font of our own"
+  (section 5) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
@@ -704,7 +717,7 @@ feature - create an on-screen button associated to a macro (put in section 2 - a
 A small window on the screen with one button that sends one chosen macro when clicked; the
 player turns it on per macro (a **Show a button on the screen** box in the editor, or the tree's
 right-click menu), moves it where they want, and can have several. It is the single-button
-version of "On-screen icon bar for macros" (section 3, which stays as the many-buttons idea) and
+version of "On-screen icon bar for macros" (section 4, which stays as the many-buttons idea) and
 the base for chained macros (below).
 
 **Doing both together: yes, recommended (2026-12-13).** The two are the same thing at different
@@ -742,7 +755,7 @@ ordinary macro); a macro inside a chain has none, as decided for chains.
 on/off box, the in-game checks), then chains as buttons plus a position on the same window. The
 single button ships alone if the chain plan needs more settling (its "Still to settle" list is
 still open). Chained macros, with everything decided about them, are the next item, moved here
-from section 3.
+from section 4.
 
 **Input safety and ArenaNet's macro policy:** a click sends one macro once, started by the
 player, the same as the quick menu or Send now: nothing sends by itself, on a timer or on a
@@ -946,7 +959,7 @@ format change shows up as a schema change.
 
 
 
-## 3. Bigger features
+## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
 bigger pickers, then the items that need more brainstorming and sit closest to ArenaNet's
@@ -1017,7 +1030,7 @@ and whether they must be built in. Three ways, which can be combined:
      and a new area in the security scan.
    - Trust: anyone with write access to the repository can change what players download. Branch
      protection and review on `packs/` help; signing the index (a key built into the DLL, as
-     under "Signed language files" in section 4) would make a changed index fail.
+     under "Signed language files" in section 5) would make a changed index fail.
    - Offline or GitHub down: the window says so, and the built-in packs (if any) still show.
    - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
      in several languages; the window shows the player's language first, then English.
@@ -1052,7 +1065,7 @@ is missing and where. `CONTRIBUTING.md` points to it.
 
 ### On-screen icon bar for macros (added 2026-11-20)
 
-**Related (2026-12-13):** "A button on the screen for one macro" in section 2 is the single-button
+**Related (2026-12-13):** "A button on the screen for one macro" in section 3 is the single-button
 version of this; its window code is the base for the bar (one window per button, or one window
 with many).
 
@@ -1192,7 +1205,7 @@ be clicked into a message.
   number pad), "Pasted into chat (no Alt code)", or "Can't be sent from this PC". The full design
   and how Alt codes work: `docs/reference/gw2-chat-characters.md`, "How a player can type them"
   and "What this means for the picker". **Advanced option?** No (the same as the picker).
-- **The paste list** (the paste path is built, 2026-12-12): section 2, "Pasted lines: the
+- **The paste list** (the paste path is built, 2026-12-12): section 3, "Pasted lines: the
   follow-ups", part 2.
 - The wiki already says a picker is planned (FAQ, Editing macros).
 
@@ -1201,7 +1214,7 @@ keeps it from offering what can't be sent.
 
 ### A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
 
-**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 5).
+**Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
 
 Waypoint and item links are typed as text today (`[&BDAEAAA=]`), which means finding the code
 somewhere else first. A **Link...** button next to the message box: search the GW2 API's items,
@@ -1268,11 +1281,11 @@ letters (Latin with accents), for example which ones GW2 players are likely to w
 each needs (a translator, or AI with a native speaker to check).
 
 
-## 4. Later, or when someone asks
+## 5. Later, or when someone asks
 
 ### More text sizes from a font of our own (added 2026-11-21)
 
-Separate from "Show every letter a player can type, in our own windows" (section 2): merging
+Separate from "Show every letter a player can type, in our own windows" (section 3): merging
 glyphs into Nexus' fonts doesn't need a font of our own for sizes, though this could reuse the
 font that item embeds. The Text size dropdown (built, see
 `docs/design.md`, "Text size") offers only the fonts Nexus provides, so there are usually just
@@ -1290,7 +1303,7 @@ Japanese, Russian and other Cyrillic, Greek, Arabic or Hebrew), and for each: wh
 with a licence that allows shipping it (Noto, for example), how big it is, how the addon would
 store it (embedded as a resource, since the updater ships only the DLL, or downloaded into the
 addon folder), and how it's loaded (`Fonts_AddFromMemory`, glyph ranges; see "Show every letter a
-player can type, in our own windows" in section 2, which covers Latin Extended-A, Greek and
+player can type, in our own windows" in section 3, which covers Latin Extended-A, Greek and
 Cyrillic).
 
 ### Signed language files (added 2026-11-21)
@@ -1320,7 +1333,7 @@ owner 2026-11-23, documented in the README and the wiki's Sending Macros page). 
 - Depends on in-game check F2: whether mouse buttons reach our hook at all while the pointer is
   over the addon window.
 
-## 5. New ideas to discuss
+## 6. New ideas to discuss
 
 Re-ranked 2026-12-02 (brainstorm after #128-#132), most worth doing first. Each idea is weighed
 for players (how many need it, how often) and for development (size, risk to game input, and

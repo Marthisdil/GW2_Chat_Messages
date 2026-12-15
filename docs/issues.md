@@ -51,6 +51,9 @@ say so first and wait.
      "the next release" if it isn't out yet); and exactly what's still needed from them, if
      anything (for example "the text from **Copy to clipboard**" or "the steps from opening the
      library"). Short, friendly, first person singular ("I"), no promises of dates.
+   - **Where an idea goes:** a request worth keeping is recorded in `docs/todo.md`, section 2
+     ("Requests from players"), with the issue link, the date and the Advanced options decision, in a
+     docs PR the owner agrees to (not before).
    - **Suggested labels** (`bug`, `enhancement`, `duplicate`, `question`, `wontfix`...) and
      whether to close it, for the owner to apply.
 6. **Afterwards:** a real bug that needs an in-game check gets one in `docs/in-game-tests.md` in
