@@ -75,7 +75,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Open | - |
 | [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Open | - |
 | [SEC-058](#sec-058) | 2026-12-15 23:08 | - | `tools/localization.ps1`, `virustotal_scan.ps1`, `perf_report.ps1`, `update_screenshots.ps1`, `set_version.ps1` | Parser and error-handling edge cases in the automation scripts | Not a bug | - |
-| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | A quoted `git add "."` chained with `git commit` in one command passes the private-notes guard | Open | - |
+| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Open | - |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
 | [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Open | - |
@@ -989,6 +989,14 @@ reports. Every claim was checked in the code, and the report's line numbers stil
 its findings is one entry, in the report's order. "Report:" is the report's own severity. The
 report itself is kept outside the repository.
 
+The owner then gave the same report as SARIF (`REMEDIATION_PLAN.sarif`: SARIF 2.1.0 inside a
+Markdown wrapper; tool "GW2_Chat_Messages Security & Quality Audit" 1.0.0, rules `GCM001` to
+`GCM022`). Its 22 results are the Markdown's 22 findings in the same order (SEC-047 =
+`GCM001` ... SEC-068 = `GCM022`), with the same severities and locations. Every sentence of its
+rule texts is also in the Markdown, so it brings no new claim. Its sharper wording of `GCM013`
+led to the `git.exe`/`Git` bypass added to SEC-059, tried against the hook. The rest of the
+triage stands as first written.
+
 ### SEC-047
 
 - **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (its first High). Area A
@@ -1158,14 +1166,23 @@ report itself is kept outside the repository.
   (`.claude/hooks/`).
 - **Severity:** Low (report: Medium). **Where:** `.claude/hooks/guard_testing_results.py`
   (`BROAD`, the commit check).
-- **Finding:** `BROAD` doesn't match a quoted target (`git add "."`, `git add "docs/"`). The
-  commit check catches that later, because it reads what's staged. But the hook runs before the
-  command, so `git add "." && git commit -m x` in one call stages and commits
-  `docs/testing results.txt` before anything is staged for it to see. A hook error passing
-  (exit 0) is on purpose (its docstring), so that part is not a bug.
+- **Finding:** the hook's checks miss three forms. Each was tried by feeding the command to the
+  hook (2026-12-15).
+  - **`git.exe` or `Git`:** `ADD_RE` and `COMMIT_RE` need `git` then a space, and the first
+    check is case-sensitive (`'git' not in cmd`). So `git.exe add -A` and `Git add -A` pass, and
+    so does a later `git.exe commit`: its staged-files check never runs.
+  - **Quoted targets:** `BROAD` doesn't match `git add "."` or `git add "docs/"`. A plain
+    `git commit` afterwards is still blocked, because it reads what's staged.
+  - **An add and a commit in one command:** the hook runs before the command, so
+    `git add "." && git commit -m x` in one call stages and commits the file before there's
+    anything staged for it to see.
+
+  `git add -A` and `git -c a=b add -A` are blocked. A hook error passing (exit 0) is on purpose
+  (its docstring), so that part is not a bug.
 - **Proposed fix:** add `docs/testing results.txt` to `.git/info/exclude` (local, never
-  committed), so no `git add` short of `-f` stages it. Also strip quotes before `BROAD`, and
-  block an add and a commit chained in one command.
+  committed), so no `git add` short of `-f` stages it, whatever the spelling. In the hook: match
+  `git` case-insensitively with an optional `.exe` (and a path in front), strip quotes before
+  `BROAD`, and block an add and a commit chained in one command.
 - **Status:** Open (the owner decides).
 
 ### SEC-060
