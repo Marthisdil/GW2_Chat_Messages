@@ -50,8 +50,8 @@ replace-with-a-space question (PR #214, SEC-046) and the typing fix (PR #216). W
 in-game checks are session AJ (all passed). The full audit of the input path is done: areas A, B
 and D were scanned clean (PRs #220 to #222), and area C was skipped by the owner (its only
 change is the licence line). **Still open, kept in section 3:** the "pasted" tags and the
-picker's paste list ("Pasted lines: the follow-ups"), and "Replace a character the game can't
-take with the nearest one". The rest of this item is the record of the decision, kept because
+picker's paste list ("Pasted lines: the follow-ups"). ("Replace a character the game can't take
+with the nearest one" was removed on 2026-12-14: see section 7.) The rest of this item is the record of the decision, kept because
 `CLAUDE.md`, `docs/design.md` and the lab docs refer to its steps by number.
 
 *(History from here: how the decision was reached.)* The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
@@ -79,7 +79,7 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
 **The plan, in order:**
 
 1. **No new sending path:** "Replace a character the game can't take with the nearest one"
-   (section 3) and the clearer red line; the picker (section 4) offers only what this PC can
+   (removed 2026-12-14, section 7) and the clearer red line; the picker (section 4) offers only what this PC can
    type. Done in the wiki 2026-12-10: the chart of usable characters with Alt codes, and the FAQ's
    why.
 2. **Experiments, no clipboard code of ours.** A local-only lab (a compile-time switch like the
@@ -437,7 +437,136 @@ came from (an issue link, or "player, in-game") and the date, and gets the usual
 options decision (`CLAUDE.md`: whether it goes behind the box, and why). When one is agreed, it
 moves into the section where it fits, or into `docs/design.md`.
 
-None yet (the issue log was empty on 2026-12-14).
+No player requests yet (the issue log was empty on 2026-12-14).
+
+On 2026-12-14 the owner moved two of their own quick wins up here, to be built next:
+
+### Keep the quick menu open after sending a macro (added 2026-12-13, owner)
+
+**The owner's request (2026-12-13, verbatim):**
+
+```text
+feature - checkbox in the settings to keep the quick menu (right click on icon) open after sending a macro (default to yes).  when unchecked, after clicking a quick menu macro, the quick menu closes.  perhaps have a timer box associated to it if unchecked?
+```
+
+**Why it was a quick win (section 3 until 2026-12-14):** one new setting and a change in how the menu's entries close it; no new
+window, no change to `Sender` or `SendPlan`. It sits next to the quick menu's other settings
+(`docs/design.md`, "Favourites and recently sent", "Quick menu search"; the Library tab's *Quick
+menu* group).
+
+Proposed:
+- **Setting:** **Keep the quick menu open after sending a macro** in the Library tab's *Quick
+  menu* group, **on by default** (owner). On: a click on a macro sends it and the menu stays
+  open, so several macros can be sent one after another (the usual use: a few callouts in a row).
+  Off: today's behaviour, the menu closes on the click.
+- **The timer box (the owner's "perhaps"), made concrete:** shown only while the box is off, **Close
+  it after [ 0 ] seconds**, **0 to 10 seconds in whole seconds, 0 = at once** (today's
+  behaviour, the default). It times the **delay between a send and the menu closing**: the
+  menu shows the macro as sent (the send log entry is there) and a click on another macro in that
+  time sends it and restarts the delay. This is the part that only matters when the box is off, so
+  it fits the owner's wording. A different use of a timer (not asked, so left out unless the owner
+  prefers it): with the box **on**, close the menu after N idle seconds with the pointer outside
+  it, so a forgotten open menu doesn't stay over the game. Worth deciding with the setting;
+  proposed default for that one is "never".
+- **Both menus:** the hotkey pop-up is ours, so it's easy. The Quick Access right-click menu is
+  Nexus' own pop-up with our entries in it: whether our entries can keep it open (ImGui's
+  `MenuItem` closes the open menus; a `Selectable` with `DontClosePopups` doesn't) has to be
+  tried in the game first. If Nexus' menu can't be held open, the setting works for the pop-up
+  only and the Quick Access menu keeps closing, and the setting's text says so.
+- **Input safety (checks first):** a kept-open menu with its search box focused must not take the
+  sender's typed text or hold the keyboard: the search box loses focus when a send starts, the
+  send's own checks (`IsTextboxFocused`, `IsGameplay`, game in front) are unchanged, and
+  `TextInput` only takes `WM_CHAR` while one of our fields has the keyboard, so none of that
+  changes. One macro at a time, the 1-second guard and the cooldown apply to every click as now;
+  a click while busy is ignored with the usual note, and the menu stays open. The menu closes
+  anyway on Escape, a click outside it, a map change or the game losing focus.
+- **Saved files: additive.** `"quick_menu_keep_open"` (true when missing) and
+  `"quick_menu_close_sec"` (0-10) in `settings.json`; an older build ignores them and closes the
+  menu as before. Default yes **changes how the menu behaves for everyone** on update, so a line
+  in "What's new" says so and where to untick it.
+- **Frame rate:** one boolean and a timestamp checked while the menu is open; nothing otherwise.
+- **Advanced option?** **No.** It's a convenience setting for the everyday way of sending; it
+  isn't a rare need, it isn't surprising once the menu visibly stays open, and every click still
+  sends exactly one macro the player chose, the same as before. It works with Advanced options
+  off and on.
+
+### A button on the screen for one macro (added 2026-12-13, owner; planned together with chained macros)
+
+**The owner's request (2026-12-13, verbatim):**
+
+```text
+feature - create an on-screen button associated to a macro (put in section 2 - and let's be sure to code it where it's code can be re-used for the chained macro feature we have in section 3 - if you think doing both of these together would be beneficial, let's plan that and move the chained macro feature to section 2 and link to this one)
+```
+
+A small window on the screen with one button that sends one chosen macro when clicked; the
+player turns it on per macro (a **Show a button on the screen** box in the editor, or the tree's
+right-click menu), moves it where they want, and can have several. It is the single-button
+version of "On-screen icon bar for macros" (section 4, which stays as the many-buttons idea) and
+the base for chained macros (below).
+
+**Doing both together: yes, recommended (2026-12-13).** The two are the same thing at different
+sizes, and building the chain's window on a one-off would mean writing the window twice. What
+they share:
+- **One window kind** (`OnScreenButton`: a small ImGui window with a title or none, a button, its
+  position saved, **Lock** and **Hide while not in gameplay** (loading screens, cutscenes,
+  `IsGameplay`), and a click that never reaches the game). The chain adds two small buttons and a
+  position counter to it; nothing else.
+- **A macro reference by id** (the 16-digit hex id, so a rename, a move or a reorder keeps it),
+  resolved each frame through a cached lookup keyed on `s_TreeGen`, never a walk of the library.
+  A reference to a macro that is gone, in the trash bin or **blocked** (linked macros while
+  Advanced options is off) shows the button greyed with the reason on hover, as the quick menu
+  does; one that isn't **active here** (filters) shows dimmed and doesn't send.
+- **One send path:** a click calls `SendMacro`, like **Send now** and the quick menu, so
+  `Sender`/`SendPlan` don't change, and the send log, "Wait until I've finished typing in chat"
+  and the refusal rules (every line checked first, a line the code page can't type, the
+  blocked-macro rule) apply with no new code.
+- **One saved list of windows** in `settings.json` (`"screen_buttons"`: id of the macro or
+  chain, position, locked, shown), additive: an older build ignores it and shows nothing. The
+  macro's own entry in `macros.json` doesn't change. Exports leave it out (a position is the
+  player's).
+- **The tooltip on hover** (the exact lines with their channels, as **Preview** shows them) is the
+  chain's "review against going off script" too: one function.
+- **Cooldown and the guard:** the hotkey cooldown doesn't apply to a click (as with Send now); the
+  1-second guard after a send does, and a click while the sender is busy is ignored with the
+  usual note. Nothing sends on its own.
+
+Where they differ, so it isn't forced into one: a chain keeps a **position** (`settings.json`,
+`"chain_positions"`), has Prev/Next/Start over, and lives under a **Chains** node in the library;
+the single button has none of that. Hotkeys: a macro with a button keeps its hotkey (it's an
+ordinary macro); a macro inside a chain has none, as decided for chains.
+
+**Order of building:** the single button first (the window, the saved list, the tooltip, the
+on/off box, the in-game checks), then chains as buttons plus a position on the same window. The
+single button ships alone if the chain plan needs more settling (its "Still to settle" list is
+still open). Chained macros, with everything decided about them, are the next item, moved here
+from section 4.
+
+**Input safety and ArenaNet's macro policy:** a click sends one macro once, started by the
+player, the same as the quick menu or Send now: nothing sends by itself, on a timer or on a
+condition, and there is no hotkey for a chain. One macro at a time on the sender thread (a click
+while busy is ignored), never while the game's text box is focused (`IsTextboxFocused`), the game
+isn't in front or `!IsGameplay` (the send's own checks, unchanged), and the button never takes
+keyboard input (our window uses no text field; a click must not move the camera or steal a game
+click: the same window rules as the chains item, tested in game). A button that sits near the
+game's own buttons must not hide a game control the player needs: the position is the player's
+and the window can be hidden by a Nexus-style toggle. Mention both with the multi-line sending
+when registering with Raidcore.
+
+**Frame rate:** per button one lookup and one `Button` per frame; the tooltip lines are built only
+while hovered; the macro lookup is cached on `s_TreeGen`. No walk of the library.
+
+**Advanced option?** **No** (consistent with the chains and icon bar decisions, 2026-11-26 and
+2026-12-04): it's a way to send, like the quick menu; it's off until the player turns a button on;
+it isn't rare or surprising, and each click is one macro the player started, so it's no closer to
+ArenaNet's policy than the quick menu. It works with Advanced options off and on; a macro using an
+Advanced feature (linked macros) shows blocked while the box is off, as in the quick menu.
+
+**Points to settle when it's built:** the button's look (macro name, channel colour, optional
+icon from the icon bar's set, size from the text size setting), whether a button can send a
+**random line** macro and how its tooltip shows that (the lines it *could* send), the window's
+name for Nexus' window list, and where the **Show a button** box goes in the editor's folding
+sections. In-game checks and screenshots: a new session for on-screen buttons (move, lock,
+hide while loading, click-through, blocked and dimmed states).
 
 
 ## 3. Quick wins
@@ -506,55 +635,6 @@ Proposed, to confirm when it's built (my calls):
   hotkeys still follow them.
 - In-game checks: a new session for pinning (the menus, the boxes, the order, the 10 limit, with
   Advanced options off and on); screenshots of the pinned rows with their icon.
-
-### Keep the quick menu open after sending a macro (added 2026-12-13, owner)
-
-**The owner's request (2026-12-13, verbatim):**
-
-```text
-feature - checkbox in the settings to keep the quick menu (right click on icon) open after sending a macro (default to yes).  when unchecked, after clicking a quick menu macro, the quick menu closes.  perhaps have a timer box associated to it if unchecked?
-```
-
-**Why section 3:** one new setting and a change in how the menu's entries close it; no new
-window, no change to `Sender` or `SendPlan`. It sits next to the quick menu's other settings
-(`docs/design.md`, "Favourites and recently sent", "Quick menu search"; the Library tab's *Quick
-menu* group).
-
-Proposed:
-- **Setting:** **Keep the quick menu open after sending a macro** in the Library tab's *Quick
-  menu* group, **on by default** (owner). On: a click on a macro sends it and the menu stays
-  open, so several macros can be sent one after another (the usual use: a few callouts in a row).
-  Off: today's behaviour, the menu closes on the click.
-- **The timer box (the owner's "perhaps"), made concrete:** shown only while the box is off, **Close
-  it after [ 0 ] seconds**, **0 to 10 seconds in whole seconds, 0 = at once** (today's
-  behaviour, the default). It times the **delay between a send and the menu closing**: the
-  menu shows the macro as sent (the send log entry is there) and a click on another macro in that
-  time sends it and restarts the delay. This is the part that only matters when the box is off, so
-  it fits the owner's wording. A different use of a timer (not asked, so left out unless the owner
-  prefers it): with the box **on**, close the menu after N idle seconds with the pointer outside
-  it, so a forgotten open menu doesn't stay over the game. Worth deciding with the setting;
-  proposed default for that one is "never".
-- **Both menus:** the hotkey pop-up is ours, so it's easy. The Quick Access right-click menu is
-  Nexus' own pop-up with our entries in it: whether our entries can keep it open (ImGui's
-  `MenuItem` closes the open menus; a `Selectable` with `DontClosePopups` doesn't) has to be
-  tried in the game first. If Nexus' menu can't be held open, the setting works for the pop-up
-  only and the Quick Access menu keeps closing, and the setting's text says so.
-- **Input safety (checks first):** a kept-open menu with its search box focused must not take the
-  sender's typed text or hold the keyboard: the search box loses focus when a send starts, the
-  send's own checks (`IsTextboxFocused`, `IsGameplay`, game in front) are unchanged, and
-  `TextInput` only takes `WM_CHAR` while one of our fields has the keyboard, so none of that
-  changes. One macro at a time, the 1-second guard and the cooldown apply to every click as now;
-  a click while busy is ignored with the usual note, and the menu stays open. The menu closes
-  anyway on Escape, a click outside it, a map change or the game losing focus.
-- **Saved files: additive.** `"quick_menu_keep_open"` (true when missing) and
-  `"quick_menu_close_sec"` (0-10) in `settings.json`; an older build ignores them and closes the
-  menu as before. Default yes **changes how the menu behaves for everyone** on update, so a line
-  in "What's new" says so and where to untick it.
-- **Frame rate:** one boolean and a timestamp checked while the menu is open; nothing otherwise.
-- **Advanced option?** **No.** It's a convenience setting for the everyday way of sending; it
-  isn't a rare need, it isn't surprising once the menu visibly stays open, and every click still
-  sends exactly one macro the player chose, the same as before. It works with Advanced options
-  off and on.
 
 ### Open the quick menu at the mouse pointer (added 2026-12-13, owner)
 
@@ -690,100 +770,6 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### Replace a character the game can't take with the nearest one (added 2026-12-10, owner: step 1 of "Special characters the code page lacks")
-
-When a line has characters the PC's code page lacks (the red line from SEC-045), the editor's red
-line gets a **Use the nearest characters** button: č → c, ★ → *, ♥ → <3, ← → <-, … only where a
-character has no code page form of its own (a Polish PC keeps č). A table of hand-picked stand-ins
-plus "drop the accent" (Windows' `NormalizeString`, NFD, then the base letter), never a guess that
-changes the meaning; a character with no stand-in stays and stays named. It's an edit the player
-sees and can undo by typing, never a silent change at send time. The red line's text also says
-*why* ("This PC can only type ... ; see the wiki's Special characters") instead of only listing
-the characters.
-
-- No Nexus or ImGui dependency for the table and the rule (a small module or `CodePage`), with
-  tests; the button in `Ui.cpp`; new `T("...")` texts translated.
-- **Model:** Sonnet for the table and tests is fine; the button is a small `Ui.cpp` change.
-- **Advanced options:** **no** (2026-12-10): it only edits the macro's text, which the player sees.
-
-### A button on the screen for one macro (added 2026-12-13, owner; planned together with chained macros)
-
-**The owner's request (2026-12-13, verbatim):**
-
-```text
-feature - create an on-screen button associated to a macro (put in section 2 - and let's be sure to code it where it's code can be re-used for the chained macro feature we have in section 3 - if you think doing both of these together would be beneficial, let's plan that and move the chained macro feature to section 2 and link to this one)
-```
-
-A small window on the screen with one button that sends one chosen macro when clicked; the
-player turns it on per macro (a **Show a button on the screen** box in the editor, or the tree's
-right-click menu), moves it where they want, and can have several. It is the single-button
-version of "On-screen icon bar for macros" (section 4, which stays as the many-buttons idea) and
-the base for chained macros (below).
-
-**Doing both together: yes, recommended (2026-12-13).** The two are the same thing at different
-sizes, and building the chain's window on a one-off would mean writing the window twice. What
-they share:
-- **One window kind** (`OnScreenButton`: a small ImGui window with a title or none, a button, its
-  position saved, **Lock** and **Hide while not in gameplay** (loading screens, cutscenes,
-  `IsGameplay`), and a click that never reaches the game). The chain adds two small buttons and a
-  position counter to it; nothing else.
-- **A macro reference by id** (the 16-digit hex id, so a rename, a move or a reorder keeps it),
-  resolved each frame through a cached lookup keyed on `s_TreeGen`, never a walk of the library.
-  A reference to a macro that is gone, in the trash bin or **blocked** (linked macros while
-  Advanced options is off) shows the button greyed with the reason on hover, as the quick menu
-  does; one that isn't **active here** (filters) shows dimmed and doesn't send.
-- **One send path:** a click calls `SendMacro`, like **Send now** and the quick menu, so
-  `Sender`/`SendPlan` don't change, and the send log, "Wait until I've finished typing in chat"
-  and the refusal rules (every line checked first, a line the code page can't type, the
-  blocked-macro rule) apply with no new code.
-- **One saved list of windows** in `settings.json` (`"screen_buttons"`: id of the macro or
-  chain, position, locked, shown), additive: an older build ignores it and shows nothing. The
-  macro's own entry in `macros.json` doesn't change. Exports leave it out (a position is the
-  player's).
-- **The tooltip on hover** (the exact lines with their channels, as **Preview** shows them) is the
-  chain's "review against going off script" too: one function.
-- **Cooldown and the guard:** the hotkey cooldown doesn't apply to a click (as with Send now); the
-  1-second guard after a send does, and a click while the sender is busy is ignored with the
-  usual note. Nothing sends on its own.
-
-Where they differ, so it isn't forced into one: a chain keeps a **position** (`settings.json`,
-`"chain_positions"`), has Prev/Next/Start over, and lives under a **Chains** node in the library;
-the single button has none of that. Hotkeys: a macro with a button keeps its hotkey (it's an
-ordinary macro); a macro inside a chain has none, as decided for chains.
-
-**Order of building:** the single button first (the window, the saved list, the tooltip, the
-on/off box, the in-game checks), then chains as buttons plus a position on the same window. The
-single button ships alone if the chain plan needs more settling (its "Still to settle" list is
-still open). Chained macros, with everything decided about them, are the next item, moved here
-from section 4.
-
-**Input safety and ArenaNet's macro policy:** a click sends one macro once, started by the
-player, the same as the quick menu or Send now: nothing sends by itself, on a timer or on a
-condition, and there is no hotkey for a chain. One macro at a time on the sender thread (a click
-while busy is ignored), never while the game's text box is focused (`IsTextboxFocused`), the game
-isn't in front or `!IsGameplay` (the send's own checks, unchanged), and the button never takes
-keyboard input (our window uses no text field; a click must not move the camera or steal a game
-click: the same window rules as the chains item, tested in game). A button that sits near the
-game's own buttons must not hide a game control the player needs: the position is the player's
-and the window can be hidden by a Nexus-style toggle. Mention both with the multi-line sending
-when registering with Raidcore.
-
-**Frame rate:** per button one lookup and one `Button` per frame; the tooltip lines are built only
-while hovered; the macro lookup is cached on `s_TreeGen`. No walk of the library.
-
-**Advanced option?** **No** (consistent with the chains and icon bar decisions, 2026-11-26 and
-2026-12-04): it's a way to send, like the quick menu; it's off until the player turns a button on;
-it isn't rare or surprising, and each click is one macro the player started, so it's no closer to
-ArenaNet's policy than the quick menu. It works with Advanced options off and on; a macro using an
-Advanced feature (linked macros) shows blocked while the box is off, as in the quick menu.
-
-**Points to settle when it's built:** the button's look (macro name, channel colour, optional
-icon from the icon bar's set, size from the text size setting), whether a button can send a
-**random line** macro and how its tooltip shows that (the lines it *could* send), the window's
-name for Nexus' window list, and where the **Show a button** box goes in the editor's folding
-sections. In-game checks and screenshots: a new session for on-screen buttons (move, lock,
-hide while loading, click-through, blocked and dimmed states).
-
 ### Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
 
 **Moved here from section 3 (owner, 2026-12-13) to be planned and built together with "A button on
@@ -894,8 +880,8 @@ review the above feature request, analyze its feasibility, ask me as many clarif
 - **ArenaNet's macro policy:** each click sends one macro once, started by the player, the same
   as the quick menu or Send now. Nothing sends on its own or moves by itself, and there are no
   hotkeys. Mention chains with the multi-line sending when registering with Raidcore.
-- **Related:** "A button on the screen for one macro" (above) and the on-screen icon bar (section
-  3) are also small windows with a button per macro; build them with the same window rules
+- **Related:** "A button on the screen for one macro" (section 2) and the on-screen icon bar (section
+  4) are also small windows with a button per macro; build them with the same window rules
   (move, lock, hide during loading screens and cutscenes, a click never reaches the game).
 
 **Still to settle when we build it:**
@@ -1065,7 +1051,7 @@ is missing and where. `CONTRIBUTING.md` points to it.
 
 ### On-screen icon bar for macros (added 2026-11-20)
 
-**Related (2026-12-13):** "A button on the screen for one macro" in section 3 is the single-button
+**Related (2026-12-13):** "A button on the screen for one macro" in section 2 is the single-button
 version of this; its window code is the base for the bar (one window per button, or one window
 with many).
 
@@ -1347,6 +1333,8 @@ character or profession were dropped (not needed), and timed lines moved to sect
 2026-12-02 (owner) ten ideas were rated for difficulty and moved: the channel tags, the setup
 check, folder colours and the send log to section 2; the test checklist, sharing as text, the
 chat link picker, starter packs, the tabbed editor and translator mode to section 3.
+On 2026-12-14 (owner) five ideas were removed (see section 7) and five new ones added at the end
+(suggested by Claude from what is built, removed and still open; the owner rates them).
 
 ### Lock the library (added 2026-12-02, brainstorm)
 
@@ -1361,24 +1349,6 @@ fight is now easy.
 
 **Advanced option?** No: a simple, visible safety switch, off by default.
 
-### Ask before sending to a big channel (suggested 2026-11-23)
-
-A per-macro "ask first" box, so a macro for Map,
-Squad broadcast or Guild shows a small Yes/No before it types anything. Guards against a wrong
-click in the quick menu. Points to settle: whether hotkeys skip it, and where the question
-shows (a Nexus alert can't take a click). Advanced option? No (2026-11-26): it's a safety
-feature.
-
-### Character placeholders: `{name}`, `{profession}`, `{spec}`
-
-From MumbleLink's identity (already read for the map), e.g. "LF2M, {spec} here".
-
-- Points to settle: profession and specialization names in the user's language (the GW2 API
-  gives them; ids alone come from MumbleLink), and what to send when the identity isn't there
-  yet (an error, like an unknown map).
-
-**Advanced option?** No (2026-11-26): like `{map}`, it fills in text from MumbleLink.
-
 ### Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
 
 While the library window has focus (never while a text box is open, never reaching the game):
@@ -1388,35 +1358,6 @@ the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send
   the keys are new. ImGui's own focus rules keep them out of the game.
 
 **Advanced option?** No: standard list keys, only in our window.
-
-### Send to another channel once (suggested 2026-11-23)
-
-Right-click a macro in the quick menu > "Send to..." with a
-channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
-recipient. Advanced option? No (2026-11-26).
-
-### Copy to clipboard as a fallback
-
-**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
-checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
-the box is off.
-
-When a send is refused (game not focused, a text box already open...), offer "Copy the text"
-so the user can paste it themselves. The sender itself still never uses the clipboard; this is
-only a user action, and only for one line at a time (or all lines joined).
-
-### A random pick inside the macro: `{pick a|b|c}`
-
-**Advanced options:** not behind them (owner, 2026-12-06, with "Send one line at random", built
-the same day; it was planned behind them on 2026-11-25). A random choice inside one line sends no
-more than the line itself.
-
-Sends one of the choices at random, e.g. `/s {pick hi|hello|o/}`. It brings back the most-used
-part of `{txt}` (a random line) with no file reading: every choice is written in the macro.
-
-- Points to settle: the separator (`|`), how to write a literal `|`, whether empty choices are
-  allowed, and a limit on the number of choices. The chosen text is a value, so the SEC-013
-  mask applies (it can't start a command), and the length check uses the longest choice.
 
 ### Your own text values (suggested 2026-11-23)
 
@@ -1474,3 +1415,155 @@ send. Fast for a few callouts in combat.
 
 **Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
 expecting the normal menu.
+
+### Select several macros at once (added 2026-12-14, suggested)
+
+Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
+delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
+every action is one node at a time, which is slow for a library of hundreds (after an import,
+say).
+- **Player:** tidying a big or freshly imported library. **Developer:** medium; the tree's
+  selection is a single id today, the `Action` queue works on one node, and the move rules
+  (6 levels, unique names) must be checked for the whole set before any of it is applied.
+- Points to settle: what the details pane shows for a selection, and drag and drop of a set.
+
+**Advanced option?** No: standard list selection, and a single click behaves as before.
+
+### Pause all hotkeys with one switch (added 2026-12-14, suggested)
+
+A toggle in the toolbar and the quick menu: while paused, no macro hotkey fires (the library, the
+quick menu and Send now still work). For a raid leader on voice, a screen share, or a
+fight where a stray key must not send. Never blocks or consumes a key (the hook only ignores
+the press, as it does while a text box is open); the state shows clearly so nobody wonders why
+a hotkey is dead.
+- **Player:** one safe off switch instead of clearing hotkeys. **Developer:** small; a flag
+  checked where the render thread matches presses (`Ui.cpp`), plus the toggle and its text.
+- Points to settle: saved across sessions or reset on load (suggest reset, so it can't be
+  forgotten), and whether the in-game check needs a banner while paused.
+
+**Advanced option?** No: a visible safety switch, off by default (like "Lock the library").
+
+### Find and replace across the library (added 2026-12-14, suggested)
+
+A window with "find" and "replace with" for line text (and optionally names and notes), a preview
+list of every change, and a button that applies them. For a guild tag, a boss name or a
+wing number that changes in fifty macros. It is the no-placeholder way to get what "Your own text values" is for: the text is changed once, where it stands.
+- **Player:** one change instead of fifty edits. **Developer:** medium; run through the tree
+  off the frame (a cached walk, a few nodes a frame), build the preview, then apply as one
+  action with the usual line checks (199 units, the code page) and a backup copy first.
+- Points to settle: case and whole-word options, whether it can touch whisper recipients
+  (suggest no), and a warning when a result would fail a line check.
+
+**Advanced option?** Yes (suggested): it can change many macros at once, which surprises
+anyone who didn't expect it; the preview and the safety backup are the guards.
+
+### A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
+
+A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
+shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
+a **Copy as text** button for a cheat sheet to paste into a guild note or print. Today a hotkey
+is only seen on its macro or by searching its key.
+- **Player:** see all keys and their clashes at once. **Developer:** small; the data and the
+  clash rules exist (`Hotkey`, `GameKeys`, the shared-hotkey check), so it's a cached list and a
+  window, like the send log.
+
+**Advanced option?** No: it only reads and shows what is already set.
+
+### Mark newly imported macros until they are seen (added 2026-12-14, suggested)
+
+After an import or "Add the example macros", the new macros show a small dot in the tree until
+the player opens them (or clicks **Clear marks**), and a "New" filter in the search box lists
+only those. A big import (a whole library, Chat Shorts) is otherwise hard to review: the new
+macros sit among the old ones.
+- **Player:** knowing what an import added. **Developer:** small; a set of node ids in
+  `settings.json` (not in `macros.json`, so the library's format is unchanged), dropped when a
+  node is deleted.
+- Points to settle: whether duplicates and restored-from-trash macros count as new (suggest no).
+
+**Advanced option?** No: a marker only, no behaviour change.
+
+
+## 7. Removed
+
+Items the owner took off the list (2026-12-14). The title is struck through; the text stays as the record, so the idea is not suggested again by accident. Removed items are never deleted outright.
+
+### ~~Replace a character the game can't take with the nearest one (added 2026-12-10, owner: step 1 of "Special characters the code page lacks")~~
+
+*Removed 2026-12-14 (owner). The text below is kept as the record.*
+
+
+When a line has characters the PC's code page lacks (the red line from SEC-045), the editor's red
+line gets a **Use the nearest characters** button: č → c, ★ → *, ♥ → <3, ← → <-, … only where a
+character has no code page form of its own (a Polish PC keeps č). A table of hand-picked stand-ins
+plus "drop the accent" (Windows' `NormalizeString`, NFD, then the base letter), never a guess that
+changes the meaning; a character with no stand-in stays and stays named. It's an edit the player
+sees and can undo by typing, never a silent change at send time. The red line's text also says
+*why* ("This PC can only type ... ; see the wiki's Special characters") instead of only listing
+the characters.
+
+- No Nexus or ImGui dependency for the table and the rule (a small module or `CodePage`), with
+  tests; the button in `Ui.cpp`; new `T("...")` texts translated.
+- **Model:** Sonnet for the table and tests is fine; the button is a small `Ui.cpp` change.
+- **Advanced options:** **no** (2026-12-10): it only edits the macro's text, which the player sees.
+
+### ~~Ask before sending to a big channel (suggested 2026-11-23)~~
+
+*Removed 2026-12-14 (owner). The text below is kept as the record.*
+
+
+A per-macro "ask first" box, so a macro for Map,
+Squad broadcast or Guild shows a small Yes/No before it types anything. Guards against a wrong
+click in the quick menu. Points to settle: whether hotkeys skip it, and where the question
+shows (a Nexus alert can't take a click). Advanced option? No (2026-11-26): it's a safety
+feature.
+
+### ~~Character placeholders: `{name}`, `{profession}`, `{spec}`~~
+
+*Removed 2026-12-14 (owner). The text below is kept as the record.*
+
+
+From MumbleLink's identity (already read for the map), e.g. "LF2M, {spec} here".
+
+- Points to settle: profession and specialization names in the user's language (the GW2 API
+  gives them; ids alone come from MumbleLink), and what to send when the identity isn't there
+  yet (an error, like an unknown map).
+
+**Advanced option?** No (2026-11-26): like `{map}`, it fills in text from MumbleLink.
+
+### ~~Send to another channel once (suggested 2026-11-23)~~
+
+*Removed 2026-12-14 (owner). The text below is kept as the record.*
+
+
+Right-click a macro in the quick menu > "Send to..." with a
+channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
+recipient. Advanced option? No (2026-11-26).
+
+### ~~Copy to clipboard as a fallback~~
+
+*Removed 2026-12-14 (owner). The text below is kept as the record.*
+
+
+**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
+checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
+the box is off.
+
+When a send is refused (game not focused, a text box already open...), offer "Copy the text"
+so the user can paste it themselves. The sender itself still never uses the clipboard; this is
+only a user action, and only for one line at a time (or all lines joined).
+
+### ~~A random pick inside the macro: `{pick a|b|c}`~~
+
+*Removed 2026-12-14 (owner). The text below is kept as the record.*
+
+
+**Advanced options:** not behind them (owner, 2026-12-06, with "Send one line at random", built
+the same day; it was planned behind them on 2026-11-25). A random choice inside one line sends no
+more than the line itself.
+
+Sends one of the choices at random, e.g. `/s {pick hi|hello|o/}`. It brings back the most-used
+part of `{txt}` (a random line) with no file reading: every choice is written in the macro.
+
+- Points to settle: the separator (`|`), how to write a literal `|`, whether empty choices are
+  allowed, and a limit on the number of choices. The chosen text is a value, so the SEC-013
+  mask applies (it can't start a command), and the length check uses the longest choice.

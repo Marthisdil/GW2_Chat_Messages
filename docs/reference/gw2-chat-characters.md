@@ -130,7 +130,7 @@ can send them.
   ┳ shows and ┻ doesn't. It looks as if the game drops glyphs taller than a chat line (a guess
   from the pattern). Lines drawn with box characters therefore can't be joined.
 - **A look-alike can stand in:** the ohm sign Ω (U+2126) shows, Greek Ω (U+03A9) doesn't; the
-  Kelvin sign K (U+212A) shows. The "nearest character" idea (`docs/todo.md`) could use this.
+  Kelvin sign K (U+212A) shows. The "nearest character" idea (`docs/todo.md`, removed 2026-12-14) could have used this.
 - **Thin pieces:** the bracket pieces in U+239B to U+23B3 (⎛ ⎜ ⎝ ...) are thin or blank; only
   the ones listed below as showing were clearly seen.
 
