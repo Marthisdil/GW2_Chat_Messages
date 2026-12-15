@@ -78,7 +78,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Open | - |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
-| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Open | - |
+| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Fixing | - |
 | [SEC-063](#sec-063) | 2026-12-15 23:08 | - | `src/Storage.cpp`, `src/KeyFiles.cpp` | Symlinks followed; size checked before the read (TOCTOU) | Not a bug | - |
 | [SEC-064](#sec-064) | 2026-12-15 23:08 | - | `src/MapNames.cpp:69` (`LoadFile`), `src/GameBinds.cpp:299` | Stream state unchecked; long XML attributes dropped silently | Not a bug | - |
 | [SEC-065](#sec-065) | 2026-12-15 23:08 | - | `tools/build_stamp.ps1:39`, `tools/run_tests.ps1:26` | Relative `-OutFile` and the `cmd /c` line | Not a bug | - |
@@ -1230,7 +1230,12 @@ triage stands as first written.
   or Help link does nothing, with no message.
 - **Proposed fix:** return whether it worked (`> 32`) and show the failure through `ShowError`.
   This goes in SEC-048's PR, which changes **Open file**.
-- **Status:** Open (Info).
+- **Decision (2026-12-15, owner):** fix as proposed. Done on `feature/security-link-files`:
+  `Storage::OpenFolder` and `OpenWebPage` return `bool` (`ShellExecuteW`'s result `> 32`; an
+  empty path or a refused address is false), and every caller in `Ui.cpp` goes through
+  `OpenFolderOrError` / `OpenWebPageOrError` (or `OpenLinkFile`), which show a failure in the
+  error window with the clicked label and the path, or the address to copy.
+- **Status:** Fixing.
 
 ### SEC-063
 

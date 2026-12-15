@@ -50,12 +50,13 @@ namespace Storage
     // Adds aText to the end of aFile (made if it's missing). aStart: the file is emptied first.
     // For the frame recorder's file, from a writer job. False if it couldn't be written.
     bool AppendText(const std::filesystem::path& aFile, const std::string& aText, bool aStart);
-    // Opens a folder in Windows Explorer (only ever on a click).
-    void OpenFolder(const std::filesystem::path& aDir);
+    // Opens a folder in Windows Explorer, or a link file in its editor (only ever on a click).
+    // False if Windows couldn't open it (SEC-062): the caller shows the error.
+    bool OpenFolder(const std::filesystem::path& aDir);
     // Opens one of the addon's built-in web addresses (Globals.h) in the browser, only ever on a
     // click. Anything that isn't an https:// address is refused. Never pass an address from a
-    // macro, a file or the network.
-    void OpenWebPage(const char* aUrl);
+    // macro, a file or the network. False if it was refused or Windows couldn't open it.
+    bool OpenWebPage(const char* aUrl);
 
     // Writes via a temporary file and rename so a crash can't leave a half-written file.
     // With aKeepBackup, the previous file is first copied to "<file>.bak".

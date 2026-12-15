@@ -261,17 +261,23 @@ bool Storage::WriteText(const fs::path& aFile, const std::string& aText)
     return true;
 }
 
-void Storage::OpenFolder(const fs::path& aDir)
+namespace
 {
-    if (aDir.empty()) return;
-    ShellExecuteW(nullptr, L"open", aDir.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    // ShellExecuteW's result is an error code of 32 or less when it failed (its documentation).
+    bool ShellOpened(HINSTANCE aResult) { return reinterpret_cast<INT_PTR>(aResult) > 32; }
 }
 
-void Storage::OpenWebPage(const char* aUrl)
+bool Storage::OpenFolder(const fs::path& aDir)
 {
-    if (!aUrl || std::strncmp(aUrl, "https://", 8) != 0) return;
+    if (aDir.empty()) return false;
+    return ShellOpened(ShellExecuteW(nullptr, L"open", aDir.wstring().c_str(), nullptr, nullptr, SW_SHOWNORMAL));
+}
+
+bool Storage::OpenWebPage(const char* aUrl)
+{
+    if (!aUrl || std::strncmp(aUrl, "https://", 8) != 0) return false;
     const std::wstring url = PathText::FromUtf8(aUrl).wstring();
-    ShellExecuteW(nullptr, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+    return ShellOpened(ShellExecuteW(nullptr, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL));
 }
 
 bool Storage::WriteJson(const fs::path& aFile, const nlohmann::json& aJson, bool aKeepBackup)

@@ -13,6 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **Unlink** removes it. **Open file** now only opens a `.txt` file.
 
 ### Fixed
+- **A folder, file or web page that Windows can't open now says so.** The "Open ... folder"
+  buttons, **Open file**, the Help (?) menu and the other links used to do nothing when Windows
+  couldn't open what they point at. Now the error window shows what you clicked and why; for a
+  web page, it gives the address to copy into your browser.
 - **Names with `##` show in full.** A macro, folder or import file named like `Hello##x` was
   shown as just "Hello" in the quick menu, the import file list and the import target. They now
   show as `Hello# #x` (a space between the two `#`); the saved names don't change.

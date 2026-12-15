@@ -720,6 +720,23 @@ namespace
         if (aFocus) s_ErrorFocus = true;
     }
 
+    // A folder or file opened on a click, or a built-in web page: a failure shows in the error
+    // window (SEC-062). aClicked is the button or menu item's label, as drawn.
+    void OpenFolderOrError(const std::filesystem::path& aPath, const char* aClicked)
+    {
+        if (Storage::OpenFolder(aPath)) return;
+        ShowError(Fmt(T("Clicked %s"), aClicked),
+                  Fmt(T("Windows couldn't open \"%s\". It may have been moved or deleted, or no program is set to open it."),
+                      PathText::Utf8(aPath).c_str()));
+    }
+
+    void OpenWebPageOrError(const char* aUrl, const char* aClicked)
+    {
+        if (Storage::OpenWebPage(aUrl)) return;
+        ShowError(Fmt(T("Clicked %s"), aClicked),
+                  Fmt(T("Windows couldn't open the web page. Copy this address into your browser: %s"), aUrl ? aUrl : ""));
+    }
+
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
     // clicked. Its own small window, drawn after the error window and kept in front of it; while the
     // error is a pop-up inside the Name pop-up (a modal, which blocks other windows) it waits until
@@ -876,7 +893,7 @@ namespace
             UiFont::Row row;
             if (ImGui::Button(T("Open the bug report form")))
             {
-                Storage::OpenWebPage(kReportIssueUrl);
+                OpenWebPageOrError(kReportIssueUrl, T("Open the bug report form"));
                 open = false;
             }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", kReportIssueUrl);
@@ -4224,7 +4241,9 @@ namespace
         for (wchar_t& c : ext)
             if (c >= L'A' && c <= L'Z') c = static_cast<wchar_t>(c - L'A' + L'a');
         if (ext != L".txt") { ShowError(action, T("The file name must end in \".txt\".")); return; }
-        Storage::OpenFolder(file);
+        if (!Storage::OpenFolder(file))
+            ShowError(action, Fmt(T("Windows couldn't open \"%s\". It may have been moved or deleted, or no program is set to open it."),
+                                  PathText::Utf8(file).c_str()));
     }
 
     void DrawLinkFile(Node& aMacro)
@@ -4281,7 +4300,7 @@ namespace
                 if (ImGui::SmallButton(T("Open file"))) OpenLinkFile(aMacro);
                 if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens it in your text editor (Notepad, unless you chose another)."));
                 row.Next(UiFont::ButtonWidth(T("Open folder")));
-                if (ImGui::SmallButton(T("Open folder"))) Storage::OpenFolder(file.parent_path());
+                if (ImGui::SmallButton(T("Open folder"))) OpenFolderOrError(file.parent_path(), T("Open folder"));
             }
             if (missing)
             {
@@ -5459,7 +5478,7 @@ namespace
         ImGui::PopTextWrapPos();
         ImGui::EndChild();
         UiFont::Row row;
-        if (ImGui::SmallButton(T("Open imports folder"))) Storage::OpenFolder(Storage::ImportsDir());
+        if (ImGui::SmallButton(T("Open imports folder"))) OpenFolderOrError(Storage::ImportsDir(), T("Open imports folder"));
         row.Next(UiFont::ButtonWidth(T("Refresh")));
         if (ImGui::SmallButton(T("Refresh"))) s_ImportListStale = true;
         // A database isn't text: nothing to paste in Blish HUD mode.
@@ -5636,7 +5655,7 @@ namespace
         if (ImGui::Button(T("Copy to the clipboard")) && any) ExportPicked(true);
         if (!any) ImGui::PopStyleVar();
         row.Next(UiFont::ButtonWidth(T("Exports folder")));
-        if (ImGui::Button(T("Exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+        if (ImGui::Button(T("Exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Exports folder"));
         row.Next(UiFont::ButtonWidth(T("Close")));
         if (ImGui::Button(T("Close"))) s_ShowExport = false;
         if (!s_ExportDone.empty()) ImGui::TextWrapped("%s", s_ExportDone.c_str());
@@ -5977,7 +5996,7 @@ namespace
                 OpenExport(s_SelectedId ? s_Tree.Find(s_SelectedId) : nullptr); // the selected item starts ticked
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Tick the folders and macros you want, and save them in one file."));
-            if (ImGui::MenuItem(T("Exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+            if (ImGui::MenuItem(T("Exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Exports folder"));
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Opens <GW2>\\addons\\GW2_Chat_Messages\\exports\\, where exports are saved."));
             ImGui::EndPopup();
@@ -5993,7 +6012,7 @@ namespace
         {
             const auto link = [](const char* aLabel, const char* aUrl, const char* aWhat)
             {
-                if (ImGui::MenuItem(aLabel)) Storage::OpenWebPage(aUrl);
+                if (ImGui::MenuItem(aLabel)) OpenWebPageOrError(aUrl, aLabel);
                 if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", aWhat, aUrl);
             };
             link(T("Report a problem"), kReportIssueUrl, T("Opens the bug report form on GitHub in your browser:"));
@@ -6018,7 +6037,7 @@ namespace
         if (!s_Status.empty() && ImGui::GetTime() < s_StatusUntil)
         {
             ImGui::TextWrapped("%s", s_Status.c_str());
-            if (s_StatusExport && ImGui::SmallButton(T("Open exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+            if (s_StatusExport && ImGui::SmallButton(T("Open exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Open exports folder"));
         }
         DrawUndoImport();
     }
@@ -6641,7 +6660,7 @@ namespace
             ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
             ImGui::SetTooltip("%s", aUrl);
         }
-        if (ImGui::IsItemClicked()) Storage::OpenWebPage(aUrl);
+        if (ImGui::IsItemClicked()) OpenWebPageOrError(aUrl, aLabel);
     }
 
     // The frame recorder (PerfRecorder.h): only in builds made on the owner's PC, and only with
@@ -6822,7 +6841,7 @@ namespace
         }
         if (!live.Recording && !live.File.empty())
             ImGui::TextDisabled(T("Last recording: %s (%s)."), live.File.c_str(), PerfStopText(live.LastStop));
-        if (ImGui::Button(T("Open the perf folder"))) Storage::OpenFolder(Storage::PerfDir());
+        if (ImGui::Button(T("Open the perf folder"))) OpenFolderOrError(Storage::PerfDir(), T("Open the perf folder"));
     }
 
     // Once a frame, while recording: what the player is doing, for the file. Advanced options
@@ -7555,7 +7574,7 @@ namespace
             if (s_AdvancedOn) SyncLinks(true);  // catch up with files changed while it was off
         }
         ImGui::SameLine();
-        if (ImGui::SmallButton("[?]##advanced_help")) Storage::OpenWebPage(kAdvancedHelpUrl);
+        if (ImGui::SmallButton("[?]##advanced_help")) OpenWebPageOrError(kAdvancedHelpUrl, T("[?] next to Advanced options"));
         if (ImGui::IsItemHovered())
         {
             ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
@@ -7657,7 +7676,7 @@ namespace
                 ImGui::TextColored(kWarnColor, T("%s was made for a newer version of this addon. Everything this version understands is "
                                                  "used; the rest is shown in English."), e.File.c_str());
         UiFont::Row row;
-        if (ImGui::SmallButton(T("Open localization folder"))) Storage::OpenFolder(Languages::Folder());
+        if (ImGui::SmallButton(T("Open localization folder"))) OpenFolderOrError(Languages::Folder(), T("Open localization folder"));
         row.Next(UiFont::ButtonWidth(T("Reload language files")));
         if (ImGui::SmallButton(T("Reload language files")))
         {
@@ -8011,7 +8030,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Makes a backup now, even if nothing changed. It counts as one of the copies you keep."));
         row.Next(UiFont::ButtonWidth(T("Open the backups folder")));
-        if (ImGui::Button(T("Open the backups folder"))) Storage::OpenFolder(Storage::BackupsDir());
+        if (ImGui::Button(T("Open the backups folder"))) OpenFolderOrError(Storage::BackupsDir(), T("Open the backups folder"));
         if (!s_BackupInfo.empty()) ImGui::TextWrapped("%s", s_BackupInfo.c_str());
     }
 
@@ -8090,7 +8109,7 @@ namespace
             RefreshBackupNames();
         }
         row.Next(UiFont::ButtonWidth(T("Open the backups folder")));
-        if (ImGui::Button(T("Open the backups folder"))) Storage::OpenFolder(Storage::BackupsDir());
+        if (ImGui::Button(T("Open the backups folder"))) OpenFolderOrError(Storage::BackupsDir(), T("Open the backups folder"));
 
         struct Row { std::string Name; Backups::EKind Kind; std::time_t When; };
         std::vector<Row> rows;
@@ -8260,7 +8279,7 @@ namespace
         // The saved bindings' folder once there's a file in it, else the game's Documents folder
         // (the InputBinds folder only exists after a first Save Bindings).
         const std::filesystem::path folder = t->SavedDirFound ? KeyFiles::SavedFolder() : KeyFiles::SavedFolder().parent_path();
-        if (ImGui::Button(T("Open the folder"))) Storage::OpenFolder(folder);
+        if (ImGui::Button(T("Open the folder"))) OpenFolderOrError(folder, T("Open the folder"));
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", PathText::Utf8(folder).c_str());
         if (KeyFiles::Reading())
         {
