@@ -63,6 +63,28 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c`; released in 2026.12.09.0548 |
 | [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
 | [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix); released in 2026.12.13.2018 |
+| [SEC-047](#sec-047) | 2026-12-15 23:08 | Low | `src/PieTheme.cpp:19` (`Copy`) | Pie UI's theme payload is copied whole (396 bytes) before its count is checked: a sender with a shorter buffer is over-read | Open | - |
+| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Open | - |
+| [SEC-049](#sec-049) | 2026-12-15 23:08 | - | `src/KeyFiles.cpp` | Key file caches not reset on unload | Not a bug | - |
+| [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Open | - |
+| [SEC-051](#sec-051) | 2026-12-15 23:08 | - | `src/entry.cpp`, `src/Localization.cpp` and others | Unchecked null API pointers, keybind identifiers and format strings | Not a bug | - |
+| [SEC-052](#sec-052) | 2026-12-15 23:08 | Low | `src/Ui.cpp` (quick menu, map list, import list) | A `##` in a macro, folder or file name hides the rest of it where the name is an ImGui label | Open | - |
+| [SEC-053](#sec-053) | 2026-12-15 23:08 | - | `src/Ui.cpp:2161` (`MakeExportText`) | `aNodes.front()` on an empty list | Not a bug | - |
+| [SEC-054](#sec-054) | 2026-12-15 23:08 | - | `src/Checklist.cpp` (`FillCommand`) | `<addon>` inside double quotes; locale-dependent `<cctype>` | Not a bug | - |
+| [SEC-055](#sec-055) | 2026-12-15 23:08 | - | `src/Storage.cpp:682` (`SaveSetting`) | Null key or a non-object `settings.json` | Not a bug | - |
+| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Open | - |
+| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Open | - |
+| [SEC-058](#sec-058) | 2026-12-15 23:08 | - | `tools/localization.ps1`, `virustotal_scan.ps1`, `perf_report.ps1`, `update_screenshots.ps1`, `set_version.ps1` | Parser and error-handling edge cases in the automation scripts | Not a bug | - |
+| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Open | - |
+| [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
+| [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
+| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Open | - |
+| [SEC-063](#sec-063) | 2026-12-15 23:08 | - | `src/Storage.cpp`, `src/KeyFiles.cpp` | Symlinks followed; size checked before the read (TOCTOU) | Not a bug | - |
+| [SEC-064](#sec-064) | 2026-12-15 23:08 | - | `src/MapNames.cpp:69` (`LoadFile`), `src/GameBinds.cpp:299` | Stream state unchecked; long XML attributes dropped silently | Not a bug | - |
+| [SEC-065](#sec-065) | 2026-12-15 23:08 | - | `tools/build_stamp.ps1:39`, `tools/run_tests.ps1:26` | Relative `-OutFile` and the `cmd /c` line | Not a bug | - |
+| [SEC-066](#sec-066) | 2026-12-15 23:08 | - | `tools/draw_chat_icon.ps1`, `tools/draw_gear_icon.ps1` | GDI+ objects not disposed; `-OutDir` not mandatory | Not a bug | - |
+| [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
+| [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -957,6 +979,286 @@ is made (2026.12.09.0548 was the first release, 2026.12.09.1951 the second).
   then start with "/", a chat command..."). A "/" the message already started with, or one
   further in, is fine. Tested in `tests/PasteRulesTests.cpp`. **PR #214**, commit `c03671b`.
 
+### The 2026-12-15 outside remediation report (SEC-047 to SEC-068)
+
+An outside system's "Consolidated Remediation Plan" (Markdown, no tool name or commit given;
+22 findings: 0 critical, 2 high, 11 medium, 9 low) over `src/`, `tools/`, `.github/`, `.claude/`
+and `tests/`. It was triaged by hand on 2026-12-15 against `main` at `3ffea07` (no code change
+since release 2026.12.13.2018): the Claude Security plugin's triage only takes SARIF or its own
+reports. Every claim was checked in the code, and the report's line numbers still match. Each of
+its findings is one entry, in the report's order. "Report:" is the report's own severity. The
+report itself is kept outside the repository.
+
+The owner then gave the same report as SARIF (`REMEDIATION_PLAN.sarif`: SARIF 2.1.0 inside a
+Markdown wrapper; tool "GW2_Chat_Messages Security & Quality Audit" 1.0.0, rules `GCM001` to
+`GCM022`). Its 22 results are the Markdown's 22 findings in the same order (SEC-047 =
+`GCM001` ... SEC-068 = `GCM022`), with the same severities and locations. Every sentence of its
+rule texts is also in the Markdown, so it brings no new claim. Its sharper wording of `GCM013`
+led to the `git.exe`/`Git` bypass added to SEC-059, tried against the hook. The rest of the
+triage stands as first written.
+
+### SEC-047
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (its first High). Area A
+  (`PieTheme`); not the input path.
+- **Severity:** Low (report: High). **Where:** `src/PieTheme.cpp:19` (`PieTheme::Copy`).
+- **Finding:** after the version check, `Copy` copies the whole `Payload` (396 bytes: 12 bytes
+  of header and 96 colours) before it looks at `Count`. A sender whose buffer only holds its
+  `Count` colours (for example 53, 224 bytes) is read past its end, which could crash the game
+  if that runs into unmapped memory.
+- **Why Low:** Pie UI's published contract is the fixed-size struct, so Pie UI itself always
+  sends 396 bytes. Only another addon raising `EV_PIEUI_THEME` with a short buffer reaches it,
+  and an addon already runs inside the game process. Still, reading less is free.
+- **Proposed fix:** copy the 12-byte header first, check `Count` (1 to `kMaxColors`), then copy
+  only `min(Count, aOurCount)` colours from offset 12. Test in `tests/PieThemeTests.cpp` with a
+  buffer of exactly `12 + Count * 4` bytes.
+- **Status:** Open (the owner decides).
+
+### SEC-048
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (its second High). Area A
+  (`MacroTree`, `LinkSync`) and D (`Ui`, `Storage::OpenFolder`); not the input path.
+- **Severity:** Medium (report: High). **Where:** `src/MacroTree.cpp:419` (`ParseMacro`:
+  `n.LinkFile = StringField(j, "link_file")`), `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`'s
+  **Open file**), `src/Storage.cpp:264` (`OpenFolder`).
+- **Finding:** a typed link path goes through `LinkSync::CheckPath` (must end in `.txt`, no
+  wildcard or quote characters), but a `link_file` loaded from `macros.json` or a restored
+  backup is only cleaned of control characters. Every second while Advanced options are on,
+  `SyncOne` reads and stats that path, loads its text into the macro, and writes it after an
+  edit. **Open file** passes it to `ShellExecuteW(L"open")`, which runs a program if the path is
+  one. A UNC path (`\\host\share\x.txt`) makes Windows contact that host every second, which
+  can send the player's Windows credentials (NTLM) to it.
+- **Reach:** imports never carry a link file (`Exchange::ClearLinkFiles`, and "A whole
+  library" erases `link_file`), so only a `macros.json` or backup that someone else wrote and
+  the player put in place by hand reaches it. That is "read/write outside the addon folder with
+  someone else's file", but only through a manual file swap and with Advanced options on, so
+  Medium rather than High.
+- **Proposed fix:** check a loaded `link_file` with `LinkSync::CheckPath`, plus a new rule that
+  refuses UNC and device paths (`\\`, `\\?\`, `\\.\`) for typed paths too. Keep a refused value in
+  `macros.json` (no data lost), but never sync or open it, and show it as "needs attention" with
+  the reason. **Open file** checks the path again and only opens a `.txt`. Tests in
+  `tests/LinkSyncTests.cpp` and `tests/MacroTreeTests.cpp`. The saved format doesn't change.
+- **Status:** Open (the owner decides).
+
+### SEC-049
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium).
+- **Finding (claimed):** `KeyFiles`' file-scope caches (`s_FirstRead`, the tables, the mtimes)
+  aren't cleared in `Shutdown`, so a reload "in the same process" keeps stale tables.
+- **Decision: Not a bug.** Nexus unloads an addon with `FreeLibrary` (hot reload is on for us:
+  `AF_None`, not `AF_DisableHotloading`), so a reload maps a fresh copy of the DLL whose
+  file-scope variables start from their initial values. `KeyFiles::Shutdown` stops its work.
+  The same holds for every module's statics.
+
+### SEC-050
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium). Area D (`Ui`).
+- **Severity:** Info. **Where:** `src/Ui.cpp:8684` (`Ui::Shutdown` -> `SyncLinks(true)` ->
+  `ImGui::GetTime()` at `Ui.cpp:4080`).
+- **Finding:** (1) `Languages`, `PieUi`, `Hotkeys`, `GameCursor`, `MapNames` and `Ui` statics
+  aren't reset on unload. **Not a bug**, for the reason in SEC-049. (2) `Ui::Shutdown` reaches
+  `ImGui::GetTime()` outside a frame. That only reads `GImGui->Time`, and Nexus calls
+  `AddonUnload` with its ImGui context alive. Released builds have done this with no report,
+  but the time isn't needed on that call.
+- **Proposed fix:** with `aNow`, `SyncLinks` skips the clock (it only sets the next round's
+  time). This goes in SEC-048's PR, which changes `SyncLinks`' callers anyway.
+- **Status:** Open (Info).
+
+### SEC-051
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium).
+- **Finding (claimed):** `aApi`, `g_Api`, keybind identifiers and format strings are used
+  without null checks.
+- **Decision: Not a bug.** Nexus always passes its API to `AddonLoad`, and `g_Api` is set
+  before anything is registered (callbacks are deregistered before unload ends).
+  `OnToggleKeybind`'s identifier is one Nexus got from our own registration. Every format
+  string comes from `T()`/`TR()` (`Localization::Lookup` returns `""` for null, never null) or
+  a literal.
+
+### SEC-052
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium). Area D (`Ui`).
+- **Severity:** Low (report: Medium). **Where:** `src/Ui.cpp` (lines 4621, 4649, the quick
+  menu's `BeginMenu`/`MenuItem` with `n.Name`; 1956, the map chips; 5395, the import file list;
+  5634/5642, `FolderPath` in the import target).
+- **Finding:** macro and folder names (from imports too) aren't cleaned of `##`, so a name
+  like `Hello##anything` shows as "Hello" where it's an ImGui label. That can hide what an
+  imported macro is called.
+- **Not the claimed ID collision:** every entry is inside `PushID(n.Id ...)`, so a `###` in a
+  name can't reach another widget's ID. Map names already refuse `##` (`MapCatalog`,
+  `SafeText`).
+- **Proposed fix:** a display helper that breaks `##` (for example `#` + U+2060 or `# #`)
+  for every label built from a name, so the saved names don't change. Or refuse `##` in
+  `Tree::CleanName` like `SafeText` does, which changes names on load: the owner chooses.
+- **Status:** Open (the owner decides).
+
+### SEC-053
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium).
+- **Decision: Not a bug.** `MakeExportText` reads `aNodes.front()`, but both callers
+  (`ExportToFile`, `ExportToClipboard`) return first when `aNodes` is empty or its first entry is
+  null.
+
+### SEC-054
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium).
+- **Decision: Not a bug.** `FillCommand` (local builds only) single-quotes a word holding
+  `<addon>` (SEC-039's fix). No command in `docs/in-game-tests.md` or `docs/screenshots.md`
+  puts `<addon>` inside double quotes. The `<cctype>` calls cast to `unsigned char`, and the
+  addon's static CRT (`/MT`) keeps the "C" locale (nothing calls `setlocale`).
+
+### SEC-055
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium).
+- **Decision: Not a bug.** Every `SaveSetting` key is a literal. `s_Settings` is only ever an
+  object: it starts as one, and `SettingsFile::Choose` refuses a file that isn't
+  (`!j.is_object()`). `SaveSettings` refuses a non-object too.
+
+### SEC-056
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium). Area D
+  (`tools/`).
+- **Severity:** Low (report: Medium). **Where:** `tools/compile_commands.ps1` (`Values`).
+- **Finding:** `Values` skips every `ItemDefinitionGroup` whose condition doesn't mention
+  "Release". The group that defines `CHATMSG_PERF_RECORDER;CHATMSG_CHAR_LAB` is conditioned on
+  `GITHUB_ACTIONS`, so `compile_commands.json` never has them, locally or in CI. clang-tidy and
+  clangd then audit `PerfRecorder`, `CharLab`, `CharLabRun` (with its guarded `SendInput`) and
+  `CharLabUi` with their code compiled out. The tests' entries define `CHATMSG_UNIT_TESTS`, so
+  the parts the tests build are audited there.
+- **Why Low:** no published release has that code. It's a hole in the audit's coverage, not a
+  bug in the addon.
+- **Proposed fix:** always add the two defines to the analysis commands (they only change what
+  clang reads, never the DLL), and say so in the script. Then run `run_audit.ps1 -Tests` and
+  fix or accept what it finds.
+- **Status:** Open (the owner decides).
+
+### SEC-057
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium). Area D
+  (`tools/`).
+- **Severity:** Low (report: Medium). **Where:** `tools/run_audit.ps1:33-35`.
+- **Finding:** in `-Changed` mode the three `git` calls aren't checked. With a mistyped or
+  unfetched `-Base`, `git diff` fails, the list is empty, and the script prints "No C++ files to
+  audit." and exits 0, which reads as a clean quick audit.
+- **The rest of the report's item is not a bug:** a `Set-Content` failure is printed in red;
+  `run_tests.ps1` and `hold_hotkey.ps1` fail with a visible error; the workflows' `dumpbin`
+  lookup throws under `pwsh` (the step fails, never passes); and `gh release view 2>$null`
+  falling through to `gh release create` fails closed (`create` refuses an existing tag, and
+  `$LASTEXITCODE` is checked).
+- **Proposed fix:** check `$LASTEXITCODE` after each `git` call in `-Changed` mode and `exit 2`
+  ("the audit couldn't run") on a failure.
+- **Status:** Open (the owner decides).
+
+### SEC-058
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium).
+- **Decision: Not a bug.** These are developer scripts that read our own repository and
+  recordings, and each edge case either fails visibly or can't happen with our files.
+  `localization.ps1`'s parser misses block comments and rare escapes, but our sources don't use
+  them in `T()` texts, and `run_tests.ps1` fails on stale language files. `virustotal_scan.ps1`
+  throwing on an odd answer holds the release, which is fail-closed. `perf_report.ps1`'s `/ 0`
+  is a double division in PowerShell (Infinity, no crash). For `update_screenshots.ps1` and
+  `set_version.ps1`, their output is reviewed in the PR diff.
+
+### SEC-059
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Medium). Area D
+  (`.claude/hooks/`).
+- **Severity:** Low (report: Medium). **Where:** `.claude/hooks/guard_testing_results.py`
+  (`BROAD`, the commit check).
+- **Finding:** the hook's checks miss three forms. Each was tried by feeding the command to the
+  hook (2026-12-15).
+  - **`git.exe` or `Git`:** `ADD_RE` and `COMMIT_RE` need `git` then a space, and the first
+    check is case-sensitive (`'git' not in cmd`). So `git.exe add -A` and `Git add -A` pass, and
+    so does a later `git.exe commit`: its staged-files check never runs.
+  - **Quoted targets:** `BROAD` doesn't match `git add "."` or `git add "docs/"`. A plain
+    `git commit` afterwards is still blocked, because it reads what's staged.
+  - **An add and a commit in one command:** the hook runs before the command, so
+    `git add "." && git commit -m x` in one call stages and commits the file before there's
+    anything staged for it to see.
+
+  `git add -A` and `git -c a=b add -A` are blocked. A hook error passing (exit 0) is on purpose
+  (its docstring), so that part is not a bug.
+- **Proposed fix:** add `docs/testing results.txt` to `.git/info/exclude` (local, never
+  committed), so no `git add` short of `-f` stages it, whatever the spelling. In the hook: match
+  `git` case-insensitively with an optional `.exe` (and a path in front), strip quotes before
+  `BROAD`, and block an add and a commit chained in one command.
+- **Status:** Open (the owner decides).
+
+### SEC-060
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Decision: Not a bug.** Every `<cctype>` call in `src/` casts to `unsigned char` (the
+  `towlower` in `LinkSync.cpp` only for `c < 0x80`), and the addon's static CRT keeps the "C"
+  locale (no `setlocale` anywhere).
+
+### SEC-061
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Decision: Not a bug.** `Http::Widen` only converts addresses and the user agent built into
+  the addon. The second call writes at most `len` units into a buffer of `len`, and a failed
+  first call gives `len == 0`, an empty string.
+
+### SEC-062
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low). Area D
+  (`Storage`).
+- **Severity:** Info. **Where:** `src/Storage.cpp:264-275` (`OpenFolder`, `OpenWebPage`).
+- **Finding:** `ShellExecuteW`'s result is ignored, so a failed **Open file**, **Open folder**
+  or Help link does nothing, with no message.
+- **Proposed fix:** return whether it worked (`> 32`) and show the failure through `ShowError`.
+  This goes in SEC-048's PR, which changes **Open file**.
+- **Status:** Open (Info).
+
+### SEC-063
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Decision: Not a bug.** The reads named (`Storage.cpp` backups and addon files,
+  `KeyFiles.cpp`) read into a buffer of the checked size with `in.read`, so a file that grows
+  after the check is still capped. A link or reparse point in the player's own folders needs
+  local access that already owns those files.
+
+### SEC-064
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Decision: Not a bug.** If `maps.json` can't be opened, the text is empty, the parse fails
+  (`is_discarded`), and the cache is fetched again from the API, as designed. A key-file
+  attribute over 1024 bytes is dropped on purpose (the caps in `GameBinds.h`): no real binding
+  is that long, and the file is never written.
+
+### SEC-065
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Decision: Not a bug.** The `.vcxproj` calls `build_stamp.ps1` with `-OutFile
+  "$(IntDir)gen\..."` from the project folder, where PowerShell's location and the process's
+  folder are the same. `run_tests.ps1`'s `cmd /c` line quotes its paths and runs under the
+  repository path with `~` and a space, as every run shows.
+
+### SEC-066
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Decision: Not a bug.** `draw_chat_icon.ps1` and `draw_gear_icon.ps1` are run by hand to
+  redraw the icons. Their GDI+ objects are freed when the short-lived PowerShell process ends,
+  and a missing `-OutDir` makes the save fail visibly.
+
+### SEC-067
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Severity:** Info. **Where:** `tests/TestCheck.h`.
+- **Decision: Accepted.** The report itself notes every `CHECK` runs on the main thread (the
+  threaded tests hand their results back first). Making the counters atomic would only matter
+  for a future test that checks from a worker thread, and its review would catch that.
+
+### SEC-068
+
+- **Found:** 2026-12-15 23:08 UTC, by the outside remediation report (Low).
+- **Severity:** Info. **Where:** `tests/ExchangeTests.cpp`, `ChatShortsTests.cpp`,
+  `ChecklistTests.cpp`, `LocalizationTests.cpp`, `LiteDbTests.cpp`, `FormatTests.cpp`,
+  `CharLabTests.cpp`.
+- **Decision: Accepted.** Test hygiene, with no effect on the addon: `run_tests.ps1` runs
+  `UnitTests.exe` from the repository root (`Push-Location $root`), a missing fixture fails its
+  checks visibly, and the fixed temp folders only collide if two test runs overlap.
+
 ## Scan log
 
 Every claude-security scan, for planning the next one ([security-audit.md](security-audit.md),
@@ -985,6 +1287,7 @@ on every pull request that changes code.
 | 2026-12-13 19:44 | B for the next release (`Sender`, `SendPlan`, `PasteRules`, `Clipboard`, `TextInput`, `TextQueue`, `Hotkeys`, `Hotkey`, `CodePage`, `Placeholders`, `ChatLine`, `ChatWait`, and the local-only `CharLab` and `CharLabRun`, with their tests; 22 changed files, 3,325 lines, 82 commits: PR #213's paste path (the guarded `SendInput` Ctrl+V), PR #218's AJ9 fix (Ctrl+V checked in a fresh key-file read at every send), PR #216's `TextInput`/`TextQueue` typing fix, PRs #202 and #206's character lab; `Hotkey`, `Placeholders`, `ChatLine` and `ChatWait` unchanged) | changes-only (`ace5c7c`..`917780b`) | `917780b` | high | 5 researchers (one working outward from the change, four lenses), about 0.67M subagent tokens, plus the report's credential check; session cost $0.68 → $8.20 (about $7.50); 5-hour window 15% → 37%; weekly 84% → 87%; 10 min with setup (19:43-19:53), the scan itself 7 min (431 s) | none (the researchers proposed no candidates) |
 | 2026-12-13 20:05 | A for the next release (`GameBinds`, `KeyFiles` and `tests/GameBindsTests.cpp`: PR #218's AJ9 fix; 4 changed files, 77 lines, 68 commits; no other area A module changed, and `SettingsFile`'s test didn't change in the range; `Sender`'s use of them left to area B's scan) | changes-only (`e815085`..`8bd53a9`) | `8bd53a9` | medium (the area's table says high; medium chosen for this small change with weekly usage at 88%) | 2 researchers (one on the changed files, one working outward from the change), about 0.04M subagent tokens, plus the report's credential check; session cost $0.72 → $1.77 (about $1.05, the whole session so far); 5-hour window 44% → 47%; weekly 88% → 89%; 14 min with setup (19:57-20:11, including a timed-out confirmation), the scan itself 31 s | none (the researchers proposed no candidates) |
 | 2026-12-13 20:14 | D for the next release (`Ui.cpp`'s Help (?) menu through `Storage::OpenWebPage` and the replace-with-space question, `entry.cpp`, `Checklist.*`, the local-only `CharLabUi.*`, `Version.h`, `build.yml`, `release.yml`, `check_no_recorder.ps1`, `run_tests.ps1`, `tests/ChecklistTests.cpp`, `tests/TestMain.cpp`, the `.vcxproj`; 14 changed files, 540 lines, 70 commits; areas A-C's modules and their tests left out) | changes-only (`e815085`..`79c0578`) | `79c0578` | low | 1 researcher, about 0.04M subagent tokens, plus the report's credential check; session cost $0.72 → $1.83 (about $1.10, the whole session so far); 5-hour window 48% → 48%; weekly 89% → 89%; 3 min with setup (20:13-20:16), the scan itself 33 s | none (the researcher proposed no candidates) |
+| 2026-12-15 23:06 | A-D (an outside remediation report's 22 findings, triaged against the code) | triage (no scan: the report's own claims, checked by hand; the plugin's triage only takes SARIF or its own reports) | `3ffea07` | by hand, on Opus (no agents) | 5-hour window 10% → 15%; weekly 2% → 2%; session cost $990.14 → $990.14 (the app's whole-session figure didn't move, so it doesn't show this triage); 18 min (23:06-23:24), including the check against the SARIF copy | SEC-047 to SEC-068: 1 Medium (SEC-048), 5 Low (SEC-047, 052, 056, 057, 059) and 2 Info (SEC-050, 062) open; 2 Info accepted (SEC-067, 068); 12 not a bug |
 
 The first release needs a whole-repository scan of every area, so the 2026-11-22 scan doesn't
 cover it: it ran before `{txt}`/`{json}` were removed and before PR #45.
