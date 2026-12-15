@@ -30,9 +30,15 @@ if (-not (Test-Path (Join-Path $root "build\obj\Release\gen\BuildStampGen.h"))) 
 # Which files.
 $dirs = @("src") + $(if ($Tests) { @("tests") } else { @() })
 if ($Changed) {
+    # A failed git call (a mistyped or unfetched -Base) must not read as "nothing changed" (SEC-057).
+    $ErrorActionPreference = "Continue"
     $names = & git -C $root diff --name-only "$Base...HEAD" -- $dirs
+    if ($LASTEXITCODE -ne 0) { Write-Host "The audit couldn't run: git diff against base '$Base' failed (does it exist? try git fetch)."; exit 2 }
     $names += & git -C $root diff --name-only -- $dirs   # uncommitted edits too
+    if ($LASTEXITCODE -ne 0) { Write-Host "The audit couldn't run: git diff of the uncommitted edits failed (base '$Base')."; exit 2 }
     $names += & git -C $root ls-files --others --exclude-standard -- $dirs   # and new files not added yet
+    if ($LASTEXITCODE -ne 0) { Write-Host "The audit couldn't run: git ls-files failed (base '$Base')."; exit 2 }
+    $ErrorActionPreference = "Stop"
     $files = $names | Where-Object { $_ -match '\.cpp$' } | Sort-Object -Unique |
              ForEach-Object { Join-Path $root $_ } | Where-Object { Test-Path $_ }
     # A changed header: audit the .cpp next to it.
