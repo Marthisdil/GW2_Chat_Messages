@@ -6,7 +6,8 @@ and remove it here.
 
 The sections are in priority order: what comes next after the first release, then requests from
 players, quick wins, bigger features, later items, and new ideas still to discuss. Within each
-section, items are in priority order too. (On 2026-12-14 "Requests from players" became section 2
+section, items are in priority order too. Items inside a section are lettered (a, b, c ...) so they are easy to point at and reorder; a
+letter changes when an item moves. (On 2026-12-14 "Requests from players" became section 2
 and the later sections moved up by one; dated "moved from section N" notes written before that
 use the old numbers.)
 
@@ -19,7 +20,7 @@ question and the typing fix). The addon was submitted to Raidcore's library on 2
 `docs/nexus-library-listing.md` still lists it as waiting on approval. What's left over from
 getting there (refreshed 2026-12-14):
 
-### In-game testing
+### a) In-game testing
 
 Work through `docs/in-game-tests.md`. Everything the first release needed has passed, and so
 have the special-character sessions AE, AF, AH and AJ, the typing session AK, sessions I (I6
@@ -39,7 +40,7 @@ or a file shows on screen but may be cut off at smaller resolutions.
 
 The "Progress" table has where each session stands.
 
-### Special characters the code page lacks (added 2026-12-09 as "Paste lines the game can't take when typed", from SEC-045; plan agreed 2026-12-10, owner)
+### b) Special characters the code page lacks (added 2026-12-09 as "Paste lines the game can't take when typed", from SEC-045; plan agreed 2026-12-10, owner)
 
 **Status (2026-12-14): shipped.** The plan was decided in step 5 (the automatic paste, B, not
 behind Advanced options, the allow-list settled by AG and AG2). The paste path was built
@@ -273,7 +274,7 @@ with its **Why?** link says so under each one. A `WM_UNICHAR`-style typing path,
 **no** (it's ordinary typing). Step 4's assisted paste (A): **no**. Step 4's automatic paste
 with `SendInput` (B): **no** (owner, 2026-12-12, step 5; it was suggested yes).
 
-### Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
+### c) Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
 **Reminder (owner), still held (2026-12-14: the sessions above are still open):** once every session in `docs/in-game-tests.md` has been run and passed,
 make one cleanup PR for `src/Ui.cpp` alone (about 8,900 lines at 2026-12-14, no unit tests): run `/simplify`
@@ -283,7 +284,7 @@ then the build, the tests, `/code-review`, and the in-game checks of every scree
 named in the PR. Not before the in-game testing, so a break can't be mixed up with a feature
 bug.
 
-### Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
+### d) Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
 
 **Status (2026-12-14):** not started; nothing decided yet (no `docs/videos.md`, no clips, and many
 screenshot rows in `docs/screenshots.md` are still "Needed"). The suggested first step below
@@ -362,7 +363,7 @@ paste path and the quick menu, where seeing the game react matters. Open: which 
 (many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
 and the channel's name and owner.
 
-### A screenshot mode (local builds only) (added 2026-12-02, brainstorm) (moved from section 5 to section 1, 2026-12-14, owner)
+### e) A screenshot mode (local builds only) (added 2026-12-02, brainstorm) (moved from section 5 to section 1, 2026-12-14, owner)
 
 `docs/screenshots.md` asks for 55 pictures in set-ups that take time to arrange. A local-build
 switch (like the frame recorder) that loads the sample library, opens the windows at fixed sizes
@@ -372,7 +373,7 @@ names.
 
 **Advanced option?** **No** (owner, 2026-12-14; was yes): it is local builds only and never shipped, so the box has nothing to hide.
 
-### Sort A-Z by default, manual order as a setting (added 2026-12-13, owner) (moved from section 3 to section 1, 2026-12-14, owner)
+### f) Sort A-Z by default, manual order as a setting (added 2026-12-13, owner) (moved from section 3 to section 1, 2026-12-14, owner)
 
 **The owner's request (2026-12-13, verbatim):**
 
@@ -442,7 +443,7 @@ No player requests yet (the issue log was empty on 2026-12-14).
 On 2026-12-14 the owner moved two of their own quick wins up here, to be built next (on
 2026-12-15 the quick menu's pointer item joined the first one, and both were revised):
 
-### Keep the quick menu open until a macro is sent (added 2026-12-13, owner; revised 2026-12-15, owner)
+### a) Keep the quick menu open until a macro is sent (added 2026-12-13, owner; revised 2026-12-15, owner)
 
 **The owner's request (2026-12-13, verbatim):**
 
@@ -517,7 +518,7 @@ Proposed:
   Advanced options off and on); screenshots of the menu open with a folder expanded and of its
   settings.
 
-### Open the quick menu where you want it (added 2026-12-13, owner; revised 2026-12-15, owner)
+### b) Open the quick menu where you want it (added 2026-12-13, owner; revised 2026-12-15, owner)
 
 **The owner's request (2026-12-13, verbatim):**
 
@@ -572,7 +573,7 @@ Proposed:
   fully visible), drag, tick the box and reopen (same spot), untick and reopen (at the pointer), a
   changed game window size, the key bound in Nexus' list; the settings screenshot shows the box.
 
-### A button on the screen for one macro (added 2026-12-13, owner; planned together with chained macros)
+### c) A button on the screen for a macro or a folder (added 2026-12-13, owner; reworked 2026-12-15, owner; planned together with chained macros)
 
 **The owner's request (2026-12-13, verbatim):**
 
@@ -580,11 +581,35 @@ Proposed:
 feature - create an on-screen button associated to a macro (put in section 2 - and let's be sure to code it where it's code can be re-used for the chained macro feature we have in section 3 - if you think doing both of these together would be beneficial, let's plan that and move the chained macro feature to section 2 and link to this one)
 ```
 
-A small window on the screen with one button that sends one chosen macro when clicked; the
-player turns it on per macro (a **Show a button on the screen** box in the editor, or the tree's
-right-click menu), moves it where they want, and can have several. It is the single-button
-version of "On-screen icon bar for macros" (section 4, which stays as the many-buttons idea) and
-the base for chained macros (below).
+**The owner's rework (2026-12-15, verbatim):**
+
+```text
+Allow the user to create a button on the screen that is associated to a macro or folder.  If it's for a macro, when clicked, send the macro.  If it's for a folder, open a screen showing the folder contents that allows the user to click on the items in it same as if on the quick menu or library screen (i.e. clicking the button that opens the folder, if they click a macro, it sends, if they click a sub-folder, it expands that sub-folder, etc).
+```
+
+**Answers (owner, 2026-12-15):**
+- **Creating:** a **Show a button on the screen** box in the macro's or folder's editor (the
+  box also goes with a folder's settings).
+- **After a send:** the folder window **always closes after a macro in it is sent** (no
+  setting; a folder or sub-folder click never closes it).
+- **Where it appears:** **always right next to its button**, not draggable (no lock box, no
+  remembered spot); the button itself is moved and locked as before.
+- **What it shows:** **the same as the quick menu**: only macros active on this map, folders
+  without any hidden, blocked ones shown with the reason.
+
+A small window on the screen with one button for a **macro or a folder**; the player turns it on
+in the editor, moves it where they want, and can have several.
+- **A macro's button:** a click sends the macro, like **Send now**.
+- **A folder's button:** a click opens a window right beside the button showing the folder's
+  contents as in the quick menu and the library: a sub-folder opens in place when clicked (and
+  stays open, the same way as the quick menu's folders: see "Keep the quick menu open until a
+  macro is sent"), a macro sends when clicked, and the window then closes. A second click on the
+  button, a map change or the game losing focus also closes it.
+
+It is the few-buttons version of "On-screen icon bar for macros" (section 4, which stays as the
+many-buttons idea) and the base for chained macros (below). The folder window is the quick menu's
+window kind (the quick menu's list of folders and macros, without its search box and Recently
+sent lists), so the two share one list drawing and the same folder-in-place behaviour.
 
 **Doing both together: yes, recommended (2026-12-13).** The two are the same thing at different
 sizes, and building the chain's window on a one-off would mean writing the window twice. What
@@ -593,11 +618,13 @@ they share:
   position saved, **Lock** and **Hide while not in gameplay** (loading screens, cutscenes,
   `IsGameplay`), and a click that never reaches the game). The chain adds two small buttons and a
   position counter to it; nothing else.
-- **A macro reference by id** (the 16-digit hex id, so a rename, a move or a reorder keeps it),
-  resolved each frame through a cached lookup keyed on `s_TreeGen`, never a walk of the library.
-  A reference to a macro that is gone, in the trash bin or **blocked** (linked macros while
-  Advanced options is off) shows the button greyed with the reason on hover, as the quick menu
-  does; one that isn't **active here** (filters) shows dimmed and doesn't send.
+- **A macro or folder reference by id** (the 16-digit hex id, so a rename, a move or a reorder
+  keeps it), resolved each frame through a cached lookup keyed on `s_TreeGen`, never a walk of
+  the library. A reference to a macro or folder that is gone or in the trash bin shows the button
+  greyed with the reason on hover; a macro that is **blocked** (linked macros while Advanced
+  options is off) shows the same, as the quick menu does; a macro that isn't **active here**
+  (filters) shows dimmed and doesn't send; a folder with nothing active here shows dimmed and
+  opens nothing (its window would be empty).
 - **One send path:** a click calls `SendMacro`, like **Send now** and the quick menu, so
   `Sender`/`SendPlan` don't change, and the send log, "Wait until I've finished typing in chat"
   and the refusal rules (every line checked first, a line the code page can't type, the
@@ -643,6 +670,11 @@ it isn't rare or surprising, and each click is one macro the player started, so 
 ArenaNet's policy than the quick menu. It works with Advanced options off and on; a macro using an
 Advanced feature (linked macros) shows blocked while the box is off, as in the quick menu.
 
+**Points to settle when it's built (folder buttons, 2026-12-15):** the folder window's height
+(scroll inside it) and width, what the window does when the button sits at a screen edge (it
+opens on the side with room, always fully visible), whether a click outside it closes it (suggest
+yes, unless the click is on its own button), whether the quick menu's idle timer applies to it
+(suggest no), and what a button's label is for a folder (its name, with a folder symbol).
 **Points to settle when it's built:** the button's look (macro name, channel colour, optional
 icon from the icon bar's set, size from the text size setting), whether a button can send a
 **random line** macro and how its tooltip shows that (the lines it *could* send), the window's
@@ -664,7 +696,7 @@ keylogger to anti-virus tools, and raw input would replace the game's own. The *
 already tells the player to pick a different key, and a set hotkey that's taken still gets the
 editor's red line and the Check my setup line.
 
-### Pin to Favourites (added 2026-12-07, owner)
+### a) Pin to Favourites (added 2026-12-07, owner)
 
 **Not built yet:** decided, next to build. It also covers "Favourites in your own order"
 (suggested 2026-11-23, removed from section 5 on 2026-12-09): pinned items keep an order you
@@ -718,7 +750,7 @@ Proposed, to confirm when it's built (my calls):
 - In-game checks: a new session for pinning (the menus, the boxes, the order, the 10 limit, with
   Advanced options off and on); screenshots of the pinned rows with their icon.
 
-### Pasted lines: the follow-ups (added 2026-12-12, owner: left out of the paste path's PR)
+### b) Pasted lines: the follow-ups (added 2026-12-12, owner: left out of the paste path's PR)
 
 The paste path (section 1, "Special characters the code page lacks"; `docs/design.md`, "Pasting
 characters the code page lacks") sends a line with symbols the code page lacks by pasting it.
@@ -740,7 +772,7 @@ Two things were left out of its PR:
    2026-12-10), and the hover says "Pasted into chat (no Alt code)". Characters on neither list
    stay dimmed ("Can't be sent from this PC"). **Advanced option?** No: the same as the picker.
 
-### Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
+### c) Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
 
 The library window costs about 0.55 ms a frame while it's open (0.04 ms while you play with it
 closed): X6 with `b01dbfd`, 0.96% of the frame. The numbers are on the wiki page `Frame-Rate.md`
@@ -767,7 +799,7 @@ un_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
 
 **Advanced option:** no. It's how the addon works for everyone.
 
-### Frame rate B: numbers for an everyday library (moved from section 1, 2026-12-09)
+### d) Frame rate B: numbers for an everyday library (moved from section 1, 2026-12-09)
 
 A recording with a small library (a few dozen macros), whose numbers go on `Frame-Rate.md` next
 to the ~1,050-macro sample library's. **Model:** Sonnet (the owner records; the PR is docs only).
@@ -784,7 +816,7 @@ Process:
 
 **Advanced option:** no. It's how the addon works for everyone.
 
-### Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21)
+### e) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -817,7 +849,7 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
+### f) Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
 
 **Moved here from section 3 (owner, 2026-12-13) to be planned and built together with "A button on
 the screen for one macro" (just above)**: the two share one window kind, one way to point at a
@@ -927,7 +959,7 @@ review the above feature request, analyze its feasibility, ask me as many clarif
 - **ArenaNet's macro policy:** each click sends one macro once, started by the player, the same
   as the quick menu or Send now. Nothing sends on its own or moves by itself, and there are no
   hotkeys. Mention chains with the multi-line sending when registering with Raidcore.
-- **Related:** "A button on the screen for one macro" (section 2) and the on-screen icon bar (section
+- **Related:** "A button on the screen for a macro or a folder" (section 2) and the on-screen icon bar (section
   4) are also small windows with a button per macro; build them with the same window rules
   (move, lock, hide during loading screens and cutscenes, a click never reaches the game).
 
@@ -969,7 +1001,7 @@ pack for an event, raid, whatever."
 - **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
   are versioned and updated (and what happens to a pack the player already imported).
 
-### How often each macro is used (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
+### g) How often each macro is used (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
 
 Count sends and the last send per macro (in `settings.json`, by id, like Recently sent), show
 them in the editor's header ("Sent 34 times, last 3 days ago"), and add "Not sent in 30 days" to
@@ -980,7 +1012,7 @@ the search's filters, to tidy a library that has grown.
 **Advanced option?** No: read-only numbers. (Off switch in the settings for those who'd rather
 not keep them.)
 
-### A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
+### h) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
 
 A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
 `tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
@@ -999,7 +1031,7 @@ bigger pickers, then the items that need more brainstorming and sit closest to A
 macro policy. (Chained macros moved to section 2 on 2026-12-13, to be built with the
 on-screen button.)
 
-### Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
+### a) Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
 
 From the frontend-design review (the rest of it is built: `docs/design.md`, "Library look"):
 spend the UI's one bold touch on the thing at the heart of the addon, the chat line in GW2's own
@@ -1012,7 +1044,7 @@ reference in `docs/reference/`, and what to show for the player's own name (the 
 from MumbleLink, or "You"). A new screenshot row and in-game check when built.
 **Advanced option?** No: it's how Preview looks, for everyone.
 
-### Share a macro as a short text (added 2026-12-02, brainstorm)
+### b) Share a macro as a short text (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact text (a prefix, a version, base64, a size cap), a paste box in the Import window and its checks. The pasted text is a new untrusted input: tests, `docs/security-review.md`, and a quick audit.
 
@@ -1029,7 +1061,7 @@ preview. Today sharing means files in the exports folder.
 **Advanced option?** No: the same as export and import, in a handier form. (Clipboard use here is
 the player's own copy and paste, never the sender.)
 
-### Starter packs for roles (added 2026-12-02, brainstorm)
+### c) Starter packs for roles (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **medium**, mostly content: each pack's macros written, filters set, and every name and line translated into German, French and Spanish; the code reuses `Examples` (one reserved id per pack, or plain copies with none).
 
@@ -1085,7 +1117,7 @@ and whether they must be built in. Three ways, which can be combined:
 to settle in the brainstorm (it fetches from the internet on the player's click, like the map
 list, which isn't behind the box).
 
-### Translator mode (added 2026-12-02, brainstorm)
+### d) Translator mode (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
 
@@ -1096,9 +1128,9 @@ is missing and where. `CONTRIBUTING.md` points to it.
 
 **Advanced option?** No: it sits under the language files' own opt-in.
 
-### On-screen icon bar for macros (added 2026-11-20)
+### e) On-screen icon bar for macros (added 2026-11-20)
 
-**Related (2026-12-13):** "A button on the screen for one macro" in section 2 is the single-button
+**Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
 version of this; its window code is the base for the bar (one window per button, or one window
 with many).
 
@@ -1128,7 +1160,7 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### A tabbed macro editor, chosen in the settings (added 2026-11-26)
+### f) A tabbed macro editor, chosen in the settings (added 2026-11-26)
 
 **Difficulty (2026-12-02):** **medium to large**. Layout B's pieces can be shared, but every check and screenshot of the editor then needs both layouts, with Advanced options off and on; the warning marks on tabs and the folder view add design work.
 
@@ -1155,7 +1187,7 @@ default. Layout **C**, tabs, should be offered too, as a choice on the options p
 anyone with a small window or a big text size; nothing surprising, and nothing to do with
 sending.
 
-### Emote list, and which emotes the player has (added 2026-11-21)
+### g) Emote list, and which emotes the player has (added 2026-11-21)
 
 Start with a built-in list (no API key needed); the "which emotes the player has" part can come
 later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
@@ -1193,7 +1225,7 @@ To look into (none of this is checked yet):
 
 **Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
 
-### Special character picker (added 2026-11-20)
+### h) Special character picker (added 2026-11-20)
 
 Add an icon next to the message box that opens a small window of special characters, so they can
 be clicked into a message.
@@ -1245,7 +1277,7 @@ be clicked into a message.
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
 keeps it from offering what can't be sent.
 
-### A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
+### i) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
 
@@ -1261,7 +1293,7 @@ cursor. Cached like `maps.json`, fetched on a worker thread.
 
 **Advanced option?** No: it inserts ordinary chat text, like typing it.
 
-### Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
+### j) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
 checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
@@ -1274,7 +1306,7 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### Scheduled and repeating macros (added 2026-11-24)
+### k) Scheduled and repeating macros (added 2026-11-24)
 
 **Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
 further first; the points below are a start, not a design.
@@ -1307,7 +1339,7 @@ the box is off.
   - Times: the user's local time or UTC, and one-off dates versus "every day at".
   - Whether it shares the per-line delay with timed lines (above): both are "wait, then send".
 
-### Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner)
+### l) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner)
 
 Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
@@ -1316,7 +1348,7 @@ each needs (a translator, or AI with a native speaker to check).
 
 ## 5. Later, or when someone asks
 
-### More text sizes from a font of our own (added 2026-11-21)
+### a) More text sizes from a font of our own (added 2026-11-21)
 
 Separate from "Show every letter a player can type, in our own windows" (section 3): merging
 glyphs into Nexus' fonts doesn't need a font of our own for sizes, though this could reuse the
@@ -1329,7 +1361,7 @@ font that item embeds. The Text size dropdown (built, see
   12-28 px, or a slider.
 - Whether to follow the game's own interface size (MumbleLink's identity `uisz`) as the default.
 
-### Brainstorm: languages that need other fonts (added 2026-11-23)
+### b) Brainstorm: languages that need other fonts (added 2026-11-23)
 
 Brainstorm a list of languages that would need fonts of their own (for example Chinese, Korean,
 Japanese, Russian and other Cyrillic, Greek, Arabic or Hebrew), and for each: where to get a font
@@ -1339,7 +1371,7 @@ addon folder), and how it's loaded (`Fonts_AddFromMemory`, glyph ranges; see "Sh
 player can type, in our own windows" in section 3, which covers Latin Extended-A, Greek and
 Cyrillic).
 
-### Signed language files (added 2026-11-21)
+### c) Signed language files (added 2026-11-21)
 
 Security signatures on translation files where the checksum is checked to make sure the file
 comes from our repository and not some random 3rd party (where the file is rejected if it
@@ -1350,12 +1382,12 @@ doesn't pass the test).
   existed at release time); what happens to a translator's own file while they test it (an
   "unsigned, use anyway" switch?); and how the release workflow signs the files.
 
-### The GW2 wiki as a map fallback (left from the map picker, 2026-11-23)
+### d) The GW2 wiki as a map fallback (left from the map picker, 2026-11-23)
 
 Old or removed maps the API doesn't list. The wiki refused automated requests when this was
 tried (HTTP 403), so this needs another way in, or a list built into the addon.
 
-### More mouse buttons as hotkeys (added 2026-11-20)
+### e) More mouse buttons as hotkeys (added 2026-11-20)
 
 Mouse 3/4/5 now need Ctrl, Alt or Shift (built 2026-11-21, see `docs/design.md`, "Hotkeys").
 The left and right mouse buttons stay refused, with or without Ctrl, Alt or Shift (decided by the
@@ -1383,7 +1415,7 @@ chat link picker, starter packs, the tabbed editor and translator mode to sectio
 On 2026-12-14 (owner) five ideas were removed (see section 7) and five new ones added at the end
 (suggested by Claude from what is built, removed and still open; the owner rates them).
 
-### Lock the library (added 2026-12-02, brainstorm)
+### a) Lock the library (added 2026-12-02, brainstorm)
 
 A padlock button in the toolbar: while locked, the tree and the editor can't be changed (no
 drag, rename, delete, line edits; the grab handles are greyed), but everything can still be
@@ -1396,7 +1428,7 @@ fight is now easy.
 
 **Advanced option?** No: a simple, visible safety switch, off by default.
 
-### Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
+### b) Keyboard shortcuts in the library (added 2026-12-02, brainstorm)
 
 While the library window has focus (never while a text box is open, never reaching the game):
 up/down to move the selection, left/right to fold folders, F2 to rename, Delete to delete (or to
@@ -1406,14 +1438,14 @@ the trash bin), Ctrl+D to duplicate, Ctrl+F to the search box. Not Enter to send
 
 **Advanced option?** No: standard list keys, only in our window.
 
-### Your own text values (suggested 2026-11-23)
+### c) Your own text values (suggested 2026-11-23)
 
 Placeholders you define once on the options page, like
 `{v:guild}` = "[TAG] My Guild" or `{v:raid}` = "Wing 4", used in many macros and changed in one
 place. Text only, never files or addresses (the SEC-013 mask applies, as for `{map}`).
 **Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox when built.
 
-### Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)
+### d) Fill-in values when sending: `{ask:Boss}` (added 2026-12-02, brainstorm)
 
 A placeholder that asks for its value at send time: a small box over the game ("Boss:") with
 the last value filled in; Enter sends, Escape cancels. For LFG and callouts that change each
@@ -1427,7 +1459,7 @@ time ("LFM {ask:Fractal level} T4").
 **Advanced option?** Yes: it opens a text box from a hotkey, which surprises anyone who doesn't
 expect it, and few players need it.
 
-### Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)
+### e) Location placeholders: `{wp}`, `{poi}`, `{area}` (added 2026-11-28)
 
 Chat Shorts (Blish HUD) has these three: the nearest waypoint's and point of interest's chat
 link, and the name of the area you're in (check exactly what each sends in bhm-chat-macros'
@@ -1446,13 +1478,13 @@ the "no `{wp}`, `{poi}` or `{area}`" decision of 2026-11-20 (`docs/design.md`, "
 **Advanced option?** Suggested no (2026-11-28, owner to confirm): like `{map}`, it fills in text
 from MumbleLink and the GW2 API, and a waypoint link is ordinary chat text.
 
-### Undo for edits (suggested 2026-11-23)
+### f) Undo for edits (suggested 2026-11-23)
 
 Ctrl+Z in the library for the last few changes (rename, move, delete, line
 edits), like Undo import but for everyday edits. Bigger; needs a snapshot or change list.
 Advanced option? No (2026-11-26).
 
-### A radial quick menu (added 2026-12-02, brainstorm)
+### g) A radial quick menu (added 2026-12-02, brainstorm)
 
 Hold the quick menu key and flick the mouse towards one of up to eight favourites, release to
 send. Fast for a few callouts in combat.
@@ -1463,7 +1495,7 @@ send. Fast for a few callouts in combat.
 **Advanced option?** Yes: rare need and surprising behaviour for anyone who presses the key
 expecting the normal menu.
 
-### Select several macros at once (added 2026-12-14, suggested)
+### h) Select several macros at once (added 2026-12-14, suggested)
 
 Ctrl+click and Shift+click in the library tree to pick several macros and folders, then move,
 delete (to the trash bin), set a favourite, set the same filter, or export them in one go. Today
@@ -1476,7 +1508,7 @@ say).
 
 **Advanced option?** No: standard list selection, and a single click behaves as before.
 
-### Pause all hotkeys with one switch (added 2026-12-14, suggested)
+### i) Pause all hotkeys with one switch (added 2026-12-14, suggested)
 
 A toggle in the toolbar and the quick menu: while paused, no macro hotkey fires (the library, the
 quick menu and Send now still work). For a raid leader on voice, a screen share, or a
@@ -1490,7 +1522,7 @@ a hotkey is dead.
 
 **Advanced option?** No: a visible safety switch, off by default (like "Lock the library").
 
-### Find and replace across the library (added 2026-12-14, suggested)
+### j) Find and replace across the library (added 2026-12-14, suggested)
 
 A window with "find" and "replace with" for line text (and optionally names and notes), a preview
 list of every change, and a button that applies them. For a guild tag, a boss name or a
@@ -1504,7 +1536,7 @@ wing number that changes in fifty macros. It is the no-placeholder way to get wh
 **Advanced option?** Yes (suggested): it can change many macros at once, which surprises
 anyone who didn't expect it; the preview and the safety backup are the guards.
 
-### A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
+### k) A hotkey overview and printable cheat sheet (added 2026-12-14, suggested)
 
 A window listing every macro that has a hotkey (key, name, folder, channel summary), with the
 shared and clashing ones marked (the editor's shared-hotkey check, plus the game's own keys), and
@@ -1516,7 +1548,7 @@ is only seen on its macro or by searching its key.
 
 **Advanced option?** No: it only reads and shows what is already set.
 
-### Mark newly imported macros until they are seen (added 2026-12-14, suggested)
+### l) Mark newly imported macros until they are seen (added 2026-12-14, suggested)
 
 After an import or "Add the example macros", the new macros show a small dot in the tree until
 the player opens them (or clicks **Clear marks**), and a "New" filter in the search box lists
@@ -1534,7 +1566,7 @@ macros sit among the old ones.
 
 Items the owner took off the list (2026-12-14). The title is struck through; the text stays as the record, so the idea is not suggested again by accident. Removed items are never deleted outright.
 
-### ~~Replace a character the game can't take with the nearest one (added 2026-12-10, owner: step 1 of "Special characters the code page lacks")~~
+### a) ~~Replace a character the game can't take with the nearest one (added 2026-12-10, owner: step 1 of "Special characters the code page lacks")~~
 
 *Removed 2026-12-14 (owner). The text below is kept as the record.*
 
@@ -1553,7 +1585,7 @@ the characters.
 - **Model:** Sonnet for the table and tests is fine; the button is a small `Ui.cpp` change.
 - **Advanced options:** **no** (2026-12-10): it only edits the macro's text, which the player sees.
 
-### ~~Ask before sending to a big channel (suggested 2026-11-23)~~
+### b) ~~Ask before sending to a big channel (suggested 2026-11-23)~~
 
 *Removed 2026-12-14 (owner). The text below is kept as the record.*
 
@@ -1564,7 +1596,7 @@ click in the quick menu. Points to settle: whether hotkeys skip it, and where th
 shows (a Nexus alert can't take a click). Advanced option? No (2026-11-26): it's a safety
 feature.
 
-### ~~Character placeholders: `{name}`, `{profession}`, `{spec}`~~
+### c) ~~Character placeholders: `{name}`, `{profession}`, `{spec}`~~
 
 *Removed 2026-12-14 (owner). The text below is kept as the record.*
 
@@ -1577,7 +1609,7 @@ From MumbleLink's identity (already read for the map), e.g. "LF2M, {spec} here".
 
 **Advanced option?** No (2026-11-26): like `{map}`, it fills in text from MumbleLink.
 
-### ~~Send to another channel once (suggested 2026-11-23)~~
+### d) ~~Send to another channel once (suggested 2026-11-23)~~
 
 *Removed 2026-12-14 (owner). The text below is kept as the record.*
 
@@ -1586,7 +1618,7 @@ Right-click a macro in the quick menu > "Send to..." with a
 channel list, so a Say macro can go to Party once without editing it. Whisper lines keep their
 recipient. Advanced option? No (2026-11-26).
 
-### ~~Copy to clipboard as a fallback~~
+### e) ~~Copy to clipboard as a fallback~~
 
 *Removed 2026-12-14 (owner). The text below is kept as the record.*
 
@@ -1599,7 +1631,7 @@ When a send is refused (game not focused, a text box already open...), offer "Co
 so the user can paste it themselves. The sender itself still never uses the clipboard; this is
 only a user action, and only for one line at a time (or all lines joined).
 
-### ~~A random pick inside the macro: `{pick a|b|c}`~~
+### f) ~~A random pick inside the macro: `{pick a|b|c}`~~
 
 *Removed 2026-12-14 (owner). The text below is kept as the record.*
 
