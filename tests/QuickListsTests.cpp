@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Tests for QuickLists (favourites and recently sent in the quick menu) and the favourite mark.
 
+#include <cstdio>
+#include <memory>
 #include <string>
+#include <vector>
 
 #include <nlohmann/json.hpp>
 
@@ -32,6 +35,13 @@ namespace
             d    = t.AddMacro(nullptr, "D").Target;
         }
     };
+}
+
+static std::string IdText(uint64_t aId)
+{
+    char buf[17];
+    std::snprintf(buf, sizeof(buf), "%016llx", static_cast<unsigned long long>(aId));
+    return buf;
 }
 
 static void TestRecent()
@@ -197,8 +207,175 @@ static void TestFavouriteJson()
     CHECK(ex.dump().find("favourite") == std::string::npos);
 }
 
+static std::vector<const Node*> Items(const Lists& aLs)
+{
+    std::vector<const Node*> out;
+    for (const Favourite& f : aLs.Favourites) out.push_back(f.Item);
+    return out;
+}
+
+static void TestPinOrder()
+{
+    Lib l;
+    l.a->Favourite = l.b->Favourite = l.c->Favourite = l.d->Favourite = true;
+    // Nothing pinned: tree order (A, Raid's B and C, D).
+    Lists ls = Build(l.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({l.a, l.b, l.c, l.d}));
+    CHECK(!ls.Favourites[0].Pinned);
+
+    // Pinned ones come first, in the order they were pinned; the rest keep tree order.
+    CHECK(l.t.Pin(l.d->Id) && l.t.Pin(l.b->Id));
+    ls = Build(l.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({l.d, l.b, l.a, l.c}));
+    CHECK(ls.Favourites[0].Pinned && ls.Favourites[1].Pinned && !ls.Favourites[2].Pinned);
+
+    // Move up / down, one place; nothing at either end.
+    CHECK(l.t.MovePinned(l.b->Id, -1));
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.b->Id, l.d->Id}));
+    CHECK(!l.t.MovePinned(l.b->Id, -1) && !l.t.MovePinned(l.d->Id, 1) && !l.t.MovePinned(l.a->Id, 1));
+    CHECK(!l.t.MovePinned(l.b->Id, 2) && !l.t.MovePinned(l.b->Id, 0));
+
+    // A drag drops it where the other one is: down puts it after, up puts it before.
+    CHECK(l.t.Pin(l.a->Id) && l.t.Pin(l.c->Id));
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.b->Id, l.d->Id, l.a->Id, l.c->Id}));
+    CHECK(l.t.MovePinnedTo(l.b->Id, l.a->Id)); // down
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.d->Id, l.a->Id, l.b->Id, l.c->Id}));
+    CHECK(l.t.MovePinnedTo(l.c->Id, l.d->Id)); // up
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.c->Id, l.d->Id, l.a->Id, l.b->Id}));
+    CHECK(!l.t.MovePinnedTo(l.c->Id, l.c->Id) && !l.t.MovePinnedTo(l.c->Id, 999) && !l.t.MovePinnedTo(999, l.c->Id));
+
+    // Unpinning leaves the others in order; a repeat or an id of 0 is refused.
+    CHECK(l.t.Unpin(l.d->Id) && !l.t.Unpin(l.d->Id) && !l.t.Pin(0) && !l.t.Pin(l.c->Id));
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.c->Id, l.a->Id, l.b->Id}));
+    CHECK(l.t.IsPinned(l.a->Id) && !l.t.IsPinned(l.d->Id) && !l.t.IsPinned(0));
+}
+
+static void TestPinNeedsFavourite()
+{
+    Lib l;
+    l.a->Favourite = l.b->Favourite = true;
+    l.t.Pin(l.a->Id);
+    l.t.Pin(l.b->Id);
+    l.t.Pin(l.d->Id); // d isn't a favourite (a hand-edited file): not listed
+    l.t.Pin(777);     // gone
+    Lists ls = Build(l.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({l.a, l.b}));
+    // Unticking Favourite hides it from the list (the UI unpins it too).
+    l.a->Favourite = false;
+    ls = Build(l.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({l.b}));
+    // Pruning drops what isn't a favourite or isn't there; keeps the order of the rest.
+    CHECK(l.t.PrunePinned());
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.b->Id}));
+    CHECK(!l.t.PrunePinned());
+    // Pinned items stay faded, not hidden, where they aren't active.
+    ls = Build(l.t, Recent(), 5, [&](const Node&) { return false; });
+    CHECK(ls.Favourites.size() == 1 && !ls.Favourites[0].Active && ls.Favourites[0].Pinned);
+    // A pinned favourite folder and an item inside it are both listed.
+    l.raid->Favourite = true;
+    l.t.Pin(l.raid->Id);
+    ls = Build(l.t, Recent(), 5, nullptr);
+    CHECK(Items(ls) == std::vector<const Node*>({l.b, l.raid}));
+}
+
+static void TestPinLimit()
+{
+    Tree t;
+    std::vector<Node*> m;
+    for (int i = 0; i < kMaxFavourites + 2; i++) m.push_back(t.AddMacro(nullptr, "M" + std::to_string(i)).Target);
+    for (int i = 0; i < kMaxFavourites; i++) { m[static_cast<size_t>(i)]->Favourite = true; CHECK(t.Pin(m[static_cast<size_t>(i)]->Id)); }
+    CHECK(!t.Pin(m[kMaxFavourites]->Id) && t.Pinned().size() == static_cast<size_t>(kMaxFavourites));
+    // Full: a favourite can still be pinned (it has its place), one that isn't can't be.
+    CHECK(CanPin(t, *m[0]) && !CanPin(t, *m[kMaxFavourites]));
+    CHECK(t.Unpin(m[0]->Id));
+    m[0]->Favourite = false;
+    CHECK(CanPin(t, *m[kMaxFavourites])); // one place free again
+    // Pinned ones win over unpinned ones when a hand-edited file has too many favourites.
+    for (Node* n : m) n->Favourite = true;
+    CHECK(t.Pin(m[0]->Id) == true);
+    CHECK(!t.Pin(m[kMaxFavourites]->Id));
+    t.Unpin(m[1]->Id);
+    t.Pin(m[kMaxFavourites + 1]->Id); // the last in tree order, pinned
+    const Lists ls = Build(t, Recent(), 5, nullptr);
+    CHECK(ls.Favourites.size() == static_cast<size_t>(kMaxFavourites));
+    bool shown = false;
+    for (const Favourite& f : ls.Favourites) shown = shown || f.Item == m[kMaxFavourites + 1];
+    CHECK(shown);
+}
+
+static void TestPinJson()
+{
+    Lib l;
+    l.a->Favourite = l.b->Favourite = l.d->Favourite = true;
+    l.t.Pin(l.d->Id);
+    l.t.Pin(l.a->Id);
+    l.t.Pin(l.c->Id); // not a favourite: left out of the file
+    const nlohmann::json j = l.t.ToJson();
+    CHECK(j.contains("pinned") && j["pinned"].size() == 2);
+    CHECK(j["pinned"][0] == IdText(l.d->Id) && j["pinned"][1] == IdText(l.a->Id));
+
+    Tree back;
+    CHECK(back.FromJson(nlohmann::json::parse(j.dump())));
+    CHECK(back.Pinned() == std::vector<uint64_t>({l.d->Id, l.a->Id}));
+    // Saved and read again, the copy used for saving included.
+    TreeCopier copier;
+    copier.Start(l.t);
+    while (!copier.Step(100)) {}
+    const std::shared_ptr<Tree> copy = copier.Take();
+    CHECK(copy && copy->Pinned() == l.t.Pinned());
+
+    // Nothing pinned: no "pinned" in the file. Exports never have it.
+    Lib none;
+    CHECK(!none.t.ToJson().contains("pinned"));
+    CHECK(!l.t.ToJson("export").contains("pinned"));
+    CHECK(Exchange::ExportJson({l.d}).dump().find("pinned") == std::string::npos);
+
+    // Untrusted: anything but 16-digit-or-shorter hex ids is skipped, repeats too, and only
+    // kMaxPinned are kept. An older file has no "pinned": nothing is pinned.
+    nlohmann::json bad = j;
+    bad["pinned"] = nlohmann::json::array({5, "zz", "", "0000000000000000", IdText(l.a->Id), IdText(l.a->Id), nullptr});
+    Tree t2;
+    CHECK(t2.FromJson(bad));
+    CHECK(t2.Pinned() == std::vector<uint64_t>({l.a->Id}));
+    bad["pinned"] = "notalist";
+    CHECK(t2.FromJson(bad) && t2.Pinned().empty());
+    nlohmann::json many = nlohmann::json::array();
+    for (int i = 1; i <= 50; i++) many.push_back(IdText(static_cast<uint64_t>(i)));
+    bad["pinned"] = many;
+    CHECK(t2.FromJson(bad) && t2.Pinned().size() == kMaxPinned);
+    bad.erase("pinned");
+    CHECK(t2.FromJson(bad) && t2.Pinned().empty());
+    // It isn't kept as an unknown field (a copy of it would never follow the list).
+    CHECK(t2.FromJson(j) && t2.ToJson()["pinned"].size() == 2);
+}
+
+static void TestPinTrashAndDuplicate()
+{
+    Lib l;
+    l.raid->Favourite = l.b->Favourite = l.a->Favourite = true;
+    l.t.Pin(l.raid->Id);
+    l.t.Pin(l.b->Id);
+    l.t.Pin(l.a->Id);
+    // A deleted or trashed item (and what's inside a folder) is unpinned, so restoring it later
+    // doesn't bring an old place back.
+    CHECK(l.t.MoveToTrash(*l.raid, "2026-12-15 10:00").Ok);
+    CHECK(l.t.Pinned() == std::vector<uint64_t>({l.a->Id}));
+    CHECK(l.t.Delete(*l.a).Ok && l.t.Pinned().empty());
+    // A copy is never a favourite, so never pinned.
+    Lib l2;
+    l2.a->Favourite = true;
+    l2.t.Pin(l2.a->Id);
+    const Result r = l2.t.Duplicate(*l2.a);
+    CHECK(r.Ok && r.Target && !r.Target->Favourite && !l2.t.IsPinned(r.Target->Id));
+}
+
 void RunQuickListsTests()
 {
+    TestPinOrder();
+    TestPinNeedsFavourite();
+    TestPinLimit();
+    TestPinJson();
+    TestPinTrashAndDuplicate();
     TestRecent();
     TestCount();
     TestBuild();

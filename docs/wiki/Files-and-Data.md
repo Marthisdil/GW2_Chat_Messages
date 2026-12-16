@@ -5,7 +5,7 @@ when it loads.
 
 | File | What it is |
 |---|---|
-| `macros.json` | Your library: folders, macros, hotkeys, favourites, filters, notes, and the trash bin. |
+| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, and the trash bin. |
 | `macros.json.bak` | The previous version of `macros.json`, kept on every save. |
 | `settings.json` | Addon settings: the text size, the language, whether the trash bin is on, the backup schedule, the quick menu's recently sent macros, the maps you've been to, whether the welcome was shown,
 which version's "What's new" you saw last (and whether to show it), the **Advanced options** box, Pie UI's colours,

@@ -128,10 +128,11 @@ current build.
 | 30 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 31 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
 | 32 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
-| 33 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
-| 34 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
-| 35 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 36 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
+| 33 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
+| 34 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 35 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 36 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 37 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -693,6 +694,60 @@ same one. Untick **Advanced options**:
   its buttons are as they were (this box doesn't change them);
 - click **[?]** next to the box: the browser opens the wiki's **Advanced options** page.
 
+### AL. Pin to Favourites
+
+All new (2026-12-15). Pinned favourites sit at the top of the quick menu's **Favourites**, in an
+order you choose (`docs/design.md`, "Favourites and recently sent"). Start with **Advanced
+options** off; AL8 runs it on. Needs A3's `Test` folder with a few macros (`Say`, `Two`,
+`Whisper`, `Fill`...) and enough room to mark four favourites.
+
+**AL1. Pin from the editor.** Open `Say`: next to **Favourite** there is a **Pin to Favourites**
+box. Tick it: **Favourite** ticks too. Do the same for `Two` and `Fill` (in that order). Open the
+quick menu: **Favourites** lists `Say`, `Two`, `Fill`, each with a small pin at its left, and the
+rows line up. Untick **Favourite** on `Two`: it leaves the list and its **Pin to Favourites** box
+is unticked. Tick **Pin to Favourites** on `Two` again: it comes back, last among the pinned.
+Untick **Pin to Favourites** on `Say` only: `Say` stays a favourite but moves below the pinned
+ones, in library order, without a pin.
+
+**AL2. Pin and unpin from the quick menu.** Right-click `Whisper` in the quick menu's folders
+(or in **Recently sent**, or in a search result): **Pin to Favourites**. It joins the pinned
+at the end and becomes a favourite (a `*` in the library). Right-click it in **Favourites**:
+**Unpin**, **Move up**, **Move down**. **Unpin** keeps it a favourite. Try the pop-up menu and
+the Quick Access right-click menu: both do it.
+
+**AL3. The order.** With `Two`, `Fill`, `Whisper` pinned: **Move up** on `Whisper` puts it above
+`Fill`; **Move down** on the last one and **Move up** on the first are greyed out. Right-click a
+search result that's pinned: **Unpin** shows, with no Move entries (the order isn't shown while
+searching). Close and reopen the game: the order is the same.
+
+**AL4. The settings list.** Settings > Library > **Quick menu**: **Pinned favourites, in the
+order they're listed** shows the pinned with a grab handle, up and down arrows and an **X**. Drag
+`Fill`'s handle onto another row: the drop line shows where it lands and the quick menu agrees.
+The arrows move it one place; **X** unpins (it stays a favourite). With nothing pinned the list
+says **None yet.** Try the biggest text size: nothing overlaps.
+
+**AL5. The limit of 10.** Mark 10 favourites in all (some pinned, some not). The **Pin to
+Favourites** box of an eleventh macro is greyed out, with a tooltip about unpinning or unticking;
+its right-click **Pin to Favourites** is greyed out too. A favourite that isn't pinned can still
+be pinned with the 10 full. Unpin nothing, untick one **Favourite**: the box of the eleventh works
+again.
+
+**AL6. Folders.** Pin a folder (its details: **Pin to Favourites**): it opens as a sub-menu as
+a favourite folder does; a macro inside it that's pinned or a favourite is listed on its own too.
+Delete a pinned macro to the trash bin and restore it: it comes back a favourite, no longer pinned.
+
+**AL7. Where it's active.** Pin a macro whose filter excludes the map you're on: its row is
+faded (and its pin), it still sends, and its hotkey still follows its filters.
+
+**AL8. Advanced options on.** Tick **Advanced options**: everything above looks and works the
+same (pinning isn't behind the box).
+
+**AL9. Files.** Export a pinned macro: the export has no `"pinned"` and imports it as an
+ordinary macro, not pinned and not a favourite. **Duplicate** a pinned macro: the copy isn't a
+favourite or pinned. Open `macros.json` (game closed) in a text editor: a top-level `"pinned"`
+list of ids, in your order. Take the line out and start the game: the favourites are in library
+order, nothing else lost.
+
 ## Priority 4: looks, languages and rare cases
 
 Text size and the languages. Rare cases inside other sessions (U3 on a patch day, the **(question)** checks) can be skipped when time is short.
@@ -789,6 +844,7 @@ J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
 K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3
+AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
 Q6  Q7  Q9   Translations that read oddly:
 AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
 AC4

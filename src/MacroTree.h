@@ -38,6 +38,7 @@ namespace MacroTree
     constexpr size_t kMaxLines = 50; // lines in one macro
     constexpr size_t kMaxNoteLength = 1000; // bytes of UTF-8 in a macro's note (never sent)
     constexpr size_t kMaxNoteLines  = 10;   // lines in a note; later line breaks become spaces
+    constexpr size_t kMaxPinned     = 10;   // pinned favourites, at most (the same as QuickLists::kMaxFavourites)
     constexpr size_t kMaxColourKeyLen = 24; // a folder colour's key, as kept (FolderColours.h)
     // A colour key as saved: 1 to kMaxColourKeyLen of a-z, 0-9, '_' and '-'. Anything else is
     // dropped on load with a warning (it's never drawn as text, but the file is untrusted).
@@ -296,6 +297,26 @@ namespace MacroTree
         // id. Result::Target is the copy. Folders are refused.
         Result Duplicate(Node& aMacro);
 
+        // --- Pinned favourites (docs/design.md, "Favourites and recently sent") ---
+        // The ids pinned to the top of the quick menu's Favourites, in the order you chose
+        // (saved as the top-level "pinned" list in macros.json, never exported). A pinned id
+        // that's gone, in the bin or no longer a favourite is skipped by the readers (QuickLists)
+        // and left out when saving. At most kMaxPinned.
+        const std::vector<uint64_t>& Pinned() const { return m_Pinned; }
+        bool IsPinned(uint64_t aId) const;
+        // Adds aId at the end. False (nothing changes) for 0, an id already pinned or a full list.
+        bool Pin(uint64_t aId);
+        // Takes aId out. False if it wasn't pinned.
+        bool Unpin(uint64_t aId);
+        // One place up or down (aDelta -1 / +1) among the pinned. False at either end or if not pinned.
+        bool MovePinned(uint64_t aId, int aDelta);
+        // Puts aId where aTargetId is (before it when moving up, after it when moving down: the
+        // drop of a drag). False if either isn't pinned or they are the same.
+        bool MovePinnedTo(uint64_t aId, uint64_t aTargetId);
+        // Drops the ids that aren't a favourite in the tree any more (gone, in the bin, unticked).
+        // Walks the library: for a click, never every frame. True if any went.
+        bool PrunePinned();
+
         // Gives aFolder the reserved Examples id. False (and nothing changes) if aFolder isn't a
         // folder in the tree, or a folder in the tree or the bin already has it.
         bool ClaimReservedId(Node& aFolder);
@@ -310,6 +331,7 @@ namespace MacroTree
         friend class TreeCopier;
         std::unique_ptr<Node> m_Root;
         std::vector<TrashItem> m_Trash;
+        std::vector<uint64_t>  m_Pinned;
         Extra                  m_RootExtra; // the "root" object's own fields from a newer version
         int                    m_FormatRead = kFormatVersion;
         std::string            m_SavedBy;

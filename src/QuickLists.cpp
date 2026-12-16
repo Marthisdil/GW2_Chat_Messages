@@ -7,6 +7,8 @@
 
 #include <nlohmann/json.hpp>
 
+static_assert(QuickLists::kMaxFavourites == static_cast<int>(MacroTree::kMaxPinned), "the two limits go together");
+
 namespace
 {
     bool ParseId(const std::string& s, uint64_t& aOut)
@@ -29,15 +31,39 @@ namespace
 
     using ActiveFn = std::function<bool(const MacroTree::Node&)>;
 
-    void CollectFavourites(const MacroTree::Node& aFolder, const ActiveFn& aActive, std::vector<QuickLists::Favourite>& aOut)
+    struct Collected
+    {
+        const std::vector<uint64_t>&          PinnedIds;
+        std::vector<QuickLists::Favourite>    Pinned;   // indexed like PinnedIds; Item null = not found
+        std::vector<QuickLists::Favourite>    Others;   // the unpinned favourites, tree order, capped
+        size_t                                FoundPinned = 0;
+        explicit Collected(const std::vector<uint64_t>& aIds) : PinnedIds(aIds), Pinned(aIds.size()) {}
+        bool Done() const
+        {
+            return FoundPinned >= PinnedIds.size() && Others.size() >= static_cast<size_t>(QuickLists::kMaxFavourites);
+        }
+    };
+
+    void CollectFavourites(const MacroTree::Node& aFolder, const ActiveFn& aActive, Collected& aOut)
     {
         for (const auto& c : aFolder.Children)
         {
-            if (aOut.size() >= static_cast<size_t>(QuickLists::kMaxFavourites)) return;
+            if (aOut.Done()) return;
             if (c->Favourite)
             {
-                const bool active = c->IsFolder() ? QuickLists::HasActive(*c, aActive) : (!aActive || aActive(*c));
-                aOut.push_back({c.get(), active});
+                const auto at = std::find(aOut.PinnedIds.begin(), aOut.PinnedIds.end(), c->Id);
+                const bool pinned = c->Id != 0 && at != aOut.PinnedIds.end();
+                if (pinned || aOut.Others.size() < static_cast<size_t>(QuickLists::kMaxFavourites))
+                {
+                    const bool active = c->IsFolder() ? QuickLists::HasActive(*c, aActive) : (!aActive || aActive(*c));
+                    QuickLists::Favourite f{c.get(), active, pinned};
+                    if (pinned)
+                    {
+                        QuickLists::Favourite& slot = aOut.Pinned[static_cast<size_t>(at - aOut.PinnedIds.begin())];
+                        if (!slot.Item) { slot = f; aOut.FoundPinned++; }
+                    }
+                    else aOut.Others.push_back(f);
+                }
             }
             if (c->IsFolder()) CollectFavourites(*c, aActive, aOut); // a favourite inside a favourite folder too
         }
@@ -107,6 +133,11 @@ bool QuickLists::CanAddFavourite(const MacroTree::Tree& aTree)
     return CountFavourites(aTree) < static_cast<size_t>(kMaxFavourites);
 }
 
+bool QuickLists::CanPin(const MacroTree::Tree& aTree, const MacroTree::Node& aNode)
+{
+    return aNode.Favourite || CanAddFavourite(aTree);
+}
+
 bool QuickLists::HasActive(const MacroTree::Node& aFolder, const std::function<bool(const MacroTree::Node&)>& aActive)
 {
     for (const auto& c : aFolder.Children)
@@ -118,7 +149,12 @@ QuickLists::Lists QuickLists::Build(const MacroTree::Tree& aTree, const Recent& 
                                     const std::function<bool(const MacroTree::Node&)>& aActive)
 {
     Lists out;
-    CollectFavourites(aTree.Root(), aActive, out.Favourites);
+    Collected got(aTree.Pinned());
+    CollectFavourites(aTree.Root(), aActive, got);
+    for (const Favourite& f : got.Pinned)
+        if (f.Item && out.Favourites.size() < static_cast<size_t>(kMaxFavourites)) out.Favourites.push_back(f);
+    for (const Favourite& f : got.Others)
+        if (out.Favourites.size() < static_cast<size_t>(kMaxFavourites)) out.Favourites.push_back(f);
     const size_t count = static_cast<size_t>(std::clamp(aRecentCount, 0, kMaxRecent));
     for (uint64_t id : aRecent.Ids())
     {

@@ -1672,18 +1672,68 @@ namespace
             return;
         }
         aNode.Favourite = aOn;
+        if (!aOn) s_Tree.Unpin(aNode.Id); // pinned means favourite: an unticked one can't stay pinned
         MarkDirty();
     }
 
-    // Favourite: listed at the top of the quick menu, wherever you are.
+    // Pins a folder or macro to the top of the quick menu's Favourites (pinning also ticks Favourite),
+    // or unpins it (it stays a favourite). Pinning needs room for one more favourite when it
+    // isn't one yet: refused, with the reason, like SetFavourite.
+    void SetPinned(Node& aNode, bool aOn, const char* aAction)
+    {
+        const bool pinned = aNode.Favourite && s_Tree.IsPinned(aNode.Id);
+        if (aOn == pinned) return;
+        if (!aOn)
+        {
+            s_Tree.Unpin(aNode.Id);
+            MarkDirty();
+            return;
+        }
+        if (!QuickLists::CanPin(s_Tree, aNode))
+        {
+            ShowError(aAction, Localization::Fmt(TR("You can have up to %d favourites. Untick one first, then pin \"%s\"."),
+                                                 QuickLists::kMaxFavourites, aNode.Name.c_str()));
+            return;
+        }
+        s_Tree.PrunePinned(); // old places of unticked or deleted items must not use up the list
+        s_Tree.Unpin(aNode.Id);
+        aNode.Favourite = true;
+        s_Tree.Pin(aNode.Id);
+        MarkDirty();
+    }
+
+    // Favourite: listed at the top of the quick menu, wherever you are. Pin to Favourites: at the
+    // top of that list, in the order you choose (greyed out while all the places are taken).
     void DrawFavouriteRow(Node& aNode)
     {
+        UiFont::Row row;
         bool fav = aNode.Favourite;
         if (ImGui::Checkbox(T("Favourite"), &fav)) SetFavourite(aNode, fav, T("Ticked Favourite"));
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Favourites are listed at the top of the quick menu on every map (faded where\n"
                               "they're not active), and marked with * in the library. Up to %d folders and macros."),
                               QuickLists::kMaxFavourites);
+
+        row.Next(UiFont::CheckboxWidth(T("Pin to Favourites")));
+        bool pin = aNode.Favourite && s_Tree.IsPinned(aNode.Id);
+        const bool canPin = pin || QuickLists::CanPin(s_Tree, aNode);
+        if (!canPin)
+        {
+            ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
+            ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        }
+        const bool clicked = ImGui::Checkbox(T("Pin to Favourites"), &pin);
+        if (!canPin)
+        {
+            ImGui::PopStyleVar();
+            ImGui::PopItemFlag();
+        }
+        if (clicked) SetPinned(aNode, pin, T("Ticked Pin to Favourites"));
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::SetTooltip("%s", canPin ? T("Puts it at the top of the quick menu's Favourites, above the others. Pinning\n"
+                                              "also ticks Favourite. Change the order with Move up and Move down in the\n"
+                                              "quick menu's right-click menu, or in the settings.")
+                                           : T("All the favourite places are taken: untick a favourite or unpin one first."));
     }
 
     // A folder's colour (docs/design.md, "Folder colours"): Default, then the palette's swatches, in
@@ -4644,6 +4694,65 @@ namespace
         return s_MenuTags.emplace(aMacro.Id, "  [" + tag + "]").first->second;
     }
 
+    // --- Pinning from the quick menu (docs/design.md, "Favourites and recently sent") ---------------
+    // Right-clicking an entry offers Pin to Favourites / Unpin / Move up / Move down. The click only
+    // records a request (s_PinRequest); ApplyPinRequest runs it once the menu is drawn, so the tree
+    // isn't changed while its entries are being drawn.
+    enum class EPin { None, Pin, Unpin, Up, Down };
+    struct PinRequest
+    {
+        EPin     Type   = EPin::None;
+        uint64_t Id     = 0;
+        uint64_t Target = 0; // Up / Down: the pinned entry it swaps places with
+    };
+    PinRequest            s_PinRequest;
+    std::vector<uint64_t> s_ShownPinned; // the pinned entries as the menu lists them this frame, in order
+
+    void ApplyPinRequest()
+    {
+        const PinRequest r = s_PinRequest;
+        s_PinRequest = {};
+        if (r.Type == EPin::None) return;
+        Node* node = s_Tree.Find(r.Id);
+        if (!node) return;
+        switch (r.Type)
+        {
+        case EPin::Pin:   SetPinned(*node, true, Fmt(T("Clicked Pin to Favourites on \"%s\" (quick menu)"), node->Name.c_str()).c_str()); break;
+        case EPin::Unpin: SetPinned(*node, false, ""); break;
+        case EPin::Up:
+        case EPin::Down:
+            if (s_Tree.MovePinnedTo(r.Id, r.Target)) MarkDirty();
+            break;
+        case EPin::None: break;
+        }
+    }
+
+    // The right-click menu on the last item drawn. Not drawn at all (no cost) until it's opened.
+    void DrawPinContext(const Node& n)
+    {
+        if (!ImGui::BeginPopupContextItem("##pinctx")) return;
+        const auto at = std::find(s_ShownPinned.begin(), s_ShownPinned.end(), n.Id);
+        if (at == s_ShownPinned.end() && !(n.Favourite && s_Tree.IsPinned(n.Id)))
+        {
+            const bool can = QuickLists::CanPin(s_Tree, n);
+            if (ImGui::MenuItem(T("Pin to Favourites"), nullptr, false, can)) s_PinRequest = {EPin::Pin, n.Id, 0};
+            if (!can && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", T("All the favourite places are taken: untick a favourite or unpin one first."));
+        }
+        else
+        {
+            if (ImGui::MenuItem(T("Unpin"))) s_PinRequest = {EPin::Unpin, n.Id, 0};
+            if (at != s_ShownPinned.end()) // listed this frame (not while a search is shown)
+            {
+                const bool first = at == s_ShownPinned.begin();
+                const bool last  = at + 1 == s_ShownPinned.end();
+                if (ImGui::MenuItem(T("Move up"), nullptr, false, !first)) s_PinRequest = {EPin::Up, n.Id, *(at - 1)};
+                if (ImGui::MenuItem(T("Move down"), nullptr, false, !last)) s_PinRequest = {EPin::Down, n.Id, *(at + 1)};
+            }
+        }
+        ImGui::EndPopup();
+    }
+
     // One macro entry: coloured by its first line's channel, its hotkey on the right, the preview
     // on hover. Clicking sends it (sending doesn't change the tree). aDim fades a favourite that
     // isn't active here; it still sends.
@@ -4675,6 +4784,7 @@ namespace
             ImGui::SetTooltip("%s", T("Linked to a text file, an advanced option that's off:\n"
                                     "turn on \"Advanced options\" on the addon's options page to send it."));
         else if (ImGui::IsItemHovered()) MacroPreviewTooltip(n, aDim);
+        DrawPinContext(n);
         if (clicked) SendMacro(n, ESendFrom::Menu);
     }
 
@@ -4689,6 +4799,7 @@ namespace
         ImGui::PushStyleColor(ImGuiCol_Text, color);
         const bool open = ImGui::BeginMenu(aLabel);
         ImGui::PopStyleColor();
+        DrawPinContext(aFolder);
         return open;
     }
 
@@ -4735,6 +4846,7 @@ namespace
                     // SEC-052: only a name with "##" is copied, not every folder every frame.
                     const bool open = ImGui::BeginMenu(LabelText::NeedsFix(n.Name) ? LabelText::Label(n.Name).c_str() : n.Name.c_str());
                     ImGui::PopStyleColor();
+                    DrawPinContext(n);
                     if (open)
                     {
                         DrawQuickMenuItems(n, aHere);
@@ -4896,6 +5008,21 @@ namespace
         }
     }
 
+    // A small pin in a box aW wide and aH high at aPos: a round head over a needle, tilted. Faded
+    // like the entry when it isn't active here.
+    void DrawPinIcon(const ImVec2& aPos, float aW, float aH, bool aActive)
+    {
+        ImVec4 c = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+        if (!aActive) c.w *= kDimAlpha;
+        const ImU32 col = ImGui::GetColorU32(c);
+        const float u  = std::min(aW, aH) * 0.5f;
+        const ImVec2 mid(aPos.x + aW * 0.5f, aPos.y + aH * 0.5f);
+        const ImVec2 head(mid.x + u * 0.28f, mid.y - u * 0.34f);
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddLine(ImVec2(mid.x - u * 0.55f, mid.y + u * 0.6f), head, col, std::max(1.0f, std::floor(u * 0.18f)));
+        dl->AddCircleFilled(head, u * 0.42f, col, 10);
+    }
+
     // Above the folders: the favourites (on every map; faded where they're not active) and the
     // recently sent macros that are active here.
     void DrawQuickLists(const Here& aHere)
@@ -4912,11 +5039,22 @@ namespace
         if (!ls.Favourites.empty())
         {
             ImGui::TextDisabled("%s", T("Favourites"));
+            // Pinned rows are marked with a pin at their left; with any pinned, every row of the
+            // list leaves room for it so the names line up.
+            s_ShownPinned.clear();
+            for (const QuickLists::Favourite& f : ls.Favourites)
+                if (f.Pinned) s_ShownPinned.push_back(f.Item->Id);
+            const float pinW = s_ShownPinned.empty() ? 0.0f : std::floor(ImGui::GetFontSize() * 1.0f);
             ImGui::PushID(1); // the same macro can be in the tree below too
             for (const QuickLists::Favourite& f : ls.Favourites)
             {
                 const Node& n = *f.Item;
                 ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
+                if (pinW > 0.0f)
+                {
+                    if (f.Pinned) DrawPinIcon(ImGui::GetCursorScreenPos(), pinW, ImGui::GetTextLineHeight(), f.Active);
+                    ImGui::Indent(pinW);
+                }
                 if (n.IsMacro()) DrawMenuMacro(n, label(n).c_str(), busy, !f.Active);
                 else if (BeginFolderMenu(n, label(n).c_str(), !f.Active))
                 {
@@ -4924,6 +5062,7 @@ namespace
                     DrawFavouriteFolderItems(n, aHere);
                     ImGui::EndMenu();
                 }
+                if (pinW > 0.0f) ImGui::Unindent(pinW);
                 ImGui::PopID();
             }
             ImGui::PopID();
@@ -4948,6 +5087,7 @@ namespace
         const int frame = ImGui::GetFrameCount();
         if (aSearch.LastFrame != frame - 1 && aSearch.LastFrame != frame) aSearch.Buf[0] = '\0';
         aSearch.LastFrame = frame;
+        s_ShownPinned.clear(); // filled by DrawQuickLists; empty while a search is shown
 
         const Here here = WhereAmI();
         // Favourites show on every map, so the menu has something to list whenever one is marked.
@@ -4982,6 +5122,7 @@ namespace
                 DrawQuickMenuItems(s_Tree.Root(), here);
             }
         }
+        ApplyPinRequest(); // after every entry is drawn: a right-click's pin, unpin or move
         ImGui::Separator();
         if (ImGui::MenuItem(s_ShowMainWindow ? T("Hide macro library") : T("Open macro library")))
             s_ShowMainWindow = !s_ShowMainWindow;
@@ -8438,6 +8579,105 @@ namespace
     // window (docs/design.md, "Settings window"). One function, so both always show the same
     // settings: they read and write the same values, and a change in one shows in the other at
     // once. Pop-ups opened here open and draw at the calling window's own ID level.
+    // The pinned favourites in their order (the settings' Quick menu part): drag a row by its handle
+    // onto another to take its place, or use the arrows; X unpins. The rows are worked out when the
+    // library changes (never a walk over it every frame).
+    struct PinnedRow
+    {
+        uint64_t    Id = 0;
+        std::string Label;
+    };
+    std::vector<PinnedRow> s_PinnedRows;
+    uint64_t               s_PinnedRowsGen = ~0ull;
+    constexpr const char*  kPinPayload     = "chatmsg_pinned_row";
+
+    void DrawPinnedSettings()
+    {
+        if (s_PinnedRowsGen != s_TreeGen)
+        {
+            s_PinnedRowsGen = s_TreeGen;
+            s_PinnedRows.clear();
+            const QuickLists::Lists ls = QuickLists::Build(s_Tree, QuickLists::Recent(), 0, nullptr);
+            for (const QuickLists::Favourite& f : ls.Favourites)
+            {
+                if (!f.Pinned) continue;
+                const std::string path = MenuPath(*f.Item);
+                s_PinnedRows.push_back({f.Item->Id, path.empty() ? f.Item->Name : f.Item->Name + "  (" + path + ")"});
+            }
+        }
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Pinned favourites, in the order they're listed:"));
+        HelpMarker(T("Pinned favourites sit at the top of the quick menu's Favourites. Pin one by right-clicking it in "
+                     "the quick menu, or tick \"Pin to Favourites\" in its editor. Drag a handle, or use the arrows, "
+                     "to change the order."));
+        if (s_PinnedRows.empty())
+        {
+            ImGui::TextDisabled("%s", T("None yet."));
+            return;
+        }
+
+        const float frame = ImGui::GetFrameHeight();
+        const int   count = static_cast<int>(s_PinnedRows.size());
+        uint64_t    unpin = 0, moveId = 0, moveTo = 0;
+        for (int i = 0; i < count; i++)
+        {
+            const PinnedRow& row = s_PinnedRows[static_cast<size_t>(i)];
+            ImGui::PushID(i);
+            const float left   = ImGui::GetCursorScreenPos().x;
+            const float right  = left + ImGui::GetContentRegionAvail().x;
+            const float rowTop = ImGui::GetCursorScreenPos().y;
+            UiFont::Row line;
+            ImGui::AlignTextToFramePadding();
+            GripHandle("##grip", frame, count > 1);
+            if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload() && count > 1) ImGui::SetTooltip("%s", T("Drag to move this favourite"));
+            if (count > 1 && ImGui::BeginDragDropSource())
+            {
+                ImGui::SetDragDropPayload(kPinPayload, &row.Id, sizeof(row.Id));
+                ImGui::TextUnformatted(row.Label.c_str());
+                ImGui::EndDragDropSource();
+            }
+            line.Next(UiFont::TextWidth(row.Label.c_str()));
+            ImGui::TextUnformatted(row.Label.c_str());
+            line.Next(frame);
+            if (ImGui::ArrowButton("##up", ImGuiDir_Up) && i > 0) { moveId = row.Id; moveTo = s_PinnedRows[static_cast<size_t>(i - 1)].Id; }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Move up"));
+            line.Next(frame);
+            if (ImGui::ArrowButton("##down", ImGuiDir_Down) && i + 1 < count) { moveId = row.Id; moveTo = s_PinnedRows[static_cast<size_t>(i + 1)].Id; }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Move down"));
+            line.Next(frame);
+            if (ImGui::Button("X##unpin", ImVec2(frame, frame))) unpin = row.Id;
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Unpin (it stays a favourite)"));
+
+            // A row takes the place of the one dropped on it: the line shows which side it lands on.
+            const float rowBottom = ImGui::GetCursorScreenPos().y;
+            if (const ImGuiPayload* peek = ImGui::GetDragDropPayload();
+                peek && peek->IsDataType(kPinPayload) && peek->DataSize == sizeof(uint64_t) &&
+                ImGui::BeginDragDropTargetCustom(ImRect(left, rowTop, right, rowBottom), ImGui::GetID("##pindrop")))
+            {
+                uint64_t dragged = 0;
+                std::memcpy(&dragged, peek->Data, sizeof(dragged));
+                int from = -1;
+                for (int k = 0; k < count; k++)
+                    if (s_PinnedRows[static_cast<size_t>(k)].Id == dragged) from = k;
+                if (from >= 0 && from != i)
+                {
+                    if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kPinPayload, ImGuiDragDropFlags_AcceptBeforeDelivery |
+                                                                                       ImGuiDragDropFlags_AcceptNoDrawDefaultRect))
+                    {
+                        const float half = ImGui::GetStyle().ItemSpacing.y * 0.5f;
+                        DrawDropLine(left, right, from < i ? rowBottom - half : rowTop - half);
+                        if (p->IsDelivery()) { moveId = dragged; moveTo = row.Id; }
+                    }
+                }
+                ImGui::EndDragDropTarget();
+            }
+            ImGui::PopID();
+        }
+        // After the loop, so the list isn't changed while it's drawn.
+        if (unpin != 0) { s_Tree.Unpin(unpin); MarkDirty(); }
+        else if (moveId != 0 && s_Tree.MovePinnedTo(moveId, moveTo)) MarkDirty();
+    }
+
     void DrawSettings(bool aOwnWindow)
     {
         s_SettingsInOwnWindow = aOwnWindow;
@@ -8566,6 +8806,7 @@ namespace
                     SaveRecent();
                 }
             }
+            DrawPinnedSettings();
 
             SettingsHeading(T("Map list"));
             DrawMapListOptions();

@@ -309,7 +309,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   options page's Backups and Restore tabs.
 - `src/QuickLists.*`: the quick menu's Favourites and Recently sent lists (`Recent`, `Build`) and
   the `"recently_sent"` / `"recent_count"` settings. No Nexus or ImGui dependency. Tested by
-  `tests/QuickListsTests.cpp`. The favourite mark itself is `Node::Favourite` (`MacroTree`).
+  `tests/QuickListsTests.cpp`. The favourite mark itself is `Node::Favourite` (`MacroTree`); the pinned
+  order is `Tree::Pinned` (saved as the top-level `"pinned"` list, never exported; `Build` lists the
+  pinned favourites first).
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it
   (`Uses`, `Count`), which can't be sent while it's off (`Blocked`: linked macros), the cooldown
   in effect (`CooldownSec`), and the `"advanced_options"` setting (`FromSettings`, off unless

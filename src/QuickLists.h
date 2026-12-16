@@ -43,6 +43,10 @@ namespace QuickLists
     // Whether one more may be marked (fewer than kMaxFavourites now).
     bool CanAddFavourite(const MacroTree::Tree& aTree);
 
+    // Whether aNode may be pinned: it's already a favourite (pinning needs no extra room), or one
+    // more favourite fits (pinning ticks Favourite too). Pinned items are always favourites.
+    bool CanPin(const MacroTree::Tree& aTree, const MacroTree::Node& aNode);
+
     // Whether a folder has a macro, at any depth, that aActive accepts.
     bool HasActive(const MacroTree::Node& aFolder, const std::function<bool(const MacroTree::Node&)>& aActive);
 
@@ -50,18 +54,23 @@ namespace QuickLists
     {
         const MacroTree::Node* Item = nullptr; // a folder or a macro
         bool Active = true; // a macro active here, or a folder with one inside (else shown dimmed)
+        bool Pinned = false; // in the order you chose, above the others
     };
 
     struct Lists
     {
-        std::vector<Favourite>              Favourites; // tree order, at most kMaxFavourites
+        // The pinned ones first, in the order you chose; then the other favourites in tree order.
+        // At most kMaxFavourites together.
+        std::vector<Favourite>              Favourites;
         std::vector<const MacroTree::Node*> Recent;     // newest first, without favourite macros
     };
 
     // What the quick menu shows at its top: every favourite folder and macro, wherever you are
     // (aActive only marks which are active here), then up to aRecentCount of the recently sent
     // macros that aActive accepts and aren't favourites. Ids that are gone (deleted, in the trash
-    // bin) are skipped. A file with more than kMaxFavourites marked shows the first ones.
+    // bin) are skipped. A file with more than kMaxFavourites marked shows the first ones in tree
+    // order, but never leaves out a pinned favourite for an unpinned one. A pinned id that isn't a
+    // favourite (any more) is ignored.
     Lists Build(const MacroTree::Tree& aTree, const Recent& aRecent, int aRecentCount,
                 const std::function<bool(const MacroTree::Node&)>& aActive);
 }
