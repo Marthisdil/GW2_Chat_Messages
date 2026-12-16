@@ -85,7 +85,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-066](#sec-066) | 2026-12-15 23:08 | - | `tools/draw_chat_icon.ps1`, `tools/draw_gear_icon.ps1` | GDI+ objects not disposed; `-OutDir` not mandatory | Not a bug | - |
 | [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
-| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Six clang-tidy findings the SEC-056 defines uncovered: two fixed, four false positives | Fixed (2), Accepted (4) | - |
+| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1295,8 +1295,9 @@ triage stands as first written.
 - `src/PerfRecorder.cpp:106` and `:174` (`bugprone-exception-escape`, lambdas): **Accepted**,
   false positives. `Storage::Post` jobs run inside `WorkQueue`'s catch. `NOLINT` with the
   reason.
-- CI's run saw two more `cert-err34-c` findings (`std::atoi`) that the local run didn't list;
-  see the PR for how they were handled.
+- `src/Checklist.cpp:407` and `:503` (`cert-err34-c`, `std::atoi`): **Fixed.** Only CI's clang-tidy
+  reports them (the local one doesn't); the numbers come from the checklist docs (digits only).
+  Now `std::strtol`, same result.
 
 ## Scan log
 

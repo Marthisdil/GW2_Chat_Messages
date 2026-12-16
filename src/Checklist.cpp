@@ -404,7 +404,7 @@ namespace Checklist
                 else if (StartsWith(line, "## Priority "))
                 {
                     part = EPart::Sessions;
-                    priority = std::atoi(line.c_str() + 12);
+                    priority = static_cast<int>(std::strtol(line.c_str() + 12, nullptr, 10));
                 }
                 else if (StartsWith(line, "## Report template")) part = EPart::Template;
                 else if (part == EPart::Progress || part == EPart::Sessions) part = EPart::Before;
@@ -500,7 +500,7 @@ namespace Checklist
                 {
                     if (!IsDigit(c[0].empty() ? 'x' : c[0][0])) continue; // the header and its --- line
                     Shot s;
-                    s.Number = std::atoi(c[0].c_str());
+                    s.Number = static_cast<int>(std::strtol(c[0].c_str(), nullptr, 10));
                     s.File   = Unquote(c[1]);
                     s.What   = Plain(c[2]);
                     s.UsedIn = Plain(c[3]);
