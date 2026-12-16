@@ -4123,9 +4123,10 @@ namespace
             s_LinkRoundGen = s_TreeGen;
             s_LinkRoundAt  = std::min(s_LinkRoundAt, s_LinkRound.size());
         }
-        // aNow never reads the clock: Ui::Shutdown calls it outside a frame (SEC-050). The time
-        // only schedules the next regular round, which keeps its old time then.
+        // The clock only schedules the next regular round, a second after this one. Unloading
+        // never reads it: Ui::Shutdown calls this outside a frame (SEC-050).
         bool newRound = aNow;
+        if (aNow && !s_Unloading) s_NextLinkSync = ImGui::GetTime() + kLinkSyncEverySec;
         if (!aNow && s_LinkRoundAt >= s_LinkRound.size())
         {
             const double now = ImGui::GetTime();
