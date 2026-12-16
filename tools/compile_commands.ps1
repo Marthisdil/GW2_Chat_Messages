@@ -42,6 +42,13 @@ try {
     }
     $includes = Values "//m:ItemDefinitionGroup/m:ClCompile/m:AdditionalIncludeDirectories" | ForEach-Object { (Expand $_).TrimEnd("\") }
     $defines  = Values "//m:ItemDefinitionGroup/m:ClCompile/m:PreprocessorDefinitions"
+    # The recorder and the character lab are defined only in groups that aren't "Release" ones
+    # (local builds, never GitHub Actions), so Values skips them. Add them here so clang-tidy and
+    # clangd audit PerfRecorder, CharLab, CharLabRun and CharLabUi instead of their compiled-out
+    # shells (SEC-056). This only changes what clang reads for analysis, never the DLL.
+    foreach ($d in "CHATMSG_PERF_RECORDER", "CHATMSG_CHAR_LAB") {
+        if ($defines -notcontains $d) { $defines += $d }
+    }
 
     # clang-cl understands MSVC flags, so the commands look like the real build.
     $common = @("clang-cl", "/std:c++17", "/EHsc", "/MT", "/W3", "--target=x86_64-pc-windows-msvc")

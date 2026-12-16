@@ -103,7 +103,7 @@ namespace
         std::string text;
         text.swap(s_Pending);
         const std::filesystem::path file = s_File;
-        Storage::Post([file, text = std::move(text)] {
+        Storage::Post([file, text = std::move(text)] { // NOLINT(bugprone-exception-escape): Storage::Post jobs run inside WorkQueue's catch
             if (!Storage::AppendText(file, text, false)) s_WriteFailed = true;
         });
     }
@@ -171,7 +171,7 @@ bool PerfRec::Start(int aMinutes, std::string& aError)
     const std::string header = Perf::Header(kVersionText, BuildStamp::Text(), aMinutes);
     s_Bytes = header.size();
     const std::filesystem::path file = s_File;
-    Storage::Post([file, header] {
+    Storage::Post([file, header] { // NOLINT(bugprone-exception-escape): Storage::Post jobs run inside WorkQueue's catch
         if (!Storage::AppendText(file, header, true)) s_WriteFailed = true;
     });
     s_On    = true;

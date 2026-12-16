@@ -116,6 +116,8 @@ around it.
    ```
    `-Changed` compares the current branch with `main`; add `-Base <tag>` to compare with the
    last release tag instead. A changed header also audits its `.cpp`.
+   If git can't compare with the base (a mistyped or unfetched name) the script says so and
+   exits 2; it never reports "nothing to audit" for that.
 2. A security review of the diff: Claude Code's `/security-review` command reviews the
    pending changes on the current branch. Mention `docs/security-review.md` so it uses the
    project's scope and rules.
@@ -143,5 +145,7 @@ around it.
 The clangd plugin and editors with clangd use the same `build\compile_commands.json` and
 `.clang-tidy`, so the same warnings show up while editing. If clangd reports missing headers,
 build Release once (the build stamp header comes from the build) or run
-`tools\compile_commands.ps1 -Force`. clangd must be on PATH (`C:\Program Files\LLVM\bin`) for
+`tools\compile_commands.ps1 -Force`. The commands always define `CHATMSG_PERF_RECORDER` and
+`CHATMSG_CHAR_LAB` (analysis only, never the DLL), so the recorder and the character lab are
+audited too. clangd must be on PATH (`C:\Program Files\LLVM\bin`) for
 the plugin to find it.

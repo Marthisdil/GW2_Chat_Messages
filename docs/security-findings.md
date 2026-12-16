@@ -72,10 +72,10 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-053](#sec-053) | 2026-12-15 23:08 | - | `src/Ui.cpp:2161` (`MakeExportText`) | `aNodes.front()` on an empty list | Not a bug | - |
 | [SEC-054](#sec-054) | 2026-12-15 23:08 | - | `src/Checklist.cpp` (`FillCommand`) | `<addon>` inside double quotes; locale-dependent `<cctype>` | Not a bug | - |
 | [SEC-055](#sec-055) | 2026-12-15 23:08 | - | `src/Storage.cpp:682` (`SaveSetting`) | Null key or a non-object `settings.json` | Not a bug | - |
-| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Open | - |
-| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Open | - |
+| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Fixing | - |
+| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Fixing | - |
 | [SEC-058](#sec-058) | 2026-12-15 23:08 | - | `tools/localization.ps1`, `virustotal_scan.ps1`, `perf_report.ps1`, `update_screenshots.ps1`, `set_version.ps1` | Parser and error-handling edge cases in the automation scripts | Not a bug | - |
-| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Open | - |
+| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Fixing | - |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
 | [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Fixing | - |
@@ -85,6 +85,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-066](#sec-066) | 2026-12-15 23:08 | - | `tools/draw_chat_icon.ps1`, `tools/draw_gear_icon.ps1` | GDI+ objects not disposed; `-OutDir` not mandatory | Not a bug | - |
 | [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
+| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1156,7 +1157,8 @@ triage stands as first written.
 - **Proposed fix:** always add the two defines to the analysis commands (they only change what
   clang reads, never the DLL), and say so in the script. Then run `run_audit.ps1 -Tests` and
   fix or accept what it finds.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix: always add the two defines to the analysis commands.
+- **Status:** Fixing.
 
 ### SEC-057
 
@@ -1173,7 +1175,12 @@ triage stands as first written.
   `$LASTEXITCODE` is checked).
 - **Proposed fix:** check `$LASTEXITCODE` after each `git` call in `-Changed` mode and `exit 2`
   ("the audit couldn't run") on a failure.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix: check `$LASTEXITCODE` after each `git` call.
+- **Also fixed (Opus review of the fix):** with exactly one name from the first `git diff`,
+  `$names` was a string and `+=` glued the names into one (`src/A.cppsrc/B.cpp src/C.cpp`), so
+  `Test-Path` dropped them and the script said "No C++ files" and exited 0. Each result is now
+  wrapped in `@(...)`.
+- **Status:** Fixing.
 
 ### SEC-058
 
@@ -1209,7 +1216,12 @@ triage stands as first written.
   committed), so no `git add` short of `-f` stages it, whatever the spelling. In the hook: match
   `git` case-insensitively with an optional `.exe` (and a path in front), strip quotes before
   `BROAD`, and block an add and a commit chained in one command.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix the hook as proposed (case, `.exe`, path, quotes, add plus commit in one command). The `.git/info/exclude` line is local and waits for the owner.
+- **Also fixed (Opus review of the fix):** `git stage` (an alias of `add`) is matched too, and
+  quotes are dropped only in an add's arguments, so a commit message that mentions an add isn't
+  blocked. Globs like `git add docs/*.txt` stay uncovered by the hook; the exclude line covers
+  them.
+- **Status:** Fixing.
 
 ### SEC-060
 
@@ -1289,6 +1301,28 @@ triage stands as first written.
 - **Decision: Accepted.** Test hygiene, with no effect on the addon: `run_tests.ps1` runs
   `UnitTests.exe` from the repository root (`Push-Location $root`), a missing fixture fails its
   checks visibly, and the fixed temp folders only collide if two test runs overlap.
+
+### SEC-069
+
+- **Found:** 2026-12-15 UTC, by `tools\run_audit.ps1 -Tests` after SEC-056's fix (the recorder
+  and the character lab are now compiled into the analysis). Found in the Opus review of PR #239.
+- **Severity:** Info. **Where:** see each bullet.
+- `src/CharLabRun.cpp` `~Restore` (`bugprone-exception-escape`): **Fixed.** The destructor
+  called `Run()`, which assigns `std::string`s, so an out-of-memory throw would end the game.
+  It now catches everything.
+- `src/Checklist.cpp:410` (`bugprone-branch-clone`): **Fixed.** Two identical arms merged;
+  behaviour unchanged.
+- `src/CharLabRun.cpp:130` (`clang-analyzer-deadcode.DeadStores`): **Accepted**, false
+  positive. `emptied` is read by `SeqAfter`'s destructor through its reference. `NOLINT` with
+  the reason.
+- `src/CharLabRun.cpp:364` (`bugprone-empty-catch`): **Accepted**, on purpose. The key-ups are
+  already sent; only the log words may throw. `NOLINT` with the reason.
+- `src/PerfRecorder.cpp:106` and `:174` (`bugprone-exception-escape`, lambdas): **Accepted**,
+  false positives. `Storage::Post` jobs run inside `WorkQueue`'s catch. `NOLINT` with the
+  reason.
+- `src/Checklist.cpp:407` and `:503` (`cert-err34-c`, `std::atoi`): **Fixed.** Only CI's clang-tidy
+  reports them (the local one doesn't); the numbers come from the checklist docs (digits only).
+  Now `std::strtol`, same result.
 
 ## Scan log
 
