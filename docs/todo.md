@@ -1,15 +1,23 @@
 # To-do and ideas
 
 A place to collect ideas, brainstorming and possible features before they are designed or built.
-Items here are **not decided**. Once an item is agreed, move it into `docs/design.md` (or a PR)
-and remove it here.
+Items here are **not decided** until the owner agrees them. The sections:
 
-The sections are in priority order: what comes next after the first release, then requests from
-players, quick wins, bigger features, later items, and new ideas still to discuss. Within each
-section, items are in priority order too. Items inside a section are lettered (a, b, c ...) so they are easy to point at and reorder; a
-letter changes when an item moves. (On 2026-12-14 "Requests from players" became section 2
-and the later sections moved up by one; dated "moved from section N" notes written before that
-use the old numbers.)
+- **Sections 1 to 6** hold what is still open. Once an item is agreed and built, its full details
+  live in `docs/design.md`; the item here is struck through and moved to **section 7, Completed**
+  (a short entry: the struck-through title, the date built, the PR, and where in `docs/design.md`
+  the details are).
+- **Section 7, Completed:** features and updates we built from this list, struck through.
+- **Section 8, Removed:** only items we decided **not** to implement, struck through, with the
+  date and "owner". The text stays as the record, so the idea isn't suggested again by accident.
+
+The open sections are in priority order: what comes next after the first release, then requests
+from players, quick wins, bigger features, later items, and new ideas still to discuss. Within each
+section, items are in priority order too. Items inside a section are lettered (a, b, c ...) so
+they are easy to point at and reorder; a letter changes when an item moves or is taken out. (On
+2026-12-14 "Requests from players" became section 2 and the later sections moved up by one; on
+2026-12-16 "Completed" became section 7 and "Removed" section 8. Dated "moved from section N"
+notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
@@ -52,7 +60,7 @@ in-game checks are session AJ (all passed). The full audit of the input path is 
 and D were scanned clean (PRs #220 to #222), and area C was skipped by the owner (its only
 change is the licence line). **Still open, kept in section 3:** the "pasted" tags and the
 picker's paste list ("Pasted lines: the follow-ups"). ("Replace a character the game can't take
-with the nearest one" was removed on 2026-12-14: see section 7.) The rest of this item is the record of the decision, kept because
+with the nearest one" was removed on 2026-12-14: see section 8.) The rest of this item is the record of the decision, kept because
 `CLAUDE.md`, `docs/design.md` and the lab docs refer to its steps by number.
 
 *(History from here: how the decision was reached.)* The game only takes typed characters from the PC's code page, so a line with ★, ♥ or an emoji
@@ -80,7 +88,7 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
 **The plan, in order:**
 
 1. **No new sending path:** "Replace a character the game can't take with the nearest one"
-   (removed 2026-12-14, section 7) and the clearer red line; the picker (section 4) offers only what this PC can
+   (removed 2026-12-14, section 8) and the clearer red line; the picker (section 4) offers only what this PC can
    type. Done in the wiki 2026-12-10: the chart of usable characters with Alt codes, and the FAQ's
    why.
 2. **Experiments, no clipboard code of ours.** A local-only lab (a compile-time switch like the
@@ -428,6 +436,62 @@ Proposed (to settle when it's built):
   tooltip, the setting, the confirmation window, and an existing hand-ordered library keeping its
   order after the update.
 
+### g) Quick Start Guide (a wiki page) (added 2026-12-16, owner)
+
+**The owner's request (2026-12-16, verbatim):**
+
+```text
+Quick Start Guide - generate a new wiki page with a quick start guide - quick step by step, with some screenshots, creating a macro, folder, marking a favorite, creating a new button on screen, etc. keep it updated as we add new, main, features. at the top of the readme, have a link to the quick start guide wiki entry
+```
+
+Decided (owner, 2026-12-16):
+- **Default setup only:** the guide shows the default setup (**Advanced options off**), with one
+  line pointing to the full wiki pages for everything else.
+- **Screenshots:** they get new ids in `docs/screenshots.md` when the page is built (next id as
+  listed there), grouped with the other first-run pictures.
+- **A new wiki page** (`docs/wiki/Quick-Start-Guide.md`) goes into `_Sidebar.md` and gets a link
+  from `Home.md`, in the same order in both (`CLAUDE.md`, Wiki).
+- **The README link** goes at the very top, above the status note.
+- **Kept up to date:** every PR that adds a main feature updates the guide in the same PR (the
+  wiki rule already asks for the right pages; this page joins that list).
+- Steps to cover: make a macro, make a folder, send it, mark a favourite, pin it, put a button on
+  the screen, and where the settings and the Help (?) menu are. It follows the **New** button of
+  item h below once that is built.
+- **Advanced options: n/a** (documentation, not a feature of the addon).
+- **Model:** Sonnet (docs only).
+
+### h) One **New** button in the library (added 2026-12-16, owner)
+
+**The owner's request (2026-12-16, verbatim):**
+
+```text
+Change New Macro and New Folder buttons on the library to just a New button. When clicked, a dropdown opens allowing you to select from Macro, Folder, Button, and Chained Macro (greyed out until we add that feature). Clicking Macro opens the new macro process at the current location (top level if nothing, folder if in a folder). Same for new folder (actions work same as if clicking the current New Macro or New Folder buttons). New Button opens a selection where the user can select an existing macro or folder to create the button for (and if there's a checkbox associated to the macro/folder in the library now to create a button, check it - process same as if they created one from the library). Same for the Chained Macro function (will attach to the new feature once implemented)
+```
+
+Decided (owner, 2026-12-16):
+- **The button:** a single **New ▾** in the toolbar replaces **New macro** and **New folder**. The
+  dropdown lists **Macro**, **Folder**, **Button** and **Chained macro**. **Macro** and **Folder**
+  do exactly what the two old buttons did (the new item goes where the selection is: inside the
+  selected folder, else at the top level).
+- **Button picker:** **Button** opens a picker of existing macros and folders. An item that
+  already has a button on the screen is marked "has a button"; choosing it makes its button
+  visible again if it was hidden, and never creates a duplicate, since there is one button per
+  macro or folder (as built, `docs/design.md`, "On-screen buttons"). Choosing any other item ticks
+  **Show a button on the screen** on it, exactly like the library box.
+- **Chained macro** is greyed out, with a tooltip saying chains aren't there yet, until chained
+  macros are built (section 3, "Chained macros"); then it opens the same kind of picker for a
+  chain's button.
+- **To update when it's built** (they all point at the old buttons): the screenshots in
+  `docs/screenshots.md` that show the toolbar, the in-game checks in `docs/in-game-tests.md` that
+  press **New macro** or **New folder** (mark them `*(re-test: ...)*`), the welcome tour's toolbar
+  step (`src/Welcome.cpp`, "New folder and New macro", a `TX` text, translated in de, fr and es),
+  the wiki pages that name the buttons (The macro library, Editing macros), and the Quick Start
+  Guide (item g).
+- **Frame rate:** a button and a pop-up; the picker builds its list when it opens (cached on
+  `s_TreeGen`), never per frame.
+- **Advanced options: no.** It is how every player creates things: not rare, not surprising, and
+  nothing to do with ArenaNet's macro policy. It works the same with the box off and on (the
+  Chained macro entry is shown greyed either way).
 
 
 ## 2. Requests from players
@@ -440,49 +504,13 @@ moves into the section where it fits, or into `docs/design.md`.
 
 No player requests yet (the issue log was empty on 2026-12-14).
 
-On 2026-12-14 the owner moved two of their own quick wins up here, to be built next (on
-2026-12-15 the quick menu's pointer item joined the first one, and both were revised):
-
-### a) ~~Keep the quick menu open until a macro is sent~~ (added 2026-12-13, owner; revised 2026-12-15, owner; built 2026-12-16, moved to `docs/design.md`)
-
-**Built** together with item b (`feature/quick-menu-window`): see `docs/design.md`, "Quick menu
-window". Owner's answers of 2026-12-16: folders open in place, kept while the menu is open and all
-closed at the next opening; **Close the quick menu after this many idle seconds** 0-120, 0 = never
-(default), with keep-open on or off; the menu at most 60% of the screen's height, then its list
-scrolls; the Quick Access right-click menu unchanged; what the menu shows unchanged. Also decided
-while building (owner, 2026-12-16): the key no longer puts the cursor in the search box (you click
-it, so the game keeps its keys), and a refused send leaves the menu open. The folder-in-place list
-is one function (`DrawFolderList`) for item c's folder windows. Advanced options: no. In-game
-session AM, the re-tests G2, P7 and P10, and screenshots #73 and #74 are open.
-
-### b) ~~Open the quick menu where you want it~~ (added 2026-12-13, owner; revised 2026-12-15, owner; built 2026-12-16, moved to `docs/design.md`)
-
-**Built** with item a: the window opens at the pointer, pulled fully onto the screen; a thin
-strip drags it; **Keep it here** opens it at the remembered spot (saved relative to the screen
-size). The key is still the Nexus InputBind. See `docs/design.md`, "Quick menu window".
-
-### c) ~~A button on the screen for a macro or a folder~~ (added 2026-12-13, owner; reworked 2026-12-15, owner; built 2026-12-16, moved to `docs/design.md`)
-
-**Built** (`feature/screen-buttons`): see `docs/design.md`, "On-screen buttons". Owner's answers
-of 2026-12-16 to its open points: while unlocked, a grip at the button's left drags it and a
-click on the button always sends (locked: no grip); right-click: Lock/Unlock, Hide this button,
-Open in the library; show/hide all with a new Nexus InputBind ("Show/hide on-screen buttons",
-no default key) and a Quick Access right-click entry; the look: the name cut to fit with a thin
-bar in the first line's channel colour, a folder symbol and its name for a folder, the size from
-the text size setting, no icons; a macro not active here is dimmed and doesn't send (no option to
-hide it); random-line macros allowed, their tooltip listing every possible line ("one of these,
-at random"); the folder window closes on a click outside it (not on its own button), has no
-idle timer, is at most 60% of the screen's height (then scrolls) and opens on whichever side has
-room, always fully on screen; the box sits next to **Favourite** and **Pin to Favourites** for
-macros and folders; the folder window reuses the quick menu window's folder-in-place list
-(`DrawFolderList`) without search or Recently sent. The window (`DrawScreenButtonWindow`) is
-written so a chain adds Prev/Next and a step counter without rewriting it (design.md says how).
-Advanced options: no. In-game session AN and screenshots #75 and #76 are open (#71 changed).
+Everything the owner moved here to be built next (the quick menu window and the on-screen
+buttons) is built: see section 7, Completed.
 
 ## 3. Quick wins
 
 Small, low-risk items, smallest and safest first. Everything built from this section so far is
-in `docs/design.md`, under the names the items had here.
+in `docs/design.md` (and listed in section 7, Completed, from 2026-12-12 on).
 
 Dropped 2026-12-03 (owner): "Brainstorm: catch keys that Windows gives to other programs" (find
 which key another program's Windows shortcut took during **Set...**). Not worth it: Windows never
@@ -492,16 +520,7 @@ keylogger to anti-virus tools, and raw input would replace the game's own. The *
 already tells the player to pick a different key, and a set hotkey that's taken still gets the
 editor's red line and the Check my setup line.
 
-### a) ~~Pin to Favourites~~ (added 2026-12-07, owner; built 2026-12-15, moved to `docs/design.md`)
-
-**Built** (`feature/pin-favourites`): see `docs/design.md`, "Favourites and recently sent", "Pin to
-Favourites". Owner's choices of 2026-12-15: pinned means favourite; a top-level `"pinned"` list in
-`macros.json` (additive); pinned items inside pinned or favourite folders are listed on their own
-too; pinned rows are faded when not active here; Advanced options: no. Left out on purpose:
-dragging inside the quick menu (the todo's fallback was used: Move up / Move down there, and
-grab handles in the settings' pinned list). In-game session AL and screenshots #70-#72 are open.
-
-### b) Pasted lines: the follow-ups (added 2026-12-12, owner: left out of the paste path's PR)
+### a) Pasted lines: the follow-ups (added 2026-12-12, owner: left out of the paste path's PR)
 
 The paste path (section 1, "Special characters the code page lacks"; `docs/design.md`, "Pasting
 characters the code page lacks") sends a line with symbols the code page lacks by pasting it.
@@ -523,7 +542,7 @@ Two things were left out of its PR:
    2026-12-10), and the hover says "Pasted into chat (no Alt code)". Characters on neither list
    stay dimmed ("Can't be sent from this PC"). **Advanced option?** No: the same as the picker.
 
-### c) Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
+### b) Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
 
 The library window costs about 0.55 ms a frame while it's open (0.04 ms while you play with it
 closed): X6 with `b01dbfd`, 0.96% of the frame. The numbers are on the wiki page `Frame-Rate.md`
@@ -550,7 +569,7 @@ un_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
 
 **Advanced option:** no. It's how the addon works for everyone.
 
-### d) Frame rate B: numbers for an everyday library (moved from section 1, 2026-12-09)
+### c) Frame rate B: numbers for an everyday library (moved from section 1, 2026-12-09)
 
 A recording with a small library (a few dozen macros), whose numbers go on `Frame-Rate.md` next
 to the ~1,050-macro sample library's. **Model:** Sonnet (the owner records; the PR is docs only).
@@ -567,7 +586,7 @@ Process:
 
 **Advanced option:** no. It's how the addon works for everyone.
 
-### e) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21)
+### d) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -600,10 +619,10 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### f) Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
+### e) Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
 
 **Moved here from section 3 (owner, 2026-12-13) to be planned and built together with "A button on
-the screen for a macro or a folder" (section 2, item c)**: the two share one window kind, one way
+the screen for a macro or a folder" (section 7, Completed)**: the two share one window kind, one way
 to point at a macro and one send path. **The single button is built (2026-12-16):** see
 `docs/design.md`, "On-screen buttons", and its last point, "How chained macros will plug in": a
 chain's window is `DrawScreenButtonWindow` (`src/Ui.cpp`, rules in `src/OnScreenButtons.*`) with
@@ -715,7 +734,7 @@ review the above feature request, analyze its feasibility, ask me as many clarif
 - **ArenaNet's macro policy:** each click sends one macro once, started by the player, the same
   as the quick menu or Send now. Nothing sends on its own or moves by itself, and there are no
   hotkeys. Mention chains with the multi-line sending when registering with Raidcore.
-- **Related:** "A button on the screen for a macro or a folder" (section 2) and the on-screen icon bar (section
+- **Related:** "A button on the screen for a macro or a folder" (built, section 7) and the on-screen icon bar (section
   4) are also small windows with a button per macro; build them with the same window rules
   (move, lock, hide during loading screens and cutscenes, a click never reaches the game).
 
@@ -757,7 +776,7 @@ pack for an event, raid, whatever."
 - **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
   are versioned and updated (and what happens to a pack the player already imported).
 
-### g) How often each macro is used (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
+### f) How often each macro is used (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
 
 Count sends and the last send per macro (in `settings.json`, by id, like Recently sent), show
 them in the editor's header ("Sent 34 times, last 3 days ago"), and add "Not sent in 30 days" to
@@ -768,7 +787,7 @@ the search's filters, to tidy a library that has grown.
 **Advanced option?** No: read-only numbers. (Off switch in the settings for those who'd rather
 not keep them.)
 
-### h) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
+### g) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
 
 A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
 `tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
@@ -778,6 +797,57 @@ format change shows up as a schema change.
 
 **Advanced option?** No: documentation and tests, nothing in game.
 
+### h) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner)
+
+**The owner's request (2026-12-16, verbatim):**
+
+```text
+Brainstorm the idea of themes for the look/feel of the library, windows, buttons, etc. We need to determine IF it's possible with the Nexus framework, and, if so, coming up with how to implement, etc. If it IS possible, we need to also create a wiki page on creating themes for users, as well as brainstorm the idea of a new repo for themes and user submissions in a library they can select from
+```
+
+**Who it's for (owner, 2026-12-16):** players who don't use Pie UI, or who use it but have the
+**Use Pie UI's theme** box unticked. When that box is ticked, Pie UI's theme is followed, as now
+(`src/PieTheme.*`, `docs/design.md`, "Pie UI theme"), and it **wins over our own themes**.
+
+Points for the brainstorm (nothing is decided; the first job is to answer "is it possible"):
+- **Feasibility with Nexus:** very likely yes, in the way the Pie UI theme already works: ImGui
+  1.80 style colours (`ImGuiCol_*`) and sizes (rounding, padding, borders) pushed around **our own
+  windows only** and popped after, never changed on Nexus' shared ImGui context, which the game's
+  other addons and Nexus' own windows use. To check: which parts are drawn outside our push
+  (popups, tooltips, the on-screen buttons, the quick menu window, Nexus' options page), fonts
+  (a theme can't add fonts; the Text size setting stays separate) and anything an ImGui 1.80
+  style can't express (gradients, images, per-widget shapes).
+- **Settings:** whether the setting becomes one **Theme** choice (Default, our built-in themes,
+  and **Pie UI** as one of its options, which keeps "Use Pie UI's theme" as that option and wins
+  as it does now), or stays a separate box next to a theme dropdown. A single choice is simpler to
+  explain; a saved `"pie_ui_theme"` setting must keep its meaning (`CLAUDE.md`: never give a
+  setting a new meaning under the same name), so a new key (for example `"theme"`) and an
+  additive migration.
+- **A theme file format:** a small JSON file (a name, an author, a format number, colours as
+  hex values per style slot, a few sizes), versioned like the language files. It is an
+  **untrusted input** (a player or a download can supply one): size and depth caps, only known
+  keys, colour and number ranges checked, unknown fields ignored (`FromNewer`), never code or
+  paths. When it's built: `docs/security-review.md` gets it, and a changes-only scan covers it.
+  The rules live in a pure module with tests (like `PieTheme` and `Localization`), no Nexus or
+  ImGui dependency.
+- **A wiki page on making themes** (only if feasible): the file format, each colour slot with a
+  screenshot, where to put the file, and how to share one. It goes into `_Sidebar.md` and
+  `Home.md`; the Quick Start Guide (section 1, item g) links to it.
+- **A themes repository with user submissions:** a separate GitHub repository where players
+  submit a theme (an issue or PR form), each reviewed and checked before it's published
+  (validated against the format, size limits, readable contrast), with a preview picture. It is
+  like the chain packs repository idea (section 3, "Chained macros"): the addon lists the themes
+  from an **address built into the addon** (never one from a file or a macro), fetched through
+  `Http` on a worker thread and shown in a picker; a download goes through the same checks as a
+  theme file. Open: who reviews, the licence for submitted themes, versioning and updates.
+- **Frame rate:** a theme is a handful of style pushes per window per frame, the same cost as the
+  Pie UI theme today; nothing per macro. The picker's list is cached.
+- **Advanced options (to decide in the brainstorm):** proposed **no** for picking a built-in
+  theme (a look, nothing surprising, off means the default look). A downloaded or hand-made theme
+  file, or the repository browser, could sit behind the box or behind its own opt-in, like the
+  own language files (`"own_language_files"`); to decide with the format.
+- **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
+  with the box off and on; the welcome tour and error window must stay readable in all of them.
 
 
 ## 4. Bigger features
@@ -1168,7 +1238,7 @@ character or profession were dropped (not needed), and timed lines moved to sect
 2026-12-02 (owner) ten ideas were rated for difficulty and moved: the channel tags, the setup
 check, folder colours and the send log to section 2; the test checklist, sharing as text, the
 chat link picker, starter packs, the tabbed editor and translator mode to section 3.
-On 2026-12-14 (owner) five ideas were removed (see section 7) and five new ones added at the end
+On 2026-12-14 (owner) five ideas were removed (see section 8) and five new ones added at the end
 (suggested by Claude from what is built, removed and still open; the owner rates them).
 
 ### a) Lock the library (added 2026-12-02, brainstorm)
@@ -1318,9 +1388,43 @@ macros sit among the old ones.
 **Advanced option?** No: a marker only, no behaviour change.
 
 
-## 7. Removed
+## 7. Completed
 
-Items the owner took off the list (2026-12-14). The title is struck through; the text stays as the record, so the idea is not suggested again by accident. Removed items are never deleted outright.
+Features and updates we built from this list (from 2026-12-12 on; earlier ones were taken out of
+this file as they were built, and `docs/design.md` marks them "built ... from the todo list"). The
+title is struck through; the full details, with the owner's decisions, are in the `docs/design.md`
+section named. Only items we decided **not** to implement go to section 8, Removed.
+
+### a) ~~Help (?) button in the library's toolbar~~ (added 2026-12-12, owner; built 2026-12-12, [PR #212](https://github.com/Marthisdil/GW2_Chat_Messages/pull/212))
+
+Details: `docs/design.md`, "Help menu". Advanced options: no.
+
+### b) ~~Special characters the code page lacks: the paste path~~ (added 2026-12-09, plan agreed 2026-12-10, owner; built 2026-12-12, [PR #213](https://github.com/Marthisdil/GW2_Chat_Messages/pull/213), released 2026-12-13)
+
+Details: `docs/design.md`, "Pasting characters the code page lacks". The decision record stays in
+section 1, item b, because `CLAUDE.md` and the lab docs refer to its steps by number. Advanced
+options: no.
+
+### c) ~~Pin to Favourites~~ (added 2026-12-07, owner; built 2026-12-15, [PR #243](https://github.com/Marthisdil/GW2_Chat_Messages/pull/243))
+
+Details: `docs/design.md`, "Favourites and recently sent" (the **Pin to Favourites** point). In-game
+session AL; screenshots #70 to #72. Advanced options: no.
+
+### d) ~~Keep the quick menu open until a macro is sent, and open it where you want it~~ (added 2026-12-13, owner; revised 2026-12-15, owner; built 2026-12-16, [PR #245](https://github.com/Marthisdil/GW2_Chat_Messages/pull/245))
+
+Two todo items (2a and 2b), built together as the hotkey quick menu window. Details:
+`docs/design.md`, "Quick menu window". In-game session AM; screenshots #73 and #74. Advanced
+options: no.
+
+### e) ~~A button on the screen for a macro or a folder~~ (added 2026-12-13, owner; reworked 2026-12-15, owner; built 2026-12-16, [PR #247](https://github.com/Marthisdil/GW2_Chat_Messages/pull/247))
+
+Details: `docs/design.md`, "On-screen buttons" (its last point says how chained macros will plug
+in). In-game session AN; screenshots #75 and #76. Advanced options: no.
+
+
+## 8. Removed
+
+Items the owner decided **not** to implement (first batch 2026-12-14). The title is struck through; the text stays as the record, so the idea is not suggested again by accident. Removed items are never deleted outright. Built items go to section 7, Completed, not here.
 
 ### a) ~~Replace a character the game can't take with the nearest one (added 2026-12-10, owner: step 1 of "Special characters the code page lacks")~~
 
