@@ -159,6 +159,7 @@ namespace
     double s_SaveAt     = 0.0;
     uint64_t s_TreeGen  = 0; // counts the library's changes (MarkDirty), for the backups
     bool   s_SaveFailed = false;
+    bool   s_Unloading  = false; // in Ui::Shutdown, outside a frame: no ImGui clock (SEC-050)
 
     // Messages from loading, shown until dismissed.
     std::vector<std::string> s_LoadMessages;
@@ -381,7 +382,7 @@ namespace
     void MarkDirty()
     {
         s_Dirty  = true;
-        s_SaveAt = ImGui::GetTime() + kSaveDelaySec;
+        s_SaveAt = s_Unloading ? 0.0 : ImGui::GetTime() + kSaveDelaySec; // unloading: saved at once anyway
         ++s_TreeGen;
     }
 
@@ -719,6 +720,23 @@ namespace
         if (aFocus) s_ErrorFocus = true;
     }
 
+    // A folder or file opened on a click, or a built-in web page: a failure shows in the error
+    // window (SEC-062). aClicked is the button or menu item's label, as drawn.
+    void OpenFolderOrError(const std::filesystem::path& aPath, const char* aClicked)
+    {
+        if (Storage::OpenFolder(aPath)) return;
+        ShowError(Fmt(T("Clicked %s"), aClicked),
+                  Fmt(T("Windows couldn't open \"%s\". It may have been moved or deleted, or no program is set to open it."),
+                      PathText::Utf8(aPath).c_str()));
+    }
+
+    void OpenWebPageOrError(const char* aUrl, const char* aClicked)
+    {
+        if (Storage::OpenWebPage(aUrl)) return;
+        ShowError(Fmt(T("Clicked %s"), aClicked),
+                  Fmt(T("Windows couldn't open the web page. Copy this address into your browser: %s"), aUrl ? aUrl : ""));
+    }
+
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
     // clicked. Its own small window, drawn after the error window and kept in front of it; while the
     // error is a pop-up inside the Name pop-up (a modal, which blocks other windows) it waits until
@@ -875,7 +893,7 @@ namespace
             UiFont::Row row;
             if (ImGui::Button(T("Open the bug report form")))
             {
-                Storage::OpenWebPage(kReportIssueUrl);
+                OpenWebPageOrError(kReportIssueUrl, T("Open the bug report form"));
                 open = false;
             }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", kReportIssueUrl);
@@ -4020,10 +4038,28 @@ namespace
         }
     }
 
+    // A link path that CheckPath refuses (only one loaded from macros.json or a backup: typed
+    // paths are checked when linked): why, for the editor. "" if it's fine (SEC-048).
+    std::string RefusedLinkProblem(const std::string& aPath)
+    {
+        const std::string bad = LinkSync::CheckPath(aPath);
+        if (bad.empty()) return {};
+        return Fmt(T("This link can't be used, so it isn't kept in step and can't be opened: %s Unlink it, then link a file again."), bad.c_str());
+    }
+
     // Checks one linked macro against its file (and writes or loads it when one side changed).
     void SyncOne(Node* m, const std::filesystem::path& aDir)
     {
         if (m->LinkFile.empty()) return; // unlinked since the round began
+        // A loaded path the addon refuses (a network share, not a .txt) is kept but never
+        // touched: no stat, read or write (SEC-048).
+        const std::string refused = RefusedLinkProblem(m->LinkFile);
+        if (!refused.empty())
+        {
+            s_LinkStates.erase(m->Id);
+            s_LinkProblems[m->Id] = refused;
+            return;
+        }
         // Its file is raw text, which can't hold a newer version's channel: syncing would turn
         // that line into a current-channel line. Paused until the line gets another channel.
         const std::filesystem::path file = LinkSync::Resolve(aDir, m->LinkFile);
@@ -4078,7 +4114,6 @@ namespace
     void SyncLinks(bool aNow)
     {
         if (!s_AdvancedOn) return; // paused; the agreed states are kept for when it's back on
-        const double now = ImGui::GetTime();
         // The listed pointers are only good while the library is unchanged: list them again if it
         // changed, and go on from the same place (typing in a macro changes it every few frames).
         if (s_LinkRoundGen != s_TreeGen)
@@ -4088,9 +4123,21 @@ namespace
             s_LinkRoundGen = s_TreeGen;
             s_LinkRoundAt  = std::min(s_LinkRoundAt, s_LinkRound.size());
         }
-        if (aNow || (s_LinkRoundAt >= s_LinkRound.size() && now >= s_NextLinkSync))
+        // The clock only schedules the next regular round, a second after this one. Unloading
+        // never reads it: Ui::Shutdown calls this outside a frame (SEC-050).
+        bool newRound = aNow;
+        if (aNow && !s_Unloading) s_NextLinkSync = ImGui::GetTime() + kLinkSyncEverySec;
+        if (!aNow && s_LinkRoundAt >= s_LinkRound.size())
         {
-            s_NextLinkSync = now + kLinkSyncEverySec;
+            const double now = ImGui::GetTime();
+            if (now >= s_NextLinkSync)
+            {
+                s_NextLinkSync = now + kLinkSyncEverySec;
+                newRound = true;
+            }
+        }
+        if (newRound)
+        {
             s_LinkRound.clear();
             s_LinkRoundAt  = 0;
             s_LinkRoundGen = s_TreeGen;
@@ -4181,6 +4228,25 @@ namespace
         SyncLinks(true);
     }
 
+    // Open file: the path is checked again right before Windows gets it, and only a .txt is
+    // opened (ShellExecute "open" runs a program if it's given one: SEC-048).
+    void OpenLinkFile(const Node& aMacro)
+    {
+        const std::string action = Fmt(T("Clicked Open file for \"%s\""), aMacro.Name.c_str());
+        const std::string refused = RefusedLinkProblem(aMacro.LinkFile);
+        if (!refused.empty()) { ShowError(action, refused); return; }
+        const std::filesystem::path dir = Storage::AddonDir();
+        if (dir.empty()) { ShowError(action, T("The addon folder isn't available.")); return; }
+        const std::filesystem::path file = LinkSync::Resolve(dir, aMacro.LinkFile);
+        std::wstring ext = file.extension().wstring();
+        for (wchar_t& c : ext)
+            if (c >= L'A' && c <= L'Z') c = static_cast<wchar_t>(c - L'A' + L'a');
+        if (ext != L".txt") { ShowError(action, T("The file name must end in \".txt\".")); return; }
+        if (!Storage::OpenFolder(file))
+            ShowError(action, Fmt(T("Windows couldn't open \"%s\". It may have been moved or deleted, or no program is set to open it."),
+                                  PathText::Utf8(file).c_str()));
+    }
+
     void DrawLinkFile(Node& aMacro)
     {
         if (!s_AdvancedOn) return; // an advanced option: hidden while they're off
@@ -4190,11 +4256,14 @@ namespace
             s_LinkPath.clear();
         }
         const auto problem = s_LinkProblems.find(aMacro.Id);
+        // Checked here too, so the buttons are gone before the next sync round notices (SEC-048).
+        const std::string refused = aMacro.LinkFile.empty() ? std::string() : RefusedLinkProblem(aMacro.LinkFile);
+        const bool attention = problem != s_LinkProblems.end() || !refused.empty();
         const std::string header = aMacro.LinkFile.empty()
             ? std::string(T("Text file link: none"))
             : Fmt(T("Text file link: %s"), aMacro.LinkFile.c_str()) +
-                  (problem != s_LinkProblems.end() ? std::string(" ") + T("(needs attention)") : std::string());
-        if (problem != s_LinkProblems.end()) ImGui::TextColored(kWarnColor, "%s", header.c_str());
+                  (attention ? std::string(" ") + T("(needs attention)") : std::string());
+        if (attention) ImGui::TextColored(kWarnColor, "%s", header.c_str());
         else ImGui::TextUnformatted(header.c_str());
         ImGui::Indent();
 
@@ -4220,14 +4289,20 @@ namespace
             const std::filesystem::path dir  = Storage::AddonDir();
             const std::filesystem::path file = LinkSync::Resolve(dir, aMacro.LinkFile);
             ImGui::TextWrapped(T("File: %s"), PathText::Utf8(file).c_str());
-            const bool missing = problem != s_LinkProblems.end() && problem->second == T(kLinkMissing);
-            if (problem != s_LinkProblems.end()) ImGui::TextColored(kWarnColor, "%s", problem->second.c_str());
+            const bool missing = refused.empty() && problem != s_LinkProblems.end() && problem->second == T(kLinkMissing);
+            if (!refused.empty()) ImGui::TextColored(kWarnColor, "%s", refused.c_str());
+            else if (problem != s_LinkProblems.end()) ImGui::TextColored(kWarnColor, "%s", problem->second.c_str());
             else ImGui::TextDisabled(T("In step. Changes on either side show up within a second."));
             UiFont::Row row;
-            if (ImGui::SmallButton(T("Open file"))) Storage::OpenFolder(file);
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens it in your text editor (Notepad, unless you chose another)."));
-            row.Next(UiFont::ButtonWidth(T("Open folder")));
-            if (ImGui::SmallButton(T("Open folder"))) Storage::OpenFolder(file.parent_path());
+            // A refused path (SEC-048): only Unlink. Open file and Open folder would contact a
+            // network share, or hand Windows something that isn't a .txt.
+            if (refused.empty())
+            {
+                if (ImGui::SmallButton(T("Open file"))) OpenLinkFile(aMacro);
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Opens it in your text editor (Notepad, unless you chose another)."));
+                row.Next(UiFont::ButtonWidth(T("Open folder")));
+                if (ImGui::SmallButton(T("Open folder"))) OpenFolderOrError(file.parent_path(), T("Open folder"));
+            }
             if (missing)
             {
                 row.Next(UiFont::ButtonWidth(T("Recreate the file")));
@@ -4237,7 +4312,7 @@ namespace
                     else ShowError(Fmt(T("Clicked Recreate the file for \"%s\""), aMacro.Name.c_str()), T("The file couldn't be created. Check the Nexus log."));
                 }
             }
-            row.Next(UiFont::ButtonWidth(T("Unlink")));
+            if (refused.empty()) row.Next(UiFont::ButtonWidth(T("Unlink"))); // else it's alone, under the warning
             if (ImGui::SmallButton(T("Unlink")))
             {
                 aMacro.LinkFile.clear();
@@ -5404,7 +5479,7 @@ namespace
         ImGui::PopTextWrapPos();
         ImGui::EndChild();
         UiFont::Row row;
-        if (ImGui::SmallButton(T("Open imports folder"))) Storage::OpenFolder(Storage::ImportsDir());
+        if (ImGui::SmallButton(T("Open imports folder"))) OpenFolderOrError(Storage::ImportsDir(), T("Open imports folder"));
         row.Next(UiFont::ButtonWidth(T("Refresh")));
         if (ImGui::SmallButton(T("Refresh"))) s_ImportListStale = true;
         // A database isn't text: nothing to paste in Blish HUD mode.
@@ -5581,7 +5656,7 @@ namespace
         if (ImGui::Button(T("Copy to the clipboard")) && any) ExportPicked(true);
         if (!any) ImGui::PopStyleVar();
         row.Next(UiFont::ButtonWidth(T("Exports folder")));
-        if (ImGui::Button(T("Exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+        if (ImGui::Button(T("Exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Exports folder"));
         row.Next(UiFont::ButtonWidth(T("Close")));
         if (ImGui::Button(T("Close"))) s_ShowExport = false;
         if (!s_ExportDone.empty()) ImGui::TextWrapped("%s", s_ExportDone.c_str());
@@ -5922,7 +5997,7 @@ namespace
                 OpenExport(s_SelectedId ? s_Tree.Find(s_SelectedId) : nullptr); // the selected item starts ticked
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Tick the folders and macros you want, and save them in one file."));
-            if (ImGui::MenuItem(T("Exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+            if (ImGui::MenuItem(T("Exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Exports folder"));
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Opens <GW2>\\addons\\GW2_Chat_Messages\\exports\\, where exports are saved."));
             ImGui::EndPopup();
@@ -5938,7 +6013,7 @@ namespace
         {
             const auto link = [](const char* aLabel, const char* aUrl, const char* aWhat)
             {
-                if (ImGui::MenuItem(aLabel)) Storage::OpenWebPage(aUrl);
+                if (ImGui::MenuItem(aLabel)) OpenWebPageOrError(aUrl, aLabel);
                 if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", aWhat, aUrl);
             };
             link(T("Report a problem"), kReportIssueUrl, T("Opens the bug report form on GitHub in your browser:"));
@@ -5963,7 +6038,7 @@ namespace
         if (!s_Status.empty() && ImGui::GetTime() < s_StatusUntil)
         {
             ImGui::TextWrapped("%s", s_Status.c_str());
-            if (s_StatusExport && ImGui::SmallButton(T("Open exports folder"))) Storage::OpenFolder(Storage::ExportsDir());
+            if (s_StatusExport && ImGui::SmallButton(T("Open exports folder"))) OpenFolderOrError(Storage::ExportsDir(), T("Open exports folder"));
         }
         DrawUndoImport();
     }
@@ -6586,7 +6661,7 @@ namespace
             ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
             ImGui::SetTooltip("%s", aUrl);
         }
-        if (ImGui::IsItemClicked()) Storage::OpenWebPage(aUrl);
+        if (ImGui::IsItemClicked()) OpenWebPageOrError(aUrl, aLabel);
     }
 
     // The frame recorder (PerfRecorder.h): only in builds made on the owner's PC, and only with
@@ -6767,7 +6842,7 @@ namespace
         }
         if (!live.Recording && !live.File.empty())
             ImGui::TextDisabled(T("Last recording: %s (%s)."), live.File.c_str(), PerfStopText(live.LastStop));
-        if (ImGui::Button(T("Open the perf folder"))) Storage::OpenFolder(Storage::PerfDir());
+        if (ImGui::Button(T("Open the perf folder"))) OpenFolderOrError(Storage::PerfDir(), T("Open the perf folder"));
     }
 
     // Once a frame, while recording: what the player is doing, for the file. Advanced options
@@ -7500,7 +7575,7 @@ namespace
             if (s_AdvancedOn) SyncLinks(true);  // catch up with files changed while it was off
         }
         ImGui::SameLine();
-        if (ImGui::SmallButton("[?]##advanced_help")) Storage::OpenWebPage(kAdvancedHelpUrl);
+        if (ImGui::SmallButton("[?]##advanced_help")) OpenWebPageOrError(kAdvancedHelpUrl, T("[?] next to Advanced options"));
         if (ImGui::IsItemHovered())
         {
             ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
@@ -7602,7 +7677,7 @@ namespace
                 ImGui::TextColored(kWarnColor, T("%s was made for a newer version of this addon. Everything this version understands is "
                                                  "used; the rest is shown in English."), e.File.c_str());
         UiFont::Row row;
-        if (ImGui::SmallButton(T("Open localization folder"))) Storage::OpenFolder(Languages::Folder());
+        if (ImGui::SmallButton(T("Open localization folder"))) OpenFolderOrError(Languages::Folder(), T("Open localization folder"));
         row.Next(UiFont::ButtonWidth(T("Reload language files")));
         if (ImGui::SmallButton(T("Reload language files")))
         {
@@ -7956,7 +8031,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Makes a backup now, even if nothing changed. It counts as one of the copies you keep."));
         row.Next(UiFont::ButtonWidth(T("Open the backups folder")));
-        if (ImGui::Button(T("Open the backups folder"))) Storage::OpenFolder(Storage::BackupsDir());
+        if (ImGui::Button(T("Open the backups folder"))) OpenFolderOrError(Storage::BackupsDir(), T("Open the backups folder"));
         if (!s_BackupInfo.empty()) ImGui::TextWrapped("%s", s_BackupInfo.c_str());
     }
 
@@ -8035,7 +8110,7 @@ namespace
             RefreshBackupNames();
         }
         row.Next(UiFont::ButtonWidth(T("Open the backups folder")));
-        if (ImGui::Button(T("Open the backups folder"))) Storage::OpenFolder(Storage::BackupsDir());
+        if (ImGui::Button(T("Open the backups folder"))) OpenFolderOrError(Storage::BackupsDir(), T("Open the backups folder"));
 
         struct Row { std::string Name; Backups::EKind Kind; std::time_t When; };
         std::vector<Row> rows;
@@ -8205,7 +8280,7 @@ namespace
         // The saved bindings' folder once there's a file in it, else the game's Documents folder
         // (the InputBinds folder only exists after a first Save Bindings).
         const std::filesystem::path folder = t->SavedDirFound ? KeyFiles::SavedFolder() : KeyFiles::SavedFolder().parent_path();
-        if (ImGui::Button(T("Open the folder"))) Storage::OpenFolder(folder);
+        if (ImGui::Button(T("Open the folder"))) OpenFolderOrError(folder, T("Open the folder"));
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", PathText::Utf8(folder).c_str());
         if (KeyFiles::Reading())
         {
@@ -8687,7 +8762,9 @@ void Ui::Shutdown()
     s_GearTexture = nullptr; // looked up again after a reload
     s_GearTries   = 0;
     s_GearNextTry = 0.0;
+    s_Unloading   = true; // a file loaded into its macro here marks it dirty without the clock
     SyncLinks(true); // last edits to linked macros reach their files
+    s_Unloading   = false;
     s_StopBackupReads = true; // Restore tab reads still waiting are skipped: the unload doesn't wait for them
     // A copy still being made: its save is done below, at once; its backup is dropped (the next
     // load's schedule makes it).

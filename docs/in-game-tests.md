@@ -126,7 +126,7 @@ current build.
 | 28 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
 | 29 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
 | 30 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 31 | K. Text file links | 3 | A3, Advanced options on. | Not run yet | Can wait |
+| 31 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
 | 32 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
 | 33 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
 | 34 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
@@ -623,6 +623,25 @@ files in Notepad and save them one after another: within about 2 seconds every m
 file's text. Edit the five macros in the addon: every file changes within about 2 seconds. Unlink
 one and delete another macro: no error, and the other three still follow their files.
 
+**K8. Network and refused paths.** On a macro with no link, type `\\server\share\k8.txt` and
+click **Link**: refused, the error window says network and device paths can't be linked. Same
+for `//server/share/k8.txt`, and `COM1.txt` is refused as a device's name. Close the game, copy `macros.json` aside, and in `macros.json` set
+one macro's `"link_file"` to `"\\\\server\\share\\k8.txt"` and another's to
+`"C:\\Windows\\notepad.exe"`. Start the game with **Advanced options** on: both macros show
+**Text file link: ... (needs attention)** in yellow with the reason, and only **Unlink** (no
+**Open file**, **Open folder** or **Recreate the file**). The game doesn't stall, and no
+Windows sign-in or network prompt appears. Edit one of them and wait a few seconds: no file
+appears anywhere. Close the game: `macros.json` still holds both values. Start it again and
+**Unlink** both: the warnings go. Put the copied `macros.json` back.
+
+**K9. Open file and Open folder.** On `Two` (linked to `test.txt`), **Open file**: Notepad
+opens it. **Open folder**: Explorer shows `links\`. With Notepad's `.txt` association intact,
+no error appears. Then, from the toolbar's Help (?) menu, **FAQ** opens in the browser, and the
+options page's **Open the backups folder** opens Explorer; none shows an error. Now rename
+`test.txt` to `test2.txt` and click **Open file** on `Two`: nothing opens, and the error window
+says what you clicked and that Windows couldn't open the file (it used to do nothing). Rename it
+back.
+
 ### S. Advanced options
 
 The checkbox at the bottom of the options page's **General** tab. Have K's `test.txt` linked to
@@ -767,7 +786,7 @@ Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
-K1  K2  K3  K4  K5  K6  K7
+K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3
 Q6  Q7  Q9   Translations that read oddly:
 AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):

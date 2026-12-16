@@ -52,6 +52,46 @@ namespace
         CHECK(!CheckPath("bad?.txt").empty());
         CHECK(!CheckPath("a\"b.txt").empty());
 
+        // Network and device paths are refused, typed or loaded (SEC-048), with / or \.
+        const std::string unc = CheckPath("\\\\host\\share\\calls.txt");
+        CHECK(!unc.empty());
+        CHECK(unc != CheckPath("notes.md")); // its own reason, not the extension's
+        CHECK(!CheckPath("  \\\\host\\share\\calls.txt ").empty());
+        CHECK(!CheckPath("//host/share/calls.txt").empty());
+        CHECK(!CheckPath("\\/host/share/calls.txt").empty());
+        CHECK(!CheckPath("/\\host\\share\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\.\\C:\\notes\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\.\\pipe\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\?\\C:\\notes\\calls.txt").empty());
+        CHECK(!CheckPath("\\\\?\\UNC\\host\\share\\calls.txt").empty());
+        CHECK(!CheckPath("\\??\\UNC\\host\\share\\calls.txt").empty()); // '?' isn't allowed anyway
+        // One leading slash is the current drive's root, a local path: still fine.
+        CHECK(CheckPath("\\notes\\calls.txt").empty());
+        CHECK(CheckPath("/notes/calls.txt").empty());
+        CHECK(CheckPath("raids\\\\wing 3.txt").empty()); // a doubled slash inside isn't a share
+        // Device names, whatever the extension or folder (Windows 10 opens the device).
+        CHECK(!CheckPath("COM1.txt").empty());
+        CHECK(!CheckPath("nul.txt").empty());
+        CHECK(!CheckPath("C:\\notes\\LPT9.txt").empty());
+        CHECK(!CheckPath("raids/con.backup.txt").empty());
+        CHECK(!CheckPath("aux .txt").empty());
+        CHECK(!CheckPath("com\xC2\xB9.txt").empty());
+        CHECK(!CheckPath("CONIN$.txt").empty());
+        CHECK(CheckPath("com10.txt").empty());
+        CHECK(!CheckPath("lpt0.txt").empty());
+        CHECK(CheckPath("console.txt").empty());
+        CHECK(CheckPath("nul\\calls.txt").empty()); // only the file name counts
+        CHECK(CheckPath("C:\\aux_notes\\lpt.txt").empty());
+        // A ':' only after a drive letter: not a stream, and no device name hidden before it.
+        CHECK(!CheckPath("con:.txt").empty());
+        CHECK(!CheckPath("com1:x.txt").empty());
+        CHECK(!CheckPath("C:\\notes\\calls.exe:x.txt").empty());
+        CHECK(!CheckPath("1:\\calls.txt").empty());
+        CHECK(CheckPath("C:calls.txt").empty()); // drive-relative: local
+        // What a hand-edited macros.json might hold: not a .txt, or a program.
+        CHECK(!CheckPath("C:\\Windows\\System32\\calc.exe").empty());
+        CHECK(!CheckPath("C:\\notes\\calls.txt.lnk").empty());
+
         const fs::path addon = fs::u8path("C:\\GW2\\addons\\GW2_Chat_Messages");
         CHECK(Resolve(addon, "callouts.txt") == fs::u8path("C:\\GW2\\addons\\GW2_Chat_Messages\\links\\callouts.txt"));
         CHECK(Resolve(addon, " raids/x.txt ") == fs::u8path("C:\\GW2\\addons\\GW2_Chat_Messages\\links\\raids\\x.txt"));

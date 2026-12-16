@@ -34,12 +34,40 @@ namespace LinkSync
         const size_t first = aPath.find_first_not_of(" \t");
         if (first == std::string::npos) return TR("Type a file name, like \"callouts.txt\".");
         const std::string p = aPath.substr(first, aPath.find_last_not_of(" \t") - first + 1);
-        for (char c : p)
-            if (static_cast<unsigned char>(c) < 0x20 || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|')
+        // A network share (\\host\share\...) would be contacted every second, which can send the
+        // player's Windows sign-in to that host, and \\?\ and \\.\ reach devices (SEC-048).
+        // Windows takes / and \ alike, so any two of them at the start are refused.
+        const auto slash = [](char c) { return c == '\\' || c == '/'; };
+        if (p.size() >= 2 && slash(p[0]) && slash(p[1]))
+            return TR("Network and device paths (starting with \\\\) can't be linked. Use a file on this PC.");
+        for (size_t i = 0; i < p.size(); ++i)
+        {
+            const char c = p[i];
+            // A ':' only after a drive letter (C:\...): anywhere else it names a stream
+            // (calls.exe:x.txt) or hides a device's name from the check below (con:.txt).
+            const bool badColon = c == ':' && !(i == 1 && std::isalpha(static_cast<unsigned char>(p[0])));
+            if (static_cast<unsigned char>(c) < 0x20 || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|' || badColon)
                 return TR("The file name has a character Windows doesn't allow.");
+        }
         if (p.size() < 5 || Lower(p.substr(p.size() - 4)) != ".txt") return TR("The file name must end in \".txt\".");
         const char last = p[p.size() - 5];
         if (last == '\\' || last == '/') return TR("Type a file name, like \"callouts.txt\".");
+        // A device's name, whatever its extension (COM1.txt, nul.txt): Windows 10 and older open
+        // the device instead of a file (SEC-048). Only the file name counts, not its folders.
+        const size_t slashAt = p.find_last_of("\\/:");
+        std::string base = Lower(p.substr(slashAt == std::string::npos ? 0 : slashAt + 1));
+        base = base.substr(0, base.find('.'));
+        while (!base.empty() && base.back() == ' ') base.pop_back(); // "nul .txt" is NUL too
+        static const char* const kDevices[] = {"con", "prn", "aux", "nul", "conin$", "conout$"};
+        bool device = false;
+        for (const char* d : kDevices) device = device || base == d;
+        // COM0-9 and LPT0-9, also with ¹ ² ³ (UTF-8 C2 B9, C2 B2, C2 B3), which Windows takes as digits there.
+        if (base.size() >= 4 && (base.compare(0, 3, "com") == 0 || base.compare(0, 3, "lpt") == 0))
+        {
+            const std::string n = base.substr(3);
+            device = device || (n.size() == 1 && n[0] >= '0' && n[0] <= '9') || n == "\xC2\xB9" || n == "\xC2\xB2" || n == "\xC2\xB3";
+        }
+        if (device) return TR("That name belongs to a Windows device, not a file. Pick another name.");
         return {};
     }
 

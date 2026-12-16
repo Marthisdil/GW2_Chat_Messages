@@ -64,9 +64,9 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
 | [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix); released in 2026.12.13.2018 |
 | [SEC-047](#sec-047) | 2026-12-15 23:08 | Low | `src/PieTheme.cpp:19` (`Copy`) | Pie UI's theme payload is copied whole (396 bytes) before its count is checked: a sender with a shorter buffer is over-read | Fixed | PR #237, commit `9159046`, build `b385a17` |
-| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Open | - |
+| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Fixing | - |
 | [SEC-049](#sec-049) | 2026-12-15 23:08 | - | `src/KeyFiles.cpp` | Key file caches not reset on unload | Not a bug | - |
-| [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Open | - |
+| [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Fixing | - |
 | [SEC-051](#sec-051) | 2026-12-15 23:08 | - | `src/entry.cpp`, `src/Localization.cpp` and others | Unchecked null API pointers, keybind identifiers and format strings | Not a bug | - |
 | [SEC-052](#sec-052) | 2026-12-15 23:08 | Low | `src/Ui.cpp` (quick menu, map list, import list) | A `##` in a macro, folder or file name hides the rest of it where the name is an ImGui label | Fixed | PR #237, commit `5d6ad3c`, build `b385a17` |
 | [SEC-053](#sec-053) | 2026-12-15 23:08 | - | `src/Ui.cpp:2161` (`MakeExportText`) | `aNodes.front()` on an empty list | Not a bug | - |
@@ -78,7 +78,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Open | - |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
-| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Open | - |
+| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Fixing | - |
 | [SEC-063](#sec-063) | 2026-12-15 23:08 | - | `src/Storage.cpp`, `src/KeyFiles.cpp` | Symlinks followed; size checked before the read (TOCTOU) | Not a bug | - |
 | [SEC-064](#sec-064) | 2026-12-15 23:08 | - | `src/MapNames.cpp:69` (`LoadFile`), `src/GameBinds.cpp:299` | Stream state unchecked; long XML attributes dropped silently | Not a bug | - |
 | [SEC-065](#sec-065) | 2026-12-15 23:08 | - | `tools/build_stamp.ps1:39`, `tools/run_tests.ps1:26` | Relative `-OutFile` and the `cmd /c` line | Not a bug | - |
@@ -1040,7 +1040,22 @@ triage stands as first written.
   `macros.json` (no data lost), but never sync or open it, and show it as "needs attention" with
   the reason. **Open file** checks the path again and only opens a `.txt`. Tests in
   `tests/LinkSyncTests.cpp` and `tests/MacroTreeTests.cpp`. The saved format doesn't change.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix as proposed, and UNC paths are refused everywhere, typed
+  paths too. Done on `feature/security-link-files`: `LinkSync::CheckPath` refuses a path that
+  starts with any two of `\` and `/` after trimming (`\\host\...`, `//host/...`, `\\?\...`,
+  `\\.\...`), with its own message, and a file name that is a Windows device's (CON, PRN, AUX,
+  NUL, CONIN$, CONOUT$, COM0-9, LPT0-9, also with ¹ ² ³), whatever its extension: Windows 10
+  opens the device for `COM1.txt` (found by the PR's code review), and a `:` anywhere but after
+  a drive letter (a stream such as `calls.exe:x.txt`, or `con:.txt` hiding a device's name; a
+  low-confidence note from the PR's quick audit, closed anyway). `Ui.cpp`'s `SyncOne` checks every link first: a refused one
+  is never stat'ed, read or written, its agreed state is dropped, and it shows as "needs
+  attention" with the reason (`s_LinkProblems`). The editor checks it too, so it hides **Open
+  file**, **Open folder** and **Recreate the file** at once and leaves only **Unlink**. **Open
+  file** (`OpenLinkFile`) checks the path again and the resolved file's extension (`.txt`)
+  right before `ShellExecuteW`. The value stays in the macro and in `macros.json`. Tests:
+  `tests/LinkSyncTests.cpp` (UNC, `//`, mixed slashes, `\\?\`, `\\.\`, a program, one leading
+  slash still allowed) and `tests/MacroTreeTests.cpp` (`TestJsonKeepsRefusedLink`).
+- **Status:** Fixing.
 
 ### SEC-049
 
@@ -1064,7 +1079,12 @@ triage stands as first written.
   but the time isn't needed on that call.
 - **Proposed fix:** with `aNow`, `SyncLinks` skips the clock (it only sets the next round's
   time). This goes in SEC-048's PR, which changes `SyncLinks`' callers anyway.
-- **Status:** Open (Info).
+- **Decision (2026-12-15, owner):** fix part (2) as proposed; part (1) is not a bug. Done on
+  `feature/security-link-files`: `SyncLinks(true)` no longer reads the clock while
+  `Ui::Shutdown` runs it (elsewhere it still schedules the next round a second later), and `MarkDirty`, which a linked file loaded during that
+  last sync calls, skips the clock while `Ui::Shutdown` runs it (`s_Unloading`; the save follows
+  at once in `Shutdown` anyway).
+- **Status:** Fixing.
 
 ### SEC-051
 
@@ -1214,7 +1234,12 @@ triage stands as first written.
   or Help link does nothing, with no message.
 - **Proposed fix:** return whether it worked (`> 32`) and show the failure through `ShowError`.
   This goes in SEC-048's PR, which changes **Open file**.
-- **Status:** Open (Info).
+- **Decision (2026-12-15, owner):** fix as proposed. Done on `feature/security-link-files`:
+  `Storage::OpenFolder` and `OpenWebPage` return `bool` (`ShellExecuteW`'s result `> 32`; an
+  empty path or a refused address is false), and every caller in `Ui.cpp` goes through
+  `OpenFolderOrError` / `OpenWebPageOrError` (or `OpenLinkFile`), which show a failure in the
+  error window with the clicked label and the path, or the address to copy.
+- **Status:** Fixing.
 
 ### SEC-063
 

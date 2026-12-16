@@ -68,6 +68,10 @@ Tick **Advanced options** first. Then open **Advanced** at the bottom of the mac
 
 - A name alone, like `callouts.txt`, goes in `<GW2>\addons\GW2_Chat_Messages\links\`. A full path,
   like `C:\Users\Me\Documents\raid.txt`, works too. The name must end in `.txt`.
+- The file must be on your PC: a network path (one that starts with `\\`, like
+  `\\server\share\raid.txt`) can't be linked. Checking it every second would make Windows
+  contact that computer each time, and could send it your Windows sign-in. Names Windows keeps
+  for devices, like `con.txt`, `nul.txt` or `COM1.txt`, can't be used either.
 - If the file already has lines, they **replace** the macro's lines. If it doesn't exist (or is
   empty), it's created from the macro's lines.
 
@@ -85,7 +89,13 @@ From then on, changes go both ways and show up within a second:
 **Open file** opens it in your text editor, **Open folder** shows it in Explorer, and **Unlink**
 stops the syncing (neither the macro nor the file is deleted). If the file is deleted or moved,
 the editor says so; the macro keeps its lines, and **Recreate the file** writes it again. A file
-can hold up to 50 lines for one macro, and at most 256 KB.
+can hold up to 50 lines for one macro, and at most 256 KB. If Windows can't open the file or
+folder, the error window says so.
+
+A `macros.json` or backup made by someone else can hold a link the addon wouldn't accept (a
+network path, or a file that isn't a `.txt`). Such a link is kept as it is, but it's never read,
+written or opened: the editor shows **(needs attention)** with the reason, and **Unlink** is the
+only button. Unlink it, then link a file of your own.
 
 Save the file as UTF-8 (Notepad's default). In a file saved another way (ANSI, say), characters
 like `ä` or `é` can't be read: the macro gets `�` in their place (the font may show `?`). The file
