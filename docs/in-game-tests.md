@@ -495,7 +495,9 @@ in the library**. Click **Lock**: the grip goes (the button can't be moved); rig
 - Click the button: you don't target anything, move or turn the camera.
 - Start a left-drag on the game world (turning the camera) and let go over a button: nothing is
   sent. Do the same over a row in a folder button's window (AN6): nothing is sent.
-- Start a right-drag on the game world and let go over a button: nothing happens.
+- Start a right-drag on the game world and let go over a button: nothing happens. Do the same
+  over a row in a folder button's window, and over a row in the quick menu window: no Pin to
+  Favourites menu opens.
 - Press the left button on a button, move off it and let go on the game world: nothing is sent.
 - With buttons on the screen, walk, use skills and chat with your usual keys: the game gets
   every key (the buttons never take the keyboard), and Ctrl+F1 still sends `Say`.
