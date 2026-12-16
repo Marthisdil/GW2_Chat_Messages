@@ -18,6 +18,7 @@ void RunSettingsFileTests();
 void RunChecklistTests();
 void RunSendLogTests();
 void RunPieThemeTests();
+void RunLabelTextTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunLocalizationTests();
@@ -63,6 +64,7 @@ int main()
     RunChecklistTests();
     RunSendLogTests();
     RunPieThemeTests();
+    RunLabelTextTests();
     RunTrashTests();
     RunSearchTests();
     RunLocalizationTests();

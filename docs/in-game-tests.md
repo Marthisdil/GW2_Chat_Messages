@@ -113,7 +113,7 @@ current build.
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
-| 18 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. | Can wait |
+| 18 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. G7 (names with `##`) is new. | Can wait |
 | 19 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
 | 20 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 21 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
@@ -340,6 +340,14 @@ The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V
 
 **G3. Action camera (question).** Turn on action camera (mouse hidden), press the quick menu key.
 Where does it appear, and can you use it? We may need a "centre of the screen" option.
+
+**G7. A name with `##` shows in full (SEC-052).** Make a macro named `A##B` and a folder named
+`C##D`, and mark both as favourites. Open the quick menu: the macro shows as `A# #B` and the
+folder as `C# #D` (a space is added between the two `#`, nothing is cut off), and both still
+open and send as before. Type `A#` in the quick menu's search box: the macro is found and shows
+the same way. Open the library: the names there show as typed (`A##B`). Put a file named
+`X##Y.txt` into `<GW2>\addons\GW2_Chat_Messages\imports\`: Import lists it as `X# #Y.txt`
+and opens it.
 
 ### P. Search box
 
@@ -753,7 +761,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 V10 (any Alt code giving another character?):
-G3 (where did it appear?):
+G3 (where did it appear?):  G7 (did the names show in full?):
 R7
 Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10

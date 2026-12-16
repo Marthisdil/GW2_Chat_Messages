@@ -52,6 +52,7 @@
 #include "Globals.h"
 #include "Hotkeys.h"
 #include "KeyFiles.h"
+#include "LabelText.h"
 #include "LinkSync.h"
 #include "MapNames.h"
 #include "MacroTree.h"
@@ -4571,8 +4572,11 @@ namespace
     // One macro entry: coloured by its first line's channel, its hotkey on the right, the preview
     // on hover. Clicking sends it (sending doesn't change the tree). aDim fades a favourite that
     // isn't active here; it still sends.
-    void DrawMenuMacro(const Node& n, const char* aLabel, bool aBusy, bool aDim = false)
+    void DrawMenuMacro(const Node& n, const char* aName, bool aBusy, bool aDim = false)
     {
+        // A "##" in a name would cut it off as an ImGui label (SEC-052); the saved name is unchanged.
+        const std::string fixedName = LabelText::NeedsFix(aName) ? LabelText::Label(aName) : std::string();
+        const char* aLabel = fixedName.empty() ? aName : fixedName.c_str();
         const EChannel first = n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel;
         const std::string keys = Hotkey::Fires(n.Hotkey) ? Hotkey::Display(n.Hotkey) : std::string(); // an off hotkey isn't shown
         const bool blocked = IsBlocked(n);
@@ -4596,8 +4600,10 @@ namespace
 
     // A favourite folder as a sub-menu: everything in it, whatever the filters (what isn't active
     // here is faded). Folders without any macro are left out.
-    bool BeginFolderMenu(const Node& aFolder, const char* aLabel, bool aDim)
+    bool BeginFolderMenu(const Node& aFolder, const char* aName, bool aDim)
     {
+        const std::string fixedName = LabelText::NeedsFix(aName) ? LabelText::Label(aName) : std::string(); // SEC-052
+        const char* aLabel = fixedName.empty() ? aName : fixedName.c_str();
         ImVec4 color = FolderColourVec(aFolder);
         if (aDim) color.w *= kDimAlpha;
         ImGui::PushStyleColor(ImGuiCol_Text, color);
@@ -4646,7 +4652,7 @@ namespace
                 if (HasActiveMacros(n, aHere))
                 {
                     ImGui::PushStyleColor(ImGuiCol_Text, FolderColourVec(n));
-                    const bool open = ImGui::BeginMenu(n.Name.c_str());
+                    const bool open = ImGui::BeginMenu(LabelText::Label(n.Name).c_str()); // SEC-052
                     ImGui::PopStyleColor();
                     if (open)
                     {
@@ -5393,7 +5399,7 @@ namespace
             std::error_code ec;
             const bool dir = std::filesystem::is_directory(p, ec);
             const std::string label = PathText::Utf8(p.filename()) + (dir ? "\\" : "");
-            if (ImGui::Selectable(label.c_str())) LoadImport(ReadImport(p));
+            if (ImGui::Selectable(LabelText::Label(label).c_str())) LoadImport(ReadImport(p)); // SEC-052
         }
         ImGui::PopTextWrapPos();
         ImGui::EndChild();
@@ -5631,7 +5637,7 @@ namespace
             target = NodeOrRoot(s_ImportTarget);
             if (!target || !target->IsFolder()) { s_ImportTarget = 0; target = &s_Tree.Root(); }
             ImGui::SetNextItemWidth(-(UiFont::TextWidth(T("Import into")) + ImGui::GetStyle().ItemInnerSpacing.x * 2.0f));
-            if (ImGui::BeginCombo(T("Import into"), FolderPath(*target).c_str()))
+            if (ImGui::BeginCombo(T("Import into"), LabelText::Label(FolderPath(*target)).c_str()))
             {
                 if (ImGui::Selectable(T("Top level"), target == &s_Tree.Root())) s_ImportTarget = 0;
                 std::vector<const Node*> folders;
@@ -5639,7 +5645,7 @@ namespace
                 for (const Node* f : folders)
                 {
                     ImGui::PushID(f);
-                    if (ImGui::Selectable(FolderPath(*f).c_str(), f == target)) s_ImportTarget = f->Id;
+                    if (ImGui::Selectable(LabelText::Label(FolderPath(*f)).c_str(), f == target)) s_ImportTarget = f->Id;
                     ImGui::PopID();
                 }
                 ImGui::EndCombo();
