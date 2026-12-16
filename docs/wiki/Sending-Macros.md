@@ -152,17 +152,33 @@ Above the folders, the quick menu lists:
     (what isn't active here is faded).
   - You can have up to **10** favourites (folders and macros together). To mark another,
     untick one first: the addon tells you if you try.
+  - **Pin to Favourites:** a pinned favourite sits at the top of the list, above the others, in
+    the order you choose, with a small pin at its left. Right-click an entry in the quick menu
+    (a favourite, a recently sent macro, a folder, or a search result) > **Pin to Favourites**,
+    or tick the **Pin to Favourites** box next to **Favourite** in a macro's editor or a
+    folder's details. Pinning also ticks **Favourite**, and unticking **Favourite** unpins it.
+    Right-click a pinned entry for **Unpin** (it stays a favourite), **Move up** and
+    **Move down**; the settings' **Library** tab, under **Quick menu**, lists the pinned with
+    grab handles to drag them into order. The limit stays 10 in all: with 10 taken, **Pin to
+    Favourites** is greyed out. A pinned item inside a favourite folder is listed on its own too,
+    and a pinned one that isn't active where you are is faded like any favourite.
 - **Recently sent:** the macros you sent last, newest first, from anywhere (a hotkey, the quick
   menu or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
   **Clear the list**, in the settings' **Library** tab, under **Quick menu** (**Recently sent in the quick
   menu**). The list is kept when you restart the game.
 
 Recently sent only shows macros that are active where you are. Both lists show each item with
-its folders in brackets, and deleted macros drop out. A macro you export or import isn't a favourite on the other side:
+its folders in brackets, and deleted macros drop out. A macro you export or import isn't a favourite (or pinned) on the other side:
 favourites are your own.
 
 <!-- screenshot: quick-menu-favourites.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the quick menu with Favourites and Recently sent above the folders.*
+
+<!-- screenshot: quick-menu-pinned.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the quick menu with pinned favourites, and the right-click menu on one.*
+
+<!-- screenshot: pinned-settings-list.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the settings' list of pinned favourites, with a row being dragged.*
 
 **Searching the menu:** type in the box at the top to swap the folders for a flat list of the
 macros active here that match (by name, line text, whisper recipient or hotkey), each with its

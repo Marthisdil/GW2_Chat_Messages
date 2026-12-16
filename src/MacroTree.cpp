@@ -119,7 +119,7 @@ namespace MacroTree
 
         // The fields each object of the format knows. Anything else is a newer version's, kept in
         // Extra and written back.
-        constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash"};
+        constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned"};
         constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
                                              "random_line"};
@@ -910,9 +910,77 @@ namespace MacroTree
         return r;
     }
 
+    bool Tree::IsPinned(uint64_t aId) const
+    {
+        return aId != 0 && std::find(m_Pinned.begin(), m_Pinned.end(), aId) != m_Pinned.end();
+    }
+
+    bool Tree::Pin(uint64_t aId)
+    {
+        if (aId == 0 || IsPinned(aId) || m_Pinned.size() >= kMaxPinned) return false;
+        m_Pinned.push_back(aId);
+        return true;
+    }
+
+    bool Tree::Unpin(uint64_t aId)
+    {
+        auto it = std::find(m_Pinned.begin(), m_Pinned.end(), aId);
+        if (aId == 0 || it == m_Pinned.end()) return false;
+        m_Pinned.erase(it);
+        return true;
+    }
+
+    bool Tree::MovePinned(uint64_t aId, int aDelta)
+    {
+        auto it = std::find(m_Pinned.begin(), m_Pinned.end(), aId);
+        if (aId == 0 || it == m_Pinned.end() || (aDelta != -1 && aDelta != 1)) return false;
+        const auto idx = static_cast<std::ptrdiff_t>(it - m_Pinned.begin());
+        const std::ptrdiff_t to = idx + aDelta;
+        if (to < 0 || to >= static_cast<std::ptrdiff_t>(m_Pinned.size())) return false;
+        std::swap(m_Pinned[static_cast<size_t>(idx)], m_Pinned[static_cast<size_t>(to)]);
+        return true;
+    }
+
+    bool Tree::MovePinnedTo(uint64_t aId, uint64_t aTargetId)
+    {
+        if (aId == 0 || aId == aTargetId) return false;
+        auto from = std::find(m_Pinned.begin(), m_Pinned.end(), aId);
+        auto to   = std::find(m_Pinned.begin(), m_Pinned.end(), aTargetId);
+        if (from == m_Pinned.end() || to == m_Pinned.end()) return false;
+        const auto toAt = to - m_Pinned.begin(); // read before the erase moves things
+        m_Pinned.erase(from);
+        // Moving down, the erase shifted the target up one, so this lands just after it; moving up
+        // it lands just before it.
+        m_Pinned.insert(m_Pinned.begin() + toAt, aId);
+        return true;
+    }
+
+    bool Tree::PrunePinned()
+    {
+        const size_t before = m_Pinned.size();
+        m_Pinned.erase(std::remove_if(m_Pinned.begin(), m_Pinned.end(),
+                                      [this](uint64_t aId)
+                                      {
+                                          const Node* n = Find(aId);
+                                          return !n || !n->Favourite;
+                                      }),
+                       m_Pinned.end());
+        return m_Pinned.size() != before;
+    }
+
+    namespace
+    {
+        void UnpinSubtree(Tree& aTree, const Node& aNode)
+        {
+            aTree.Unpin(aNode.Id);
+            for (const auto& c : aNode.Children) UnpinSubtree(aTree, *c);
+        }
+    }
+
     Result Tree::Delete(Node& aNode)
     {
         if (!aNode.Parent) return Result::Fail(TR("The top level can't be deleted."));
+        if (!m_Pinned.empty()) UnpinSubtree(*this, aNode);
         auto& siblings = aNode.Parent->Children;
         siblings.erase(siblings.begin() + static_cast<std::ptrdiff_t>(IndexInParent(aNode)));
         return {};
@@ -1005,6 +1073,7 @@ namespace MacroTree
     Result Tree::MoveToTrash(Node& aNode, const std::string& aWhen)
     {
         if (!aNode.Parent) return Result::Fail(TR("The top level can't be deleted."));
+        if (!m_Pinned.empty()) UnpinSubtree(*this, aNode);
         TrashItem t;
         for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent)
         {
@@ -1137,6 +1206,18 @@ namespace MacroTree
         json out{{"format", Format()}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", aKind ? aKind : "library"},
                  {"root", std::move(root)}};
         MergeExtra(out, m_Root->Extra);
+        // The pinned order is yours: saved with the library and its backups, never in an export.
+        // Ids that are gone, in the bin or no longer a favourite are left out.
+        if (!m_Pinned.empty() && (!aKind || std::string(aKind) == "library"))
+        {
+            json pinned = json::array();
+            for (uint64_t id : m_Pinned)
+            {
+                const Node* n = Find(id);
+                if (n && n->Favourite) pinned.push_back(IdToString(id));
+            }
+            if (!pinned.empty()) out["pinned"] = std::move(pinned);
+        }
         if (!m_Trash.empty())
         {
             json trash = json::array();
@@ -1222,7 +1303,23 @@ namespace MacroTree
             }
         }
 
+        // "pinned": a list of 16-digit hex ids. Anything else, a repeat or an id with nothing
+        // behind it is skipped, and more than kMaxPinned are cut (QuickLists shows only favourites).
+        std::vector<uint64_t> pinned;
+        auto jp = aJson.find("pinned");
+        if (jp != aJson.end() && jp->is_array())
+        {
+            for (const json& ji : *jp)
+            {
+                if (pinned.size() >= kMaxPinned) break;
+                if (!ji.is_string()) continue;
+                const uint64_t id = IdFromString(ji.get<std::string>());
+                if (id != 0 && std::find(pinned.begin(), pinned.end(), id) == pinned.end()) pinned.push_back(id);
+            }
+        }
+
         m_Root    = std::move(fresh);
+        m_Pinned  = std::move(pinned);
         m_Trash   = std::move(trash);
         m_RootExtra  = std::move(rootExtra);
         m_FormatRead = format;
@@ -1386,6 +1483,7 @@ void MacroTree::TreeCopier::Start(const Tree& aSource)
     m_Copy->m_RootExtra = aSource.m_RootExtra;
     m_Copy->m_FormatRead = aSource.m_FormatRead;
     m_Copy->m_SavedBy   = aSource.m_SavedBy;
+    m_Copy->m_Pinned    = aSource.m_Pinned;
     m_Copy->m_Trash.reserve(aSource.m_Trash.size());
     m_Stack.push_back({aSource.m_Root.get(), m_Copy->m_Root.get(), 0});
 }

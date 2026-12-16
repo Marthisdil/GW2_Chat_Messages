@@ -1064,6 +1064,39 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
     like `macros.json`). Ids that are gone or in the trash bin are skipped. The Library tab's
     **Recently sent in the quick menu** sets how many show, 0-10 (`"recent_count"`, 5 by
     default), with **Clear the list**.
+  - **Pin to Favourites** (built 2026-12-15 from the todo list, owner's decisions of 2026-12-07
+    and 2026-12-15; Advanced options: no): pinned favourites sit at the top of **Favourites**,
+    in an order you choose, above the others (those keep tree order). The 10 limit covers the
+    whole list. **Pinned means favourite:** pinning ticks **Favourite** (refused through the error
+    window when that would be an 11th), unticking **Favourite** unpins, and unpinning leaves it
+    a favourite. A pinned item inside a pinned or favourite folder is listed on its own too, and
+    a pinned row is faded when not active here, like any favourite.
+    - **Where:** right-click an entry in the quick menu (the pop-up and the Quick Access menu:
+      favourites, recently sent, the folders, and the search results): **Pin to Favourites**
+      (greyed out, with the reason, when all 10 places are taken), or **Unpin**, **Move up**,
+      **Move down** (the moves only while the Favourites list is shown, not in search results).
+      Also a **Pin to Favourites** box next to **Favourite** in a macro's editor and a folder's
+      details (greyed out when full), and a list of the pinned in the settings' Library tab under
+      **Quick menu** (grab handles, arrows, X to unpin). Dragging inside the quick menu itself
+      was left out (the todo's fallback): menus close on some clicks, so the order is set with
+      Move up / Move down there and by dragging in the settings.
+    - **Quick menu rows:** each pinned row has a small pin at its far left (drawn in the indent
+      the whole Favourites list leaves while anything is pinned). A right-click only records a
+      request (`s_PinRequest`); `ApplyPinRequest` runs it at the end of the menu's draw, so the
+      tree isn't changed while its entries are drawn. The settings list is worked out when the
+      library changes (`s_TreeGen`), not every frame.
+    - **Rules:** `MacroTree::Tree` keeps the order (`Pinned`, `Pin`, `Unpin`, `MovePinned`,
+      `MovePinnedTo`, `PrunePinned`; at most `kMaxPinned` = 10, a drag or a move takes the other
+      row's place). `QuickLists::Build` lists the pinned favourites first (`Favourite::Pinned`),
+      then the others in tree order, 10 at most, never leaving out a pinned one for an unpinned
+      one; a pinned id that is gone, in the bin or not a favourite is skipped. `CanPin`: already
+      a favourite, or one more fits. Deleting or trashing an item unpins it (and what's inside).
+    - **Saved (additive, no `kFormatVersion` change):** a top-level `"pinned"` list of 16-digit
+      hex ids in `macros.json` (and its backups), in order, written only for ids that are still
+      favourites in the tree, left out when empty. An older version ignores it and lists the
+      favourites in tree order. Read: anything but a list is ignored, entries that aren't ids
+      and repeats are skipped, at most 10 kept. Exports leave it out and imports never set it
+      (like `"favourite"`); Duplicate doesn't copy it (a copy isn't a favourite).
 - **Quick menu search** (added 2026-11-22): a search box at the top of the quick menu (the pop-up
   and the Quick Access right-click menu each have their own, cleared whenever the menu closes).
   With text, the nested menus are replaced by a flat list of the matching macros **active here**

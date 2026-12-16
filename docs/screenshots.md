@@ -88,6 +88,7 @@ One macro selected, with 3-4 lines (a say line, a whisper, a squad line with **B
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 7 | `macro-editor-lines.png` | With **Advanced options** off (the default): the macro editor's **Lines (n)** rows with 3-4 lines, each starting with its grab handle (dots, 2026-12-01): a say line, a whisper with its **Recipient** box in the row, a squad line with **Broadcast** ticked, each with its count, up/down arrows and **X** on the right (ideally one long line with a yellow count). | Editing macros | Needed |
+| 71 | `pin-to-favourites-box.png` | With **Advanced options** off: a macro's editor with the **Hotkey and favourite** section open: the **Favourite** and **Pin to Favourites** boxes both ticked, the mouse over **Pin to Favourites** so its tooltip shows. Crop to that section. | Editing macros, Sending macros | Needed |
 | 55 | `line-drag.png` | Dragging line 1 of a 3-line macro by its grab handle: the drop line between lines 2 and 3 (or under 3), and the tooltip with "Line 1:", the line in its channel colour and "Below line 3". | Editing macros | Needed |
 | 67 | `random-line.png` | With **Advanced options** off: a macro with 3 greetings to Say and **Send one line at random** ticked above its lines, the grey "Each send picks one of these lines." under it, and in the library its row with `[random (3)]` after the name (channel tags off) or `[random (3), Say]` (on); ideally the status line "Sent line 2 of 3 (picked at random)." after a **Send now**. | Editing macros | Needed |
 | 48 | `split-long-line.png` | With **Advanced options** off: a macro's **Lines (n)** rows with one line over 199 characters: its red count, the red "Over 199 characters: this line won't be sent." under it and the **Split into two lines** button, ideally with its tooltip showing. | Editing macros | Needed |
@@ -130,13 +131,14 @@ Chat visible, in a party or squad if you can (so every line shows), and the libr
 
 ### 6. The quick menu
 
-A few favourites (one a folder), a few macros sent recently, and a macro with a note.
+A few favourites (one a folder, three of them pinned, one not active on this map), a few macros sent recently, and a macro with a note.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 3 | `quick-menu.png` | The quick menu open from right-clicking the chat bubble icon: the empty search box at the top, nested folders under it, and the mouse over a macro (one with a note) so its note and line preview show. | README, Sending macros | Captured (2026-11-25), retake |
 | 22 | `quick-menu-search.png` | The quick menu pop-up (opened by its key) with a word typed in its search box that finds three or more macros: the flat result list with each macro's folders in brackets, the second result highlighted with the down arrow (since 2026-12-02), and the mouse over another so its preview shows. | Sending macros | Needed |
 | 35 | `quick-menu-favourites.png` | The quick menu with 2-3 **Favourites** (one a folder opened as a sub-menu, one faded because it isn't active on this map) and 2-3 **Recently sent** macros above the folders (each with its folders in brackets), and the library behind it showing a favourite with `*` after its name. | Sending macros | Needed |
+| 70 | `quick-menu-pinned.png` | With **Advanced options** off (the same with it on): the quick menu with 3 pinned **Favourites** (each with a small pin at its left; one faded because it isn't active on this map) above 1-2 favourites that aren't pinned (their names lined up with the pinned ones), then **Recently sent**. Right-click a pinned row so the small menu shows **Unpin**, **Move up**, **Move down**. Crop to the quick menu. | Sending macros | Needed |
 
 ### 7. Import and export
 
@@ -155,6 +157,7 @@ The addon's page in **Nexus > Options** (and our own Settings window, for `setti
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 72 | `pinned-settings-list.png` | With **Advanced options** off: our Settings window, **Library** tab, **Quick menu** part: **Recently sent in the quick menu** and under it **Pinned favourites, in the order they're listed** with 3 rows (grab handle, name with its folders in brackets, up and down arrows, **X**), one handle being dragged so the drop line shows. Crop to that part. | Sending macros | Needed |
 | 28 | `options-links.png` | The bottom of the addon's page in Nexus > Options (the version and links moved there on 2026-12-04, under a line): the line, the version, the build stamp, the **Chat Messages on GitHub** and **ArenaNet's macro policy** links (the mouse over the policy link, so its address shows) and the line about the policy under them. | ArenaNet's policies | Needed |
 | 23 | `language-options.png` | The addon's page in Nexus > Options, **Look and language** tab, with the **Language** dropdown open: **Follow Nexus (...)**, English (US), Deutsch, Español, Français with their percentages, and under it **Use language files from the localization folder** unticked (the default) with its grey line. **Advanced options** off (it makes no difference here). | Languages | Needed |
 | 41 | `language-own-files.png` | The same section with **Use language files from the localization folder** ticked: the **Open localization folder** / **Reload language files** buttons and the text under them, and a file of your own in the dropdown (e.g. **Nederlands (0%) - file from your localization folder**, from in-game check Q6). | Languages | Needed |

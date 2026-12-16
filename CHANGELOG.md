@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Pin to Favourites.** Pin a favourite to the top of the quick menu's **Favourites**, in an
+  order you choose. Right-click an entry in the quick menu (or in its search results) >
+  **Pin to Favourites**, or tick **Pin to Favourites** next to **Favourite** in a macro's editor
+  or a folder's details. Pinned rows have a small pin; **Move up** / **Move down** in the same
+  right-click menu change the order, and the settings' **Quick menu** part lists them with
+  grab handles. Pinning also ticks **Favourite**, and the limit stays 10 favourites in all.
+
 ### Security
 - **Link files can't point at a network share any more.** A text file link (Advanced options)
   that starts with `\\` (or `//`), such as `\\server\share\calls.txt`, is refused, whether
