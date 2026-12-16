@@ -32,11 +32,12 @@ $dirs = @("src") + $(if ($Tests) { @("tests") } else { @() })
 if ($Changed) {
     # A failed git call (a mistyped or unfetched -Base) must not read as "nothing changed" (SEC-057).
     $ErrorActionPreference = "Continue"
-    $names = & git -C $root diff --name-only "$Base...HEAD" -- $dirs
+    # @(...) keeps each result an array: one name alone is a string, and += would glue strings.
+    $names = @(& git -C $root diff --name-only "$Base...HEAD" -- $dirs)
     if ($LASTEXITCODE -ne 0) { Write-Host "The audit couldn't run: git diff against base '$Base' failed (does it exist? try git fetch)."; exit 2 }
-    $names += & git -C $root diff --name-only -- $dirs   # uncommitted edits too
+    $names += @(& git -C $root diff --name-only -- $dirs)  # uncommitted edits too
     if ($LASTEXITCODE -ne 0) { Write-Host "The audit couldn't run: git diff of the uncommitted edits failed (base '$Base')."; exit 2 }
-    $names += & git -C $root ls-files --others --exclude-standard -- $dirs   # and new files not added yet
+    $names += @(& git -C $root ls-files --others --exclude-standard -- $dirs)  # and new files not added yet
     if ($LASTEXITCODE -ne 0) { Write-Host "The audit couldn't run: git ls-files failed (base '$Base')."; exit 2 }
     $ErrorActionPreference = "Stop"
     $files = $names | Where-Object { $_ -match '\.cpp$' } | Sort-Object -Unique |
