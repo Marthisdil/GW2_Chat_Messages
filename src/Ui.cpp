@@ -4650,6 +4650,16 @@ namespace
     constexpr size_t kPreviewLines = 8;
     bool s_QuickMenuToggleRequest = false; // its key was pressed (Nexus' keybind thread sets it via entry.cpp)
     bool s_MenuSent               = false; // a macro clicked (or Enter) in a menu this frame started or is held
+    bool s_MenuInWindow           = false; // the quick menu window is being drawn (not the Quick Access menu)
+
+    // A MenuItem fires when the left button is released over it, wherever it was pressed. In the
+    // quick menu window, which stays open over the game, a drag on the game (turning the camera)
+    // that ends over a row must not send it: only a press that started on the item counts.
+    bool PressStartedOnItem()
+    {
+        if (!s_MenuInWindow) return true; // the Quick Access menu closes on a press elsewhere
+        return ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax()).Contains(ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left]);
+    }
 
     // Which folders are open in a folder-in-place list (the quick menu window; later the on-screen
     // folder buttons' windows). Keyed by the folder row's ImGui ID, so the same folder listed under
@@ -4831,7 +4841,8 @@ namespace
             fixed = LabelText::Label(label);
             label = fixed.c_str();
         }
-        const bool clicked = ImGui::MenuItem(label, keys.empty() ? nullptr : keys.c_str(), false, !aBusy && !blocked);
+        const bool clicked = ImGui::MenuItem(label, keys.empty() ? nullptr : keys.c_str(), false, !aBusy && !blocked) &&
+                             PressStartedOnItem();
         ImGui::PopStyleColor();
         if (blocked && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", T("Linked to a text file, an advanced option that's off:\n"
@@ -5227,7 +5238,9 @@ namespace
         const float width   = std::max(w.ListW + (scrolls ? ImGui::GetStyle().ScrollbarSize : 0.0f), aMinW);
         const float height  = std::max(1.0f, std::min(w.ListH, maxH));
         w.ListShownH = height;
-        return ImGui::BeginChild("##menulist", ImVec2(width, height), false, ImGuiWindowFlags_NoNav);
+        // NoInputs while the window is still unseen: a child doesn't take it from its parent.
+        return ImGui::BeginChild("##menulist", ImVec2(width, height), false,
+                                 ImGuiWindowFlags_NoNav | (w.Appearing > 0 ? ImGuiWindowFlags_NoInputs : 0));
     }
 
     void EndMenuList(MenuWindow& w, bool aDrawn)
@@ -5290,7 +5303,7 @@ namespace
         }
         ApplyPinRequest(); // after every entry is drawn: a right-click's pin, unpin or move
         ImGui::Separator();
-        if (ImGui::MenuItem(s_ShowMainWindow ? T("Hide macro library") : T("Open macro library")))
+        if (ImGui::MenuItem(s_ShowMainWindow ? T("Hide macro library") : T("Open macro library")) && PressStartedOnItem())
             s_ShowMainWindow = !s_ShowMainWindow;
     }
 
@@ -5451,7 +5464,9 @@ namespace
             ImGui::SameLine();
             ImGui::TextDisabled("%s", kAddonName);
             ImGui::Separator();
+            s_MenuInWindow = true;
             DrawQuickMenu(s_MenuWinSearch, &w);
+            s_MenuInWindow = false;
         }
         const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByPopup |
                                                     ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
