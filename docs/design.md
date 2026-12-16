@@ -410,7 +410,8 @@ works with the box off and on.
   (until a font of our own, `docs/todo.md` section 5), and no animation (it would cost frames).
   The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 4).
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
-  than the item spacing, none at the start of a wrapped row): **New folder**, **New macro** |
+  than the item spacing, none at the start of a wrapped row): **New** (2026-12-16: replaced
+  **New folder** and **New macro**; see "The New button") |
   **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** (2026-12-02)
   and the gear. **Import and
   export** opens a small menu (`##import_export`, at the library window's level): **Import...**,
@@ -430,10 +431,10 @@ works with the box off and on.
   builds a tooltip.
 - **Send progress** ("Preparing...", "Sending line %zu of %zu...") is in the normal text colour;
   `kWarnColor` is for warnings only.
-- **Empty states:** library "No macros yet. Click New macro, or add the example macros in
+- **Empty states:** library "No macros yet. Click New, then Macro, or add the example macros in
   Settings."; quick menu "No macros yet: open the library to make one." (its **Open macro
-  library** item is right under it); details pane "Select a folder or macro, or make one with New
-  macro.".
+  library** item is right under it); details pane "Select a folder or macro, or make one with the
+  New button.".
 - **Header line** (grey, under the name): whole sentences, no middle dots. `HeaderWhere`: "At the
   top level." or "In %s." (the folders, joined by " > "); "Hotkey %s." for a macro with a hotkey;
   `ActiveSentence`: "Active everywhere.", "Active in %s." (modes), "Active on %s." (maps), "Active
@@ -637,8 +638,8 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   solid background and the yellow border, `PushStandOut`; it blended into the library in game,
   2026-11-30), and closing the library
   leaves it open.
-- **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar (New folder,
-  New macro), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
+- **The tour** (`Welcome::Steps`, 8 steps; texts are `TX`): the tree, the toolbar ("The New button":
+  New makes a macro or a folder, New > Button puts a button on the screen), the search box, the selected macro's header (Send now, Preview, "..."), the lines,
   the folding sections, then two steps in words: the quick bubble icon and the quick menu, and the
   options page (naming the Advanced options box once). Each step:
   - outlines its part of the library window (a yellow frame on the foreground draw list; the
@@ -1313,6 +1314,56 @@ blocked while the box is off.
   sends through `SendMacro` (`ESendFrom::Button`) and never moves the chain; Prev, Next and
   Start over only change the position (`"chain_positions"`). Nothing in the rules module assumes
   a button has one row.
+
+## The New button
+
+Built 2026-12-16 from the todo list (section 1, "One New button in the library", the owner's
+request of 2026-12-16). The library's toolbar has one **New** button (a down arrow after the word,
+drawn with `ImGui::RenderArrow`: the fonts may not have a "v" glyph) in place of **New folder** and
+**New macro**. Advanced options: **no** (owner, 2026-12-16): it's how every player makes things;
+nothing in it is rare, surprising or near ArenaNet's macro policy. It works the same with the box
+off and on, and **Chained macro** is greyed either way.
+
+- **The menu** (`##new_menu`, a `BeginPopup` like **Import and export**, opened at the library
+  window's level), each item with a tooltip:
+  - **Macro** and **Folder** do exactly what the old buttons did: the name pop-up
+    (`OpenNamePopup`, `ENameMode::NewMacro` / `NewFolder`) for the folder `InsertFolder` gives
+    (the selected folder, the selected macro's folder, or the top level). A folder that can't
+    nest deeper is refused through the error window, as before ("Clicked New > Folder with "%s"
+    selected"). The picks are acted on after the menu's `EndPopup`, so the name pop-up and the
+    picker open at the library window's ID level, never from inside the menu.
+  - **Button** opens the picker (below).
+  - **Chained macro** is greyed (`MenuItem` disabled), with a tooltip saying it comes with
+    chained macros. When chains are built (`docs/todo.md`, section 3, "Chained macros") it joins
+    their create flow.
+- **The picker** (`##button_picker`, a pop-up): "Put a button on the screen for:", a search box
+  (focused when it opens), and a list of the library's folders and macros in the library's
+  order, every folder open, indented by level, folders in their colour; the trash bin is left
+  out (it isn't in the tree). The search uses the library's rules (`Search::Run` with the shared
+  fold cache: name, line text, whisper recipient, hotkey, note; a match shows the folders above
+  it, a matched folder shows what's inside it), matches are highlighted. An item whose **Show a
+  button on the screen** box is ticked says "(has a button)". **Cancel**, Escape or a click
+  outside closes it. While every button is hidden (the "Show/hide on-screen buttons" switch), a
+  grey line says picking one shows them again.
+- **A pick** (`ButtonPicker::Decide`), applied after the list is drawn:
+  - no button yet: ticks its box through `SetScreenButton`, the box's own code (the same default
+    place, `OnScreenButtons::DefaultPos`, or the place an unticked entry kept; the 50-button
+    limit refused through the error window; every button shown again);
+  - it has a button, but every button is hidden: shows them again (`SetScreenButtonsShown`);
+    never a second button, since there's one per macro or folder;
+  - it has a shown button: nothing more.
+  Either way the library then selects it and opens its folders (`s_OpenInLibraryId`, applied
+  before the library draws, as a button's **Open in the library**), so its ticked box is in the
+  details pane. The picker closes.
+- **Rules** in `src/ButtonPicker.*` (`Build`: the rows for a search; `Decide`), no Nexus or ImGui,
+  tested by `tests/ButtonPickerTests.cpp`. The rows are copies (id, name, folder, level, match,
+  colour key), never pointers into the library.
+- **Saved files:** no change (the box's `"screen_buttons"` entry, as ticking it in the library).
+- **Frame rate:** one button per frame. The menu draws only while open. The picker's rows are
+  built when it opens, when the search text, the library (`s_TreeGen`) or the language changes,
+  and every `kCacheRefreshSec`: one search and one walk then, never per frame; it draws with
+  `ImGuiListClipper`, and per drawn row looks up "has a button" in the button list (at most 50
+  entries). The rows are let go when it closes.
 
 ## Character counter
 

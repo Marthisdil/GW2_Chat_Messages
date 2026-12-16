@@ -111,30 +111,31 @@ current build.
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
-| 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
-| 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
+| 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1, W3 to W5 passed (`b07d110`, `2ca43dd`, in Done). W2 re-test (2026-12-16: the toolbar step is about the New button). | Can wait |
+| 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 re-test (2026-12-16: one New button replaced New folder and New macro). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 re-test (2026-12-16: the key's menu is a window now). G3 (action camera) not run yet. G7 (names with `##`) is new. | Can wait |
 | 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on, and session K's linked macro (or skip that part). AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
-| 21 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
-| 22 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 23 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
-| 24 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 25 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 26 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
-| 27 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
-| 28 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 29 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
-| 30 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
-| 31 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 32 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 33 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
-| 34 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
-| 35 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
-| 36 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
-| 37 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
-| 38 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 39 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
+| 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | Not run yet | Can wait |
+| 22 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
+| 23 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 24 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
+| 25 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 26 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 27 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
+| 28 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
+| 29 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 30 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
+| 31 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
+| 32 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 33 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 34 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
+| 35 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
+| 36 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
+| 37 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 38 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 39 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 40 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -316,14 +317,78 @@ Losing or damaging macros, and the screens every player meets: the first run, th
 
 ### W. First-run welcome, tour and What's new
 
-Every W check passed (W4 with the 2026.12.09.1951 release, `b07d110`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
+W1, W3 and W5 passed with `2ca43dd` and W4 with the 2026.12.09.1951 release (`b07d110`): their text
+is in [Done](#done-passed-checks). W2 is due again (2026-12-16): the tour's toolbar step is about
+the New button now.
 
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run W1 to W4 with **Advanced options** off (the default on a new install), then W5.
 
+**W2. The tour.** *(re-test, 2026-12-16: the toolbar step is about the New button)* Start a first run again (as in W1) and click **Take the tour** in the welcome
+(later, also **Take the tour** on the options page, General tab):
+- step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
+  when you start the tour from the options page: step 1 opens it again), and a box beside it:
+  title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
+  like the outline and a solid background, so it stands out from the library behind it, and
+  no scrollbar inside it (one showed on 2026-11-30); then the toolbar (step 2 is called "The New button", and its text says New makes a macro or a
+  folder and New > Button puts a button on the screen), the search box, the
+  selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
+  which has two lines), the lines and the folding sections, each outlined, the box never
+  covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
+  library, with no outline;
+- **Back** goes back; **Finish** on step 8 ends it; **Skip the tour** ends it at once;
+- click in the library while the box shows: the box stays in front; type in the search box: the
+  keys go there;
+- move and resize the library window during a step: the outline and the box follow; close the
+  library: the tour ends;
+- open a pop-up during the tour (right-click > Rename): the box hides, and comes back after it;
+- with an empty library (no macros), steps 4 to 6 say "Make a macro, or select one..." in the
+  middle of the window;
+- select a long macro, scroll the details pane to its bottom, take the tour: at step 4 the pane
+  scrolls up to the header, and no outline ever spills outside its pane;
+- type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
+  **Next**: step 4 selects a macro the search shows;
+- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
+  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
+
 ### V. The macro editor layout
 
-V1 to V9 passed (V9 with `757aa8a`, the rest with `2ca43dd`): their text is in [Done](#done-passed-checks).
+V1 to V6 and V8 passed with `2ca43dd`: their text is in [Done](#done-passed-checks). V7 and V9 are
+due again (2026-12-16): the toolbar's one **New** button replaced **New folder** and **New macro**.
+
+**V7. Toolbar, hover preview and empty texts.** *(re-test, 2026-12-16: one New button replaced New folder and New macro)* Still with **Advanced
+options** off:
+- the toolbar is in groups with a wider gap between them: **New** (with a small down arrow) |
+  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log**, **?** and
+  the gear. There's no **New folder** or **New macro** button any more (session AO has the New
+  button), and no **Text size** dropdown (it's in the gear's Look and language tab);
+- **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
+  **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
+  (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
+  opens the Export window, Exports folder opens Explorer). Escape or a click elsewhere closes it;
+- hover a macro in the tree: after a moment its lines show, each with its channel (and its note
+  in grey above them, if it has one), as in the quick menu. Not while dragging it;
+- click the empty space under the tree: nothing is selected, and the details pane says "Select a
+  folder or macro, or make one with the New button.";
+- delete every top-level item (to the trash bin): the tree says "No macros yet. Click New, then
+  Macro, or add the example macros in Settings.", and the quick menu (right-click the chat bubble) says
+  "No macros yet: open the library to make one." with **Open macro library** under it. Restore
+  them from the trash bin;
+- at the biggest text size, make the library narrow: a group that doesn't fit moves to the next
+  row, with no gap in front of it.
+
+**V9. A new macro's first line.** *(re-test, 2026-12-16: one New button replaced New folder and New macro)* Advanced options off:
+- **New** > **Macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
+  message, and the cursor is already in that message box: type `hello` without clicking first;
+- **Send now** with an empty first line (make another new macro and send it straight away): it's
+  refused with "There's nothing to send: every line is empty.", and nothing is typed in chat;
+- the same from the tree's right-click **New macro inside** and the empty-space **New macro at
+  the top level**: each starts with one empty Current line;
+- **Duplicate** a macro, and add the example macros again: they keep their own lines (no extra
+  empty line);
+- while the cursor is in the new line's box, a macro hotkey does nothing (text box focused);
+  click elsewhere and it works again.
+
 
 **V10. Special characters from Alt codes and pasting.** *(new, 2026-12-10; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Checks what the
 wiki's chart says (Editing macros, "Special characters"). Advanced options off, then on (the same
@@ -556,6 +621,56 @@ and `screen_buttons_shown` is there once you've used the show/hide key. Change o
 to `"left"` and start the game: that button is back near the middle, and nothing else is lost.
 Export a folder that has a button (Import and export): the exported file has no button in it.
 
+### AO. The New button
+
+All new (2026-12-16). The library's toolbar has one **New** button in place of **New folder** and
+**New macro**; its menu also puts a button on the screen for a macro or folder you have
+(`docs/design.md`, "The New button"). Start with **Advanced options** off; AO6 runs it on. Needs
+A3's `Test` folder (with `Test > Inner`), `Say` and `Two`, the trash bin on, and a key for
+**Show/hide on-screen buttons** (as for AN).
+
+**AO1. The menu.** Hover **New** (a small down arrow after the word): its tooltip says what it
+makes. Click it: a menu with **Macro**, **Folder**, **Button** and a greyed **Chained macro**.
+Hover each: a tooltip; the greyed one says it comes with chained macros, and clicking it does
+nothing. Escape or a click elsewhere closes the menu.
+
+**AO2. Macro and Folder go where they did.** With nothing selected (click the empty space under
+the tree), **New** > **Macro**: the name pop-up opens, and the macro goes to the top level. Select
+`Test`, then **New** > **Folder**: the folder goes into `Test`. Select `Say` (in `Test`), then
+**New** > **Macro**: it goes into `Test`, next to `Say`. Select a folder 6 levels deep (A2's) and
+**New** > **Folder**: refused in the error window, "Clicked New > Folder with ... selected", and
+"Folders can be nested at most 6 levels deep."; **New** > **Macro** there works. Delete what you
+made.
+
+**AO3. The button picker.** Put `Two` in the trash bin first. **New** > **Button**: a small pop-up,
+"Put a button on the screen for:", a search box with the cursor in it (type at once), and your
+folders and macros below, every folder open, sub-folders indented, folders in their colour.
+`Two` isn't listed (it's in the trash bin). Type `say`: `Say` is highlighted, with the folders
+above it; type `test`: `Test` and everything in it; type `zzzz`: "Nothing matches.". Hover a
+row: a tooltip says what picking it does. **Cancel**, Escape and a click outside each close it
+with nothing changed. Restore `Two`.
+
+**AO4. Picking one.** Make sure `Say` has no button (untick its box). **New** > **Button**, pick
+`Say`: the picker closes, `Say`'s button appears near the middle of the screen as if you had
+ticked its box (same place, same look), and the library selects `Say` with **Show a button on
+the screen** ticked. With a search in the library's box that doesn't find `Say`, do it again for
+`Test > Inner`: the search box is cleared, `Test` opens, and `Inner` is selected with its box
+ticked. Open the picker again: `Say` and `Inner` say "(has a button)". Pick `Say`: it's selected,
+and no second button appears. Hide every button with your show/hide key, then open the picker:
+a grey line says picking one shows them again; pick `Say`: every ticked button is back, still
+one for `Say`. Right-click `Say`'s button > **Hide this button**, move nothing, and pick `Say` in
+the picker: its button comes back where it was.
+
+**AO5. Text size and the tour.** At the biggest and the smallest text size (session M): **New**
+and its arrow fit, the toolbar wraps without a gap in front of a moved group, and the picker,
+its rows and its buttons fit. Take the tour from the options page: step 2 outlines the toolbar,
+**New** included.
+
+**AO6. Advanced options on.** Tick **Advanced options**: AO1 to AO4 work the same, and
+**Chained macro** is still greyed. With session K's linked macro (or skip this part): untick
+**Advanced options**, pick the linked macro in the picker: its button appears, greyed with the
+reason, as when its box is ticked. Untick the buttons you made.
+
 ### P. Search box
 
 P7 and P10 are back for a re-test (2026-12-16: the quick menu window). Every other P check passed
@@ -687,7 +802,7 @@ N maps, from (date)." Click **Refresh map list**: it says it's loading, then sho
 and the game doesn't stutter. Disconnect from the internet and click it again: the old count stays
 and a yellow line says the refresh failed and why. Reconnect.
 
-**H9. Filters on folders.** **New folder** `Roam`: the name box has **Active in:** PvE, WvW,
+**H9. Filters on folders.** **New** > **Folder** `Roam`: the name box has **Active in:** PvE, WvW,
 PvP, all ticked; try to untick all three: the last one stays. Untick PvE and PvP and create it:
 the tree shows `Roam  [WvW]`. In PvE it's dimmed, with everything in it. Move `Say` into it:
 `Say` is dimmed in PvE, its hotkey does nothing there and it's gone from the quick menu, and its
@@ -1074,10 +1189,12 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-V10 (any Alt code giving another character?):
+W2
+V7  V9  V10 (any Alt code giving another character?):
 G2  G3 (where did it appear?):  G7 (did the names show in full?):
 AM1  AM2  AM3  AM4  AM5  AM6  AM7  AM8  AM9 (any key or click where it shouldn't be?):  AM10  AM11  AM12  AM13
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
+AO1  AO2  AO3  AO4  AO5  AO6
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Z5
@@ -1189,7 +1306,6 @@ Progress table.
 | AB7 | Passed | `dd81092` | Dropped with an alert: chat open too long, a map change, the macro deleted. |
 | AB8 | Passed | `dd81092` | The box: shown with the library closed, movable, grows with the text size. |
 | U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
-| V9 | Passed | `757aa8a` | A new macro starts with one empty Current line, its message box focused. |
 | X1 | Passed | `53ef2ff` | The recorder is hidden while Advanced options are off. |
 | X2 | Passed | `53ef2ff` | Start, mark and stop; the live line; the perf folder. |
 | X3 | Passed | `53ef2ff` | No input disturbed while recording. |
@@ -1217,7 +1333,6 @@ Progress table.
 | L2 | Passed | `2ca43dd` | Unloading while sending `Long` and while a map name is looked up; five unloads and loads with nothing sending. |
 | L3 | Passed | `2ca43dd` | Unloading within a second of a rename and a text size change: both kept. |
 | W1 | Passed | `2ca43dd` | The welcome. |
-| W2 | Passed | `2ca43dd` | The tour. |
 | W3 | Passed | `2ca43dd` | An update. |
 | W4 | Passed | `b07d110` | What's new: opened at launch after the update to the 2026.12.09.1951 release, showing that release's changes. |
 | W5 | Passed | `2ca43dd` | Advanced options on. |
@@ -1226,7 +1341,6 @@ Progress table.
 | V3 | Passed | `2ca43dd` | Folding sections. |
 | V4 | Passed | `2ca43dd` | Big text. |
 | V6 | Passed | `2ca43dd` | Split a long line. |
-| V7 | Passed | `2ca43dd` | Toolbar, hover preview and empty texts. |
 | V8 | Passed | `2ca43dd` | Dragging lines. |
 | V5 | Passed | `2ca43dd` | Advanced on. |
 | G1 | Passed | `2ca43dd` | Right-click menu. |
@@ -1357,10 +1471,10 @@ the new `macros.json` and `macros.json.bak`, put `macros.keep.json` and `macros.
 under their old names, and start again: your own library, no examples added.
 
 **A2. Building the tree.** In the library:
-- **New folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
+- **New** > **Folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
   next, so the deepest is 6 folders deep. A 7th folder inside the deepest one is refused with a
   "levels deep" message: "New folder inside" isn't offered there, so select the deepest folder
-  and click **New folder** in the toolbar. A macro inside the deepest folder is allowed.
+  and click **New** > **Folder** in the toolbar. A macro inside the deepest folder is allowed.
 - A second folder or macro called `test` (any case) in the same folder is refused ("There is
   already a ..."). *Re-check: the error opens in a window and isn't cut off* (N1 looks at that
   window in detail).
@@ -1853,32 +1967,6 @@ Start the game and load a character:
   once); on the options page **Add the example macros** asks "Add the examples again?", and with
   the folder there it asks "Replace the examples?".
 
-**W2. The tour.** Start a first run again (as in W1) and click **Take the tour** in the welcome
-(later, also **Take the tour** on the options page, General tab):
-- step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
-  when you start the tour from the options page: step 1 opens it again), and a box beside it:
-  title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
-  like the outline and a solid background, so it stands out from the library behind it, and
-  no scrollbar inside it (one showed on 2026-11-30); then the toolbar, the search box, the
-  selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
-  which has two lines), the lines and the folding sections, each outlined, the box never
-  covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
-  library, with no outline;
-- **Back** goes back; **Finish** on step 8 ends it; **Skip the tour** ends it at once;
-- click in the library while the box shows: the box stays in front; type in the search box: the
-  keys go there;
-- move and resize the library window during a step: the outline and the box follow; close the
-  library: the tour ends;
-- open a pop-up during the tour (right-click > Rename): the box hides, and comes back after it;
-- with an empty library (no macros), steps 4 to 6 say "Make a macro, or select one..." in the
-  middle of the window;
-- select a long macro, scroll the details pane to its bottom, take the tour: at step 4 the pane
-  scrolls up to the header, and no outline ever spills outside its pane;
-- type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
-  **Next**: step 4 selects a macro the search shows;
-- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
-  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
-
 **W3. An update.** Put your own folder back (`GW2_Chat_Messages.keep` to `GW2_Chat_Messages`;
 no `"welcome_shown"` in it yet). Start the game: no welcome (you have a library), and
 `settings.json` gets `"welcome_shown": true`. This Dev build has no section of its own in the
@@ -1965,26 +2053,6 @@ is cut off.
 - add lines until **Add line** is gone, then make one too long: "To split it, make room..."
   shows instead of the button; delete the macro.
 
-**V7. Toolbar, hover preview and empty texts.** *(new, 2026-11-30)* Still with **Advanced
-options** off:
-- the toolbar is in groups with a wider gap between them: **New folder**, **New macro** | **Expand
-  all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log** and the gear. There's
-  no **Text size** dropdown in it any more (it's in the gear's Look and language tab);
-- **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
-  **Exports folder**; hovering each shows its tooltip, and each does what it did as a button
-  (Import opens the Import window, Export all saves `Chat Messages library.json`, Export some
-  opens the Export window, Exports folder opens Explorer). Escape or a click elsewhere closes it;
-- hover a macro in the tree: after a moment its lines show, each with its channel (and its note
-  in grey above them, if it has one), as in the quick menu. Not while dragging it;
-- click the empty space under the tree: nothing is selected, and the details pane says "Select a
-  folder or macro, or make one with New macro.";
-- delete every top-level item (to the trash bin): the tree says "No macros yet. Click New macro,
-  or add the example macros in Settings.", and the quick menu (right-click the chat bubble) says
-  "No macros yet: open the library to make one." with **Open macro library** under it. Restore
-  them from the trash bin;
-- at the biggest text size, make the library narrow: a group that doesn't fit moves to the next
-  row, with no gap in front of it.
-
 **V8. Dragging lines.** *(new, 2026-12-01)* On a macro with 3 lines (Advanced options off):
 - each row starts with a dotted handle; hover it: it lights up and says "Drag to move this line";
 - drag line 1 by its handle over line 3: a line shows between the rows where it will go, and the
@@ -2006,18 +2074,6 @@ options** off:
   in yellow;
 - untick the box: the section is gone with no gap; a macro with a cooldown shows the grey "kept,
   ignored" line under the header instead.
-
-**V9. A new macro's first line.** *(new, 2026-12-02)* Advanced options off:
-- **New macro**, name it `First`, OK: it's selected and has one line, channel **Current**, empty
-  message, and the cursor is already in that message box: type `hello` without clicking first;
-- **Send now** with an empty first line (make another new macro and send it straight away): it's
-  refused with "There's nothing to send: every line is empty.", and nothing is typed in chat;
-- the same from the tree's right-click **New macro inside** and the empty-space **New macro at
-  the top level**: each starts with one empty Current line;
-- **Duplicate** a macro, and add the example macros again: they keep their own lines (no extra
-  empty line);
-- while the cursor is in the new line's box, a macro hotkey does nothing (text box focused);
-  click elsewhere and it works again.
 
 **G1. Right-click menu.** Right-click the chat bubble icon: the library shows as nested menus (empty
 folders hidden). Hovering a macro shows its lines; clicking it sends it and closes the menu.

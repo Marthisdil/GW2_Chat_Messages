@@ -36,9 +36,9 @@ const std::vector<Welcome::Step>& Welcome::Steps()
         {ETarget::Tree, TX("Your library"),
          TX("Your folders and macros. Folders can hold folders, up to 6 levels. Drag a macro or folder to move it, "
             "and right-click one for more: rename, duplicate, delete, favourite.")},
-        {ETarget::Toolbar, TX("New folder and New macro"),
-         TX("Make a folder or a macro here. It goes into the folder that's selected. Import and export shares "
-            "macros with other players.")},
+        {ETarget::Toolbar, TX("The New button"),
+         TX("New makes a macro or a folder. It goes into the folder that's selected. New > Button puts a button "
+            "on the screen for a macro or folder you have. Import and export shares macros with other players.")},
         {ETarget::Search, TX("Search"),
          TX("Finds macros by name, text, whisper recipient, hotkey or note. Tick \"Only active...\" next to it to see "
             "just the macros that can be sent on this map.")},

@@ -56,6 +56,16 @@ static void TestTourSteps()
         header = header || st.Target == Welcome::ETarget::Header;
     }
     CHECK(tree && header);
+    // The toolbar step is about the one New button (it replaced New folder and New macro).
+    bool toolbar = false;
+    for (const Welcome::Step& st : steps)
+        if (st.Target == Welcome::ETarget::Toolbar)
+        {
+            toolbar = true;
+            CHECK(std::string(st.Title) == "The New button");
+            CHECK(std::string(st.Text).find("New > Button") != std::string::npos);
+        }
+    CHECK(toolbar);
     CHECK(steps.front().Target == Welcome::ETarget::Tree);
     CHECK(Welcome::NeedsMacro(Welcome::ETarget::Header) && Welcome::NeedsMacro(Welcome::ETarget::Lines) &&
           Welcome::NeedsMacro(Welcome::ETarget::Sections));

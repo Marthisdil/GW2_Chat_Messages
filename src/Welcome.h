@@ -39,7 +39,7 @@ namespace Welcome
     enum class ETarget
     {
         None,
-        Toolbar,  // New folder, New macro and the rest
+        Toolbar,  // the New button and the rest
         Search,   // the search box
         Tree,     // the folders and macros
         Header,   // the selected macro's name with Send now, Preview and "..."

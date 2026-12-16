@@ -13,6 +13,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   macro** in the settings' **Library** tab, under **Quick menu**. There you can also have it
   close after a number of idle seconds. The search box no longer takes your keys when the menu
   opens: click it to type. The right-click menu on the chat bubble icon works as before.
+- **One New button in the library.** The toolbar's **New macro** and **New folder** are now one
+  **New** button with a menu: **Macro** and **Folder** work as the old buttons did (the new item
+  goes into the selected folder), and **Button** puts a button on the screen for a macro or folder
+  you already have: pick it from a searchable list (items that have a button say so), and the
+  library selects it with its **Show a button on the screen** box ticked. **Chained macro** is
+  greyed until chained macros arrive.
 
 ### Added
 - **A button on the screen for a macro or a folder.** Tick **Show a button on the screen** next to
