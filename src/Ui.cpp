@@ -4649,9 +4649,6 @@ namespace
     // isn't active here; it still sends.
     void DrawMenuMacro(const Node& n, const char* aName, bool aBusy, bool aDim = false)
     {
-        // A "##" in a name would cut it off as an ImGui label (SEC-052); the saved name is unchanged.
-        const std::string fixedName = LabelText::NeedsFix(aName) ? LabelText::Label(aName) : std::string();
-        const char* aLabel = fixedName.empty() ? aName : fixedName.c_str();
         const EChannel first = n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel;
         const std::string keys = Hotkey::Fires(n.Hotkey) ? Hotkey::Display(n.Hotkey) : std::string(); // an off hotkey isn't shown
         const bool blocked = IsBlocked(n);
@@ -4661,10 +4658,18 @@ namespace
         // The channels after the name (setting on), and a blocked one says why it's greyed out
         // ("Name (advanced option)"); only those entries build a string.
         std::string text;
-        if ((s_ChannelTags || n.RandomLine) && !n.Lines.empty()) text = aLabel + MenuTagOf(n);
-        if (blocked) text = Fmt(T("%s (advanced option)"), text.empty() ? aLabel : text.c_str());
-        const bool clicked = ImGui::MenuItem(text.empty() ? aLabel : text.c_str(), keys.empty() ? nullptr : keys.c_str(), false,
-                                             !aBusy && !blocked);
+        if ((s_ChannelTags || n.RandomLine) && !n.Lines.empty()) text = aName + MenuTagOf(n);
+        if (blocked) text = Fmt(T("%s (advanced option)"), text.empty() ? aName : text.c_str());
+        // A "##" in the name, or in a whisper recipient in its tag, would cut the rest off as an
+        // ImGui label (SEC-052): the whole label goes through LabelText. The saved texts are unchanged.
+        const char* label = text.empty() ? aName : text.c_str();
+        std::string fixed;
+        if (LabelText::NeedsFix(label))
+        {
+            fixed = LabelText::Label(label);
+            label = fixed.c_str();
+        }
+        const bool clicked = ImGui::MenuItem(label, keys.empty() ? nullptr : keys.c_str(), false, !aBusy && !blocked);
         ImGui::PopStyleColor();
         if (blocked && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::SetTooltip("%s", T("Linked to a text file, an advanced option that's off:\n"
@@ -4727,7 +4732,8 @@ namespace
                 if (HasActiveMacros(n, aHere))
                 {
                     ImGui::PushStyleColor(ImGuiCol_Text, FolderColourVec(n));
-                    const bool open = ImGui::BeginMenu(LabelText::Label(n.Name).c_str()); // SEC-052
+                    // SEC-052: only a name with "##" is copied, not every folder every frame.
+                    const bool open = ImGui::BeginMenu(LabelText::NeedsFix(n.Name) ? LabelText::Label(n.Name).c_str() : n.Name.c_str());
                     ImGui::PopStyleColor();
                     if (open)
                     {

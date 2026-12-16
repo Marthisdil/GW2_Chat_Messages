@@ -347,7 +347,8 @@ folder as `C# #D` (a space is added between the two `#`, nothing is cut off), an
 open and send as before. Type `A#` in the quick menu's search box: the macro is found and shows
 the same way. Open the library: the names there show as typed (`A##B`). Put a file named
 `X##Y.txt` into `<GW2>\addons\GW2_Chat_Messages\imports\`: Import lists it as `X# #Y.txt`
-and opens it.
+and opens it. Give `A##B` a whisper line to `Bob##x` and turn on the quick menu's channel
+tags: its entry shows the whole tag, `[W: Bob# #x]`, with nothing cut off.
 
 ### P. Search box
 
