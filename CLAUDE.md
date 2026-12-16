@@ -194,6 +194,11 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `kFormatVersion`, fields from a newer version kept (`Extra`, size-limited), an unknown channel
   kept and never sent (`Line::UnknownChannel`), a newer file read-only (`FromNewerVersion`),
   tested by `tests/FormatTests.cpp` with a sample file per format in `tests/samples/`.
+  Chains (`docs/design.md`, "Chained macros"): a chain is a folder-type node with `Node::Chain`,
+  only in the second tree `Tree::Chains()` (top node id `kChainsNodeId`, saved as the top-level
+  `"chains"`); `InChains`, `ChainOf`, `StripForChain`, `AddChain`, `CopyToChain`,
+  `MakeChainFromFolder`. Hotkeys, the quick menu, favourites and on-screen buttons walk `Root()`
+  only. Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format1_chains.json`).
 - `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
   `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
   `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui

@@ -1,0 +1,94 @@
+{
+  "format": 1,
+  "saved_by": "2026.12.16.0000",
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000020",
+        "name": "Hello",
+        "lines": [ { "channel": "say", "message": "Hello!" } ]
+      }
+    ]
+  },
+  "trash": [
+    {
+      "item": { "type": "macro", "id": "0000000000000030", "name": "Old hello", "lines": [ { "channel": "say", "message": "Hi" } ] },
+      "from_ids": [],
+      "from_names": [],
+      "from_index": 1,
+      "deleted_at": "2026-12-14T10:00:00Z"
+    }
+  ],
+  "chains": {
+    "children": [
+      {
+        "type": "folder",
+        "id": "0000000000000100",
+        "name": "Meta trains",
+        "expanded": true,
+        "game_modes": ["pve"],
+        "children": [
+          {
+            "type": "chain",
+            "id": "0000000000000110",
+            "name": "Meta formups",
+            "expanded": true,
+            "map_ids": [1452],
+            "children": [
+              {
+                "type": "macro",
+                "id": "0000000000000111",
+                "name": "Formup: Auric",
+                "lines": [
+                  { "channel": "guild1", "message": "Formup at Auric Basin, {map}" },
+                  { "channel": "squad", "message": "Formup now", "squad_broadcast": true }
+                ]
+              },
+              {
+                "type": "macro",
+                "id": "0000000000000112",
+                "name": "Formup: Tangled Depths",
+                "note": "Second stop",
+                "lines": [ { "channel": "guild1", "message": "Next: Tangled Depths" } ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "chain",
+        "id": "0000000000000200",
+        "name": "Instructions",
+        "expanded": false,
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000201",
+            "name": "Phase 1a",
+            "random_line": true,
+            "lines": [ { "channel": "squad", "message": "Stack on the tag" }, { "channel": "squad", "message": "Stack up" } ]
+          }
+        ]
+      }
+    ],
+    "trash": [
+      {
+        "item": { "type": "macro", "id": "0000000000000113", "name": "Formup: Dragon's Stand", "lines": [ { "channel": "guild1", "message": "Last: DS" } ] },
+        "from_ids": ["0000000000000100", "0000000000000110"],
+        "from_names": ["Meta trains", "Meta formups"],
+        "from_index": 2,
+        "deleted_at": "2026-12-15T09:00:00Z"
+      },
+      {
+        "item": { "type": "chain", "id": "0000000000000300", "name": "Old chain", "children": [
+          { "type": "macro", "id": "0000000000000301", "name": "Step", "lines": [ { "channel": "map", "message": "Go" } ] } ] },
+        "from_ids": [],
+        "from_names": [],
+        "from_index": 2,
+        "deleted_at": "2026-12-13T09:00:00Z"
+      }
+    ]
+  }
+}

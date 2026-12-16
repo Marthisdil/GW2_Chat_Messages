@@ -59,6 +59,10 @@ namespace MacroTree
     // returns it, loading keeps it only on one folder (a macro with it gets a new id), and
     // imports and copies always get new ids. Only ClaimReservedId gives it out.
     constexpr uint64_t kReservedExamplesId = 0x4558414D504C4531ull; // "EXAMPLE1"
+    // The id of the Chains node, the top of the chains' own tree (docs/design.md, "Chained
+    // macros"). Never handed out (NewId skips it) and never kept from a file (an item with it gets
+    // a new id), so Find(kChainsNodeId) is always the Chains node and InChains can tell by it.
+    constexpr uint64_t kChainsNodeId = 0x434841494E533031ull; // "CHAINS01"
 
     enum class ENodeType : uint8_t { Folder, Macro };
 
@@ -118,12 +122,28 @@ namespace MacroTree
         // "Send one line at random": each send picks one line with text (src/RandomLine.*), saved
         // as "random_line": true (left out when off).
         bool              RandomLine = false;
+        // A chain (docs/design.md, "Chained macros"): a folder-type node in the Chains tree that
+        // holds macros only, in the order they're sent. Saved as "type": "chain". A chain counts
+        // as a folder level, like a folder; IsFolder() is true for it. (Next to RandomLine: no
+        // extra padding.)
+        bool              Chain = false;
 
         MacroTree::Extra  Extra; // fields from a newer version (the root's: the file's own)
 
         bool IsFolder() const { return Type == ENodeType::Folder; }
         bool IsMacro() const  { return Type == ENodeType::Macro; }
+        bool IsChain() const  { return Type == ENodeType::Folder && Chain; }
     };
+
+    // --- Chained macros (docs/design.md, "Chained macros") ---
+    // Whether a node is in the Chains tree (the Chains node itself, its folders, chains and their
+    // macros), told by the top node's id. Walks up at most a few levels.
+    bool InChains(const Node& aNode);
+    // The chain a macro is in, or nullptr (a macro in the library, or not a macro).
+    const Node* ChainOf(const Node& aNode);
+    // What a macro loses on going into a chain: its hotkey, cooldown and favourite mark (the caller
+    // unpins it: Tree::Move and the copies do).
+    void StripForChain(Node& aMacro);
 
     // Result of an edit. On failure, Error says why in words the user can read.
     struct Result
@@ -160,6 +180,8 @@ namespace MacroTree
         bool Never() const { return Modes == GM_None || (!AnyMap && Maps.empty()); }
     };
     Reach   ReachOf(const Node& aNode);
+    // The same, from aNode up to (not counting) aStop, an ancestor of aNode (nullptr: to the top).
+    Reach   ReachBelow(const Node& aNode, const Node* aStop);
     // Its own filter only: a game mode left out or a map list (a folder shows it as a tag).
     bool    HasFilter(const Node& aNode);
     // aMode: GM_PvE/GM_WvW/GM_PvP or GM_None (unknown: only what's active in every mode matches).
@@ -200,13 +222,17 @@ namespace MacroTree
         size_t                   FromIndex = 0; // its place in that folder
         std::string              DeletedAt; // UTC, "2026-11-21T14:03:00Z" (UtcStamp)
         MacroTree::Extra         Extra;     // the entry's fields from a newer version
+        // It came from the Chains tree (a chain, a folder of chains or a chain's macro): FromIds
+        // are then in that tree, and it's saved in the "chains" section's own "trash" list.
+        bool                     FromChains = false;
     };
 
     enum class ERestoreTo : uint8_t
     {
-        Original,        // back into the folder it came from (fails if that folder is gone)
-        RecreateFolders, // recreate the missing folders (by name) and put it there
-        TopLevel,        // at the top level
+        Original,        // back into the folder (or chain) it came from (fails if that is gone)
+        RecreateFolders, // recreate the missing folders (by name), and a chain's macro its chain
+        TopLevel,        // at the top level: a chain or a folder of chains at the top of the Chains
+                         // tree, a chain's macro at the library's top level
     };
 
     class Tree // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC set move allocates)
@@ -216,7 +242,14 @@ namespace MacroTree
 
         Node&       Root()       { return *m_Root; }
         const Node& Root() const { return *m_Root; }
+        // The Chains node: the top of the chains' own tree (id kChainsNodeId, no parent). Its
+        // children are folders of chains and chains; a chain's children are macros.
+        Node&       Chains()       { return *m_Chains; }
+        const Node& Chains() const { return *m_Chains; }
+        // Whether there's anything in the Chains tree or chain items in the bin (saved only then).
+        bool HasChains() const;
 
+        // A node in the library or the Chains tree (kChainsNodeId: the Chains node).
         Node* Find(uint64_t aId) const;
 
         // Folder level of a node: root = 0, its folders = 1. A macro reports its parent's level.
@@ -226,17 +259,33 @@ namespace MacroTree
         static bool IsAncestorOf(const Node& aAncestor, const Node& aNode);
         static size_t CountDescendants(const Node& aNode, size_t* aFolders = nullptr, size_t* aMacros = nullptr);
 
-        // aParent must be a folder (nullptr = root).
+        // aParent must be a folder (nullptr = root). In the Chains tree a folder goes into the
+        // Chains node or a folder (never a chain), and a macro only into a chain.
         Result AddFolder(Node* aParent, const std::string& aName);
         Result AddMacro(Node* aParent, const std::string& aTitle);
+        // A new empty chain in aParent: the Chains node (nullptr) or a folder in the Chains tree.
+        Result AddChain(Node* aParent, const std::string& aName);
+        // A copy of a macro at the end of aChain: a new id, its lines, filter, note and a newer
+        // version's fields, but no hotkey, cooldown, favourite mark or text file link. A name
+        // taken in the chain gets " (2)" etc. (said in Result::Note). Result::Target is the copy.
+        Result CopyToChain(const Node& aMacro, Node& aChain);
+        // "Make a chain from this folder": a new chain in aParent (the Chains node if nullptr)
+        // with a copy of every macro in aFolder, in the library's order (sub-folders' macros where
+        // they come, the sub-folders' filters added to the copies' own). The chain takes the
+        // folder's name (" (2)" if taken), its own filter and colour. aFolder isn't changed.
+        Result MakeChainFromFolder(const Node& aFolder, Node* aParent);
         // For a caller that keeps its own index of the names in aParent (import's Apply): aName must
         // already be clean (CleanName) and not taken by a sibling of this type. Skips the scan of
         // every sibling, which made adding N items to one folder cost N² (SEC-027). Still refuses
         // an empty name, a non-folder parent and a folder that would nest too deep.
-        Result AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName);
+        Result AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName, bool aChain = false);
         Result Rename(Node& aNode, const std::string& aName);
         Result Delete(Node& aNode);
         // Move aNode before/after aTarget (in aTarget's folder) or into aTarget (a folder, appended).
+        // A macro can move between the library and a chain (going into a chain it loses its
+        // hotkey, cooldown and favourite mark, and coming out gets none back); folders and chains
+        // stay in their own tree, a chain holds only macros and a macro in the Chains tree is
+        // always in a chain.
         Result Move(Node& aNode, Node& aTarget, EDrop aDrop);
         // Checks a move without doing it (used to show the drop indicator while dragging).
         Result CanMove(const Node& aNode, const Node& aTarget, EDrop aDrop) const;
@@ -248,6 +297,8 @@ namespace MacroTree
         // a failure (a name taken one folder up, say) says why.
         Result Step(Node& aNode, int aDelta);
         // Sorts a folder's children: folders first, then macros, each A-Z (case-insensitive).
+        // A chain's macros keep their order (it's the order they're sent in): a chain is never
+        // sorted, and a recursive sort leaves the chains inside alone.
         void   SortChildren(Node& aFolder, bool aRecursive);
         // --- Trash bin ---
         // Takes aNode out of the tree into the bin (newest first). aWhen (UtcStamp) is shown in the bin.
@@ -330,6 +381,8 @@ namespace MacroTree
     private:
         friend class TreeCopier;
         std::unique_ptr<Node> m_Root;
+        std::unique_ptr<Node> m_Chains; // the Chains node (kChainsNodeId)
+        Extra                 m_ChainsExtra; // the "chains" object's own fields from a newer version
         std::vector<TrashItem> m_Trash;
         std::vector<uint64_t>  m_Pinned;
         Extra                  m_RootExtra; // the "root" object's own fields from a newer version
@@ -344,7 +397,9 @@ namespace MacroTree
         bool     IdInUse(uint64_t aId) const; // in the tree or the bin
         std::string FreeName(const Node& aFolder, ENodeType aType, const std::string& aName) const;
         Result   CheckName(const Node& aParent, ENodeType aType, const std::string& aName, const Node* aIgnore) const;
-        Result   Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName = true);
+        Result   Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName = true, bool aChain = false);
+        // A copy of aMacro for a chain (new id, stripped, no link file), not yet in the tree.
+        std::unique_ptr<Node> ChainCopy(const Node& aMacro, Node& aChain) const;
     };
 
     // Copies a tree a few nodes at a time, so a big library can be saved without holding up a
@@ -375,6 +430,7 @@ namespace MacroTree
         const Tree*           m_Source = nullptr;
         std::shared_ptr<Tree> m_Copy;
         std::vector<Frame>    m_Stack;
+        bool                  m_ChainsStarted = false;
         size_t                m_TrashNext = 0;
         bool                  m_Done = false;
     };

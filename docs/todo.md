@@ -363,8 +363,19 @@ the main button drawn by `DrawScreenButtonFace`, plus a Prev/Next row and a step
 entry goes in the same `"screen_buttons"` list (a new `OnScreenButtons::EKind`), and its tooltip
 extends `ScreenButtonTooltip`. The library's **New** menu already has a greyed **Chained macro**
 entry (built 2026-12-16, `docs/design.md`, "The New button"): when chains are built it opens
-their create flow. Still to settle for chains: the five points under "Still to settle
-when we build it" below.
+their create flow.
+
+**PR 1 of 2, the library side, built 2026-12-16** (`docs/design.md`, "Chained macros", which
+records the owner's answers of 2026-12-16 to the five open points): the **Chains** node above the
+Trash bin, folders of chains, chains and their ordered macros (drag to reorder), create, rename and
+delete, the editor without hotkey and cooldown, filters on chains and their folders, **Move to
+chain...**, **Copy to chain...** and **Make a chain from this folder**, the trash bin, search,
+Recently sent ("Chain: macro"), the saved format (top-level `"chains"`, additive), export and
+import. **Left for PR 2:** the on-screen chain window (Prev/Next, the step counter, **Start
+over**, its tooltip), the step (`"chain_positions"` in `settings.json`, **Make this the current
+step**, what deleting and restoring do to it), the quick menu's Chains entry and its search,
+switching on **New ▾ > Chained macro**, and the owner's answer on what an older build does with
+`"chains"` (`docs/design.md`, "Chained macros", "An older build").
 
 A **chain** is a named, re-orderable list of macros with one button to send the current one,
 and smaller **Prev** / **Next** buttons that move along the list. For meta trains and other
@@ -473,16 +484,11 @@ review the above feature request, analyze its feasibility, ask me as many clarif
   4) are also small windows with a button per macro; build them with the same window rules
   (move, lock, hide during loading screens and cutscenes, a click never reaches the game).
 
-**Still to settle when we build it:**
-- The folder depth inside Chains: does the 6-level limit count the Chains node and the chain?
-- Moving and copying a macro between the tree and a chain (it loses its hotkey and cooldown
-  going in), and turning a folder of macros into a chain.
-- Where a chain's window is turned on (a checkbox in the chain's details, the quick menu, or
-  both), whether it can be locked or made smaller, and whether it hides while the macro isn't
-  active here.
-- What the Trash bin does with a deleted chain or a macro deleted from a chain (restore into the
-  chain at its old place), and with the saved position.
-- Search, favourites and Recently sent: whether a chain's macros show there, and how.
+**Settled 2026-12-16 (owner):** the depth, moving and copying, the trash bin, search,
+favourites and Recently sent: see `docs/design.md`, "Chained macros". **Still to settle in PR 2:**
+where a chain's window is turned on (a checkbox in the chain's details, the quick menu, or both)
+and whether it can be locked or made smaller (it's dimmed while the current macro isn't active
+here, owner 2026-12-16).
 
 **Advanced option?** No (owner, 2026-12-04): each click sends one macro the player started, like
 the quick menu; nothing sends by itself, and a chain's window is off until the user turns it on.

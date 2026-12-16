@@ -243,6 +243,7 @@ namespace SetupCheck
     {
         size_t n = 0;
         CountIn(aTree.Root(), n);
+        CountIn(aTree.Chains(), n); // a chain's macros send the same way
         return n;
     }
 }

@@ -97,6 +97,7 @@ namespace
     constexpr char kDeletePopup[]  = TX("Delete?###chatmsg_delete");
     constexpr char kRestorePopup[] = TX("Restore?###chatmsg_restore");
     constexpr char kPurgePopup[]   = TX("Delete permanently?###chatmsg_purge");
+    constexpr char kChainMovePopup[] = TX("Move it into the chain?###chatmsg_chain_move");
     constexpr char kExamplesReplacePopup[] = TX("Replace the examples?###chatmsg_examples_replace");
     constexpr char kExamplesAgainPopup[]   = TX("Add the examples again?###chatmsg_examples_again");
     constexpr char kKeyClashPopup[]        = TX("This key is already used###chatmsg_key_clash");
@@ -116,6 +117,7 @@ namespace
     const ImVec4 kOkColor    {0.55f, 0.85f, 0.50f, 1.0f}; // "Check my setup": OK
     const ImVec4 kFolderColor{0.88f, 0.86f, 0.70f, 1.0f};
     const ImVec4 kTrashColor {0.62f, 0.62f, 0.62f, 1.0f};
+    const ImVec4 kChainsColor{0.70f, 0.82f, 0.95f, 1.0f}; // the Chains node's name
 
     // A folder's name colour: its palette colour, or the default folder colour (also for a key a
     // newer version added). Eight string compares at most: cheap enough per drawn row.
@@ -222,7 +224,7 @@ namespace
             s_WarmGen = gen;
             s_WarmPos = 0;
             s_WarmList.clear();
-            std::vector<const MacroTree::Node*> todo{&s_Tree.Root()};
+            std::vector<const MacroTree::Node*> todo{&s_Tree.Root(), &s_Tree.Chains()};
             while (!todo.empty())
             {
                 const MacroTree::Node* n = todo.back();
@@ -240,12 +242,15 @@ namespace
         for (; s_WarmPos < end; ++s_WarmPos) s_FoldCache.Warm(*s_WarmList[s_WarmPos]);
     }
 
-    // Runs a search with the fold cache, timed on its own for the frame recorder.
-    void RunSearch(const std::string& aQuery, const Search::Where& aWhere, Search::Result& aOut)
+    // Runs a search with the fold cache, timed on its own for the frame recorder. aChains: the
+    // Chains tree too (the library's search; the quick menu's and the button picker's don't).
+    void RunSearch(const std::string& aQuery, const Search::Where& aWhere, Search::Result& aOut, bool aChains = false)
     {
         const PerfRec::Scope perf(Perf::Section::Search);
         s_FoldCache.SetGen(FoldGen());
-        Search::Run(s_Tree.Root(), aQuery, aWhere, aOut, &s_FoldCache);
+        // Only the library's search, which looks at both trees, prunes the shared cache: the others
+        // would drop every chain macro's entry, folded again at the next library search.
+        Search::Run(s_Tree.Root(), aChains ? &s_Tree.Chains() : nullptr, aQuery, aWhere, aOut, &s_FoldCache, aChains);
     }
     const ImU32    kSearchHighlight = IM_COL32(255, 215, 0, 80);
 
@@ -289,7 +294,7 @@ namespace
     constexpr const char* kChannelTagsSetting = "channel_tags";
 
     // Name popup (new folder, new macro, rename).
-    enum class ENameMode { NewFolder, NewMacro, Rename };
+    enum class ENameMode { NewFolder, NewMacro, Rename, NewChain };
     ENameMode   s_NameMode     = ENameMode::NewFolder;
     uint64_t    s_NameTargetId = 0; // parent folder for New*, the node for Rename (0 = root)
     char        s_NameBuf[256] = {};
@@ -313,7 +318,8 @@ namespace
 
     // Requests raised while drawing the tree, handled after it (never change the tree mid-draw).
     enum class EAction { None, Move, Shift, Sort, OpenName, OpenDelete, ExpandAll,
-                         Trash, OpenRestore, RestoreNow, OpenPurge, OpenEmpty, Favourite, Duplicate };
+                         Trash, OpenRestore, RestoreNow, OpenPurge, OpenEmpty, Favourite, Duplicate,
+                         MakeChain, CopyToChain };
     struct Action
     {
         EAction  Type   = EAction::None;
@@ -323,8 +329,12 @@ namespace
         int      Delta  = 0;
         ENameMode Name  = ENameMode::NewFolder;
         bool     Flag   = false;
+        // A move into a chain that takes a macro's hotkey, cooldown, favourite mark or on-screen
+        // button away was confirmed (the pop-up's Move, or the Move to window, which says so).
+        bool     Confirmed = false;
     };
     Action s_Pending;
+    Action s_ChainAsk; // the move the "Move it into the chain?" pop-up asks about
 
     // The drag tooltip's second line: why the drop target refuses (s_DragError) or what the drop
     // will do (s_DragHint). Targets set the *Next ones while the tree is drawn; DrawTree hands them
@@ -574,6 +584,7 @@ namespace
         a.Gen   = s_TreeGen;
         a.At    = now;
         a.RootHasActive = FillActive(s_Tree.Root(), aHere, a);
+        a.HasActive[kChainsNodeId] = FillActive(s_Tree.Chains(), aHere, a); // the Chains tree, in the same walk
         return a;
     }
 
@@ -1494,7 +1505,7 @@ namespace
         {
             Node* m = s_Tree.Find(s_CaptureFor);
             s_CaptureFor = 0;
-            if (!cancelled && m && m->IsMacro())
+            if (!cancelled && m && m->IsMacro() && !InChains(*m)) // a chain's macro has no hotkey
             {
                 const std::string why = Hotkey::Refusal(combo);
                 if (!why.empty()) ShowError(Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m->Name.c_str(), Hotkey::Display(combo).c_str()), why);
@@ -2208,20 +2219,36 @@ namespace
         return s_Tree.Find(aId);
     }
 
-    // The folder new items go into: the selected folder, the selected macro's folder, or the top level.
+    // The library folder new items go into: the selected folder, the selected macro's folder, or
+    // the top level (also when the selection is in the Chains tree: an import's target, say).
     Node& InsertFolder()
     {
         Node* sel = s_Tree.Find(s_SelectedId);
-        if (!sel) return s_Tree.Root();
+        if (!sel || InChains(*sel)) return s_Tree.Root();
         return sel->IsFolder() ? *sel : *sel->Parent;
     }
 
+    // Where New > Macro (aMacro) or New > Folder puts it. In the library, InsertFolder. In the
+    // Chains tree (docs/design.md, "Chained macros"): a macro goes into the selected chain (or the
+    // selected macro's chain), else the library's top level; a folder into the selected folder of
+    // chains (or the folder a selected chain or chain's macro is in), else the top of Chains.
+    Node& InsertParent(bool aMacro)
+    {
+        Node* sel = s_Tree.Find(s_SelectedId);
+        if (!sel || !InChains(*sel)) return InsertFolder();
+        Node* chain = sel->IsChain() ? sel : sel->IsMacro() ? sel->Parent : nullptr;
+        if (aMacro) return chain ? *chain : s_Tree.Root();
+        Node* at = chain ? chain->Parent : sel;
+        return at ? *at : s_Tree.Chains();
+    }
+
     // The folders a node is in, top first, joined by " > " ("Examples > Basics"), or "" at the top level.
+    // In the Chains tree it starts with "Chains" ("Chains > Metas > Formups").
     std::string FoldersAbove(const Node& aNode)
     {
         std::vector<const Node*> chain;
         for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent) chain.push_back(n);
-        std::string path;
+        std::string path = InChains(aNode) && aNode.Parent ? std::string(T("Chains")) : std::string();
         for (auto it = chain.rbegin(); it != chain.rend(); ++it) path += (path.empty() ? "" : " > ") + (*it)->Name;
         return path;
     }
@@ -2229,6 +2256,7 @@ namespace
     std::string PathOf(const Node& aNode)
     {
         const std::string folders = FoldersAbove(aNode);
+        if (InChains(aNode)) return folders.empty() ? std::string(T("Chains")) : folders;
         return folders.empty() ? std::string(T("Top level")) : std::string(T("Top level")) + " > " + folders;
     }
 
@@ -2238,6 +2266,34 @@ namespace
     {
         const std::string folders = FoldersAbove(aNode);
         return folders.empty() ? std::string(T("At the top level.")) : Fmt(T("In %s."), folders.c_str());
+    }
+
+    // --- Chained macros: moving a macro into a chain (docs/design.md, "Chained macros") ---------
+    bool HasScreenButton(uint64_t aId); // with the on-screen buttons, below
+    void HideScreenButton(uint64_t aId);
+    size_t ChainCount(); // with the Chains node, below
+
+    // Whether moving this macro into a chain takes something away: its hotkey, cooldown,
+    // favourite mark (and pin) or on-screen button. Only then the move asks first.
+    bool LosesInChain(const Node& aNode)
+    {
+        return aNode.IsMacro() && !InChains(aNode) &&
+               (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || aNode.Favourite || s_Tree.IsPinned(aNode.Id) ||
+                HasScreenButton(aNode.Id));
+    }
+
+    // What it loses, one sentence each, for the pop-up and the Move to window.
+    std::vector<std::string> ChainLossLines(const Node& aNode)
+    {
+        std::vector<std::string> out;
+        if (!aNode.Hotkey.Empty())
+            out.push_back(Fmt(T("Its hotkey, %s, is removed: macros in a chain have no hotkeys, so they're never sent out of order."),
+                              Hotkey::Display(aNode.Hotkey).c_str()));
+        if (aNode.CooldownSec > 0) out.push_back(Fmt(T("Its cooldown of %d s is removed."), aNode.CooldownSec));
+        if (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) out.push_back(T("It's no longer a favourite."));
+        if (HasScreenButton(aNode.Id)) out.push_back(T("Its on-screen button is hidden."));
+        if (!out.empty()) out.push_back(T("Moving it out of the chain later doesn't bring these back."));
+        return out;
     }
 
     // --- Export -----------------------------------------------------------------------------------
@@ -2326,10 +2382,12 @@ namespace
                         : WithTrashNote(T("Copied to the clipboard. Paste it into the Import window to import it.")));
     }
 
+    // Export all: the library's top level, and every chain (the Chains node stands for them all).
     std::vector<const Node*> TopLevelNodes()
     {
         std::vector<const Node*> nodes;
         for (const auto& c : s_Tree.Root().Children) nodes.push_back(c.get());
+        if (!s_Tree.Chains().Children.empty()) nodes.push_back(&s_Tree.Chains());
         return nodes;
     }
 
@@ -2340,6 +2398,10 @@ namespace
     // A window with the library's folders: pick one and the item goes to the end of it. The list
     // is cached (s_TreeGen, the item, the search text), so a big library isn't walked every frame.
     bool        s_ShowMoveTo   = false;
+    // What the window does: Move to... (a folder; for a chain's macro also a chain), Move to
+    // chain... or Copy to chain... (a chain: docs/design.md, "Chained macros").
+    enum class EMoveTo : uint8_t { Move, ToChain, CopyToChain };
+    EMoveTo     s_MoveToMode   = EMoveTo::Move;
     uint64_t    s_MoveToId     = 0;     // the folder or macro being moved
     uint64_t    s_MoveToPick   = 0;     // the folder picked (0: the top level)
     bool        s_MoveToPicked = false; // something is picked
@@ -2358,15 +2420,17 @@ namespace
         bool        Valid = false;
         uint64_t    Gen   = 0;
         uint64_t    Id    = 0;
+        EMoveTo     Mode  = EMoveTo::Move;
         std::string Query;
         double      At    = 0.0;
         std::vector<MoveToRow> Rows;
     };
     MoveToCache s_MoveToCache;
 
-    void OpenMoveTo(const MacroTree::Node& aNode)
+    void OpenMoveTo(const MacroTree::Node& aNode, EMoveTo aMode = EMoveTo::Move)
     {
         s_ShowMoveTo   = true;
+        s_MoveToMode   = aMode;
         s_MoveToId     = aNode.Id;
         s_MoveToPick   = 0;
         s_MoveToPicked = false;
@@ -2417,6 +2481,7 @@ namespace
         const Node* target = NodeOrRoot(aTargetId);
         const char* initial = aMode == ENameMode::Rename && target ? target->Name.c_str()
                             : aMode == ENameMode::NewFolder        ? T("New folder")
+                            : aMode == ENameMode::NewChain         ? T("New chain")
                                                                    : T("New macro");
         std::snprintf(s_NameBuf, sizeof(s_NameBuf), "%s", initial);
         // A folder's game modes can be ticked here too (its maps are in its details).
@@ -2460,7 +2525,7 @@ namespace
         }
     }
 
-    void HandleDropTarget(Node& aNode)
+    void HandleDropTarget(Node& aNode, bool aIntoOnly = false)
     {
         // The whole row, from the grab handle column to its right edge: a drag down the handles
         // is let go over the column (or the indent before a deeper row's name), not the name.
@@ -2475,7 +2540,7 @@ namespace
             uint64_t draggedId;
             std::memcpy(&draggedId, peek->Data, sizeof(draggedId));
             Node* dragged = s_Tree.Find(draggedId);
-            const EDrop drop = DropZone(aNode);
+            const EDrop drop = aIntoOnly ? EDrop::Into : DropZone(aNode);
             Result can = dragged ? s_Tree.CanMove(*dragged, aNode, drop) : Result::Fail("");
             if (can.Ok && dragged != &aNode)
             {
@@ -2483,8 +2548,9 @@ namespace
                 if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, flags))
                 {
                     DrawDropIndicator(drop);
+                    const std::string name = &aNode == &s_Tree.Chains() ? std::string(T("Chains")) : aNode.Name; // it has no name
                     s_DragHintNext = Fmt(drop == EDrop::Into ? T("Into %s") : drop == EDrop::Before ? T("Above %s") : T("Below %s"),
-                                         aNode.Name.c_str());
+                                         name.c_str());
                     if (p->IsDelivery())
                     {
                         s_Pending.Type   = EAction::Move;
@@ -2506,12 +2572,18 @@ namespace
     {
         if (!ImGui::BeginPopupContextItem("##ctx")) return;
         s_SelectedId = aNode.Id;
+        const bool inChains = InChains(aNode);
         if (aNode.IsFolder())
         {
             const bool canNest = Tree::FolderLevel(aNode) < kMaxFolderDepth;
-            if (ImGui::MenuItem(T("New folder inside"), nullptr, false, canNest))
+            if (!aNode.IsChain() && ImGui::MenuItem(T("New folder inside"), nullptr, false, canNest))
                 s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::NewFolder};
-            if (ImGui::MenuItem(T("New macro inside")))
+            if (inChains && !aNode.IsChain())
+            {
+                if (ImGui::MenuItem(T("New chain inside"), nullptr, false, canNest))
+                    s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::NewChain};
+            }
+            else if (ImGui::MenuItem(T("New macro inside")))
                 s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::NewMacro};
         }
         else
@@ -2522,8 +2594,11 @@ namespace
                 ImGui::SetTooltip(T("Makes a copy right below it, with the same lines, filters and note.\n"
                                   "The copy has no hotkey, isn't a favourite and isn't linked to a file."));
         }
-        if (ImGui::MenuItem(T("Favourite"), nullptr, aNode.Favourite)) s_Pending = {EAction::Favourite, aNode.Id};
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Favourites are listed at the top of the quick menu, on every map."));
+        if (!inChains) // chains and their macros are never favourites (docs/design.md, "Chained macros")
+        {
+            if (ImGui::MenuItem(T("Favourite"), nullptr, aNode.Favourite)) s_Pending = {EAction::Favourite, aNode.Id};
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Favourites are listed at the top of the quick menu, on every map."));
+        }
         ImGui::Separator();
         if (ImGui::MenuItem(T("Rename")))
             s_Pending = {EAction::OpenName, 0, aNode.Id, EDrop::Into, 0, ENameMode::Rename};
@@ -2532,7 +2607,8 @@ namespace
         // level, there's nowhere to go.
         {
             const auto& sib   = aNode.Parent->Children;
-            const bool  top   = aNode.Parent->Parent == nullptr;
+            // A chain's macro never steps out of its chain (Tree::Step): its ends are like the top level's.
+            const bool  top   = aNode.Parent->Parent == nullptr || aNode.Parent->IsChain();
             const bool  first = sib.front().get() == &aNode;
             const bool  last  = sib.back().get() == &aNode;
             if (ImGui::MenuItem(T("Move up"), nullptr, false, !s_Search.Active && !(top && first)))
@@ -2544,6 +2620,30 @@ namespace
         }
         if (ImGui::MenuItem(T("Move to..."))) OpenMoveTo(aNode); // opens a window; the tree is untouched
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Pick a folder (or the top level) from a list to move it there."));
+        // Chained macros (docs/design.md, "Chained macros"): a macro into a chain, a copy of it, or a
+        // whole folder's macros copied as a new chain. Each opens a window or queues an action.
+        const bool anyChain = ChainCount() > 0;
+        if (aNode.IsMacro() && !inChains)
+        {
+            if (ImGui::MenuItem(T("Move to chain..."), nullptr, false, anyChain)) OpenMoveTo(aNode, EMoveTo::ToChain);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", anyChain ? T("Moves it to the end of a chain. Its hotkey and cooldown are removed: a chain's macros have none.")
+                                                 : T("There are no chains yet: right-click Chains, at the bottom of the tree, to make one."));
+        }
+        if (aNode.IsMacro())
+        {
+            if (ImGui::MenuItem(T("Copy to chain..."), nullptr, false, anyChain)) OpenMoveTo(aNode, EMoveTo::CopyToChain);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", anyChain ? T("Puts a copy at the end of a chain (without a hotkey or cooldown). This macro stays where it is.")
+                                                 : T("There are no chains yet: right-click Chains, at the bottom of the tree, to make one."));
+        }
+        if (aNode.IsFolder() && !inChains)
+        {
+            if (ImGui::MenuItem(T("Make a chain from this folder"))) s_Pending = {EAction::MakeChain, aNode.Id};
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Makes a new chain under Chains with a copy of every macro in this folder (and its folders), in order.\n"
+                                          "The folder isn't changed. The copies have no hotkeys or cooldowns."));
+        }
         if (ImGui::BeginMenu(T("Export")))
         {
             const std::vector<const Node*> one{&aNode};
@@ -2564,12 +2664,12 @@ namespace
             }
             ImGui::EndMenu();
         }
-        if (aNode.IsFolder() && ImGui::MenuItem(T("Import into this folder...")))
+        if (aNode.IsFolder() && !inChains && ImGui::MenuItem(T("Import into this folder...")))
         {
             s_ImportTarget = aNode.Id;
             s_ShowImport   = true;
         }
-        if (aNode.IsFolder())
+        if (aNode.IsFolder() && !aNode.IsChain()) // a chain's order is the order it's sent in
         {
             if (ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aNode.Id};
             if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, aNode.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
@@ -2623,7 +2723,7 @@ namespace
         if (!ImGui::BeginDragDropSource()) return;
         ImGui::SetDragDropPayload(kDragPayload, &aNode.Id, sizeof(aNode.Id));
         UiFont::PushTooltipWrap();
-        ImGui::Text("%s %s", aNode.IsFolder() ? T("Folder:") : T("Macro:"), aNode.Name.c_str());
+        ImGui::Text("%s %s", aNode.IsChain() ? T("Chain:") : aNode.IsFolder() ? T("Folder:") : T("Macro:"), aNode.Name.c_str());
         if (!s_DragError.empty()) ImGui::TextColored(kErrorColor, "%s", s_DragError.c_str());
         else if (!s_DragHint.empty()) ImGui::TextDisabled("%s", s_DragHint.c_str());
         ImGui::PopTextWrapPos();
@@ -2640,7 +2740,8 @@ namespace
         std::string suffix = SearchSuffix(aNode);
         suffix += FolderTag(aNode); // "[WvW, 2 maps]": the folder's own filter
         if (aNode.Favourite) suffix += "  *"; // a favourite (the quick menu's top)
-        if (aNode.IsFolder() || aNode.Hotkey.Empty()) l.Text = aNode.Name + suffix;
+        if (aNode.IsChain()) l.Text = aNode.Name + "  " + Fmt(T("(chain, %zu)"), aNode.Children.size()) + suffix;
+        else if (aNode.IsFolder() || aNode.Hotkey.Empty()) l.Text = aNode.Name + suffix;
         else if (Hotkey::NeedsModifier(aNode.Hotkey))
             l.Text = Fmt(T("%s  [%s: off, needs Ctrl/Alt/Shift]%s"), aNode.Name.c_str(), Hotkey::Display(aNode.Hotkey).c_str(), suffix.c_str());
         else l.Text = aNode.Name + "  [" + Hotkey::Display(aNode.Hotkey) + "]" + suffix;
@@ -2828,8 +2929,9 @@ namespace
 
     std::string TrashItemLabel(const TrashItem& aItem)
     {
-        if (!aItem.Item->IsFolder()) return aItem.Item->Name;
+        if (!aItem.Item->IsFolder()) return aItem.FromChains ? aItem.Item->Name + "  " + T("(from a chain)") : aItem.Item->Name;
         const size_t inside = Tree::CountDescendants(*aItem.Item);
+        if (aItem.Item->IsChain()) return aItem.Item->Name + " (" + Fmt(T("chain, %zu inside"), inside) + ")";
         return aItem.Item->Name + " (" + (inside ? Fmt(T("folder, %zu inside"), inside) : std::string(T("folder"))) + ")";
     }
 
@@ -2971,12 +3073,16 @@ namespace
     void DrawTrashDetails(const TrashItem& aItem)
     {
         const Node& n = *aItem.Item;
-        ImGui::TextDisabled("%s", n.IsFolder() ? T("Folder in the trash bin") : T("Macro in the trash bin"));
+        ImGui::TextDisabled("%s", n.IsChain() ? T("Chain in the trash bin")
+                                  : n.IsFolder() ? T("Folder in the trash bin")
+                                  : aItem.FromChains ? T("Macro from a chain, in the trash bin") : T("Macro in the trash bin"));
         ImGui::TextWrapped("%s", n.Name.c_str());
         ImGui::TextDisabled(T("Deleted %s from %s"), DeletedText(aItem).c_str(), Tree::FromPathText(aItem).c_str());
         const int idx = s_Tree.TrashIndexOf(n.Id);
         if (idx >= 0 && !s_Tree.OriginalFolderExists(static_cast<size_t>(idx)))
-            ImGui::TextColored(kWarnColor, T("That folder no longer exists. Restoring asks where to put it."));
+            ImGui::TextColored(kWarnColor, "%s", aItem.FromChains && !n.IsFolder()
+                                                     ? T("That chain no longer exists. Restoring asks where to put it.")
+                                                     : T("That folder no longer exists. Restoring asks where to put it."));
         UiFont::Row row;
         if (ImGui::SmallButton(T("Restore"))) s_Pending = {EAction::OpenRestore, n.Id};
         row.Next(UiFont::ButtonWidth(T("Delete permanently...")));
@@ -3016,14 +3122,22 @@ namespace
         ImGui::Spacing();
         // Restoring happens after the pop-up closes, so an error can be shown in the error window.
         UiFont::Row row;
-        if (ImGui::Button(T("Recreate the folders")))
+        // From the Chains tree: a chain's macro goes back into its chain (made again by name), or
+        // out to the library's top level; a chain or a folder of chains to the top of Chains.
+        const bool chainMacro = t.FromChains && !t.Item->IsFolder();
+        const char* recreate = chainMacro ? T("Recreate the chain") : T("Recreate the folders");
+        const char* toTop = chainMacro ? T("Put it at the library's top level")
+                          : t.FromChains ? T("Put it at the top of Chains") : T("Put it at the top level");
+        if (ImGui::Button(recreate))
         {
             s_Pending = {EAction::RestoreNow, s_RestoreId, 0, EDrop::Into, static_cast<int>(ERestoreTo::RecreateFolders)};
             ImGui::CloseCurrentPopup();
         }
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Makes the missing folders again (by name) and puts it back inside."));
-        row.Next(UiFont::ButtonWidth(T("Put it at the top level")));
-        if (ImGui::Button(T("Put it at the top level")))
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", chainMacro ? T("Makes the chain again (by name, with the folders it was in) and puts the macro back inside.")
+                                               : T("Makes the missing folders again (by name) and puts it back inside."));
+        row.Next(UiFont::ButtonWidth(toTop));
+        if (ImGui::Button(toTop))
         {
             s_Pending = {EAction::RestoreNow, s_RestoreId, 0, EDrop::Into, static_cast<int>(ERestoreTo::TopLevel)};
             ImGui::CloseCurrentPopup();
@@ -3070,6 +3184,78 @@ namespace
         ImGui::EndPopup();
     }
 
+    // --- Chains node (docs/design.md, "Chained macros") ------------------------------------------
+    // Drawn like a folder just above the trash bin, always (its right-click menu makes the first
+    // chain). It isn't a library folder: it can't be renamed, moved or deleted, and its open
+    // state isn't saved. Drawing it never changes the tree.
+
+    void CountChains(const Node& aFolder, size_t& aCount)
+    {
+        for (const auto& c : aFolder.Children)
+            if (c->IsChain()) aCount++;
+            else if (c->IsFolder()) CountChains(*c, aCount);
+    }
+
+    // How many chains there are, cached on the library's changes (not a walk every frame).
+    size_t ChainCount()
+    {
+        static uint64_t gen   = ~0ull;
+        static double   at    = -1.0;
+        static size_t   count = 0;
+        const double now = ImGui::GetTime();
+        if (gen != s_TreeGen || now < at || now - at >= kCacheRefreshSec)
+        {
+            gen   = s_TreeGen;
+            at    = now;
+            count = 0;
+            CountChains(s_Tree.Chains(), count);
+        }
+        return count;
+    }
+
+    void DrawChainsNode()
+    {
+        Node& chains = s_Tree.Chains();
+        if (s_Search.Active && !s_Search.Shows(chains.Id)) return;
+        ImGui::Spacing();
+        ImGui::PushID("##chains");
+        ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
+        if (chains.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
+        if (chains.Children.empty()) flags |= ImGuiTreeNodeFlags_Leaf;
+        const bool forced = s_Search.ForcedOpen(chains.Id);
+        ImGui::SetNextItemOpen(forced || (chains.Expanded && !chains.Children.empty()), ImGuiCond_Always);
+        ImGui::PushStyleColor(ImGuiCol_Text, kChainsColor);
+        const bool open = ImGui::TreeNodeEx("##chainsnode", flags, T("Chains (%zu)"), ChainCount());
+        ImGui::PopStyleColor();
+        if (!forced && !chains.Children.empty()) chains.Expanded = open; // not saved
+        if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = chains.Id; s_TrashSelId = 0; }
+        if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload())
+            ImGui::SetTooltip("%s", T("Chains: lists of macros sent one after another, in order.\n"
+                                      "Right-click to make a chain; drag macros into a chain to add them."));
+        if (!s_Search.Active) HandleDropTarget(chains, true);
+        if (ImGui::BeginPopupContextItem("##chainsctx"))
+        {
+            s_SelectedId = chains.Id;
+            s_TrashSelId = 0;
+            if (ImGui::MenuItem(T("New chain")))
+                s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewChain};
+            if (ImGui::MenuItem(T("New folder for chains")))
+                s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewFolder};
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
+            ImGui::Separator();
+            if (ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, chains.Id};
+            if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, chains.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
+            if (ImGui::MenuItem(T("Collapse all inside"))) s_Pending = {EAction::ExpandAll, chains.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
+            ImGui::EndPopup();
+        }
+        if (open)
+        {
+            for (auto& child : chains.Children) DrawNode(*child);
+            ImGui::TreePop();
+        }
+        ImGui::PopID();
+    }
+
     void DrawTree()
     {
         // The grab handle column, then the rows indented past it.
@@ -3096,6 +3282,7 @@ namespace
             s_TreeWidest = std::max(s_TreeWidest, tree->DC.CursorMaxPos.x - s_TreeGripX);
             tree->DC.CursorMaxPos.x = std::max(tree->DC.CursorMaxPos.x, s_TreeGripX + s_TreeWidest);
         }
+        DrawChainsNode();
         if (!s_Search.Active) DrawTrashBin(); // the bin isn't searched: its items can't be used
         ImGui::Unindent(gripIndent);
 
@@ -3112,6 +3299,9 @@ namespace
                 s_Pending = {EAction::OpenName, 0, 0, EDrop::Into, 0, ENameMode::NewFolder};
             if (ImGui::MenuItem(T("New macro at the top level")))
                 s_Pending = {EAction::OpenName, 0, 0, EDrop::Into, 0, ENameMode::NewMacro};
+            if (ImGui::MenuItem(T("New chain")))
+                s_Pending = {EAction::OpenName, 0, kChainsNodeId, EDrop::Into, 0, ENameMode::NewChain};
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A new chain at the top of Chains, at the bottom of the tree."));
             ImGui::Separator();
             if (ImGui::MenuItem(T("Expand all")))   s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
             if (ImGui::MenuItem(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
@@ -3166,12 +3356,25 @@ namespace
             Node* node   = s_Tree.Find(a.Id);
             Node* target = NodeOrRoot(a.Target);
             if (!node || !target) break;
+            // Into a chain from the library: when it takes the hotkey, cooldown, favourite mark or
+            // on-screen button away, the pop-up says so first (docs/design.md, "Chained macros").
+            Node* dest = a.Drop == EDrop::Into ? target : target->Parent;
+            const bool intoChain = dest && dest->IsChain() && !InChains(*node);
+            if (intoChain && !a.Confirmed && LosesInChain(*node) && s_Tree.CanMove(*node, *target, a.Drop).Ok)
+            {
+                s_ChainAsk = a;
+                ImGui::OpenPopup(kChainMovePopup);
+                break;
+            }
+            const bool hadButton = intoChain && HasScreenButton(node->Id);
+            if (intoChain && s_CaptureFor == node->Id) CancelCapture(); // no hotkey in a chain
             Result r = s_Tree.Move(*node, *target, a.Drop);
             if (r.Ok)
             {
                 s_SelectedId = a.Id;
-                if (a.Flag) // from Move to...: open the folders down to it, so it shows where it went
-                    for (Node* f = node->Parent; f && f->Parent; f = f->Parent) f->Expanded = true;
+                if (hadButton) HideScreenButton(node->Id);
+                if (a.Flag || intoChain) // open the folders down to it, so it shows where it went
+                    for (Node* f = node->Parent; f; f = f->Parent) f->Expanded = true;
                 MarkDirty();
             }
             else if (a.Flag) ShowError(Fmt(T("Moved \"%s\" with Move to..."), node->Name.c_str()), r.Error);
@@ -3192,8 +3395,13 @@ namespace
                 }
             }
             break;
-        case EAction::Sort: // 0: the whole library (the empty space's menu), as the toolbar's Sort A-Z
-            if (a.Id == 0) { s_Tree.SortChildren(s_Tree.Root(), true); MarkDirty(); }
+        case EAction::Sort: // 0: the whole library and the folders of chains (the empty space's menu), as the toolbar's Sort A-Z
+            if (a.Id == 0)
+            {
+                s_Tree.SortChildren(s_Tree.Root(), true);
+                s_Tree.SortChildren(s_Tree.Chains(), true); // never inside a chain: its order is the sending order
+                MarkDirty();
+            }
             else if (Node* node = s_Tree.Find(a.Id)) { s_Tree.SortChildren(*node, false); MarkDirty(); }
             break;
         case EAction::ExpandAll:
@@ -3201,6 +3409,11 @@ namespace
             {
                 if (a.Id != 0) node->Expanded = a.Flag;
                 SetAllExpanded(*node, a.Flag);
+                if (a.Id == 0) // the toolbar's and the empty space's Expand all: the Chains tree too
+                {
+                    s_Tree.Chains().Expanded = a.Flag;
+                    SetAllExpanded(s_Tree.Chains(), a.Flag);
+                }
                 MarkDirty();
             }
             break;
@@ -3248,7 +3461,79 @@ namespace
                 else ShowError(Fmt(T("Clicked Duplicate on \"%s\""), node->Name.c_str()), r.Error);
             }
             break;
+        case EAction::MakeChain: // a copy of the folder's macros as a new chain; the folder is untouched
+            if (Node* folder = s_Tree.Find(a.Id))
+            {
+                Result r = s_Tree.MakeChainFromFolder(*folder, nullptr);
+                if (r.Ok && r.Target)
+                {
+                    s_SelectedId = r.Target->Id;
+                    for (Node* f = r.Target; f; f = f->Parent) f->Expanded = true;
+                    MarkDirty();
+                    SetInfo(r.Note.empty() ? Fmt(T("Made the chain \"%s\" under Chains from a copy of the folder's macros. The folder is unchanged."),
+                                                 r.Target->Name.c_str())
+                                           : r.Note);
+                }
+                else ShowError(Fmt(T("Clicked Make a chain from this folder on \"%s\""), folder->Name.c_str()), r.Error);
+            }
+            break;
+        case EAction::CopyToChain:
+        {
+            Node* node  = s_Tree.Find(a.Id);
+            Node* chain = s_Tree.Find(a.Target);
+            if (!node || !chain || !chain->IsChain()) break;
+            Result r = s_Tree.CopyToChain(*node, *chain);
+            if (r.Ok && r.Target)
+            {
+                s_SelectedId = r.Target->Id;
+                for (Node* f = chain; f; f = f->Parent) f->Expanded = true;
+                MarkDirty();
+                SetInfo(r.Note.empty() ? Fmt(T("Copied \"%s\" to the end of the chain \"%s\"."), node->Name.c_str(), chain->Name.c_str())
+                                       : r.Note);
+            }
+            else ShowError(Fmt(T("Copied \"%s\" with Copy to chain..."), node->Name.c_str()), r.Error);
+            break;
         }
+        }
+    }
+
+    // "Move it into the chain?": a macro dragged (or moved) from the library into a chain loses its
+    // hotkey, cooldown, favourite mark and on-screen button. Move applies it; nothing comes back
+    // if it's moved out again.
+    void DrawChainMovePopup()
+    {
+        ImGui::SetNextWindowSize(ImVec2(Px(440.0f), 0.0f), ImGuiCond_Always);
+        if (!ImGui::BeginPopupModal(T(kChainMovePopup), nullptr, ImGuiWindowFlags_NoResize)) return;
+        Node* node   = s_Tree.Find(s_ChainAsk.Id);
+        Node* target = NodeOrRoot(s_ChainAsk.Target);
+        Node* dest   = target ? (s_ChainAsk.Drop == EDrop::Into ? target : target->Parent) : nullptr;
+        if (!node || !dest || !dest->IsChain())
+        {
+            s_ChainAsk = {};
+            ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextWrapped(T("Move \"%s\" into the chain \"%s\"?"), node->Name.c_str(), dest->Name.c_str());
+        for (const std::string& line : ChainLossLines(*node)) ImGui::TextColored(kWarnColor, "%s", line.c_str());
+        ImGui::TextDisabled("%s", T("Copy to chain... in its right-click menu puts a copy in the chain instead, and keeps this one as it is."));
+        UiFont::Row row;
+        if (ImGui::Button(T("Move")))
+        {
+            s_Pending = s_ChainAsk;
+            s_Pending.Confirmed = true;
+            s_ChainAsk = {};
+            ImGui::CloseCurrentPopup();
+        }
+        row.Next(UiFont::ButtonWidth(T("Cancel")));
+        if (ImGui::Button(T("Cancel")))
+        {
+            s_ChainAsk = {};
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
     }
 
     void DrawNamePopup()
@@ -3263,6 +3548,7 @@ namespace
 
         const char* title = s_NameMode == ENameMode::NewFolder ? T("New folder name:")
                           : s_NameMode == ENameMode::NewMacro  ? T("New macro title:")
+                          : s_NameMode == ENameMode::NewChain  ? T("New chain name:")
                                                                : T("New name:");
         ImGui::TextUnformatted(title);
         if (s_NameFocus) { ImGui::SetKeyboardFocusHere(); s_NameFocus = false; }
@@ -3272,7 +3558,7 @@ namespace
 
         // A folder: where it's active (game modes). At least one stays ticked.
         const Node* named = NodeOrRoot(s_NameTargetId);
-        const bool forFolder = s_NameMode == ENameMode::NewFolder ||
+        const bool forFolder = s_NameMode == ENameMode::NewFolder || s_NameMode == ENameMode::NewChain ||
                                (s_NameMode == ENameMode::Rename && named && named->IsFolder());
         if (forFolder)
         {
@@ -3304,10 +3590,13 @@ namespace
             Result r = !target ? Result::Fail(T("That item no longer exists."))
                      : s_NameMode == ENameMode::NewFolder ? s_Tree.AddFolder(target, s_NameBuf)
                      : s_NameMode == ENameMode::NewMacro  ? s_Tree.AddMacro(target, s_NameBuf)
+                     : s_NameMode == ENameMode::NewChain  ? s_Tree.AddChain(target == &s_Tree.Chains() ? nullptr : target, s_NameBuf)
                                                           : s_Tree.Rename(*target, s_NameBuf);
             if (r.Ok)
             {
                 if (r.Target) s_SelectedId = r.Target->Id;
+                if (r.Target && s_NameMode != ENameMode::Rename && InChains(*r.Target)) // show where it went
+                    for (Node* f = r.Target->Parent; f; f = f->Parent) f->Expanded = true;
                 if (s_NameMode == ENameMode::NewMacro && r.Target && r.Target->Lines.empty())
                 {
                     r.Target->Lines.emplace_back(); // Current, empty: an empty line is never sent
@@ -3316,7 +3605,7 @@ namespace
                 }
                 if (forFolder)
                 {
-                    Node* folderNode = s_NameMode == ENameMode::NewFolder ? r.Target : target;
+                    Node* folderNode = s_NameMode == ENameMode::Rename ? target : r.Target;
                     if (folderNode && folderNode->IsFolder()) folderNode->GameModes = s_NameModes;
                 }
                 MarkDirty();
@@ -3324,8 +3613,10 @@ namespace
             }
             else
             {
-                const std::string where = target && target->Parent ? "\"" + target->Name + "\"" : std::string(T("the top level"));
+                const std::string where = target && target->Parent ? "\"" + target->Name + "\""
+                                        : target == &s_Tree.Chains() ? std::string(T("Chains")) : std::string(T("the top level"));
                 const std::string action = s_NameMode == ENameMode::NewFolder ? Fmt(T("Created a folder named \"%s\" in %s"), s_NameBuf, where.c_str())
+                                         : s_NameMode == ENameMode::NewChain  ? Fmt(T("Created a chain named \"%s\" in %s"), s_NameBuf, where.c_str())
                                          : s_NameMode == ENameMode::NewMacro  ? Fmt(T("Created a macro named \"%s\" in %s"), s_NameBuf, where.c_str())
                                          : Fmt(T("Renamed %s to \"%s\""), (target ? "\"" + target->Name + "\"" : std::string(T("an item"))).c_str(), s_NameBuf);
                 ShowError(action, r.Error);
@@ -3438,7 +3729,13 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
-        if (node->IsFolder())
+        if (node->IsChain())
+        {
+            ImGui::TextWrapped(T("Delete the chain \"%s\"?"), node->Name.c_str());
+            if (!node->Children.empty())
+                ImGui::TextColored(kWarnColor, T("Its %zu macro(s) are deleted too."), node->Children.size());
+        }
+        else if (node->IsFolder())
         {
             size_t folders = 0, macros = 0;
             Tree::CountDescendants(*node, &folders, &macros);
@@ -4198,6 +4495,7 @@ namespace
         {
             s_LinkRound.clear();
             CollectLinked(s_Tree.Root(), s_LinkRound);
+            CollectLinked(s_Tree.Chains(), s_LinkRound);
             s_LinkRoundGen = s_TreeGen;
             s_LinkRoundAt  = std::min(s_LinkRoundAt, s_LinkRound.size());
         }
@@ -4220,6 +4518,7 @@ namespace
             s_LinkRoundAt  = 0;
             s_LinkRoundGen = s_TreeGen;
             CollectLinked(s_Tree.Root(), s_LinkRound);
+            CollectLinked(s_Tree.Chains(), s_LinkRound);
             // Forget macros that were unlinked or deleted.
             std::unordered_set<uint64_t> ids;
             for (const Node* n : s_LinkRound) ids.insert(n->Id);
@@ -4268,7 +4567,9 @@ namespace
         const std::filesystem::path dir = Storage::AddonDir();
         if (dir.empty()) { ShowError(action, T("The addon folder isn't available.")); return; }
         const std::filesystem::path file = LinkSync::Resolve(dir, aPath);
-        if (const Node* other = LinkedElsewhere(s_Tree.Root(), aMacro, dir, file))
+        const Node* other = LinkedElsewhere(s_Tree.Root(), aMacro, dir, file);
+        if (!other) other = LinkedElsewhere(s_Tree.Chains(), aMacro, dir, file);
+        if (other)
         {
             ShowError(action, Fmt(T("\"%s\" is already linked to that file."), other->Name.c_str()));
             return;
@@ -4486,7 +4787,7 @@ namespace
         modeRow.Next(UiFont::CheckboxWidth(T("Raw text")));
         if (ImGui::RadioButton(T("Raw text"), &mode, static_cast<int>(EEditMode::Raw))) s_RawForId = 0;
         s_EditMode = static_cast<EEditMode>(mode);
-        DrawCooldownRow(aMacro);
+        if (!InChains(aMacro)) DrawCooldownRow(aMacro); // a chain's macros have no cooldown
         ImGui::Spacing();
         DrawLinkFile(aMacro);
         ImGui::Unindent();
@@ -4524,14 +4825,18 @@ namespace
         ImGui::BeginGroup();
         DrawFilters(aMacro);
 
-        if (s_CaptureFor == aMacro.Id && Hotkeys::IsCapturing() && !s_Sections.Hotkey) // keep the prompt in view
+        const bool inChain = InChains(aMacro);
+        if (inChain)
+            ImGui::TextDisabled("%s", T("In a chain: no hotkey, cooldown, favourite or on-screen button. A chain's macros are "
+                                        "sent from the chain, one after another."));
+        else if (s_CaptureFor == aMacro.Id && Hotkeys::IsCapturing() && !s_Sections.Hotkey) // keep the prompt in view
         {
             s_Sections.Hotkey = true;
             if (!Storage::SaveSetting(EditorLayout::kSetting, EditorLayout::ToJson(s_Sections)))
                 LogF(LOGL_WARNING, "The editor's open sections couldn't be saved.");
         }
-        if (Section(Fmt(T("Hotkey and favourite: %s"), HotkeySummary(aMacro).c_str()), HotkeyWarning(aMacro),
-                    s_Sections.Hotkey, "##sec_hotkey"))
+        if (!inChain && Section(Fmt(T("Hotkey and favourite: %s"), HotkeySummary(aMacro).c_str()), HotkeyWarning(aMacro),
+                                s_Sections.Hotkey, "##sec_hotkey"))
         {
             ImGui::Indent();
             DrawHotkeyRow(aMacro);
@@ -4611,11 +4916,51 @@ namespace
                                                        "options are off, so it can't be sent (its hotkey does nothing) and it isn't "
                                                        "kept in step with its file. Turn on \"Advanced options\" on the addon's "
                                                        "options page to use it again."));
-            if (!s_AdvancedOn) DrawCooldownRow(aNode); // only says so when one is kept but ignored
+            if (!s_AdvancedOn && !InChains(aNode)) DrawCooldownRow(aNode); // only says so when one is kept but ignored
             DrawSendStatus();
             DrawPreview(aNode);
         }
         ImGui::Separator();
+    }
+
+    // The Chains node's details (docs/design.md, "Chained macros"): what chains are, and buttons
+    // to make one. The node itself can't be renamed, moved or deleted.
+    void DrawChainsDetails()
+    {
+        Node& chains = s_Tree.Chains();
+        ImGui::TextUnformatted(T("Chains"));
+        ImGui::TextWrapped("%s", T("A chain is a list of macros sent one after another, in order: the first, then the next, "
+                                   "and so on. Its macros have no hotkeys or cooldowns, so they're never sent out of order."));
+        ImGui::TextWrapped("%s", T("Make a chain, then drag macros into it (or use Move to chain... or Copy to chain... in a "
+                                   "macro's right-click menu). Right-click a folder and pick \"Make a chain from this folder\" "
+                                   "to copy its macros into a new chain."));
+        ImGui::Separator();
+        ImGui::TextDisabled(T("Contains %zu chain(s)"), ChainCount());
+        ImGui::Spacing();
+        UiFont::Row row;
+        if (ImGui::Button(T("New chain"))) s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewChain};
+        row.Next(UiFont::ButtonWidth(T("New folder for chains")));
+        if (ImGui::Button(T("New folder for chains"))) s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewFolder};
+    }
+
+    // A chain's details: its macros in order, its colour and filter, and New macro inside.
+    void DrawChainDetails(Node& aChain)
+    {
+        ImGui::TextDisabled(T("Chain with %zu macro(s), sent in this order:"), aChain.Children.size());
+        if (aChain.Children.empty())
+            ImGui::TextDisabled("%s", T("No macros yet: drag macros here, or click New macro inside."));
+        int i = 0;
+        for (const auto& c : aChain.Children)
+        {
+            const EChannel first = c->Lines.empty() ? EChannel::Current : c->Lines.front().Channel;
+            ImGui::TextColored(ChannelColorVec(first), "%d. %s", ++i, c->Name.c_str());
+        }
+        ImGui::TextDisabled("%s", T("Drag them in the tree, or use Move up and Move down, to change the order."));
+        DrawFolderColourRow(aChain);
+        DrawFilters(aChain);
+        ImGui::Spacing();
+        if (ImGui::Button(T("New macro inside")))
+            s_Pending = {EAction::OpenName, 0, aChain.Id, EDrop::Into, 0, ENameMode::NewMacro};
     }
 
     void DrawDetails()
@@ -4636,15 +4981,35 @@ namespace
             return;
         }
 
+        if (node == &s_Tree.Chains())
+        {
+            DrawChainsDetails();
+            return;
+        }
         DrawDetailsHeader(*node);
+        if (node->IsChain())
+        {
+            DrawChainDetails(*node);
+            return;
+        }
         if (node->IsFolder())
         {
             size_t folders = 0, macros = 0;
             Tree::CountDescendants(*node, &folders, &macros);
             const int level = Tree::FolderLevel(*node);
+            const bool inChains = InChains(*node);
             ImGui::TextDisabled(T("Folder level %d of %d"), level, kMaxFolderDepth);
-            ImGui::TextDisabled(T("Contains %zu folder(s) and %zu macro(s)"), folders, macros);
-            DrawFavouriteRow(*node);
+            if (inChains)
+            {
+                size_t chains = 0;
+                CountChains(*node, chains);
+                ImGui::TextDisabled(T("Contains %zu chain(s)"), chains);
+            }
+            else
+            {
+                ImGui::TextDisabled(T("Contains %zu folder(s) and %zu macro(s)"), folders, macros);
+                DrawFavouriteRow(*node); // chains and their folders are never favourites or on-screen buttons
+            }
             DrawFolderColourRow(*node);
             DrawFilters(*node);
             ImGui::Spacing();
@@ -4655,7 +5020,12 @@ namespace
                     s_Pending = {EAction::OpenName, 0, node->Id, EDrop::Into, 0, ENameMode::NewFolder};
                 newRow.Next(UiFont::ButtonWidth(T("New macro inside")));
             }
-            if (ImGui::Button(T("New macro inside")))
+            if (inChains)
+            {
+                if (level < kMaxFolderDepth && ImGui::Button(T("New chain inside")))
+                    s_Pending = {EAction::OpenName, 0, node->Id, EDrop::Into, 0, ENameMode::NewChain};
+            }
+            else if (ImGui::Button(T("New macro inside")))
                 s_Pending = {EAction::OpenName, 0, node->Id, EDrop::Into, 0, ENameMode::NewMacro};
         }
         else
@@ -5194,6 +5564,8 @@ namespace
         const bool busy = Sender::IsBusy();
         const auto label = [](const Node& n)
         {
+            // Recently sent: a chain's macro as "Chain: macro" (docs/design.md, "Chained macros").
+            if (const Node* chain = n.IsMacro() ? ChainOf(n) : nullptr) return Fmt(T("%s: %s"), chain->Name.c_str(), n.Name.c_str());
             const std::string path = MenuPath(n);
             return path.empty() ? n.Name : n.Name + "  (" + path + ")";
         };
@@ -5638,6 +6010,14 @@ namespace
     {
         if (!Storage::SaveSetting(OnScreenButtons::kSetting, s_Buttons.ToJson()))
             LogF(LOGL_WARNING, "The on-screen buttons couldn't be saved.");
+    }
+
+    // A macro moved into a chain loses its on-screen button (chained macros are only sent from
+    // their chain): the entry is hidden, never removed, like unticking the box.
+    bool HasScreenButton(uint64_t aId) { return s_Buttons.IsShown(aId); }
+    void HideScreenButton(uint64_t aId)
+    {
+        if (s_Buttons.SetShown(aId, false) == OnScreenButtons::ESet::Changed) SaveScreenButtons();
     }
 
     void SetScreenButtonsShown(bool aOn)
@@ -6214,10 +6594,20 @@ namespace
     }
 
     // The new folder a library or Blish HUD's macros go into (the package's only top-level node).
+    // A library with chains also gets a folder of the same name under Chains (Exchange::WrapInFolder):
+    // that one, or nullptr.
+    Node* LibraryChainsFolder()
+    {
+        if (s_ImportMode == EImportMode::Macros || !s_ImportPkg) return nullptr;
+        auto& top = s_ImportPkg->Items.Chains().Children;
+        return top.size() == 1 && top[0]->IsFolder() && !top[0]->IsChain() ? top[0].get() : nullptr;
+    }
+
     Node* LibraryFolder()
     {
         if (s_ImportMode == EImportMode::Macros || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Root().Children;
+        if (top.empty()) return LibraryChainsFolder(); // a library with only chains
         return top.size() == 1 && top[0]->IsFolder() ? top[0].get() : nullptr;
     }
 
@@ -6259,6 +6649,7 @@ namespace
 
     std::string FolderPath(const Node& aFolder)
     {
+        if (&aFolder == &s_Tree.Chains()) return T("Chains");
         return aFolder.Parent ? PathOf(aFolder) + " > " + aFolder.Name : std::string(T("Top level"));
     }
 
@@ -6266,11 +6657,20 @@ namespace
     MoveToRow MoveToRowFor(const Node& aNode, const Node& aFolder, int aLevel, std::string aLabel)
     {
         MoveToRow row;
-        row.Id    = aFolder.Parent ? aFolder.Id : 0;
+        row.Id    = &aFolder == &s_Tree.Root() ? 0 : aFolder.Id; // the Chains node keeps its id
         row.Level = aLevel;
         row.Label = std::move(aLabel);
-        row.Colour = aFolder.Parent ? FolderColourVec(aFolder) : ImGui::GetStyleColorVec4(ImGuiCol_Text);
-        if (aNode.Parent == &aFolder) row.Why = aFolder.Parent ? T("It's in this folder now.") : T("It's at the top level now.");
+        if (aFolder.IsChain()) row.Label += "  " + std::string(T("(chain)"));
+        row.Colour = &aFolder == &s_Tree.Chains() ? kChainsColor
+                   : aFolder.Parent ? FolderColourVec(aFolder) : ImGui::GetStyleColorVec4(ImGuiCol_Text);
+        if (s_MoveToMode == EMoveTo::CopyToChain)
+        {
+            // A copy can go into any chain, its own too (it gets " (2)").
+            row.Ok  = aFolder.IsChain();
+            row.Why = row.Ok ? std::string() : std::string(T("Pick a chain: a copy goes at the end of it."));
+        }
+        else if (aNode.Parent == &aFolder)
+            row.Why = aFolder.IsChain() ? T("It's in this chain now.") : aFolder.Parent ? T("It's in this folder now.") : T("It's at the top level now.");
         else
         {
             const Result can = s_Tree.CanMove(aNode, aFolder, EDrop::Into);
@@ -6296,18 +6696,32 @@ namespace
     {
         MoveToCache& c = s_MoveToCache;
         const double now = ImGui::GetTime();
-        if (c.Valid && c.Gen == s_TreeGen && c.Id == aNode.Id && c.Query == s_MoveToQuery && now >= c.At &&
-            now - c.At < kCacheRefreshSec)
+        if (c.Valid && c.Gen == s_TreeGen && c.Id == aNode.Id && c.Mode == s_MoveToMode && c.Query == s_MoveToQuery &&
+            now >= c.At && now - c.At < kCacheRefreshSec)
             return c.Rows;
         c.Valid = true;
         c.Gen   = s_TreeGen;
         c.Id    = aNode.Id;
+        c.Mode  = s_MoveToMode;
         c.Query = s_MoveToQuery;
         c.At    = now;
         c.Rows.clear();
         const std::string folded = Search::Fold(Search::Trim(s_MoveToQuery));
-        c.Rows.push_back(MoveToRowFor(aNode, s_Tree.Root(), 0, T("Top level"))); // always there
-        FillMoveTo(aNode, s_Tree.Root(), 1, folded, c.Rows);
+        // The library's folders: for a library item, and for a chain's macro on Move to... (it may
+        // leave the chain). The Chains tree: for anything from it, and for Move / Copy to chain.
+        const bool chainItem = InChains(aNode);
+        const bool library = s_MoveToMode == EMoveTo::Move && (!chainItem || aNode.IsMacro());
+        const bool chains  = s_MoveToMode != EMoveTo::Move || chainItem;
+        if (library)
+        {
+            c.Rows.push_back(MoveToRowFor(aNode, s_Tree.Root(), 0, T("Top level"))); // always there
+            FillMoveTo(aNode, s_Tree.Root(), 1, folded, c.Rows);
+        }
+        if (chains)
+        {
+            c.Rows.push_back(MoveToRowFor(aNode, s_Tree.Chains(), 0, T("Chains")));
+            FillMoveTo(aNode, s_Tree.Chains(), 1, folded, c.Rows);
+        }
         return c.Rows;
     }
 
@@ -6327,7 +6741,10 @@ namespace
         }
         UiFont::BeforeBegin(s_MoveToFit, ImVec2(420.0f, 460.0f), ImVec2(300.0f, 260.0f));
         // The item's name is in the text below, not the title: ImGui would cut a title at a "##".
-        const bool shown = ImGui::Begin(T("Move to...###chatmsg_moveto"), &s_ShowMoveTo, ImGuiWindowFlags_NoCollapse);
+        const char* title = s_MoveToMode == EMoveTo::ToChain       ? T("Move to chain...###chatmsg_moveto")
+                          : s_MoveToMode == EMoveTo::CopyToChain   ? T("Copy to chain...###chatmsg_moveto")
+                                                                   : T("Move to...###chatmsg_moveto");
+        const bool shown = ImGui::Begin(title, &s_ShowMoveTo, ImGuiWindowFlags_NoCollapse);
         UiFont::AfterBegin(s_MoveToFit);
         if (!shown)
         {
@@ -6335,9 +6752,12 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(Fmt(node->IsFolder() ? T("Pick where the folder \"%s\" goes. It's added at the end of that folder, with everything in it.")
-                                                    : T("Pick where the macro \"%s\" goes. It's added at the end of that folder."),
-                                   node->Name.c_str()).c_str());
+        const char* intro = s_MoveToMode == EMoveTo::ToChain     ? T("Pick the chain the macro \"%s\" goes into. It's added at the end of the chain.")
+                          : s_MoveToMode == EMoveTo::CopyToChain ? T("Pick the chain a copy of the macro \"%s\" goes into. It's added at the end of the chain; the macro stays where it is.")
+                          : node->IsChain()                      ? T("Pick where the chain \"%s\" goes. It's added at the end of that folder, with its macros.")
+                          : node->IsFolder() ? T("Pick where the folder \"%s\" goes. It's added at the end of that folder, with everything in it.")
+                                             : T("Pick where the macro \"%s\" goes. It's added at the end of that folder.");
+        ImGui::TextUnformatted(Fmt(intro, node->Name.c_str()).c_str());
         ImGui::SetNextItemWidth(-1.0f);
         InputString("##moveto_search", T("Search the folders"), s_MoveToQuery);
 
@@ -6384,16 +6804,21 @@ namespace
         ImGui::EndChild();
         for (const MoveToRow& r : rows)
             if (s_MoveToPicked && r.Id == s_MoveToPick) { pickedOk = r.Ok; break; }
+        // Into a chain: what the macro loses, said before the button that does it (the confirmation).
+        if (s_MoveToMode != EMoveTo::CopyToChain && s_MoveToPicked && pickedOk)
+            if (const Node* pick = s_Tree.Find(s_MoveToPick); pick && pick->IsChain() && LosesInChain(*node))
+                for (const std::string& line : ChainLossLines(*node)) ImGui::TextColored(kWarnColor, "%s", line.c_str());
 
         const bool canMove = s_MoveToPicked && pickedOk;
         if (!canMove) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, st.Alpha * 0.5f);
-        if ((ImGui::Button(T("Move")) || moveNow) && canMove)
+        if ((ImGui::Button(s_MoveToMode == EMoveTo::CopyToChain ? T("Copy") : T("Move")) || moveNow) && canMove)
         {
             doMove       = true;
             s_ShowMoveTo = false;
         }
         if (!canMove) ImGui::PopStyleVar();
-        if (!canMove && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Pick a folder in the list first."));
+        if (!canMove && ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", s_MoveToMode == EMoveTo::Move ? T("Pick a folder in the list first.") : T("Pick a chain in the list first."));
         ImGui::SameLine();
         if (ImGui::Button(T("Cancel"))) s_ShowMoveTo = false;
         ImGui::PopTextWrapPos();
@@ -6401,7 +6826,9 @@ namespace
         if (!s_ShowMoveTo) s_MoveToCache = {}; // closed: let the list go
         if (doMove)
         {
-            s_Pending = {EAction::Move, s_MoveToId, s_MoveToPick, EDrop::Into, 0, ENameMode::NewFolder, true};
+            // The window said what a move into a chain takes away: that's the confirmation.
+            if (s_MoveToMode == EMoveTo::CopyToChain) s_Pending = {EAction::CopyToChain, s_MoveToId, s_MoveToPick};
+            else s_Pending = {EAction::Move, s_MoveToId, s_MoveToPick, EDrop::Into, 0, ENameMode::NewFolder, true, true};
             ApplyPending();
         }
     }
@@ -6678,7 +7105,8 @@ namespace
             bool on = Exchange::IsPicked(s_ExportPick, n);
             if (ImGui::Checkbox("##pick", &on)) Exchange::SetPicked(s_ExportPick, n, on);
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", n.IsFolder() ? T("Export this folder with everything ticked inside it.")
+                ImGui::SetTooltip("%s", n.IsChain() ? T("Export this chain with the macros ticked in it.")
+                                      : n.IsFolder() ? T("Export this folder with everything ticked inside it.")
                                                      : T("Export this macro."));
             ImGui::SameLine();
             const bool hasChildren = n.IsFolder() && !n.Children.empty();
@@ -6775,8 +7203,14 @@ namespace
         // Never less than a few rows, as the import preview (J12): the window scrolls instead.
         const float listH = std::max(ImGui::GetContentRegionAvail().y - footer, ImGui::GetFrameHeightWithSpacing() * 8.0f);
         ImGui::BeginChild("##exportpick", ImVec2(0.0f, listH), true, ImGuiWindowFlags_HorizontalScrollbar);
-        if (s_Tree.Root().Children.empty()) ImGui::TextDisabled("%s", T("There's nothing to export yet."));
+        if (s_Tree.Root().Children.empty() && s_Tree.Chains().Children.empty())
+            ImGui::TextDisabled("%s", T("There's nothing to export yet."));
         DrawExportItems(s_Tree.Root());
+        if (!s_Tree.Chains().Children.empty())
+        {
+            ImGui::TextColored(kChainsColor, "%s", T("Chains"));
+            DrawExportItems(s_Tree.Chains());
+        }
         ImGui::EndChild();
 
         ImGui::AlignTextToFramePadding();
@@ -6839,6 +7273,7 @@ namespace
             {
                 const std::string clean = Tree::CleanName(s_LibraryName);
                 folder->Name = clean.empty() ? std::string(WrapFallback()) : clean;
+                if (Node* chains = LibraryChainsFolder()) chains->Name = folder->Name; // the same name under Chains
             }
             ImGui::TextDisabled(T("It's added at the top level of your library. If that name is taken, it gets \" (2)\"."));
             target = &s_Tree.Root();
@@ -6847,7 +7282,8 @@ namespace
         {
             ImGui::Text(T("2. Choose where it goes (from %s)"), s_ImportPkg->Source.c_str());
             target = NodeOrRoot(s_ImportTarget);
-            if (!target || !target->IsFolder()) { s_ImportTarget = 0; target = &s_Tree.Root(); }
+            // Only a library folder: chains in the package go under Chains whatever is picked here.
+            if (!target || !target->IsFolder() || InChains(*target)) { s_ImportTarget = 0; target = &s_Tree.Root(); }
             ImGui::SetNextItemWidth(-(UiFont::TextWidth(T("Import into")) + ImGui::GetStyle().ItemInnerSpacing.x * 2.0f));
             if (ImGui::BeginCombo(T("Import into"), LabelText::Label(FolderPath(*target)).c_str()))
             {
@@ -6943,6 +7379,11 @@ namespace
         const float listH   = std::max(ImGui::GetContentRegionAvail().y - footer, minList);
         ImGui::BeginChild("##preview", ImVec2(0.0f, listH), true, ImGuiWindowFlags_HorizontalScrollbar);
         DrawPlanItems(plan.Items); // one row per item; long rows scroll sideways
+        if (!plan.ChainItems.empty()) // always under Chains, whatever folder is picked above
+        {
+            ImGui::TextColored(kChainsColor, "%s", T("Chains"));
+            DrawPlanItems(plan.ChainItems);
+        }
         ImGui::EndChild();
 
         const bool canImport = plan.Changes() > 0;
@@ -7253,7 +7694,8 @@ namespace
 
     void DrawToolbar()
     {
-        Node& into = InsertFolder();
+        Node& into = InsertParent(false);   // where New > Folder goes
+        Node& intoMacro = InsertParent(true); // and New > Macro (a chain, when one or its macro is selected)
         const bool canNest = into.Parent == nullptr || Tree::FolderLevel(into) < kMaxFolderDepth;
         UiFont::Row row; // buttons that don't fit continue on the next line
         // New: its menu's picks are acted on after the menu ends, so the name pop-up and the
@@ -7279,13 +7721,13 @@ namespace
                 ImGui::SetTooltip("%s", T("Puts a button on the screen for one of your macros or folders."));
             ImGui::MenuItem(T("Chained macro"), nullptr, false, false);
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ImGui::SetTooltip("%s", T("Comes with chained macros, a later update: one button that steps\n"
-                                          "through a list of macros."));
+                ImGui::SetTooltip("%s", T("Not here yet: right-click Chains, at the bottom of the library's tree,\n"
+                                          "and pick New chain."));
             ImGui::EndPopup();
         }
         switch (pick)
         {
-        case ENew::Macro: OpenNamePopup(ENameMode::NewMacro, into.Id); break;
+        case ENew::Macro: OpenNamePopup(ENameMode::NewMacro, intoMacro.Id); break;
         case ENew::Folder:
             if (canNest) OpenNamePopup(ENameMode::NewFolder, into.Id);
             else ShowError(Fmt(T("Clicked New > Folder with \"%s\" selected"), into.Name.c_str()),
@@ -7308,11 +7750,7 @@ namespace
         row.Next(UiFont::ButtonWidth(T("Collapse all")));
         if (ImGui::Button(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
         row.Next(UiFont::ButtonWidth(T("Sort A-Z")));
-        if (ImGui::Button(T("Sort A-Z")))
-        {
-            s_Tree.SortChildren(s_Tree.Root(), true);
-            MarkDirty();
-        }
+        if (ImGui::Button(T("Sort A-Z"))) s_Pending = {EAction::Sort, 0}; // the library and the folders of chains
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
         // Import and export share one menu (the text size is in Settings > Text and language).
         nextGroup(UiFont::ButtonWidth(T("Import and export")));
@@ -7329,7 +7767,8 @@ namespace
                 ImGui::SetTooltip(T("Import exported macros or .txt files,\nor a whole library (macros.json) someone sent you."));
             if (ImGui::MenuItem(T("Export all")))
             {
-                if (s_Tree.Root().Children.empty()) ShowError(T("Clicked Export all"), T("There's nothing to export yet."));
+                if (s_Tree.Root().Children.empty() && s_Tree.Chains().Children.empty())
+                    ShowError(T("Clicked Export all"), T("There's nothing to export yet."));
                 else ExportToFile(TopLevelNodes(), "Chat Messages library", false);
             }
             if (ImGui::IsItemHovered())
@@ -7432,7 +7871,7 @@ namespace
             where.ActiveOnly = s_ActiveOnly;
             where.Mode       = here.Mode;
             where.MapId      = here.MapId;
-            RunSearch(s_SearchBuf, where, s_Search);
+            RunSearch(s_SearchBuf, where, s_Search, true); // chains' macros are found too, under Chains
             c.Valid      = true;
             c.Query      = s_SearchBuf;
             c.ActiveOnly = s_ActiveOnly;
@@ -7538,6 +7977,7 @@ namespace
 
         ApplyPending();
         DrawNamePopup();
+        DrawChainMovePopup();
         DrawDeletePopup();
         DrawRestorePopup();
         DrawPurgePopup();
@@ -9218,7 +9658,7 @@ namespace
         if (!Backups::IsDue(Backups::Newest(s_BackupNames, kind), std::time(nullptr), Backups::UnitInEffect(s_Backup),
                             Backups::EveryInEffect(s_Backup)))
             return;
-        if (s_Tree.Root().Children.empty() && s_Tree.Trash().empty())
+        if (s_Tree.Root().Children.empty() && !s_Tree.HasChains() && s_Tree.Trash().empty())
         {
             s_BackupSkipGen = s_TreeGen; // an empty library isn't worth a copy
             s_BackupSkipKind = kind;

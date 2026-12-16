@@ -51,10 +51,16 @@ namespace
         aWarnings.push_back(MoreWarnings(more));
     }
 
+    // Everything a package holds: its library part and its chains (docs/design.md, "Chained macros").
+    size_t ItemCount(const Tree& aItems)
+    {
+        return Tree::CountDescendants(aItems.Root()) + Tree::CountDescendants(aItems.Chains());
+    }
+
     void Finish(Exchange::Package& aPkg)
     {
         if (!aPkg.Ok()) return;
-        const size_t count = Tree::CountDescendants(aPkg.Items.Root());
+        const size_t count = ItemCount(aPkg.Items);
         if (count == 0) aPkg.Error = TR("There's nothing to import in it.");
         else if (count > Exchange::kMaxImportItems)
             aPkg.Error = Localization::Fmt(TR("It has %zu folders and macros. At most %zu can be imported at once."),
@@ -328,7 +334,8 @@ namespace
         {
             auto it = Opt.PerItem.find(&aSrc);
             Exchange::EChoice c = it != Opt.PerItem.end() ? it->second : aSrc.IsFolder() ? Opt.FolderConflict : Opt.MacroConflict;
-            if (aSrc.IsMacro() && c == Exchange::EChoice::Merge) c = Exchange::EChoice::Rename;
+            // A chain is never merged (two lists in one order make no sense): kept apart instead.
+            if ((aSrc.IsMacro() || aSrc.IsChain()) && c == Exchange::EChoice::Merge) c = Exchange::EChoice::Rename;
             return c;
         }
 
@@ -390,8 +397,10 @@ namespace
                 aItem.Choice = ChoiceFor(aSrc);
                 const Node* existing = aDest.Find(ENodeType::Folder, aSrc.Name);
                 EChoice choice = aItem.Choice;
-                // Clashing with a folder this import adds itself: only a new name works.
-                if (!existing && (choice == EChoice::Merge || choice == EChoice::Replace)) choice = EChoice::Rename;
+                // Clashing with a folder this import adds itself: only a new name works. So does a
+                // chain clashing with a folder of chains (or the other way round).
+                if ((!existing || existing->IsChain() != aSrc.IsChain()) && (choice == EChoice::Merge || choice == EChoice::Replace))
+                    choice = EChoice::Rename;
                 switch (choice)
                 {
                 case EChoice::Skip:
@@ -504,15 +513,15 @@ namespace
         aDst.Extra     = aSrc.Extra; // a newer version's fields come along (the lines keep theirs)
     }
 
-    // Adds a folder or macro, with "Name (2)" if the plan's name is taken after all.
-    Node* AddNamed(Tree& aTree, Node& aDest, NameIndex& aIndex, ENodeType aType, const std::string& aName)
+    // Adds a folder, chain or macro, with "Name (2)" if the plan's name is taken after all.
+    Node* AddNamed(Tree& aTree, Node& aDest, NameIndex& aIndex, ENodeType aType, const std::string& aName, bool aChain = false)
     {
         if (aType == ENodeType::Folder && Tree::FolderLevel(aDest) + 1 > kMaxFolderDepth) return nullptr;
         auto& names = aIndex.Of(aType);
         // NumberedName gives a new name for every n, so this ends.
         std::string name = Tree::CleanName(aName);
         for (int n = 2; name.empty() || names.count(Lower(name)); n++) name = Tree::NumberedName(aName, n);
-        Result r = aTree.AddKnownFree(&aDest, aType, name);
+        Result r = aTree.AddKnownFree(&aDest, aType, name, aChain);
         if (!r.Ok) return nullptr;
         names.emplace(Lower(r.Target->Name), r.Target);
         return r.Target;
@@ -542,7 +551,7 @@ namespace
                 }
                 break; // gone since the plan was made: add it instead
             case EOutcome::Replaced:
-                if (Node* existing = index.Find(src.Type, item.Name))
+                if (Node* existing = index.Find(src.Type, item.Name); existing && existing->IsChain() == src.IsChain())
                 {
                     aCount++;
                     if (src.IsFolder())
@@ -555,7 +564,11 @@ namespace
                         existing->Extra     = src.Extra;
                         ApplyItems(aTree, *existing, item.Children, aOpt, aCount);
                     }
-                    else CopyMacro(src, *existing, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
+                    else
+                    {
+                        CopyMacro(src, *existing, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
+                        if (aDest.IsChain()) MacroTree::StripForChain(*existing);
+                    }
                     continue;
                 }
                 break;
@@ -564,7 +577,7 @@ namespace
                 break;
             }
 
-            Node* added = AddNamed(aTree, aDest, index, src.Type, item.Name);
+            Node* added = AddNamed(aTree, aDest, index, src.Type, item.Name, src.IsChain());
             if (!added) continue;
             aCount++;
             if (src.IsFolder())
@@ -576,7 +589,11 @@ namespace
                 added->Extra     = src.Extra;
                 ApplyItems(aTree, *added, item.Children, aOpt, aCount);
             }
-            else CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
+            else
+            {
+                CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
+                if (aDest.IsChain()) MacroTree::StripForChain(*added); // chains have no hotkeys or cooldowns
+            }
         }
     }
 }
@@ -585,8 +602,17 @@ namespace Exchange
 {
     json ExportJson(const std::vector<const Node*>& aNodes, int aFormat)
     {
-        json children = json::array();
+        // Library items go under "root", the Chains tree's under "chains" (a chain's macro on its
+        // own is an ordinary macro: under "root"). The Chains node stands for everything in it.
+        json children = json::array(), chains = json::array();
+        std::vector<const Node*> nodes;
         for (const Node* n : aNodes)
+        {
+            if (n && n->Id == MacroTree::kChainsNodeId && !n->Parent)
+                for (const auto& c : n->Children) nodes.push_back(c.get());
+            else nodes.push_back(n);
+        }
+        for (const Node* n : nodes)
         {
             if (!n) continue;
             json j = MacroTree::NodeToJson(*n);
@@ -602,10 +628,12 @@ namespace Exchange
                 if (it != cur->end() && it->is_array())
                     for (json& c : *it) stack.push_back(&c);
             }
-            children.push_back(std::move(j));
+            (MacroTree::InChains(*n) && !n->IsMacro() ? chains : children).push_back(std::move(j));
         }
-        return json{{"format", aFormat}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", "export"},
-                    {"root", {{"children", std::move(children)}}}};
+        json out{{"format", aFormat}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", "export"},
+                 {"root", {{"children", std::move(children)}}}};
+        if (!chains.empty()) out["chains"] = {{"children", std::move(chains)}};
+        return out;
     }
 
     std::string ExportJsonText(const std::vector<const Node*>& aNodes, int aFormat)
@@ -684,7 +712,10 @@ namespace Exchange
     {
         aPick.Ids.clear();
         if (aOn)
+        {
             for (const auto& c : aTree.Root().Children) SetPickedSubtree(aPick, *c, true);
+            for (const auto& c : aTree.Chains().Children) SetPickedSubtree(aPick, *c, true);
+        }
     }
 
     bool IsPartlyPicked(const Pick& aPick, const Node& aFolder)
@@ -696,16 +727,26 @@ namespace Exchange
     {
         aFolders = aMacros = 0;
         CountIn(aPick, aTree.Root(), aFolders, aMacros);
+        CountIn(aPick, aTree.Chains(), aFolders, aMacros); // chains count as folders
     }
 
     json ExportPickedJson(const Tree& aTree, const Pick& aPick)
     {
-        std::vector<const Node*> top;
+        std::vector<const Node*> top, topChains;
         for (const auto& c : aTree.Root().Children)
             if (IsPicked(aPick, *c)) top.push_back(c.get());
-        json j = ExportJson(top, aTree.Format());
+        for (const auto& c : aTree.Chains().Children)
+            if (IsPicked(aPick, *c)) topChains.push_back(c.get());
+        std::vector<const Node*> all = top;
+        all.insert(all.end(), topChains.begin(), topChains.end());
+        json j = ExportJson(all, aTree.Format());
         json& children = j["root"]["children"];
         for (size_t i = 0; i < top.size() && i < children.size(); i++) Prune(children[i], *top[i], aPick);
+        if (!topChains.empty())
+        {
+            json& chains = j["chains"]["children"];
+            for (size_t i = 0; i < topChains.size() && i < chains.size(); i++) Prune(chains[i], *topChains[i], aPick);
+        }
         return j;
     }
 
@@ -782,6 +823,7 @@ namespace Exchange
                 p.Items.EmptyTrash();
             }
             ClearLinkFiles(p.Items.Root());
+            ClearLinkFiles(p.Items.Chains());
             Finish(p);
             return p;
         }
@@ -989,12 +1031,40 @@ namespace Exchange
 
     const char* ChatShortsFolderName() { return TR("Imported"); }
 
+    namespace
+    {
+        // Moves everything at aTop's top level into one new folder there called aName.
+        Node* WrapTop(Tree& aItems, Node& aTop, const std::string& aName)
+        {
+            if (aTop.Children.empty()) return nullptr;
+            // Take the top level out first, so the new folder's name can't clash with one of them.
+            std::vector<std::unique_ptr<Node>> items = std::move(aTop.Children);
+            aTop.Children.clear();
+            Result r = aItems.AddFolder(&aTop, aName);
+            Node* folder = r.Ok ? r.Target : nullptr;
+            if (!folder) // can't happen with an empty top level; put everything back
+            {
+                aTop.Children = std::move(items);
+                return nullptr;
+            }
+            for (auto& item : items)
+            {
+                item->Parent = folder;
+                folder->Children.push_back(std::move(item));
+            }
+            return folder;
+        }
+    }
+
     Node* WrapInFolder(Package& aPkg, const std::string& aName)
     {
         Node& root = aPkg.Items.Root();
-        if (root.Children.empty()) return nullptr;
+        if (root.Children.empty() && aPkg.Items.Chains().Children.empty()) return nullptr;
         std::string name = Tree::CleanName(aName);
         if (name.empty()) name = LibraryFolderFallback();
+        // Their chains too, into a folder of the same name at the top of the Chains tree.
+        Node* chains = WrapTop(aPkg.Items, aPkg.Items.Chains(), name);
+        if (root.Children.empty()) return chains;
         // Take the top level out first, so the new folder's name can't clash with one of them.
         std::vector<std::unique_ptr<Node>> items = std::move(root.Children);
         root.Children.clear();
@@ -1066,7 +1136,10 @@ namespace Exchange
     {
         aOptions.Unselected.clear();
         if (!aOn)
+        {
             for (const auto& c : aPackage.Root().Children) SetSubtree(aOptions, *c, false);
+            for (const auto& c : aPackage.Chains().Children) SetSubtree(aOptions, *c, false);
+        }
     }
 
     bool IsPartlySelected(const Options& aOptions, const Node& aFolder)
@@ -1082,6 +1155,12 @@ namespace Exchange
         Planner planner{aOptions, plan, mine};
         Dest dest(&aTarget, Tree::FolderLevel(aTarget));
         planner.Children(aPackage.Root(), dest, plan.Items);
+        // Chains always go to the top of the Chains tree, whatever the target folder.
+        if (!aPackage.Chains().Children.empty())
+        {
+            Dest chains(&aTree.Chains(), 0);
+            planner.Children(aPackage.Chains(), chains, plan.ChainItems);
+        }
         return plan;
     }
 
@@ -1171,6 +1250,9 @@ namespace Exchange
         size_t count = 0;
         ApplyItems(aTree, aTarget, aPlan.Items, aOptions, count);
         if (count) aTarget.Expanded = true;
+        const size_t before = count;
+        ApplyItems(aTree, aTree.Chains(), aPlan.ChainItems, aOptions, count);
+        if (count > before) aTree.Chains().Expanded = true;
         return count;
     }
 }

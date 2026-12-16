@@ -117,25 +117,26 @@ current build.
 | 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on, and session K's linked macro (or skip that part). AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | Not run yet | Can wait |
-| 22 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
-| 23 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 24 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
-| 25 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 26 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 27 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
-| 28 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
-| 29 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 30 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
-| 31 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
-| 32 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 33 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 34 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
-| 35 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
-| 36 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
-| 37 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
-| 38 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
-| 39 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 40 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
+| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). | Not run yet | Can wait |
+| 23 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
+| 24 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 25 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
+| 26 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 27 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 28 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
+| 29 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
+| 30 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 31 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
+| 32 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
+| 33 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 34 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 35 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
+| 36 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
+| 37 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
+| 38 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 39 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 40 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 41 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -631,8 +632,8 @@ A3's `Test` folder (with `Test > Inner`), `Say` and `Two`, the trash bin on, and
 
 **AO1. The menu.** Hover **New** (a small down arrow after the word): its tooltip says what it
 makes. Click it: a menu with **Macro**, **Folder**, **Button** and a greyed **Chained macro**.
-Hover each: a tooltip; the greyed one says it comes with chained macros, and clicking it does
-nothing. Escape or a click elsewhere closes the menu.
+Hover each: a tooltip; the greyed one says to right-click **Chains** and pick **New chain** for
+now (2026-12-16, session AP), and clicking it does nothing. Escape or a click elsewhere closes the menu.
 
 **AO2. Macro and Folder go where they did.** With nothing selected (click the empty space under
 the tree), **New** > **Macro**: the name pop-up opens, and the macro goes to the top level. Select
@@ -670,6 +671,107 @@ its rows and its buttons fit. Take the tour from the options page: step 2 outlin
 **Chained macro** is still greyed. With session K's linked macro (or skip this part): untick
 **Advanced options**, pick the linked macro in the picker: its button appears, greyed with the
 reason, as when its box is ticked. Untick the buttons you made.
+
+### AP. Chained macros: the library
+
+All new (2026-12-16). The library side of chained macros (`docs/design.md`, "Chained macros"): a
+**Chains** node above the Trash bin, folders of chains, chains and their macros in order. The
+on-screen chain window, Prev/Next and the quick menu's Chains entry come later, so nothing here
+steps through a chain. Start with **Advanced options** off; AP12 runs it on. Needs A3's `Test`
+folder (with `Test > Inner`), `Say` on Ctrl+F1 (F1), ticked as a favourite and with **Show a
+button on the screen** ticked, `Two`, and the trash bin on.
+
+**AP1. The Chains node.** Under the library's last row, just above **Trash bin**: **Chains (0)**
+in light blue. Hover it: a tooltip says what chains are. Click it: the details pane explains
+chains and has **New chain** and **New folder for chains**, but no Rename or Delete. It can't be
+dragged, and right-clicking it gives **New chain**, **New folder for chains**, **Sort contents
+A-Z**, **Expand all inside** and **Collapse all inside** only. **New** > **Chained macro** in the
+toolbar is still greyed; its tooltip says to right-click **Chains** and pick **New chain**.
+
+**AP2. Making chains and folders.** Right-click **Chains** > **New chain**, name it `Meta`: it's
+under **Chains**, shown as `Meta  (chain, 0)`, and selected. Its details: "Chain with 0
+macro(s)...", a colour row, the filters and **New macro inside**, but no Favourite or on-screen
+button box. Click **New macro inside**, name it `Step 1`, give it a line to `/party`, and make
+`Step 2` the same way. **New folder for chains**, name it `Trains`; right-click it: **New folder
+inside** and **New chain inside** (no **New macro inside**). Make a chain `Night` in it. Try a
+second chain `Meta` at the top of Chains, then a folder `Meta`: both refused ("There is already
+a chain called..." or a folder message). With `Meta` selected, **New** > **Macro** puts the macro
+in `Meta`; with `Trains` selected, **New** > **Folder** puts the folder in `Trains`. Make folders
+of chains 6 deep: a chain fits in the 5th (level 6), but the 6th's right-click menu has **New
+chain inside** greyed. Delete the extra ones.
+
+**AP3. Moving a macro in (it loses its hotkey).** Drag `Say` onto `Meta`: a pop-up "Move it into
+the chain?" lists what it loses (its hotkey Ctrl+F1, its favourite mark, its on-screen button)
+and says moving it out doesn't bring them back. **Cancel**: nothing changes. Drag it again and
+click **Move**: `Say` is last in `Meta`, with no hotkey in its row, no `*`, its on-screen button
+gone, and Ctrl+F1 in the game sends nothing. Drag `Say` back to `Test`: no pop-up, and it comes
+back without a hotkey (give it Ctrl+F1 again, tick Favourite and its button). Right-click `Say` >
+**Move to chain...**: the window lists only **Chains**, its folders and chains (`Meta  (chain)`);
+pick `Meta`: the same loss lines show above **Move**, and **Move** moves it with no second
+question. Move it back to `Test` with **Move to...** (the window lists the library and Chains).
+
+**AP4. Copy to chain and Make a chain from this folder.** Right-click `Two` > **Copy to
+chain...**, pick `Meta`, **Copy**: `Two` stays in `Test`, a copy is last in `Meta` (selected),
+and a line says so. Do it again: the copy is `Two (2)` and the line says why. Right-click `Test`
+> **Make a chain from this folder**: a chain `Test` appears at the top of Chains with a copy of
+every macro in `Test` and `Test > Inner`, in the library's order, none with a hotkey; the folder
+`Test` is unchanged. With no chains at all, **Move to chain...** and **Copy to chain...** are
+greyed with a tooltip saying how to make one.
+
+**AP5. The order and the editor.** In `Meta`, drag `Step 2` above `Step 1`: the order changes,
+and the chain's details number them in the new order. **Move up** on the first macro and **Move
+down** on the last are greyed (a macro never leaves its chain that way). A chain's right-click
+menu has no **Sort contents A-Z** and no **Favourite**; the toolbar's **Sort A-Z** sorts the
+library and the folders of chains, never inside `Meta`. Select `Step 1`: the editor has the
+lines, filters and note, a grey line "In a chain: no hotkey...", and no **Hotkey and favourite**
+section. **Send now** and **Preview** work. Open the quick menu: `Meta` and its macros aren't in
+it, but **Recently sent** lists `Meta: Step 1`, and a click sends it.
+
+**AP6. Refused moves.** Drag `Test > Inner` onto **Chains** or a chain: the drag tooltip says why
+it can't go there ("Make a chain from this folder" instead), and nothing moves. Drag `Trains` (a
+folder of chains) into the library, and `Meta` onto `Test`: refused, with the reason in the
+tooltip. Drag a library macro onto **Chains** itself: refused ("a macro has to be inside a
+chain").
+
+**AP7. Filters.** Give `Meta` a filter (WvW only) in its details: in PvE, `Meta` and its macros
+are dimmed, and with **Only active here** ticked they're hidden (and **Chains** with them when
+nothing else shows). Give `Trains` PvE only: `Night` follows it. Clear both filters.
+
+**AP8. Search.** Type `Step` in the library's search box: **Chains** opens, showing `Meta` with
+`Step 1` and `Step 2` marked; the library's folders without a match are hidden. A word only in a
+chain macro's line or note finds it too. Clear the search: the tree is as it was.
+
+**AP9. The trash bin.** Delete `Step 2`: the bin shows `Step 2  (from a chain)`; select it:
+"Macro from a chain, in the trash bin", from `Chains > Meta`. **Restore**: it's back in `Meta`
+at its old place. Delete `Step 2` again, then delete `Meta`: the bin shows `Meta (chain, N
+inside)`. Restore `Step 2` first: a pop-up offers **Recreate the chain** and **Put it at the
+library's top level**; pick **Recreate the chain**: a chain `Meta` holding only `Step 2` is back
+under **Chains**. Delete it, and restore the other `Meta` from the bin: it comes back whole.
+Turn the trash bin off in the options page, delete `Night`: the pop-up says "Delete the chain"
+and that its macros go too. Turn the bin on again.
+
+**AP10. Saved, and read again.** Close the game (or reload the addon in Nexus) and start again:
+**Chains**, its folders, chains, their order, colours and filters are all back, **Chains** open.
+With the game closed, open `macros.json` in a text editor: a `"chains"` section next to
+`"root"`, and `Say`'s hotkey only in the library. Close it without saving.
+
+**AP11. Export and import.** **Import and export** > **Export...**: the window lists the library,
+then a **Chains** heading with `Trains` and `Meta`; tick only `Meta` and save it as a .json file.
+Import it (**Import...**, the file from `exports`, after copying it to `imports`, or paste it):
+the preview lists it under **Chains**, as `Meta (2)` (a chain is never merged), whatever folder
+is picked under "Import into"; import it: `Meta (2)` is at the top of Chains. **Undo import**
+takes it away. Import your own `macros.json` as **A whole library**: the chains come in a folder
+of the library's name under **Chains**, and renaming the new folder in step 2 renames both.
+Undo it.
+
+**AP12. Advanced options on.** Tick **Advanced options**: AP3 to AP5 work the same; a chain
+macro's **Advanced** section has **Edit the lines as** and the link file, but no cooldown row.
+Link `Step 1` to a text file (session K), then untick **Advanced options**: `Step 1` is dimmed
+with "(advanced option)" and **Send now** says why; tick it again and unlink it.
+
+**AP13. Text size.** At the biggest and the smallest text size (session M): the Chains node, the
+"Move it into the chain?" pop-up, the Move to chain window and the chain's details fit, and long
+chain names wrap.
 
 ### P. Search box
 
@@ -1195,6 +1297,7 @@ G2  G3 (where did it appear?):  G7 (did the names show in full?):
 AM1  AM2  AM3  AM4  AM5  AM6  AM7  AM8  AM9 (any key or click where it shouldn't be?):  AM10  AM11  AM12  AM13
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 AO1  AO2  AO3  AO4  AO5  AO6
+AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Z5

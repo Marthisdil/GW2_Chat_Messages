@@ -21,6 +21,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   greyed until chained macros arrive.
 
 ### Added
+- **Chains in the library (the first part of chained macros).** A new **Chains** node at the
+  bottom of the library, just above the trash bin, holds chains: macros kept in an order of their
+  own, for meta trains and other events where messages go out one after another. Right-click
+  **Chains** to make a chain or a folder to group them, then drag macros into a chain (or
+  right-click a macro > **Move to chain...** or **Copy to chain...**), and drag them into the
+  order you want. Right-click a folder > **Make a chain from this folder** copies its macros into
+  a new chain. A chain's macros have no hotkey, cooldown or favourite, so they're never sent out
+  of order: moving a macro in asks first when it would lose one, and moving it out doesn't bring
+  them back. Chains have a colour and a filter like folders, are found by the search, go to the
+  trash bin and come back whole, and are exported and imported (always under **Chains**). The
+  window to step through a chain with **Prev** and **Next** comes in a later update. An older
+  version of the addon may drop your chains if it saves the library: your backups keep them.
 - **A button on the screen for a macro or a folder.** Tick **Show a button on the screen** next to
   **Favourite** in a macro's editor or a folder's details: a small button appears in the game.
   Click a macro's button to send it; click a folder's to open a list of what's in it right beside

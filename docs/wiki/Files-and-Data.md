@@ -5,7 +5,7 @@ when it loads.
 
 | File | What it is |
 |---|---|
-| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, and the trash bin. |
+| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, your [chains](Chained-Macros) (in a `"chains"` section), and the trash bin. |
 | `macros.json.bak` | The previous version of `macros.json`, kept on every save. |
 | `settings.json` | Addon settings: the text size, the language, whether the trash bin is on, the backup schedule, the quick menu's recently sent macros, the quick menu window's settings (keep it open until a send, the idle seconds, Keep it here and its spot), the on-screen buttons (which macros and folders have one, where, locked or not, and whether they're all shown), the maps you've been to, whether the welcome was shown, which version's "What's new" you saw last (and whether to show it), the **Advanced options** box, Pie UI's colours, waiting until you've finished typing in chat (and its delay), whether to use your own language files, and which of the macro editor's sections are open. Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |
 | `settings.json.bak` | The previous version of `settings.json`, kept on every save. |
@@ -31,7 +31,9 @@ when it loads.
   before the first save.
 - **If you go back to an older version**, nothing is lost: what it doesn't know (new settings,
   a new channel) is kept and saved back untouched. A line for a channel it doesn't know is
-  shown as **? name** in red and isn't sent.
+  shown as **? name** in red and isn't sent. One exception: versions up to 2026.12.13.2018 may
+  drop the `"chains"` section (with a warning that details from a newer version were too big to
+  keep) and lose your [chains](Chained-Macros) the next time they save. Your backups keep them.
 - **If your library was saved by a newer version** in a way this one can't fully read, the
   library window says it's **read-only**: you can send your macros, but changes aren't saved,
   so the newer file is never damaged. Update the addon to edit it.

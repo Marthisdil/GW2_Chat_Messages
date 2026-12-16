@@ -14,6 +14,8 @@ chat macros in folders and types them into chat for you.
 - [Uninstalling](Uninstalling): remove the addon through Nexus or by hand; your macros and
   settings stay unless you delete their folder.
 - [The macro library](The-Macro-Library): folders, macros, drag and drop.
+- [Chained macros](Chained-Macros): macros in an order of their own, under Chains in the library
+  (a window to step through them comes later).
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.
 - [Game keys](Game-Keys): how the hotkey warnings know your game and Nexus keys, which files

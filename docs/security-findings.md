@@ -88,6 +88,8 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL) |
 | [SEC-070](#sec-070) | 2026-12-16 02:41 | Info | `src/Ui.cpp` (`DrawPinnedSettings`) | `i + 1` added in `int` before the cast to `size_t` (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #243, commit `35c9ef1`, build `e764645` |
 | [SEC-071](#sec-071) | 2026-12-16 14:50 | Medium | `src/Ui.cpp` (`DrawMenuMacro`, `BeginMenuList`) | The new quick menu window sent a row on a left-button release over it that started elsewhere (a camera drag on the game), and its list took clicks while it was still unseen | Fixed | PR #245, commit `8de2c83`, build `aabafad` (never in a published DLL) |
+| [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, before merging |
+| [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, before merging |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1370,6 +1372,35 @@ triage stands as first written.
   holds `io.MouseClickedPos[0]`); the Quick Access menu is unchanged. The list's child gets
   `NoInputs` while the window is unseen. In-game check AM9 covers the drag.
 
+### SEC-072
+
+- **Found:** 2026-12-16 21:20 UTC (approx.), by the quick audit of `feature/chains-library`
+  (PR #252, chained macros part 1): `run_audit.ps1 -Changed -Tests` (clang-analyzer). The audit's
+  `/security-review` part (the new `"chains"` section read from `macros.json`, backups and import
+  files: item cap, depth, the trash and link files left out of imports, hotkeys removed from a
+  chain's macros) found nothing.
+- **Severity:** Info (test code only; not in the DLL). **Where:** `tests/ChainTests.cpp`,
+  `TestTrash`.
+- **Finding:** `CHECK(l.t.Find(aId) && l.t.Find(aId)->Parent == ...)` calls `Find` twice; the
+  analyzer can't tell the second call returns the same non-null pointer.
+- **Decision:** fix it on the same branch.
+- **Status:** Fixed in PR #252 before merging: the result is kept in one pointer and checked
+  once. Commit and first build recorded at the merge cleanup. Not released yet.
+
+### SEC-073
+
+- **Found:** 2026-12-16 21:20 UTC (approx.), by the same quick audit as SEC-072
+  (clang-analyzer `optin.performance.Padding`).
+- **Severity:** Info (memory only: every folder and macro is a `Node`, so a few bytes each).
+  **Where:** `src/MacroTree.h`, `struct Node`.
+- **Finding:** the new `bool Chain` sat after `Extra` on its own, adding a padding hole (32
+  padding bytes in all).
+- **Decision:** fix it on the same branch, without reordering the other fields (their order
+  follows the folder/macro grouping the comments describe).
+- **Status:** Fixed in PR #252 before merging: `Chain` moved next to `RandomLine`, into the
+  padding that bool already had. Commit and first build recorded at the merge cleanup. Not
+  released yet.
+
 ## Scan log
 
 Every claude-security scan, for planning the next one ([security-audit.md](security-audit.md),
@@ -1438,7 +1469,7 @@ and C, skipped by the owner for that one comment line.
 
 **The next release (after 2026.12.10.1514):** PRs #213, #216 and #218 changed the input path (the paste path's `SendInput` Ctrl+V, the `TextInput` queue), so it's a major release and needs the full audit: a changes-only scan of areas A, B and D since their last scans (C's only change since `a5730ea` is PR #186's SPDX comment line, which the owner skipped for the last release). Area B's (2026-12-13, `ace5c7c`..`917780b`, high) found nothing, so B is covered at `917780b`. Area A's (2026-12-13, `e815085`..`8bd53a9`, medium) found nothing, so A is covered at `8bd53a9`. Area D's (2026-12-13, `e815085`..`79c0578`, low) found nothing, so D is covered at `79c0578`. Every required area (A, B, D) is now covered. **Owner's decision (2026-12-13):** area C was **not scanned** for this release. Its only change since its last scan (`a5730ea`) is PR #186's SPDX licence comment line, one line in each of `Http.*`, `MapNames.*`, `MapCatalog.*` and `tests/MapCatalogTests.cpp`. The full audit for this release is complete: B `ace5c7c`..`917780b` (PR #220), A `e815085`..`8bd53a9` (PR #221) and D `e815085`..`79c0578` (PR #222) found nothing, and C was skipped by the owner for that one comment line. SEC-046 was fixed before it reached `main` and is released in 2026.12.13.2018.
 
-**The release after 2026.12.13.2018:** the fixes from the outside report (PRs #237 to #241, 2026-12-15/16) changed area A (`PieTheme`; `LinkSync`/`MacroTree`: how a loaded `link_file` is checked, an untrusted input), area B (`CharLabRun.cpp`, local builds only: SEC-069) and area D (`Ui`, `Storage`, the new `LabelText`, `Checklist`, `PerfRecorder`, `tools/`, the hook). An untrusted input changed, so by the table in [security-audit.md](security-audit.md) it is a major release: changes-only scans of A (from `8bd53a9`), B (from `917780b`, only `CharLabRun.cpp`) and D (from `79c0578`). Area C's files are unchanged. PR #243 (Pin to Favourites, 2026-12-16) added to areas A (`MacroTree` reads the new `"pinned"` list from `macros.json`, backups and import files) and D (`Ui`, `QuickLists`); the same scans, from the same commits, cover it. PR #245 (the quick menu window, 2026-12-16) added to area D only (`Ui`, and the new `QuickWindow`, which reads four values from `settings.json`, a file a player may hand-edit: they're checked and clamped there); area D's scan from `79c0578` covers it. Its quick audit found SEC-071, fixed before the merge. PR #247 (on-screen buttons, 2026-12-16) added to area D only (`Ui`, `entry`, and the new `OnScreenButtons`, which reads the `"screen_buttons"` list from `settings.json`: ids, a 50-button cap and finite, bounded places checked there); area D's scan from `79c0578` covers it. Its quick audit found nothing.
+**The release after 2026.12.13.2018:** the fixes from the outside report (PRs #237 to #241, 2026-12-15/16) changed area A (`PieTheme`; `LinkSync`/`MacroTree`: how a loaded `link_file` is checked, an untrusted input), area B (`CharLabRun.cpp`, local builds only: SEC-069) and area D (`Ui`, `Storage`, the new `LabelText`, `Checklist`, `PerfRecorder`, `tools/`, the hook). An untrusted input changed, so by the table in [security-audit.md](security-audit.md) it is a major release: changes-only scans of A (from `8bd53a9`), B (from `917780b`, only `CharLabRun.cpp`) and D (from `79c0578`). Area C's files are unchanged. PR #243 (Pin to Favourites, 2026-12-16) added to areas A (`MacroTree` reads the new `"pinned"` list from `macros.json`, backups and import files) and D (`Ui`, `QuickLists`); the same scans, from the same commits, cover it. PR #245 (the quick menu window, 2026-12-16) added to area D only (`Ui`, and the new `QuickWindow`, which reads four values from `settings.json`, a file a player may hand-edit: they're checked and clamped there); area D's scan from `79c0578` covers it. Its quick audit found SEC-071, fixed before the merge. PR #247 (on-screen buttons, 2026-12-16) added to area D only (`Ui`, `entry`, and the new `OnScreenButtons`, which reads the `"screen_buttons"` list from `settings.json`: ids, a 50-button cap and finite, bounded places checked there); area D's scan from `79c0578` covers it. Its quick audit found nothing. PR #252 (chained macros, part 1: the library, 2026-12-16) adds to area A (`MacroTree` reads the new `"chains"` section from `macros.json`, backups and import files; `Exchange` exports and imports chains) and area D (`Ui`, `Search`, `Advanced`, `SetupCheck`, the tests); the same scans, from the same commits, cover it. Its quick audit found SEC-072 and SEC-073 (Info, clang), fixed before the merge.
 
 ## Tuning decisions (checks turned off)
 

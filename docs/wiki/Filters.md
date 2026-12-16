@@ -91,6 +91,8 @@ its sub-folders.
   whose maps aren't on its folder's map list, can't be active anywhere. The editor warns you in
   yellow. Change one of the filters, or move the macro.
 - Moving a macro into a folder with a filter makes it follow that folder.
+- Chains and folders of chains have filters like folders, and a macro inside a chain adds its own
+  filter to theirs (see [Chained macros](Chained-Macros#filters-and-colours)).
 - Exports carry a folder's filter, and an imported folder brings it along (see
   [Import and export](Import-and-Export)).
 
