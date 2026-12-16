@@ -5426,11 +5426,12 @@ namespace
         else w.Pos = QuickWindow::Clamp(w.Pos, w.Size, ScreenSize()); // a smaller screen, or it grew
         ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
         if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
+        // While unseen it takes no clicks: nothing can be clicked that the player can't see.
         const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
                                        ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
                                        ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
                                        ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
-                                       ImGuiWindowFlags_NoNav;
+                                       ImGuiWindowFlags_NoNav | (hidden ? ImGuiWindowFlags_NoInputs : 0);
         s_MenuSent = false;
         const bool drawn = ImGui::Begin("###chatmsg_quickmenu", nullptr, flags);
         ImGuiWindow* win = ImGui::GetCurrentWindow();
@@ -5455,8 +5456,11 @@ namespace
         const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByPopup |
                                                     ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
         const bool focused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
-        w.Size   = {win->Size.x, win->Size.y};
-        w.OtherH = std::max(0.0f, win->Size.y - w.ListShownH);
+        const bool boxActive = s_MenuWinSearch.Id != 0 && ImGui::GetActiveID() == s_MenuWinSearch.Id;
+        w.Size = {win->Size.x, win->Size.y};
+        // What's outside the list, from this frame's content (the size above is from the last one).
+        const float contentH = win->DC.CursorMaxPos.y - win->Pos.y + win->WindowPadding.y;
+        w.OtherH = std::max(0.0f, contentH - w.ListShownH);
         ImGui::End();
         if (hidden)
         {
@@ -5469,6 +5473,7 @@ namespace
         const bool clicked = ImGui::IsMouseClicked(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Right) ||
                              ImGui::IsMouseClicked(ImGuiMouseButton_Middle);
         if (hovered && (clicked || io.MouseWheel != 0.0f)) w.LastUse = now;
+        if (boxActive) w.LastUse = now; // picking a result with the arrows is use too
         if (w.LastQuery != s_MenuWinSearch.Buf)
         {
             w.LastQuery = s_MenuWinSearch.Buf;
@@ -5478,8 +5483,11 @@ namespace
         after.KeepOpen = s_MenuKeepOpen;
         after.Sent     = s_MenuSent;
         // Outside: not on the menu nor on a pop-up of it (a right-click's pin menu); a click that
-        // closed every pop-up counts.
-        after.ClickedOutside = !hidden && clicked && !hovered && GImGui->OpenPopupStack.Size == 0;
+        // closed every pop-up counts, and so does one while someone else's pop-up is open.
+        bool ourPopup = false;
+        for (const ImGuiPopupData& p : GImGui->OpenPopupStack)
+            if (!p.Window || (p.Window->ParentWindow && p.Window->ParentWindow->RootWindow == win)) ourPopup = true; // not begun yet: ours to be safe
+        after.ClickedOutside = !hidden && clicked && !hovered && !ourPopup;
         after.Escape         = !hidden && focused && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false);
         s_MenuSent = false;
         if (QuickWindow::Decide(after) != QuickWindow::EClose::None) CloseQuickMenuWindow();
