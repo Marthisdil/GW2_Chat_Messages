@@ -87,6 +87,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
 | [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL) |
 | [SEC-070](#sec-070) | 2026-12-16 02:41 | Info | `src/Ui.cpp` (`DrawPinnedSettings`) | `i + 1` added in `int` before the cast to `size_t` (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #243, commit `35c9ef1`, build `e764645` |
+| [SEC-071](#sec-071) | 2026-12-16 14:50 | Medium | `src/Ui.cpp` (`DrawMenuMacro`, `BeginMenuList`) | The new quick menu window sent a row on a left-button release over it that started elsewhere (a camera drag on the game), and its list took clicks while it was still unseen | Fixing | PR #245, commit `8de2c83` (on the branch; never on `main`) |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1344,6 +1345,29 @@ triage stands as first written.
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #243 before merging: `static_cast<size_t>(i) + 1`, same result. Commit
   `35c9ef1`, first build `e764645` (`main`, 2026-12-16). Not released yet.
+
+### SEC-071
+
+- **Found:** 2026-12-16 14:50 UTC, by the quick audit of `feature/quick-menu-window` (PR #245):
+  its `/security-review` part (a sub-task over the diff, with `docs/security-review.md`), checked
+  by hand against ImGui 1.80's source. The same audit's code review (medium) had found the unseen
+  frames taking clicks on the window itself; this showed the list child still took them.
+- **Severity:** Medium (a macro sent that the player didn't choose, with real input; it never
+  reached `main`). **Where:** `src/Ui.cpp`: `DrawMenuMacro` (the quick menu window's rows are
+  `MenuItem`s) and `BeginMenuList` (the scrolling list, a child window).
+- **Finding:** a `MenuItem` fires on a left-button **release** over it (`SelectOnRelease`), wherever
+  the press began. The old pop-up closed on a press outside it, so it never saw such a release; the
+  new window stays open over the game (keep-open on, the default). So a left-drag on the game
+  (turning the camera) that ended over a row sent that macro. Also, `ImGuiWindowFlags_NoInputs` on
+  the window during its 3 unseen opening frames isn't passed on to the list's child window
+  (`BeginChildEx` only passes `NoMove`), so a release over the unseen list could send a row the
+  player hadn't seen (most likely with **Keep it here** ticked, where the window opens at a fixed
+  spot whatever the pointer does).
+- **Decision:** fix it on the same branch.
+- **Status:** Fixing in PR #245, commit `8de2c83`. In the window, a row (and **Open macro library**)
+  acts only when the left press also started on it (`PressStartedOnItem`: the item's rectangle
+  holds `io.MouseClickedPos[0]`); the Quick Access menu is unchanged. The list's child gets
+  `NoInputs` while the window is unseen. In-game check AM9 covers the drag.
 
 ## Scan log
 

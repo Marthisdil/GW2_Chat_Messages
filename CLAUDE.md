@@ -312,6 +312,11 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `tests/QuickListsTests.cpp`. The favourite mark itself is `Node::Favourite` (`MacroTree`); the pinned
   order is `Tree::Pinned` (saved as the top-level `"pinned"` list, never exported; `Build` lists the
   pinned favourites first).
+- `src/QuickWindow.*`: the hotkey quick menu window's rules (`docs/design.md`, "Quick menu
+  window"): where it opens (`AtPointer`, `AtSpot`, `Clamp`), its height (`MaxHeight`), the idle
+  timer, why it closes (`Decide`) and its four `settings.json` keys. No Nexus or ImGui
+  dependency. Tested by `tests/QuickWindowTests.cpp`. `Ui.cpp` draws it (`DrawQuickMenuWindow`)
+  and its folder-in-place list (`DrawFolderList`, meant for the on-screen folder buttons too).
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it
   (`Uses`, `Count`), which can't be sent while it's off (`Blocked`: linked macros), the cooldown
   in effect (`CooldownSec`), and the `"advanced_options"` setting (`FromSettings`, off unless

@@ -27,6 +27,7 @@ void RunGameKeysTests();
 void RunGameBindsTests();
 void RunMapCatalogTests();
 void RunCooldownTests();
+void RunQuickWindowTests();
 void RunRandomLineTests();
 void RunCodePageTests();
 void RunPasteRulesTests();
@@ -73,6 +74,7 @@ int main()
     RunGameBindsTests();
     RunMapCatalogTests();
     RunCooldownTests();
+    RunQuickWindowTests();
     RunRandomLineTests();
     RunCodePageTests();
     RunPasteRulesTests();

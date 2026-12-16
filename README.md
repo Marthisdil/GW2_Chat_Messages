@@ -29,8 +29,9 @@ chat for you, from a hotkey, a menu or a button.
     not even with Ctrl, Alt or Shift: you click them all the time, and in GW2 Ctrl+click and
     Shift+click already do things (chat links, targeting), so a macro would go off by accident.
     The editor warns when a key is one of GW2's default keys (like F1 or Ctrl+T).
-  - **Quick menu:** right-click the chat bubble icon in the Nexus bar, or press a key you choose, to
-    pick a macro from nested menus, with your favourites and the macros you sent last at the top.
+  - **Quick menu:** right-click the chat bubble icon in the Nexus bar for nested menus, or press a
+    key you choose to open it as a small window that stays open until you send, opens folders in
+    place and can be dragged or kept in one spot. Your favourites and the macros you sent last are at the top.
   - **Send now** in the library. **Preview**, next to it, shows exactly what would be typed
     (placeholders filled in, channel commands added) without sending anything.
   - A **send log** lists your last sends and what happened to each (sent, or why not), so "did

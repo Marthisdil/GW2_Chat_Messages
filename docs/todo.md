@@ -443,135 +443,23 @@ No player requests yet (the issue log was empty on 2026-12-14).
 On 2026-12-14 the owner moved two of their own quick wins up here, to be built next (on
 2026-12-15 the quick menu's pointer item joined the first one, and both were revised):
 
-### a) Keep the quick menu open until a macro is sent (added 2026-12-13, owner; revised 2026-12-15, owner)
+### a) ~~Keep the quick menu open until a macro is sent~~ (added 2026-12-13, owner; revised 2026-12-15, owner; built 2026-12-16, moved to `docs/design.md`)
 
-**The owner's request (2026-12-13, verbatim):**
+**Built** together with item b (`feature/quick-menu-window`): see `docs/design.md`, "Quick menu
+window". Owner's answers of 2026-12-16: folders open in place, kept while the menu is open and all
+closed at the next opening; **Close the quick menu after this many idle seconds** 0-120, 0 = never
+(default), with keep-open on or off; the menu at most 60% of the screen's height, then its list
+scrolls; the Quick Access right-click menu unchanged; what the menu shows unchanged. Also decided
+while building (owner, 2026-12-16): the key no longer puts the cursor in the search box (you click
+it, so the game keeps its keys), and a refused send leaves the menu open. The folder-in-place list
+is one function (`DrawFolderList`) for item c's folder windows. Advanced options: no. In-game
+session AM, the re-tests G2, P7 and P10, and screenshots #73 and #74 are open.
 
-```text
-feature - checkbox in the settings to keep the quick menu (right click on icon) open after sending a macro (default to yes).  when unchecked, after clicking a quick menu macro, the quick menu closes.  perhaps have a timer box associated to it if unchecked?
-```
+### b) ~~Open the quick menu where you want it~~ (added 2026-12-13, owner; revised 2026-12-15, owner; built 2026-12-16, moved to `docs/design.md`)
 
-**The owner's revision (2026-12-15, verbatim):**
-
-```text
-in settings, an option (enabled by default) to keep the quick menu open (via click or keybind) and keep it open until a macro is sent (or the same keybind used to open it is hit again).  clicking a folder would not count as clicking a message (add an option in settings for users to have it close after X number of seconds as well for those wanting such)
-
-in the quick menu, keep folders open in the list when clicking them (as well as following the rule above)
-```
-
-**Answers (owner, 2026-12-15):** with the option on, the menu **closes after the first send**
-(it stays open while you browse folders and search); the hotkey stays the **Nexus InputBind**
-(no key picker of our own); the new window behaviour and the position settings apply to the
-**hotkey menu only**, the Quick Access right-click menu stays as it is; the timer counts **idle
-time** (seconds since the last click, scroll or typing in the menu).
-
-**Built together with "Open the quick menu where you want it" (next item):** both need the hotkey
-menu to be a window of ours instead of an ImGui pop-up, so it's planned and built as one change.
-
-**Why it was a quick win (section 3 until 2026-12-14), and why it's bigger now:** the first
-request was one setting and a change in how entries close the menu. Staying open until a send,
-folders that open in place and a menu you can drag turn the pop-up into a small movable window
-(`Ui.cpp`, the quick menu; `docs/design.md`, "Quick menu", "Favourites and recently sent", "Quick
-menu search"). No new input path: no change to `Sender`, `SendPlan` or the hotkey hook.
-
-Proposed:
-- **Setting:** **Keep the quick menu open until I send a macro** in the Library tab's *Quick menu*
-  group, **on by default** (owner). **On:** the hotkey menu stays open however you got into it
-  (the key, or a click on its entry) and through any clicks, folder opens and searches, and
-  **closes after the first macro is sent**, or when the same key is pressed again (it toggles),
-  or on the idle timer below. A click on a folder or on **Open the library** never counts as a
-  send. **Off:** today's behaviour: the menu closes when you click outside it, on Escape and
-  after a click on a macro.
-- **Close after N idle seconds (the owner's timer):** **Close it after [ 0 ] idle seconds**,
-  whole seconds, **0 = never** (default). Idle = no click, scroll or typing in the menu; any use
-  restarts it. It works with the box on or off, so a forgotten open menu doesn't stay over the
-  game. Range to settle: 0-120.
-- **Folders stay open in the list:** in the hotkey menu a folder opens **in place** (an indented
-  list under it, like the library tree) and stays open when clicked again or when you click
-  elsewhere in the menu, instead of a submenu that closes. Points to settle: whether the open
-  folders are remembered between openings (suggest: kept while the menu is open, reset when it
-  opens again), the indent depth at six levels, and the list's height (scroll inside the menu).
-- **The right-click menu (Quick Access)** is Nexus' own pop-up with our entries in it; it can't be
-  dragged and, as before, closes on a click (whether our entries can keep it open is still
-  unknown; ImGui's `MenuItem` closes the open menus, a `Selectable` with `DontClosePopups`
-  doesn't). The settings' text says the new behaviour is for the hotkey menu. Try keeping it open
-  in the game only if it costs nothing.
-- **Input safety (checks first):** a menu that stays open over the game must never hold the
-  keyboard: the search box takes `WM_CHAR` only while it has the keyboard (`TextInput`), the
-  search box loses focus when a send starts, and the send's own checks (`IsTextboxFocused`,
-  `IsGameplay`, game in front) are unchanged. One macro at a time, the 1-second guard and the
-  cooldown apply as now; a click while busy is ignored with the usual note and the menu stays
-  open. We never stop a key or mouse message for it: the hotkey toggle is Nexus' InputBind, and
-  Escape keeps reaching the game, so the menu closes on Escape only while it has focus (to check
-  in the game). It also closes on a map change and when the game loses focus.
-- **Saved files: additive.** `"quick_menu_keep_open"` (true when missing) and
-  `"quick_menu_idle_sec"` (0 = never) in `settings.json`; an older build ignores them and uses
-  its pop-up as before. The default **changes how the menu behaves for everyone** on update, so a
-  line in "What's new" says so and where to untick it.
-- **Frame rate:** the window is drawn only while it's open; one boolean and a timestamp are
-  checked then, and the folder list is cached like the library's (`s_TreeGen`).
-- **Advanced option?** **No.** It's a convenience setting for the everyday way of sending, not a
-  rare need, and every click still sends exactly one macro the player chose. It works with
-  Advanced options off and on.
-- **In-game checks and screenshots (when built):** a new session for the quick menu (open, toggle,
-  folders in place, closes after one send, the idle timer, the right-click menu unchanged, with
-  Advanced options off and on); screenshots of the menu open with a folder expanded and of its
-  settings.
-
-### b) Open the quick menu where you want it (added 2026-12-13, owner; revised 2026-12-15, owner)
-
-**The owner's request (2026-12-13, verbatim):**
-
-```text
-feature - hotkey to display the quick menu at the mouse pointer position - section 2 of todo
-```
-
-**The owner's revision (2026-12-15, verbatim):**
-
-```text
-move "open the quick menu at the mouse pointer" in section 3 to section 2 and associate with the feature above - having the user set a hotkey in settings for opening/closing the quick menu (if we don't have one already) - once opened, allow the user to drag the quick menu shown on the screen into position where they like it.  have a check box at the top to allow the user to lock the opened quick menu at that spot (if unchecked when hotkey is hit, opens at the mouse pointer again) remember the location and open at that same spot the next time the hotkey is used to open.  if the lock option is unchecked, be smart about the mouse pointer location on the screen when hotkey is checked to make sure the quick window opens to be visible on the screen completely
-```
-
-**Answers (owner, 2026-12-15):** the hotkey stays the existing **Nexus InputBind** ("Open Chat
-Messages quick menu", `"(null)"`, no default key; `docs/design.md`, "Quick menu"), set in Nexus'
-own keybind list: we don't build a key picker, so the answer to "if we don't have one already" is
-that we have one, and the Settings text says where to set it. The window behaviour is for the
-**hotkey menu only**; the Quick Access right-click menu is Nexus' and keeps opening at the icon.
-
-**Built together with "Keep the quick menu open until a macro is sent" (the item above):** the
-same change turns the hotkey pop-up into a window of ours that stays open, that you can drag, and
-that remembers where it was.
-
-Proposed:
-- **Opens at the mouse pointer** (what ImGui's pop-up already does, so this part may already work:
-  bind a key and look), **moved so the whole window is on the screen**: the window's top-left is
-  the pointer, pulled left and up as far as needed so none of it is cut off at the right or bottom
-  edge, never past the top or left edge. The size is the last drawn size (a first-open guess, then
-  corrected on the next frame without a visible jump, by opening at an alpha of 0 for one frame).
-- **Drag it anywhere:** the menu has a thin title strip to drag by (it can't be dragged by its
-  rows, which are clicks). It never leaves the screen.
-- **A check box at the top: "Keep it here"** (the lock). **Unticked** (the default): every time
-  the key opens the menu it appears at the pointer again, as above. **Ticked:** it opens at the
-  **remembered spot**, and dragging it moves the remembered spot. Ticking it remembers the menu's
-  current spot at once. The box's state is remembered.
-- **The remembered spot** is saved as the window's top-left in screen pixels with the screen size
-  it was saved at, so a different game resolution or window size keeps it in the same relative place
-  and always inside the screen (pulled back in if the screen got smaller).
-- **The toggle:** the same key opens and closes it (the other item's rule); a drag never counts as
-  a click on a macro.
-- **Saved files: additive.** `"quick_menu_lock"` (false when missing), `"quick_menu_pos"` (x, y and
-  the screen size); an older build ignores them.
-- **Input safety:** nothing new: the key is Nexus' InputBind, never read, blocked or consumed by
-  us; the window is ImGui's, so a click on it doesn't reach the game while the pointer is over it.
-  The mouse look is the one thing to watch: with the camera turning, the pointer is hidden and the
-  game keeps it at one spot, so "the pointer" is wherever the game left it. A line in the
-  Settings says so; the lock is the answer for players who want a fixed place.
-- **Frame rate:** no per-frame work beyond the open window.
-- **Advanced option?** **No:** a placement choice for a menu that already exists, not rare, not
-  surprising, not near the macro policy. It works with Advanced options off and on.
-- **In-game checks and screenshots (when built):** open near each screen edge and corner (always
-  fully visible), drag, tick the box and reopen (same spot), untick and reopen (at the pointer), a
-  changed game window size, the key bound in Nexus' list; the settings screenshot shows the box.
+**Built** with item a: the window opens at the pointer, pulled fully onto the screen; a thin
+strip drags it; **Keep it here** opens it at the remembered spot (saved relative to the screen
+size). The key is still the Nexus InputBind. See `docs/design.md`, "Quick menu window".
 
 ### c) A button on the screen for a macro or a folder (added 2026-12-13, owner; reworked 2026-12-15, owner; planned together with chained macros)
 

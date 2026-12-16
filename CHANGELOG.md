@@ -5,7 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **The quick menu opened by its key now stays open until you send a macro.** It's a small window
+  now: open folders in place (they stay open while you look around), search, click elsewhere,
+  and it closes once you've sent one macro, when you press its key again, or on Escape. To get
+  the old behaviour (a click outside closes it), untick **Keep the quick menu open until I send a
+  macro** in the settings' **Library** tab, under **Quick menu**. There you can also have it
+  close after a number of idle seconds. The search box no longer takes your keys when the menu
+  opens: click it to type. The right-click menu on the chat bubble icon works as before.
+
 ### Added
+- **Put the quick menu where you want it.** The menu opened by its key appears at the mouse
+  pointer, always fully on the screen. Drag it by the thin strip at its top, and tick
+  **Keep it here** in it to open it at that spot every time (kept in the same place if you
+  change the game's resolution or window size).
 - **Pin to Favourites.** Pin a favourite to the top of the quick menu's **Favourites**, in an
   order you choose. Right-click an entry in the quick menu (or in its search results) >
   **Pin to Favourites**, or tick **Pin to Favourites** next to **Favourite** in a macro's editor

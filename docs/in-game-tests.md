@@ -113,26 +113,27 @@ current build.
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | Done: W4 passed (`b07d110`), W1 to W3 and W5 passed (`2ca43dd`). | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
-| 18 | G. Quick menu | 2 | A3, F1. | G1, G2, G4 to G6 passed (`2ca43dd`, in Done). G3 (action camera) not run yet. G7 (names with `##`) is new. | Can wait |
-| 19 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | Done: P1 to P10 passed (`2ca43dd`). | Done |
-| 20 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 21 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
-| 22 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 23 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 24 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
-| 25 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
-| 26 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 27 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
-| 28 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
-| 29 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 30 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 31 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
-| 32 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
-| 33 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
-| 34 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
-| 35 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
-| 36 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 37 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
+| 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 re-test (2026-12-16: the key's menu is a window now). G3 (action camera) not run yet. G7 (names with `##`) is new. | Can wait |
+| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on, and session K's linked macro (or skip that part). AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
+| 20 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
+| 21 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 22 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
+| 23 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 24 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 25 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
+| 26 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
+| 27 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 28 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
+| 29 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
+| 30 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 31 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 32 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
+| 33 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
+| 34 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
+| 35 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 36 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 37 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 38 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -339,6 +340,10 @@ The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V
 
 ### G. Quick menu
 
+**G2. The quick menu key.** *(re-test, 2026-12-16: the key's menu is a window now)* Press your
+quick menu key: the quick menu window opens at the mouse pointer (session AM has the details).
+Press it again: it closes. Send something from it.
+
 **G3. Action camera (question).** Turn on action camera (mouse hidden), press the quick menu key.
 Where does it appear, and can you use it? We may need a "centre of the screen" option.
 
@@ -351,9 +356,145 @@ the same way. Open the library: the names there show as typed (`A##B`). Put a fi
 and opens it. Give `A##B` a whisper line to `Bob##x` and turn on the quick menu's channel
 tags: its entry shows the whole tag, `[W: Bob# #x]`, with nothing cut off.
 
+### AM. Quick menu window
+
+All new (2026-12-16). The quick menu opened by its **key** is a window now: it stays open until
+you send a macro, its folders open in place, you can drag it, and **Keep it here** opens it at
+the same spot (`docs/design.md`, "Quick menu window"). The Quick Access right-click menu is
+unchanged. Start with **Advanced options** off; AM12 runs it on. Needs A3's `Test` folder (with
+a sub-folder inside it: make `Test > Inner` with a macro in it if you haven't), `Say` on
+Ctrl+F1 (F1), and a key for **Open Chat Messages quick menu** in Nexus > Options > Keybinds.
+Settings > Library > **Quick menu** has the two new options (defaults: **Keep the quick menu
+open until I send a macro** ticked, **Close the quick menu after this many idle seconds** 0).
+
+**AM1. Opens at the pointer, fully on the screen.** Put the mouse in the middle of the screen
+and press the key: the window's top-left corner is at the pointer, with a thin strip at its
+top, **Keep it here** (unticked) and the addon's name, the search box, the lists and folders,
+and **Open macro library** at the bottom. Press the key again: it closes. Open it with the
+pointer near each edge and in each corner (bottom right, bottom left, top right): every time
+the whole window shows, pulled left or up as far as needed, and it never flickers at a wrong
+spot first.
+
+**AM2. Folders open in place.** Click `Test`: it opens under itself, indented, like the
+library tree (no sub-menu), and stays open when you click elsewhere in the window or on the
+game. Click `Test > Inner`: it opens inside it. Click `Test` again: it closes. Open a
+favourite folder under **Favourites**: it opens in place too, on its own (the same folder in
+the tree below stays as it was). Close the window with the key and open it again: every folder
+starts closed.
+
+**AM3. Closes after one send.** Click `Say`: it's sent and the window closes. Open it, open a
+folder and search for something without sending: it stays open. Then:
+- while a long macro is sending, the entries are greyed out with "Sending..." and the window
+  stays open;
+- with **Wait until I've finished typing in chat** ticked (session AB), open chat, then click a
+  macro in the window: it waits for chat (the small box shows) and the window closes;
+- make a send refused (with a macro waiting for chat, click another one): the error window
+  explains it and the quick menu window **stays open**.
+
+**AM4. Keep-open on and off.** With **Keep the quick menu open until I send a macro** ticked:
+open the window, click on the game world, on the library window and on the chat bubble icon:
+the window stays open. Click in the window (on its background), then press **Escape**: it
+closes. Untick the option: open the window and click on the game world: it closes. Open it,
+click a folder: it stays open (a folder isn't a send); click **Open macro library**: it stays
+open too. Press Escape after clicking in it: it closes. Tick the option again.
+
+**AM5. The idle timer.** Set **Close the quick menu after this many idle seconds** to 5. Open
+the window and leave it: it closes after about 5 seconds. Open it again and keep clicking
+folders or scrolling in it every few seconds: it stays open; stop, and 5 seconds later it
+closes. Click the search box and type slowly (a letter every 3 seconds): it stays open. Untick
+keep-open: the timer still closes it. Set it back to 0: the window stays open as long as you
+like. Try 200 in the box: it stops at 120.
+
+**AM6. Drag it.** Hover the thin strip at the top: the pointer becomes a four-way arrow and a
+tooltip says "Drag to move the menu.". Drag it around: the window follows. Drag it against each
+edge and past it: it stops at the edge (never partly off the screen), and when you move the
+mouse back it follows from where you grabbed it. Dragging by a row or the background does
+nothing (a row is a click). A drag never sends anything.
+
+**AM7. Keep it here.** Drag the window somewhere, tick **Keep it here**, close it, move the
+mouse elsewhere and press the key: it opens at the same spot. Drag it to a new spot, close
+and reopen: the new spot. Close and restart the game: the box is still ticked and the spot
+kept. Change the game's window size or resolution (windowed, then a smaller size): it opens in
+the same relative place and fully on the screen. Untick **Keep it here**: the next opening is at
+the pointer again.
+
+**AM8. Map change and another program.** Open the window and take a waypoint to another map:
+it's closed after the loading screen. Open it and Alt+Tab to another program: it closes.
+
+**AM9. Your keys and mouse while it's open (most important).** Open the window and don't click
+the search box:
+- walk, use skills, open the inventory and chat with your usual keys: the game gets every key
+  (the window never takes the keyboard);
+- press Ctrl+F1: `Say` is sent by its hotkey (hotkeys still work), and the window stays open;
+- the camera: right-drag and left-drag on the game world beside the window still turn it; a
+  click on the window doesn't reach the game (no target change, no movement);
+- start a left-drag on the game world and let go over a macro row in the window: nothing is
+  sent (SEC-071; only a click that starts on the row sends). Tick **Keep it here**, then press
+  the key while holding the left button over the spot where the window opens, and let go at
+  once: nothing is sent.
+Click the search box and type: the letters go into the box, not the game. Click the game world:
+your keys reach the game again (walk to check). Click the box again, type `say` and click
+`Say` in the results: it's sent, the window closes and your keys reach the game at once.
+**(question)** Did any key or click ever reach the game when it shouldn't, or not reach it when
+it should?
+
+**AM10. A long list.** With many folders open (or the sample library of session X), the window
+grows to about 60% of the screen's height, then the list scrolls inside it (mouse wheel, and the
+scroll bar): the strip, **Keep it here** and the search box stay at the top, and **Open macro
+library** at the bottom. Try the biggest and the smallest text size (session M): nothing
+overlaps or is cut off.
+
+**AM11. The right-click menu is unchanged.** Right-click the chat bubble icon: the menu works as
+before (folders as sub-menus, it closes after a click on a macro or a click outside), with no
+**Keep it here** box, whatever the two new options say.
+
+**AM12. Advanced options on.** Tick **Advanced options**: AM1 to AM4 and AM7 look and work the
+same (the window isn't behind the box). With a macro linked to a text file (session K) and
+Advanced options off again, it's greyed out with "(advanced option)" in the window and clicking
+it sends nothing; the window stays open.
+
+**AM13. Saved settings.** With the game closed, look in `settings.json`: `quick_menu_keep_open`,
+`quick_menu_idle_sec`, `quick_menu_lock` and `quick_menu_pos` (x, y and the screen size) are
+there once you've changed them. Change `quick_menu_idle_sec` to `"abc"` and start the game: the
+setting shows 0 and nothing else is lost.
+
 ### P. Search box
 
-Every P check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
+P7 and P10 are back for a re-test (2026-12-16: the quick menu window). Every other P check passed
+(`2ca43dd`): their text is in [Done](#done-passed-checks).
+
+**P7. Search in the quick menu window.** *(re-test, 2026-12-16: the key's menu is a window now,
+and the cursor isn't put in its box)* Open the quick menu with its key: the search box at the
+top, whose hint says "Search (arrows pick, Enter sends)", is **not** active (walk with your
+movement keys: the character moves). Click the box and type `say`: the list becomes a flat list,
+`Say  (Test)`, coloured by channel, with its hotkey on the right and the line preview on hover;
+it's highlighted (the only result). Press **Enter**: `Say` is sent and the window closes. Open it
+again: the box is empty and the folders are back. Type `zzz`: "No macro active here matches".
+**(question)** While typing in the box, did any letter, or the Enter, also reach the game (chat
+opening, a skill, movement)?
+
+**P10. Arrow keys in the quick menu's search.** *(re-test, 2026-12-16: the key's menu is a
+window now, with its own scrolling list)* Open the quick menu with its key, click the search
+box and type `t` (so `Test`'s macros all match: several results):
+- the first result is highlighted (a filled box behind it, its text still readable); press
+  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
+  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
+  which one arrives in chat) and the window closes;
+- type a different text: the highlight starts on the first result again;
+- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
+  the hovered one; clicking sends the clicked one;
+- with **Advanced options** off and a macro linked to a text file among the results (session K):
+  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
+  is highlighted and Enter does nothing;
+- with a few hundred matches (P9's library), arrow down past the bottom of the list: the list
+  scrolls inside the window to keep the highlight in view (only the first 30 are listed), and
+  the search box stays at the top;
+- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
+  the same, and that menu closes on Enter as before;
+- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
+  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
+  arrow keys for movement.
+
 
 Use the `Test` folder from A3 (with `Say` on Ctrl+F1 from F1, and the `Accents` macro).
 
@@ -836,7 +977,9 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 V10 (any Alt code giving another character?):
-G3 (where did it appear?):  G7 (did the names show in full?):
+G2  G3 (where did it appear?):  G7 (did the names show in full?):
+AM1  AM2  AM3  AM4  AM5  AM6  AM7  AM8  AM9 (any key or click where it shouldn't be?):  AM10  AM11  AM12  AM13
+P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
@@ -988,7 +1131,6 @@ Progress table.
 | V8 | Passed | `2ca43dd` | Dragging lines. |
 | V5 | Passed | `2ca43dd` | Advanced on. |
 | G1 | Passed | `2ca43dd` | Right-click menu. |
-| G2 | Passed | `2ca43dd` | Pop-up key. |
 | G4 | Passed | `2ca43dd` | Favourites. |
 | G6 | Passed | `2ca43dd` | Favourite folders and the limit. |
 | G5 | Passed | `2ca43dd` | Recently sent. |
@@ -998,9 +1140,7 @@ Progress table.
 | P4 | Passed | `2ca43dd` | Clearing and keys. |
 | P5 | Passed | `2ca43dd` | Text size and narrow windows. |
 | P6 | Passed | `2ca43dd` | Only active here. |
-| P7 | Passed | `2ca43dd` | Search in the quick menu (pop-up). |
 | P8 | Passed | `2ca43dd` | Search in the Quick Access menu. |
-| P10 | Passed | `2ca43dd` | Arrow keys in the quick menu's search. |
 | P9 | Passed | `2ca43dd` | Searching a big library. |
 | T1 | Passed | `2ca43dd` | A newer library opens read-only. |
 | T2 | Passed | `2ca43dd` | Fields from a newer version are kept. |
@@ -1784,9 +1924,6 @@ options** off:
 folders hidden). Hovering a macro shows its lines; clicking it sends it and closes the menu.
 Put a folder and a macro with the same name in one folder: both work.
 
-**G2. Pop-up key.** Press your quick menu key: the menu opens at the mouse pointer. Press it again,
-or click outside: it closes. Send something from it.
-
 **G4. Favourites.** In the library, tick **Favourite** in one macro's editor (under **Hotkey and
 favourite**), and right-click
 another > **Favourite**: both show `*` after their name. Open the quick menu: **Favourites** at
@@ -1845,38 +1982,10 @@ here. Go into WvW (or the Edge of the Mists): the label changes to **Only active
 `Emote`'s filter afterwards. On the character select screen (or while loading), note what the
 label says.
 
-**P7. Search in the quick menu (pop-up).** Open the quick menu with its key: the cursor is
-already in the search box at the top, whose hint says "Search (arrows pick, Enter sends)". Type
-`say`: the menu becomes a flat list, `Say  (Test)`, coloured by channel, with its hotkey on the
-right and the line preview on hover; it's highlighted (the only result). Press **Enter**:
-`Say` is sent and the menu closes. Open it again: the box is empty and the folders are back. Type
-`zzz`: "No macro active here matches". **(question)** While typing in the box, did any letter, or
-the Enter, also reach the game (chat opening, a skill, movement)?
-
 **P8. Search in the Quick Access menu.** Right-click the chat bubble icon: the search box is there but
 not focused. Click it and type `say`: the same flat list. Click `Say` to send it. Close and reopen
 the menu: the box is empty. A macro that isn't active here (P6's `Emote` in WvW) never shows in the
 results.
-
-**P10. Arrow keys in the quick menu's search.** *(new, 2026-12-02)* Open the quick menu with
-its key and type `t` (so `Test`'s macros all match: several results):
-- the first result is highlighted (a filled box behind it, its text still readable); press
-  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
-  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
-  which one arrives in chat) and the menu closes;
-- type a different text: the highlight starts on the first result again;
-- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
-  the hovered one; clicking sends the clicked one;
-- with **Advanced options** off and a macro linked to a text file among the results (session K):
-  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
-  is highlighted and Enter does nothing;
-- with a few hundred matches (P9's library), arrow down past the bottom of the menu: the menu
-  scrolls to keep the highlight in view (only the first 30 are listed);
-- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
-  the same;
-- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
-  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
-  arrow keys for movement.
 
 **P9. Searching a big library.** Import or make a library with a few hundred macros (copy a
 folder several times with Duplicate). Type in the library's search box: the tree follows each
