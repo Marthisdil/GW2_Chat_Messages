@@ -75,7 +75,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Fixing | - |
 | [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Fixing | - |
 | [SEC-058](#sec-058) | 2026-12-15 23:08 | - | `tools/localization.ps1`, `virustotal_scan.ps1`, `perf_report.ps1`, `update_screenshots.ps1`, `set_version.ps1` | Parser and error-handling edge cases in the automation scripts | Not a bug | - |
-| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Open | - |
+| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Fixing | - |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
 | [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Open | - |
@@ -1191,7 +1191,8 @@ triage stands as first written.
   committed), so no `git add` short of `-f` stages it, whatever the spelling. In the hook: match
   `git` case-insensitively with an optional `.exe` (and a path in front), strip quotes before
   `BROAD`, and block an add and a commit chained in one command.
-- **Status:** Open (the owner decides).
+- **Decision (2026-12-15, owner):** fix the hook as proposed (case, `.exe`, path, quotes, add plus commit in one command). The `.git/info/exclude` line is local and waits for the owner.
+- **Status:** Fixing.
 
 ### SEC-060
 
