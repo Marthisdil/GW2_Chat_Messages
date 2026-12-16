@@ -8654,7 +8654,7 @@ namespace
             if (ImGui::ArrowButton("##up", ImGuiDir_Up) && i > 0) { moveId = row.Id; moveTo = s_PinnedRows[static_cast<size_t>(i - 1)].Id; }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Move up"));
             line.Next(frame);
-            if (ImGui::ArrowButton("##down", ImGuiDir_Down) && i + 1 < count) { moveId = row.Id; moveTo = s_PinnedRows[static_cast<size_t>(i + 1)].Id; }
+            if (ImGui::ArrowButton("##down", ImGuiDir_Down) && i + 1 < count) { moveId = row.Id; moveTo = s_PinnedRows[static_cast<size_t>(i) + 1].Id; }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Move down"));
             line.Next(frame);
             if (ImGui::Button("X##unpin", ImVec2(frame, frame))) unpin = row.Id;

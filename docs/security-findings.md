@@ -86,6 +86,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
 | [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL) |
+| [SEC-070](#sec-070) | 2026-12-16 02:41 | Info | `src/Ui.cpp` (`DrawPinnedSettings`) | `i + 1` added in `int` before the cast to `size_t` (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #243 (`feature/pin-favourites`), before merging |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1330,6 +1331,18 @@ triage stands as first written.
   reports them (the local one doesn't); the numbers come from the checklist docs (digits only).
   Now `std::strtol`, same result.
 - **Status:** the four fixes are in PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL); the four false positives are Accepted with a `NOLINT` and its reason. Not released yet.
+
+### SEC-070
+
+- **Found:** 2026-12-16 02:41 UTC, by the quick audit of `feature/pin-favourites` (PR #243): `run_audit.ps1
+  -Changed -Tests` (clang-tidy). The audit's `/security-review` part (the new `"pinned"` list read
+  from `macros.json`, backups and import files; the quick menu's right-click menu; the settings
+  list) found nothing.
+- **Severity:** Info (never reached `main`; `i < count <= 10`, so nothing could overflow).
+  **Where:** `src/Ui.cpp`, `DrawPinnedSettings`, the down arrow's `s_PinnedRows[static_cast<size_t>(i + 1)]`.
+- **Finding:** `bugprone-misplaced-widening-cast`: the `+ 1` is done in `int` before the cast.
+- **Decision:** fix it on the same branch.
+- **Status:** Fixed in PR #243 before merging: `static_cast<size_t>(i) + 1`, same result.
 
 ## Scan log
 
