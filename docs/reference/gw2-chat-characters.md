@@ -259,7 +259,7 @@ smallest size) aren't wrong, only made at the other size.
   Alt input (Alt + `+` + hex, with the `EnableHexNumpad` registry setting) only reaches Unicode
   windows, and `KEYEVENTF_UNICODE` typing ends as a `?` (session AF). A player can only copy
   such a character and paste it with Ctrl+V; the addon could do the same only with a paste path
-  (`docs/todo.md`, "Special characters the code page lacks", step 4).
+  (`docs/todo.md`, section 7, "Special characters the code page lacks", step 4).
 - **Every code page is different:** Alt+0163 is `£` on a Western PC but `Ł` on a Central European
   one, and a Chinese or Japanese PC's code page uses two bytes for most characters above 127
   (no Alt+0 code for them). So the picker works out each character's Alt code on the player's own PC

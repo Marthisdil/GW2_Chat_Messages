@@ -327,7 +327,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
       options page and the two Quick Access menu items are hidden, and the windows close. A tool
       for testing, not a feature (see "Test checklists").
     - the **character lab** (2026-12-10), in the same local builds only (`CHATMSG_CHAR_LAB`):
-      its button is hidden and its window closes. Experiments for `docs/todo.md`, "Special
+      its button is hidden and its window closes. Experiments for `docs/todo.md`, section 7, "Special
       characters the code page lacks" (in-game sessions AF and AH; E6 presses Ctrl+V with
       `SendInput`, the owner's exception for the lab, 2026-12-12), not a feature.
     The options page counts the macros that use one (linked, with a cooldown) while it's off.
@@ -2036,7 +2036,7 @@ Rules this addon follows:
     sent as its own `WM_CHAR`; the game must pair the bytes, as it does for a keyboard.
   If a player reports wrong letters, these are the places to look (and the keyboard layout's
   code page the likely fix).
-- **Pasting characters the code page lacks (owner, 2026-12-12; `docs/todo.md`, "Special
+- **Pasting characters the code page lacks (owner, 2026-12-12; `docs/todo.md`, section 7, "Special
   characters the code page lacks", step 4's B and step 5).** No setting, and not behind Advanced
   options: it only acts on lines that can't be sent otherwise.
   - **Which lines:** a message with characters `CodePage::Missing` flags, every one of them on

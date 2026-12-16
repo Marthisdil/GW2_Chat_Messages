@@ -1,7 +1,7 @@
 Paste test: which characters GW2's chat shows when pasted
 ============================================================
 
-For docs/todo.md, "Special characters the code page lacks" (in-game session AG).
+For docs/todo.md, section 7, "Special characters the code page lacks" (in-game session AG).
 Every line below is sent in Say: it starts with /s. Go to your home instance first.
 
 How to paste a line:

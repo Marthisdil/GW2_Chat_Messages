@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
-// The character lab's rules (docs/todo.md, "Special characters the code page lacks", step 2;
+// The character lab's rules (docs/todo.md, section 7, "Special characters the code page lacks", step 2;
 // docs/in-game-tests.md, sessions AF and AH): experiments E1 to E5 that find whether the game
 // takes a character its code page lacks by some message, or by a paste that needs no SendInput,
 // and E6 (step 4's B): a real Ctrl+V through SendInput, guarded (owner's exception, 2026-12-12,
