@@ -40,9 +40,15 @@ namespace LinkSync
         const auto slash = [](char c) { return c == '\\' || c == '/'; };
         if (p.size() >= 2 && slash(p[0]) && slash(p[1]))
             return TR("Network and device paths (starting with \\\\) can't be linked. Use a file on this PC.");
-        for (char c : p)
-            if (static_cast<unsigned char>(c) < 0x20 || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|')
+        for (size_t i = 0; i < p.size(); ++i)
+        {
+            const char c = p[i];
+            // A ':' only after a drive letter (C:\...): anywhere else it names a stream
+            // (calls.exe:x.txt) or hides a device's name from the check below (con:.txt).
+            const bool badColon = c == ':' && !(i == 1 && std::isalpha(static_cast<unsigned char>(p[0])));
+            if (static_cast<unsigned char>(c) < 0x20 || c == '*' || c == '?' || c == '"' || c == '<' || c == '>' || c == '|' || badColon)
                 return TR("The file name has a character Windows doesn't allow.");
+        }
         if (p.size() < 5 || Lower(p.substr(p.size() - 4)) != ".txt") return TR("The file name must end in \".txt\".");
         const char last = p[p.size() - 5];
         if (last == '\\' || last == '/') return TR("Type a file name, like \"callouts.txt\".");

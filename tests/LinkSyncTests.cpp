@@ -82,6 +82,12 @@ namespace
         CHECK(CheckPath("console.txt").empty());
         CHECK(CheckPath("nul\\calls.txt").empty()); // only the file name counts
         CHECK(CheckPath("C:\\aux_notes\\lpt.txt").empty());
+        // A ':' only after a drive letter: not a stream, and no device name hidden before it.
+        CHECK(!CheckPath("con:.txt").empty());
+        CHECK(!CheckPath("com1:x.txt").empty());
+        CHECK(!CheckPath("C:\\notes\\calls.exe:x.txt").empty());
+        CHECK(!CheckPath("1:\\calls.txt").empty());
+        CHECK(CheckPath("C:calls.txt").empty()); // drive-relative: local
         // What a hand-edited macros.json might hold: not a .txt, or a program.
         CHECK(!CheckPath("C:\\Windows\\System32\\calc.exe").empty());
         CHECK(!CheckPath("C:\\notes\\calls.txt.lnk").empty());

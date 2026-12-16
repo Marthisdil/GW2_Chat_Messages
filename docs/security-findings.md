@@ -1045,7 +1045,9 @@ triage stands as first written.
   starts with any two of `\` and `/` after trimming (`\\host\...`, `//host/...`, `\\?\...`,
   `\\.\...`), with its own message, and a file name that is a Windows device's (CON, PRN, AUX,
   NUL, CONIN$, CONOUT$, COM0-9, LPT0-9, also with ¹ ² ³), whatever its extension: Windows 10
-  opens the device for `COM1.txt` (found by the PR's code review). `Ui.cpp`'s `SyncOne` checks every link first: a refused one
+  opens the device for `COM1.txt` (found by the PR's code review), and a `:` anywhere but after
+  a drive letter (a stream such as `calls.exe:x.txt`, or `con:.txt` hiding a device's name; a
+  low-confidence note from the PR's quick audit, closed anyway). `Ui.cpp`'s `SyncOne` checks every link first: a refused one
   is never stat'ed, read or written, its agreed state is dropped, and it shows as "needs
   attention" with the reason (`s_LinkProblems`). The editor checks it too, so it hides **Open
   file**, **Open folder** and **Recreate the file** at once and leaves only **Unlink**. **Open
