@@ -1190,7 +1190,8 @@ namespace
         PollSender();
         const bool alert = aFrom != ESendFrom::Window || held; // a held macro: the library may be closed by now
         // One macro at a time; extra presses (and clicks on an on-screen button) are ignored.
-        const bool ignoreWhenBusy = aFrom == ESendFrom::Hotkey || aFrom == ESendFrom::Button;
+        // A held macro (from a button) was checked when it was clicked: it isn't ignored now.
+        const bool ignoreWhenBusy = !held && (aFrom == ESendFrom::Hotkey || aFrom == ESendFrom::Button);
         if (ignoreWhenBusy && Sender::IsBusy())
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
@@ -1201,7 +1202,7 @@ namespace
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("A macro was waiting for chat."));
             return false;
         }
-        if (aFrom == ESendFrom::Button && s_Cooldowns.ForHotkey(aMacro.Id, 0, ImGui::GetTime()).Seconds > 0.0)
+        if (!held && aFrom == ESendFrom::Button && s_Cooldowns.ForHotkey(aMacro.Id, 0, ImGui::GetTime()).Seconds > 0.0)
         {
             // The 1 s guard only (a macro's own cooldown is for its hotkey): a double click sends once.
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Clicked again within a second of its last send."));
@@ -4811,7 +4812,12 @@ namespace
         ImGuiWindow* window = ImGui::GetCurrentWindow();
         if (window->SkipItems) return;
         const ImGuiID id = window->GetID("##pinctx");
-        if (ImGui::IsMouseReleased(ImGuiMouseButton_Right) &&
+        // In our windows over the game (the quick menu window, a folder button's window), a right-drag
+        // on the game (turning the camera) that ends over a row doesn't open it: the press must begin
+        // on the row too (SEC-071's rule, for the right button).
+        const bool pressedHere = !s_MenuInWindow ||
+                                 ImRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax()).Contains(ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Right]);
+        if (ImGui::IsMouseReleased(ImGuiMouseButton_Right) && pressedHere &&
             ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenDisabled))
             ImGui::OpenPopupEx(id, ImGuiPopupFlags_MouseButtonRight);
         if (!ImGui::BeginPopupEx(id, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoSavedSettings))
@@ -5777,7 +5783,8 @@ namespace
         const ImGuiStyle& style = ImGui::GetStyle();
         const Node* n = aRef.Item;
         const bool folder = n && n->IsFolder();
-        const std::string& name = n ? n->Name : aRef.InTrash ? aRef.TrashName : std::string();
+        static const std::string kNoName;
+        const std::string& name = n ? n->Name : aRef.InTrash ? aRef.TrashName : kNoName; // no copy per frame
         const float font = ImGui::GetFontSize();
         if (aWin.LabelFor != name || aWin.LabelFont != font || aWin.Label.empty())
         {
@@ -5824,9 +5831,10 @@ namespace
             col.w *= alpha;
             const ImU32 c = ImGui::GetColorU32(col);
             const float h = std::floor(font * 0.7f), top = pos.y + std::floor((size.y - h) * 0.5f);
-            const float tabW = std::floor(iconW * 0.45f), tabH = std::max(1.0f, std::floor(h * 0.2f));
-            dl->AddRectFilled(ImVec2(x, top), ImVec2(x + tabW, top + tabH + 1.0f), c, 1.0f);
-            dl->AddRectFilled(ImVec2(x, top + tabH), ImVec2(x + iconW, top + h), c, 1.0f);
+            const float tabW = std::floor(iconW * 0.45f), tabH = std::max(Px(1.0f), std::floor(h * 0.2f));
+            const float round = Px(1.0f);
+            dl->AddRectFilled(ImVec2(x, top), ImVec2(x + tabW, top + tabH + round), c, round);
+            dl->AddRectFilled(ImVec2(x, top + tabH), ImVec2(x + iconW, top + h), c, round);
             x += iconW + gap;
         }
         ImVec4 tc = style.Colors[greyed ? ImGuiCol_TextDisabled : ImGuiCol_Text];
@@ -5889,7 +5897,7 @@ namespace
         ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(Px(3.0f), Px(3.0f)));
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(Px(3.0f), Px(3.0f)));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.0f, 1.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(Px(1.0f), Px(1.0f)));
         if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
         // While unseen it takes no clicks: nothing can be clicked that the player can't see. It never
         // comes in front of our other windows, and it never takes the keyboard.
@@ -5960,7 +5968,15 @@ namespace
         if (!s_ButtonsAllShown || !gameplay || s_Buttons.CountShown() == 0)
         {
             if (s_FolderWin.Open) CloseFolderWindow();
-            for (auto& kv : s_ButtonWins) kv.second.Dragging = false;
+            const QuickWindow::Vec screen = ScreenSize();
+            bool moved = false;
+            for (auto& kv : s_ButtonWins)
+            {
+                if (!kv.second.Dragging) continue;
+                kv.second.Dragging = false; // hidden mid-drag: it stays where it was let go of
+                moved = s_Buttons.SetPlace(kv.first, QuickWindow::SpotFor(kv.second.Pos, screen)) || moved;
+            }
+            if (moved) SaveScreenButtons();
             return;
         }
         const Here here = WhereAmI();
@@ -6108,6 +6124,7 @@ namespace
         s_SelectedId     = id;
         s_TrashSelId     = 0;
         s_ShowMainWindow = true;
+        s_SearchBuf[0]   = '\0'; // a search that doesn't match it would drop the selection
         bool expanded = false;
         for (Node* p = n->Parent; p && p->Parent; p = p->Parent)
             if (!p->Expanded) { p->Expanded = true; expanded = true; }
