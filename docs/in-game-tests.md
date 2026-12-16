@@ -625,7 +625,7 @@ one and delete another macro: no error, and the other three still follow their f
 
 **K8. Network and refused paths.** On a macro with no link, type `\\server\share\k8.txt` and
 click **Link**: refused, the error window says network and device paths can't be linked. Same
-for `//server/share/k8.txt`. Close the game, copy `macros.json` aside, and in `macros.json` set
+for `//server/share/k8.txt`, and `COM1.txt` is refused as a device's name. Close the game, copy `macros.json` aside, and in `macros.json` set
 one macro's `"link_file"` to `"\\\\server\\share\\k8.txt"` and another's to
 `"C:\\Windows\\notepad.exe"`. Start the game with **Advanced options** on: both macros show
 **Text file link: ... (needs attention)** in yellow with the reason, and only **Unlink** (no

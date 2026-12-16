@@ -1075,6 +1075,7 @@
     "Type a file name, like \"callouts.txt\".": "Type a file name, like \"callouts.txt\".",
     "Network and device paths (starting with \\\\) can't be linked. Use a file on this PC.": "Network and device paths (starting with \\\\) can't be linked. Use a file on this PC.",
     "The file name has a character Windows doesn't allow.": "The file name has a character Windows doesn't allow.",
+    "That name belongs to a Windows device, not a file. Pick another name.": "That name belongs to a Windows device, not a file. Pick another name.",
     "it isn't saved as UTF-8, and with its characters replaced it's over 256 KB.": "it isn't saved as UTF-8, and with its characters replaced it's over 256 KB.",
     "The file isn't saved as UTF-8, so some of its characters couldn't be read and were replaced. Save it as UTF-8 to keep them.": "The file isn't saved as UTF-8, so some of its characters couldn't be read and were replaced. Save it as UTF-8 to keep them.",
     "The file has more than %zu lines. Only the first %zu are used.": "The file has more than %zu lines. Only the first %zu are used.",

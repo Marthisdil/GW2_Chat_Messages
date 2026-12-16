@@ -46,6 +46,22 @@ namespace LinkSync
         if (p.size() < 5 || Lower(p.substr(p.size() - 4)) != ".txt") return TR("The file name must end in \".txt\".");
         const char last = p[p.size() - 5];
         if (last == '\\' || last == '/') return TR("Type a file name, like \"callouts.txt\".");
+        // A device's name, whatever its extension (COM1.txt, nul.txt): Windows 10 and older open
+        // the device instead of a file (SEC-048). Only the file name counts, not its folders.
+        const size_t slashAt = p.find_last_of("\\/:");
+        std::string base = Lower(p.substr(slashAt == std::string::npos ? 0 : slashAt + 1));
+        base = base.substr(0, base.find('.'));
+        while (!base.empty() && base.back() == ' ') base.pop_back(); // "nul .txt" is NUL too
+        static const char* const kDevices[] = {"con", "prn", "aux", "nul", "conin$", "conout$"};
+        bool device = false;
+        for (const char* d : kDevices) device = device || base == d;
+        // COM0-9 and LPT0-9, also with ¹ ² ³ (UTF-8 C2 B9, C2 B2, C2 B3), which Windows takes as digits there.
+        if (base.size() >= 4 && (base.compare(0, 3, "com") == 0 || base.compare(0, 3, "lpt") == 0))
+        {
+            const std::string n = base.substr(3);
+            device = device || (n.size() == 1 && n[0] >= '0' && n[0] <= '9') || n == "\xC2\xB9" || n == "\xC2\xB2" || n == "\xC2\xB3";
+        }
+        if (device) return TR("That name belongs to a Windows device, not a file. Pick another name.");
         return {};
     }
 

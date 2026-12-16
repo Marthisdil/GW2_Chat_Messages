@@ -70,7 +70,8 @@ Tick **Advanced options** first. Then open **Advanced** at the bottom of the mac
   like `C:\Users\Me\Documents\raid.txt`, works too. The name must end in `.txt`.
 - The file must be on your PC: a network path (one that starts with `\\`, like
   `\\server\share\raid.txt`) can't be linked. Checking it every second would make Windows
-  contact that computer each time, and could send it your Windows sign-in.
+  contact that computer each time, and could send it your Windows sign-in. Names Windows keeps
+  for devices, like `con.txt`, `nul.txt` or `COM1.txt`, can't be used either.
 - If the file already has lines, they **replace** the macro's lines. If it doesn't exist (or is
   empty), it's created from the macro's lines.
 

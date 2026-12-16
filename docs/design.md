@@ -283,7 +283,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
   - Set in the macro editor ("Text file link"). A path without a drive is relative to
     `<addon>\links\`; it must end in `.txt`. Two macros can't link the same file. Never a
     network or device path: anything starting with two of `\` and `/` (`\\host\...`,
-    `\\?\...`, `\\.\...`) is refused, typed or loaded (SEC-048, owner 2026-12-15).
+    `\\?\...`, `\\.\...`) is refused, typed or loaded (SEC-048, owner 2026-12-15), and so is a
+    file named like a Windows device (`COM1.txt`, `nul.txt`: Windows 10 opens the device).
   - A `link_file` loaded from `macros.json` or a backup is checked with the same rule
     (`LinkSync::CheckPath`) before every use. One that fails is kept in the macro and the file
     (no data lost) but never stat'ed, read, written or opened; the editor shows the reason as

@@ -1073,6 +1073,7 @@
     "Type a file name, like \"callouts.txt\".": "Gib einen Dateinamen ein, z. B. \"callouts.txt\".",
     "Network and device paths (starting with \\\\) can't be linked. Use a file on this PC.": "Netzwerk- und Gerätepfade (beginnend mit \\\\) können nicht verknüpft werden. Verwende eine Datei auf diesem PC.",
     "The file name has a character Windows doesn't allow.": "Der Dateiname hat ein Zeichen, das Windows nicht erlaubt.",
+    "That name belongs to a Windows device, not a file. Pick another name.": "Dieser Name gehört zu einem Windows-Gerät, nicht zu einer Datei. Wähle einen anderen Namen.",
     "it isn't saved as UTF-8, and with its characters replaced it's over 256 KB.": "sie ist nicht als UTF-8 gespeichert, und mit ersetzten Zeichen ist sie über 256 KB groß.",
     "The file isn't saved as UTF-8, so some of its characters couldn't be read and were replaced. Save it as UTF-8 to keep them.": "Die Datei ist nicht als UTF-8 gespeichert, daher konnten einige Zeichen nicht gelesen werden und wurden ersetzt. Speichere sie als UTF-8, um sie zu behalten.",
     "The file has more than %zu lines. Only the first %zu are used.": "Die Datei hat mehr als %zu Zeilen. Nur die ersten %zu werden verwendet.",

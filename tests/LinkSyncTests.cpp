@@ -69,6 +69,19 @@ namespace
         CHECK(CheckPath("\\notes\\calls.txt").empty());
         CHECK(CheckPath("/notes/calls.txt").empty());
         CHECK(CheckPath("raids\\\\wing 3.txt").empty()); // a doubled slash inside isn't a share
+        // Device names, whatever the extension or folder (Windows 10 opens the device).
+        CHECK(!CheckPath("COM1.txt").empty());
+        CHECK(!CheckPath("nul.txt").empty());
+        CHECK(!CheckPath("C:\\notes\\LPT9.txt").empty());
+        CHECK(!CheckPath("raids/con.backup.txt").empty());
+        CHECK(!CheckPath("aux .txt").empty());
+        CHECK(!CheckPath("com\xC2\xB9.txt").empty());
+        CHECK(!CheckPath("CONIN$.txt").empty());
+        CHECK(CheckPath("com10.txt").empty());
+        CHECK(!CheckPath("lpt0.txt").empty());
+        CHECK(CheckPath("console.txt").empty());
+        CHECK(CheckPath("nul\\calls.txt").empty()); // only the file name counts
+        CHECK(CheckPath("C:\\aux_notes\\lpt.txt").empty());
         // What a hand-edited macros.json might hold: not a .txt, or a program.
         CHECK(!CheckPath("C:\\Windows\\System32\\calc.exe").empty());
         CHECK(!CheckPath("C:\\notes\\calls.txt.lnk").empty());

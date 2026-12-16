@@ -1043,7 +1043,9 @@ triage stands as first written.
 - **Decision (2026-12-15, owner):** fix as proposed, and UNC paths are refused everywhere, typed
   paths too. Done on `feature/security-link-files`: `LinkSync::CheckPath` refuses a path that
   starts with any two of `\` and `/` after trimming (`\\host\...`, `//host/...`, `\\?\...`,
-  `\\.\...`), with its own message. `Ui.cpp`'s `SyncOne` checks every link first: a refused one
+  `\\.\...`), with its own message, and a file name that is a Windows device's (CON, PRN, AUX,
+  NUL, CONIN$, CONOUT$, COM0-9, LPT0-9, also with ¹ ² ³), whatever its extension: Windows 10
+  opens the device for `COM1.txt` (found by the PR's code review). `Ui.cpp`'s `SyncOne` checks every link first: a refused one
   is never stat'ed, read or written, its agreed state is dropped, and it shows as "needs
   attention" with the reason (`s_LinkProblems`). The editor checks it too, so it hides **Open
   file**, **Open folder** and **Recreate the file** at once and leaves only **Unlink**. **Open
@@ -1076,8 +1078,8 @@ triage stands as first written.
 - **Proposed fix:** with `aNow`, `SyncLinks` skips the clock (it only sets the next round's
   time). This goes in SEC-048's PR, which changes `SyncLinks`' callers anyway.
 - **Decision (2026-12-15, owner):** fix part (2) as proposed; part (1) is not a bug. Done on
-  `feature/security-link-files`: `SyncLinks(true)` no longer reads the clock (only a regular
-  round does, to schedule the next one), and `MarkDirty`, which a linked file loaded during that
+  `feature/security-link-files`: `SyncLinks(true)` no longer reads the clock while
+  `Ui::Shutdown` runs it (elsewhere it still schedules the next round a second later), and `MarkDirty`, which a linked file loaded during that
   last sync calls, skips the clock while `Ui::Shutdown` runs it (`s_Unloading`; the save follows
   at once in `Shutdown` anyway).
 - **Status:** Fixing.
