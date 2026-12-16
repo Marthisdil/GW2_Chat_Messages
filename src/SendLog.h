@@ -21,7 +21,7 @@ namespace SendLog
 {
     constexpr size_t kMaxEntries = 50; // older entries are dropped beyond this
 
-    enum class EFrom { Library, Hotkey, QuickMenu };
+    enum class EFrom { Library, Hotkey, QuickMenu, Button }; // Button: an on-screen button or its folder window
 
     enum class EResult
     {

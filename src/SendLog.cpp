@@ -83,6 +83,7 @@ namespace SendLog
         case EFrom::Library:   return TR("Send now");
         case EFrom::Hotkey:    return TR("Hotkey");
         case EFrom::QuickMenu: return TR("Quick menu");
+        case EFrom::Button:    return TR("On-screen button");
         }
         return "";
     }

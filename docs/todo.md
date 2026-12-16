@@ -461,115 +461,23 @@ session AM, the re-tests G2, P7 and P10, and screenshots #73 and #74 are open.
 strip drags it; **Keep it here** opens it at the remembered spot (saved relative to the screen
 size). The key is still the Nexus InputBind. See `docs/design.md`, "Quick menu window".
 
-### c) A button on the screen for a macro or a folder (added 2026-12-13, owner; reworked 2026-12-15, owner; planned together with chained macros)
+### c) ~~A button on the screen for a macro or a folder~~ (added 2026-12-13, owner; reworked 2026-12-15, owner; built 2026-12-16, moved to `docs/design.md`)
 
-**The owner's request (2026-12-13, verbatim):**
-
-```text
-feature - create an on-screen button associated to a macro (put in section 2 - and let's be sure to code it where it's code can be re-used for the chained macro feature we have in section 3 - if you think doing both of these together would be beneficial, let's plan that and move the chained macro feature to section 2 and link to this one)
-```
-
-**The owner's rework (2026-12-15, verbatim):**
-
-```text
-Allow the user to create a button on the screen that is associated to a macro or folder.  If it's for a macro, when clicked, send the macro.  If it's for a folder, open a screen showing the folder contents that allows the user to click on the items in it same as if on the quick menu or library screen (i.e. clicking the button that opens the folder, if they click a macro, it sends, if they click a sub-folder, it expands that sub-folder, etc).
-```
-
-**Answers (owner, 2026-12-15):**
-- **Creating:** a **Show a button on the screen** box in the macro's or folder's editor (the
-  box also goes with a folder's settings).
-- **After a send:** the folder window **always closes after a macro in it is sent** (no
-  setting; a folder or sub-folder click never closes it).
-- **Where it appears:** **always right next to its button**, not draggable (no lock box, no
-  remembered spot); the button itself is moved and locked as before.
-- **What it shows:** **the same as the quick menu**: only macros active on this map, folders
-  without any hidden, blocked ones shown with the reason.
-
-A small window on the screen with one button for a **macro or a folder**; the player turns it on
-in the editor, moves it where they want, and can have several.
-- **A macro's button:** a click sends the macro, like **Send now**.
-- **A folder's button:** a click opens a window right beside the button showing the folder's
-  contents as in the quick menu and the library: a sub-folder opens in place when clicked (and
-  stays open, the same way as the quick menu's folders: see "Keep the quick menu open until a
-  macro is sent"), a macro sends when clicked, and the window then closes. A second click on the
-  button, a map change or the game losing focus also closes it.
-
-It is the few-buttons version of "On-screen icon bar for macros" (section 4, which stays as the
-many-buttons idea) and the base for chained macros (below). The folder window is the quick menu's
-window kind (the quick menu's list of folders and macros, without its search box and Recently
-sent lists), so the two share one list drawing and the same folder-in-place behaviour.
-
-**Doing both together: yes, recommended (2026-12-13).** The two are the same thing at different
-sizes, and building the chain's window on a one-off would mean writing the window twice. What
-they share:
-- **One window kind** (`OnScreenButton`: a small ImGui window with a title or none, a button, its
-  position saved, **Lock** and **Hide while not in gameplay** (loading screens, cutscenes,
-  `IsGameplay`), and a click that never reaches the game). The chain adds two small buttons and a
-  position counter to it; nothing else.
-- **A macro or folder reference by id** (the 16-digit hex id, so a rename, a move or a reorder
-  keeps it), resolved each frame through a cached lookup keyed on `s_TreeGen`, never a walk of
-  the library. A reference to a macro or folder that is gone or in the trash bin shows the button
-  greyed with the reason on hover; a macro that is **blocked** (linked macros while Advanced
-  options is off) shows the same, as the quick menu does; a macro that isn't **active here**
-  (filters) shows dimmed and doesn't send; a folder with nothing active here shows dimmed and
-  opens nothing (its window would be empty).
-- **One send path:** a click calls `SendMacro`, like **Send now** and the quick menu, so
-  `Sender`/`SendPlan` don't change, and the send log, "Wait until I've finished typing in chat"
-  and the refusal rules (every line checked first, a line the code page can't type, the
-  blocked-macro rule) apply with no new code.
-- **One saved list of windows** in `settings.json` (`"screen_buttons"`: id of the macro or
-  chain, position, locked, shown), additive: an older build ignores it and shows nothing. The
-  macro's own entry in `macros.json` doesn't change. Exports leave it out (a position is the
-  player's).
-- **The tooltip on hover** (the exact lines with their channels, as **Preview** shows them) is the
-  chain's "review against going off script" too: one function.
-- **Cooldown and the guard:** the hotkey cooldown doesn't apply to a click (as with Send now); the
-  1-second guard after a send does, and a click while the sender is busy is ignored with the
-  usual note. Nothing sends on its own.
-
-Where they differ, so it isn't forced into one: a chain keeps a **position** (`settings.json`,
-`"chain_positions"`), has Prev/Next/Start over, and lives under a **Chains** node in the library;
-the single button has none of that. Hotkeys: a macro with a button keeps its hotkey (it's an
-ordinary macro); a macro inside a chain has none, as decided for chains.
-
-**Order of building:** the single button first (the window, the saved list, the tooltip, the
-on/off box, the in-game checks), then chains as buttons plus a position on the same window. The
-single button ships alone if the chain plan needs more settling (its "Still to settle" list is
-still open). Chained macros, with everything decided about them, are the next item, moved here
-from section 4.
-
-**Input safety and ArenaNet's macro policy:** a click sends one macro once, started by the
-player, the same as the quick menu or Send now: nothing sends by itself, on a timer or on a
-condition, and there is no hotkey for a chain. One macro at a time on the sender thread (a click
-while busy is ignored), never while the game's text box is focused (`IsTextboxFocused`), the game
-isn't in front or `!IsGameplay` (the send's own checks, unchanged), and the button never takes
-keyboard input (our window uses no text field; a click must not move the camera or steal a game
-click: the same window rules as the chains item, tested in game). A button that sits near the
-game's own buttons must not hide a game control the player needs: the position is the player's
-and the window can be hidden by a Nexus-style toggle. Mention both with the multi-line sending
-when registering with Raidcore.
-
-**Frame rate:** per button one lookup and one `Button` per frame; the tooltip lines are built only
-while hovered; the macro lookup is cached on `s_TreeGen`. No walk of the library.
-
-**Advanced option?** **No** (consistent with the chains and icon bar decisions, 2026-11-26 and
-2026-12-04): it's a way to send, like the quick menu; it's off until the player turns a button on;
-it isn't rare or surprising, and each click is one macro the player started, so it's no closer to
-ArenaNet's policy than the quick menu. It works with Advanced options off and on; a macro using an
-Advanced feature (linked macros) shows blocked while the box is off, as in the quick menu.
-
-**Points to settle when it's built (folder buttons, 2026-12-15):** the folder window's height
-(scroll inside it) and width, what the window does when the button sits at a screen edge (it
-opens on the side with room, always fully visible), whether a click outside it closes it (suggest
-yes, unless the click is on its own button), whether the quick menu's idle timer applies to it
-(suggest no), and what a button's label is for a folder (its name, with a folder symbol).
-**Points to settle when it's built:** the button's look (macro name, channel colour, optional
-icon from the icon bar's set, size from the text size setting), whether a button can send a
-**random line** macro and how its tooltip shows that (the lines it *could* send), the window's
-name for Nexus' window list, and where the **Show a button** box goes in the editor's folding
-sections. In-game checks and screenshots: a new session for on-screen buttons (move, lock,
-hide while loading, click-through, blocked and dimmed states).
-
+**Built** (`feature/screen-buttons`): see `docs/design.md`, "On-screen buttons". Owner's answers
+of 2026-12-16 to its open points: while unlocked, a grip at the button's left drags it and a
+click on the button always sends (locked: no grip); right-click: Lock/Unlock, Hide this button,
+Open in the library; show/hide all with a new Nexus InputBind ("Show/hide on-screen buttons",
+no default key) and a Quick Access right-click entry; the look: the name cut to fit with a thin
+bar in the first line's channel colour, a folder symbol and its name for a folder, the size from
+the text size setting, no icons; a macro not active here is dimmed and doesn't send (no option to
+hide it); random-line macros allowed, their tooltip listing every possible line ("one of these,
+at random"); the folder window closes on a click outside it (not on its own button), has no
+idle timer, is at most 60% of the screen's height (then scrolls) and opens on whichever side has
+room, always fully on screen; the box sits next to **Favourite** and **Pin to Favourites** for
+macros and folders; the folder window reuses the quick menu window's folder-in-place list
+(`DrawFolderList`) without search or Recently sent. The window (`DrawScreenButtonWindow`) is
+written so a chain adds Prev/Next and a step counter without rewriting it (design.md says how).
+Advanced options: no. In-game session AN and screenshots #75 and #76 are open (#71 changed).
 
 ## 3. Quick wins
 
@@ -695,9 +603,14 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 ### f) Chained macros: one button that steps through a list (added 2026-12-04, owner; moved to section 2 on 2026-12-13)
 
 **Moved here from section 3 (owner, 2026-12-13) to be planned and built together with "A button on
-the screen for one macro" (just above)**: the two share one window kind, one way to point at a
-macro and one send path (see "Doing both together" there). Build the single button first; a
-chain's window is then that button plus Prev/Next and a position.
+the screen for a macro or a folder" (section 2, item c)**: the two share one window kind, one way
+to point at a macro and one send path. **The single button is built (2026-12-16):** see
+`docs/design.md`, "On-screen buttons", and its last point, "How chained macros will plug in": a
+chain's window is `DrawScreenButtonWindow` (`src/Ui.cpp`, rules in `src/OnScreenButtons.*`) with
+the main button drawn by `DrawScreenButtonFace`, plus a Prev/Next row and a step counter; its
+entry goes in the same `"screen_buttons"` list (a new `OnScreenButtons::EKind`), and its tooltip
+extends `ScreenButtonTooltip`. Still to settle for chains: the five points under "Still to settle
+when we build it" below.
 
 A **chain** is a named, re-orderable list of macros with one button to send the current one,
 and smaller **Prev** / **Next** buttons that move along the list. For meta trains and other

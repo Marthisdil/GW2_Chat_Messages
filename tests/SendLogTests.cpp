@@ -171,6 +171,7 @@ namespace
         CHECK(std::string(ResultWord(EResult::Ignored)) == "Ignored");
         CHECK(std::string(FromWord(EFrom::QuickMenu)) == "Quick menu");
         CHECK(std::string(FromWord(EFrom::Library)) == "Send now");
+        CHECK(std::string(FromWord(EFrom::Button)) == "On-screen button");
     }
 }
 

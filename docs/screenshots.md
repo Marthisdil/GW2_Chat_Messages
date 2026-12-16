@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 74).
+  next one (the last given is 76).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -88,7 +88,7 @@ One macro selected, with 3-4 lines (a say line, a whisper, a squad line with **B
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 7 | `macro-editor-lines.png` | With **Advanced options** off (the default): the macro editor's **Lines (n)** rows with 3-4 lines, each starting with its grab handle (dots, 2026-12-01): a say line, a whisper with its **Recipient** box in the row, a squad line with **Broadcast** ticked, each with its count, up/down arrows and **X** on the right (ideally one long line with a yellow count). | Editing macros | Needed |
-| 71 | `pin-to-favourites-box.png` | With **Advanced options** off: a macro's editor with the **Hotkey and favourite** section open: the **Favourite** and **Pin to Favourites** boxes both ticked, the mouse over **Pin to Favourites** so its tooltip shows. Crop to that section. | Editing macros, Sending macros | Needed |
+| 71 | `pin-to-favourites-box.png` | With **Advanced options** off: a macro's editor with the **Hotkey and favourite** section open: the **Favourite**, **Pin to Favourites** and **Show a button on the screen** boxes (2026-12-16) all ticked in one row, the mouse over **Pin to Favourites** so its tooltip shows. Crop to that section. | Editing macros, Sending macros | Needed |
 | 55 | `line-drag.png` | Dragging line 1 of a 3-line macro by its grab handle: the drop line between lines 2 and 3 (or under 3), and the tooltip with "Line 1:", the line in its channel colour and "Below line 3". | Editing macros | Needed |
 | 67 | `random-line.png` | With **Advanced options** off: a macro with 3 greetings to Say and **Send one line at random** ticked above its lines, the grey "Each send picks one of these lines." under it, and in the library its row with `[random (3)]` after the name (channel tags off) or `[random (3), Say]` (on); ideally the status line "Sent line 2 of 3 (picked at random)." after a **Send now**. | Editing macros | Needed |
 | 48 | `split-long-line.png` | With **Advanced options** off: a macro's **Lines (n)** rows with one line over 199 characters: its red count, the red "Over 199 characters: this line won't be sent." under it and the **Split into two lines** button, ideally with its tooltip showing. | Editing macros | Needed |
@@ -131,7 +131,7 @@ Chat visible, in a party or squad if you can (so every line shows), and the libr
 
 ### 6. The quick menu
 
-A few favourites (one a folder, three of them pinned, one not active on this map), a few macros sent recently, a macro with a note, a folder with a sub-folder, and a key set for **Open Chat Messages quick menu** (Nexus > Options > Keybinds) for the window shots (`quick-menu-search.png`, `quick-menu-window.png`).
+A few favourites (one a folder, three of them pinned, one not active on this map), a few macros sent recently, a macro with a note, a folder with a sub-folder, and a key set for **Open Chat Messages quick menu** (Nexus > Options > Keybinds) for the window shots (`quick-menu-search.png`, `quick-menu-window.png`). For the on-screen buttons (`screen-buttons.png`, `screen-button-folder.png`): **Show a button on the screen** ticked for two macros in different channels (one locked), one macro with a filter for another map, and the folder with a sub-folder.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
@@ -140,6 +140,8 @@ A few favourites (one a folder, three of them pinned, one not active on this map
 | 35 | `quick-menu-favourites.png` | The quick menu from right-clicking the chat bubble icon with 2-3 **Favourites** (one a folder opened as a sub-menu, one faded because it isn't active on this map) and 2-3 **Recently sent** macros above the folders (each with its folders in brackets), and the library behind it showing a favourite with `*` after its name. | Sending macros | Needed |
 | 70 | `quick-menu-pinned.png` | With **Advanced options** off (the same with it on): the quick menu with 3 pinned **Favourites** (each with a small pin at its left; one faded because it isn't active on this map) above 1-2 favourites that aren't pinned (their names lined up with the pinned ones), then **Recently sent**. Right-click a pinned row so the small menu shows **Unpin**, **Move up**, **Move down**. Crop to the quick menu. | Sending macros | Needed |
 | 73 | `quick-menu-window.png` | With **Advanced options** off (the same with it on): the quick menu window opened by its key over the game: the thin strip at the top, **Keep it here** (unticked) and the addon's name, the empty search box, **Favourites** (one favourite folder opened in place, indented under it), and in the folders below one folder opened in place with a sub-folder open inside it (rows indented like the library tree), **Open macro library** at the bottom. The mouse over the strip so its "Drag to move the menu." tooltip shows. Crop to the window and a little of the game around it. | Sending macros | Needed |
+| 75 | `screen-buttons.png` | With **Advanced options** off (the same with it on): three or four on-screen buttons over the game: a macro's (a thin bar in its channel colour, the name, the dotted grip on its left), a locked one (no grip), the folder's (a small folder shape in the folder's colour), and the one with a filter for another map faded. The mouse over the first so its tooltip shows the lines with their channels and "Drag the grip on its left to move it. Right-click for more.". Crop to the buttons and a little of the game around them. | Sending macros | Needed |
+| 76 | `screen-button-folder.png` | With **Advanced options** off: the folder's on-screen button clicked: its window open right beside it, the folder's name at the top, its sub-folder opened in place (indented) and its macros in their channel colours. Ideally a second shot with the button near the right edge and the window on its left (either one will do). Crop to the button, the window and a little of the game. | Sending macros | Needed |
 
 ### 7. Import and export
 

@@ -1,6 +1,6 @@
 # Sending macros
 
-There are three ways to send a macro. All of them type the lines into chat the same way.
+There are several ways to send a macro. All of them type the lines into chat the same way.
 
 ## Send now
 
@@ -239,6 +239,71 @@ go to the box, never to the game.
 
 ![The quick menu with a macro's line preview](../images/quick-menu.png)
 
+## On-screen buttons
+
+A macro or a folder can have a small button on the screen, so you can send a macro with one click
+or open a folder's list, without opening the library or a menu.
+
+- **Turning one on:** tick **Show a button on the screen** in the macro editor's **Hotkey and
+  favourite** section, next to **Favourite** and **Pin to Favourites** (a folder's details have it
+  too). A small button appears near the middle of the screen, and each new one a little lower and
+  to the right. You can have up to 50. Untick the box and the button goes; its place is
+  remembered for when you tick it again. Ticking one while all the buttons are hidden shows them
+  all again.
+- **Look:** a macro's button has a thin bar in its first line's channel colour, then the macro's
+  name (cut with "..." if it's long: the tooltip shows it in full). A folder's button has a small
+  folder shape in the folder's colour, then its name. The size follows the text size setting.
+- **A macro's button:** a click sends the macro, like **Send now**, with every check the same
+  (with [Wait until I've finished typing in chat](#waiting-until-youve-finished-typing) on, it
+  waits for chat). The [send log](#send-log) shows it as **On-screen button**. A second click
+  within a second of the last send is ignored, so a double click sends once; the hotkey
+  [cooldown](#cooldown) doesn't apply to clicks. A click while another macro is sending is ignored,
+  and macro buttons are faded while a macro sends. A macro that
+  [sends one line at random](Editing-Macros#send-one-line-at-random) works too: each click picks a
+  line.
+- **Hover a button** to see the full name, the macro's note (in grey) and the lines it sends with
+  their channels, as **Preview** shows them (see [Preview](#preview)). A random-line macro lists
+  every line under "One of these, at random:". A folder's tooltip says "Click to see what's in
+  it.".
+- **A folder's button:** a click opens a window right beside the button (on the right, or on the
+  left when there's no room), always fully on the screen, and it can't be dragged. It lists what's
+  in the folder like [the quick menu window](#the-quick-menu-window) does: only macros that are
+  active where you are, sub-folders open in place (click to open; they stay open), and a blocked
+  macro greyed with "(advanced option)". Click a macro to send it and the window closes. It also
+  closes when you click its button again, open another folder button's window, click anywhere
+  outside it, change map, or switch to another program. It's at most about 60% of the screen
+  tall, then it scrolls. There's no idle timer.
+- **Moving and locking:** while a button is unlocked, a small dotted grip on its left drags it. A
+  click on the button itself always sends and never drags. A button can't leave the screen, and
+  its place is kept relative to the screen size, so after a resolution or window size change it's
+  in the same relative place. **Right-click** a button for **Lock** (hides the grip, so it can't be
+  moved) or **Unlock**, **Hide this button** (unticks the box) and **Open in the library** (opens
+  the library with it selected).
+- **Faded and greyed buttons:** a macro that isn't set for this map or game mode (see
+  [Filters](Filters)) is faded, and a click does nothing. A folder with nothing active here is
+  faded and opens nothing. A button whose macro or folder is in the trash bin, deleted, or (with
+  **Advanced options** off) linked to a text file is greyed, and its tooltip says why. Restore
+  it from the trash bin (see [The macro library](The-Macro-Library)) and the button comes back.
+  For a macro that's gone, right-click its button > **Hide this button** to remove it.
+- **Hidden and shown:** the buttons are hidden during loading screens, character select and
+  cutscenes. To hide or show them all, set a key for **Show/hide on-screen buttons** in Nexus >
+  Options > Keybinds (it has no key until you set one), or use **Hide on-screen buttons** /
+  **Show on-screen buttons** in the chat bubble icon's right-click menu (it's there while at least
+  one button is ticked). This is kept after a restart.
+- **Your keys and the mouse:** a click on a button never reaches the game, and the buttons never
+  take your keys. Only a click that **starts** on a button sends: if you drag on the game world
+  (turning the camera) and let go over a button or a row, nothing is sent. Nothing sends by
+  itself: one click, one macro.
+
+On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
+**Advanced options** on or off. Exports leave them out.
+
+<!-- screenshot: screen-buttons.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a few on-screen buttons over the game: a macro's with its channel bar and grip, a locked one, a folder's, and a faded one, with a tooltip.*
+
+<!-- screenshot: screen-button-folder.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a folder button's window open beside it, with a sub-folder opened in place.*
+
 ## One at a time
 
 Only one macro is sent at a time. A trigger that comes in while a macro is still being sent is
@@ -284,8 +349,8 @@ out once you're done:
 newest first. Open it with **Send log** in the library's toolbar, in the Quick Access menu
 (right-click the chat bubble icon), or in the error window after a macro couldn't be sent.
 
-Each row has the time, the macro, how you started it (**Send now**, **Hotkey** with its key, or
-**Quick menu**), its channels and what happened:
+Each row has the time, the macro, how you started it (**Send now**, **Hotkey** with its key,
+**Quick menu** or **On-screen button**), its channels and what happened:
 
 - **Sent** (green): every line went out (for a macro that sends one line at random: which line,
   like "Sent line 3 of 5").

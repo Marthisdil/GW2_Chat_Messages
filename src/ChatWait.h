@@ -31,7 +31,7 @@ namespace ChatWait
     int  DelayFromSettings(const nlohmann::json& aSettings);
 
     // Where the held macro was started (it's sent with that place's rules).
-    enum class ESource { Library, QuickMenu };
+    enum class ESource { Library, QuickMenu, Button }; // Button: an on-screen button or its folder window
 
     // Why a held macro wasn't sent.
     enum class EDrop

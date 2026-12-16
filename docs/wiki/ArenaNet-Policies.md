@@ -30,9 +30,10 @@ window) have a link to the macro policy at the bottom, under the version number 
 ## How the addon fits
 
 - **You start every send.** A macro is sent only when you press its hotkey, pick it in the quick
-  menu or click **Send now**. Nothing is sent on a timer, on a game event, or while you're away.
-- **One press, one macro.** A press sends that macro's lines once, then stops. Presses that come
-  while a macro is still being sent are ignored, never queued.
+  menu, click its on-screen button or click **Send now**. Nothing is sent on a timer, on a game
+  event, or while you're away.
+- **One press, one macro.** A press (or a click on an on-screen button) sends that macro's lines
+  once, then stops. Presses that come while a macro is still being sent are ignored, never queued.
 - **Chat only.** The addon opens chat, types the text and presses Enter. It doesn't use skills,
   move your character, target, loot or press any other game key.
 - **Only where you play.** It only ever sends to the game window you're using, on your account.
