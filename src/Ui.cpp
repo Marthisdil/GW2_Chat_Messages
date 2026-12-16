@@ -1672,7 +1672,9 @@ namespace
             return;
         }
         aNode.Favourite = aOn;
-        if (!aOn) s_Tree.Unpin(aNode.Id); // pinned means favourite: an unticked one can't stay pinned
+        // Pinned means favourite: an unticked one can't stay pinned, and a newly ticked one starts
+        // unpinned (an old id left in a hand-edited "pinned" list must not come back to life).
+        s_Tree.Unpin(aNode.Id);
         MarkDirty();
     }
 
@@ -4728,9 +4730,18 @@ namespace
     }
 
     // The right-click menu on the last item drawn. Not drawn at all (no cost) until it's opened.
+    // BeginPopupContextItem, but it also opens on a greyed-out entry (sending, or a blocked macro):
+    // pinning sends nothing.
     void DrawPinContext(const Node& n)
     {
-        if (!ImGui::BeginPopupContextItem("##pinctx")) return;
+        ImGuiWindow* window = ImGui::GetCurrentWindow();
+        if (window->SkipItems) return;
+        const ImGuiID id = window->GetID("##pinctx");
+        if (ImGui::IsMouseReleased(ImGuiMouseButton_Right) &&
+            ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenDisabled))
+            ImGui::OpenPopupEx(id, ImGuiPopupFlags_MouseButtonRight);
+        if (!ImGui::BeginPopupEx(id, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoSavedSettings))
+            return;
         const auto at = std::find(s_ShownPinned.begin(), s_ShownPinned.end(), n.Id);
         if (at == s_ShownPinned.end() && !(n.Favourite && s_Tree.IsPinned(n.Id)))
         {
@@ -4799,8 +4810,7 @@ namespace
         ImGui::PushStyleColor(ImGuiCol_Text, color);
         const bool open = ImGui::BeginMenu(aLabel);
         ImGui::PopStyleColor();
-        DrawPinContext(aFolder);
-        return open;
+        return open; // the caller draws DrawPinContext after EndMenu (see there)
     }
 
     void DrawFavouriteFolderItems(const Node& aFolder, const Here& aHere)
@@ -4820,6 +4830,7 @@ namespace
                         DrawFavouriteFolderItems(n, aHere);
                         ImGui::EndMenu();
                     }
+                    DrawPinContext(n);
                 }
             }
             else
@@ -4846,12 +4857,12 @@ namespace
                     // SEC-052: only a name with "##" is copied, not every folder every frame.
                     const bool open = ImGui::BeginMenu(LabelText::NeedsFix(n.Name) ? LabelText::Label(n.Name).c_str() : n.Name.c_str());
                     ImGui::PopStyleColor();
-                    DrawPinContext(n);
                     if (open)
                     {
                         DrawQuickMenuItems(n, aHere);
                         ImGui::EndMenu();
                     }
+                    DrawPinContext(n);
                 }
             }
             else if (IsActiveHere(n, aHere))
@@ -5062,6 +5073,7 @@ namespace
                     DrawFavouriteFolderItems(n, aHere);
                     ImGui::EndMenu();
                 }
+                if (n.IsFolder()) DrawPinContext(n);
                 if (pinW > 0.0f) ImGui::Unindent(pinW);
                 ImGui::PopID();
             }
