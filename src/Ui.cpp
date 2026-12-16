@@ -7174,7 +7174,17 @@ namespace
             s_Picker.Focus = false;
         }
         ImGui::SetNextItemWidth(width);
+        // Escape in the box clears it, as in the library's search box; Escape elsewhere closes. Its
+        // text is noted first: ImGui puts back what the box held when it was clicked on Escape.
+        const bool hadText = !s_Picker.Query.empty();
         InputString("##button_picker_search", T("Search"), s_Picker.Query);
+        const bool escape  = ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false);
+        bool       cleared = false;
+        if (escape && ImGui::IsItemDeactivated() && (hadText || !s_Picker.Query.empty()))
+        {
+            s_Picker.Query.clear();
+            cleared = true;
+        }
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("Finds folders and macros as the library's search box does: by name, the text of\n"
                                       "their lines, a whisper's recipient, their hotkey or note."));
@@ -7233,8 +7243,7 @@ namespace
         ImGui::PopTextWrapPos();
         ImGui::EndChild();
         if (ImGui::Button(T("Cancel"))) ImGui::CloseCurrentPopup();
-        if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) &&
-            ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false))
+        if (escape && !cleared && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows))
             ImGui::CloseCurrentPopup();
         if (picked) ImGui::CloseCurrentPopup();
         ImGui::PopTextWrapPos();

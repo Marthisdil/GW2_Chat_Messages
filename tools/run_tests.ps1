@@ -26,7 +26,7 @@ $includes = "/I `"$root\src`" /I `"$root\tests`" /I `"$root\vendor\json\single_i
 # The sources go in a response file: with every path in full, a long checkout path (a worktree)
 # made the command line too long for cmd.
 $rsp = Join-Path $out "sources.rsp"
-Set-Content -Path $rsp -Value ($sources -join "`r`n") -Encoding ASCII
+Set-Content -Path $rsp -Value ($sources -join "`r`n") -Encoding Default
 $cl = "cl /nologo /std:c++17 /utf-8 /EHsc /W3 /Z7 /MTd /DCHATMSG_UNIT_TESTS $includes `"@$rsp`" /Fo`"$out\\`" /Fe`"$out\UnitTests.exe`""
 
 cmd /c "`"$vcvars`" >nul && $cl"

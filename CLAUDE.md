@@ -326,6 +326,12 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   by `tests/OnScreenButtonsTests.cpp`. `Ui.cpp` draws them (`DrawScreenButtons`,
   `DrawScreenButtonWindow`: the window chained macros will reuse, `DrawFolderWindow`); the
   "Show/hide on-screen buttons" InputBind is in `entry.cpp`.
+- `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
+  New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
+  trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or
+  nothing; never a second button). No Nexus or ImGui dependency. Tested by
+  `tests/ButtonPickerTests.cpp`. `Ui.cpp` draws the **New** menu and the picker (`DrawToolbar`,
+  `DrawButtonPicker`); a pick goes through `SetScreenButton`, the box's own code.
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it
   (`Uses`, `Count`), which can't be sent while it's off (`Blocked`: linked macros), the cooldown
   in effect (`CooldownSec`), and the `"advanced_options"` setting (`FromSettings`, off unless
