@@ -85,6 +85,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-066](#sec-066) | 2026-12-15 23:08 | - | `tools/draw_chat_icon.ps1`, `tools/draw_gear_icon.ps1` | GDI+ objects not disposed; `-OutDir` not mandatory | Not a bug | - |
 | [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
+| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Six clang-tidy findings the SEC-056 defines uncovered: two fixed, four false positives | Fixed (2), Accepted (4) | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1155,6 +1156,10 @@ triage stands as first written.
 - **Proposed fix:** check `$LASTEXITCODE` after each `git` call in `-Changed` mode and `exit 2`
   ("the audit couldn't run") on a failure.
 - **Decision (2026-12-15, owner):** fix: check `$LASTEXITCODE` after each `git` call.
+- **Also fixed (Opus review of the fix):** with exactly one name from the first `git diff`,
+  `$names` was a string and `+=` glued the names into one (`src/A.cppsrc/B.cpp src/C.cpp`), so
+  `Test-Path` dropped them and the script said "No C++ files" and exited 0. Each result is now
+  wrapped in `@(...)`.
 - **Status:** Fixing.
 
 ### SEC-058
@@ -1192,6 +1197,10 @@ triage stands as first written.
   `git` case-insensitively with an optional `.exe` (and a path in front), strip quotes before
   `BROAD`, and block an add and a commit chained in one command.
 - **Decision (2026-12-15, owner):** fix the hook as proposed (case, `.exe`, path, quotes, add plus commit in one command). The `.git/info/exclude` line is local and waits for the owner.
+- **Also fixed (Opus review of the fix):** `git stage` (an alias of `add`) is matched too, and
+  quotes are dropped only in an add's arguments, so a commit message that mentions an add isn't
+  blocked. Globs like `git add docs/*.txt` stay uncovered by the hook; the exclude line covers
+  them.
 - **Status:** Fixing.
 
 ### SEC-060
@@ -1267,6 +1276,27 @@ triage stands as first written.
 - **Decision: Accepted.** Test hygiene, with no effect on the addon: `run_tests.ps1` runs
   `UnitTests.exe` from the repository root (`Push-Location $root`), a missing fixture fails its
   checks visibly, and the fixed temp folders only collide if two test runs overlap.
+
+### SEC-069
+
+- **Found:** 2026-12-15 UTC, by `tools\run_audit.ps1 -Tests` after SEC-056's fix (the recorder
+  and the character lab are now compiled into the analysis). Found in the Opus review of PR #239.
+- **Severity:** Info. **Where:** see each bullet.
+- `src/CharLabRun.cpp` `~Restore` (`bugprone-exception-escape`): **Fixed.** The destructor
+  called `Run()`, which assigns `std::string`s, so an out-of-memory throw would end the game.
+  It now catches everything.
+- `src/Checklist.cpp:410` (`bugprone-branch-clone`): **Fixed.** Two identical arms merged;
+  behaviour unchanged.
+- `src/CharLabRun.cpp:130` (`clang-analyzer-deadcode.DeadStores`): **Accepted**, false
+  positive. `emptied` is read by `SeqAfter`'s destructor through its reference. `NOLINT` with
+  the reason.
+- `src/CharLabRun.cpp:364` (`bugprone-empty-catch`): **Accepted**, on purpose. The key-ups are
+  already sent; only the log words may throw. `NOLINT` with the reason.
+- `src/PerfRecorder.cpp:106` and `:174` (`bugprone-exception-escape`, lambdas): **Accepted**,
+  false positives. `Storage::Post` jobs run inside `WorkQueue`'s catch. `NOLINT` with the
+  reason.
+- CI's run saw two more `cert-err34-c` findings (`std::atoi`) that the local run didn't list;
+  see the PR for how they were handled.
 
 ## Scan log
 
