@@ -15,9 +15,9 @@ import sys
 PRIVATE = 'docs/testing results.txt'
 
 # git as typed: any case, an optional folder in front, an optional .exe (SEC-059).
-GIT = r'(?<![\w.-])(?:[^\s;&|]*/)?git(?:\.exe)?'
+GIT = r'(?<![\w.-])(?:[^\s;&|]*/)?git(?:\.exe)?["\']?'
 # A `git ... add` and whatever follows it up to the next ; & | or newline.
-ADD_RE = re.compile(GIT + r'(?:\s+-[cC]\s+\S+|\s+--?\S+)*\s+add\b([^;&|\n]*)', re.I)
+ADD_RE = re.compile(GIT + r'(?:\s+-[cC]\s+\S+|\s+--?\S+)*\s+(?:add|stage)\b([^;&|\n]*)', re.I)
 BROAD = re.compile(r'(?:^|\s)(?:-A|--all|-[a-zA-Z]*A[a-zA-Z]*|\.|\./|docs|docs/|\./docs/?|\*|:/|:)(?=\s|$)')
 COMMIT_RE = re.compile(GIT + r'(?:\s+-[cC]\s+\S+|\s+--?\S+)*\s+commit\b', re.I)
 NAMED_RE = re.compile(GIT + r'[^;&|\n]*\b(add|commit|stage|mv)\b', re.I)
@@ -37,16 +37,20 @@ def main():
     cmd = (data.get('tool_input') or {}).get('command') or ''
     if 'git' not in cmd.lower():
         return 0
-    # Slashes for backslashes, quotes dropped: git add "." reads like git add .
-    norm = cmd.replace('\\', '/').replace('"', '').replace("'", '')
+    norm = cmd.replace('\\', '/')
+    unquoted = norm.replace('"', '').replace("'", '')  # for the file name only
+    # A commit message is text, not a command: empty it before looking for an add in the command.
+    norm = re.sub(r'(-m|--message)(\s+|=)("[^"]*"|\'[^\']*\')', r'\1 ""', norm)
 
-    if 'testing results' in norm and NAMED_RE.search(norm):
+    if 'testing results' in unquoted and NAMED_RE.search(norm):
         block('this git command names the private notes file.')
 
     for m in ADD_RE.finditer(norm):
         # Refused even when a commit follows in the same command: nothing is staged yet when
         # this hook runs, so the broad add itself is what has to be stopped.
-        if BROAD.search(m.group(1)):
+        # Quotes only in this add's arguments: git add "." is git add . (a commit message that
+        # mentions an add is not an add).
+        if BROAD.search(m.group(1).replace('"', '').replace("'", '')):
             block('"git add' + m.group(1).rstrip() + '" would stage everything, the private notes too.')
 
     if COMMIT_RE.search(norm):

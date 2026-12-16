@@ -17,10 +17,12 @@ BLOCKED = [
     'git add "." && git commit -m x', 'git add -A; git commit -m x',
     'git add "' + NOTES + '"', 'git add ' + NOTES.replace('/', '\\'),
     'git.exe commit -m x ' + NOTES,
+    'git stage -A', 'git stage "."',
 ]
 PASSES = [
     'git add src/Foo.cpp', 'git add "src/Foo.cpp"', 'git status', 'git diff --cached --stat',
     'git add src/Foo.cpp && git commit -m x', 'ls', 'echo digit', 'Git status',
+    'git commit -m "Explain git add . in docs"', "git commit -m 'Explain git add -A in docs'",
 ]
 
 
