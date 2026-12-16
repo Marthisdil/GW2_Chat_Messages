@@ -263,8 +263,10 @@ Both show the same settings, in five tabs: a change in one shows in the other at
 - **Look and language:** [Text size](#text-size), [Pie UI's colours](#pie-uis-colours), the
   [Language](Languages), and your own language files.
 - **Library:** [channel names after macros](#channel-names), the [trash bin](#trash-bin),
-  **Add the example macros**, the quick menu (**Recently sent**), and the map list the filters
-  use.
+  **Add the example macros**, the quick menu (**Recently sent**, **Keep the quick menu open until
+  I send a macro** (on by default) and **Close the quick menu after this many idle seconds** (0 =
+  never): see [Sending macros](Sending-Macros#the-quick-menu-window)), and the map list the
+  filters use.
 - **Backups** and **Restore:** see [Backups and Restore](Backups-and-Restore).
 
 The tabs are framed boxes at the top; the selected one is filled and joins the line under them.

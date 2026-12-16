@@ -127,16 +127,62 @@ macro again: 0 (off, the default) up to 600 (10 minutes).
 
 ## Quick menu
 
-The quick menu shows your library as nested menus, so you can pick a macro with the mouse.
+The quick menu shows your library, so you can pick a macro with the mouse.
 
-- **Right-click the chat bubble icon** in the Nexus bar, or
+- **Right-click the chat bubble icon** in the Nexus bar, for the version with nested menus, or
 - set a key for **Open Chat Messages quick menu** in Nexus > Options > Keybinds, to open it as a
-  pop-up.
+  **window** (see [The quick menu window](#the-quick-menu-window)).
 
 It lists only the macros that are active where you are, and hides folders with none. Macros are
 coloured by channel, show their hotkey, and preview their lines when you hover over them (with
 the macro's [note](Editing-Macros#note) in grey above them, if it has one). The
 bottom item opens or hides the library.
+
+### The quick menu window
+
+The right-click menu on the chat bubble icon is unchanged: nested menus that close after a click.
+The menu you open with its **key** is a window:
+
+- **It opens at the mouse pointer**, always fully on the screen (pulled left or up near the
+  edges). While you turn the camera (the pointer is hidden), it opens where the game left the
+  pointer.
+- **Press the key again to close it.**
+- **A thin strip at the top drags it.** It never leaves the screen. The rows and the background
+  don't drag it.
+- **Keep it here:** a check box at the top, beside the addon's name. Ticked, the menu opens at the
+  remembered spot every time, and dragging it moves that spot. Unticked (the default), it opens at
+  the pointer. The spot is kept relative to the screen size, so after a resolution or window size
+  change it's in the same relative place, fully visible.
+- **Folders open in place:** click a folder and an indented list opens under it, like the library
+  tree (no sub-menu). It stays open while you click elsewhere. All folders start closed the next
+  time the menu opens. A favourite folder under **Favourites** opens in place too.
+- **Height:** at most about 60% of the screen. Then the list scrolls inside the window, while the
+  strip, **Keep it here**, the search box and **Open macro library** stay put.
+- **Your keys:** while the window is open, and until you click its search box, your game keys and
+  macro hotkeys work as normal.
+
+What the window lists is the same as the right-click menu: Favourites (pinned first), Recently
+sent, the search box and the folders.
+
+**When it closes.** Two settings in the settings' **Library** tab, under **Quick menu**, decide:
+
+- **Keep the quick menu open until I send a macro** (on by default). On, the window stays open
+  through clicks anywhere, opening folders and searching, and closes after you send one macro (or
+  when a macro is held by [Wait until I've finished typing in chat](#waiting-until-youve-finished-typing)).
+  A send that's refused (the error window says why) leaves it open. Off, a click outside the
+  window closes it too.
+- **Close the quick menu after this many idle seconds:** 0 to 120, and **0 means never** (the
+  default). Idle means no click, scroll or typing in the window. It works with keep-open on or off.
+
+Either way, it also closes when you press its key again, on **Escape** while it has focus (after
+you clicked in it), when you change map, and when you switch to another program. Clicking a
+folder, **Keep it here** or **Open macro library** never counts as a send.
+
+<!-- screenshot: quick-menu-window.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the quick menu window with the strip and Keep it here at the top, and folders opened in place.*
+
+<!-- screenshot: quick-menu-settings.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the settings' Quick menu part with Keep the quick menu open and the idle seconds.*
 
 ### Favourites and recently sent
 
@@ -148,8 +194,8 @@ Above the folders, the quick menu lists:
   unmark it). Favourites have a `*` after their name in the library.
   - A favourite that isn't [active where you are](Filters) is **faded**. Clicking it still sends
     it; its hotkey still follows its filters.
-  - A favourite **folder** opens as a sub-menu with everything inside it, whatever the filters
-    (what isn't active here is faded).
+  - A favourite **folder** opens as a sub-menu in the right-click menu, and in place in the
+    window, with everything inside it, whatever the filters (what isn't active here is faded).
   - You can have up to **10** favourites (folders and macros together). To mark another,
     untick one first: the addon tells you if you try.
   - **Pin to Favourites:** a pinned favourite sits at the top of the list, above the others, in
@@ -183,8 +229,8 @@ favourites are your own.
 **Searching the menu:** type in the box at the top to swap the folders for a flat list of the
 macros active here that match (by name, line text, whisper recipient or hotkey), each with its
 folders in brackets. Click one, or use the keyboard: the first one you can send is highlighted,
-**up** and **down** move the highlight, and **Enter** sends the highlighted one. When you open the
-menu with its key, you can type at once; in the right-click menu, click the box first. The box is
+**up** and **down** move the highlight, and **Enter** sends the highlighted one and closes the menu. In the
+window and in the right-click menu, click the box first to type. The box is
 empty again each time the menu opens. While you type in it, your keys (arrows and Enter included)
 go to the box, never to the game.
 

@@ -7,7 +7,7 @@ when it loads.
 |---|---|
 | `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, and the trash bin. |
 | `macros.json.bak` | The previous version of `macros.json`, kept on every save. |
-| `settings.json` | Addon settings: the text size, the language, whether the trash bin is on, the backup schedule, the quick menu's recently sent macros, the maps you've been to, whether the welcome was shown,
+| `settings.json` | Addon settings: the text size, the language, whether the trash bin is on, the backup schedule, the quick menu's recently sent macros, the quick menu window's settings (keep it open until a send, the idle seconds, Keep it here and its spot), the maps you've been to, whether the welcome was shown,
 which version's "What's new" you saw last (and whether to show it), the **Advanced options** box, Pie UI's colours,
 waiting until you've finished typing in chat (and its delay), whether to use your own language files, and which of the
 macro editor's sections are open. Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |

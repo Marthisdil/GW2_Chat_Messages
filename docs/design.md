@@ -203,11 +203,12 @@ reading a newer one (someone going back a version, or importing a friend's expor
     `src/MapCatalog.*` (tested in `tests/MapCatalogTests.cpp`); network and threads in
     `src/MapNames.*`. Not done: the GW2 wiki as a fallback (the API covers the maps people use;
     the wiki refuses automated requests).
-- **Quick menu**: the Quick Access right-click menu and a hotkey-opened pop-up show the tree as
-  nested menus, with only the active macros listed. *(Built: folders without macros are hidden;
-  macros are coloured by channel, show their hotkey, and preview their lines on hover. The pop-up
-  is opened by a Nexus InputBind, "Open Chat Messages quick menu", registered with `"(null)"`. Menu
-  sends report failures as alerts. Until filters exist, every macro is listed.)*
+- **Quick menu**: the Quick Access right-click menu shows the tree as nested menus, and a
+  hotkey-opened window of ours (see "Quick menu window", since 2026-12-16; a pop-up before) shows
+  it with folders that open in place, with only the active macros listed. *(Built: folders
+  without macros are hidden; macros are coloured by channel, show their hotkey, and preview their
+  lines on hover. The window is opened by a Nexus InputBind, "Open Chat Messages quick menu",
+  registered with `"(null)"`. Menu sends report failures as alerts.)*
 - **Placeholders** (decided 2026-11-20: **no `{wp}`, `{poi}` or `{area}`**; GW2 API map data is
   only used as a cache, for map names):
   - Built (`src/Placeholders.*`, unit tested in `tests/PlaceholderTests.cpp`): `{time}` (21:05),
@@ -524,7 +525,7 @@ publishes its palette for other addons over the Nexus event bus (its `PieUiAPI.h
   generation changed.
 - **Where it applies:** pushed with `PushStyleColor` right after `UiFont::Push` in `Ui::Render`
   and popped before `UiFont::Pop`, so it covers every window we draw there (the library, the
-  quick menu pop-up, Settings, Import, Export, Move to..., the send log, the welcome and tour,
+  quick menu window, Settings, Import, Export, Move to..., the send log, the welcome and tour,
   What's new, the error window) and nothing else. Never written into Nexus' shared `ImGuiStyle`.
   Not on our page in Nexus > Options and not in the Quick Access right-click menu (both are
   Nexus' windows).
@@ -818,7 +819,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
   nothing is written until the player picks a size. Fixed sizes are still designed for the
   default font and scaled up (`Px`), so the windows start bigger by the same ratio.
 - The chosen font is pushed around our own windows, popups, menus and tooltips (the library, the
-  Import window, the quick menu pop-up, our part of the Quick Access menu and the Settings
+  Import window, the quick menu window, our part of the Quick Access menu and the Settings
   window). Nexus' options page keeps Nexus' font. Fonts are read from NexusLink every time and never kept; while Nexus rebuilds
   its fonts (null pointers) the default font is drawn and the last scale is kept.
 - **Scale** = chosen size / default size. Fixed widths and window sizes were laid out for the
@@ -1036,7 +1037,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
   the tree says "N macro(s) active here", "No macros are active here.", or the search counts
   with ", active here".
 - **Favourites and recently sent** (built 2026-11-23 from the todo list): the quick menu (both
-  the pop-up and the Quick Access menu) lists, above the folders, **Favourites** (folders and
+  the window opened by its key and the Quick Access menu) lists, above the folders, **Favourites** (folders and
   macros marked as favourite, in tree order) and **Recently sent** (the last sent, newest first,
   without the favourite macros), each as "Name  (A > B)" like search results. Both are hidden
   while the menu's search box has text. Rules in `src/QuickLists.*` (no Nexus or ImGui, tested
@@ -1071,7 +1072,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
     window when that would be an 11th), unticking **Favourite** unpins, and unpinning leaves it
     a favourite. A pinned item inside a pinned or favourite folder is listed on its own too, and
     a pinned row is faded when not active here, like any favourite.
-    - **Where:** right-click an entry in the quick menu (the pop-up and the Quick Access menu:
+    - **Where:** right-click an entry in the quick menu (the window opened by its key and the Quick Access menu:
       favourites, recently sent, the folders, and the search results): **Pin to Favourites**
       (greyed out, with the reason, when all 10 places are taken), or **Unpin**, **Move up**,
       **Move down** (the moves only while the Favourites list is shown, not in search results).
@@ -1097,14 +1098,14 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
       favourites in tree order. Read: anything but a list is ignored, entries that aren't ids
       and repeats are skipped, at most 10 kept. Exports leave it out and imports never set it
       (like `"favourite"`); Duplicate doesn't copy it (a copy isn't a favourite).
-- **Quick menu search** (added 2026-11-22): a search box at the top of the quick menu (the pop-up
+- **Quick menu search** (added 2026-11-22): a search box at the top of the quick menu (the window
   and the Quick Access right-click menu each have their own, cleared whenever the menu closes).
   With text, the nested menus are replaced by a flat list of the matching macros **active here**
   (the same matching as the library, always with the filter), each as "Name  (A > B)" with its
   folders, coloured, hotkey and preview as usual, at most 30 ("...and N more"). **Enter** sends
-  the highlighted one and closes the menu. Only the pop-up opened by its key puts the cursor in the box
-  (you can type at once); in the Quick Access menu you click the box first. Hotkeys don't fire
-  while typing in it (ImGui text input).
+  the highlighted one and closes the menu. In both you click the box first (the window put the
+  cursor in it while it was a pop-up; owner, 2026-12-16: a menu that stays open mustn't keep the
+  game's keys). Hotkeys don't fire while typing in it (ImGui text input).
   - **Arrow keys** (built 2026-12-02 from the todo list, 2.3): while the box has the keyboard, the
     highlight (a filled `ImGuiCol_Header` box behind the entry, drawn on a split draw-list
     channel) starts on the first result that can be sent, and **up/down** move it, round the list,
@@ -1115,6 +1116,87 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
     and the box claims up/down from ImGui's keyboard navigation (`ActiveIdUsingNavDirMask`) so
     they never move focus out of it. A mouse click still sends the clicked entry. Not behind
     Advanced options: plain menu keys.
+
+## Quick menu window
+
+Built 2026-12-16 from the todo list (section 2, items a and b: "Keep the quick menu open until a
+macro is sent" and "Open the quick menu where you want it", the owner's requests of 2026-12-13,
+revised 2026-12-15, decided 2026-12-16). The quick menu opened by its **key** is a window of ours
+instead of an ImGui pop-up. What it lists is unchanged (Favourites with the pinned first, Recently
+sent, the search and the folders); only how it opens, stays and closes changed. **The Quick Access
+right-click menu stays exactly as it was** (Nexus' pop-up: nested menus, closes on a click).
+Advanced options: **no** (the everyday way of sending; every click still sends exactly one macro
+the player chose; not rare, not surprising, not near the macro policy). It works the same with
+the box off and on.
+
+- **The key toggles it:** the existing Nexus InputBind ("Open Chat Messages quick menu",
+  `"(null)"`, no default key; no key picker of ours). Its handler only sets an atomic; the render
+  thread opens or closes the window (`Ui::ToggleQuickMenu`, `DrawQuickMenuWindow`).
+- **Where it opens:** its top-left at the mouse pointer, pulled left and up as far as needed so
+  all of it is on the screen, never past the left or top edge (`QuickWindow::AtPointer`,
+  `Clamp`). With the camera turning (the pointer hidden) it's where the game left the pointer;
+  the Settings text says so, and **Keep it here** is the answer for a fixed place. The size is
+  the last drawn one (a guess the very first time); the window is drawn at alpha 0 for its first
+  3 frames while its list's and its own auto size settle, placed again each of those frames, so
+  it never shows at a wrong spot. It's brought to the front without taking focus
+  (`NoFocusOnAppearing`, `BringWindowToDisplayFront`).
+- **The drag strip:** a thin strip at the top (`Px(6)` or 0.4 of the font, whichever is bigger)
+  moves it; rows and the background never drag (`NoMove`; rows are clicks). The drag follows
+  the pointer from where it was grabbed and is clamped to the screen every frame, so the window
+  never leaves it (also when the screen gets smaller). The strip adds no width of its own.
+- **Keep it here** (a box at the top, beside the addon's name; `"quick_menu_lock"`, off when
+  missing): ticked, the window opens at the **remembered spot** and dragging it moves the spot
+  (saved when a drag ends); ticking it remembers where it is at once. Unticked, every opening is
+  at the pointer. The spot (`"quick_menu_pos"`: `x`, `y`, `screen_w`, `screen_h`) is the
+  window's top-left with the screen size it was saved at, scaled to the screen it opens on and
+  clamped (`QuickWindow::AtSpot`): a different resolution or window size keeps it in the same
+  relative place and always fully visible. A broken or missing spot falls back to the pointer.
+- **Keep the quick menu open until I send a macro** (Library tab, *Quick menu*;
+  `"quick_menu_keep_open"`, **on** when missing): on, the window stays open through clicks
+  anywhere, folder opens and searches, and **closes after one send**. Off, a click outside it
+  closes it too (today's pop-up behaviour). Either way it closes when its key is pressed again,
+  on Escape while it has focus (after a click in it), on a map change (the map id at opening
+  differs) and when the game isn't in front (MumbleLink's `IsGameFocused`). A click on a folder,
+  **Keep it here** or **Open macro library** never counts as a send.
+- **A send closes it** when `SendMacro` starts it or holds it for chat ("Wait until I've finished
+  typing in chat"); a refused send (the error window explains it) leaves it open (owner,
+  2026-12-16), and while a macro is sending the entries are greyed out as before. `SendMacro`
+  returns that (its checks and the send path are unchanged; `DrawMenuMacro` and the search's
+  Enter set `s_MenuSent`).
+- **Close it after N idle seconds** (`"quick_menu_idle_sec"`, 0-120, **0 = never**, the
+  default): idle = no click, scroll or typing in the window, and no drag; any of them restarts
+  it. It works with keep-open on or off. `QuickWindow::IdleOver`.
+- **Folders open in place:** a folder row (`ImGui::TreeNodeEx`, the folder's colour) opens an
+  indented list under it, like the library tree, and stays open while you click elsewhere. Open
+  folders are kept while the window is open and all start closed at the next opening (owner,
+  2026-12-16). A favourite folder under **Favourites** opens in place too, with everything inside
+  it whatever the filters (as its sub-menu did). The open state is keyed by the row's ImGui ID, so
+  the same folder under Favourites and in the tree opens on its own. **One drawing function for
+  later:** `DrawFolderList(folder, here, FolderList&, all)` draws a folder's contents with no
+  search and no recent list, returning whether a macro in it started sending, so the on-screen
+  folder buttons (todo section 2, item c) reuse it for their folder windows.
+- **Height:** the whole window is at most 60% of the screen's height
+  (`QuickWindow::kMaxHeightShare`); the list under the search box scrolls inside it (a child
+  window sized to what it held last frame, at least as wide as the search box), so the strip,
+  **Keep it here**, the search box and **Open macro library** stay put. The search's arrow keys
+  scroll the highlight into view in that list.
+- **Input safety:** the window never holds the keyboard except in its own search box, which goes
+  through `TextInput` like every text field of ours: it isn't focused on opening (owner,
+  2026-12-16: you click it), and it lets go when the window closes (a send closes it). The window
+  and its list are `NoNav`, so a click in them doesn't make ImGui want the keyboard. No key or
+  mouse message is stopped; macro hotkeys fire while it's open (the box not focused). A click on
+  the window doesn't reach the game (ImGui has the mouse over it). Sends go through `SendMacro`
+  as before (one at a time, the 1-second guard, every check unchanged). Nothing in `Sender`,
+  `SendPlan`, `Hotkeys`, `TextInput` or the paste path changed.
+- **Rules** in `src/QuickWindow.*` (placement, the spot, the heights, the idle timer, why it
+  closes: `Decide`, and the four settings), no Nexus or ImGui, tested by
+  `tests/QuickWindowTests.cpp`. `Ui.cpp` draws it (`DrawQuickMenuWindow`).
+- **Saved (additive):** the four `settings.json` keys above; an older build ignores them and uses
+  its pop-up. The default (keep-open on) changes how the menu behaves for everyone on update, so
+  "What's new" says so and where to untick it.
+- **Frame rate:** drawn only while open (one boolean otherwise). While open, the facts it checks
+  are a few numbers; the list draws the root's rows and the open folders only, with the
+  active-here answers from the cache keyed on `s_TreeGen` (like the right-click menu).
 
 ## Character counter
 

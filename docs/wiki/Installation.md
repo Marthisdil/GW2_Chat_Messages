@@ -47,7 +47,7 @@ If a key isn't set, the macro isn't sent and you get a message telling you which
 In **Nexus > Options > Keybinds** you can set keys for:
 
 - **Show/hide Chat Messages library**
-- **Open Chat Messages quick menu**
+- **Open Chat Messages quick menu** (opens the [quick menu window](Sending-Macros#the-quick-menu-window); press it again to close it)
 - **Show/hide Chat Messages settings** (the addon's [Settings window](The-Macro-Library#settings))
 
 None has a key by default. Your macro hotkeys are set in the addon itself (see

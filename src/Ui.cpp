@@ -62,6 +62,7 @@
 #include "PieUi.h"
 #include "Placeholders.h"
 #include "QuickLists.h"
+#include "QuickWindow.h"
 #include "RandomLine.h"
 #include "ReleaseNotes.h"
 #include "resource.h"
@@ -1175,7 +1176,9 @@ namespace
     }
 
     // aWaitedSec >= 0: a macro held by ChatWait, now due (it's never held again).
-    void SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
+    // True when the macro started sending or is now held for chat (the quick menu window closes);
+    // false when it was ignored or refused.
+    bool SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
     {
         const bool held = aWaitedSec >= 0.0;
         // A send that ended since this frame's poll is taken in first, so a new start can't
@@ -1185,12 +1188,12 @@ namespace
         if (aFrom == ESendFrom::Hotkey && Sender::IsBusy()) // one macro at a time; extra presses are ignored
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
-            return;
+            return false;
         }
         if (aFrom == ESendFrom::Hotkey && s_ChatWait.Waiting()) // one macro at a time, held ones too
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("A macro was waiting for chat."));
-            return;
+            return false;
         }
         if (aFrom == ESendFrom::Hotkey)
         {
@@ -1205,7 +1208,7 @@ namespace
                 LogSend(aMacro, aFrom, SendLog::EResult::Ignored,
                         wait.ByCooldown ? std::string(T("Its cooldown wasn't over yet."))
                                         : std::string(T("Pressed again within a second of its last send.")));
-                return;
+                return false;
             }
         }
         const std::string name = "\"" + aMacro.Name + "\"";
@@ -1221,7 +1224,7 @@ namespace
             LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert);
             if (alert) Alert(aMacro.Name + ": " + error);
-            return;
+            return false;
         }
         if (IsBlocked(aMacro))
         {
@@ -1231,7 +1234,7 @@ namespace
             else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
             ShowError(action, error, !alert);
             if (alert) Alert(aMacro.Name + ": " + error);
-            return;
+            return false;
         }
         // Typing in chat: held until the player is done, instead of refused (never a hotkey: its
         // keys are letters being typed, and Hotkeys.cpp ignores them then anyway). Not while a
@@ -1246,7 +1249,7 @@ namespace
                 s_ChatWaitExists = true;
                 s_ChatWaitNow    = {};
                 LogSend(aMacro, aFrom, SendLog::EResult::Waiting, T("Chat was open: it goes out once you've closed it."));
-                return;
+                return true; // held: it goes out once chat is closed
             }
         }
         // "Send one line at random": every line is checked first, as for any macro, so a broken
@@ -1286,13 +1289,14 @@ namespace
             SaveRecent();
             s_SendAlertOnFail = alert;
             s_SendAction      = action;
-            return;
+            return true;
         }
         s_SendSeenSeq = Sender::GetStatus().Seq; // already reported here
         if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
         else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
         ShowError(action, error, !alert, true);
         if (alert) Alert(aMacro.Name + ": " + error);
+        return false;
     }
 
     void PollSender()
@@ -4639,13 +4643,50 @@ namespace
     }
 
     // --- Quick menu ---------------------------------------------------------------------------
-    // The library as nested menus: in the Quick Access right-click menu and in a pop-up opened by
-    // its own keybind. Clicking a macro sends it. Drawing it never changes the tree.
+    // The library as nested menus in the Quick Access right-click menu, and as a window of ours
+    // opened by its own keybind (docs/design.md, "Quick menu window"), where folders open in place.
+    // Clicking a macro sends it. Drawing it never changes the tree.
 
-    constexpr const char* kQuickMenuPopup = "##chatmsg_quickmenu";
-    constexpr size_t      kPreviewLines   = 8;
-    bool s_QuickMenuOpenRequest  = false;
-    bool s_QuickMenuCloseRequest = false;
+    constexpr size_t kPreviewLines = 8;
+    bool s_QuickMenuToggleRequest = false; // its key was pressed (Nexus' keybind thread sets it via entry.cpp)
+    bool s_MenuSent               = false; // a macro clicked (or Enter) in a menu this frame started or is held
+
+    // Which folders are open in a folder-in-place list (the quick menu window; later the on-screen
+    // folder buttons' windows). Keyed by the folder row's ImGui ID, so the same folder listed under
+    // Favourites and in the tree opens on its own. Kept while the window is open, emptied when it
+    // opens again.
+    struct FolderList
+    {
+        std::unordered_set<ImGuiID> Open;
+        void Reset() { Open.clear(); }
+    };
+
+    // The hotkey quick menu window's state.
+    struct MenuWindow
+    {
+        bool       Open      = false;
+        int        Appearing = 0;     // frames left at alpha 0 while its size settles (it opens at the right place, unseen)
+        QuickWindow::Vec Anchor;      // the pointer it opened at (the spot is used instead with "Keep it here")
+        QuickWindow::Vec Pos;         // its top-left, ours: set every frame, moved by the drag strip
+        QuickWindow::Vec Size{0.0f, 0.0f}; // as drawn last
+        float      ListW     = 0.0f;  // the scrolling list's content size, as drawn last
+        float      ListH     = 0.0f;
+        float      ListShownH = 0.0f; // the list's height this frame (0: no list drawn)
+        float      OtherH    = 0.0f;  // the window's height outside the list, as drawn last
+        double     LastUse   = 0.0;   // the idle timer: the last click, scroll or typing in it
+        uint32_t   MapId     = 0;     // the map it opened on
+        bool       Dragging  = false; // the drag strip is held
+        bool       Moved     = false; // and the window moved during this drag
+        QuickWindow::Vec DragFrom;    // where the window and the pointer were when the drag started
+        QuickWindow::Vec DragMouse;
+        std::string LastQuery;        // the search text last frame (typing counts as use)
+        FolderList Folders;
+    };
+    MenuWindow s_MenuWin;
+    bool                  s_MenuKeepOpen = true;  // "Keep the quick menu open until I send a macro"
+    int                   s_MenuIdleSec  = 0;     // "Close it after N idle seconds", 0 = never
+    bool                  s_MenuLock     = false; // "Keep it here"
+    QuickWindow::Spot     s_MenuSpot;             // the remembered spot
 
     // A macro's hover preview: its note (grey), then up to kPreviewLines lines with their channels.
     // aInactive adds the line saying it isn't set for this map (the quick menu; clicking sends it).
@@ -4766,8 +4807,9 @@ namespace
 
     // One macro entry: coloured by its first line's channel, its hotkey on the right, the preview
     // on hover. Clicking sends it (sending doesn't change the tree). aDim fades a favourite that
-    // isn't active here; it still sends.
-    void DrawMenuMacro(const Node& n, const char* aName, bool aBusy, bool aDim = false)
+    // isn't active here; it still sends. True when the click started a send (or it's held for
+    // chat); s_MenuSent says so too.
+    bool DrawMenuMacro(const Node& n, const char* aName, bool aBusy, bool aDim = false)
     {
         const EChannel first = n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel;
         const std::string keys = Hotkey::Fires(n.Hotkey) ? Hotkey::Display(n.Hotkey) : std::string(); // an off hotkey isn't shown
@@ -4796,7 +4838,9 @@ namespace
                                     "turn on \"Advanced options\" on the addon's options page to send it."));
         else if (ImGui::IsItemHovered()) MacroPreviewTooltip(n, aDim);
         DrawPinContext(n);
-        if (clicked) SendMacro(n, ESendFrom::Menu);
+        if (!clicked || !SendMacro(n, ESendFrom::Menu)) return false;
+        s_MenuSent = true;
+        return true;
     }
 
     // A favourite folder as a sub-menu: everything in it, whatever the filters (what isn't active
@@ -4873,20 +4917,84 @@ namespace
         }
     }
 
-    // The quick menu's search box. The pop-up and the Quick Access menu each have their own; the
+    // --- The folder-in-place list (docs/design.md, "Quick menu window") -----------------------------
+    // A folder's contents as rows in a window of ours: a folder row opens and closes in place (an
+    // indented list under it, like the library tree) and stays as it is while you click elsewhere;
+    // a macro row sends. Used by the quick menu window (for the tree under Favourites and Recently
+    // sent, and for a favourite folder's contents) and meant for the on-screen folder buttons'
+    // windows too: it needs no search and no recent list, only the folder, where you are and the
+    // open folders. Drawing it never changes the tree (a right-click's pin is applied after).
+
+    // One folder row. True when it's open (draw its contents, then ImGui::TreePop).
+    bool FolderRow(const Node& aFolder, const char* aLabel, bool aDim, FolderList& aState)
+    {
+        const ImGuiID id = ImGui::GetID("##folder");
+        const bool open = aState.Open.count(id) != 0;
+        ImGui::SetNextItemOpen(open, ImGuiCond_Always);
+        ImVec4 color = FolderColourVec(aFolder);
+        if (aDim) color.w *= kDimAlpha;
+        ImGui::PushStyleColor(ImGuiCol_Text, color);
+        // A formatted label is drawn whole, "##" and all (SEC-052: nothing in a name is cut off).
+        const bool nowOpen = ImGui::TreeNodeEx("##folder", ImGuiTreeNodeFlags_SpanAvailWidth, "%s", aLabel);
+        ImGui::PopStyleColor();
+        if (ImGui::IsItemToggledOpen())
+        {
+            if (nowOpen) aState.Open.insert(id);
+            else aState.Open.erase(id);
+        }
+        DrawPinContext(aFolder);
+        return nowOpen;
+    }
+
+    // aFolder's contents. aAll (a favourite folder): everything inside, whatever the filters, with
+    // what isn't active here faded and sub-folders without any macro left out; otherwise only what's
+    // active here, and folders without an active macro left out (as in the quick menu's sub-menus).
+    // True when a macro in it started sending (or is held for chat).
+    bool DrawFolderList(const Node& aFolder, const Here& aHere, FolderList& aState, bool aAll)
+    {
+        const bool busy = Sender::IsBusy();
+        bool sent = false;
+        for (const auto& child : aFolder.Children)
+        {
+            const Node& n = *child;
+            ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32))); // folder and macro siblings may share a name
+            if (n.IsFolder())
+            {
+                const bool show = aAll ? QuickLists::HasActive(n, nullptr) : HasActiveMacros(n, aHere);
+                if (show && FolderRow(n, n.Name.c_str(), aAll && !HasActiveMacros(n, aHere), aState))
+                {
+                    sent = DrawFolderList(n, aHere, aState, aAll) || sent;
+                    ImGui::TreePop();
+                }
+            }
+            else
+            {
+                const bool active = IsActiveHere(n, aHere);
+                if (aAll || active)
+                {
+                    // SEC-052: the name goes through LabelText in DrawMenuMacro.
+                    sent = DrawMenuMacro(n, n.Name.c_str(), busy, !active) || sent;
+                }
+            }
+            ImGui::PopID();
+        }
+        return sent;
+    }
+
+    // The quick menu's search box. The quick menu window and the Quick Access menu each have their own; the
     // text is cleared whenever the menu wasn't drawn the frame before (it was closed).
     struct MenuSearch
     {
         char Buf[128]  = {};
         int  LastFrame = -2;
-        bool Focus     = false; // put the cursor in the box (the pop-up, when it opens)
+        ImGuiID Id     = 0;     // the box's ImGui ID (the window lets go of it when it closes)
         // The highlighted search result (up/down move it, Enter sends it), and the text it was
         // picked for: a new text starts again at the first one that can be sent.
         int         Pick = -1;
         uint64_t    PickId = 0; // the macro at Pick, so a change in the results doesn't move the pick
         std::string PickQuery;
     };
-    MenuSearch     s_PopupSearch;
+    MenuSearch     s_MenuWinSearch; // the quick menu window's
     MenuSearch     s_QaSearch;
     Search::Result s_MenuResult;
     SearchCache    s_MenuCache; // what s_MenuResult was worked out for (ActiveOnly is always true)
@@ -5014,8 +5122,8 @@ namespace
         // Enter sends the highlighted one; if none can be sent (all blocked), the menu stays open, faded.
         if (aEnter && !busy && sendable(aSearch.Pick))
         {
-            SendMacro(*found[static_cast<size_t>(aSearch.Pick)], ESendFrom::Menu);
-            ImGui::CloseCurrentPopup();
+            if (SendMacro(*found[static_cast<size_t>(aSearch.Pick)], ESendFrom::Menu)) s_MenuSent = true;
+            ImGui::CloseCurrentPopup(); // the Quick Access menu (nothing in the quick menu window: it closes on s_MenuSent)
         }
     }
 
@@ -5035,8 +5143,9 @@ namespace
     }
 
     // Above the folders: the favourites (on every map; faded where they're not active) and the
-    // recently sent macros that are active here.
-    void DrawQuickLists(const Here& aHere)
+    // recently sent macros that are active here. aInPlace (the quick menu window): a favourite
+    // folder opens in place instead of as a sub-menu.
+    void DrawQuickLists(const Here& aHere, FolderList* aInPlace)
     {
         const QuickLists::Lists ls = QuickLists::Build(s_Tree, s_Recent, s_RecentCount,
                                                        [&](const Node& n) { return IsActiveHere(n, aHere); });
@@ -5067,13 +5176,25 @@ namespace
                     ImGui::Indent(pinW);
                 }
                 if (n.IsMacro()) DrawMenuMacro(n, label(n).c_str(), busy, !f.Active);
-                else if (BeginFolderMenu(n, label(n).c_str(), !f.Active))
+                else if (aInPlace)
                 {
-                    if (!QuickLists::HasActive(n, nullptr)) ImGui::TextDisabled("%s", T("No macros in this folder yet."));
-                    DrawFavouriteFolderItems(n, aHere);
-                    ImGui::EndMenu();
+                    if (FolderRow(n, label(n).c_str(), !f.Active, *aInPlace)) // with its own pin menu
+                    {
+                        if (!QuickLists::HasActive(n, nullptr)) ImGui::TextDisabled("%s", T("No macros in this folder yet."));
+                        DrawFolderList(n, aHere, *aInPlace, true);
+                        ImGui::TreePop();
+                    }
                 }
-                if (n.IsFolder()) DrawPinContext(n);
+                else
+                {
+                    if (BeginFolderMenu(n, label(n).c_str(), !f.Active))
+                    {
+                        if (!QuickLists::HasActive(n, nullptr)) ImGui::TextDisabled("%s", T("No macros in this folder yet."));
+                        DrawFavouriteFolderItems(n, aHere);
+                        ImGui::EndMenu();
+                    }
+                    DrawPinContext(n);
+                }
                 if (pinW > 0.0f) ImGui::Unindent(pinW);
                 ImGui::PopID();
             }
@@ -5094,12 +5215,42 @@ namespace
         ImGui::Separator();
     }
 
-    void DrawQuickMenu(MenuSearch& aSearch)
+    // The scrolling list under the quick menu window's search box: as wide as what it held last
+    // frame (at least the search box) and as tall, up to what the screen allows (the whole window at
+    // most QuickWindow::kMaxHeightShare of the screen), then it scrolls inside. Its own NoNav: a
+    // click in it never gives the keyboard to the menu.
+    bool BeginMenuList(MenuWindow& w, float aMinW)
+    {
+        const float screenH = ImGui::GetIO().DisplaySize.y;
+        const float maxH    = QuickWindow::MaxListHeight(screenH, w.OtherH, ImGui::GetFrameHeightWithSpacing() * 3.0f);
+        const bool scrolls  = w.ListH > maxH;
+        const float width   = std::max(w.ListW + (scrolls ? ImGui::GetStyle().ScrollbarSize : 0.0f), aMinW);
+        const float height  = std::max(1.0f, std::min(w.ListH, maxH));
+        w.ListShownH = height;
+        return ImGui::BeginChild("##menulist", ImVec2(width, height), false, ImGuiWindowFlags_NoNav);
+    }
+
+    void EndMenuList(MenuWindow& w, bool aDrawn)
+    {
+        if (aDrawn) // what it held, for next frame's size
+        {
+            const ImGuiWindow* cw = ImGui::GetCurrentWindow();
+            w.ListW = std::max(0.0f, cw->DC.CursorMaxPos.x - cw->DC.CursorStartPos.x);
+            w.ListH = std::max(0.0f, cw->DC.CursorMaxPos.y - cw->DC.CursorStartPos.y);
+        }
+        ImGui::EndChild();
+    }
+
+    // The quick menu's contents. aWin (the hotkey window): the list under the search box scrolls
+    // inside it, and folders open in place; without it (the Quick Access right-click menu) folders
+    // are sub-menus as before.
+    void DrawQuickMenu(MenuSearch& aSearch, MenuWindow* aWin = nullptr)
     {
         const int frame = ImGui::GetFrameCount();
         if (aSearch.LastFrame != frame - 1 && aSearch.LastFrame != frame) aSearch.Buf[0] = '\0';
         aSearch.LastFrame = frame;
         s_ShownPinned.clear(); // filled by DrawQuickLists; empty while a search is shown
+        if (aWin) aWin->ListShownH = 0.0f;
 
         const Here here = WhereAmI();
         // Favourites show on every map, so the menu has something to list whenever one is marked.
@@ -5108,17 +5259,14 @@ namespace
                                                                       : T("No macros for this map."));
         else
         {
-            if (aSearch.Focus)
-            {
-                aSearch.Focus = false;
-                ImGui::SetKeyboardFocusHere();
-            }
             // As wide as its hint (it was cut off at a fixed width), and at least 220 px at the base size.
             const char* hint = T("Search (arrows pick, Enter sends)");
             ImGui::SetNextItemWidth(std::max(UiFont::Px(220.0f), ImGui::CalcTextSize(hint).x + ImGui::GetStyle().FramePadding.x * 2.0f));
+            aSearch.Id = ImGui::GetID("##menusearch");
             const bool enter = ImGui::InputTextWithHint("##menusearch", hint, aSearch.Buf, sizeof(aSearch.Buf),
                                                         ImGuiInputTextFlags_EnterReturnsTrue);
             const bool boxActive = ImGui::IsItemActive();
+            const float boxW = ImGui::GetItemRectSize().x;
             // Up and down pick a result below, so keyboard navigation (where Nexus turns it on)
             // mustn't take them and move out of the box.
             if (boxActive) GImGui->ActiveIdUsingNavDirMask |= (1u << ImGuiDir_Up) | (1u << ImGuiDir_Down);
@@ -5126,13 +5274,19 @@ namespace
                 ImGui::SetTooltip(T("Finds the macros active here by name, line text, recipient or hotkey.\n"
                                   "Up and down pick one, Enter sends it."));
             const std::string query = aSearch.Buf;
-            if (!Search::Trim(query).empty()) DrawMenuResults(here, aSearch, query, enter, boxActive);
-            else
+            const bool listDrawn = aWin ? BeginMenuList(*aWin, boxW) : true;
+            if (listDrawn)
             {
-                if (Sender::IsBusy()) ImGui::TextColored(kWarnColor, T("Sending..."));
-                DrawQuickLists(here);
-                DrawQuickMenuItems(s_Tree.Root(), here);
+                if (!Search::Trim(query).empty()) DrawMenuResults(here, aSearch, query, enter, boxActive);
+                else
+                {
+                    if (Sender::IsBusy()) ImGui::TextColored(kWarnColor, T("Sending..."));
+                    DrawQuickLists(here, aWin ? &aWin->Folders : nullptr);
+                    if (aWin) DrawFolderList(s_Tree.Root(), here, aWin->Folders, false);
+                    else DrawQuickMenuItems(s_Tree.Root(), here);
+                }
             }
+            if (aWin) EndMenuList(*aWin, listDrawn);
         }
         ApplyPinRequest(); // after every entry is drawn: a right-click's pin, unpin or move
         ImGui::Separator();
@@ -5140,28 +5294,195 @@ namespace
             s_ShowMainWindow = !s_ShowMainWindow;
     }
 
-    void DrawQuickMenuPopup()
+    // --- The quick menu window (docs/design.md, "Quick menu window") -----------------------------------
+    // Opened and closed by the quick menu's Nexus keybind. It opens at the mouse pointer (or at the
+    // remembered spot with "Keep it here" ticked), fully on the screen; a thin strip at the top drags
+    // it. With "Keep the quick menu open until I send a macro" on it stays open through clicks,
+    // folders and searches, and closes after one send; off, a click outside it closes it too. The
+    // key again, the idle timer, Escape while it has focus, a map change and the game losing focus
+    // always close it. It never takes the keyboard except in its search box when clicked (through
+    // TextInput, like every text field of ours), and no key or mouse message is stopped for it.
+
+    constexpr int kMenuAppearFrames = 3; // unseen while its list's and its own auto size settle
+    bool MumbleMoving(double aWithinSec); // below: MumbleLink's tick moved this recently
+
+    QuickWindow::Vec ScreenSize()
     {
-        if (s_QuickMenuOpenRequest)
+        const ImVec2 d = ImGui::GetIO().DisplaySize;
+        return {d.x, d.y};
+    }
+
+    void PlaceQuickMenu(MenuWindow& w)
+    {
+        const QuickWindow::Vec screen = ScreenSize();
+        // The first opening has no size yet: a guess, corrected while it's still unseen.
+        const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(260.0f), Px(320.0f)};
+        w.Pos = s_MenuLock ? QuickWindow::AtSpot(s_MenuSpot, size, screen, w.Anchor)
+                           : QuickWindow::AtPointer(w.Anchor, size, screen);
+    }
+
+    void SaveMenuSpot(const MenuWindow& w)
+    {
+        s_MenuSpot = QuickWindow::SpotFor(w.Pos, ScreenSize());
+        if (s_MenuSpot.Valid && !Storage::SaveSetting(QuickWindow::kPosSetting, QuickWindow::SpotToJson(s_MenuSpot)))
+            LogF(LOGL_WARNING, "The quick menu's place couldn't be saved.");
+    }
+
+    void OpenQuickMenuWindow()
+    {
+        MenuWindow& w = s_MenuWin;
+        const ImVec2 mouse = ImGui::GetIO().MousePos; // with the camera turning, where the game left the pointer
+        w.Open      = true;
+        w.Appearing = kMenuAppearFrames;
+        w.Anchor    = {mouse.x, mouse.y};
+        w.LastUse   = ImGui::GetTime();
+        w.MapId     = WhereAmI().MapId;
+        w.Dragging  = false;
+        w.LastQuery.clear();
+        w.Folders.Reset(); // every folder starts closed
+        PlaceQuickMenu(w);
+    }
+
+    void CloseQuickMenuWindow()
+    {
+        s_MenuWin.Open     = false;
+        s_MenuWin.Dragging = false;
+        // The search box lets go of the keyboard at once (a send is starting, or the menu is gone).
+        if (s_MenuWinSearch.Id != 0 && ImGui::GetActiveID() == s_MenuWinSearch.Id) ImGui::ClearActiveID();
+    }
+
+    // The thin strip at the top that moves the window. It adds no width of its own (the window
+    // can still shrink), and the window can't leave the screen.
+    void DrawMenuDragStrip(MenuWindow& w)
+    {
+        ImGuiWindow* win = ImGui::GetCurrentWindow();
+        const float h = std::max(Px(6.0f), std::floor(ImGui::GetFontSize() * 0.4f));
+        const ImVec2 pos = ImGui::GetCursorScreenPos();
+        const ImRect bb(pos, ImVec2(pos.x + std::max(ImGui::GetContentRegionAvail().x, Px(40.0f)), pos.y + h));
+        const ImGuiID id = win->GetID("##drag");
+        ImGui::ItemSize(ImVec2(0.0f, h));
+        if (!ImGui::ItemAdd(bb, id)) return;
+        bool hovered = false;
+        bool held    = false;
+        ImGui::ButtonBehavior(bb, id, &hovered, &held);
+        const ImU32 col = ImGui::GetColorU32(held ? ImGuiCol_SeparatorActive : hovered ? ImGuiCol_SeparatorHovered : ImGuiCol_Separator);
+        win->DrawList->AddRectFilled(bb.Min, bb.Max, col, h * 0.5f);
+        if (hovered || held) ImGui::SetMouseCursor(ImGuiMouseCursor_ResizeAll);
+        if (hovered && !held) ImGui::SetTooltip("%s", T("Drag to move the menu."));
+        const ImVec2 mouse = ImGui::GetIO().MousePos;
+        if (held)
         {
-            s_QuickMenuOpenRequest = false;
-            ImGui::OpenPopup(kQuickMenuPopup); // opens at the mouse pointer
-            s_PopupSearch.Focus = true;        // opened by key: you can type straight away
+            if (!w.Dragging) // the drag starts: moved from here, so the window follows the pointer back from an edge
+            {
+                w.Dragging   = true;
+                w.Moved      = false;
+                w.DragFrom   = w.Pos;
+                w.DragMouse  = {mouse.x, mouse.y};
+            }
+            const QuickWindow::Vec to{w.DragFrom.X + mouse.x - w.DragMouse.X, w.DragFrom.Y + mouse.y - w.DragMouse.Y};
+            const QuickWindow::Vec clamped = QuickWindow::Clamp(to, w.Size, ScreenSize());
+            if (clamped.X != w.Pos.X || clamped.Y != w.Pos.Y) w.Moved = true;
+            w.Pos     = clamped;
+            w.LastUse = ImGui::GetTime();
         }
-        if (!ImGui::BeginPopup(kQuickMenuPopup))
+        else if (w.Dragging)
         {
-            s_QuickMenuCloseRequest = false;
+            w.Dragging = false;
+            if (w.Moved && s_MenuLock) SaveMenuSpot(w); // ticked: dragging moves the remembered spot
+        }
+    }
+
+    void DrawQuickMenuWindow()
+    {
+        MenuWindow& w = s_MenuWin;
+        const bool toggled = s_QuickMenuToggleRequest;
+        s_QuickMenuToggleRequest = false;
+        if (!w.Open)
+        {
+            if (!toggled) return;
+            OpenQuickMenuWindow();
+        }
+        else if (toggled)
+        {
+            CloseQuickMenuWindow();
             return;
         }
-        if (s_QuickMenuCloseRequest)
+        const double now = ImGui::GetTime();
+        QuickWindow::Facts before;
+        before.KeepOpen    = s_MenuKeepOpen;
+        before.MapChanged  = WhereAmI().MapId != w.MapId;
+        // MumbleLink's focus flag, only while it's being written (its tick moved in the last second):
+        // stale data (character select, no MumbleLink) never closes the window.
+        before.GameFocused = !s_Mumble || !MumbleMoving(1.0) || s_Mumble->Context.IsGameFocused;
+        before.IdleOver    = QuickWindow::IdleOver(now, w.LastUse, s_MenuIdleSec);
+        if (QuickWindow::Decide(before) != QuickWindow::EClose::None)
         {
-            s_QuickMenuCloseRequest = false;
-            ImGui::CloseCurrentPopup();
+            CloseQuickMenuWindow();
+            return;
         }
-        ImGui::TextDisabled("%s", kAddonName);
-        ImGui::Separator();
-        DrawQuickMenu(s_PopupSearch);
-        ImGui::EndPopup();
+
+        const bool hidden = w.Appearing > 0;
+        if (hidden) PlaceQuickMenu(w); // with the size it has now
+        else w.Pos = QuickWindow::Clamp(w.Pos, w.Size, ScreenSize()); // a smaller screen, or it grew
+        ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
+        if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
+        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
+                                       ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
+                                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
+                                       ImGuiWindowFlags_NoNav;
+        s_MenuSent = false;
+        const bool drawn = ImGui::Begin("###chatmsg_quickmenu", nullptr, flags);
+        ImGuiWindow* win = ImGui::GetCurrentWindow();
+        if (w.Appearing == kMenuAppearFrames) ImGui::BringWindowToDisplayFront(win); // in front, without taking focus
+        if (drawn)
+        {
+            DrawMenuDragStrip(w);
+            if (ImGui::Checkbox(T("Keep it here"), &s_MenuLock))
+            {
+                if (s_MenuLock) SaveMenuSpot(w); // remembers where it is now
+                if (!Storage::SaveSetting(QuickWindow::kLockSetting, s_MenuLock))
+                    LogF(LOGL_WARNING, "The quick menu's \"Keep it here\" setting couldn't be saved.");
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Ticked: the menu opens here every time, and dragging it by the strip above moves the spot.\n"
+                                          "Unticked: it opens at the mouse pointer."));
+            ImGui::SameLine();
+            ImGui::TextDisabled("%s", kAddonName);
+            ImGui::Separator();
+            DrawQuickMenu(s_MenuWinSearch, &w);
+        }
+        const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByPopup |
+                                                    ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
+        const bool focused = ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+        w.Size   = {win->Size.x, win->Size.y};
+        w.OtherH = std::max(0.0f, win->Size.y - w.ListShownH);
+        ImGui::End();
+        if (hidden)
+        {
+            ImGui::PopStyleVar();
+            w.Appearing--;
+        }
+
+        // Any click, scroll or typing in it restarts the idle timer.
+        const ImGuiIO& io = ImGui::GetIO();
+        const bool clicked = ImGui::IsMouseClicked(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Right) ||
+                             ImGui::IsMouseClicked(ImGuiMouseButton_Middle);
+        if (hovered && (clicked || io.MouseWheel != 0.0f)) w.LastUse = now;
+        if (w.LastQuery != s_MenuWinSearch.Buf)
+        {
+            w.LastQuery = s_MenuWinSearch.Buf;
+            w.LastUse   = now;
+        }
+        QuickWindow::Facts after;
+        after.KeepOpen = s_MenuKeepOpen;
+        after.Sent     = s_MenuSent;
+        // Outside: not on the menu nor on a pop-up of it (a right-click's pin menu); a click that
+        // closed every pop-up counts.
+        after.ClickedOutside = !hidden && clicked && !hovered && GImGui->OpenPopupStack.Size == 0;
+        after.Escape         = !hidden && focused && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false);
+        s_MenuSent = false;
+        if (QuickWindow::Decide(after) != QuickWindow::EClose::None) CloseQuickMenuWindow();
     }
 
     // --- Import ----------------------------------------------------------------------------------
@@ -7027,7 +7348,7 @@ namespace
         c.Gameplay    = InGameplay();
         c.MapId       = WhereAmI().MapId;
         c.LibraryOpen = s_ShowMainWindow;
-        c.MenuOpen    = ImGui::IsPopupOpen(kQuickMenuPopup);
+        c.MenuOpen    = s_MenuWin.Open;
         c.Sending     = Sender::IsBusy();
         c.Macros      = s_Count;
         PerfRec::SetContext(c);
@@ -7051,6 +7372,8 @@ namespace
         s_MumbleTick   = s_Mumble->UITick;
         s_MumbleTickAt = ImGui::GetTime();
     }
+
+    bool MumbleMoving(double aWithinSec) { return ImGui::GetTime() - s_MumbleTickAt <= aWithinSec; }
 
     // The facts, gathered on the render thread without touching the disk (the folder's test write
     // comes from the writer thread: the newest result, or "checking...").
@@ -8791,6 +9114,36 @@ namespace
             SettingsHeading(T("Quick menu"));
             ImGui::TextWrapped(T("Quick menu: right-click the chat bubble icon in the Nexus bar, or set a key for "
                                "\"Open Chat Messages quick menu\" in Nexus > Options > Keybinds."));
+            ImGui::TextDisabled("%s", T("The key opens the quick menu as a window at the mouse pointer (while you turn the "
+                                        "camera, where the game left the pointer). Drag it by the strip at its top, and "
+                                        "tick \"Keep it here\" in it to open it at the same spot every time. The right-click "
+                                        "menu works as before."));
+            if (ImGui::Checkbox(T("Keep the quick menu open until I send a macro"), &s_MenuKeepOpen))
+            {
+                if (!Storage::SaveSetting(QuickWindow::kKeepOpenSetting, s_MenuKeepOpen))
+                    LogF(LOGL_WARNING, "The quick menu's keep-open setting couldn't be saved.");
+            }
+            HelpMarker(T("For the quick menu opened by its key (not the right-click menu). On: it stays open while you "
+                         "open folders, search or click elsewhere, and closes after you send one macro or press its key "
+                         "again. Off: a click outside it closes it too. Either way, Escape closes it while it has focus, "
+                         "and it closes when you change map or switch to another program."));
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("Close the quick menu after this many idle seconds:"));
+            ImGui::SameLine();
+            ImGui::SetNextItemWidth(Px(90.0f));
+            int idle = s_MenuIdleSec;
+            if (ImGui::InputInt("##menu_idle", &idle, 1, 10))
+            {
+                idle = QuickWindow::ClampIdle(idle);
+                if (idle != s_MenuIdleSec)
+                {
+                    s_MenuIdleSec = idle;
+                    if (!Storage::SaveSetting(QuickWindow::kIdleSetting, s_MenuIdleSec))
+                        LogF(LOGL_WARNING, "The quick menu's idle setting couldn't be saved.");
+                }
+            }
+            HelpMarker(T("Idle means no click, scroll or typing in the quick menu window. 0 = never (the default), "
+                         "up to 120. It works with \"Keep the quick menu open\" on or off."));
             ImGui::AlignTextToFramePadding();
             ImGui::TextUnformatted(T("Recently sent in the quick menu:"));
             ImGui::SameLine();
@@ -8899,6 +9252,10 @@ void Ui::Init()
         s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
         s_WaitForChat    = ChatWait::OnFromSettings(settings);    // off by default
         s_WaitForChatSec = ChatWait::DelayFromSettings(settings); // 2-10 s, 2 by default
+        s_MenuKeepOpen   = QuickWindow::KeepOpenFromSettings(settings); // on by default
+        s_MenuIdleSec    = QuickWindow::IdleFromSettings(settings);     // 0-120 s, 0 (never) by default
+        s_MenuLock       = QuickWindow::LockFromSettings(settings);     // off by default
+        s_MenuSpot       = QuickWindow::SpotFromSettings(settings);
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
         s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
@@ -9119,6 +9476,9 @@ void Ui::Shutdown()
     s_RestoreName.clear();
     s_RestoreOpenRequest = false;
     s_UndoIsRestore = false;
+    s_MenuWin = MenuWindow{};
+    s_QuickMenuToggleRequest = false;
+    s_MenuSent = false;
 }
 
 void Ui::Render()
@@ -9134,7 +9494,7 @@ void Ui::Render()
         WatchMap();
         SyncLinks(false);
         HandleHotkeys();
-        if (s_ShowMainWindow || ImGui::IsPopupOpen(kQuickMenuPopup)) WarmSearch(); // the first search finds the cache ready
+        if (s_ShowMainWindow || s_MenuWin.Open) WarmSearch(); // the first search finds the cache ready
     }
     UiFont::NewFrame();
     bool newCursor = false;
@@ -9200,7 +9560,7 @@ void Ui::Render()
 #endif
     {
         const PerfRec::Scope perf(Perf::Section::QuickMenu);
-        DrawQuickMenuPopup();
+        DrawQuickMenuWindow();
     }
     {
         const PerfRec::Scope perf(Perf::Section::Windows);
@@ -9258,8 +9618,6 @@ void Ui::RenderQuickAccessMenu()
 
 void Ui::ToggleQuickMenu()
 {
-    // ImGui::IsPopupOpen only sees popups at the current ID level, which is ours here (root).
-    if (ImGui::IsPopupOpen(kQuickMenuPopup)) s_QuickMenuCloseRequest = true;
-    else s_QuickMenuOpenRequest = true;
+    s_QuickMenuToggleRequest = true; // DrawQuickMenuWindow opens or closes it
 }
 bool* Ui::MainWindowOpenFlag() { return &s_ShowMainWindow; }

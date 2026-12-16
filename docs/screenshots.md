@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 69).
+  next one (the last given is 74).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -131,14 +131,15 @@ Chat visible, in a party or squad if you can (so every line shows), and the libr
 
 ### 6. The quick menu
 
-A few favourites (one a folder, three of them pinned, one not active on this map), a few macros sent recently, and a macro with a note.
+A few favourites (one a folder, three of them pinned, one not active on this map), a few macros sent recently, a macro with a note, a folder with a sub-folder, and a key set for **Open Chat Messages quick menu** (Nexus > Options > Keybinds) for the window shots (`quick-menu-search.png`, `quick-menu-window.png`).
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 3 | `quick-menu.png` | The quick menu open from right-clicking the chat bubble icon: the empty search box at the top, nested folders under it, and the mouse over a macro (one with a note) so its note and line preview show. | README, Sending macros | Captured (2026-11-25), retake |
-| 22 | `quick-menu-search.png` | The quick menu pop-up (opened by its key) with a word typed in its search box that finds three or more macros: the flat result list with each macro's folders in brackets, the second result highlighted with the down arrow (since 2026-12-02), and the mouse over another so its preview shows. | Sending macros | Needed |
-| 35 | `quick-menu-favourites.png` | The quick menu with 2-3 **Favourites** (one a folder opened as a sub-menu, one faded because it isn't active on this map) and 2-3 **Recently sent** macros above the folders (each with its folders in brackets), and the library behind it showing a favourite with `*` after its name. | Sending macros | Needed |
+| 22 | `quick-menu-search.png` | The quick menu window (opened by its key, since 2026-12-16 a window with a thin strip and **Keep it here** at its top) with a word typed in its search box (click the box first) that finds three or more macros: the flat result list with each macro's folders in brackets, the second result highlighted with the down arrow (since 2026-12-02), and the mouse over another so its preview shows. | Sending macros | Needed |
+| 35 | `quick-menu-favourites.png` | The quick menu from right-clicking the chat bubble icon with 2-3 **Favourites** (one a folder opened as a sub-menu, one faded because it isn't active on this map) and 2-3 **Recently sent** macros above the folders (each with its folders in brackets), and the library behind it showing a favourite with `*` after its name. | Sending macros | Needed |
 | 70 | `quick-menu-pinned.png` | With **Advanced options** off (the same with it on): the quick menu with 3 pinned **Favourites** (each with a small pin at its left; one faded because it isn't active on this map) above 1-2 favourites that aren't pinned (their names lined up with the pinned ones), then **Recently sent**. Right-click a pinned row so the small menu shows **Unpin**, **Move up**, **Move down**. Crop to the quick menu. | Sending macros | Needed |
+| 73 | `quick-menu-window.png` | With **Advanced options** off (the same with it on): the quick menu window opened by its key over the game: the thin strip at the top, **Keep it here** (unticked) and the addon's name, the empty search box, **Favourites** (one favourite folder opened in place, indented under it), and in the folders below one folder opened in place with a sub-folder open inside it (rows indented like the library tree), **Open macro library** at the bottom. The mouse over the strip so its "Drag to move the menu." tooltip shows. Crop to the window and a little of the game around it. | Sending macros | Needed |
 
 ### 7. Import and export
 
@@ -158,6 +159,7 @@ The addon's page in **Nexus > Options** (and our own Settings window, for `setti
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 72 | `pinned-settings-list.png` | With **Advanced options** off: our Settings window, **Library** tab, **Quick menu** part: **Recently sent in the quick menu** and under it **Pinned favourites, in the order they're listed** with 3 rows (grab handle, name with its folders in brackets, up and down arrows, **X**), one handle being dragged so the drop line shows. Crop to that part. | Sending macros | Needed |
+| 74 | `quick-menu-settings.png` | With **Advanced options** off: our Settings window, **Library** tab, **Quick menu** part: the line about the key, the grey text about the window, the pointer and **Keep it here**, **Keep the quick menu open until I send a macro** (ticked) with its **[?]**, and **Close the quick menu after this many idle seconds:** with its box (0) and **[?]**, above **Recently sent in the quick menu**. The mouse over the first **[?]** so its tooltip shows. Crop to that part. | Sending macros | Needed |
 | 28 | `options-links.png` | The bottom of the addon's page in Nexus > Options (the version and links moved there on 2026-12-04, under a line): the line, the version, the build stamp, the **Chat Messages on GitHub** and **ArenaNet's macro policy** links (the mouse over the policy link, so its address shows) and the line about the policy under them. | ArenaNet's policies | Needed |
 | 23 | `language-options.png` | The addon's page in Nexus > Options, **Look and language** tab, with the **Language** dropdown open: **Follow Nexus (...)**, English (US), Deutsch, Español, Français with their percentages, and under it **Use language files from the localization folder** unticked (the default) with its grey line. **Advanced options** off (it makes no difference here). | Languages | Needed |
 | 41 | `language-own-files.png` | The same section with **Use language files from the localization folder** ticked: the **Open localization folder** / **Reload language files** buttons and the text under them, and a file of your own in the dropdown (e.g. **Nederlands (0%) - file from your localization folder**, from in-game check Q6). | Languages | Needed |
