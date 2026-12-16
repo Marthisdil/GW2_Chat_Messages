@@ -589,7 +589,7 @@ namespace
             std::string Result;
             ~Restore()
             {
-                try { Run(); } catch (...) {} // a destructor must not throw (out of memory)
+                try { Run(); } catch (...) {} // NOLINT(bugprone-empty-catch): a destructor must not throw (out of memory)
             }
             void Run()
             {
