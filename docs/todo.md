@@ -1393,7 +1393,7 @@ options: no.
 Details: `docs/design.md`, "On-screen buttons" (its last point says how chained macros will plug
 in). In-game session AN; screenshots #75 and #76. Advanced options: no.
 
-### f) ~~One New button in the library~~ (added 2026-12-16, owner; built 2026-12-16, [PR #PRNUM](https://github.com/Marthisdil/GW2_Chat_Messages/pull/PRNUM))
+### f) ~~One New button in the library~~ (added 2026-12-16, owner; built 2026-12-16, [PR #251](https://github.com/Marthisdil/GW2_Chat_Messages/pull/251))
 
 Details: `docs/design.md`, "The New button" (**New** > **Macro**, **Folder**, **Button** with its
 picker, and a greyed **Chained macro** for section 3, item e). In-game session AO (V7, V9 and W2
