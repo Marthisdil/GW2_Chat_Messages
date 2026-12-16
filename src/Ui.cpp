@@ -35,6 +35,7 @@
 
 #include "Advanced.h"
 #include "Backups.h"
+#include "ButtonPicker.h"
 #include "BuildStamp.h"
 #include "HostInfo.h"
 #include "ChatLine.h"
@@ -4628,7 +4629,7 @@ namespace
                 DrawTrashDetails(s_Tree.Trash()[static_cast<size_t>(ti)]);
                 return;
             }
-            ImGui::TextDisabled(T("Select a folder or macro, or make one with New macro."));
+            ImGui::TextDisabled(T("Select a folder or macro, or make one with the New button."));
             ImGui::Spacing();
             ImGui::TextWrapped(T("Right-click an item for more options. Drag items to move them: drop on the middle "
                                "of a folder to put them inside it, or above or below an item to place them next to it."));
@@ -5647,23 +5648,33 @@ namespace
             LogF(LOGL_WARNING, "The \"show on-screen buttons\" setting couldn't be saved.");
     }
 
+    // Ticks or unticks an item's "Show a button on the screen" box: the box's and the New > Button
+    // picker's one way to do it (a new button starts at OnScreenButtons::DefaultPos; an entry kept
+    // from before keeps its place). aWhat: what the user did, for the error window. False when
+    // every place is taken.
+    bool SetScreenButton(const Node& aNode, bool aOn, const char* aWhat)
+    {
+        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn);
+        if (r == OnScreenButtons::ESet::Full)
+        {
+            ShowError(aWhat, Localization::Fmt(TR("You can have up to %d on-screen buttons. Untick one first, then tick \"%s\"."),
+                                               static_cast<int>(OnScreenButtons::kMaxButtons), aNode.Name.c_str()));
+            return false;
+        }
+        if (r == OnScreenButtons::ESet::Changed)
+        {
+            if (aOn) SetScreenButtonsShown(true); // hidden with the keybind: ticking one shows them again
+            SaveScreenButtons();
+        }
+        return true;
+    }
+
     // The editor's "Show a button on the screen" box (a macro's first section, a folder's details).
     void DrawScreenButtonBox(const Node& aNode)
     {
         bool on = s_Buttons.IsShown(aNode.Id);
         if (ImGui::Checkbox(T("Show a button on the screen"), &on))
-        {
-            const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, on);
-            if (r == OnScreenButtons::ESet::Full)
-                ShowError(T("Ticked Show a button on the screen"),
-                          Localization::Fmt(TR("You can have up to %d on-screen buttons. Untick one first, then tick \"%s\"."),
-                                            static_cast<int>(OnScreenButtons::kMaxButtons), aNode.Name.c_str()));
-            else if (r == OnScreenButtons::ESet::Changed)
-            {
-                if (on) SetScreenButtonsShown(true); // hidden with the keybind: ticking one shows them again
-                SaveScreenButtons();
-            }
-        }
+            SetScreenButton(aNode, on, T("Ticked Show a button on the screen"));
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", aNode.IsFolder()
                                         ? T("Puts a button for this folder on the screen: a click opens a list of what's in it.\n"
@@ -7063,19 +7074,227 @@ namespace
         return clicked;
     }
 
+    // --- The New button (docs/design.md, "The New button") ---------------------------------------
+    // One "New" button with a menu: Macro and Folder do what the old New macro and New folder
+    // buttons did (the new item goes into the selected folder, the selected macro's folder, or the
+    // top level); Button opens the picker below; Chained macro is greyed until chained macros are
+    // built (docs/todo.md), then it joins their create flow. Not behind Advanced options.
+
+    // The button: "New" and a down arrow, drawn (the fonts may not have a "v" arrow glyph).
+    bool NewMenuButton()
+    {
+        const char* label = T("New");
+        const ImGuiStyle& st = ImGui::GetStyle();
+        const float textW = ImGui::CalcTextSize(label).x;
+        const float arrow = ImGui::GetFontSize();
+        const ImVec2 size(st.FramePadding.x * 2.0f + textW + st.ItemInnerSpacing.x + arrow, ImGui::GetFrameHeight());
+        const bool clicked = ImGui::Button("##new_menu", size);
+        const ImVec2 min = ImGui::GetItemRectMin();
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        const ImU32 col = ImGui::GetColorU32(ImGuiCol_Text);
+        dl->AddText(ImVec2(min.x + st.FramePadding.x, min.y + st.FramePadding.y), col, label);
+        ImGui::RenderArrow(dl, ImVec2(min.x + st.FramePadding.x + textW + st.ItemInnerSpacing.x, min.y + st.FramePadding.y),
+                           col, ImGuiDir_Down, 1.0f);
+        return clicked;
+    }
+
+    // New > Button: a search box above the library's folders and macros (every folder open, the
+    // trash bin left out; ButtonPicker::Build). Its rows are built when it opens, when the search
+    // text, the library or the language changes, and every kCacheRefreshSec: never a walk of the
+    // library per frame. A pick does what its "Show a button on the screen" box does
+    // (SetScreenButton), or shows the buttons again if it already has one, then selects it.
+    constexpr const char* kButtonPickerPopup = "##button_picker";
+    struct ButtonPickerState
+    {
+        bool                           Focus = false;
+        std::string                    Query;
+        bool                           Valid = false; // the rows below are for these:
+        std::string                    BuiltFor;
+        uint64_t                       Gen   = 0;
+        const void*                    Lang  = nullptr;
+        double                         At    = 0.0;
+        Search::Result                 Found;
+        std::vector<ButtonPicker::Row> Rows;
+    };
+    ButtonPickerState s_Picker;
+
+    void OpenButtonPicker()
+    {
+        s_Picker       = ButtonPickerState{};
+        s_Picker.Focus = true;
+        ImGui::OpenPopup(kButtonPickerPopup);
+    }
+
+    void UpdateButtonPickerRows()
+    {
+        ButtonPickerState& p = s_Picker;
+        const double now = ImGui::GetTime();
+        if (p.Valid && p.BuiltFor == p.Query && p.Gen == s_TreeGen && p.Lang == Localization::Active() && now >= p.At &&
+            now - p.At < kCacheRefreshSec)
+            return;
+        p.Valid    = true;
+        p.BuiltFor = p.Query;
+        p.Gen      = s_TreeGen;
+        p.Lang     = Localization::Active();
+        p.At       = now;
+        RunSearch(p.Query, Search::Where{}, p.Found);
+        ButtonPicker::Build(s_Tree.Root(), p.Found, p.Rows);
+    }
+
+    // A pick in the picker (after the list is drawn: never while drawing it).
+    void PickForButton(uint64_t aId)
+    {
+        const Node* n = s_Tree.Find(aId);
+        if (!n) return;
+        switch (ButtonPicker::Decide(s_Buttons.IsShown(aId), s_ButtonsAllShown))
+        {
+        case ButtonPicker::EPick::Tick:    SetScreenButton(*n, true, T("Picked a macro or folder under New > Button")); break;
+        case ButtonPicker::EPick::ShowAll: SetScreenButtonsShown(true); break;
+        case ButtonPicker::EPick::Nothing: break;
+        }
+        s_OpenInLibraryId = aId; // selected before the library draws next, its folders opened
+    }
+
+    void DrawButtonPicker()
+    {
+        if (!ImGui::BeginPopup(kButtonPickerPopup))
+        {
+            if (s_Picker.Valid) s_Picker = ButtonPickerState{}; // closed: let the list go
+            return;
+        }
+        const ImGuiStyle& st = ImGui::GetStyle();
+        const float width = Px(320.0f);
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
+        ImGui::TextUnformatted(T("Put a button on the screen for:"));
+        if (!s_ButtonsAllShown)
+            ImGui::TextDisabled("%s", T("On-screen buttons are hidden now. Picking one shows them again."));
+        if (s_Picker.Focus)
+        {
+            ImGui::SetKeyboardFocusHere();
+            s_Picker.Focus = false;
+        }
+        ImGui::SetNextItemWidth(width);
+        // Escape in the box clears it, as in the library's search box; Escape elsewhere closes. Its
+        // text is noted first: ImGui puts back what the box held when it was clicked on Escape.
+        const bool hadText = !s_Picker.Query.empty();
+        InputString("##button_picker_search", T("Search"), s_Picker.Query);
+        const bool escape  = ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false);
+        bool       cleared = false;
+        if (escape && ImGui::IsItemDeactivated() && (hadText || !s_Picker.Query.empty()))
+        {
+            s_Picker.Query.clear();
+            cleared = true;
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Finds folders and macros as the library's search box does: by name, the text of\n"
+                                      "their lines, a whisper's recipient, their hotkey or note."));
+        UpdateButtonPickerRows();
+        const std::vector<ButtonPicker::Row>& rows = s_Picker.Rows;
+
+        uint64_t picked = 0;
+        ImGui::BeginChild("##button_picker_rows", ImVec2(width, Px(280.0f)), true, ImGuiWindowFlags_HorizontalScrollbar);
+        ImGui::PushTextWrapPos(-1.0f); // one line per row: the clipper needs rows of one height
+        if (rows.empty())
+            ImGui::TextDisabled("%s", Search::Trim(s_Picker.Query).empty() ? T("Your library is empty. Make a macro or a folder first.")
+                                                                           : T("Nothing matches."));
+        const char* hasButton = T("has a button");
+        ImGuiListClipper clip;
+        clip.Begin(static_cast<int>(rows.size()));
+        while (clip.Step())
+            for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i)
+            {
+                const ButtonPicker::Row& r = rows[static_cast<size_t>(i)];
+                const bool has = s_Buttons.IsShown(r.Id);
+                ImGui::PushID(i);
+                const float indent = Px(16.0f) * static_cast<float>(r.Depth);
+                if (indent > 0.0f) ImGui::Indent(indent);
+                // The name is drawn as text, so a "##" in it shows as typed.
+                const ImVec2 at = ImGui::GetCursorPos();
+                if (ImGui::Selectable("##row", false)) picked = r.Id;
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("%s", has ? (s_ButtonsAllShown ? T("It has a button on the screen already. Picking it selects it in the library.")
+                                                                     : T("It has a button already. Picking it shows the on-screen buttons again\n"
+                                                                         "and selects it in the library."))
+                                                : r.Folder ? T("Puts a button for this folder on the screen, as its\n"
+                                                               "\"Show a button on the screen\" box does, and selects it.")
+                                                           : T("Puts a button for this macro on the screen, as its\n"
+                                                               "\"Show a button on the screen\" box does, and selects it."));
+                ImGui::SetCursorPos(at);
+                if (r.Match)
+                {
+                    const ImVec2 min = ImGui::GetCursorScreenPos();
+                    const ImVec2 size = ImGui::CalcTextSize(r.Name.c_str());
+                    ImGui::GetWindowDrawList()->AddRectFilled(min, ImVec2(min.x + size.x, min.y + size.y), kSearchHighlight);
+                }
+                if (r.Folder)
+                {
+                    const FolderColours::Entry* e = FolderColours::Find(r.Colour);
+                    ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor, "%s", r.Name.c_str());
+                }
+                else ImGui::TextUnformatted(r.Name.c_str());
+                if (has)
+                {
+                    ImGui::SameLine(0.0f, st.ItemSpacing.x * 2.0f);
+                    ImGui::TextDisabled("(%s)", hasButton);
+                }
+                if (indent > 0.0f) ImGui::Unindent(indent);
+                ImGui::PopID();
+            }
+        ImGui::PopTextWrapPos();
+        ImGui::EndChild();
+        if (ImGui::Button(T("Cancel"))) ImGui::CloseCurrentPopup();
+        if (escape && !cleared && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows))
+            ImGui::CloseCurrentPopup();
+        if (picked) ImGui::CloseCurrentPopup();
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+        if (picked) PickForButton(picked);
+    }
+
     void DrawToolbar()
     {
         Node& into = InsertFolder();
         const bool canNest = into.Parent == nullptr || Tree::FolderLevel(into) < kMaxFolderDepth;
         UiFont::Row row; // buttons that don't fit continue on the next line
-        if (ImGui::Button(T("New folder")))
+        // New: its menu's picks are acted on after the menu ends, so the name pop-up and the
+        // picker open at the library window's level (never from inside another pop-up).
+        if (NewMenuButton()) ImGui::OpenPopup("##new_menu");
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Make a macro or a folder (it goes into the folder that's selected),\n"
+                                      "or put a button on the screen for one you have."));
+        enum class ENew { None, Macro, Folder, Button };
+        ENew pick = ENew::None;
+        if (ImGui::BeginPopup("##new_menu"))
         {
-            if (canNest) OpenNamePopup(ENameMode::NewFolder, into.Id);
-            else ShowError(Fmt(T("Clicked New folder with \"%s\" selected"), into.Name.c_str()),
-                           Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
+            if (ImGui::MenuItem(T("Macro"))) pick = ENew::Macro;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("A new macro in the folder that's selected (or the selected macro's folder),\n"
+                                          "else at the top level."));
+            if (ImGui::MenuItem(T("Folder"))) pick = ENew::Folder;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("A new folder in the folder that's selected (or the selected macro's folder),\n"
+                                          "else at the top level."));
+            if (ImGui::MenuItem(T("Button"))) pick = ENew::Button;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Puts a button on the screen for one of your macros or folders."));
+            ImGui::MenuItem(T("Chained macro"), nullptr, false, false);
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", T("Comes with chained macros, a later update: one button that steps\n"
+                                          "through a list of macros."));
+            ImGui::EndPopup();
         }
-        row.Next(UiFont::ButtonWidth(T("New macro")));
-        if (ImGui::Button(T("New macro"))) OpenNamePopup(ENameMode::NewMacro, into.Id);
+        switch (pick)
+        {
+        case ENew::Macro: OpenNamePopup(ENameMode::NewMacro, into.Id); break;
+        case ENew::Folder:
+            if (canNest) OpenNamePopup(ENameMode::NewFolder, into.Id);
+            else ShowError(Fmt(T("Clicked New > Folder with \"%s\" selected"), into.Name.c_str()),
+                           Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
+            break;
+        case ENew::Button: OpenButtonPicker(); break;
+        case ENew::None:   break;
+        }
+        DrawButtonPicker();
         // A wider gap starts the next group (making, the view, sharing, settings), unless it wraps.
         const auto nextGroup = [&row](float aWidth)
         {
@@ -7302,7 +7521,7 @@ namespace
         DrawSearchSummary();
         if (s_Tree.Root().Children.empty())
         {
-            ImGui::TextWrapped(T("No macros yet. Click New macro, or add the example macros in Settings."));
+            ImGui::TextWrapped(T("No macros yet. Click New, then Macro, or add the example macros in Settings."));
         }
         DrawTree();
         ImGui::PopTextWrapPos();
@@ -10133,6 +10352,7 @@ void Ui::Shutdown()
     s_ButtonsAllShown = true;
     s_ButtonsToggleRequest = false;
     s_OpenInLibraryId = 0;
+    s_Picker = ButtonPickerState{};
     s_ButtonRefs.clear();
     s_ButtonRefsTree = ~0ull;
     s_ButtonWins.clear();

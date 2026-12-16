@@ -29,6 +29,7 @@ void RunMapCatalogTests();
 void RunCooldownTests();
 void RunQuickWindowTests();
 void RunOnScreenButtonsTests();
+void RunButtonPickerTests();
 void RunRandomLineTests();
 void RunCodePageTests();
 void RunPasteRulesTests();
@@ -77,6 +78,7 @@ int main()
     RunCooldownTests();
     RunQuickWindowTests();
     RunOnScreenButtonsTests();
+    RunButtonPickerTests();
     RunRandomLineTests();
     RunCodePageTests();
     RunPasteRulesTests();

@@ -20,8 +20,8 @@ game, with a welcome in front of it (framed in yellow, like the tour). The welco
 window?** It stays until you answer it (closing the library leaves it open), and if you close
 the game first, it asks again next time.
 
-The tour has eight steps. Each one outlines a part of the window in yellow (the tree, New
-folder and New macro, the search box, a macro's **Send now** and **Preview**, its lines and its
+The tour has eight steps. Each one outlines a part of the window in yellow (the tree, the New
+button, the search box, a macro's **Send now** and **Preview**, its lines and its
 folding sections) with a box beside it, framed in the same yellow; the last two tell you about the quick menu and the
 options page. It opens the Examples folder and shows you one of its macros (**Two channels**).
 **Back** and **Next** move between the steps, and **Skip the tour** stops it. Closing the
@@ -80,16 +80,23 @@ Examples
 - Folders can be nested up to **6 levels** deep, for example *Raids › Wing 3 › Escort*. Macros can
   sit in any folder, or at the top level.
 - Names are up to 100 characters. Two items in the same folder can't have the same name.
-- **New folder** and **New macro** at the top create the item in the folder shown as "New items
-  go into: ..." (the selected folder, or the top level).
+- The **New** button at the top (with a small down arrow) opens a menu. **Macro** and **Folder**
+  create the item in the folder shown as "New items go into: ..." (the selected folder, or the
+  top level).
 - A new macro starts with one empty line to **Current** (the chat tab that's open), with the
   cursor in its message box: type the message, or pick another channel first.
-- **New folder** is refused where the folder would go past level 6.
+- **New** > **Folder** is refused where the folder would go past level 6.
+- **New** > **Button** puts a button on the screen for a macro or folder you already have: pick it
+  from a searchable list (see [On-screen buttons](Sending-Macros#on-screen-buttons)).
+- **New** > **Chained macro** is greyed out until chained macros arrive, in a later update.
 - When you create or rename a folder, the name box also has **Active in:** PvE, WvW, PvP: the
   game modes everything in the folder is limited to (see
   [Filters on folders](Filters#filters-on-folders)).
 
 ![The New folder name box with "Active in:"](../images/new-folder-modes.png)
+
+<!-- screenshot: new-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the toolbar's New menu open, with Chained macro greyed.*
 
 ### Folder colours
 
@@ -221,8 +228,9 @@ faded, and hovering one says what to clear.
 
 The buttons are in groups:
 
-- **New folder** / **New macro**: they go into the selected folder (the line under the toolbar
-  says which).
+- **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
+  the toolbar says which), **Button** (a button on the screen for a macro or folder you have)
+  and **Chained macro** (greyed out for now).
 - **Expand all** / **Collapse all**, and **Sort A-Z**: sorts every folder, folders first and then
   macros, each alphabetically.
 - **Import and export**: a menu with **Import...**, **Export all**, **Export some...** and
@@ -240,8 +248,9 @@ When the window is too narrow, the buttons that don't fit continue on the next l
 <!-- screenshot: help-menu.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the toolbar's Help (?) menu open.*
 
-With nothing in the library yet, the tree says so and points to **New macro**, and to the
-example macros in the settings (**Add the example macros**, Library tab).
+With nothing in the library yet, the tree says "No macros yet. Click New, then Macro, or add the
+example macros in Settings." (**Add the example macros**, Library tab). With nothing selected,
+the details pane says "Select a folder or macro, or make one with the New button."
 
 ## Settings
 

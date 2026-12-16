@@ -221,44 +221,11 @@ Decided (owner, 2026-12-16):
 - **Kept up to date:** every PR that adds a main feature updates the guide in the same PR (the
   wiki rule already asks for the right pages; this page joins that list).
 - Steps to cover: make a macro, make a folder, send it, mark a favourite, pin it, put a button on
-  the screen, and where the settings and the Help (?) menu are. It follows the **New** button of
-  item g below once that is built.
+  the screen, and where the settings and the Help (?) menu are. It follows the **New** button
+  (built 2026-12-16: section 7, item f; `docs/design.md`, "The New button"): **New** > **Macro**,
+  **New** > **Folder**, and **New** > **Button** for an on-screen button.
 - **Advanced options: n/a** (documentation, not a feature of the addon).
 - **Model:** Sonnet (docs only).
-
-### g) One **New** button in the library (added 2026-12-16, owner)
-
-**The owner's request (2026-12-16, verbatim):**
-
-```text
-Change New Macro and New Folder buttons on the library to just a New button. When clicked, a dropdown opens allowing you to select from Macro, Folder, Button, and Chained Macro (greyed out until we add that feature). Clicking Macro opens the new macro process at the current location (top level if nothing, folder if in a folder). Same for new folder (actions work same as if clicking the current New Macro or New Folder buttons). New Button opens a selection where the user can select an existing macro or folder to create the button for (and if there's a checkbox associated to the macro/folder in the library now to create a button, check it - process same as if they created one from the library). Same for the Chained Macro function (will attach to the new feature once implemented)
-```
-
-Decided (owner, 2026-12-16):
-- **The button:** a single **New ▾** in the toolbar replaces **New macro** and **New folder**. The
-  dropdown lists **Macro**, **Folder**, **Button** and **Chained macro**. **Macro** and **Folder**
-  do exactly what the two old buttons did (the new item goes where the selection is: inside the
-  selected folder, else at the top level).
-- **Button picker:** **Button** opens a picker of existing macros and folders. An item that
-  already has a button on the screen is marked "has a button"; choosing it makes its button
-  visible again if it was hidden, and never creates a duplicate, since there is one button per
-  macro or folder (as built, `docs/design.md`, "On-screen buttons"). Choosing any other item ticks
-  **Show a button on the screen** on it, exactly like the library box.
-- **Chained macro** is greyed out, with a tooltip saying chains aren't there yet, until chained
-  macros are built (section 3, "Chained macros"); then it opens the same kind of picker for a
-  chain's button.
-- **To update when it's built** (they all point at the old buttons): the screenshots in
-  `docs/screenshots.md` that show the toolbar, the in-game checks in `docs/in-game-tests.md` that
-  press **New macro** or **New folder** (mark them `*(re-test: ...)*`), the welcome tour's toolbar
-  step (`src/Welcome.cpp`, "New folder and New macro", a `TX` text, translated in de, fr and es),
-  the wiki pages that name the buttons (The macro library, Editing macros), and the Quick Start
-  Guide (item f).
-- **Frame rate:** a button and a pop-up; the picker builds its list when it opens (cached on
-  `s_TreeGen`), never per frame.
-- **Advanced options: no.** It is how every player creates things: not rare, not surprising, and
-  nothing to do with ArenaNet's macro policy. It works the same with the box off and on (the
-  Chained macro entry is shown greyed either way).
-
 
 ## 2. Requests from players
 
@@ -394,7 +361,9 @@ to point at a macro and one send path. **The single button is built (2026-12-16)
 chain's window is `DrawScreenButtonWindow` (`src/Ui.cpp`, rules in `src/OnScreenButtons.*`) with
 the main button drawn by `DrawScreenButtonFace`, plus a Prev/Next row and a step counter; its
 entry goes in the same `"screen_buttons"` list (a new `OnScreenButtons::EKind`), and its tooltip
-extends `ScreenButtonTooltip`. Still to settle for chains: the five points under "Still to settle
+extends `ScreenButtonTooltip`. The library's **New** menu already has a greyed **Chained macro**
+entry (built 2026-12-16, `docs/design.md`, "The New button"): when chains are built it opens
+their create flow. Still to settle for chains: the five points under "Still to settle
 when we build it" below.
 
 A **chain** is a named, re-orderable list of macros with one button to send the current one,
@@ -1423,6 +1392,12 @@ options: no.
 
 Details: `docs/design.md`, "On-screen buttons" (its last point says how chained macros will plug
 in). In-game session AN; screenshots #75 and #76. Advanced options: no.
+
+### f) ~~One New button in the library~~ (added 2026-12-16, owner; built 2026-12-16, [PR #251](https://github.com/Marthisdil/GW2_Chat_Messages/pull/251))
+
+Details: `docs/design.md`, "The New button" (**New** > **Macro**, **Folder**, **Button** with its
+picker, and a greyed **Chained macro** for section 3, item e). In-game session AO (V7, V9 and W2
+re-tests); screenshots #77 and #78. Advanced options: no.
 
 
 ## 8. Removed
