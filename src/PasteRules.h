@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
-// The paste path's rules (docs/design.md, "Pasting characters the code page lacks"; docs/todo.md's
+// The paste path's rules (docs/design.md, "Pasting characters the code page lacks"; docs/todo.md's section 7
 // plan, step 4's B, decided 2026-12-12): a line with a character the PC's code page lacks
 // (CodePage::Missing) is pasted into chat with a real Ctrl+V, but only when every such character
 // is on the allow-list below; anything else is refused, as before.
