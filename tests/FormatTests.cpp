@@ -69,7 +69,7 @@ namespace
 
         // Written back: the current format, who saved it, what it is, and no empty filters.
         const json out = t.ToJson();
-        CHECK(out.value("format", 0) == kFormatVersion);
+        CHECK(out.value("format", 0) == kFormatWithoutChains); // no chains: still format 1
         CHECK(out.value("saved_by", std::string()).size() > 0 && out.value("kind", std::string()) == "library");
         const std::string dumped = out.dump();
         CHECK(dumped.find("\"cooldown_sec\":30") != std::string::npos);
@@ -246,14 +246,14 @@ namespace
         const Node* f = Child(t.Root(), "F");
         if (!f) { CHECK(false); return; }
         const json e = Exchange::ExportJson({f});
-        CHECK(e.value("kind", std::string()) == "export" && e.value("format", 0) == kFormatVersion);
+        CHECK(e.value("kind", std::string()) == "export" && e.value("format", 0) == kFormatWithoutChains);
         CHECK(!e.value("saved_by", std::string()).empty());
         // Kept fields go along.
         CHECK(e.dump().find("guild_hall") != std::string::npos && e.dump().find("pinned_at") != std::string::npos);
 
         // An export from a newer version still imports, with a warning, and is marked in the preview.
         json newer = e;
-        newer["format"] = 2;
+        newer["format"] = kFormatVersion + 1;
         newer["saved_by"] = "2099.01.01.0000.Rel";
         const Exchange::Package p = Exchange::FromJsonText(newer.dump());
         CHECK(p.Ok() && p.Items.FromNewerVersion());
@@ -341,7 +341,7 @@ namespace
             {"type":"folder","id":"0000000000000003","name":"B","colour":"mauve_2","children":[]}]}})");
         Tree t;
         std::vector<std::string> w;
-        CHECK(t.FromJson(j, &w) && w.empty() && kFormatVersion == 1);
+        CHECK(t.FromJson(j, &w) && w.empty() && t.Format() == kFormatWithoutChains); // additive: still format 1
         const Node* a = Child(t.Root(), "A");
         const Node* b = Child(t.Root(), "B");
         CHECK(a && a->Colour == "blue" && !a->Extra);

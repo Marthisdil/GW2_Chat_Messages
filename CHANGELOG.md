@@ -31,8 +31,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   of order: moving a macro in asks first when it would lose one, and moving it out doesn't bring
   them back. Chains have a colour and a filter like folders, are found by the search, go to the
   trash bin and come back whole, and are exported and imported (always under **Chains**). The
-  window to step through a chain with **Prev** and **Next** comes in a later update. An older
-  version of the addon may drop your chains if it saves the library: your backups keep them.
+  window to step through a chain with **Prev** and **Next** comes in a later update. While you
+  have chains, an older version of the addon opens your library read-only (you can still send
+  your macros), so it can never lose them.
 - **A button on the screen for a macro or a folder.** Tick **Show a button on the screen** next to
   **Favourite** in a macro's editor or a folder's details: a small button appears in the game.
   Click a macro's button to send it; click a folder's to open a list of what's in it right beside

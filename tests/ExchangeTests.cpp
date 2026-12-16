@@ -80,7 +80,7 @@ namespace
         stack->Hotkey = Hotkey::FromString("Ctrl+F1");
 
         const nlohmann::json j = ExportJson({raids});
-        CHECK(j["format"] == kFormatVersion);
+        CHECK(j["format"] == MacroTree::kFormatWithoutChains);
         CHECK(j["root"]["children"].size() == 1);
         const nlohmann::json& m = j["root"]["children"][0]["children"][0];
         CHECK(m["name"] == "Stack");
@@ -217,12 +217,13 @@ namespace
             {"type":"macro","name":"M","lines":[{"channel":"say","message":"a"}]}]}]}})J", threw);
         CHECK(!threw && (odd.Ok() || (odd.Error == "It couldn't be read." && odd.Items.Root().Children.empty())));
 
-        // Numbers and true/false read as before: missing, 1, 1.5 and true aren't newer; 2 is.
+        // Numbers and true/false read as before: missing, 1, 1.5, 2 and true aren't newer; 3 is.
         CHECK(!HasWarning(Pkg("{" + body.substr(1)), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":1" + body), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":1.5" + body), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":true" + body), "newer version"));
-        CHECK(HasWarning(Pkg("{\"format\":2" + body), "newer version"));
+        CHECK(!HasWarning(Pkg("{\"format\":2" + body), "newer version"));
+        CHECK(HasWarning(Pkg("{\"format\":3" + body), "newer version"));
     }
 
     void TestPlanSimple()
@@ -911,7 +912,7 @@ static void TestExportPick()
     CountPicked(pick, t, folders, macros);
     CHECK(folders == 2 && macros == 1);
     nlohmann::json j = ExportPickedJson(t, pick);
-    CHECK(j["format"] == kFormatVersion);
+    CHECK(j["format"] == MacroTree::kFormatWithoutChains);
     CHECK(j["root"]["children"].size() == 1 && j["root"]["children"][0]["name"] == "Raids");
     const nlohmann::json& rj = j["root"]["children"][0]["children"];
     CHECK(rj.size() == 1 && rj[0]["name"] == "Wings" && rj[0]["children"].size() == 1);

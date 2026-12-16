@@ -39,6 +39,8 @@ namespace Exchange
     // them); a chain's macro on its own is exported as an ordinary macro.
     // "kind" is "export"; aFormat is the format of the library they come from (Tree::Format), so
     // items read from a newer version's file keep its number.
+    // The format written is kFormatWithChains when it holds chains, else kFormatWithoutChains, or
+    // aFormat when that's a newer version's (a read-only library's own number, kept).
     nlohmann::json ExportJson(const std::vector<const Node*>& aNodes, int aFormat = MacroTree::kFormatVersion);
     std::string    ExportJsonText(const std::vector<const Node*>& aNodes, int aFormat = MacroTree::kFormatVersion); // pretty-printed
     // A macro as raw text, one line per row ("/s hi"). Not for a macro with a line for an unknown

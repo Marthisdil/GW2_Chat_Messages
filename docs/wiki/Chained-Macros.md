@@ -139,7 +139,11 @@ under Chains. Blish HUD and Chat Shorts imports make no chains. See
 ## Saved files and older versions
 
 Chains are saved in `macros.json` under a new `"chains"` section (see
-[Files and data](Files-and-Data)). An older version of the addon (2026.12.13.2018 and before) may
-drop that section, with a warning that details from a newer version were too big to keep, and so
-lose your chains the next time it saves. Your [backups](Backups-and-Restore) keep them. If you
-went back to an older version, restore a backup that has your chains once you've updated again.
+[Files and data](Files-and-Data)). While you have chains, the file is saved in a newer format, so
+an older version of the addon opens your library **read-only**: you can still send your macros,
+but changes there aren't saved, and your chains are never lost. Update the addon to edit again.
+Once you've deleted every chain and emptied them from the trash bin, older versions can edit
+the library again.
+
+An export with chains in it is in the newer format too: an older version imports its macros
+and folders, with a warning, and leaves the chains out.

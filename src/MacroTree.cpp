@@ -1493,7 +1493,7 @@ namespace MacroTree
         // too big for an int is a newer one (never narrowed, so it can't read as old).
         auto jf = aJson.find("format");
         if (jf != aJson.end() && !jf->is_number() && !jf->is_boolean()) return false;
-        int format = kFormatVersion;
+        int format = 1; // missing: a hand-written file, read as the first format
         if (jf != aJson.end())
         {
             constexpr double kMaxFormat = 1000000.0;
