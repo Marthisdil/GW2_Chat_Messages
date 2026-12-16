@@ -249,7 +249,15 @@ or open a folder's list, without opening the library or a menu.
   too). A small button appears near the middle of the screen, and each new one a little lower and
   to the right. You can have up to 50. Untick the box and the button goes; its place is
   remembered for when you tick it again. Ticking one while all the buttons are hidden shows them
-  all again.
+  all again. You can also use **New** > **Button** in the library's toolbar: it opens a list of
+  your folders and macros with a search box (the library's search rules). One that already has a
+  button is marked "(has a button)". Picking one without a button ticks its box for you; picking
+  one that has a button never makes a second one, and shows the buttons again if they're all
+  hidden. Either way the library then selects that item, so you can see its ticked box.
+
+<!-- screenshot: button-picker.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the New > Button picker with a search typed and one item marked "has a button".*
+
 - **Look:** a macro's button has a thin bar in its first line's channel colour, then the macro's
   name (cut with "..." if it's long: the tooltip shows it in full). A folder's button has a small
   folder shape in the folder's colour, then its name. The size follows the text size setting.

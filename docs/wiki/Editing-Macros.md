@@ -5,7 +5,8 @@ Select a macro in the library to edit it on the right. Changes are saved automat
 A macro has a **title**, one or more **lines**, an optional **hotkey** (see
 [Sending macros](Sending-Macros)), a **Favourite** box and a **Pin to Favourites** box (favourites are at the top of the
 [quick menu](Sending-Macros#favourites-and-recently-sent)), a **Show a button on the screen**
-box (see [On-screen buttons](Sending-Macros#on-screen-buttons)), **where it's active** (see
+box (see [On-screen buttons](Sending-Macros#on-screen-buttons); **New** > **Button** in the
+toolbar ticks the same box), **where it's active** (see
 [Filters](Filters)) and a **note**.
 
 ## The editor
