@@ -122,13 +122,13 @@ namespace MacroTree
         // "Send one line at random": each send picks one line with text (src/RandomLine.*), saved
         // as "random_line": true (left out when off).
         bool              RandomLine = false;
-
-        MacroTree::Extra  Extra; // fields from a newer version (the root's: the file's own)
-
         // A chain (docs/design.md, "Chained macros"): a folder-type node in the Chains tree that
         // holds macros only, in the order they're sent. Saved as "type": "chain". A chain counts
-        // as a folder level, like a folder; IsFolder() is true for it.
+        // as a folder level, like a folder; IsFolder() is true for it. (Next to RandomLine: no
+        // extra padding.)
         bool              Chain = false;
+
+        MacroTree::Extra  Extra; // fields from a newer version (the root's: the file's own)
 
         bool IsFolder() const { return Type == ENodeType::Folder; }
         bool IsMacro() const  { return Type == ENodeType::Macro; }

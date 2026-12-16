@@ -268,7 +268,7 @@ void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, const 
 }
 
 void Search::Run(const MacroTree::Node& aRoot, const MacroTree::Node* aAlso, const std::string& aQuery, const Where& aWhere,
-                 Result& aOut, FoldCache* aCache)
+                 Result& aOut, FoldCache* aCache, bool aPrune)
 {
     aOut.Active = false;
     aOut.Matches.clear();
@@ -289,7 +289,7 @@ void Search::Run(const MacroTree::Node& aRoot, const MacroTree::Node* aAlso, con
         if (also.Shown) aOut.Visible.insert(aAlso->Id);
         if (also.Reason) aOut.Open.insert(aAlso->Id);
     }
-    if (aCache && !q.empty()) aCache->Prune(); // every node in the trees was just looked at
+    if (aCache && aPrune && !q.empty()) aCache->Prune(); // every node in the trees was just looked at
 }
 
 void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, Result& aOut)

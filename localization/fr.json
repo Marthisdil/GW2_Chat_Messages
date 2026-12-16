@@ -1286,6 +1286,7 @@
     "Restored folder": "Dossier restauré",
     "There was already a folder called \"%s\" there, so it was restored as \"%s\".": "Il y avait déjà un dossier nommé \"%s\" à cet endroit : il a été restauré sous le nom \"%s\".",
     "There was already a macro called \"%s\" there, so it was restored as \"%s\".": "Il y avait déjà une macro nommée \"%s\" à cet endroit : elle a été restaurée sous le nom \"%s\".",
+    "Skipped the chains: they weren't saved in a form this version can read.": "Les chaînes ont été ignorées : elles n'ont pas été enregistrées sous une forme que cette version sait lire.",
     "Gave new ids to %zu item(s) with a missing or repeated id.": "De nouveaux ID ont été donnés à %zu élément(s) dont l'ID manquait ou était en double.",
     "...and %zu more problem(s) like these.": "...et %zu autre(s) problème(s) de ce genre.",
     "the GW2 API couldn't be reached: %s": "l'API de GW2 est injoignable : %s",

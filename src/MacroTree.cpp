@@ -1526,6 +1526,7 @@ namespace MacroTree
             p.InChainsTree = false;
             chainsExtra = p.KeepExtra(*jch, kChainsKeys, nullptr);
         }
+        else if (jch != aJson.end()) p.Warn(TR("Skipped the chains: they weren't saved in a form this version can read."));
 
         // The trash bin, parsed with the same parser so an id can't be both in the tree and the bin.
         std::vector<TrashItem> trash;

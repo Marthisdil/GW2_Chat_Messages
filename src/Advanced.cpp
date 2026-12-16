@@ -35,6 +35,7 @@ namespace Advanced
     {
         InUse n;
         CountIn(aTree.Root(), n);
+        CountIn(aTree.Chains(), n); // a chain's macros can be linked too (docs/design.md, "Chained macros")
         return n;
     }
 

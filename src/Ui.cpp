@@ -248,7 +248,9 @@ namespace
     {
         const PerfRec::Scope perf(Perf::Section::Search);
         s_FoldCache.SetGen(FoldGen());
-        Search::Run(s_Tree.Root(), aChains ? &s_Tree.Chains() : nullptr, aQuery, aWhere, aOut, &s_FoldCache);
+        // Only the library's search, which looks at both trees, prunes the shared cache: the others
+        // would drop every chain macro's entry, folded again at the next library search.
+        Search::Run(s_Tree.Root(), aChains ? &s_Tree.Chains() : nullptr, aQuery, aWhere, aOut, &s_FoldCache, aChains);
     }
     const ImU32    kSearchHighlight = IM_COL32(255, 215, 0, 80);
 
@@ -1503,7 +1505,7 @@ namespace
         {
             Node* m = s_Tree.Find(s_CaptureFor);
             s_CaptureFor = 0;
-            if (!cancelled && m && m->IsMacro())
+            if (!cancelled && m && m->IsMacro() && !InChains(*m)) // a chain's macro has no hotkey
             {
                 const std::string why = Hotkey::Refusal(combo);
                 if (!why.empty()) ShowError(Fmt(T("Set a hotkey for \"%s\" and pressed %s"), m->Name.c_str(), Hotkey::Display(combo).c_str()), why);
@@ -2546,8 +2548,9 @@ namespace
                 if (const ImGuiPayload* p = ImGui::AcceptDragDropPayload(kDragPayload, flags))
                 {
                     DrawDropIndicator(drop);
+                    const std::string name = &aNode == &s_Tree.Chains() ? std::string(T("Chains")) : aNode.Name; // it has no name
                     s_DragHintNext = Fmt(drop == EDrop::Into ? T("Into %s") : drop == EDrop::Before ? T("Above %s") : T("Below %s"),
-                                         aNode.Name.c_str());
+                                         name.c_str());
                     if (p->IsDelivery())
                     {
                         s_Pending.Type   = EAction::Move;
@@ -3364,6 +3367,7 @@ namespace
                 break;
             }
             const bool hadButton = intoChain && HasScreenButton(node->Id);
+            if (intoChain && s_CaptureFor == node->Id) CancelCapture(); // no hotkey in a chain
             Result r = s_Tree.Move(*node, *target, a.Drop);
             if (r.Ok)
             {

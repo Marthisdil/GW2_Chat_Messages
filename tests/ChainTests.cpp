@@ -12,9 +12,11 @@
 
 #include <nlohmann/json.hpp>
 
+#include "Advanced.h"
 #include "Exchange.h"
 #include "MacroTree.h"
 #include "Search.h"
+#include "SetupCheck.h"
 #include "TestCheck.h"
 
 using namespace MacroTree;
@@ -249,7 +251,8 @@ namespace
         CHECK(l.t.Trash()[0].FromChains && l.t.Trash()[0].Item->IsChain());
         r = l.t.Restore(0, ERestoreTo::Original);
         CHECK(r.Ok && r.Target && r.Target->Id == chainId && r.Target->IsChain() && r.Target->Parent == l.metas);
-        CHECK(l.t.Find(aId) && l.t.Find(aId)->Parent == r.Target && r.Target->Children.size() == 2);
+        const Node* backA = l.t.Find(aId);
+        CHECK(backA && backA->Parent == r.Target && r.Target && r.Target->Children.size() == 2);
 
         // A chain's macro whose chain is gone.
         l.t.MoveToTrash(*l.t.Find(aId), "2026-12-16T10:04:00Z");
@@ -391,6 +394,11 @@ namespace
         const json n = json::parse(R"({"format":1,"root":{"children":[]},"chains":{"children":[],"layout":"grid"}})");
         Tree t3;
         CHECK(t3.FromJson(n) && t3.HasChains() && t3.ToJson()["chains"].value("layout", std::string()) == "grid");
+        // A "chains" that isn't an object is left out, with a warning (never silently).
+        const json bad = json::parse(R"({"format":1,"root":{"children":[]},"chains":[]})");
+        Tree t4;
+        std::vector<std::string> w4;
+        CHECK(t4.FromJson(bad, &w4) && !t4.HasChains() && w4.size() == 1);
     }
 
     void TestCopier()
@@ -503,6 +511,29 @@ namespace
         // The quick menu's search (one tree) doesn't see chains.
         Search::Run(l.t.Root(), "waypoint", r);
         CHECK(!r.Visible.count(l.a->Id));
+
+        // A one-tree search that doesn't prune keeps the chains' entries in the shared fold cache
+        // (the library's search, over both trees, prunes).
+        Search::FoldCache cache;
+        Search::Run(l.t.Root(), &l.t.Chains(), "waypoint", Search::Where{}, r, &cache);
+        const size_t both = cache.Size();
+        CHECK(both > 0);
+        Search::Run(l.t.Root(), nullptr, "ready", Search::Where{}, r, &cache, false);
+        CHECK(cache.Size() == both);
+        Search::Run(l.t.Root(), nullptr, "ready", Search::Where{}, r, &cache, true);
+        CHECK(cache.Size() < both); // pruned: the chains weren't looked at
+    }
+
+    // What counts macros for the settings (Advanced options, Check my setup) counts a chain's too.
+    void TestCounts()
+    {
+        Lib l;
+        CHECK(Advanced::Count(l.t).Linked == 0);
+        l.a->LinkFile = "a.txt";
+        CHECK(Advanced::Count(l.t).Linked == 1);
+        const size_t before = SetupCheck::CountBroadcastMacros(l.t);
+        l.b->Lines.push_back({EChannel::Squad, "Stack", "", true});
+        CHECK(SetupCheck::CountBroadcastMacros(l.t) == before + 1);
     }
 }
 
@@ -520,4 +551,5 @@ void RunChainTests()
     TestCopier();
     TestExchange();
     TestSearch();
+    TestCounts();
 }
