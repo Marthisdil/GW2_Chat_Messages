@@ -427,7 +427,11 @@ the search box:
   (the window never takes the keyboard);
 - press Ctrl+F1: `Say` is sent by its hotkey (hotkeys still work), and the window stays open;
 - the camera: right-drag and left-drag on the game world beside the window still turn it; a
-  click on the window doesn't reach the game (no target change, no movement).
+  click on the window doesn't reach the game (no target change, no movement);
+- start a left-drag on the game world and let go over a macro row in the window: nothing is
+  sent (SEC-071; only a click that starts on the row sends). Tick **Keep it here**, then press
+  the key while holding the left button over the spot where the window opens, and let go at
+  once: nothing is sent.
 Click the search box and type: the letters go into the box, not the game. Click the game world:
 your keys reach the game again (walk to check). Click the box again, type `say` and click
 `Say` in the results: it's sent, the window closes and your keys reach the game at once.
