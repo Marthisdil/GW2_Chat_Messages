@@ -407,8 +407,7 @@ namespace Checklist
                     priority = std::atoi(line.c_str() + 12);
                 }
                 else if (StartsWith(line, "## Report template")) part = EPart::Template;
-                else if (part == EPart::Progress) part = EPart::Before;
-                else if (part == EPart::Sessions) part = EPart::Before;
+                else if (part == EPart::Progress || part == EPart::Sessions) part = EPart::Before;
                 continue;
             }
             if (part == EPart::Progress)

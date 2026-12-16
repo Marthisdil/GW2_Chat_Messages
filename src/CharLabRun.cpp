@@ -127,7 +127,7 @@ namespace
         {
             ClipCloser closer;
             if (!EmptyClipboard()) return false;
-            emptied = true;
+            emptied = true; // NOLINT(clang-analyzer-deadcode.DeadStores): read by SeqAfter's destructor through its reference
             HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE, (aText.size() + 1) * sizeof(char16_t));
             if (!g) return false;
             auto* p = static_cast<char16_t*>(GlobalLock(g));
@@ -361,7 +361,7 @@ namespace
                     if (!ok[i]) LogF(LOGL_WARNING, "Char lab E6: a key-up could not be sent (%s).", name.c_str());
                 }
             }
-            catch (...)
+            catch (...) // NOLINT(bugprone-empty-catch): on purpose; the key-ups are already sent, only the log words may throw
             {
             }
             Down.clear();
@@ -587,7 +587,10 @@ namespace
             const Clip& Saved;
             DWORD       OurSeq = 0; // 0: nothing of ours on the clipboard
             std::string Result;
-            ~Restore() { Run(); }
+            ~Restore()
+            {
+                try { Run(); } catch (...) {} // a destructor must not throw (out of memory)
+            }
             void Run()
             {
                 if (OurSeq == 0) return;
