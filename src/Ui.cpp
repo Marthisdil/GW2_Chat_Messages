@@ -63,6 +63,7 @@
 #include "Placeholders.h"
 #include "QuickLists.h"
 #include "QuickWindow.h"
+#include "OnScreenButtons.h"
 #include "RandomLine.h"
 #include "ReleaseNotes.h"
 #include "resource.h"
@@ -955,7 +956,7 @@ namespace
 
     // Where a send was started. Hotkey and menu sends report failures as on-screen alerts, because
     // the library window (and its status line) may not be visible.
-    enum class ESendFrom { Window, Hotkey, Menu };
+    enum class ESendFrom { Window, Hotkey, Menu, Button }; // Button: an on-screen button or its folder window
     bool s_SendAlertOnFail = false; // for the current/last send
 
     // The last send of each macro, for hotkey cooldowns and the 1 s guard (Cooldown.h). Sends from
@@ -1024,6 +1025,7 @@ namespace
         e.Macro    = aMacro.Name;
         e.From     = aFrom == ESendFrom::Hotkey ? SendLog::EFrom::Hotkey
                    : aFrom == ESendFrom::Menu   ? SendLog::EFrom::QuickMenu
+                   : aFrom == ESendFrom::Button ? SendLog::EFrom::Button
                                                 : SendLog::EFrom::Library;
         if (aFrom == ESendFrom::Hotkey) e.Hotkey = Hotkey::Display(aMacro.Hotkey);
         e.Channels = SendLog::ChannelSummary(aMacro.Lines, false); // no whisper names: the log can be copied
@@ -1167,7 +1169,9 @@ namespace
             e.Time    = ClockText();
             e.MacroId = aResult.MacroId;
             e.Macro   = s_ChatWaitName;
-            e.From    = aResult.Source == ChatWait::ESource::QuickMenu ? SendLog::EFrom::QuickMenu : SendLog::EFrom::Library;
+            e.From    = aResult.Source == ChatWait::ESource::QuickMenu ? SendLog::EFrom::QuickMenu
+                      : aResult.Source == ChatWait::ESource::Button    ? SendLog::EFrom::Button
+                                                                       : SendLog::EFrom::Library;
             e.Result  = SendLog::EResult::NotSent;
             e.Detail  = detail;
             s_SendLog.Add(std::move(e));
@@ -1185,14 +1189,22 @@ namespace
         // overwrite its status unseen (its log entry would stay "Sending", its cooldown unended).
         PollSender();
         const bool alert = aFrom != ESendFrom::Window || held; // a held macro: the library may be closed by now
-        if (aFrom == ESendFrom::Hotkey && Sender::IsBusy()) // one macro at a time; extra presses are ignored
+        // One macro at a time; extra presses (and clicks on an on-screen button) are ignored.
+        const bool ignoreWhenBusy = aFrom == ESendFrom::Hotkey || aFrom == ESendFrom::Button;
+        if (ignoreWhenBusy && Sender::IsBusy())
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
             return false;
         }
-        if (aFrom == ESendFrom::Hotkey && s_ChatWait.Waiting()) // one macro at a time, held ones too
+        if (ignoreWhenBusy && s_ChatWait.Waiting()) // one macro at a time, held ones too
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("A macro was waiting for chat."));
+            return false;
+        }
+        if (aFrom == ESendFrom::Button && s_Cooldowns.ForHotkey(aMacro.Id, 0, ImGui::GetTime()).Seconds > 0.0)
+        {
+            // The 1 s guard only (a macro's own cooldown is for its hotkey): a double click sends once.
+            LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Clicked again within a second of its last send."));
             return false;
         }
         if (aFrom == ESendFrom::Hotkey)
@@ -1214,6 +1226,7 @@ namespace
         const std::string name = "\"" + aMacro.Name + "\"";
         const std::string action = aFrom == ESendFrom::Hotkey ? Fmt(T("Pressed the hotkey %s to send %s"), Hotkey::Display(aMacro.Hotkey).c_str(), name.c_str())
                                  : aFrom == ESendFrom::Menu   ? Fmt(T("Sent %s from the quick menu"), name.c_str())
+                                 : aFrom == ESendFrom::Button ? Fmt(T("Sent %s with its on-screen button"), name.c_str())
                                                               : Fmt(T("Sent %s from the library (Send now)"), name.c_str());
         std::string error;
         if (!held && s_ChatWait.Waiting()) // one macro waits at a time
@@ -1241,7 +1254,9 @@ namespace
         // macro is being sent: then the chat box is ours, and Sender::Start refuses as before.
         if (!held && s_WaitForChat && aFrom != ESendFrom::Hotkey && !Sender::IsBusy() && ChatOpen())
         {
-            const ChatWait::ESource from = aFrom == ESendFrom::Menu ? ChatWait::ESource::QuickMenu : ChatWait::ESource::Library;
+            const ChatWait::ESource from = aFrom == ESendFrom::Menu   ? ChatWait::ESource::QuickMenu
+                                         : aFrom == ESendFrom::Button ? ChatWait::ESource::Button
+                                                                      : ChatWait::ESource::Library;
             if (s_ChatWait.Hold(aMacro.Id, from, s_Mumble->Context.MapID, ImGui::GetTime()))
             {
                 s_ChatWaitName   = aMacro.Name;
@@ -1708,8 +1723,11 @@ namespace
         MarkDirty();
     }
 
+    void DrawScreenButtonBox(const Node& aNode); // below, with the on-screen buttons
+
     // Favourite: listed at the top of the quick menu, wherever you are. Pin to Favourites: at the
     // top of that list, in the order you choose (greyed out while all the places are taken).
+    // Show a button on the screen: the on-screen button for it (docs/design.md, "On-screen buttons").
     void DrawFavouriteRow(Node& aNode)
     {
         UiFont::Row row;
@@ -1740,6 +1758,8 @@ namespace
                                               "also ticks Favourite. Change the order with Move up and Move down in the\n"
                                               "quick menu's right-click menu, or in the settings.")
                                            : T("All the favourite places are taken: untick a favourite or unpin one first."));
+        row.Next(UiFont::CheckboxWidth(T("Show a button on the screen")));
+        DrawScreenButtonBox(aNode);
     }
 
     // A folder's colour (docs/design.md, "Folder colours"): Default, then the palette's swatches, in
@@ -4651,6 +4671,9 @@ namespace
     bool s_QuickMenuToggleRequest = false; // its key was pressed (Nexus' keybind thread sets it via entry.cpp)
     bool s_MenuSent               = false; // a macro clicked (or Enter) in a menu this frame started or is held
     bool s_MenuInWindow           = false; // the quick menu window is being drawn (not the Quick Access menu)
+    // Where a macro row's click says it was sent from: the quick menu, or an on-screen folder
+    // button's window (set while that's drawn).
+    ESendFrom s_MenuFrom = ESendFrom::Menu;
 
     // A MenuItem fires when the left button is released over it, wherever it was pressed. In the
     // quick menu window, which stays open over the game, a drag on the game (turning the camera)
@@ -4849,7 +4872,7 @@ namespace
                                     "turn on \"Advanced options\" on the addon's options page to send it."));
         else if (ImGui::IsItemHovered()) MacroPreviewTooltip(n, aDim);
         DrawPinContext(n);
-        if (!clicked || !SendMacro(n, ESendFrom::Menu)) return false;
+        if (!clicked || !SendMacro(n, s_MenuFrom)) return false;
         s_MenuSent = true;
         return true;
     }
@@ -5506,6 +5529,589 @@ namespace
         after.Escape         = !hidden && focused && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false);
         s_MenuSent = false;
         if (QuickWindow::Decide(after) != QuickWindow::EClose::None) CloseQuickMenuWindow();
+    }
+
+    // --- On-screen buttons (docs/design.md, "On-screen buttons") -------------------------------------
+    // A small window of ours for each macro or folder with "Show a button on the screen" ticked. A
+    // macro's button sends it through SendMacro (every check unchanged); a folder's opens a window
+    // beside it with the folder's contents, drawn by DrawFolderList like the quick menu window's.
+    // While unlocked, a grip at the button's left drags it; a click on the button always sends (or
+    // opens). Right-click: Lock/Unlock, Hide this button, Open in the library. Hidden while not in
+    // gameplay, and all of them by the "Show/hide on-screen buttons" keybind or the Quick Access
+    // menu. SEC-071: a button or row only acts when the press also started on it. No text field and
+    // no keyboard focus; no message is stopped. Rules in OnScreenButtons.*.
+    //
+    // A chain (chained macros, docs/todo.md) will reuse DrawScreenButtonWindow: its main button is
+    // DrawScreenButtonFace, and it adds a Prev/Next row and a step counter inside the same window.
+
+    bool InGameplay(); // below: not a loading screen, character select or cutscene
+
+    OnScreenButtons::List s_Buttons;
+    bool                  s_ButtonsAllShown      = true;  // "Show/hide on-screen buttons" (settings.json "screen_buttons_shown")
+    bool                  s_ButtonsToggleRequest = false; // its keybind was pressed (entry.cpp)
+    uint64_t              s_OpenInLibraryId      = 0;     // a button's "Open in the library": applied before the library draws
+
+    // What each button points at, found once per library change or list change (never a walk of
+    // the library per frame). The pointers are only used while s_TreeGen is unchanged.
+    struct ButtonRef
+    {
+        const Node* Item    = nullptr; // in the library
+        bool        InTrash = false;
+        std::string TrashName;         // its name while in the trash bin
+    };
+    std::unordered_map<uint64_t, ButtonRef> s_ButtonRefs;
+    uint64_t                                s_ButtonRefsTree = ~0ull;
+    uint64_t                                s_ButtonRefsList = 0;
+
+    const ButtonRef& ButtonRefOf(uint64_t aId)
+    {
+        if (s_ButtonRefsTree != s_TreeGen || s_ButtonRefsList != s_Buttons.Gen())
+        {
+            s_ButtonRefsTree = s_TreeGen;
+            s_ButtonRefsList = s_Buttons.Gen();
+            s_ButtonRefs.clear();
+            for (const OnScreenButtons::Entry& e : s_Buttons.Entries()) s_ButtonRefs[e.Id] = {};
+            if (!s_ButtonRefs.empty())
+            {
+                std::vector<const Node*> todo{&s_Tree.Root()};
+                while (!todo.empty())
+                {
+                    const Node* n = todo.back();
+                    todo.pop_back();
+                    for (const auto& c : n->Children)
+                    {
+                        const auto it = s_ButtonRefs.find(c->Id);
+                        if (it != s_ButtonRefs.end()) it->second.Item = c.get();
+                        if (c->IsFolder()) todo.push_back(c.get());
+                    }
+                }
+                for (const MacroTree::TrashItem& t : s_Tree.Trash()) // what's in the bin, at any depth
+                {
+                    std::vector<const Node*> bin{t.Item.get()};
+                    while (!bin.empty())
+                    {
+                        const Node* n = bin.back();
+                        bin.pop_back();
+                        if (!n) continue;
+                        const auto it = s_ButtonRefs.find(n->Id);
+                        if (it != s_ButtonRefs.end() && !it->second.Item)
+                        {
+                            it->second.InTrash   = true;
+                            it->second.TrashName = n->Name;
+                        }
+                        for (const auto& c : n->Children) bin.push_back(c.get());
+                    }
+                }
+            }
+        }
+        static const ButtonRef kNone;
+        const auto it = s_ButtonRefs.find(aId);
+        return it == s_ButtonRefs.end() ? kNone : it->second;
+    }
+
+    OnScreenButtons::EState ButtonStateOf(const ButtonRef& aRef, const Here& aHere)
+    {
+        OnScreenButtons::Facts f;
+        f.InTrash = aRef.InTrash;
+        f.Exists  = aRef.Item != nullptr;
+        if (aRef.Item)
+        {
+            f.IsFolder = aRef.Item->IsFolder();
+            if (f.IsFolder) f.HasActive = HasActiveMacros(*aRef.Item, aHere);
+            else
+            {
+                f.Blocked    = IsBlocked(*aRef.Item);
+                f.ActiveHere = IsActiveHere(*aRef.Item, aHere);
+            }
+        }
+        return OnScreenButtons::StateOf(f);
+    }
+
+    void SaveScreenButtons()
+    {
+        if (!Storage::SaveSetting(OnScreenButtons::kSetting, s_Buttons.ToJson()))
+            LogF(LOGL_WARNING, "The on-screen buttons couldn't be saved.");
+    }
+
+    void SetScreenButtonsShown(bool aOn)
+    {
+        if (s_ButtonsAllShown == aOn) return;
+        s_ButtonsAllShown = aOn;
+        if (!Storage::SaveSetting(OnScreenButtons::kShownSetting, aOn))
+            LogF(LOGL_WARNING, "The \"show on-screen buttons\" setting couldn't be saved.");
+    }
+
+    // The editor's "Show a button on the screen" box (a macro's first section, a folder's details).
+    void DrawScreenButtonBox(const Node& aNode)
+    {
+        bool on = s_Buttons.IsShown(aNode.Id);
+        if (ImGui::Checkbox(T("Show a button on the screen"), &on))
+        {
+            const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, on);
+            if (r == OnScreenButtons::ESet::Full)
+                ShowError(T("Ticked Show a button on the screen"),
+                          Localization::Fmt(TR("You can have up to %d on-screen buttons. Untick one first, then tick \"%s\"."),
+                                            static_cast<int>(OnScreenButtons::kMaxButtons), aNode.Name.c_str()));
+            else if (r == OnScreenButtons::ESet::Changed)
+            {
+                if (on) SetScreenButtonsShown(true); // hidden with the keybind: ticking one shows them again
+                SaveScreenButtons();
+            }
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", aNode.IsFolder()
+                                        ? T("Puts a button for this folder on the screen: a click opens a list of what's in it.\n"
+                                            "Drag it by the grip on its left; right-click it to lock it, hide it or find it here.")
+                                        : T("Puts a button for this macro on the screen: a click sends it.\n"
+                                            "Drag it by the grip on its left; right-click it to lock it, hide it or find it here."));
+    }
+
+    // One button window's state (keyed by the entry's id), as drawn last.
+    struct ButtonWin
+    {
+        int              LastFrame = -2;
+        int              Appearing = 0;
+        QuickWindow::Vec Pos;
+        QuickWindow::Vec Size{0.0f, 0.0f};
+        bool             Dragging  = false;
+        QuickWindow::Vec DragFrom;
+        QuickWindow::Vec DragMouse;
+        ImVec2           FaceMin, FaceMax; // the button itself, for its folder window's place
+        bool             Hovered   = false;
+        // The label, cut to fit, kept until the name or the text size changes.
+        std::string      LabelFor;
+        float            LabelFont = 0.0f;
+        std::string      Label;
+    };
+    std::unordered_map<uint64_t, ButtonWin> s_ButtonWins;
+
+    // The folder window of a folder button (one at a time).
+    struct FolderWin
+    {
+        bool             Open      = false;
+        uint64_t         ButtonId  = 0;
+        int              Appearing = 0;
+        QuickWindow::Vec Size{0.0f, 0.0f};
+        uint32_t         MapId     = 0;
+        FolderList       Folders;
+    };
+    FolderWin s_FolderWin;
+
+    void CloseFolderWindow()
+    {
+        s_FolderWin.Open     = false;
+        s_FolderWin.ButtonId = 0;
+    }
+
+    void OpenFolderWindow(uint64_t aId)
+    {
+        FolderWin& w = s_FolderWin;
+        w.Open      = true;
+        w.ButtonId  = aId;
+        w.Appearing = OnScreenButtons::kAppearFrames;
+        w.Size      = {0.0f, 0.0f};
+        w.MapId     = WhereAmI().MapId;
+        w.Folders.Reset(); // every folder starts closed
+    }
+
+    // The hover text: why it can't be used (when it can't), the macro's note and every line it
+    // could send (a random-line macro: every line with text, "one of these, at random"), or what a
+    // folder button does. Built only while hovered.
+    constexpr size_t kButtonTipLines = 30;
+
+    void ScreenButtonTooltip(const ButtonRef& aRef, OnScreenButtons::EState aState, bool aLocked)
+    {
+        using OnScreenButtons::EState;
+        ImGui::BeginTooltip();
+        UiFont::PushTooltipWrap();
+        const Node* n = aRef.Item;
+        if (n) ImGui::TextUnformatted(n->Name.c_str());
+        else if (aRef.InTrash) ImGui::TextUnformatted(aRef.TrashName.c_str());
+        switch (aState)
+        {
+        case EState::Missing:  ImGui::TextColored(kWarnColor, "%s", T("The macro or folder for this button is gone. Right-click to hide the button.")); break;
+        case EState::Trashed:  ImGui::TextColored(kWarnColor, "%s", T("It's in the trash bin: restore it to use this button.")); break;
+        case EState::Blocked:
+            ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off:\n"
+                                                   "turn on \"Advanced options\" on the addon's options page to send it."));
+            break;
+        case EState::Inactive: ImGui::TextDisabled("%s", T("Not set for this map or game mode: the button doesn't send here.")); break;
+        case EState::Empty:    ImGui::TextDisabled("%s", T("Nothing in this folder is set for this map or game mode.")); break;
+        case EState::Ready:    break;
+        }
+        if (n && n->IsFolder())
+        {
+            if (aState == EState::Ready) ImGui::TextDisabled("%s", T("Click to see what's in it."));
+        }
+        else if (n)
+        {
+            if (!n->Note.empty())
+            {
+                ImGui::TextDisabled("%s", n->Note.c_str()); // never sent: grey, above the lines
+            }
+            ImGui::Separator();
+            size_t shown = 0, withText = 0;
+            if (n->Lines.empty()) ImGui::TextDisabled("%s", T("No lines yet."));
+            else if (n->RandomLine) ImGui::TextDisabled("%s", T("One of these, at random:"));
+            for (const Line& l : n->Lines)
+            {
+                if (n->RandomLine && l.Message.empty()) continue; // never picked (RandomLine::Choices)
+                withText++;
+                if (shown >= kButtonTipLines) continue;
+                DrawLinePreview(l);
+                shown++;
+            }
+            if (withText > shown) ImGui::TextDisabled(T("...and %zu more line(s)"), withText - shown);
+        }
+        if (!aLocked) ImGui::TextDisabled("%s", T("Drag the grip on its left to move it. Right-click for more."));
+        else ImGui::TextDisabled("%s", T("Right-click for more."));
+        ImGui::PopTextWrapPos();
+        ImGui::EndTooltip();
+    }
+
+    // The button itself: a thin bar in its first line's channel colour (a macro) or a folder symbol
+    // in the folder's colour, then the name, cut to fit. Dimmed when it does nothing here, greyed
+    // when it can't be used. True when it was clicked by a press that also began on it (SEC-071).
+    bool DrawScreenButtonFace(ButtonWin& aWin, const ButtonRef& aRef, OnScreenButtons::EState aState, bool aBusy)
+    {
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const Node* n = aRef.Item;
+        const bool folder = n && n->IsFolder();
+        const std::string& name = n ? n->Name : aRef.InTrash ? aRef.TrashName : std::string();
+        const float font = ImGui::GetFontSize();
+        if (aWin.LabelFor != name || aWin.LabelFont != font || aWin.Label.empty())
+        {
+            aWin.LabelFor  = name;
+            aWin.LabelFont = font;
+            const std::string shown = name.empty() ? std::string(T("Missing macro")) : name;
+            aWin.Label = OnScreenButtons::FitLabel(shown, Px(OnScreenButtons::kMaxLabelBasePx),
+                                                   [](const std::string& s) { return ImGui::CalcTextSize(s.c_str()).x; });
+        }
+        const float barW  = std::max(Px(3.0f), std::floor(font * 0.2f));
+        const float iconW = folder ? std::floor(font * 1.1f) : 0.0f;
+        const float gap   = style.ItemInnerSpacing.x;
+        const ImVec2 text = ImGui::CalcTextSize(aWin.Label.c_str());
+        const ImVec2 size(barW + gap + (folder ? iconW + gap : 0.0f) + text.x + style.FramePadding.x, ImGui::GetFrameHeight());
+        const ImVec2 pos = ImGui::GetCursorScreenPos();
+        const bool clicked = ImGui::InvisibleButton("##face", size);
+        const bool hovered = ImGui::IsItemHovered();
+        const bool held    = ImGui::IsItemActive();
+        aWin.FaceMin = ImGui::GetItemRectMin();
+        aWin.FaceMax = ImGui::GetItemRectMax();
+
+        const bool greyed = OnScreenButtons::Greyed(aState);
+        const bool dimmed = OnScreenButtons::Dimmed(aState) || (aBusy && !folder);
+        const float alpha = greyed || dimmed ? kDimAlpha : 1.0f;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        ImVec4 bg = style.Colors[held && !greyed ? ImGuiCol_ButtonActive : hovered && !greyed ? ImGuiCol_ButtonHovered : ImGuiCol_Button];
+        bg.w *= alpha;
+        dl->AddRectFilled(pos, ImVec2(pos.x + size.x, pos.y + size.y), ImGui::GetColorU32(bg), style.FrameRounding);
+        float x = pos.x;
+        if (!folder)
+        {
+            const EChannel first = n && !n->Lines.empty() ? n->Lines.front().Channel : EChannel::Current;
+            ImVec4 bar = n ? ChannelColorVec(first) : style.Colors[ImGuiCol_TextDisabled];
+            bar.w *= alpha;
+            dl->AddRectFilled(pos, ImVec2(pos.x + barW, pos.y + size.y), ImGui::GetColorU32(bar), style.FrameRounding,
+                              ImDrawCornerFlags_Left);
+            x += barW + gap;
+        }
+        else
+        {
+            // A folder: a tab and a body, drawn (no icon image), in the folder's colour.
+            x += barW + gap;
+            ImVec4 col = FolderColourVec(*n);
+            col.w *= alpha;
+            const ImU32 c = ImGui::GetColorU32(col);
+            const float h = std::floor(font * 0.7f), top = pos.y + std::floor((size.y - h) * 0.5f);
+            const float tabW = std::floor(iconW * 0.45f), tabH = std::max(1.0f, std::floor(h * 0.2f));
+            dl->AddRectFilled(ImVec2(x, top), ImVec2(x + tabW, top + tabH + 1.0f), c, 1.0f);
+            dl->AddRectFilled(ImVec2(x, top + tabH), ImVec2(x + iconW, top + h), c, 1.0f);
+            x += iconW + gap;
+        }
+        ImVec4 tc = style.Colors[greyed ? ImGuiCol_TextDisabled : ImGuiCol_Text];
+        if (dimmed) tc.w *= kDimAlpha;
+        dl->AddText(ImVec2(x, pos.y + style.FramePadding.y), ImGui::GetColorU32(tc), aWin.Label.c_str());
+
+        const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+        return clicked && OnScreenButtons::PressStartedIn({press.x, press.y}, {aWin.FaceMin.x, aWin.FaceMin.y},
+                                                          {aWin.FaceMax.x, aWin.FaceMax.y});
+    }
+
+    // Right-click on the button (or its grip): Lock/Unlock, Hide this button, Open in the library.
+    // Only records what to do; the list changes after the window is drawn.
+    enum class EButtonAct { None, Lock, Unlock, Hide, OpenInLibrary };
+
+    EButtonAct DrawScreenButtonContext(const OnScreenButtons::Entry& aEntry, const ButtonRef& aRef)
+    {
+        EButtonAct act = EButtonAct::None;
+        if (!ImGui::BeginPopup("##btnctx")) return act;
+        if (ImGui::MenuItem(aEntry.Locked ? T("Unlock") : T("Lock"))) act = aEntry.Locked ? EButtonAct::Unlock : EButtonAct::Lock;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", aEntry.Locked ? T("Shows the grip again, to move the button.") : T("Hides the grip, so the button can't be moved by mistake."));
+        if (ImGui::MenuItem(T("Hide this button"))) act = EButtonAct::Hide;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Unticks \"Show a button on the screen\". Tick it again in the library to bring it back."));
+        if (ImGui::MenuItem(T("Open in the library"), nullptr, false, aRef.Item != nullptr)) act = EButtonAct::OpenInLibrary;
+        ImGui::EndPopup();
+        return act;
+    }
+
+    // A right-click on the last item that also began on it: a right-drag on the game (turning the
+    // camera) that ends over a button doesn't open its menu (SEC-071's rule, for the right button).
+    bool RightClickedHere()
+    {
+        if (!ImGui::IsMouseReleased(ImGuiMouseButton_Right) || !ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) return false;
+        const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Right];
+        const ImVec2 mn = ImGui::GetItemRectMin(), mx = ImGui::GetItemRectMax();
+        return OnScreenButtons::PressStartedIn({press.x, press.y}, {mn.x, mn.y}, {mx.x, mx.y});
+    }
+
+    // The window around a button: placed (its place scaled to this screen, always fully on it),
+    // unseen for its first frames while its size settles (taking no clicks), the grip while
+    // unlocked, and the right-click menu. aFace draws what's inside after the grip and returns
+    // whether it was clicked (a chain will draw its rows there too). True when it was clicked.
+    template <typename F>
+    bool DrawScreenButtonWindow(const OnScreenButtons::Entry& aEntry, size_t aIndex, ButtonWin& w, const ButtonRef& aRef, F&& aFace,
+                                EButtonAct& aAct)
+    {
+        const int frame = ImGui::GetFrameCount();
+        if (w.LastFrame != frame - 1) w.Appearing = OnScreenButtons::kAppearFrames; // shown again: settle unseen first
+        w.LastFrame = frame;
+        const QuickWindow::Vec screen = ScreenSize();
+        const QuickWindow::Vec guess{Px(120.0f), ImGui::GetFrameHeight() + Px(6.0f)};
+        const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : guess;
+        if (!w.Dragging) w.Pos = OnScreenButtons::ButtonPos(aEntry, aIndex, size, screen, Px(30.0f));
+        const bool hidden = w.Appearing > 0;
+
+        char name[48];
+        std::snprintf(name, sizeof(name), "###chatmsg_btn_%016llx", static_cast<unsigned long long>(aEntry.Id));
+        ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(Px(3.0f), Px(3.0f)));
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(Px(3.0f), Px(3.0f)));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(1.0f, 1.0f));
+        if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
+        // While unseen it takes no clicks: nothing can be clicked that the player can't see. It never
+        // comes in front of our other windows, and it never takes the keyboard.
+        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
+                                       ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
+                                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
+                                       ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNav |
+                                       (hidden ? ImGuiWindowFlags_NoInputs : 0);
+        bool clicked = false;
+        if (ImGui::Begin(name, nullptr, flags))
+        {
+            const ImGuiWindow* win = ImGui::GetCurrentWindow();
+            bool gripHeld = false;
+            if (!aEntry.Locked)
+            {
+                GripHandle("##grip", ImGui::GetFrameHeight(), true);
+                gripHeld = ImGui::IsItemActive();
+                if (ImGui::IsItemHovered() && !gripHeld) ImGui::SetTooltip("%s", T("Drag to move the button."));
+                if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+                ImGui::SameLine();
+            }
+            clicked = aFace();
+            if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+            const ImVec2 mouse = ImGui::GetIO().MousePos;
+            if (gripHeld)
+            {
+                if (!w.Dragging) // the drag starts: the window follows the pointer from where it was grabbed
+                {
+                    w.Dragging  = true;
+                    w.DragFrom  = w.Pos;
+                    w.DragMouse = {mouse.x, mouse.y};
+                }
+                w.Pos = QuickWindow::Clamp({w.DragFrom.X + mouse.x - w.DragMouse.X, w.DragFrom.Y + mouse.y - w.DragMouse.Y}, w.Size, screen);
+            }
+            else if (w.Dragging)
+            {
+                w.Dragging = false;
+                if (s_Buttons.SetPlace(aEntry.Id, QuickWindow::SpotFor(w.Pos, screen))) SaveScreenButtons();
+            }
+            aAct = DrawScreenButtonContext(aEntry, aRef);
+            w.Hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
+            w.Size    = {win->Size.x, win->Size.y};
+        }
+        ImGui::End();
+        if (hidden)
+        {
+            ImGui::PopStyleVar();
+            w.Appearing--;
+            clicked = false;
+        }
+        ImGui::PopStyleVar(3);
+        return clicked;
+    }
+
+    // Every shown button, then the open folder window. Nothing when every button is hidden or the
+    // game isn't in gameplay.
+    void DrawFolderWindow(const Here& aHere);
+
+    void DrawScreenButtons()
+    {
+        if (s_ButtonsToggleRequest)
+        {
+            s_ButtonsToggleRequest = false;
+            SetScreenButtonsShown(!s_ButtonsAllShown);
+        }
+        const bool gameplay = InGameplay();
+        if (!s_ButtonsAllShown || !gameplay || s_Buttons.CountShown() == 0)
+        {
+            if (s_FolderWin.Open) CloseFolderWindow();
+            for (auto& kv : s_ButtonWins) kv.second.Dragging = false;
+            return;
+        }
+        const Here here = WhereAmI();
+        const bool busy = Sender::IsBusy();
+        uint64_t act = 0;
+        EButtonAct what = EButtonAct::None;
+        const std::vector<OnScreenButtons::Entry>& entries = s_Buttons.Entries();
+        for (size_t i = 0; i < entries.size(); i++)
+        {
+            const OnScreenButtons::Entry& e = entries[i];
+            if (!OnScreenButtons::Visible(s_ButtonsAllShown, e.Shown, gameplay)) continue;
+            const ButtonRef& ref = ButtonRefOf(e.Id);
+            const OnScreenButtons::EState state = ButtonStateOf(ref, here);
+            ButtonWin& w = s_ButtonWins[e.Id];
+            EButtonAct a = EButtonAct::None;
+            const bool clicked = DrawScreenButtonWindow(e, i, w, ref, [&]() {
+                const bool c = DrawScreenButtonFace(w, ref, state, busy);
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) ScreenButtonTooltip(ref, state, e.Locked);
+                return c;
+            }, a);
+            if (a != EButtonAct::None)
+            {
+                act  = e.Id;
+                what = a;
+            }
+            if (!clicked || !OnScreenButtons::Acts(state) || !ref.Item) continue;
+            if (ref.Item->IsFolder())
+            {
+                const bool wasOpen = s_FolderWin.Open && s_FolderWin.ButtonId == e.Id;
+                CloseFolderWindow(); // a second click closes it; another folder button opens its own
+                if (!wasOpen) OpenFolderWindow(e.Id);
+            }
+            else
+            {
+                CloseFolderWindow();
+                SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
+            }
+        }
+        DrawFolderWindow(here);
+        // The right-click menu's choice, now that no button is being drawn.
+        switch (what)
+        {
+        case EButtonAct::None: break;
+        case EButtonAct::Lock:
+        case EButtonAct::Unlock:
+            if (s_Buttons.SetLocked(act, what == EButtonAct::Lock)) SaveScreenButtons();
+            break;
+        case EButtonAct::Hide:
+            // A button for something that's gone is removed; any other keeps its place for later.
+            if (ButtonRefOf(act).Item || ButtonRefOf(act).InTrash ? s_Buttons.SetShown(act, false) == OnScreenButtons::ESet::Changed
+                                                                  : s_Buttons.Remove(act))
+                SaveScreenButtons();
+            break;
+        case EButtonAct::OpenInLibrary: s_OpenInLibraryId = act; break;
+        }
+    }
+
+    // A folder button's window: right beside its button, never dragged, at most 60% of the
+    // screen's height (then it scrolls), fully on the screen. It lists the folder's contents as the
+    // quick menu window does (DrawFolderList: only what's active here, blocked macros greyed with
+    // the reason; folders open in place), and closes after a send, on a click outside it (not on
+    // its own button), a map change, the game losing focus or leaving gameplay, or its button going.
+    void DrawFolderWindow(const Here& aHere)
+    {
+        FolderWin& w = s_FolderWin;
+        if (!w.Open) return;
+        const OnScreenButtons::Entry* entry = s_Buttons.Find(w.ButtonId);
+        const auto bw = s_ButtonWins.find(w.ButtonId);
+        const ButtonRef& ref = ButtonRefOf(w.ButtonId);
+        OnScreenButtons::CloseFacts before;
+        before.ButtonGone = !entry || !entry->Shown || bw == s_ButtonWins.end() || bw->second.LastFrame != ImGui::GetFrameCount() ||
+                            !ref.Item || !ref.Item->IsFolder() || ButtonStateOf(ref, aHere) != OnScreenButtons::EState::Ready;
+        before.InGameplay  = InGameplay();
+        before.MapChanged  = aHere.MapId != w.MapId;
+        // MumbleLink's focus flag, only while it's being written (as the quick menu window does).
+        before.GameFocused = !s_Mumble || !MumbleMoving(1.0) || s_Mumble->Context.IsGameFocused;
+        if (OnScreenButtons::Decide(before) != OnScreenButtons::EClose::None)
+        {
+            CloseFolderWindow();
+            return;
+        }
+        const ButtonWin& button = bw->second;
+        const QuickWindow::Vec screen = ScreenSize();
+        const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(220.0f), Px(200.0f)};
+        const QuickWindow::Vec pos = OnScreenButtons::FolderWindowPos({button.FaceMin.x, button.FaceMin.y}, {button.FaceMax.x, button.FaceMax.y},
+                                                                      size, screen, Px(6.0f));
+        const bool hidden = w.Appearing > 0;
+        ImGui::SetNextWindowPos(ImVec2(pos.X, pos.Y), ImGuiCond_Always);
+        ImGui::SetNextWindowSizeConstraints(ImVec2(0.0f, 0.0f), ImVec2(FLT_MAX, OnScreenButtons::FolderMaxHeight(screen.Y)));
+        if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
+        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                                       ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
+                                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
+                                       ImGuiWindowFlags_NoNav | (hidden ? ImGuiWindowFlags_NoInputs : 0);
+        bool sent = false;
+        const bool drawn = ImGui::Begin("###chatmsg_btnfolder", nullptr, flags);
+        ImGuiWindow* win = ImGui::GetCurrentWindow();
+        if (w.Appearing == OnScreenButtons::kAppearFrames) ImGui::BringWindowToDisplayFront(win); // in front, without taking focus
+        if (drawn)
+        {
+            ImGui::PushStyleColor(ImGuiCol_Text, FolderColourVec(*ref.Item));
+            ImGui::TextUnformatted(ref.Item->Name.c_str());
+            ImGui::PopStyleColor();
+            ImGui::Separator();
+            if (Sender::IsBusy()) ImGui::TextColored(kWarnColor, "%s", T("Sending..."));
+            s_ShownPinned.clear(); // no Favourites list here: the pin menu offers Pin and Unpin only
+            s_MenuInWindow = true; // rows only act on a press that began on them (SEC-071)
+            s_MenuFrom     = ESendFrom::Button;
+            sent = DrawFolderList(*ref.Item, aHere, w.Folders, false);
+            s_MenuFrom     = ESendFrom::Menu;
+            s_MenuInWindow = false;
+            s_MenuSent     = false;
+            ApplyPinRequest(); // after every row is drawn
+        }
+        const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByPopup |
+                                                    ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
+        w.Size = {win->Size.x, win->Size.y};
+        ImGui::End();
+        if (hidden)
+        {
+            ImGui::PopStyleVar();
+            w.Appearing--;
+        }
+        OnScreenButtons::CloseFacts after;
+        after.Sent = sent;
+        const bool clicked = ImGui::IsMouseClicked(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Right) ||
+                             ImGui::IsMouseClicked(ImGuiMouseButton_Middle);
+        // Outside: not on the window, a pop-up of it (a right-click's pin menu) or its own button (a
+        // click there toggles it when released).
+        bool ourPopup = false;
+        for (const ImGuiPopupData& p : GImGui->OpenPopupStack)
+            if (!p.Window || (p.Window->ParentWindow && p.Window->ParentWindow->RootWindow == win)) ourPopup = true;
+        after.ClickedOutside = !hidden && clicked && !hovered && !ourPopup && !button.Hovered;
+        if (OnScreenButtons::Decide(after) != OnScreenButtons::EClose::None) CloseFolderWindow();
+    }
+
+    // A button's "Open in the library": selects it and opens the folders down to it. Run before the
+    // library is drawn, never while the tree is.
+    void ApplyOpenInLibrary()
+    {
+        const uint64_t id = s_OpenInLibraryId;
+        s_OpenInLibraryId = 0;
+        Node* n = id ? s_Tree.Find(id) : nullptr;
+        if (!n) return;
+        s_SelectedId     = id;
+        s_TrashSelId     = 0;
+        s_ShowMainWindow = true;
+        bool expanded = false;
+        for (Node* p = n->Parent; p && p->Parent; p = p->Parent)
+            if (!p->Expanded) { p->Expanded = true; expanded = true; }
+        if (expanded) MarkDirty(); // folders' open state is saved
     }
 
     // --- Import ----------------------------------------------------------------------------------
@@ -6747,7 +7353,11 @@ namespace
         case ChatWait::EAction::Drop: ChatWaitDropped(r, true); break;
         case ChatWait::EAction::Send:
             if (const Node* m = s_Tree.Find(r.MacroId))
-                SendMacro(*m, r.Source == ChatWait::ESource::QuickMenu ? ESendFrom::Menu : ESendFrom::Window, r.WaitedSec);
+                SendMacro(*m,
+                          r.Source == ChatWait::ESource::QuickMenu ? ESendFrom::Menu
+                          : r.Source == ChatWait::ESource::Button  ? ESendFrom::Button
+                                                                   : ESendFrom::Window,
+                          r.WaitedSec);
             else
             {
                 ChatWait::Result gone = r;
@@ -9279,6 +9889,8 @@ void Ui::Init()
         s_MenuIdleSec    = QuickWindow::IdleFromSettings(settings);     // 0-120 s, 0 (never) by default
         s_MenuLock       = QuickWindow::LockFromSettings(settings);     // off by default
         s_MenuSpot       = QuickWindow::SpotFromSettings(settings);
+        s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(settings); // on by default
+        if (const auto b = settings.find(OnScreenButtons::kSetting); b != settings.end()) s_Buttons.FromJson(*b);
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
         s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
@@ -9500,6 +10112,14 @@ void Ui::Shutdown()
     s_RestoreOpenRequest = false;
     s_UndoIsRestore = false;
     s_MenuWin = MenuWindow{};
+    s_Buttons = OnScreenButtons::List{};
+    s_ButtonsAllShown = true;
+    s_ButtonsToggleRequest = false;
+    s_OpenInLibraryId = 0;
+    s_ButtonRefs.clear();
+    s_ButtonRefsTree = ~0ull;
+    s_ButtonWins.clear();
+    s_FolderWin = FolderWin{};
     s_QuickMenuToggleRequest = false;
     s_MenuSent = false;
 }
@@ -9547,6 +10167,12 @@ void Ui::Render()
         s_TourStartRequest = false;
         s_ShowMainWindow   = true;
         StartTour();
+    }
+    {
+        // First, so they start behind our other windows (and never come in front of them).
+        const PerfRec::Scope perf(Perf::Section::Windows);
+        DrawScreenButtons();
+        ApplyOpenInLibrary(); // a button's "Open in the library", before the tree is drawn
     }
     if (s_ShowMainWindow)
     {
@@ -9628,6 +10254,8 @@ void Ui::RenderQuickAccessMenu()
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
     if (ImGui::MenuItem(T("Send log"))) OpenSendLog();
+    if (s_Buttons.CountShown() > 0 && ImGui::MenuItem(s_ButtonsAllShown ? T("Hide on-screen buttons") : T("Show on-screen buttons")))
+        s_ButtonsToggleRequest = true; // the same as its keybind, on the next frame
 #ifdef CHATMSG_PERF_RECORDER
     if (s_AdvancedOn) // the test checklists: local builds only, behind Advanced options
     {
@@ -9637,6 +10265,11 @@ void Ui::RenderQuickAccessMenu()
 #endif
     GameCursor::Pop();
     UiFont::Pop();
+}
+
+void Ui::ToggleScreenButtons()
+{
+    s_ButtonsToggleRequest = true; // DrawScreenButtons shows or hides them
 }
 
 void Ui::ToggleQuickMenu()

@@ -205,7 +205,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
     the wiki refuses automated requests).
 - **Quick menu**: the Quick Access right-click menu shows the tree as nested menus, and a
   hotkey-opened window of ours (see "Quick menu window", since 2026-12-16; a pop-up before) shows
-  it with folders that open in place, with only the active macros listed. *(Built: folders
+  it with folders that open in place, with only the active macros listed. A macro or folder can
+  also have a button of its own on the screen (see "On-screen buttons", since 2026-12-16). *(Built: folders
   without macros are hidden; macros are coloured by channel, show their hotkey, and preview their
   lines on hover. The window is opened by a Nexus InputBind, "Open Chat Messages quick menu",
   registered with `"(null)"`. Menu sends report failures as alerts.)*
@@ -1173,8 +1174,8 @@ the box off and on.
   it whatever the filters (as its sub-menu did). The open state is keyed by the row's ImGui ID, so
   the same folder under Favourites and in the tree opens on its own. **One drawing function for
   later:** `DrawFolderList(folder, here, FolderList&, all)` draws a folder's contents with no
-  search and no recent list, returning whether a macro in it started sending, so the on-screen
-  folder buttons (todo section 2, item c) reuse it for their folder windows.
+  search and no recent list, returning whether a macro in it started sending; the on-screen
+  folder buttons' windows use it too (see "On-screen buttons").
 - **Height:** the whole window is at most 60% of the screen's height
   (`QuickWindow::kMaxHeightShare`); the list under the search box scrolls inside it (a child
   window sized to what it held last frame, at least as wide as the search box), so the strip,
@@ -1197,6 +1198,121 @@ the box off and on.
 - **Frame rate:** drawn only while open (one boolean otherwise). While open, the facts it checks
   are a few numbers; the list draws the root's rows and the open folders only, with the
   active-here answers from the cache keyed on `s_TreeGen` (like the right-click menu).
+
+## On-screen buttons
+
+Built 2026-12-16 from the todo list (section 2, item c: "A button on the screen for a macro or a
+folder", the owner's request of 2026-12-13, reworked 2026-12-15, every open point decided
+2026-12-16). A macro or a folder can have a small button of its own on the screen. Advanced
+options: **no** (2026-12-13, as for chains and the icon bar): it's a way to send, like the quick
+menu; nothing shows until the player ticks a box; each click sends one macro the player chose. It
+works the same with the box off and on; a macro using an advanced feature (linked macros) shows
+blocked while the box is off.
+
+- **Turning one on:** **Show a button on the screen**, a box in the macro editor's first section
+  (**Hotkey and favourite**) and a folder's details, in the same row as **Favourite** and **Pin
+  to Favourites** (`DrawFavouriteRow`). Ticked, the button appears near the middle of the screen
+  (each new one a step lower and to the right: `OnScreenButtons::DefaultPos`). At most 50
+  buttons (`kMaxButtons`), shown or not; one more is refused through the error window. Unticked,
+  the button goes but its entry (and place) is kept for when it's ticked again. Ticking one while
+  every button is hidden shows them all again.
+- **The look:** one window per button, no title, a small padding. A macro's button: a thin bar in
+  its first line's channel colour, then the name. A folder's: a small folder shape (drawn, no
+  icon image) in the folder's colour, then the name. The name is cut to fit
+  (`OnScreenButtons::FitLabel`, at most `Px(200)`, "..." and never inside a UTF-8 character); the
+  tooltip shows it in full. Everything follows the text size setting (`Px()`, the frame height).
+  No icons (owner, 2026-12-16).
+- **A macro's button** sends it through `SendMacro` (`ESendFrom::Button`): every check, refusal
+  and "Wait until I've finished typing in chat" as for Send now; the send log says "On-screen
+  button". The hotkey cooldown doesn't apply to a click; the **1-second guard** does (a second
+  click within a second of the last send is ignored, in the log). A click while another macro is
+  sending or waiting for chat is ignored and logged, like a hotkey press, and the button is faded
+  while a macro sends. A random-line macro is allowed (owner, 2026-12-16): the send picks a line
+  as usual.
+- **A folder's button** opens its **folder window** right beside the button (below).
+- **States** (`OnScreenButtons::StateOf`, resolved by id through a cache): **ready**; **dimmed**
+  (alpha 0.45, a click does nothing): a macro that isn't active on this map, a folder with
+  nothing active here (owner, 2026-12-16: dimmed, no option to hide it instead); **greyed**
+  (`ImGuiCol_TextDisabled`, a click does nothing, the reason on hover): the macro or folder is
+  gone, in the trash bin, or a macro blocked by Advanced options being off. Restoring it from the
+  bin brings the button back to life (the id is the same).
+- **The tooltip** (built only while hovered): the full name, the reason when it can't be used,
+  the macro's note (grey) and its lines with their channels, as **Preview** shows them (at most
+  30, then "...and N more"); a random-line macro lists every line with text under "One of these,
+  at random:" (owner, 2026-12-16). A folder's says "Click to see what's in it.". The last line
+  says how to move it and that right-click has more. One function (`ScreenButtonTooltip`), which
+  a chain's review tooltip will reuse.
+- **Moving and locking** (owner, 2026-12-16): while unlocked, a small dotted grip at the
+  button's left (the library's `GripHandle`) drags it; a click on the button itself always sends
+  (or opens), never drags. The drag follows the pointer from where it was grabbed, clamped to the
+  screen every frame; the place is saved when the drag ends, relative to the screen size
+  (`QuickWindow::Spot`, scaled by `AtSpot`, so a resolution or window change keeps it in the same
+  relative place, fully on the screen). Locked, the grip is hidden.
+- **Right-click a button** (or its grip): **Lock** / **Unlock**, **Hide this button** (unticks
+  the box; a button whose macro or folder is gone is removed), **Open in the library** (selects
+  it and opens its folders; greyed when it isn't in the library). The choice is applied after
+  every button is drawn; "Open in the library" runs before the library window draws, never while
+  the tree is.
+- **Hidden while not in gameplay** (`IsGameplay`: loading screens, character select,
+  cutscenes): nothing is drawn, so nothing can be clicked. **Show/hide all** (owner, 2026-12-16):
+  a Nexus InputBind, "Show/hide on-screen buttons" (`KB_CHATMSG_BUTTONS`, registered with
+  `"(null)"`: no default key, deregistered in `AddonUnload`; its handler only sets an atomic),
+  and **Hide on-screen buttons** / **Show on-screen buttons** in the Quick Access right-click
+  menu (only while a button is ticked). Saved as `"screen_buttons_shown"`.
+- **The folder window** (owner, 2026-12-15 and 2026-12-16): one at a time, opened by a click on a
+  folder's button, right beside the button: on the right when it fits, else on the left, else on
+  the side with more room, its top level with the button's, always fully on the screen
+  (`OnScreenButtons::FolderWindowPos`). Not draggable. At most 60% of the screen's height
+  (`QuickWindow::kMaxHeightShare`), then it scrolls (mouse wheel and scroll bar). It shows the
+  folder's name, then the same as the quick menu window's folders: **`DrawFolderList`** with no
+  search, no Favourites and no Recently sent: only macros active here, folders without an active
+  macro left out, blocked macros greyed with "(advanced option)" and the reason, sub-folders open
+  in place (kept while it's open, all closed at the next opening). Right-clicking a row offers
+  Pin to Favourites / Unpin, as in the quick menu. It **closes**: after a send from it (always,
+  no setting); on a second click on its button; when another folder button opens its window; on
+  a click outside it that isn't on its own button (a click on the button toggles it when
+  released); on a map change; when the game loses focus or leaves gameplay; and when its button
+  goes (hidden, every button hidden, or its folder can't open any more). No idle timer
+  (`OnScreenButtons::Decide`).
+- **Input safety** (SEC-071's lesson): a button only acts when the **press also started on it**
+  (`ImGui::InvisibleButton` needs that already, and `OnScreenButtons::PressStartedIn` checks it
+  again); the folder window's rows go through `PressStartedOnItem` (they're drawn with
+  `s_MenuInWindow` set). A left-drag that turns the camera and ends over a button or a row never
+  sends. A window drawn unseen (its first `kAppearFrames` frames, while its size settles) has
+  `NoInputs`. The windows have no text field and are `NoNav`, never take the keyboard
+  (`NoFocusOnAppearing`; buttons also `NoBringToFrontOnFocus`, so they stay behind our other
+  windows). A click on a button doesn't reach the game (ImGui has the mouse over it). No message
+  is stopped. `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`, `PasteRules`,
+  `Clipboard` and `TextInput` are unchanged.
+- **Saved (additive):** `settings.json` `"screen_buttons"`: a list of `{"id": 16-digit hex,
+  "locked", "shown", and once moved "x", "y", "screen_w", "screen_h"}`, and
+  `"screen_buttons_shown"` (true when missing). Read: anything but a list is ignored; entries
+  that aren't objects, have no valid id or repeat one are skipped; at most 50 kept; a broken place
+  is dropped (the button goes back near the middle); `"locked"` false and `"shown"` true unless
+  booleans. An older build ignores both keys and shows nothing. `macros.json` doesn't change, and
+  exports leave the buttons out (a position is the player's).
+- **Rules** in `src/OnScreenButtons.*` (the list and its JSON, the show-all setting, placement,
+  `PressStartedIn`, the states, why the folder window closes, `FitLabel`), no Nexus or ImGui,
+  tested by `tests/OnScreenButtonsTests.cpp`. `Ui.cpp` draws them: `DrawScreenButtons`,
+  `DrawScreenButtonWindow`, `DrawScreenButtonFace`, `DrawFolderWindow`.
+- **Frame rate:** nothing while no button is ticked or they're hidden (a count and a boolean).
+  Per shown button each frame: a lookup by id in a map rebuilt only when the library (`s_TreeGen`)
+  or the list (`List::Gen`) changes (one walk of the tree and the bin then, never per frame), the
+  active-here answer from the cache the quick menu uses, one window and one invisible button; the
+  cut label is kept until the name or the text size changes. The tooltip is built only while
+  hovered. The folder window draws the folder's rows and its open sub-folders only, like the
+  quick menu window.
+- **How chained macros will plug in** (todo section 3, item f): a chain is one more
+  `OnScreenButtons::EKind`, and its entry in `"screen_buttons"` is the chain's id (additive: an
+  older build skips an id it can't find, showing it greyed as gone, or a newer kind it doesn't
+  know). Its window is `DrawScreenButtonWindow` as it is (placement, the grip, Lock, hide while
+  not in gameplay, the right-click menu, `NoInputs` while unseen): its face draws the main button
+  with `DrawScreenButtonFace` (the current step's macro) and a second row with Prev / Next and the
+  step counter ("2/4"), each a press-must-start-here button. The tooltip is
+  `ScreenButtonTooltip` plus the chain's list of titles with "you are here". The main button
+  sends through `SendMacro` (`ESendFrom::Button`) and never moves the chain; Prev, Next and
+  Start over only change the position (`"chain_positions"`). Nothing in the rules module assumes
+  a button has one row.
 
 ## Character counter
 

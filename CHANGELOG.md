@@ -15,6 +15,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   opens: click it to type. The right-click menu on the chat bubble icon works as before.
 
 ### Added
+- **A button on the screen for a macro or a folder.** Tick **Show a button on the screen** next to
+  **Favourite** in a macro's editor or a folder's details: a small button appears in the game.
+  Click a macro's button to send it; click a folder's to open a list of what's in it right beside
+  the button (sub-folders open in place, and it closes once you've sent a macro or click
+  elsewhere). Hover a button to see the lines it sends. Drag it by the grip on its left, and
+  right-click it to **Lock** it, **Hide this button** or **Open in the library**. A button for a
+  macro that isn't set for this map is faded and doesn't send. The buttons hide during loading
+  screens and cutscenes, and a new keybind, **Show/hide on-screen buttons** (no key until you set
+  one), or the chat bubble icon's right-click menu hides them all.
 - **Put the quick menu where you want it.** The menu opened by its key appears at the mouse
   pointer, always fully on the screen. Drag it by the thin strip at its top, and tick
   **Keep it here** in it to open it at that spot every time (kept in the same place if you

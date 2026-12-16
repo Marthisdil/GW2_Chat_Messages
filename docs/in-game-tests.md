@@ -115,25 +115,26 @@ current build.
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V9 passed (`2ca43dd`, V9 `757aa8a`, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13). | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 re-test (2026-12-16: the key's menu is a window now). G3 (action camera) not run yet. G7 (names with `##`) is new. | Can wait |
 | 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on, and session K's linked macro (or skip that part). AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
-| 20 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
-| 21 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 22 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
-| 23 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 24 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
-| 25 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
-| 26 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
-| 27 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 28 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
-| 29 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
-| 30 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
-| 31 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
-| 32 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
-| 33 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
-| 34 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
-| 35 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
-| 36 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
-| 37 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 38 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
+| 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
+| 21 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
+| 22 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
+| 23 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
+| 24 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
+| 25 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 26 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
+| 27 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
+| 28 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
+| 29 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
+| 30 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
+| 31 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 32 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 33 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
+| 34 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
+| 35 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
+| 36 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
+| 37 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
+| 38 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
+| 39 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -457,6 +458,101 @@ it sends nothing; the window stays open.
 `quick_menu_idle_sec`, `quick_menu_lock` and `quick_menu_pos` (x, y and the screen size) are
 there once you've changed them. Change `quick_menu_idle_sec` to `"abc"` and start the game: the
 setting shows 0 and nothing else is lost.
+
+### AN. On-screen buttons
+
+All new (2026-12-16). A macro or a folder can have a small button on the screen: a macro's
+button sends it, a folder's opens a window beside it with what's inside (`docs/design.md`,
+"On-screen buttons"). Start with **Advanced options** off; AN11 runs it on. Needs A3's `Test`
+folder (with `Test > Inner` and a macro in it, as for AM), `Say`, `Two` and a long macro, and a
+key for **Show/hide on-screen buttons** in Nexus > Options > Keybinds (no key by default).
+
+**AN1. Turn one on.** Select `Say`: next to **Favourite** and **Pin to Favourites** there's
+**Show a button on the screen**. Tick it: a button appears near the middle of the screen, with a
+thin bar in `Say`'s channel colour, the name, and a dotted grip on its left. Tick it for `Two`
+and for the `Test` folder too: each new button appears a little lower and to the right of the
+last; the folder's has a small folder shape in the folder's colour instead of the bar. Give a
+macro a very long name: its label is cut with "..." and the tooltip shows the full name. Untick
+the box for `Two`: its button goes.
+
+**AN2. A macro's button sends.** Click `Say`'s button: it's sent, and the send log (session Z)
+says "On-screen button". Hover it: the tooltip shows its lines with their channels, as Preview
+does. Click it twice quickly: it's sent once (the second click is in the send log as ignored,
+within a second of its last send). While the long macro is sending, click `Say`'s button: the
+button is faded, nothing is sent and the log says another macro was still sending. With **Wait
+until I've finished typing in chat** ticked (session AB), open chat and click the button: it
+waits for chat, then goes once you close it.
+
+**AN3. Move and lock.** Hover the grip: the pointer becomes a hand and a tooltip says "Drag to
+move the button.". Drag it by the grip: the button follows and stops at every screen edge
+(never partly off it); let go: it stays there. Restart the game: it's in the same place. Change
+the game's window size or resolution: it's in the same relative place, fully on the screen. A
+drag by the grip never sends. Right-click the button: **Lock**, **Hide this button** and **Open
+in the library**. Click **Lock**: the grip goes (the button can't be moved); right-click >
+**Unlock** brings it back.
+
+**AN4. Clicks never reach the game, and a drag never sends (most important).**
+- Click the button: you don't target anything, move or turn the camera.
+- Start a left-drag on the game world (turning the camera) and let go over a button: nothing is
+  sent. Do the same over a row in a folder button's window (AN6): nothing is sent.
+- Start a right-drag on the game world and let go over a button: nothing happens.
+- Press the left button on a button, move off it and let go on the game world: nothing is sent.
+- With buttons on the screen, walk, use skills and chat with your usual keys: the game gets
+  every key (the buttons never take the keyboard), and Ctrl+F1 still sends `Say`.
+**(question)** Did any key or click ever reach the game when it shouldn't, or not reach it when
+it should?
+
+**AN5. Hidden while not playing, and the show/hide key.** Take a waypoint: the buttons are gone
+during the loading screen and come back after it. Go to character select: no buttons. Press the
+**Show/hide on-screen buttons** key: every button goes; press it again: they're back. Right-click
+the chat bubble icon: **Hide on-screen buttons** (or **Show on-screen buttons**) does the same.
+Restart the game while they're hidden: they stay hidden. Hide them, then tick **Show a button on
+the screen** for another macro: they all show again.
+
+**AN6. A folder's button.** Click `Test`'s button: a window opens right beside it (on the right,
+or on the left when the button is near the right edge), listing what's in `Test` as the quick
+menu does, with the folder's name at the top. It can't be dragged. Click `Inner`: it opens in
+place and stays open. Click a macro in it: it's sent and the window closes. Open it again and:
+- click `Test`'s button again: it closes;
+- click on the game world or on the library window: it closes;
+- open it, then click another folder button (make one for `Inner`): the first closes and the
+  second opens;
+- open it and take a waypoint: it's closed after the loading screen; open it and Alt+Tab: it
+  closes;
+- move the button to each screen edge and corner and open it: the whole window always shows;
+- with many folders open (or session X's sample library), it grows to about 60% of the
+  screen's height, then scrolls inside (mouse wheel, scroll bar).
+There's no idle timer: it stays open until one of the above.
+
+**AN7. Dimmed and greyed buttons.** Give `Say` a filter for another map (session H): its button
+is faded, a click sends nothing, and the tooltip says it isn't set for this map. Give every
+macro in `Inner` that filter: `Inner`'s button is faded and a click opens nothing. Put `Two`
+(with its button shown) in the trash bin: its button is greyed and says it's in the trash bin;
+restore it: the button works again. Delete a macro with a button for good (empty the bin): the
+button is greyed, says it's gone, and right-click > **Hide this button** removes it.
+
+**AN8. Random-line macros.** Tick **Send one line at random** on a macro with three lines and
+show its button: the tooltip says "One of these, at random:" and lists every line with text.
+Click it a few times (a second apart): a different line goes each time, as from the library.
+
+**AN9. Open in the library.** Close the library, then right-click a button inside `Test > Inner`
+> **Open in the library**: the library opens with that macro selected and its folders open.
+
+**AN10. Text size.** Try the biggest and the smallest text size (session M): the buttons, their
+labels and the folder window grow and shrink with it; nothing overlaps or is cut off (only a
+long name, with "...").
+
+**AN11. Advanced options on, and a blocked macro.** Tick **Advanced options**: AN1 to AN3 and
+AN6 look and work the same (the buttons aren't behind the box). With a macro linked to a text
+file (session K), show its button, then untick **Advanced options**: the button is greyed, the
+tooltip says why, and a click sends nothing; in a folder window the macro is greyed with
+"(advanced option)".
+
+**AN12. Saved settings.** With the game closed, look in `settings.json`: `screen_buttons` lists
+each button (`id`, `locked`, `shown`, and `x`, `y`, `screen_w`, `screen_h` once it's been moved),
+and `screen_buttons_shown` is there once you've used the show/hide key. Change one button's `x`
+to `"left"` and start the game: that button is back near the middle, and nothing else is lost.
+Export a folder that has a button (Import and export): the exported file has no button in it.
 
 ### P. Search box
 
@@ -979,6 +1075,7 @@ AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 V10 (any Alt code giving another character?):
 G2  G3 (where did it appear?):  G7 (did the names show in full?):
 AM1  AM2  AM3  AM4  AM5  AM6  AM7  AM8  AM9 (any key or click where it shouldn't be?):  AM10  AM11  AM12  AM13
+AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Z5

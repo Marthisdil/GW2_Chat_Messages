@@ -15,7 +15,7 @@ chat macros in folders and types them into chat for you.
   settings stay unless you delete their folder.
 - [The macro library](The-Macro-Library): folders, macros, drag and drop.
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
-- [Sending macros](Sending-Macros): Send now, hotkeys and the quick menu.
+- [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.
 - [Game keys](Game-Keys): how the hotkey warnings know your game and Nexus keys, which files
   are read (never changed), and how to keep them up to date.
 - [Filters](Filters): limit a macro, or a whole folder, to game modes and maps.
@@ -47,8 +47,8 @@ chat macros in folders and types them into chat for you.
    and try, and a [welcome](The-Macro-Library#the-welcome-and-the-tour) that offers a short
    tour.
 2. Make a macro: give it one or more lines, each with its own channel and message.
-3. Send it with **Send now**, a hotkey of your own, or the quick menu (right-click the chat
-   bubble icon).
+3. Send it with **Send now**, a hotkey of your own, the quick menu (right-click the chat
+   bubble icon) or an on-screen button.
 
 ## License
 

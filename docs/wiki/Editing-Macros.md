@@ -4,7 +4,8 @@ Select a macro in the library to edit it on the right. Changes are saved automat
 
 A macro has a **title**, one or more **lines**, an optional **hotkey** (see
 [Sending macros](Sending-Macros)), a **Favourite** box and a **Pin to Favourites** box (favourites are at the top of the
-[quick menu](Sending-Macros#favourites-and-recently-sent)), **where it's active** (see
+[quick menu](Sending-Macros#favourites-and-recently-sent)), a **Show a button on the screen**
+box (see [On-screen buttons](Sending-Macros#on-screen-buttons)), **where it's active** (see
 [Filters](Filters)) and a **note**.
 
 ## The editor
@@ -29,10 +30,10 @@ From top to bottom:
 > 📷 *Screenshot to come: the Advanced section of a macro, with Advanced options ticked.*
 
 A folder's details have the same header (with **...** for Rename and Delete), then its level,
-what's in it, **Favourite**, **Pin to Favourites** and **Where it's active**.
+what's in it, **Favourite**, **Pin to Favourites**, **Show a button on the screen** and **Where it's active**.
 
 <!-- screenshot: pin-to-favourites-box.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Hotkey and favourite section with Favourite and Pin to Favourites ticked.*
+> 📷 *Screenshot to come: the Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked.*
 
 ## Note
 

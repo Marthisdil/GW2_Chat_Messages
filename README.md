@@ -32,6 +32,10 @@ chat for you, from a hotkey, a menu or a button.
   - **Quick menu:** right-click the chat bubble icon in the Nexus bar for nested menus, or press a
     key you choose to open it as a small window that stays open until you send, opens folders in
     place and can be dragged or kept in one spot. Your favourites and the macros you sent last are at the top.
+  - **On-screen buttons:** tick **Show a button on the screen** for a macro or a folder and a
+    small button appears on the screen. Click a macro's button to send it, or a folder's to open
+    a list of what's in it beside the button. Drag a button by its grip, lock it in place, and
+    hide or show them all with a keybind.
   - **Send now** in the library. **Preview**, next to it, shows exactly what would be typed
     (placeholders filled in, channel commands added) without sending anything.
   - A **send log** lists your last sends and what happened to each (sent, or why not), so "did
@@ -87,9 +91,9 @@ Your macros are saved in `<GW2>\addons\GW2_Chat_Messages\macros.json`.
 ## Macro use and ArenaNet's policy
 
 This addon is for **your convenience**: it types chat messages that you start yourself (a
-hotkey, the quick menu or **Send now**) into the channels you chose. One press sends one macro
-once. It never sends on a timer or while you're away, and it doesn't use skills, move your
-character or press any other game key.
+hotkey, the quick menu, an on-screen button or **Send now**) into the channels you chose. One
+press sends one macro once. It never sends on a timer or while you're away, and it doesn't
+use skills, move your character or press any other game key.
 
 **Don't try to use it to automate gameplay**, to play or stay "active" while you're away, or to
 spam other players. ArenaNet allows macros only while you're at the keyboard, and only when they

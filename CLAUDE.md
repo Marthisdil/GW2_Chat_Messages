@@ -84,8 +84,9 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - Avoid Tab. If whispers need it, only while the whisper box is verified focused.
 - One macro at a time on a sender thread; ignore triggers while busy; join on unload.
 - Macro hotkeys are built in (`src/Hotkeys.*`): read in a WndProc hook, **never blocked or
-  consumed**, ignored while any text box is focused. Only the library toggle and the quick-menu
-  pop-up are Nexus InputBinds, registered with `"(null)"` (no default key).
+  consumed**, ignored while any text box is focused. Only the library and settings toggles, the
+  quick menu and "Show/hide on-screen buttons" are Nexus InputBinds, registered with `"(null)"`
+  (no default key).
 - **The one message we stop (owner, 2026-12-12):** `src/TextInput.*` takes `WM_CHAR` (and nothing
   else) into its own queue, only while one of our ImGui text fields has the keyboard, and hands
   it to ImGui at the start of our render callback: released Nexus lost characters typed fast
@@ -316,7 +317,15 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   window"): where it opens (`AtPointer`, `AtSpot`, `Clamp`), its height (`MaxHeight`), the idle
   timer, why it closes (`Decide`) and its four `settings.json` keys. No Nexus or ImGui
   dependency. Tested by `tests/QuickWindowTests.cpp`. `Ui.cpp` draws it (`DrawQuickMenuWindow`)
-  and its folder-in-place list (`DrawFolderList`, meant for the on-screen folder buttons too).
+  and its folder-in-place list (`DrawFolderList`, used by the on-screen folder buttons too).
+- `src/OnScreenButtons.*`: the on-screen buttons' rules (`docs/design.md`, "On-screen buttons"):
+  the saved list (`List`, `"screen_buttons"`; `"screen_buttons_shown"`), where a button and its
+  folder window go (`ButtonPos`, `FolderWindowPos`, always fully on the screen), a click only
+  when the press began on it (`PressStartedIn`, SEC-071), the states (`StateOf`), why the folder
+  window closes (`Decide`) and the cut label (`FitLabel`). No Nexus or ImGui dependency. Tested
+  by `tests/OnScreenButtonsTests.cpp`. `Ui.cpp` draws them (`DrawScreenButtons`,
+  `DrawScreenButtonWindow`: the window chained macros will reuse, `DrawFolderWindow`); the
+  "Show/hide on-screen buttons" InputBind is in `entry.cpp`.
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it
   (`Uses`, `Count`), which can't be sent while it's off (`Blocked`: linked macros), the cooldown
   in effect (`CooldownSec`), and the `"advanced_options"` setting (`FromSettings`, off unless
