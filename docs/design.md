@@ -34,6 +34,8 @@ channel ∈ Current, Emote, Say, Map, Party, Squad, Team, Reply, Whisper,
   A `macros.json.bak` of the previous version is kept, and backups on a schedule (see "Backups").
 - Messages are limited to 199 characters each, after placeholders are filled in. This is the same
   limit bhm uses. The editor shows a live character count.
+- **Chains** (2026-12-16) are a second tree next to the library: `Chain = Folder with chain: true`,
+  only under the top-level `"chains"`, holding only macros (see "Chained macros").
 
 ## Saved files (2026-11-26)
 
@@ -87,7 +89,10 @@ reading a newer one (someone going back a version, or importing a friend's expor
     `link_file`, `hotkey`, `cooldown_sec` (macros, each only when set);
   - lines: `channel`, `message`, `whisper_to` (whispers), `squad_broadcast` (squad);
   - trash items: `item`, `from_ids`, `from_names`, `from_index`, `deleted_at` (UTC,
-    `"2026-11-21T14:03:00Z"`, shown in local time).
+    `"2026-11-21T14:03:00Z"`, shown in local time);
+  - `chains` (since 2026-12-16, additive; left out when there are none): `children` (folders of
+    chains and `"type": "chain"` nodes) and `trash` (chain items in the bin). See "Chained
+    macros", which also says what an older build does with it.
 - **Maps visited** are the player's own, so they're in `settings.json` (`visited_maps`), not in
   `maps.json`, which is only a cache that may be thrown away.
 - Advanced options: no. This is invisible plumbing, the same with the box off and on.
@@ -962,6 +967,9 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
   be undone").
 - No size or age limit: items stay until restored or deleted.
 - Undo import puts the bin back as it was before the import too (the whole library is restored).
+- **Chains** (2026-12-16): a deleted chain, folder of chains or chain's macro goes to the same bin
+  and is restored into the Chains tree; a chain's macro whose chain is gone offers **Recreate the
+  chain** or **Put it at the library's top level** (see "Chained macros").
 
 ## Backups
 
@@ -1333,9 +1341,9 @@ off and on, and **Chained macro** is greyed either way.
     selected"). The picks are acted on after the menu's `EndPopup`, so the name pop-up and the
     picker open at the library window's ID level, never from inside the menu.
   - **Button** opens the picker (below).
-  - **Chained macro** is greyed (`MenuItem` disabled), with a tooltip saying it comes with
-    chained macros. When chains are built (`docs/todo.md`, section 3, "Chained macros") it joins
-    their create flow.
+  - **Chained macro** is greyed (`MenuItem` disabled). Since chains' library side (2026-12-16,
+    "Chained macros") its tooltip says to right-click **Chains** and pick **New chain**; PR 2 of
+    chains switches it on.
 - **The picker** (`##button_picker`, a pop-up): "Put a button on the screen for:", a search box
   (focused when it opens), and a list of the library's folders and macros in the library's
   order, every folder open, indented by level, folders in their colour; the trash bin is left
@@ -1364,6 +1372,157 @@ off and on, and **Chained macro** is greyed either way.
   and every `kCacheRefreshSec`: one search and one walk then, never per frame; it draws with
   `ImGuiListClipper`, and per drawn row looks up "has a button" in the button list (at most 50
   entries). The rows are let go when it closes.
+
+## Chained macros
+
+The library side was built 2026-12-16 (PR 1 of 2) from the todo list (section 3, "Chained macros:
+one button that steps through a list"); the on-screen chain window, the quick menu's Chains entry
+and the saved position come in PR 2 (below, "Left for PR 2"). A **chain** is a named, ordered list
+of macros: one button sends the current macro and **Next** moves on. **Advanced options: no**
+(owner, 2026-12-04 and 2026-12-16): each click sends one macro the player started, nothing sends
+by itself, and leading a meta train isn't a rare need. Everything here works the same with the
+box off and on (a chain's macros follow the same rules as any macro: a linked one is blocked
+while the box is off).
+
+**Decisions (owner, 2026-12-16, the five points left open on 2026-12-04):**
+1. **Depth:** the **Chains** node counts like the library's top (it isn't a level); the folders
+   inside it and the chain itself share the 6 levels (a chain is a folder-type node: a chain at
+   the top of Chains is level 1, in five folders level 6).
+2. **Moving:** drag a macro onto or into a chain, or right-click it > **Move to chain...** /
+   **Copy to chain...**. Going into a chain removes its hotkey and cooldown (and its favourite
+   mark, pin and on-screen button) after a confirmation that says so; coming out gives nothing
+   back. Right-click a library folder > **Make a chain from this folder** makes a *copy* as a new
+   chain at the top of Chains; the folder isn't touched.
+3. **Trash:** a deleted chain goes to the bin with its macros, and restoring it brings it back
+   whole. A macro deleted from a chain is restored into its chain at its old place, or at the end
+   if that place is gone; if the chain is gone, the pop-up offers **Recreate the chain** (by name,
+   with the folders it was in) or **Put it at the library's top level**. For PR 2: if the current
+   macro is deleted, the step moves to the next one (the previous one if it was the last), and
+   restoring a chain brings back its saved step.
+4. **Search, favourites, Recently sent:** the library's search finds chain macros, shown under
+   Chains. The quick menu's search will show chains by name and send the current macro (PR 2).
+   Favourites and pinning aren't offered on chains, their folders or their macros. **Recently
+   sent** shows a chain's macro as "Chain name: macro", and a click sends it without moving the
+   chain (built: chain macros sent from the library land there).
+5. **A chain whose macros are all inactive here:** the quick menu hides it, and its window is
+   dimmed (both PR 2).
+6. Not behind Advanced options (above). The chain packs repository isn't part of this.
+7. Unchanged from 2026-12-04: only Next moves the chain; it stops on the last; the step is kept
+   across maps and restarts; no hotkeys in chains; the tooltip shows the lines and "you are here"
+   (PR 2).
+
+**In the library (built):**
+- **The Chains node** is drawn just above the Trash bin, always (even empty, so its right-click
+  menu can make the first chain), in its own light blue, as "Chains (N)" with N chains. It isn't
+  a library folder: it can't be renamed, moved, deleted or dragged, and its open state isn't
+  saved (open by default). Its right-click menu: **New chain**, **New folder for chains**, **Sort
+  contents A-Z**, **Expand/Collapse all inside**. Selecting it shows what chains are, with **New
+  chain** and **New folder for chains**. The empty space's menu below the tree has **New chain**
+  too. **New ▾ > Chained macro** stays greyed in this PR, its tooltip pointing to the Chains
+  node; **New ▾ > Macro** and **Folder** go into the selected chain or folder of chains when one
+  (or a chain's macro) is selected.
+- **Inside it:** folders (to group chains), chains inside those or at its top, and each chain's
+  macros in order. A chain is shown as "Name  (chain, N)" in its folder colour (chains can have
+  one), dimmed like a folder when its filter is off here. A chain holds only macros; a folder in
+  Chains holds only chains and folders; a macro in Chains is always in a chain. Chains and
+  folders share their siblings' names (both are folder-type nodes).
+- **Order:** drag a chain's macros, or **Move up** / **Move down** (they stop at the chain's ends:
+  a macro never steps out of its chain). **Sort contents A-Z** isn't offered on a chain (its order
+  is the sending order); the toolbar's and the empty space's **Sort A-Z** sort the folders of
+  chains but never inside a chain.
+- **A chain's details:** its macros numbered in order, its colour and filter (game modes and
+  maps, like a folder's), and **New macro inside**. A folder of chains: its level, the chains in
+  it, colour and filter, **New folder inside** and **New chain inside**. No favourite or on-screen
+  button box on either.
+- **A chain's macro** has the ordinary editor (lines, random line, filters, note, Raw text and
+  link file with Advanced options on) but **no Hotkey and favourite section and no cooldown row**:
+  a grey line says why. **Send now** and **Preview** work as for any macro and, in PR 2, won't move
+  the chain. **Duplicate** puts the copy right below it in the chain.
+- **Moving across:** a library macro dragged onto a chain (or before/after a chain's macro), or
+  moved with **Move to chain...** (the Move to window listing only the Chains tree), loses its
+  hotkey, cooldown, favourite mark, pin and on-screen button (the button's entry is hidden, never
+  removed). When it has any of those, a drag asks first: "Move it into the chain?" lists what goes
+  and says moving it out later doesn't bring it back, and points at **Copy to chain...**; the Move
+  to window shows the same lines above its **Move** button, which is the confirmation. A chain's
+  macro can be dragged or moved back into the library (it comes as it is). **Copy to chain...**
+  (library macros and chain macros) puts a copy at the end of the picked chain: a new id, the
+  lines, filter, note, random-line choice, colour and unknown fields; no hotkey, cooldown,
+  favourite or link file; a taken name gets " (2)" and the info line says so. Folders never cross:
+  a library folder can't be moved into Chains (the error says to use **Make a chain from this
+  folder**), and a folder of chains can't be moved into the library. **Move to...** on a chain or
+  a folder of chains lists only the Chains tree.
+- **Make a chain from this folder** (library folders): a new chain at the top of Chains named
+  after the folder (" (2)" if taken), with the folder's own filter and colour, and a copy of every
+  macro inside it and its folders, depth first in the library's order (`Tree::MakeChainFromFolder`).
+  A sub-folder's filter is folded into the copies' own (`ReachBelow`), so each copy is active
+  where it was. The copies are made as by **Copy to chain...**. An empty folder makes an empty chain.
+- **Delete** a chain (to the bin, or for good with the bin off, which says its macros go too).
+  The bin shows a chain as "Name (chain, N inside)" and a chain's macro as "Name  (from a chain)".
+- **Import into this folder...** isn't offered on Chains items, and the import's target list only
+  has library folders.
+
+**Model and saved format (`MacroTree`, tested by `tests/ChainTests.cpp`):**
+- A chain is a folder-type `Node` with `Node::Chain` set (`IsChain()`); it only lives in the
+  Chains tree, `Tree::Chains()`, a second tree next to `Root()` whose top node has the fixed id
+  `MacroTree::kChainsNodeId` ("CHAINS01"; never kept from a file, never handed out). `Find`
+  covers both trees, so selection, Recently sent, the chat wait and the send log work for chain
+  macros unchanged; `InChains`, `ChainOf` and `StripForChain` are free functions. Hotkeys, the
+  quick menu, favourites, on-screen buttons and the button picker walk `Root()` only, so a chain
+  and its macros never reach them (PR 2 adds the quick menu's Chains entry).
+- **`macros.json`:** a top-level `"chains"` object, `{"children": [...], "trash": [...]}`, written
+  only while there's a chain, a folder of chains or a chain item in the bin. A chain is
+  `"type": "chain"` with a folder's fields (`id`, `name`, `colour`, `expanded`, `game_modes`,
+  `map_ids`, `children`); its macros are ordinary macros without `hotkey`, `cooldown_sec` and
+  `favourite`. A chain item in the bin is saved in `"chains"."trash"` (same fields as `"trash"`),
+  so an older build never meets `"type": "chain"` in its own bin; both lists are merged newest
+  first when read. **Additive:** `kFormatVersion` stays 1. Sample:
+  `tests/samples/macros_format1_chains.json`.
+- **Reading it (untrusted input):** a `"chain"` outside `"chains"`, a chain inside a chain, a
+  folder inside a chain and a macro in Chains that isn't in a chain are skipped with a warning; a
+  macro in a chain loses a hotkey, cooldown or favourite it carries (one warning); duplicate
+  names get " (2)" as in the library; ids are made unique across both trees and the bin. The
+  usual limits apply (names, lines, depth, the `Extra` limits on unknown fields).
+- **An older build** (2026.12.13.2018 and before) keeps `"chains"` as an unknown top-level field
+  only while it's within the `Extra` limits (8 levels deep, 256 values): a chain at the top of
+  Chains is 8 deep, so a few short chains fit, but a folder of chains (10 deep) or more than about
+  20 macros don't. Then that build **drops the whole `"chains"` section** with the warning "Some
+  details from a newer version of the addon were too big to keep and were removed", and its next
+  save writes `macros.json` without it (the `.bak` and the backups still have it). **To decide
+  (owner):** accept it (going back a version is rare; backups keep the chains), or save the
+  library as format 2 only while it has chains (older builds then open it read-only and never
+  save over it; a breaking-change step, so the owner's call), or keep chains in a file of their
+  own (`chains.json`) that older builds never touch.
+- **Exports** carry chains and folders of chains in a top-level `"chains": {"children": [...]}` (a chain's macro
+  exported on its own goes as an ordinary macro). **Imports** read them through the import
+  preview, which lists them under a **Chains** heading: they always go to the top of Chains,
+  whatever library folder is picked; a chain is never merged into an existing one (a taken name
+  is renamed, " (2)"), and a macro imported into a chain loses its hotkey and cooldown. "A whole
+  library" wraps the chains in a folder of the same name at the top of Chains, renamed with the
+  library's folder. **Duplicate**, the Blish HUD import and the Chat Shorts import make no
+  chains. Undo import covers chains (the whole library is restored).
+- **Search** (`Search::Run` with a second root): the library's search covers the Chains tree; the
+  Chains node shows (and opens) when something below it matches. The fold cache is warmed for
+  both trees.
+
+**Frame rate:** the Chains node's count is cached on `s_TreeGen` (rebuilt at least every
+`kCacheRefreshSec`); the tree draws chains like folders (rows out of view only reserve their
+height). "Only active here" and the dimming use the same `s_TreeGen`/map cache, filled for both
+trees. The Move to window's rows are cached as before (also keyed on its mode). No new per-frame
+walk of the library.
+
+**Left for PR 2:**
+- The on-screen chain window (`DrawScreenButtonWindow` with `DrawScreenButtonFace`, a Prev/Next
+  row, the step counter and **Start over**; a new `OnScreenButtons::EKind` in
+  `"screen_buttons"`), its tooltip with the lines and "► you are here", dimmed while the current
+  macro isn't active here; turned on from the chain's details (and the quick menu?).
+- The step: `"chain_positions"` in `settings.json` (chain id -> macro id), kept across maps and
+  restarts; **Make this the current step** on a chain's macro; the delete and restore rules in
+  point 3 above.
+- The quick menu: a Chains entry ("Meta formups: 2/4 Formup: Tangled Depths"), a click sends the
+  current macro and doesn't move; its search shows chains by name; a chain with every macro
+  inactive is hidden.
+- **New ▾ > Chained macro** switched on (the name pop-up for a new chain).
+- The saved-format question above, if the owner picks a fix.
 
 ## Character counter
 
@@ -2002,6 +2161,9 @@ folder**.)*
   so the bin isn't in them, and while the bin holds anything, export messages, the Export submenu
   and the Export all tooltip say "Items in the trash bin (F/M) aren't exported". Importing a
   whole `macros.json` drops its bin, with a warning in the Import window.
+- **Chains** (2026-12-16): exports carry chains and folders of chains under `"chains"`; the
+  preview lists them under a **Chains** heading and they always go to the top of Chains, never
+  merged (see "Chained macros").
 
 ## Saving off the render thread (2026-11-27)
 

@@ -120,6 +120,10 @@ namespace Search
     void Run(const MacroTree::Node& aRoot, const std::string& aQuery, const Where& aWhere, Result& aOut,
              FoldCache* aCache = nullptr);
     void Run(const MacroTree::Node& aRoot, const std::string& aQuery, Result& aOut); // no filter
+    // The same over two trees (the library's search: the library and the Chains node, aAlso).
+    // aAlso itself never matches, but it's Visible (and Open) when something below it shows.
+    void Run(const MacroTree::Node& aRoot, const MacroTree::Node* aAlso, const std::string& aQuery, const Where& aWhere,
+             Result& aOut, FoldCache* aCache = nullptr);
 
     std::string Trim(const std::string& aText);
 }

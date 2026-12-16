@@ -88,7 +88,8 @@ Examples
 - **New** > **Folder** is refused where the folder would go past level 6.
 - **New** > **Button** puts a button on the screen for a macro or folder you already have: pick it
   from a searchable list (see [On-screen buttons](Sending-Macros#on-screen-buttons)).
-- **New** > **Chained macro** is greyed out until chained macros arrive, in a later update.
+- **New** > **Chained macro** is still greyed out. Make chains from the **Chains** node at the
+  bottom of the tree instead (see [Chained macros](Chained-Macros)).
 - When you create or rename a folder, the name box also has **Active in:** PvE, WvW, PvP: the
   game modes everything in the folder is limited to (see
   [Filters on folders](Filters#filters-on-folders)).
@@ -165,6 +166,10 @@ Right-click any item in the tree for:
   one and click **Move** (or double-click it): the item goes to the end of that folder. Places
   it can't go (inside itself, too deep, a name already used there, where it is now) are greyed
   out; hover one to see why.
+- **Move to chain...** / **Copy to chain...** (macros): put the macro, or a copy of it, into a
+  chain (see [Chained macros](Chained-Macros#putting-macros-in-a-chain)).
+- **Make a chain from this folder** (folders): a new chain under **Chains** with a copy of every
+  macro inside, in order; the folder isn't changed.
 - **Export**: save as a .json or .txt file, or copy to the clipboard (see
   [Import and export](Import-and-Export))
 - **Import into this folder...** (folders)
@@ -181,6 +186,17 @@ Right-click any item in the tree for:
 Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
 at the top level**, **Expand all**, **Collapse all** and **Sort A-Z** (the same as the toolbar's
 buttons, but new items always go to the top level).
+
+## Chains
+
+Just above the trash bin, a light blue **Chains** entry holds your **chains**: lists of macros in
+an order of your own, for things like a meta train. Right-click it for **New chain** or **New
+folder for chains**. Macros in a chain have no hotkey, so they're only sent in order, when you
+send them. Drag a macro onto a chain, or use **Move to chain...** / **Copy to chain...**. See
+[Chained macros](Chained-Macros) for everything about them.
+
+<!-- screenshot: chains-tree.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list.*
 
 ## Trash bin
 
@@ -230,9 +246,11 @@ The buttons are in groups:
 
 - **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
   the toolbar says which), **Button** (a button on the screen for a macro or folder you have)
-  and **Chained macro** (greyed out for now).
+  and **Chained macro** (greyed out for now: right-click **Chains** in the tree and pick **New
+  chain**, see [Chained macros](Chained-Macros)).
 - **Expand all** / **Collapse all**, and **Sort A-Z**: sorts every folder, folders first and then
-  macros, each alphabetically.
+  macros, each alphabetically. It sorts folders of chains too, but never the macros inside a
+  chain.
 - **Import and export**: a menu with **Import...**, **Export all**, **Export some...** and
   **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see

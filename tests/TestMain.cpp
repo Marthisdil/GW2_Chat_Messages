@@ -21,6 +21,7 @@ void RunPieThemeTests();
 void RunLabelTextTests();
 void RunTrashTests();
 void RunSearchTests();
+void RunChainTests();
 void RunLocalizationTests();
 void RunPathTextTests();
 void RunGameKeysTests();
@@ -70,6 +71,7 @@ int main()
     RunLabelTextTests();
     RunTrashTests();
     RunSearchTests();
+    RunChainTests();
     RunLocalizationTests();
     RunPathTextTests();
     RunGameKeysTests();

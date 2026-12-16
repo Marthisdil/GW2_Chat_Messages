@@ -35,6 +35,8 @@ namespace Exchange
 
     // The export format: the same as macros.json, with these nodes at the top level. Link files
     // are left out (they're paths on this PC), and so is the trash bin (it isn't in the tree).
+    // Chains and folders of chains go into the export's "chains" section (the Chains node: all of
+    // them); a chain's macro on its own is exported as an ordinary macro.
     // "kind" is "export"; aFormat is the format of the library they come from (Tree::Format), so
     // items read from a newer version's file keep its number.
     nlohmann::json ExportJson(const std::vector<const Node*>& aNodes, int aFormat = MacroTree::kFormatVersion);
@@ -105,7 +107,8 @@ namespace Exchange
 
     // --- A whole library (someone else's macros.json) -------------------------------------------
     // Read like an export (its trash bin and link files are left out), but it's put into one new
-    // folder at the top level (WrapInFolder), so it never mixes into the user's own folders.
+    // folder at the top level (WrapInFolder), so it never mixes into the user's own folders. Its
+    // chains go into one new folder of the same name at the top of the Chains tree.
 
     // macros.json or its backup, macros.json.bak: a .json or .bak file.
     bool    IsLibraryFileName(const std::filesystem::path& aPath);
@@ -202,6 +205,10 @@ namespace Exchange
     struct Plan
     {
         std::vector<PlanItem> Items;
+        // The package's chains (and folders of chains): always planned into the top of the Chains
+        // tree, whatever the target folder (docs/design.md, "Chained macros"). The counts below
+        // include them. A chain is never merged: Merge keeps both.
+        std::vector<PlanItem> ChainItems;
         size_t NewFolders = 0, NewMacros = 0, Merged = 0, Renamed = 0, Replaced = 0, Skipped = 0, TooDeep = 0;
         size_t NotSelected = 0; // folders and macros unticked in the preview
         size_t Conflicts = 0;

@@ -88,7 +88,7 @@ namespace MacroTree
             return v;
         }
 
-        const char* TypeWord(ENodeType t) { return t == ENodeType::Folder ? "folder" : "macro"; }
+        const char* TypeWord(const Node& n) { return n.IsChain() ? "chain" : n.IsFolder() ? "folder" : "macro"; }
 
         Node* FindIn(const Node& aNode, uint64_t aId)
         {
@@ -119,12 +119,13 @@ namespace MacroTree
 
         // The fields each object of the format knows. Anything else is a newer version's, kept in
         // Extra and written back.
-        constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned"};
+        constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned", "chains"};
         constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
                                              "random_line"};
         constexpr const char* kLineKeys[] = {"channel", "message", "whisper_to", "squad_broadcast"};
         constexpr const char* kRootKeys[] = {"children"}; // the "root" object itself
+        constexpr const char* kChainsKeys[] = {"children", "trash"}; // the "chains" object itself
         constexpr const char* kTrashKeys[] = {"item", "from_ids", "from_names", "from_index", "deleted_at"};
 
         template <size_t N>
@@ -173,7 +174,7 @@ namespace MacroTree
         json NodeJson(const Node& n)
         {
             json j;
-            j["type"] = TypeWord(n.Type);
+            j["type"] = TypeWord(n);
             j["id"]   = IdToString(n.Id);
             j["name"] = n.Name;
             if (n.Favourite) j["favourite"] = true;
@@ -229,6 +230,11 @@ namespace MacroTree
             // one here by this number ("format N" next to each such read), so every old file
             // still loads (tests/FormatTests.cpp keeps a saved file of each format).
             int                          Format = kFormatVersion;
+            // Reading the "chains" section: chains are allowed (and only there), a macro must be
+            // in a chain, a folder can't be, and a macro there keeps no hotkey, cooldown or
+            // favourite mark (docs/design.md, "Chained macros").
+            bool                         InChainsTree = false;
+            bool                         WarnedChainHotkey = false;
 
             size_t                       Dropped = 0; // warnings past kMaxWarnings
 
@@ -282,9 +288,24 @@ namespace MacroTree
                 if (!jc.is_object()) { Warn(TR("Skipped an entry that isn't a folder or macro.")); return; }
                 const std::string type = StringField(jc, "type");
                 ENodeType t;
+                bool chain = false;
                 if (type == "folder") t = ENodeType::Folder;
                 else if (type == "macro") t = ENodeType::Macro;
+                else if (type == "chain") { t = ENodeType::Folder; chain = true; }
                 else { Warn(Localization::Fmt(TR("Skipped an entry of unknown type \"%s\"."), type.c_str())); return; }
+                // Where each kind may be (docs/design.md, "Chained macros"). Only a hand-edited
+                // file breaks these: such an entry is left out, with a warning.
+                if (chain && !InChainsTree) { Warn(TR("Skipped a chain outside the Chains section.")); return; }
+                if (InChainsTree && aFolder.Chain && t == ENodeType::Folder)
+                {
+                    Warn(chain ? TR("Skipped a chain inside another chain.") : TR("Skipped a folder inside a chain."));
+                    return;
+                }
+                if (InChainsTree && !aFolder.Chain && t == ENodeType::Macro)
+                {
+                    Warn(TR("Skipped a macro in the Chains section that isn't in a chain."));
+                    return;
+                }
 
                 if (t == ENodeType::Folder && aLevel + 1 > kMaxParseDepth)
                 {
@@ -294,13 +315,16 @@ namespace MacroTree
 
                 auto node = std::make_unique<Node>();
                 node->Type   = t;
+                node->Chain  = chain;
                 node->Parent = &aFolder;
                 node->Name   = Tree::CleanName(StringField(jc, "name"));
-                if (node->Name.empty()) node->Name = t == ENodeType::Folder ? TR("New folder") : TR("New macro");
+                if (node->Name.empty()) node->Name = chain ? TR("New chain") : t == ENodeType::Folder ? TR("New folder") : TR("New macro");
 
                 const uint64_t id = IdFromString(StringField(jc, "id"));
-                // The reserved Examples id is kept only on a folder (and only once, like any id).
-                const bool allowed = id != 0 && (id != kReservedExamplesId || t == ENodeType::Folder);
+                // The reserved Examples id is kept only on a library folder (and only once, like
+                // any id); the Chains node's id never on an item.
+                const bool allowed = id != 0 && id != kChainsNodeId &&
+                                     (id != kReservedExamplesId || (t == ENodeType::Folder && !InChainsTree));
                 if (allowed && SeenIds.insert(id).second) node->Id = id;
                 else NeedIdNodes.push_back(node.get());
 
@@ -337,6 +361,19 @@ namespace MacroTree
                 {
                     if (col->is_string() && ValidColourKey(col->get<std::string>())) node->Colour = col->get<std::string>();
                     else Warn(Localization::Fmt(TR("\"%s\": its colour isn't valid and was removed."), node->Name.c_str()));
+                }
+                if (InChainsTree)
+                {
+                    // Nothing in the Chains tree is a favourite, and a chain's macro has no hotkey
+                    // or cooldown (only a hand-edited file has them).
+                    node->Favourite = false;
+                    if (node->IsMacro() && !node->Hotkey.Empty() && !WarnedChainHotkey)
+                    {
+                        Warn(Localization::Fmt(TR("Macro \"%s\" is in a chain, so its hotkey was removed (chains have no hotkeys)."),
+                                               node->Name.c_str()));
+                        WarnedChainHotkey = true;
+                    }
+                    if (node->IsMacro()) StripForChain(*node);
                 }
                 aFolder.Children.push_back(std::move(node));
             }
@@ -505,8 +542,9 @@ namespace MacroTree
                             std::string candidate = Tree::NumberedName(old, m);
                             if (taken[ti].insert(Lower(candidate)).second) { a.Name = std::move(candidate); named = true; }
                         }
-                        Warn(Localization::Fmt(a.Type == ENodeType::Folder ? TR("Renamed duplicate folder \"%s\" to \"%s\".")
-                                                                      : TR("Renamed duplicate macro \"%s\" to \"%s\"."),
+                        Warn(Localization::Fmt(a.IsChain() ? TR("Renamed duplicate chain \"%s\" to \"%s\".")
+                                               : a.Type == ENodeType::Folder ? TR("Renamed duplicate folder \"%s\" to \"%s\".")
+                                                                             : TR("Renamed duplicate macro \"%s\" to \"%s\"."),
                                                old.c_str(), a.Name.c_str()));
                     }
                     earlier[ti].insert(Lower(a.Name));
@@ -609,7 +647,19 @@ namespace MacroTree
         return true;
     }
 
-    Tree::Tree() : m_Root(std::make_unique<Node>())
+    namespace
+    {
+        std::unique_ptr<Node> NewChainsNode()
+        {
+            auto n = std::make_unique<Node>();
+            n->Id       = kChainsNodeId;
+            n->Type     = ENodeType::Folder;
+            n->Expanded = true; // its open state isn't saved (like the trash bin's)
+            return n;
+        }
+    }
+
+    Tree::Tree() : m_Root(std::make_unique<Node>()), m_Chains(NewChainsNode())
     {
         m_Root->Type = ENodeType::Folder;
         m_Root->Expanded = true;
@@ -618,7 +668,36 @@ namespace MacroTree
     Node* Tree::Find(uint64_t aId) const
     {
         if (aId == 0) return nullptr;
-        return FindIn(*m_Root, aId);
+        if (aId == kChainsNodeId) return m_Chains.get();
+        if (Node* n = FindIn(*m_Root, aId)) return n;
+        return FindIn(*m_Chains, aId);
+    }
+
+    bool Tree::HasChains() const
+    {
+        if (!m_Chains->Children.empty() || m_ChainsExtra) return true;
+        for (const TrashItem& t : m_Trash)
+            if (t.FromChains) return true;
+        return false;
+    }
+
+    bool InChains(const Node& aNode)
+    {
+        const Node* n = &aNode;
+        while (n->Parent) n = n->Parent;
+        return n->Id == kChainsNodeId;
+    }
+
+    const Node* ChainOf(const Node& aNode)
+    {
+        return aNode.IsMacro() && aNode.Parent && aNode.Parent->IsChain() ? aNode.Parent : nullptr;
+    }
+
+    void StripForChain(Node& aMacro)
+    {
+        aMacro.Hotkey      = Hotkey::Combo();
+        aMacro.CooldownSec = 0;
+        aMacro.Favourite   = false;
     }
 
     int Tree::FolderLevel(const Node& aNode)
@@ -798,6 +877,7 @@ namespace MacroTree
         {
             m_UsedIds.clear();
             CollectIds(*m_Root, m_UsedIds);
+            CollectIds(*m_Chains, m_UsedIds);
             for (const TrashItem& t : m_Trash)
             {
                 m_UsedIds.insert(t.Item->Id);
@@ -808,13 +888,13 @@ namespace MacroTree
         for (;;)
         {
             const uint64_t id = rng();
-            if (id != 0 && id != kReservedExamplesId && m_UsedIds.insert(id).second) return id;
+            if (id != 0 && id != kReservedExamplesId && id != kChainsNodeId && m_UsedIds.insert(id).second) return id;
         }
     }
 
     bool Tree::ClaimReservedId(Node& aFolder)
     {
-        if (!aFolder.IsFolder() || &aFolder == m_Root.get() || Find(aFolder.Id) != &aFolder) return false;
+        if (!aFolder.IsFolder() || &aFolder == m_Root.get() || InChains(aFolder) || Find(aFolder.Id) != &aFolder) return false;
         if (IdInUse(kReservedExamplesId)) return false;
         aFolder.Id = kReservedExamplesId;
         if (m_UsedIdsReady) m_UsedIds.insert(kReservedExamplesId);
@@ -861,16 +941,41 @@ namespace MacroTree
         const std::string lower = Lower(aName);
         for (const auto& c : aParent.Children)
             if (c.get() != aIgnore && c->Type == aType && Lower(c->Name) == lower)
-                return Result::Fail(Localization::Fmt(aType == ENodeType::Folder ? TR("There is already a folder called \"%s\" here.")
+                return Result::Fail(Localization::Fmt(c->IsChain() ? TR("There is already a chain called \"%s\" here.")
+                                                      : aType == ENodeType::Folder ? TR("There is already a folder called \"%s\" here.")
                                                                                    : TR("There is already a macro called \"%s\" here."),
                                                       c->Name.c_str()));
         return {};
     }
 
-    Result Tree::Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName)
+    namespace
+    {
+        // Whether a node of this kind may be put into aDest (docs/design.md, "Chained macros").
+        // Empty: it may; else why not. aIsChain/aType: the node's kind.
+        const char* PlaceRefusal(const Node& aDest, ENodeType aType, bool aIsChain)
+        {
+            const bool inChains = InChains(aDest);
+            if (aIsChain)
+            {
+                if (!inChains) return TR("A chain can only be in the Chains section, at its top or in a folder there.");
+                if (aDest.IsChain()) return TR("A chain can't be put inside another chain.");
+                return nullptr;
+            }
+            if (aType == ENodeType::Folder)
+            {
+                if (inChains && aDest.IsChain()) return TR("A folder can't be put inside a chain.");
+                return nullptr;
+            }
+            if (inChains && !aDest.IsChain()) return TR("In the Chains section, a macro has to be inside a chain.");
+            return nullptr;
+        }
+    }
+
+    Result Tree::Add(Node* aParent, ENodeType aType, const std::string& aName, bool aCheckName, bool aChain)
     {
         Node& parent = aParent ? *aParent : *m_Root;
         if (!parent.IsFolder()) return Result::Fail(TR("Items can only be added to a folder."));
+        if (const char* why = PlaceRefusal(parent, aType, aChain && aType == ENodeType::Folder)) return Result::Fail(why);
         if (aType == ENodeType::Folder && FolderLevel(parent) + 1 > kMaxFolderDepth)
             return Result::Fail(Localization::Fmt(TR("Folders can be nested at most %d levels deep."), kMaxFolderDepth));
 
@@ -885,6 +990,7 @@ namespace MacroTree
         auto node = std::make_unique<Node>();
         node->Id     = NewId();
         node->Type   = aType;
+        node->Chain  = aChain && aType == ENodeType::Folder;
         node->Name   = name;
         node->Parent = &parent;
         Result r;
@@ -896,7 +1002,110 @@ namespace MacroTree
 
     Result Tree::AddFolder(Node* aParent, const std::string& aName) { return Add(aParent, ENodeType::Folder, aName); }
     Result Tree::AddMacro(Node* aParent, const std::string& aTitle) { return Add(aParent, ENodeType::Macro, aTitle); }
-    Result Tree::AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName) { return Add(aParent, aType, aName, false); }
+    Result Tree::AddChain(Node* aParent, const std::string& aName)
+    {
+        return Add(aParent ? aParent : m_Chains.get(), ENodeType::Folder, aName, true, true);
+    }
+    Result Tree::AddKnownFree(Node* aParent, ENodeType aType, const std::string& aName, bool aChain)
+    {
+        return Add(aParent, aType, aName, false, aChain);
+    }
+
+    std::unique_ptr<Node> Tree::ChainCopy(const Node& aMacro, Node& aChain) const
+    {
+        auto copy = std::make_unique<Node>();
+        copy->Id         = NewId();
+        copy->Type       = ENodeType::Macro;
+        copy->Name       = FreeName(aChain, ENodeType::Macro, aMacro.Name);
+        copy->Parent     = &aChain;
+        copy->GameModes  = aMacro.GameModes;
+        copy->MapIds     = aMacro.MapIds;
+        copy->Lines      = aMacro.Lines;
+        copy->Note       = aMacro.Note;
+        copy->RandomLine = aMacro.RandomLine;
+        copy->Colour     = aMacro.Colour; // a newer version's, kept
+        copy->Extra      = aMacro.Extra;
+        // Left out: Hotkey and CooldownSec (chains have none), Favourite, LinkFile (one file, one macro).
+        return copy;
+    }
+
+    Result Tree::CopyToChain(const Node& aMacro, Node& aChain)
+    {
+        if (!aMacro.IsMacro()) return Result::Fail(TR("Only a macro can be copied to a chain."));
+        if (!aChain.IsChain() || !InChains(aChain)) return Result::Fail(TR("That chain no longer exists."));
+        auto copy = ChainCopy(aMacro, aChain);
+        Result r;
+        if (copy->Name != aMacro.Name)
+            r.Note = Localization::Fmt(TR("There was already a macro called \"%s\" in the chain, so the copy is called \"%s\"."),
+                                       aMacro.Name.c_str(), copy->Name.c_str());
+        r.Target = copy.get();
+        aChain.Children.push_back(std::move(copy));
+        aChain.Expanded = true;
+        return r;
+    }
+
+    namespace
+    {
+        // A node's filter set from a Reach: as close as the two fields can say it (a Reach that's
+        // never active keeps the node's own fields, which the editor then warns about).
+        void SetFilter(Node& aNode, const Reach& aReach)
+        {
+            if (aReach.Modes != GM_None) aNode.GameModes = aReach.Modes;
+            if (aReach.AnyMap) aNode.MapIds.clear();
+            else if (!aReach.Maps.empty())
+            {
+                aNode.MapIds = aReach.Maps;
+                if (aNode.MapIds.size() > kMaxMapIds) aNode.MapIds.resize(kMaxMapIds);
+            }
+        }
+
+        void MacrosIn(const Node& aFolder, std::vector<const Node*>& aOut)
+        {
+            for (const auto& c : aFolder.Children)
+            {
+                if (c->IsMacro()) aOut.push_back(c.get());
+                else MacrosIn(*c, aOut);
+            }
+        }
+    }
+
+    Result Tree::MakeChainFromFolder(const Node& aFolder, Node* aParent)
+    {
+        if (!aFolder.IsFolder() || aFolder.IsChain() || !aFolder.Parent || InChains(aFolder))
+            return Result::Fail(TR("Only a folder in the library can be made into a chain."));
+        Node& parent = aParent ? *aParent : *m_Chains;
+        if (!parent.IsFolder() || !InChains(parent) || parent.IsChain())
+            return Result::Fail(TR("A chain can only be in the Chains section, at its top or in a folder there."));
+        if (FolderLevel(parent) + 1 > kMaxFolderDepth)
+            return Result::Fail(Localization::Fmt(TR("Folders can be nested at most %d levels deep."), kMaxFolderDepth));
+        std::vector<const Node*> macros;
+        MacrosIn(aFolder, macros);
+        auto chain = std::make_unique<Node>();
+        chain->Id        = NewId();
+        chain->Type      = ENodeType::Folder;
+        chain->Chain     = true;
+        chain->Name      = FreeName(parent, ENodeType::Folder, aFolder.Name);
+        chain->Parent    = &parent;
+        chain->Expanded  = true;
+        chain->GameModes = aFolder.GameModes;
+        chain->MapIds    = aFolder.MapIds;
+        chain->Colour    = aFolder.Colour;
+        for (const Node* m : macros)
+        {
+            auto copy = ChainCopy(*m, *chain);
+            // The sub-folders it was in go: their filters become part of its own.
+            if (m->Parent != &aFolder) SetFilter(*copy, ReachBelow(*m, &aFolder));
+            chain->Children.push_back(std::move(copy));
+        }
+        Result r;
+        if (chain->Name != aFolder.Name)
+            r.Note = Localization::Fmt(TR("There was already a chain or folder called \"%s\" there, so the chain is called \"%s\"."),
+                                       aFolder.Name.c_str(), chain->Name.c_str());
+        r.Target = chain.get();
+        parent.Children.push_back(std::move(chain));
+        for (Node* f = &parent; f; f = f->Parent) f->Expanded = true;
+        return r;
+    }
 
     Result Tree::Rename(Node& aNode, const std::string& aName)
     {
@@ -995,6 +1204,11 @@ namespace MacroTree
         if (&aNode == &aTarget) return aDrop == EDrop::Into ? Result::Fail(TR("A folder can't be moved into itself.")) : Result();
         if (dest == &aNode || IsAncestorOf(aNode, *dest))
             return Result::Fail(TR("A folder can't be moved into one of its own subfolders."));
+        if (const char* why = PlaceRefusal(*dest, aNode.Type, aNode.IsChain())) return Result::Fail(why);
+        if (aNode.IsFolder() && !aNode.IsChain() && InChains(aNode) != InChains(*dest))
+            return Result::Fail(InChains(aNode) ? TR("A folder of chains can't be moved into the library.")
+                                                : TR("A folder can't be moved into the Chains section. Right-click it and use "
+                                                     "\"Make a chain from this folder\" instead."));
         if (aNode.IsFolder() && FolderLevel(*dest) + FolderHeight(aNode) > kMaxFolderDepth)
             return Result::Fail(Localization::Fmt(TR("That would nest folders more than %d levels deep."), kMaxFolderDepth));
         if (dest != aNode.Parent)
@@ -1026,6 +1240,13 @@ namespace MacroTree
             if (aDrop == EDrop::After) at++;
         }
         moving->Parent = dest;
+        // Into a chain: no hotkey, cooldown or favourite mark (the UI asks first). Coming out, none
+        // comes back.
+        if (dest->IsChain() && moving->IsMacro())
+        {
+            StripForChain(*moving);
+            Unpin(moving->Id);
+        }
         Result r;
         r.Target = moving.get();
         to.insert(to.begin() + static_cast<std::ptrdiff_t>(at), std::move(moving));
@@ -1050,6 +1271,7 @@ namespace MacroTree
         if (Shift(aNode, aDelta)) { Result r; r.Target = &aNode; return r; }
         Node& folder = *aNode.Parent;
         if (!folder.Parent) return {}; // first or last at the top level: nowhere to go
+        if (folder.IsChain()) return {}; // first or last in a chain: a chain's macro stays in it
         Result r = Move(aNode, folder, aDelta < 0 ? EDrop::Before : EDrop::After);
         if (r.Ok) r.Target = &aNode;
         return r;
@@ -1057,6 +1279,7 @@ namespace MacroTree
 
     void Tree::SortChildren(Node& aFolder, bool aRecursive)
     {
+        if (aFolder.IsChain()) return; // a chain's order is the order it's sent in
         std::stable_sort(aFolder.Children.begin(), aFolder.Children.end(),
             [](const std::unique_ptr<Node>& a, const std::unique_ptr<Node>& b)
             {
@@ -1065,7 +1288,7 @@ namespace MacroTree
             });
         if (aRecursive)
             for (auto& c : aFolder.Children)
-                if (c->IsFolder()) SortChildren(*c, true);
+                if (c->IsFolder() && !c->IsChain()) SortChildren(*c, true);
     }
 
     // --- Trash bin ---------------------------------------------------------------------------
@@ -1075,6 +1298,7 @@ namespace MacroTree
         if (!aNode.Parent) return Result::Fail(TR("The top level can't be deleted."));
         if (!m_Pinned.empty()) UnpinSubtree(*this, aNode);
         TrashItem t;
+        t.FromChains = InChains(aNode);
         for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent)
         {
             t.FromIds.insert(t.FromIds.begin(), n->Id);
@@ -1101,15 +1325,17 @@ namespace MacroTree
     {
         if (aIndex >= m_Trash.size()) return false;
         const TrashItem& t = m_Trash[aIndex];
-        if (t.FromIds.empty()) return true;
+        // A chain's macro always came from a chain (never from the Chains node itself).
+        if (t.FromIds.empty()) return !(t.FromChains && t.Item->IsMacro());
         const Node* f = Find(t.FromIds.back());
-        return f && f->IsFolder();
+        if (!f || !f->IsFolder() || InChains(*f) != t.FromChains) return false;
+        return !t.FromChains || f->IsChain() == t.Item->IsMacro();
     }
 
     std::string Tree::FromPathText(const TrashItem& aItem)
     {
-        if (aItem.FromNames.empty()) return TR("the top level");
-        std::string s;
+        if (aItem.FromNames.empty()) return aItem.FromChains ? TR("the top of Chains") : TR("the top level");
+        std::string s = aItem.FromChains ? std::string(TR("Chains")) : std::string();
         for (const std::string& n : aItem.FromNames) s += (s.empty() ? "" : " > ") + n;
         return s;
     }
@@ -1119,16 +1345,19 @@ namespace MacroTree
         if (aIndex >= m_Trash.size()) return Result::Fail(TR("That item is no longer in the trash bin."));
         TrashItem& t = m_Trash[aIndex];
         Node& item = *t.Item;
-        Node* dest = m_Root.get();
+        // A chain's macro sent to the top level goes to the library's (it can't be loose in the
+        // Chains tree); everything else from the Chains tree stays in it.
+        const bool chainMacro = t.FromChains && item.IsMacro();
+        Node* top  = t.FromChains && !(chainMacro && aTo == ERestoreTo::TopLevel) ? m_Chains.get() : m_Root.get();
+        Node* dest = top;
         bool atOriginalPlace = false;
         if (aTo == ERestoreTo::Original)
         {
-            if (!t.FromIds.empty())
-            {
-                dest = Find(t.FromIds.back());
-                if (!dest || !dest->IsFolder())
-                    return Result::Fail(Localization::Fmt(TR("The folder it came from (%s) no longer exists."), FromPathText(t).c_str()));
-            }
+            if (!OriginalFolderExists(aIndex))
+                return Result::Fail(Localization::Fmt(chainMacro ? TR("The chain it came from (%s) no longer exists.")
+                                                                 : TR("The folder it came from (%s) no longer exists."),
+                                                      FromPathText(t).c_str()));
+            if (!t.FromIds.empty()) dest = Find(t.FromIds.back());
             atOriginalPlace = true;
         }
         else if (aTo == ERestoreTo::RecreateFolders)
@@ -1138,15 +1367,20 @@ namespace MacroTree
             if (item.IsFolder() && static_cast<int>(t.FromIds.size()) + FolderHeight(item) > kMaxFolderDepth)
                 return Result::Fail(Localization::Fmt(TR("Restored there, folders would be nested more than %d levels deep. "
                                                          "Restore it to the top level instead."), kMaxFolderDepth));
+            if (chainMacro && t.FromIds.empty())
+                return Result::Fail(TR("It has no chain to go back into. Restore it to the top level instead."));
             for (size_t i = 0; i < t.FromIds.size(); i++)
             {
-                const std::string want = CleanName(t.FromNames[i]).empty() ? std::string(TR("Restored folder")) : CleanName(t.FromNames[i]);
+                // A chain's macro: the last one on its way is its chain.
+                const bool wantChain = chainMacro && i + 1 == t.FromIds.size();
+                const std::string want = !CleanName(t.FromNames[i]).empty() ? CleanName(t.FromNames[i])
+                                       : wantChain ? std::string(TR("Restored chain")) : std::string(TR("Restored folder"));
                 Node* next = nullptr;
                 for (const auto& c : dest->Children)
-                    if (c->IsFolder() && c->Id == t.FromIds[i]) next = c.get();
+                    if (c->IsFolder() && c->IsChain() == wantChain && c->Id == t.FromIds[i]) next = c.get();
                 if (!next)
                     for (const auto& c : dest->Children)
-                        if (c->IsFolder() && Lower(c->Name) == Lower(want)) next = c.get();
+                        if (c->IsFolder() && c->IsChain() == wantChain && Lower(c->Name) == Lower(want)) next = c.get();
                 if (!next)
                 {
                     auto folder = std::make_unique<Node>();
@@ -1156,7 +1390,9 @@ namespace MacroTree
                                            ? NewId() : t.FromIds[i];
                     if (m_UsedIdsReady) m_UsedIds.insert(folder->Id); // an old id back in use
                     folder->Type     = ENodeType::Folder;
-                    folder->Name     = want;
+                    folder->Chain    = wantChain;
+                    // A name a chain or folder already has there: " (2)", as for any restore.
+                    folder->Name     = FreeName(*dest, ENodeType::Folder, want);
                     folder->Parent   = dest;
                     folder->Expanded = true;
                     next = folder.get();
@@ -1218,19 +1454,30 @@ namespace MacroTree
             }
             if (!pinned.empty()) out["pinned"] = std::move(pinned);
         }
-        if (!m_Trash.empty())
+        // The bin, newest first: library items under "trash", the Chains tree's in the "chains"
+        // section's own list, so an older build never meets a chain in its bin (it keeps the
+        // whole "chains" section as a newer version's field, or drops it: docs/design.md).
+        json trash = json::array(), chainTrash = json::array();
+        for (const TrashItem& t : m_Trash)
         {
-            json trash = json::array();
-            for (const TrashItem& t : m_Trash)
-            {
-                json ids = json::array();
-                for (uint64_t id : t.FromIds) ids.push_back(IdToString(id));
-                json je{{"item", NodeJson(*t.Item)}, {"from_ids", std::move(ids)}, {"from_names", t.FromNames},
-                        {"from_index", t.FromIndex}, {"deleted_at", t.DeletedAt}};
-                MergeExtra(je, t.Extra);
-                trash.push_back(std::move(je));
-            }
-            out["trash"] = std::move(trash);
+            json ids = json::array();
+            for (uint64_t id : t.FromIds) ids.push_back(IdToString(id));
+            json je{{"item", NodeJson(*t.Item)}, {"from_ids", std::move(ids)}, {"from_names", t.FromNames},
+                    {"from_index", t.FromIndex}, {"deleted_at", t.DeletedAt}};
+            MergeExtra(je, t.Extra);
+            (t.FromChains ? chainTrash : trash).push_back(std::move(je));
+        }
+        if (!trash.empty()) out["trash"] = std::move(trash);
+        // "chains": the Chains tree, only when there's something in it (or in its bin).
+        if (HasChains())
+        {
+            json chains = json::object();
+            json children = json::array();
+            for (const auto& c : m_Chains->Children) children.push_back(NodeJson(*c));
+            chains["children"] = std::move(children);
+            if (!chainTrash.empty()) chains["trash"] = std::move(chainTrash);
+            MergeExtra(chains, m_ChainsExtra);
+            out["chains"] = std::move(chains);
         }
         return out;
     }
@@ -1266,12 +1513,25 @@ namespace MacroTree
         fresh->Extra = p.KeepExtra(aJson, kTopKeys, nullptr);
         Extra rootExtra = p.KeepExtra(*root, kRootKeys, nullptr);
 
+        // The Chains tree (docs/design.md, "Chained macros"), with the same parser so an id can't
+        // be in both trees.
+        auto chainsNode = NewChainsNode();
+        Extra chainsExtra;
+        auto jch = aJson.find("chains");
+        const bool haveChains = jch != aJson.end() && jch->is_object();
+        if (haveChains)
+        {
+            p.InChainsTree = true;
+            p.ParseChildren(*jch, *chainsNode, 0);
+            p.InChainsTree = false;
+            chainsExtra = p.KeepExtra(*jch, kChainsKeys, nullptr);
+        }
+
         // The trash bin, parsed with the same parser so an id can't be both in the tree and the bin.
         std::vector<TrashItem> trash;
-        auto jt = aJson.find("trash");
-        if (jt != aJson.end() && jt->is_array())
+        const auto readTrash = [&](const json& aList, bool aFromChains, std::vector<TrashItem>& aOut)
         {
-            for (const json& je : *jt)
+            for (const json& je : aList)
             {
                 if (!je.is_object()) continue;
                 auto item = je.find("item");
@@ -1293,13 +1553,41 @@ namespace MacroTree
                 if (idx != je.end() && idx->is_number_unsigned()) t.FromIndex = idx->get<size_t>();
                 t.DeletedAt = StringField(je, "deleted_at");
                 t.Extra     = p.KeepExtra(je, kTrashKeys, nullptr);
+                t.FromChains = aFromChains;
                 Node holder;
                 holder.Type = ENodeType::Folder;
+                // From the Chains tree, a macro came from a chain and anything else from the top
+                // or a folder there: the holder stands in for that place.
+                holder.Chain = aFromChains && StringField(*item, "type") == "macro";
+                p.InChainsTree = aFromChains;
                 p.ParseNode(*item, holder, static_cast<int>(t.FromIds.size())); // in place: no json copy
+                p.InChainsTree = false;
                 if (holder.Children.empty()) continue;
                 t.Item = std::move(holder.Children.front());
                 t.Item->Parent = nullptr;
-                trash.push_back(std::move(t));
+                aOut.push_back(std::move(t));
+            }
+        };
+        auto jt = aJson.find("trash");
+        if (jt != aJson.end() && jt->is_array()) readTrash(*jt, false, trash);
+        if (haveChains)
+        {
+            auto jct = jch->find("trash");
+            if (jct != jch->end() && jct->is_array())
+            {
+                // Both lists are newest first: merge them by when they were deleted (the times are
+                // all "YYYY-MM-DDTHH:MM:SSZ", so text order is time order), library items first on a tie.
+                std::vector<TrashItem> fromChains;
+                readTrash(*jct, true, fromChains);
+                std::vector<TrashItem> merged;
+                merged.reserve(trash.size() + fromChains.size());
+                size_t a = 0, b = 0;
+                while (a < trash.size() || b < fromChains.size())
+                {
+                    const bool takeB = a >= trash.size() || (b < fromChains.size() && fromChains[b].DeletedAt > trash[a].DeletedAt);
+                    merged.push_back(std::move(takeB ? fromChains[b++] : trash[a++]));
+                }
+                trash = std::move(merged);
             }
         }
 
@@ -1319,6 +1607,8 @@ namespace MacroTree
         }
 
         m_Root    = std::move(fresh);
+        m_Chains  = std::move(chainsNode);
+        m_ChainsExtra = std::move(chainsExtra);
         m_Pinned  = std::move(pinned);
         m_Trash   = std::move(trash);
         m_RootExtra  = std::move(rootExtra);
@@ -1390,10 +1680,12 @@ uint8_t MacroTree::GameModeOfMapType(uint32_t aMapType)
     }
 }
 
-MacroTree::Reach MacroTree::ReachOf(const Node& aNode)
+MacroTree::Reach MacroTree::ReachOf(const Node& aNode) { return ReachBelow(aNode, nullptr); }
+
+MacroTree::Reach MacroTree::ReachBelow(const Node& aNode, const Node* aStop)
 {
     Reach r;
-    for (const Node* n = &aNode; n; n = n->Parent)
+    for (const Node* n = &aNode; n && n != aStop; n = n->Parent)
     {
         // GM_None in a file means "not set": every mode, as for a macro.
         const uint8_t modes = n->GameModes == GM_None ? static_cast<uint8_t>(GM_All) : n->GameModes;
@@ -1468,6 +1760,7 @@ namespace
         n->CooldownSec = aSrc.CooldownSec;
         n->Note        = aSrc.Note;
         n->RandomLine  = aSrc.RandomLine;
+        n->Chain       = aSrc.Chain;
         n->Extra       = aSrc.Extra; // shared and never changed
         n->Children.reserve(aSrc.Children.size());
         return n;
@@ -1480,7 +1773,9 @@ void MacroTree::TreeCopier::Start(const Tree& aSource)
     m_Source = &aSource;
     m_Copy   = std::make_shared<Tree>();
     m_Copy->m_Root      = CopyFields(*aSource.m_Root, nullptr);
+    m_Copy->m_Chains    = CopyFields(*aSource.m_Chains, nullptr);
     m_Copy->m_RootExtra = aSource.m_RootExtra;
+    m_Copy->m_ChainsExtra = aSource.m_ChainsExtra;
     m_Copy->m_FormatRead = aSource.m_FormatRead;
     m_Copy->m_SavedBy   = aSource.m_SavedBy;
     m_Copy->m_Pinned    = aSource.m_Pinned;
@@ -1510,6 +1805,12 @@ bool MacroTree::TreeCopier::Step(size_t aNodes)
             if (!src.Children.empty()) m_Stack.push_back({&src, dst, 0}); // f is not used after this
             continue;
         }
+        if (!m_ChainsStarted) // the library is done: then the Chains tree
+        {
+            m_ChainsStarted = true;
+            m_Stack.push_back({m_Source->m_Chains.get(), m_Copy->m_Chains.get(), 0});
+            continue;
+        }
         if (m_TrashNext < m_Source->m_Trash.size())
         {
             const TrashItem& src = m_Source->m_Trash[m_TrashNext++];
@@ -1520,6 +1821,7 @@ bool MacroTree::TreeCopier::Step(size_t aNodes)
             t.FromIndex = src.FromIndex;
             t.DeletedAt = src.DeletedAt;
             t.Extra     = src.Extra;
+            t.FromChains = src.FromChains;
             Node* dst = t.Item.get();
             m_Copy->m_Trash.push_back(std::move(t));
             aNodes--;
@@ -1545,6 +1847,7 @@ void MacroTree::TreeCopier::Cancel()
     m_Source = nullptr;
     m_Copy.reset();
     m_Stack.clear();
+    m_ChainsStarted = false;
     m_TrashNext = 0;
     m_Done      = false;
 }

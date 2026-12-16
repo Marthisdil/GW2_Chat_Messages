@@ -163,6 +163,14 @@ click **Import selected**.
 <!-- screenshot: import-window.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Import window with its preview.*
 
+## Chains
+
+Exports carry [chains](Chained-Macros) and folders of chains: the **Export** window lists a
+**Chains** heading, and the import preview lists them under one too. Imported chains always go to
+the top of the **Chains** node, never into a chain you already have: a taken name gets " (2)". A
+macro imported into a chain loses its hotkey. Importing a whole library puts its chains in a
+folder of the same name under Chains. Blish HUD imports make no chains.
+
 ## Importing from Blish HUD
 
 If you used Blish HUD's **Chat Shorts** module, you can bring its macros over instead of typing
