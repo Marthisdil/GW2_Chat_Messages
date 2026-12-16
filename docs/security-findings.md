@@ -72,10 +72,10 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-053](#sec-053) | 2026-12-15 23:08 | - | `src/Ui.cpp:2161` (`MakeExportText`) | `aNodes.front()` on an empty list | Not a bug | - |
 | [SEC-054](#sec-054) | 2026-12-15 23:08 | - | `src/Checklist.cpp` (`FillCommand`) | `<addon>` inside double quotes; locale-dependent `<cctype>` | Not a bug | - |
 | [SEC-055](#sec-055) | 2026-12-15 23:08 | - | `src/Storage.cpp:682` (`SaveSetting`) | Null key or a non-object `settings.json` | Not a bug | - |
-| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Fixing | - |
-| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Fixing | - |
+| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Fixed | PR #239, commit `9a06615`, merge `e63dd11` (a tool: not in the DLL) |
+| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Fixed | PR #239, commits `ddc0772`, `e75a51a`, merge `e63dd11` (a tool: not in the DLL) |
 | [SEC-058](#sec-058) | 2026-12-15 23:08 | - | `tools/localization.ps1`, `virustotal_scan.ps1`, `perf_report.ps1`, `update_screenshots.ps1`, `set_version.ps1` | Parser and error-handling edge cases in the automation scripts | Not a bug | - |
-| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Fixing | - |
+| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Fixed | PR #239, commits `04ffd42`, `3647f94`, merge `e63dd11` (the hook: not in the DLL) |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
 | [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Fixed | PR #238, commit `ebabcf0`, build `624d3dd` |
@@ -85,7 +85,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-066](#sec-066) | 2026-12-15 23:08 | - | `tools/draw_chat_icon.ps1`, `tools/draw_gear_icon.ps1` | GDI+ objects not disposed; `-OutDir` not mandatory | Not a bug | - |
 | [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
-| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | - |
+| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL) |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1164,7 +1164,7 @@ triage stands as first written.
   clang reads, never the DLL), and say so in the script. Then run `run_audit.ps1 -Tests` and
   fix or accept what it finds.
 - **Decision (2026-12-15, owner):** fix: always add the two defines to the analysis commands.
-- **Status:** Fixing.
+- **Status:** Fixed in PR #239, commit `9a06615`, merge `e63dd11` (a tool: not in the DLL). Not released yet.
 
 ### SEC-057
 
@@ -1186,7 +1186,7 @@ triage stands as first written.
   `$names` was a string and `+=` glued the names into one (`src/A.cppsrc/B.cpp src/C.cpp`), so
   `Test-Path` dropped them and the script said "No C++ files" and exited 0. Each result is now
   wrapped in `@(...)`.
-- **Status:** Fixing.
+- **Status:** Fixed in PR #239, commits `ddc0772`, `e75a51a`, merge `e63dd11` (a tool: not in the DLL). Not released yet.
 
 ### SEC-058
 
@@ -1227,7 +1227,7 @@ triage stands as first written.
   quotes are dropped only in an add's arguments, so a commit message that mentions an add isn't
   blocked. Globs like `git add docs/*.txt` stay uncovered by the hook; the exclude line covers
   them.
-- **Status:** Fixing.
+- **Status:** Fixed in PR #239, commits `04ffd42`, `3647f94`, merge `e63dd11` (the hook: not in the DLL). Not released yet.
 
 ### SEC-060
 
@@ -1329,6 +1329,7 @@ triage stands as first written.
 - `src/Checklist.cpp:407` and `:503` (`cert-err34-c`, `std::atoi`): **Fixed.** Only CI's clang-tidy
   reports them (the local one doesn't); the numbers come from the checklist docs (digits only).
   Now `std::strtol`, same result.
+- **Status:** the four fixes are in PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL); the four false positives are Accepted with a `NOLINT` and its reason. Not released yet.
 
 ## Scan log
 
@@ -1397,6 +1398,8 @@ licence comment line at the top of each file. So every area was covered at `ace5
 and C, skipped by the owner for that one comment line.
 
 **The next release (after 2026.12.10.1514):** PRs #213, #216 and #218 changed the input path (the paste path's `SendInput` Ctrl+V, the `TextInput` queue), so it's a major release and needs the full audit: a changes-only scan of areas A, B and D since their last scans (C's only change since `a5730ea` is PR #186's SPDX comment line, which the owner skipped for the last release). Area B's (2026-12-13, `ace5c7c`..`917780b`, high) found nothing, so B is covered at `917780b`. Area A's (2026-12-13, `e815085`..`8bd53a9`, medium) found nothing, so A is covered at `8bd53a9`. Area D's (2026-12-13, `e815085`..`79c0578`, low) found nothing, so D is covered at `79c0578`. Every required area (A, B, D) is now covered. **Owner's decision (2026-12-13):** area C was **not scanned** for this release. Its only change since its last scan (`a5730ea`) is PR #186's SPDX licence comment line, one line in each of `Http.*`, `MapNames.*`, `MapCatalog.*` and `tests/MapCatalogTests.cpp`. The full audit for this release is complete: B `ace5c7c`..`917780b` (PR #220), A `e815085`..`8bd53a9` (PR #221) and D `e815085`..`79c0578` (PR #222) found nothing, and C was skipped by the owner for that one comment line. SEC-046 was fixed before it reached `main` and is released in 2026.12.13.2018.
+
+**The release after 2026.12.13.2018:** the fixes from the outside report (PRs #237 to #241, 2026-12-15/16) changed area A (`PieTheme`; `LinkSync`/`MacroTree`: how a loaded `link_file` is checked, an untrusted input), area B (`CharLabRun.cpp`, local builds only: SEC-069) and area D (`Ui`, `Storage`, the new `LabelText`, `Checklist`, `PerfRecorder`, `tools/`, the hook). An untrusted input changed, so by the table in [security-audit.md](security-audit.md) it is a major release: changes-only scans of A (from `8bd53a9`), B (from `917780b`, only `CharLabRun.cpp`) and D (from `79c0578`). Area C's files are unchanged.
 
 ## Tuning decisions (checks turned off)
 
