@@ -90,7 +90,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-071](#sec-071) | 2026-12-16 14:50 | Medium | `src/Ui.cpp` (`DrawMenuMacro`, `BeginMenuList`) | The new quick menu window sent a row on a left-button release over it that started elsewhere (a camera drag on the game), and its list took clicks while it was still unseen | Fixed | PR #245, commit `8de2c83`, build `aabafad` (never in a published DLL) |
 | [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9` |
 | [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9` |
-| [SEC-074](#sec-074) | 2026-12-17 02:25 | Info | `src/ButtonPicker.cpp` (`AddChainRows`) | Two branches with the same body (clang-tidy `bugprone-branch-clone`) | Fixed | PR #255, commit `90b2bdb` |
+| [SEC-074](#sec-074) | 2026-12-17 02:25 | Info | `src/ButtonPicker.cpp` (`AddChainRows`) | Two branches with the same body (clang-tidy `bugprone-branch-clone`) | Fixed | PR #255, commit `90b2bdb`, build `e9d26b9` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1415,7 +1415,8 @@ triage stands as first written.
   the same body in two branches.
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #255 before merging: the two conditions joined with `||` (the same
-  behaviour). Commit `90b2bdb`. Not released yet.
+  behaviour). Commit `90b2bdb`, first build `e9d26b9` (`main`, 2026-12-17). Not released
+  yet.
 
 ## Scan log
 
