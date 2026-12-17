@@ -459,6 +459,11 @@ as possible. Saved per button (a chain's entry in `"screen_buttons"`), switched 
 right-click menu. Prev and Next would keep their mouse-over (the macro they'd move to, with its
 contents), so nothing is lost by the labels going.
 
+Since [PR #257](https://github.com/Marthisdil/GW2_Chat_Messages/pull/257) (2026-12-17) the full
+window has the step button across its width, **< Prev** at the bottom left, **Next >** at the
+bottom right and **Start over** between them on the last step (`OnScreenButtons::ChainLayout`):
+a compact layout would start from that.
+
 **Advanced option?** No, for the same reasons as chains: it only changes how the window looks, and
 each click still moves the chain or sends one macro the player chose.
 
@@ -1276,7 +1281,7 @@ Details: `docs/design.md`, "The New button" (**New** > **Macro**, **Folder**, **
 picker, and a **Chained macro** entry that was greyed until section 7, item g). In-game session AO (V7, V9 and W2
 re-tests); screenshots #77 and #78. Advanced options: no.
 
-### g) ~~Chained macros: one button that steps through a list~~ (added 2026-12-04, owner; built 2026-12-16 in two parts: the library side, [PR #252](https://github.com/Marthisdil/GW2_Chat_Messages/pull/252) and [PR #253](https://github.com/Marthisdil/GW2_Chat_Messages/pull/253), then sending, [PR #255](https://github.com/Marthisdil/GW2_Chat_Messages/pull/255))
+### g) ~~Chained macros: one button that steps through a list~~ (added 2026-12-04, owner; built 2026-12-16 in two parts: the library side, [PR #252](https://github.com/Marthisdil/GW2_Chat_Messages/pull/252) and [PR #253](https://github.com/Marthisdil/GW2_Chat_Messages/pull/253), then sending, [PR #255](https://github.com/Marthisdil/GW2_Chat_Messages/pull/255); the chain window's layout changed after the owner's test, [PR #257](https://github.com/Marthisdil/GW2_Chat_Messages/pull/257), 2026-12-17)
 
 Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`, "Chained macros"
 (the library side, saved format 2) and its part "Sending" (the step, the on-screen chain window with
