@@ -74,7 +74,11 @@ foreach ($f in $files) {
     [void]$tidyText.Append("===== $rel`r`n$t`r`n")
     $tidyFindings += $t -split "`n" | Where-Object { $_ -match '(warning|error): .*\[([\w.-]+)\]' }
 
-    $c = & $clangd "--check=$f" "--compile-commands-dir=$bdir" 2>&1 | Out-String
+    # --check-locations=false: parse the file and report its errors, but skip clangd's own
+    # refactoring and hover self-tests at every location (owner, 2026-12-17). They found nothing
+    # of ours (their "tweak:" lines were always left out) and took about 10 minutes on Ui.cpp
+    # alone, which pushed CI's job past its 30-minute limit.
+    $c = & $clangd "--check=$f" "--check-locations=false" "--compile-commands-dir=$bdir" 2>&1 | Out-String
     [void]$clangdText.Append("===== $rel`r`n$c`r`n")
     # "tweak:" lines are clangd testing its own refactorings, not problems in the code.
     $clangdErrors += $c -split "`n" | Where-Object { $_ -match '^E\[' -and $_ -notmatch 'tweak:' } | ForEach-Object { "$rel : $_" }

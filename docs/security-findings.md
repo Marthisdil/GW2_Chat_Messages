@@ -1499,6 +1499,7 @@ the decision can be revisited.
 | 2026-11-21 19:55 (approx.) | `clang-analyzer-optin.core.EnumCastOutOfRange` | 2 | Inside Microsoft's `<filesystem>` header |
 | 2026-11-21 20:10 (approx.) | `bugprone-signed-bitwise` | 55 | Win32 and ImGui flags are signed ints combined with `\|` |
 | 2026-11-21 20:10 (approx.) | `bugprone-throwing-static-initialization` | 18 | File-level containers and colours; their constructors don't throw in practice |
+| 2026-12-17 03:55 | clangd `--check`'s per-location self-tests (`--check-locations=false` in `run_audit.ps1`) | 0 (always left out as `tweak:` lines) | About 10 minutes on `Ui.cpp`, so CI's audit passed its 30-minute limit (PR #255); clangd still parses every file and reports its errors |
 
 ## Adding a finding
 
