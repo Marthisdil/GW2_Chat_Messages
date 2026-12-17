@@ -467,6 +467,72 @@ a compact layout would start from that.
 **Advanced option?** No, for the same reasons as chains: it only changes how the window looks, and
 each click still moves the chain or sends one macro the player chose.
 
+### j) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4)
+
+The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
+where users can share more easily (similar to how you can generate and share build links in game
+with others)". Today sharing means files in the exports folder.
+
+**Difficulty:** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact
+text (a prefix, a version, base64, a size cap), a **Copy share code** command and a paste box in
+the Import window, and their checks. The pasted code is a new untrusted input: tests,
+`docs/security-review.md`, and a quick audit.
+
+**Copy share code** on a macro, a folder or a chain puts a compact, versioned text on the
+clipboard (for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord, a guild
+note or the game's chat, like a build template link. The Import window gets **Paste share code**:
+a box to paste it into, then the usual import preview, so nothing is added unseen.
+- **Player:** guilds and raid groups hand out their callouts in one message. **Developer:** reuses
+  the export format (a chain is exported as format 2) and `Exchange::BuildPlan`.
+- **Points to settle:**
+  - A length limit that fits a Discord message and GW2's 199-unit chat line; a big macro or chain
+    won't fit, so a code may need to be split, compressed, or replaced by a link.
+  - A **link** instead of a code: it needs somewhere to host the text (a paste service or our own
+    repository) and so a network call to an address built into the addon only (CLAUDE.md's rule,
+    `Http` on a worker thread). That is a bigger step than a code and could share the host with
+    the chain packs (item h).
+  - No hotkeys in shared text (as with an export); the source line (`Exchange::SourceNoteLine`)
+    says it came from a code.
+  - Whether a code the addon reads out of the game's own chat (a player pastes it into chat and
+    another copies it) is wanted: reading chat is not possible for us, so it stays a copy and paste.
+- Pasted text is an untrusted input (size cap, same checks as an import file; add it to
+  `docs/security-review.md`). Clipboard use is the player's own copy and paste, never the sender.
+
+**Advanced option?** Proposed **no**: it's the same as export and import in a handier form, the
+player sees everything in the import preview, and nothing sends by itself. A shared macro that
+uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
+(network host) would need a second look.
+
+### k) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner)
+
+The owner's words: a form opened in the game for a bug report or feature request, submitted to the
+repository automatically instead of opening GitHub in a browser.
+- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
+  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
+- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
+  built into the DLL would be found and abused (anyone could post as the repository), and the
+  player's own GitHub login can't be reached from the game. Options to weigh:
+  1. **A small web service we host** that takes the form and creates the issue with its own token
+     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
+     built into the addon).
+  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
+     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
+     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
+     it needs a GitHub account.
+  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
+- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
+  log, maybe character or map names). Never without the player seeing exactly what's sent and
+  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
+  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
+- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
+  the render thread; the response is untrusted data.
+- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
+  players report that a GitHub account is the obstacle.
+
+**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
+themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
+at least behind an explicit opt-in on each report, until the privacy side is settled.
+
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
@@ -487,24 +553,7 @@ reference in `docs/reference/`, and what to show for the player's own name (the 
 from MumbleLink, or "You"). A new screenshot row and in-game check when built.
 **Advanced option?** No: it's how Preview looks, for everyone.
 
-### b) Share a macro as a short text (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact text (a prefix, a version, base64, a size cap), a paste box in the Import window and its checks. The pasted text is a new untrusted input: tests, `docs/security-review.md`, and a quick audit.
-
-**Copy share text** on a macro (or a folder) puts a compact, versioned text on the clipboard
-(for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord or a guild
-note. The Import window gets **Paste shared text**: a box to paste it into, then the usual
-preview. Today sharing means files in the exports folder.
-- **Player:** guilds and raid groups hand out their callouts in a message. **Developer:** reuses
-  the export format and `Exchange::BuildPlan`; the pasted text is an untrusted input (size cap,
-  same checks as an import file; add it to `docs/security-review.md`).
-- Points to settle: a length limit that fits a Discord message, and no hotkeys in shared text
-  (as with an export).
-
-**Advanced option?** No: the same as export and import, in a handier form. (Clipboard use here is
-the player's own copy and paste, never the sender.)
-
-### c) Starter packs for roles (added 2026-12-02, brainstorm)
+### b) Starter packs for roles (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **medium**, mostly content: each pack's macros written, filters set, and every name and line translated into German, French and Spanish; the code reuses `Examples` (one reserved id per pack, or plain copies with none).
 
@@ -543,8 +592,7 @@ and whether they must be built in. Three ways, which can be combined:
    - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
      in several languages; the window shows the player's language first, then English.
 3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
-   forum, Discord), imported with the Import window as today, or as a short text (see "Share a
-   macro as a short text" above). No code beyond what's there, but nothing reviewed either.
+   forum, Discord), imported with the Import window as today, or as a share code (see section 3, item j). No code beyond what's there, but nothing reviewed either.
 - **Versions and updates:** a pack has a version; an import remembers which pack and version a
   folder came from (an optional field, additive), so the window can say "a newer version of
   Commander is available" and offer the import preview again (changed lines shown, the player's
@@ -560,7 +608,7 @@ and whether they must be built in. Three ways, which can be combined:
 to settle in the brainstorm (it fetches from the internet on the player's click, like the map
 list, which isn't behind the box).
 
-### d) Translator mode (added 2026-12-02, brainstorm)
+### c) Translator mode (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
 
@@ -571,7 +619,7 @@ is missing and where. `CONTRIBUTING.md` points to it.
 
 **Advanced option?** No: it sits under the language files' own opt-in.
 
-### e) On-screen icon bar for macros (added 2026-11-20)
+### d) On-screen icon bar for macros (added 2026-11-20)
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
 version of this; its window code is the base for the bar (one window per button, or one window
@@ -603,7 +651,7 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### f) A tabbed macro editor, chosen in the settings (added 2026-11-26)
+### e) A tabbed macro editor, chosen in the settings (added 2026-11-26)
 
 **Difficulty (2026-12-02):** **medium to large**. Layout B's pieces can be shared, but every check and screenshot of the editor then needs both layouts, with Advanced options off and on; the warning marks on tabs and the folder view add design work.
 
@@ -630,7 +678,7 @@ default. Layout **C**, tabs, should be offered too, as a choice on the options p
 anyone with a small window or a big text size; nothing surprising, and nothing to do with
 sending.
 
-### g) Emote list, and which emotes the player has (added 2026-11-21)
+### f) Emote list, and which emotes the player has (added 2026-11-21)
 
 Start with a built-in list (no API key needed); the "which emotes the player has" part can come
 later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
@@ -668,7 +716,7 @@ To look into (none of this is checked yet):
 
 **Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
 
-### h) Special character picker (added 2026-11-20)
+### g) Special character picker (added 2026-11-20)
 
 Add an icon next to the message box that opens a small window of special characters, so they can
 be clicked into a message.
@@ -720,7 +768,7 @@ be clicked into a message.
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
 keeps it from offering what can't be sent.
 
-### i) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
+### h) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
 
 **Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
 
@@ -736,7 +784,7 @@ cursor. Cached like `maps.json`, fetched on a worker thread.
 
 **Advanced option?** No: it inserts ordinary chat text, like typing it.
 
-### j) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
+### i) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
 checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
@@ -749,7 +797,7 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### k) Scheduled and repeating macros (added 2026-11-24)
+### j) Scheduled and repeating macros (added 2026-11-24)
 
 **Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
 further first; the points below are a start, not a design.
@@ -782,7 +830,7 @@ the box is off.
   - Times: the user's local time or UTC, and one-off dates versus "every day at".
   - Whether it shares the per-line delay with timed lines (above): both are "wait, then send".
 
-### l) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner)
+### k) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner)
 
 Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
