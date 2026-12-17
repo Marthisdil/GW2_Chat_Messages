@@ -6551,9 +6551,6 @@ namespace
         ImGui::EndTooltip();
     }
 
-    // The button itself: a thin bar in its first line's channel colour (a macro) or a folder symbol
-    // in the folder's colour, then the name, cut to fit. Dimmed when it does nothing here, greyed
-    // when it can't be used. True when it was clicked by a press that also began on it (SEC-071).
     // The width of a button face whose label is aTextW wide: the channel bar (or a folder's icon),
     // the label and the frame's padding.
     float ScreenFaceWidth(float aTextW, bool aFolder)
@@ -6566,7 +6563,10 @@ namespace
         return barW + gap + (aFolder ? iconW + gap : 0.0f) + aTextW + style.FramePadding.x;
     }
 
-    // An on-screen button's face. aWidth > 0 (a chain's step button): that wide, its label centred.
+    // The button itself: a thin bar in its first line's channel colour (a macro) or a folder symbol
+    // in the folder's colour, then the name, cut to fit. Dimmed when it does nothing here, greyed
+    // when it can't be used. True when it was clicked by a press that also began on it (SEC-071).
+    // aWidth > 0 (a chain's step button): that wide, its label centred.
     bool DrawScreenButtonFace(ButtonWin& aWin, const ButtonRef& aRef, OnScreenButtons::EState aState, bool aBusy, float aWidth = 0.0f)
     {
         const ImGuiStyle& style = ImGui::GetStyle();
@@ -6820,11 +6820,14 @@ namespace
     }
 
     // A small step button (Prev, Next, Start over): greyed and doing nothing when aOn is false.
-    // True when it was clicked by a press that also began on it (SEC-071).
-    bool ChainStepButton(const char* aLabel, bool aOn)
+    // True when it was clicked by a press that also began on it (SEC-071). aId keeps the buttons
+    // apart even when a language file gives two labels the same text.
+    bool ChainStepButton(const char* aLabel, bool aOn, int aId)
     {
         if (!aOn) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
+        ImGui::PushID(aId);
         const bool clicked = ImGui::Button(aLabel);
+        ImGui::PopID();
         if (!aOn) ImGui::PopStyleVar();
         const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
         const ImVec2 mn = ImGui::GetItemRectMin(), mx = ImGui::GetItemRectMax();
@@ -6919,7 +6922,7 @@ namespace
         const bool prev = ChainSteps::HasPrev(step, count);
         const bool next = ChainSteps::HasNext(step, count);
         const ImVec2 row = ImGui::GetCursorScreenPos();
-        if (ChainStepButton(prevLabel, prev)) act = EChainAct::Prev;
+        if (ChainStepButton(prevLabel, prev, 1)) act = EChainAct::Prev;
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
         {
             if (prev) ChainTooltip(aChain, step - 1, step, aState, T("Click to go back to this step. Nothing is sent."), more);
@@ -6929,15 +6932,15 @@ namespace
         if (ChainSteps::AtLast(step, count) && canStartOver)
         {
             ImGui::SameLine();
-            ImGui::SetCursorScreenPos(ImVec2(row.x + rows.StartOverX, row.y));
-            if (ChainStepButton(overLabel, true)) act = EChainAct::StartOver;
+            ImGui::SetCursorScreenPos(ImVec2(std::floor(row.x + rows.StartOverX), row.y)); // whole pixels: sharp text
+            if (ChainStepButton(overLabel, true, 2)) act = EChainAct::StartOver;
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
                 ChainTooltip(aChain, 0, step, aState, T("Click to go back to the first step. Nothing is sent."), more);
             if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
         }
         ImGui::SameLine();
-        ImGui::SetCursorScreenPos(ImVec2(row.x + rows.NextX, row.y));
-        if (ChainStepButton(nextLabel, next)) act = EChainAct::Next;
+        ImGui::SetCursorScreenPos(ImVec2(std::floor(row.x + rows.NextX), row.y));
+        if (ChainStepButton(nextLabel, next, 3)) act = EChainAct::Next;
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
         {
             if (next) ChainTooltip(aChain, step + 1, step, aState, T("Click to move on to this step. Nothing is sent."), more);
