@@ -370,12 +370,13 @@ records the owner's answers of 2026-12-16 to the five open points): the **Chains
 Trash bin, folders of chains, chains and their ordered macros (drag to reorder), create, rename and
 delete, the editor without hotkey and cooldown, filters on chains and their folders, **Move to
 chain...**, **Copy to chain...** and **Make a chain from this folder**, the trash bin, search,
-Recently sent ("Chain: macro"), the saved format (top-level `"chains"`, additive), export and
+Recently sent ("Chain: macro"), the saved format (top-level `"chains"`), export and
 import. **Left for PR 2:** the on-screen chain window (Prev/Next, the step counter, **Start
 over**, its tooltip), the step (`"chain_positions"` in `settings.json`, **Make this the current
 step**, what deleting and restoring do to it), the quick menu's Chains entry and its search,
-switching on **New ▾ > Chained macro**, and the owner's answer on what an older build does with
-`"chains"` (`docs/design.md`, "Chained macros", "An older build").
+switching on **New ▾ > Chained macro**. **Settled 2026-12-16 (owner):** a library or export
+with chains is saved as format 2, so an older build opens it read-only instead of dropping the
+chains (`docs/design.md`, "Chained macros", "An older build").
 
 A **chain** is a named, re-orderable list of macros with one button to send the current one,
 and smaller **Prev** / **Next** buttons that move along the list. For meta trains and other

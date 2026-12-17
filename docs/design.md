@@ -90,9 +90,13 @@ reading a newer one (someone going back a version, or importing a friend's expor
   - lines: `channel`, `message`, `whisper_to` (whispers), `squad_broadcast` (squad);
   - trash items: `item`, `from_ids`, `from_names`, `from_index`, `deleted_at` (UTC,
     `"2026-11-21T14:03:00Z"`, shown in local time);
-  - `chains` (since 2026-12-16, additive; left out when there are none): `children` (folders of
+  - `chains` (since 2026-12-16; left out when there are none): `children` (folders of
     chains and `"type": "chain"` nodes) and `trash` (chain items in the bin). See "Chained
-    macros", which also says what an older build does with it.
+    macros".
+- **Format 2** (2026-12-16, `kFormatVersion` 2) is format 1 plus `chains`, and is written only
+  while there are chains (else the file stays format 1), so an older build, which could drop
+  `chains` and save over it, opens it read-only instead (see "Chained macros", "An older
+  build"). No upgrade step; sample `tests/samples/macros_format2.json`.
 - **Maps visited** are the player's own, so they're in `settings.json` (`visited_maps`), not in
   `maps.json`, which is only a cache that may be thrown away.
 - Advanced options: no. This is invisible plumbing, the same with the box off and on.
@@ -1475,8 +1479,8 @@ while the box is off).
   `map_ids`, `children`); its macros are ordinary macros without `hotkey`, `cooldown_sec` and
   `favourite`. A chain item in the bin is saved in `"chains"."trash"` (same fields as `"trash"`),
   so an older build never meets `"type": "chain"` in its own bin; both lists are merged newest
-  first when read. **Additive:** `kFormatVersion` stays 1. Sample:
-  `tests/samples/macros_format1_chains.json`.
+  first when read. **Format 2** (owner, 2026-12-16, below): the file is written as
+  `"format": 2` while it has chains, else as format 1. Sample: `tests/samples/macros_format2.json`.
 - **Reading it (untrusted input):** a `"chain"` outside `"chains"`, a chain inside a chain, a
   folder inside a chain and a macro in Chains that isn't in a chain are skipped with a warning; a
   macro in a chain loses a hotkey, cooldown or favourite it carries (one warning); duplicate
@@ -1485,13 +1489,19 @@ while the box is off).
 - **An older build** (2026.12.13.2018 and before) keeps `"chains"` as an unknown top-level field
   only while it's within the `Extra` limits (8 levels deep, 256 values): a chain at the top of
   Chains is 8 deep, so a few short chains fit, but a folder of chains (10 deep) or more than about
-  20 macros don't. Then that build **drops the whole `"chains"` section** with the warning "Some
-  details from a newer version of the addon were too big to keep and were removed", and its next
-  save writes `macros.json` without it (the `.bak` and the backups still have it). **To decide
-  (owner):** accept it (going back a version is rare; backups keep the chains), or save the
-  library as format 2 only while it has chains (older builds then open it read-only and never
-  save over it; a breaking-change step, so the owner's call), or keep chains in a file of their
-  own (`chains.json`) that older builds never touch.
+  20 macros don't, and it would drop the whole section and save over it. So (owner, 2026-12-16,
+  of three options: this, accepting the loss, or a `chains.json` of their own) **a library with
+  chains is saved as format 2** (`kFormatWithChains`), and one without as format 1
+  (`kFormatWithoutChains`; `Tree::Format`, `HasChains`: chains, folders of chains or a chain
+  item in the bin). An older build opens a format 2 file **read-only** (sending works, edits
+  aren't saved) and never saves over it, so nothing is lost; deleting every chain and emptying
+  them from the bin makes it format 1 again. Format 2 needs no upgrade step: it's format 1 plus
+  `"chains"`, and a format 1 file with `"chains"` (saved by `main` before this) reads the same.
+  The one-time `macros.json.v<N>.bak` is made only when the format written is newer than the
+  one read (`Storage`'s `WriteLibrary`), so a format 1 library saved again as format 1 gets none.
+  **Exports** follow the same rule: format 2 only when they hold chains (`Exchange::ExportJson`);
+  an older build imports such an export's library part with its "saved by a newer version"
+  warning and leaves the chains out.
 - **Exports** carry chains and folders of chains in a top-level `"chains": {"children": [...]}` (a chain's macro
   exported on its own goes as an ordinary macro). **Imports** read them through the import
   preview, which lists them under a **Chains** heading: they always go to the top of Chains,

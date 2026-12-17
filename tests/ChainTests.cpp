@@ -295,13 +295,14 @@ namespace
         Tree plain;
         plain.AddFolder(nullptr, "F");
         CHECK(!plain.HasChains() && !plain.ToJson().contains("chains"));
+        CHECK(plain.Format() == kFormatWithoutChains && plain.ToJson().value("format", 0) == 1); // no chains: format 1
 
         Lib l;
         l.t.MoveToTrash(*l.b, "2026-12-16T10:00:00Z");
         Node* gone = l.t.AddFolder(nullptr, "Gone").Target;
         l.t.MoveToTrash(*gone, "2026-12-16T11:00:00Z");
         const json j = l.t.ToJson();
-        CHECK(j.value("format", 0) == 1 && kFormatVersion == 1); // additive: the format stays 1
+        CHECK(j.value("format", 0) == kFormatWithChains && kFormatVersion == 2); // with chains: format 2
         CHECK(j.contains("chains") && j["chains"]["children"].size() == 2);
         CHECK(j["chains"]["children"][0]["type"] == "folder" && j["chains"]["children"][0]["children"][0]["type"] == "chain");
         CHECK(j["chains"]["children"][1]["type"] == "chain");
@@ -323,15 +324,47 @@ namespace
         CHECK(back.ToJson() == j); // the same file again
     }
 
+    // Format 2 only while there are chains (docs/design.md, "Saved files"): an older build opens
+    // such a file read-only instead of dropping chains too big for its Extra limits.
+    void TestFormat()
+    {
+        Lib l;
+        CHECK(l.t.Format() == kFormatWithChains && l.t.ToJson().value("format", 0) == 2);
+        // Exports: format 2 only when they hold chains.
+        CHECK(Exchange::ExportJson({l.raids}).value("format", 0) == kFormatWithoutChains);
+        CHECK(Exchange::ExportJson({l.formup}).value("format", 0) == kFormatWithChains);
+        CHECK(Exchange::ExportJson({l.a}).value("format", 0) == kFormatWithoutChains); // a chain's macro alone: an ordinary macro
+        CHECK(Exchange::ExportJson({l.raids}, 7).value("format", 0) == 7); // a newer version's number is kept
+        // A chain item in the bin still needs format 2; with none left anywhere it's format 1 again.
+        while (!l.t.Chains().Children.empty()) CHECK(l.t.MoveToTrash(*l.t.Chains().Children.front(), "2026-12-16T12:00:00Z").Ok);
+        CHECK(l.t.HasChains() && l.t.Format() == kFormatWithChains);
+        l.t.EmptyTrash();
+        CHECK(!l.t.HasChains() && l.t.Format() == kFormatWithoutChains && l.t.ToJson().value("format", 0) == 1);
+        // A newer version's file keeps its own number, chains or not.
+        Tree newer;
+        CHECK(newer.FromJson(json::parse(R"({"format":3,"root":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 3);
+        // Format 2 is read by this build: not a newer version's.
+        Tree two;
+        CHECK(two.FromJson(json::parse(R"({"format":2,"root":{"children":[]}})")) && !two.FromNewerVersion() && two.Format() == 1);
+    }
+
     void TestSample()
     {
-        const std::string text = ReadSample("macros_format1_chains.json");
+        const std::string text = ReadSample("macros_format2.json");
         CHECK(!text.empty());
         if (text.empty()) return;
         Tree t;
         std::vector<std::string> w;
         CHECK(t.FromJson(json::parse(text), &w));
-        CHECK(w.empty() && t.FormatRead() == 1 && !t.FromNewerVersion());
+        CHECK(w.empty() && t.FormatRead() == 2 && !t.FromNewerVersion() && t.Format() == 2);
+        // The same file saved as format 1 (by a build before format 2) reads the same, and is
+        // saved as format 2 from then on.
+        json asOne = json::parse(text);
+        asOne["format"] = 1;
+        Tree one;
+        std::vector<std::string> w1;
+        CHECK(one.FromJson(asOne, &w1) && w1.empty() && one.FormatRead() == 1 && !one.FromNewerVersion());
+        CHECK(one.ToJson().value("format", 0) == 2 && one.Chains().Children.size() == t.Chains().Children.size());
         const Node* metas = Child(t.Chains(), "Meta trains");
         CHECK(metas && !metas->IsChain() && metas->GameModes == GM_PvE);
         const Node* formups = metas ? Child(*metas, "Meta formups") : nullptr;
@@ -547,6 +580,7 @@ void RunChainTests()
     TestTrash();
     TestSaved();
     TestSample();
+    TestFormat();
     TestParserRules();
     TestCopier();
     TestExchange();

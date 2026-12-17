@@ -369,11 +369,12 @@ bool Storage::LoadMacros(MacroTree::Tree& aTree, std::vector<std::string>& aMess
 namespace
 {
     // The writer thread's half of SaveMacrosLater.
-    bool WriteLibrary(const nlohmann::json& aJson, int aFormatRead)
+    bool WriteLibrary(const nlohmann::json& aJson, int aFormatRead, int aFormatWritten)
     {
         const fs::path file = LibraryFile();
-        // An older format, upgraded as it was read: keep the file as it was, once, before the first save.
-        if (!file.empty() && aFormatRead < MacroTree::kFormatVersion)
+        // An older format, upgraded as it was read: keep the file as it was, once, before the first
+        // save in a newer one (format 1 saved as format 1 again needs no copy).
+        if (!file.empty() && aFormatRead < aFormatWritten)
         {
             const fs::path old = WithSuffix(file, ".v" + std::to_string(aFormatRead) + ".bak");
             std::error_code ec;
@@ -405,7 +406,7 @@ uint64_t Storage::SaveMacrosLater(std::shared_ptr<const MacroTree::Tree> aCopy)
     const uint64_t seq = ++s_MacrosSeq;
     s_Writer.Post([copy = std::move(aCopy), formatRead, seq] {
         bool ok = false;
-        try { ok = WriteLibrary(copy->ToJson(), formatRead); }
+        try { ok = WriteLibrary(copy->ToJson(), formatRead, copy->Format()); }
         catch (const std::exception& e) { LogF(LOGL_WARNING, "Could not write macros.json: %s", e.what()); }
         std::lock_guard<std::mutex> lock(s_ResultMutex);
         s_LastMacros = {seq, ok};

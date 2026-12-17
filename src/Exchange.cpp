@@ -630,7 +630,9 @@ namespace Exchange
             }
             (MacroTree::InChains(*n) && !n->IsMacro() ? chains : children).push_back(std::move(j));
         }
-        json out{{"format", aFormat}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", "export"},
+        const int format = aFormat > MacroTree::kFormatVersion ? aFormat
+                         : chains.empty() ? MacroTree::kFormatWithoutChains : MacroTree::kFormatWithChains;
+        json out{{"format", format}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", "export"},
                  {"root", {{"children", std::move(children)}}}};
         if (!chains.empty()) out["chains"] = {{"children", std::move(chains)}};
         return out;

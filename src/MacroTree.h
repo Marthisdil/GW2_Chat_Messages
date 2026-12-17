@@ -27,7 +27,13 @@ namespace MacroTree
     // build would read wrongly. A new field is not breaking: older builds keep fields they don't
     // know (Extra) and write them back. Every older format stays readable: FromJson reads it by
     // its number (Parser::Format), and tests/FormatTests.cpp loads a saved file of each one.
-    constexpr int kFormatVersion = 1;
+    constexpr int kFormatVersion = 2;
+    // Format 2 (2026-12-16) is format 1 plus the "chains" section (docs/design.md, "Saved files"):
+    // reading it needs no upgrade step. A library or export is written as format 2 only while it
+    // has chains, so an older build opens it read-only instead of dropping chains too big for its
+    // Extra limits; without chains it's still format 1, which every build reads and edits.
+    constexpr int kFormatWithoutChains = 1;
+    constexpr int kFormatWithChains    = 2;
     // Unknown fields kept per object: at most this many keys, nested this deep, with this many
     // values in all. More is dropped with a warning, so a crafted file can't make every save slow
     // or nest deep enough to overflow the stack when it's written back.
@@ -325,12 +331,17 @@ namespace MacroTree
         // aWarnings collects what was fixed. Returns false (tree unchanged) if aJson isn't a tree at all.
         bool FromJson(const nlohmann::json& aJson, std::vector<std::string>* aWarnings = nullptr);
 
-        // The format it's written in: kFormatVersion (an older file is upgraded as it's read), or
-        // a newer version's number. Newer: it's read-only (Storage never saves it over the file).
-        int  Format() const { return m_FormatRead > kFormatVersion ? m_FormatRead : kFormatVersion; }
+        // The format it's written in: kFormatWithChains while it has chains (HasChains), else
+        // kFormatWithoutChains (an older file is upgraded as it's read), or a newer version's
+        // number. Newer: it's read-only (Storage never saves it over the file).
+        int  Format() const
+        {
+            return m_FormatRead > kFormatVersion ? m_FormatRead : HasChains() ? kFormatWithChains : kFormatWithoutChains;
+        }
         bool FromNewerVersion() const { return m_FormatRead > kFormatVersion; }
-        // The format the file had (kFormatVersion for a new tree). Older: Storage keeps a copy of
-        // that file ("macros.json.v1.bak") before it first saves over it.
+        // The format the file had (kFormatVersion for a new tree). Older than the format it's
+        // saved in: Storage keeps a copy of that file ("macros.json.v1.bak") before it first
+        // saves over it.
         int  FormatRead() const { return m_FormatRead; }
         // "saved_by" from the file: the version that wrote it (empty if it didn't say).
         const std::string& SavedBy() const { return m_SavedBy; }

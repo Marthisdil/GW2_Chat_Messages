@@ -31,9 +31,8 @@ when it loads.
   before the first save.
 - **If you go back to an older version**, nothing is lost: what it doesn't know (new settings,
   a new channel) is kept and saved back untouched. A line for a channel it doesn't know is
-  shown as **? name** in red and isn't sent. One exception: versions up to 2026.12.13.2018 may
-  drop the `"chains"` section (with a warning that details from a newer version were too big to
-  keep) and lose your [chains](Chained-Macros) the next time they save. Your backups keep them.
+  shown as **? name** in red and isn't sent. While you have [chains](Chained-Macros), your
+  library is saved in a newer format, which an older version opens read-only (below).
 - **If your library was saved by a newer version** in a way this one can't fully read, the
   library window says it's **read-only**: you can send your macros, but changes aren't saved,
   so the newer file is never damaged. Update the addon to edit it.

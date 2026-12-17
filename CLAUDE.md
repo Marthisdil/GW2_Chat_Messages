@@ -198,7 +198,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   only in the second tree `Tree::Chains()` (top node id `kChainsNodeId`, saved as the top-level
   `"chains"`); `InChains`, `ChainOf`, `StripForChain`, `AddChain`, `CopyToChain`,
   `MakeChainFromFolder`. Hotkeys, the quick menu, favourites and on-screen buttons walk `Root()`
-  only. Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format1_chains.json`).
+  only. A library or export with chains is saved as format 2 (`kFormatWithChains`), without as
+  format 1 (`Tree::Format`). Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format2.json`).
 - `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
   `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
   `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui

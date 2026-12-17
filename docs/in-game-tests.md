@@ -117,7 +117,7 @@ current build.
 | 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on, and session K's linked macro (or skip that part). AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | Not run yet | Can wait |
-| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). | Not run yet | Can wait |
+| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). | Not run yet | Can wait |
 | 23 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 24 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 25 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
@@ -752,8 +752,9 @@ and that its macros go too. Turn the bin on again.
 
 **AP10. Saved, and read again.** Close the game (or reload the addon in Nexus) and start again:
 **Chains**, its folders, chains, their order, colours and filters are all back, **Chains** open.
-With the game closed, open `macros.json` in a text editor: a `"chains"` section next to
-`"root"`, and `Say`'s hotkey only in the library. Close it without saving.
+With the game closed, open `macros.json` in a text editor: `"format": 2` at the top, a
+`"chains"` section next to `"root"`, and `Say`'s hotkey only in the library. Close it without
+saving.
 
 **AP11. Export and import.** **Import and export** > **Export...**: the window lists the library,
 then a **Chains** heading with `Trains` and `Meta`; tick only `Meta` and save it as a .json file.
@@ -772,6 +773,13 @@ with "(advanced option)" and **Send now** says why; tick it again and unlink it.
 **AP13. Text size.** At the biggest and the smallest text size (session M): the Chains node, the
 "Move it into the chain?" pop-up, the Move to chain window and the chain's details fit, and long
 chain names wrap.
+
+**AP14. An older version.** *(new, 2026-12-16: format 2)* Back up the `addons` folder's
+`GW2_Chat_Messages` folder and DLL first. Put release 2026.12.13.2018's DLL in place and start
+the game: the library window says the macros are **read-only** (saved by a newer version), the
+macros still send, and an edit isn't saved (`macros.json` unchanged, still with its chains). Put
+this build back: everything is there and editable. Then delete every chain and folder of chains
+and empty them from the trash bin: `macros.json` says `"format": 1` and has no `"chains"`.
 
 ### P. Search box
 
@@ -1297,7 +1305,7 @@ G2  G3 (where did it appear?):  G7 (did the names show in full?):
 AM1  AM2  AM3  AM4  AM5  AM6  AM7  AM8  AM9 (any key or click where it shouldn't be?):  AM10  AM11  AM12  AM13
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 AO1  AO2  AO3  AO4  AO5  AO6
-AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13
+AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Z5
