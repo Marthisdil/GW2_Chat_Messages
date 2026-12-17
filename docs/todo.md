@@ -537,7 +537,8 @@ at least behind an explicit opt-in on each report, until the privacy side is set
 
 The owner's words: "checkbox in the library, option when right-clicking chained macro button/box
 title - show all steps". A chain's on-screen window would list every step, not only the current
-one. On hold for more brainstorming (owner, 2026-12-17).
+one. On hold for more brainstorming (owner, 2026-12-17; asked with the keybinds and title drag
+that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 - **Turning it on:** a **Show all steps** box in the chain's details (beside **Show a button on the
   screen**) and the same item in the window's right-click menu (the title row's included). Saved
   per window, likely as a field of the chain's entry in `"screen_buttons"` (additive), like
@@ -1355,7 +1356,7 @@ Details: `docs/design.md`, "The New button" (**New** > **Macro**, **Folder**, **
 picker, and a **Chained macro** entry that was greyed until section 7, item g). In-game session AO (V7, V9 and W2
 re-tests); screenshots #77 and #78. Advanced options: no.
 
-### g) ~~Chained macros: one button that steps through a list~~ (added 2026-12-04, owner; built 2026-12-16 in two parts: the library side, [PR #252](https://github.com/Marthisdil/GW2_Chat_Messages/pull/252) and [PR #253](https://github.com/Marthisdil/GW2_Chat_Messages/pull/253), then sending, [PR #255](https://github.com/Marthisdil/GW2_Chat_Messages/pull/255); the chain window's layout changed after the owner's test, [PR #257](https://github.com/Marthisdil/GW2_Chat_Messages/pull/257), 2026-12-17)
+### g) ~~Chained macros: one button that steps through a list~~ (added 2026-12-04, owner; built 2026-12-16 in two parts: the library side, [PR #252](https://github.com/Marthisdil/GW2_Chat_Messages/pull/252) and [PR #253](https://github.com/Marthisdil/GW2_Chat_Messages/pull/253), then sending, [PR #255](https://github.com/Marthisdil/GW2_Chat_Messages/pull/255); the chain window's layout changed after the owner's test, [PR #257](https://github.com/Marthisdil/GW2_Chat_Messages/pull/257), 2026-12-17; keybinds for Prev and Next and dragging by the title row, [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261), 2026-12-17)
 
 Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`, "Chained macros"
 (the library side, saved format 2) and its part "Sending" (the step, the on-screen chain window with
