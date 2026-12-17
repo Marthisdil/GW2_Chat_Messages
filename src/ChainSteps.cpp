@@ -70,6 +70,14 @@ namespace ChainSteps
         return std::to_string(aIndex + 1) + "/" + std::to_string(aCount);
     }
 
+    uint64_t KeyTarget(uint64_t aLast, const std::vector<uint64_t>& aShown)
+    {
+        if (aLast != 0)
+            for (uint64_t id : aShown)
+                if (id == aLast) return aLast;
+        return aShown.size() == 1 ? aShown.front() : 0;
+    }
+
     // --- The saved places --------------------------------------------------------------------------
 
     void Positions::FromJson(const nlohmann::json& aJson)

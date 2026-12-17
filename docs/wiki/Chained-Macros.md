@@ -18,6 +18,7 @@ on.
 [Putting macros in a chain](#putting-macros-in-a-chain) - [The order](#the-order) -
 [What a chain's macro can do](#what-a-chains-macro-can-do) -
 [The current step](#the-current-step) - [The chain window](#the-chain-window-on-the-screen) -
+[Keys for Prev and Next](#keys-for-prev-and-next) -
 [The quick menu](#the-quick-menu) - [Walk-through](#walk-through-the-battle-in-tarir-chain) -
 [Waypoint chat links](#waypoint-chat-links) - [Filters and colours](#filters-and-colours) -
 [Search and Recently sent](#search-the-send-log-and-recently-sent) -
@@ -199,12 +200,12 @@ mouse expects them.
 
 | Part | Click | Mouse over |
 |---|---|---|
-| **Title row**: the chain's name, cut to fit, and the step, like "2/6" | Nothing. | The current step's tooltip (below), with "The chain's name and its step. Right-click for Start over." |
-| **Main button** (the whole width, its name centred): the current step's macro, with a thin bar in its first line's channel colour (a chain with no macros shows "No macros yet") | **Sends the current step's macro**, with every check a normal send has (see below). **It never moves the chain**: to send the next step, click **Next** first. | "Chain: *name*", "Step 2 of 6: *macro name*", the reason it can't send (if any), the macro's note (grey) and every line with its channel (a random-line macro: "One of these, at random:"), then the chain's titles and "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left to move it. Right-click for more." |
+| **Title row**: the chain's name, cut to fit, a little space, and the step, like "2/6" | **Drag** it to move the window, like the grip (only while the window is unlocked). A click alone does nothing. | The current step's tooltip (below), with "The chain's name and its step. Right-click for Start over." While two or more chain windows are shown, the one the [Prev and Next keys](#keys-for-prev-and-next) move has its name underlined in light blue, and its tooltip says "The Prev and Next keybinds move this chain." |
+| **Main button** (the whole width, its name centred): the current step's macro, with a thin bar in its first line's channel colour (a chain with no macros shows "No macros yet") | **Sends the current step's macro**, with every check a normal send has (see below). **It never moves the chain**: to send the next step, click **Next** first. | "Chain: *name*", "Step 2 of 6: *macro name*", the reason it can't send (if any), the macro's note (grey) and every line with its channel (a random-line macro: "One of these, at random:"), then the chain's titles and "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left or its title to move it. Right-click for more." |
 | **< Prev** (bottom left) | Goes back one step. Nothing is sent. | The macro it would go back to, with its lines (and a note if that macro isn't set for this map or can't be sent), the titles, and "Click to go back to this step. Nothing is sent." |
 | **Next >** (bottom right) | Moves on one step. Nothing is sent. | The macro it would move to, with its lines, the titles, and "Click to move on to this step. Nothing is sent." |
 | **Start over** (only on the **last** step of a chain of two or more, between Prev and Next) | Goes back to step 1. Nothing is sent. | Step 1's macro and lines, and "Click to go back to the first step. Nothing is sent." |
-| **The grip** (the dotted strip on the left, only while the window is unlocked) | Drag to move the window (it can't leave the screen). | "Drag to move the button." Right-click it for the window's menu too. |
+| **The grip** (the dotted strip on the left, only while the window is unlocked) | Drag to move the window (it can't leave the screen). The title row drags it too. | "Drag to move the button." Right-click it for the window's menu too. |
 
 <!-- screenshot: chain-window-next-tooltip.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the mouse over Next, with the next step's macro and its lines, and the numbered list of titles.*
@@ -268,7 +269,35 @@ over** or the grip) for:
 A click on the window never reaches the game, and the window never takes your keys. **Every button
 only acts when the mouse press also started on it**: if you drag on the game world to turn the
 camera and let go over **Prev**, **Next**, **Start over** or the main button, nothing happens,
-with the left or the right mouse button. Nothing is sent by itself.
+with the left or the right mouse button. The same goes for the title row: a drag that started on
+the game world never moves the window. Nothing is sent by itself.
+
+## Keys for Prev and Next
+
+You can step through a chain with keys of your own: set them in **Nexus > Options > Keybinds**,
+in this addon's list, as **Chained macros: previous step** and **Chained macros: next step**
+(Nexus has no sections for an addon's keybinds, so the two names start alike to stay together).
+Neither has a key until you set one.
+
+- They do what **< Prev** and **Next >** do: move one step, **sending nothing**. To send the step,
+  click the main button. On the first step the previous-step key does nothing, and on the last
+  step the next-step key does nothing (there's no key for **Start over**).
+- **Which chain they move:** the chain window you used last: the one whose button you last
+  clicked (main button, **Prev**, **Next** or **Start over**), dragged, or turned on with **Show a
+  button on the screen**. With only one chain window on the screen, they move that one. With
+  several and none used yet since the game started, they move nothing until you click one.
+- With two or more chain windows shown, the one the keys move has its name **underlined in light
+  blue**.
+- They only work while the chain's window is on the screen: not while it's hidden (its box
+  unticked, **Show/hide on-screen buttons**, loading screens, character select, cutscenes).
+- They're Nexus keybinds, so they work like the addon's other keybinds; the chain's macros still
+  can't have hotkeys of their own.
+
+<!-- screenshot: chain-windows-keys.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: two chain windows, the one the keys move underlined, with its title's tooltip.*
+
+<!-- screenshot: chain-keybinds.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the two chain keybinds in Nexus > Options > Keybinds.*
 
 ### The send log
 

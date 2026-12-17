@@ -39,6 +39,8 @@ namespace
     constexpr const char* kMenuKeybind     = "KB_CHATMSG_QUICKMENU";
     constexpr const char* kSettingsKeybind = "KB_CHATMSG_SETTINGS";
     constexpr const char* kButtonsKeybind  = "KB_CHATMSG_BUTTONS";
+    constexpr const char* kChainPrevKeybind = "KB_CHATMSG_CHAIN_PREV";
+    constexpr const char* kChainNextKeybind = "KB_CHATMSG_CHAIN_NEXT";
     constexpr const char* kShortcutId      = "SC_CHATMSG";
     constexpr const char* kShortcutMenuId  = "QAM_CHATMSG";
     constexpr const char* kIconId          = "ICON_CHATMSG";
@@ -50,6 +52,9 @@ namespace
     constexpr const char* kMenuName   = TX("Open Chat Messages quick menu");
     constexpr const char* kSettingsName = TX("Show/hide Chat Messages settings");
     constexpr const char* kButtonsName  = TX("Show/hide on-screen buttons");
+    // Nexus has no keybind sections (API v6): the names start alike so they read as a group.
+    constexpr const char* kChainPrevName = TX("Chained macros: previous step");
+    constexpr const char* kChainNextName = TX("Chained macros: next step");
 
     HMODULE           s_Module = nullptr;
     AddonDefinition_t s_AddonDef{};
@@ -59,6 +64,8 @@ namespace
     std::atomic<bool> s_MenuRequested{false};
     std::atomic<bool> s_SettingsRequested{false};
     std::atomic<bool> s_ButtonsRequested{false};
+    std::atomic<bool> s_ChainPrevRequested{false};
+    std::atomic<bool> s_ChainNextRequested{false};
 
     void AddonLoad(AddonAPI_t* aApi);
     void AddonUnload();
@@ -111,6 +118,8 @@ namespace
         Languages::AddNexusText(kMenuKeybind, kMenuName);
         Languages::AddNexusText(kSettingsKeybind, kSettingsName);
         Languages::AddNexusText(kButtonsKeybind, kButtonsName);
+        Languages::AddNexusText(kChainPrevKeybind, kChainPrevName);
+        Languages::AddNexusText(kChainNextKeybind, kChainNextName);
         Languages::AddNexusText(kShortcutTooltip, kShortcutTooltip); // in case Nexus translates the tooltip by its text
         Languages::Init(); // before Ui, whose text it translates
         Ui::Init();
@@ -139,6 +148,12 @@ namespace
         g_Api->Localization_Set(kSettingsKeybind, "en", kSettingsName);
         g_Api->InputBinds_RegisterWithString(kButtonsKeybind, OnToggleKeybind, "(null)");
         g_Api->Localization_Set(kButtonsKeybind, "en", kButtonsName);
+        // Prev and Next of the chain window last used (docs/design.md, "Chained macros"): they only
+        // move the step, never send.
+        g_Api->InputBinds_RegisterWithString(kChainPrevKeybind, OnToggleKeybind, "(null)");
+        g_Api->Localization_Set(kChainPrevKeybind, "en", kChainPrevName);
+        g_Api->InputBinds_RegisterWithString(kChainNextKeybind, OnToggleKeybind, "(null)");
+        g_Api->Localization_Set(kChainNextKeybind, "en", kChainNextName);
 
         g_Api->QuickAccess_Add(kShortcutId, kIconId, kIconHoverId, kToggleKeybind, kShortcutTooltip);
         g_Api->QuickAccess_AddContextMenu(kShortcutMenuId, kShortcutId, AddonQuickAccessMenu);
@@ -157,6 +172,8 @@ namespace
         g_Api->GUI_Deregister(AddonRender);
         g_Api->QuickAccess_RemoveContextMenu(kShortcutMenuId);
         g_Api->QuickAccess_Remove(kShortcutId);
+        g_Api->InputBinds_Deregister(kChainNextKeybind);
+        g_Api->InputBinds_Deregister(kChainPrevKeybind);
         g_Api->InputBinds_Deregister(kButtonsKeybind);
         g_Api->InputBinds_Deregister(kSettingsKeybind);
         g_Api->InputBinds_Deregister(kMenuKeybind);
@@ -186,6 +203,8 @@ namespace
         if (s_MenuRequested.exchange(false)) Ui::ToggleQuickMenu();
         if (s_SettingsRequested.exchange(false)) Ui::ToggleSettingsWindow();
         if (s_ButtonsRequested.exchange(false)) Ui::ToggleScreenButtons();
+        if (s_ChainPrevRequested.exchange(false)) Ui::ChainKey(-1);
+        if (s_ChainNextRequested.exchange(false)) Ui::ChainKey(+1);
         {
             const PerfRec::Scope perf(Perf::Section::Languages);
             Languages::Update(); // a language change or reload takes effect here, before anything is drawn
@@ -219,5 +238,7 @@ namespace
         else if (std::strcmp(aIdentifier, kMenuKeybind) == 0) s_MenuRequested = true;
         else if (std::strcmp(aIdentifier, kSettingsKeybind) == 0) s_SettingsRequested = true;
         else if (std::strcmp(aIdentifier, kButtonsKeybind) == 0) s_ButtonsRequested = true;
+        else if (std::strcmp(aIdentifier, kChainPrevKeybind) == 0) s_ChainPrevRequested = true;
+        else if (std::strcmp(aIdentifier, kChainNextKeybind) == 0) s_ChainNextRequested = true;
     }
 }

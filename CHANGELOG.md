@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- **Chain windows: keys for Prev and Next, and a draggable title.** Set **Chained macros: previous
+  step** and **Chained macros: next step** in Nexus > Options > Keybinds (no key until you set
+  one): they move the chain window you used last (or the only one on the screen) one step back or
+  on, sending nothing, like its **< Prev** and **Next >**. With two or more chain windows shown,
+  the one the keys move has its name underlined. A chain window can now also be dragged by its
+  title row while it's unlocked, and its name and step counter have a little more room between
+  them.
 - **The quick menu opened by its key now stays open until you send a macro.** It's a small window
   now: open folders in place (they stay open while you look around), search, click elsewhere,
   and it closes once you've sent one macro, when you press its key again, or on Escape. To get

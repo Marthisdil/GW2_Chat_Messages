@@ -533,6 +533,32 @@ repository automatically instead of opening GitHub in a browser.
 themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
 at least behind an explicit opt-in on each report, until the privacy side is settled.
 
+### l) Brainstorm: "Show all steps" in a chain window (added 2026-12-17, owner)
+
+The owner's words: "checkbox in the library, option when right-clicking chained macro button/box
+title - show all steps". A chain's on-screen window would list every step, not only the current
+one. On hold for more brainstorming (owner, 2026-12-17).
+- **Turning it on:** a **Show all steps** box in the chain's details (beside **Show a button on the
+  screen**) and the same item in the window's right-click menu (the title row's included). Saved
+  per window, likely as a field of the chain's entry in `"screen_buttons"` (additive), like
+  `"locked"`.
+- **Where the list goes (decided, owner, 2026-12-17):** between the main button and the **< Prev**
+  / **Next >** row: the title row, the main button (the current step), the numbered list with the
+  current step marked, then Prev and Next at the bottom as now. A long chain scrolls past 60% of
+  the screen's height, like the folder window (`QuickWindow::kMaxHeightShare`).
+- **What a click on a listed step does (open):**
+  1. **Makes it the current step**, nothing sent; the main button still sends. Keeps the rule that
+     only the main button sends from the window (recommended when asked).
+  2. **Sends that step** through `SendMacro`, without moving the chain, like the quick menu's rows.
+  3. **Display only:** the list shows the steps and marks the current one; clicks do nothing.
+  Whatever is picked: a press must start on the row (SEC-071), and each row's tooltip is the
+  chain tooltip for that step.
+- **Width:** the window already fits the longest step (`ButtonWin::StepsTextW`), so the list fits
+  without changing the width.
+
+**Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
+click still sends one macro the player chose, as the quick menu does.
+
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the

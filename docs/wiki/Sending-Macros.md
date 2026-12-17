@@ -298,8 +298,9 @@ or open a folder's list, without opening the library or a menu.
   closes when you click its button again, open another folder button's window, click anywhere
   outside it, change map, or switch to another program. It's at most about 60% of the screen
   tall, then it scrolls. There's no idle timer.
-- **Moving and locking:** while a button is unlocked, a small dotted grip on its left drags it. A
-  click on the button itself always sends and never drags. A button can't leave the screen, and
+- **Moving and locking:** while a button is unlocked, a small dotted grip on its left drags it
+  (a [chain's window](Chained-Macros#the-chain-window-on-the-screen) can also be dragged by its
+  title row). A click on the button itself always sends and never drags. A button can't leave the screen, and
   its place is kept relative to the screen size, so after a resolution or window size change it's
   in the same relative place. **Right-click** a button for **Lock** (hides the grip, so it can't be
   moved) or **Unlock**, **Hide this button** (unticks the box) and **Open in the library** (opens

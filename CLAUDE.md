@@ -85,8 +85,8 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - One macro at a time on a sender thread; ignore triggers while busy; join on unload.
 - Macro hotkeys are built in (`src/Hotkeys.*`): read in a WndProc hook, **never blocked or
   consumed**, ignored while any text box is focused. Only the library and settings toggles, the
-  quick menu and "Show/hide on-screen buttons" are Nexus InputBinds, registered with `"(null)"`
-  (no default key).
+  quick menu, "Show/hide on-screen buttons" and the chain windows' previous/next step (owner,
+  2026-12-17: they never send) are Nexus InputBinds, registered with `"(null)"` (no default key).
 - **The one message we stop (owner, 2026-12-12):** `src/TextInput.*` takes `WM_CHAR` (and nothing
   else) into its own queue, only while one of our ImGui text fields has the keyboard, and hands
   it to ImGui at the start of our render callback: released Nexus lost characters typed fast
@@ -202,7 +202,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   format 1 (`Tree::Format`). Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format2.json`).
 - `src/ChainSteps.*`: chained macros' sending side (`docs/design.md`, "Chained macros"): a chain's
   current step (`Resolve`, `At`, Prev/Next/Start over: `HasPrev`, `HasNext`, `AtLast`, the counter),
-  the `"chain_positions"` setting (`Positions`: chain id -> macro id and step) and what a library
+  the `"chain_positions"` setting (`Positions`: chain id -> macro id and step), which chain the
+  Prev/Next keybinds move (`KeyTarget`: the window last used, else the only one shown) and what a library
   change does to it (`Check`: the current macro gone -> the one now in its place; a chain in the bin
   keeps its step). No Nexus or ImGui dependency. Tested by `tests/ChainStepsTests.cpp`. `Ui.cpp` draws
   the chain window (`DrawChainFace` inside `DrawScreenButtonWindow`), the quick menu's Chains entry
