@@ -17,10 +17,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **New** button with a menu: **Macro** and **Folder** work as the old buttons did (the new item
   goes into the selected folder), and **Button** puts a button on the screen for a macro or folder
   you already have: pick it from a searchable list (items that have a button say so), and the
-  library selects it with its **Show a button on the screen** box ticked. **Chained macro** is
-  greyed until chained macros arrive.
+  library selects it with its **Show a button on the screen** box ticked. **Chained macro** makes
+  a new chain (see Added: **Sending chains**).
 
 ### Added
+- **Sending chains: a window with Prev and Next.** Tick **Show a button on the screen** on a
+  chain (or pick it from **New** > **Button**) and a small window appears in the game: the chain's
+  name and step ("2/6"), a main button that sends the current step's macro, and **Prev** and
+  **Next** buttons that move along the chain without sending anything. Hover **Prev** or **Next**
+  to see the macro it would move to, with its lines. On the last step **Next** is greyed and
+  **Start over** appears. The main button never moves the chain: you click **Next** when you're
+  ready for the next message. The step is remembered across maps and restarts; **Make this the
+  current step** (a chain macro's header and right-click menu) moves it by hand. The window is
+  dimmed where the current macro isn't set for the map, can be dragged, locked or hidden like any
+  on-screen button, and a click only counts when it started on the button. **New** > **Chained
+  macro** now makes a chain, and the quick menu has a **Chains** entry that sends a chain's current
+  step (its search finds chains by name; Enter never sends one, only a click does). The starter
+  library comes with **Example: Battle in Tarir**, a six-step chain for Auric Basin's meta with
+  waypoint links that work in game; the wiki's **Chained macros** page builds it step by step.
 - **Chains in the library (the first part of chained macros).** A new **Chains** node at the
   bottom of the library, just above the trash bin, holds chains: macros kept in an order of their
   own, for meta trains and other events where messages go out one after another. Right-click
@@ -30,8 +44,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   a new chain. A chain's macros have no hotkey, cooldown or favourite, so they're never sent out
   of order: moving a macro in asks first when it would lose one, and moving it out doesn't bring
   them back. Chains have a colour and a filter like folders, are found by the search, go to the
-  trash bin and come back whole, and are exported and imported (always under **Chains**). The
-  window to step through a chain with **Prev** and **Next** comes in a later update. While you
+  trash bin and come back whole, and are exported and imported (always under **Chains**). While you
   have chains, an older version of the addon opens your library read-only (you can still send
   your macros), so it can never lose them.
 - **A button on the screen for a macro or a folder.** Tick **Show a button on the screen** next to

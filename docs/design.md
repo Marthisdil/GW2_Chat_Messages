@@ -601,6 +601,22 @@ Examples
     is set.
   The new folder is selected and shown, with a status line. `Examples::AddAgain`, `Replace` and
   `Tree::ReleaseReservedId`, tested in `tests/ExamplesTests.cpp`.
+- **The example chain** (2026-12-16, with chains' second part; owner's request, "be sure to use
+  proper waypoint link codes so they work in game"): next to the Examples folder, **Example: Battle
+  in Tarir**, a chain at the top of **Chains**, is added at the first run and by **Add the example
+  macros** (`Examples::AddChain`) when no chain of that name is at the top of Chains. It's the
+  walk-through of the wiki's "Chained macros" page: Auric Basin's meta, six steps, each one Squad
+  line (not broadcast), its filter limited to Auric Basin (map id 1043), so its window is dimmed
+  elsewhere. Steps: **Formup**, **Pylons: split up**, **Trial by Fire**, **Octovines: pick a
+  gate**, **Kill timer**, **Thanks**. The formup and the two gate lines carry waypoint chat links
+  (`[&...]`: 0x04 plus the waypoint id, little-endian, base64; checked against the GW2 wiki's own
+  codes): Forgotten City (id 1990) `[&BMYHAAA=]`, Northwatch (2013) `[&BN0HAAA=]`, Eastwatch (2156)
+  `[&BGwIAAA=]`, Southwatch (2050) `[&BAIIAAA=]`, Westwatch (2054) `[&BAYIAAA=]`. In game a link
+  shows as the waypoint's name in the reader's language and can be clicked. No times are written
+  into the lines. Names and lines are `TR` texts (de, fr and es have their own). Because a new
+  player's library has a chain from the start, it's saved as format 2 (an older build opens it
+  read-only). The same replace-or-add rules as the Examples folder don't apply: the chain is only
+  added when its name isn't at the top of Chains; the reserved id stays on the Examples folder.
 - `src/Examples.*` builds it (no Nexus or ImGui), tested by `tests/ExamplesTests.cpp`: the shape,
   every line within 199 units with no removed placeholder, a save and load round trip, and the
   "(2)" names. It's an ordinary folder: edit, move or delete it like any other.
@@ -1202,6 +1218,10 @@ the box off and on.
   the window doesn't reach the game (ImGui has the mouse over it). Sends go through `SendMacro`
   as before (one at a time, the 1-second guard, every check unchanged). Nothing in `Sender`,
   `SendPlan`, `Hotkeys`, `TextInput` or the paste path changed.
+- **Chains** (2026-12-16): after the folders, a light blue **Chains** row opens in place with the
+  chains active here; a click on a chain's row sends its current step and closes the window as any
+  send does; the search finds chains by name only, and **Enter never sends one** (a click only). See
+  "Chained macros", "Sending".
 - **Rules** in `src/QuickWindow.*` (placement, the spot, the heights, the idle timer, why it
   closes: `Decide`, and the four settings), no Nexus or ImGui, tested by
   `tests/QuickWindowTests.cpp`. `Ui.cpp` draws it (`DrawQuickMenuWindow`).
@@ -1315,17 +1335,10 @@ blocked while the box is off.
   cut label is kept until the name or the text size changes. The tooltip is built only while
   hovered. The folder window draws the folder's rows and its open sub-folders only, like the
   quick menu window.
-- **How chained macros will plug in** (todo section 3, item f): a chain is one more
-  `OnScreenButtons::EKind`, and its entry in `"screen_buttons"` is the chain's id (additive: an
-  older build skips an id it can't find, showing it greyed as gone, or a newer kind it doesn't
-  know). Its window is `DrawScreenButtonWindow` as it is (placement, the grip, Lock, hide while
-  not in gameplay, the right-click menu, `NoInputs` while unseen): its face draws the main button
-  with `DrawScreenButtonFace` (the current step's macro) and a second row with Prev / Next and the
-  step counter ("2/4"), each a press-must-start-here button. The tooltip is
-  `ScreenButtonTooltip` plus the chain's list of titles with "you are here". The main button
-  sends through `SendMacro` (`ESendFrom::Button`) and never moves the chain; Prev, Next and
-  Start over only change the position (`"chain_positions"`). Nothing in the rules module assumes
-  a button has one row.
+- **Chained macros plug in (built 2026-12-16):** a chain is one more `OnScreenButtons::EKind`, its
+  entry in `"screen_buttons"` is the chain's id, and its window is `DrawScreenButtonWindow` as it
+  is, with `DrawChainFace` drawing the title row, the main button and the Prev / Next row. See
+  "Chained macros", "Sending".
 
 ## The New button
 
@@ -1334,7 +1347,7 @@ request of 2026-12-16). The library's toolbar has one **New** button (a down arr
 drawn with `ImGui::RenderArrow`: the fonts may not have a "v" glyph) in place of **New folder** and
 **New macro**. Advanced options: **no** (owner, 2026-12-16): it's how every player makes things;
 nothing in it is rare, surprising or near ArenaNet's macro policy. It works the same with the box
-off and on, and **Chained macro** is greyed either way.
+off and on. (**Chained macro** was greyed here until 2026-12-16; it's on since chains' second part.)
 
 - **The menu** (`##new_menu`, a `BeginPopup` like **Import and export**, opened at the library
   window's level), each item with a tooltip:
@@ -1345,10 +1358,13 @@ off and on, and **Chained macro** is greyed either way.
     selected"). The picks are acted on after the menu's `EndPopup`, so the name pop-up and the
     picker open at the library window's ID level, never from inside the menu.
   - **Button** opens the picker (below).
-  - **Chained macro** is greyed (`MenuItem` disabled). Since chains' library side (2026-12-16,
-    "Chained macros") its tooltip says to right-click **Chains** and pick **New chain**; PR 2 of
-    chains switches it on.
-- **The picker** (`##button_picker`, a pop-up): "Put a button on the screen for:", a search box
+  - **Chained macro** (2026-12-16, chains' second part): opens the name pop-up ("New chain name:",
+    default "New chain") for the folder of chains that's selected (or the one holding the selected
+    chain or chain macro), else the top of Chains; the new chain is selected afterwards. A folder of
+    chains at level 6 is refused through the error window ("Clicked New > Chained macro with "%s"
+    selected"). See "Chained macros", "Sending". It was greyed before.
+- **The picker** (`##button_picker`, a pop-up; since 2026-12-16 it also lists **Chains** after the
+  library: see "Chained macros", "Sending"): "Put a button on the screen for:", a search box
   (focused when it opens), and a list of the library's folders and macros in the library's
   order, every folder open, indented by level, folders in their colour; the trash bin is left
   out (it isn't in the tree). The search uses the library's rules (`Search::Run` with the shared
@@ -1380,8 +1396,9 @@ off and on, and **Chained macro** is greyed either way.
 ## Chained macros
 
 The library side was built 2026-12-16 (PR 1 of 2) from the todo list (section 3, "Chained macros:
-one button that steps through a list"); the on-screen chain window, the quick menu's Chains entry
-and the saved position come in PR 2 (below, "Left for PR 2"). A **chain** is a named, ordered list
+one button that steps through a list"); the sending side (the step, the on-screen chain window,
+the quick menu's Chains entry, **New** > **Chained macro** and the example chain) was built the
+same day (PR 2 of 2, below, "Sending"). A **chain** is a named, ordered list
 of macros: one button sends the current macro and **Next** moves on. **Advanced options: no**
 (owner, 2026-12-04 and 2026-12-16): each click sends one macro the player started, nothing sends
 by itself, and leading a meta train isn't a rare need. Everything here works the same with the
@@ -1400,20 +1417,20 @@ while the box is off).
 3. **Trash:** a deleted chain goes to the bin with its macros, and restoring it brings it back
    whole. A macro deleted from a chain is restored into its chain at its old place, or at the end
    if that place is gone; if the chain is gone, the pop-up offers **Recreate the chain** (by name,
-   with the folders it was in) or **Put it at the library's top level**. For PR 2: if the current
-   macro is deleted, the step moves to the next one (the previous one if it was the last), and
-   restoring a chain brings back its saved step.
+   with the folders it was in) or **Put it at the library's top level**. If the current macro is
+   deleted, the step moves to the next one (the new last one if it was the last), and restoring a
+   chain brings back its saved step (built, "Sending").
 4. **Search, favourites, Recently sent:** the library's search finds chain macros, shown under
-   Chains. The quick menu's search will show chains by name and send the current macro (PR 2).
+   Chains. The quick menu's search shows chains by name; a click sends the current macro (built, "Sending").
    Favourites and pinning aren't offered on chains, their folders or their macros. **Recently
    sent** shows a chain's macro as "Chain name: macro", and a click sends it without moving the
    chain (built: chain macros sent from the library land there).
 5. **A chain whose macros are all inactive here:** the quick menu hides it, and its window is
-   dimmed (both PR 2).
+   dimmed (both built, "Sending").
 6. Not behind Advanced options (above). The chain packs repository isn't part of this.
 7. Unchanged from 2026-12-04: only Next moves the chain; it stops on the last; the step is kept
    across maps and restarts; no hotkeys in chains; the tooltip shows the lines and "you are here"
-   (PR 2).
+   (built, "Sending"; Prev, Next and Start over changed on 2026-12-16, below).
 
 **In the library (built):**
 - **The Chains node** is drawn just above the Trash bin, always (even empty, so its right-click
@@ -1422,8 +1439,8 @@ while the box is off).
   saved (open by default). Its right-click menu: **New chain**, **New folder for chains**, **Sort
   contents A-Z**, **Expand/Collapse all inside**. Selecting it shows what chains are, with **New
   chain** and **New folder for chains**. The empty space's menu below the tree has **New chain**
-  too. **New ▾ > Chained macro** stays greyed in this PR, its tooltip pointing to the Chains
-  node; **New ▾ > Macro** and **Folder** go into the selected chain or folder of chains when one
+  too. **New ▾ > Chained macro** was greyed in PR 1 and is on since PR 2 ("Sending");
+  **New ▾ > Macro** and **Folder** go into the selected chain or folder of chains when one
   (or a chain's macro) is selected.
 - **Inside it:** folders (to group chains), chains inside those or at its top, and each chain's
   macros in order. A chain is shown as "Name  (chain, N)" in its folder colour (chains can have
@@ -1440,7 +1457,7 @@ while the box is off).
   button box on either.
 - **A chain's macro** has the ordinary editor (lines, random line, filters, note, Raw text and
   link file with Advanced options on) but **no Hotkey and favourite section and no cooldown row**:
-  a grey line says why. **Send now** and **Preview** work as for any macro and, in PR 2, won't move
+  a grey line says why. **Send now** and **Preview** work as for any macro and never move
   the chain. **Duplicate** puts the copy right below it in the chain.
 - **Moving across:** a library macro dragged onto a chain (or before/after a chain's macro), or
   moved with **Move to chain...** (the Move to window listing only the Chains tree), loses its
@@ -1471,8 +1488,9 @@ while the box is off).
   `MacroTree::kChainsNodeId` ("CHAINS01"; never kept from a file, never handed out). `Find`
   covers both trees, so selection, Recently sent, the chat wait and the send log work for chain
   macros unchanged; `InChains`, `ChainOf` and `StripForChain` are free functions. Hotkeys, the
-  quick menu, favourites, on-screen buttons and the button picker walk `Root()` only, so a chain
-  and its macros never reach them (PR 2 adds the quick menu's Chains entry).
+  quick menu, favourites and the on-screen buttons walk `Root()` only, so a chain's macros never
+  reach them; the quick menu, the button picker and the on-screen windows have their own entry
+  for chains (PR 2, "Sending").
 - **`macros.json`:** a top-level `"chains"` object, `{"children": [...], "trash": [...]}`, written
   only while there's a chain, a folder of chains or a chain item in the bin. A chain is
   `"type": "chain"` with a folder's fields (`id`, `name`, `colour`, `expanded`, `game_modes`,
@@ -1520,19 +1538,140 @@ height). "Only active here" and the dimming use the same `s_TreeGen`/map cache, 
 trees. The Move to window's rows are cached as before (also keyed on its mode). No new per-frame
 walk of the library.
 
-**Left for PR 2:**
-- The on-screen chain window (`DrawScreenButtonWindow` with `DrawScreenButtonFace`, a Prev/Next
-  row, the step counter and **Start over**; a new `OnScreenButtons::EKind` in
-  `"screen_buttons"`), its tooltip with the lines and "► you are here", dimmed while the current
-  macro isn't active here; turned on from the chain's details (and the quick menu?).
-- The step: `"chain_positions"` in `settings.json` (chain id -> macro id), kept across maps and
-  restarts; **Make this the current step** on a chain's macro; the delete and restore rules in
-  point 3 above.
-- The quick menu: a Chains entry ("Meta formups: 2/4 Formup: Tangled Depths"), a click sends the
-  current macro and doesn't move; its search shows chains by name; a chain with every macro
-  inactive is hidden.
-- **New ▾ > Chained macro** switched on (the name pop-up for a new chain).
-- The saved-format question above, if the owner picks a fix.
+### Sending (built 2026-12-16, PR 2 of 2)
+
+*(Rules in `src/ChainSteps.*`, no Nexus or ImGui dependency, tested by
+`tests/ChainStepsTests.cpp`; `Ui.cpp` draws it: `DrawScreenButtonWindow` with `DrawChainFace`,
+the quick menu's Chains rows, the library's step marks.)* Advanced options: **no**, as above.
+Everything works the same with the box off and on.
+
+**Owner's decisions of 2026-12-16 for this part:**
+- **Buttons:** labelled **Prev** and **Next** (not arrows or titles). Each is greyed when there's
+  no step that way (Prev on the first, Next on the last). Hovering one shows the macro it would
+  move to, with its contents, like hovering a macro in the quick menu.
+- **Start over** sits beside **Next**, but only on the last step (and only for a chain of 2 or more
+  steps); it's also in the window's right-click menu and in the chain's details.
+- **No compact mode for now** (arrows without titles): added to the todo list (section 3, "A compact
+  chain window").
+- **Prev and Next don't skip inactive steps:** a step that isn't set for this map is still a step.
+  A commander sets the step before arriving, so they work while the current step can't be sent here.
+- **Enter never sends a chain from the quick menu's search** (too easy to hit Enter out of habit
+  at the end of a search): only a click does. The search matches a chain's **name only**.
+- **The example chain** is part of the starter library (below, and "Starter library").
+
+**The step** (`ChainSteps`; the saved position):
+- `settings.json` `"chain_positions"`: an object, key = the chain's id (16-digit hex), value =
+  `{"macro": 16-digit hex id, "step": index from 0}`. **Additive**: an older build ignores it. At
+  most 2000 entries; a bad entry is skipped. No entry: step 1. **The macro id wins**, so a reorder
+  keeps the place; the index is what's used when the macro is gone.
+- Kept across maps and restarts. **Only Prev, Next, Start over and Make this the current step move
+  it.** A send never does: not the main button, the quick menu, Send now, Preview or Recently sent.
+- **The current macro deleted or moved out of the chain:** the step goes to the macro now in its
+  place (the next one), or to the new last one if it was the last. Checked once after every library
+  change (`SyncChainPositions`).
+- **A chain in the trash bin** keeps its entry, so restoring it brings its step back. An entry is
+  dropped only for a chain deleted for good (in neither the library nor the bin) during this
+  session: a library that couldn't be read never loses the steps.
+
+**In the library:**
+- **The tree:** the current step's row ends with "(current step)".
+- **A chain's details:** the numbered macro list with "(current step)" after the current one;
+  under it **Start over** (greyed on step 1; tooltip "Goes back to the chain's first macro.
+  Nothing is sent.") and a grey "Step 2/4"; then the **Show a button on the screen** box (tooltip:
+  what the window does, that the grip on its left drags it and the right-click menu), then the
+  colour and the filter as before.
+- **A chain's macro:** the editor's header has **Make this the current step** beside **Send now**
+  and **Preview** (faded when it already is; its tooltip says nothing is sent), and the same item
+  is in the macro's right-click menu in the tree (ticked and greyed when it's current).
+- **New ▾ > Chained macro** is on: a name pop-up ("New chain name:", default "New chain"); the chain
+  goes into the selected folder of chains (or the folder that holds the selected chain or chain
+  macro), else at the top of Chains, and is selected; its on-screen box isn't ticked. A folder of
+  chains at level 6 is refused through the error window ("Clicked New > Chained macro with "%s"
+  selected").
+- **New ▾ > Button** picker: after the library's items, a light blue **Chains** heading, then the
+  folders of chains (faded, not pickable: they only group) and the chains ("(chain)" after the
+  name). Picking a chain ticks its box, so its window appears. The search finds a chain by its name
+  or its macros' text (the library's rules); a chain's macros aren't listed.
+
+**The on-screen chain window:** turned on by the chain's **Show a button on the screen** box or
+**New** > **Button**. A chain is one more `OnScreenButtons::EKind` in `"screen_buttons"` (its entry
+is the chain's id), and its window is `DrawScreenButtonWindow` with `DrawChainFace`: the same rules
+as a button's window (the dotted grip on the left drags it while unlocked, placement relative to
+the screen size, hidden on loading screens, character select and cutscenes, the "Show/hide
+on-screen buttons" keybind and the Quick Access menu's Hide/Show hide it, near the middle the first
+time, counted in the limit of 50).
+```
+ ⋮ Example: Battle in Tarir  2/6      grey title: the chain's name (cut to fit) and the step counter
+ ⋮ ┃ Pylons: split up                 the main button: the current step's macro (bar in its first
+   [Prev] [Next]                      line's channel colour); on the last step: [Prev] [Next] [Start over]
+```
+- **Main button:** sends the current step's macro through `SendMacro` (every check, refusal,
+  "Wait until I've finished typing in chat", the 1-second guard, one macro at a time, the send
+  log). It **never moves the chain**: to send the next step, click Next first. **Dimmed** (does
+  nothing) when the current macro isn't set for this map or game mode (the chain's filter adds to
+  the macro's), **greyed** when Advanced options block it, faded while a macro is sending. An empty
+  chain shows "No macros yet". Its tooltip: "Chain: <name>", "Step 2 of 6: <macro name>", the reason
+  when it can't send, the macro's note (grey) and every line with its channel (up to 30; a
+  random-line macro "One of these, at random:"), then the chain's titles (up to 20 around the
+  current one, "..." when there are more) numbered, the current one marked "(you are here)", then
+  "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left
+  to move it. Right-click for more." (locked: "Right-click for more.").
+- **Prev:** one step back; greyed on the first (tooltip "This is the chain's first step."). Hover:
+  the previous step's macro with its lines (a note if it isn't set for this map or is blocked), the
+  titles, "Click to go back to this step. Nothing is sent."
+- **Next:** one step on; greyed on the last (tooltip "This is the chain's last step: Start over
+  goes back to the first."). Hover: the next step's macro and lines, the titles, "Click to move on
+  to this step. Nothing is sent."
+- **Start over:** only on the last step; back to step 1. Hover: step 1's macro, "Click to go back
+  to the first step. Nothing is sent."
+- **The title row's tooltip** is the current step's, with "The chain's name and its step.
+  Right-click for Start over."
+- **Right-click** anywhere on the window (title, main button, Prev, Next, grip): **Start over**
+  (greyed on step 1), **Lock** / **Unlock**, **Hide this button**, **Open in the library**.
+- **A chain in the trash bin:** its window is greyed ("It's in the trash bin: restore it to use
+  this button."); one deleted for good is greyed as missing; **Hide this button** removes it.
+- **Send log and Recently sent:** a send from the window is logged "On-screen button", and the log
+  names every chain macro "Chain name: macro", from anywhere. Recently sent shows "Chain: macro";
+  a click there sends it without moving the chain.
+
+**The quick menu** (the hotkey window and the Quick Access right-click menu): after the library's
+folders, a light blue **Chains** row (opens in place in the window, a sub-menu in the Quick Access
+menu), with folders of chains and the chains inside. Only chains with a macro active here are
+listed (a chain whose every macro is inactive here is hidden, and so are a folder of chains with
+none and the **Chains** row). A chain's row reads "Meta formups: 2/4 Formup: Tangled Depths" (chain
+name: counter, current macro) in the current macro's first channel colour. **A click sends the
+current step** (never moving the chain) and the window closes as after any send. When the current
+step isn't set for this map (other steps are) or is blocked, the row is faded and does nothing.
+No pin menu (chains are never favourites). Hover: the chain tooltip (step, the macro's lines, the
+titles with "(you are here)") and "Click to send this step. It doesn't move the chain: use its
+on-screen window's Next." Prev and Next aren't in the menu.
+- **Search:** finds chains by **name only** (case and accents ignored), active here; they're listed
+  under a "Chains" heading after the matching macros (up to 30). **Enter never sends a chain** and
+  the arrow keys skip them: only a click sends. Enter still sends the highlighted ordinary macro.
+
+**The example chain** ("Starter library"): added at the first run and by **Add the example macros**
+(`Examples::AddChain`), see below.
+
+**Input safety:** every button of the window acts only when the **press also started on it**
+(SEC-071's rule, `OnScreenButtons::PressStartedIn`): a camera drag that ends over Prev, Next, the
+main button or Start over does nothing, and a right-click menu also needs the press there. Prev,
+Next and Start over never send; the main button, the quick menu's rows and nothing else send,
+always through `SendMacro`. `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`,
+`PasteRules`, `Clipboard` and `TextInput` are unchanged; no key or message is stopped; the windows
+never take the keyboard.
+
+**Saved files:** additive. `settings.json` gets `"chain_positions"`; `macros.json` has no new field
+(an example chain makes a new player's library format 2, which is how chains are saved anyway: an
+older build would open it read-only); exports are unchanged (the step is the player's, never
+exported).
+
+**Frame rate:** nothing while no chain is shown or listed. Per shown chain window and frame: the
+button lookup (cached on `s_TreeGen` and the button list), the current step from a per-chain id
+list cached on `s_TreeGen`, one window and up to four buttons; labels are cut once until the name
+or the text size changes; tooltips are built only while hovered. The quick menu's Chains row uses
+the active-here cache (`s_TreeGen` and the map); its name search is cached on the query, the map
+and `s_TreeGen` (refreshed every `kCacheRefreshSec`). `SyncChainPositions` runs once per library
+change (one walk of the Chains tree and the bin), never per frame.
 
 ## Character counter
 
