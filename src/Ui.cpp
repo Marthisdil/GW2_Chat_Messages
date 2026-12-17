@@ -1380,7 +1380,8 @@ namespace
                                                                       : ChatWait::ESource::Library;
             if (s_ChatWait.Hold(aMacro.Id, from, s_Mumble->Context.MapID, ImGui::GetTime()))
             {
-                s_ChatWaitName   = aMacro.Name;
+                const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // "Chain: macro", as the send log names it
+                s_ChatWaitName   = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
                 s_ChatWaitGen    = ~0ull; // looked up again on the next tick
                 s_ChatWaitExists = true;
                 s_ChatWaitNow    = {};
@@ -6037,7 +6038,8 @@ namespace
             if (boxActive) GImGui->ActiveIdUsingNavDirMask |= (1u << ImGuiDir_Up) | (1u << ImGuiDir_Down);
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Finds the macros active here by name, line text, recipient or hotkey.\n"
-                                  "Up and down pick one, Enter sends it."));
+                                  "Up and down pick one, Enter sends it.\n"
+                                  "Chains are found by name: click one to send its current step (Enter never sends a chain)."));
             const std::string query = aSearch.Buf;
             const bool listDrawn = aWin ? BeginMenuList(*aWin, boxW) : true;
             if (listDrawn)
@@ -6311,7 +6313,8 @@ namespace
                     for (const auto& c : n->Children)
                     {
                         const auto it = s_ButtonRefs.find(c->Id);
-                        if (it != s_ButtonRefs.end()) it->second.Item = c.get();
+                        // A chain's macro never has a button of its own: it's sent from its chain.
+                        if (it != s_ButtonRefs.end() && !(n != &s_Tree.Root() && c->IsMacro() && InChains(*c))) it->second.Item = c.get();
                         if (c->IsFolder()) todo.push_back(c.get());
                     }
                 }

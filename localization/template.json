@@ -519,7 +519,7 @@
     "No macros yet: open the library to make one.": "",
     "No macros for this map.": "",
     "Search (arrows pick, Enter sends)": "",
-    "Finds the macros active here by name, line text, recipient or hotkey.\nUp and down pick one, Enter sends it.": "",
+    "Finds the macros active here by name, line text, recipient or hotkey.\nUp and down pick one, Enter sends it.\nChains are found by name: click one to send its current step (Enter never sends a chain).": "",
     "Hide macro library": "",
     "Open macro library": "",
     "Drag to move the menu.": "",
