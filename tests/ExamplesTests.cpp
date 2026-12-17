@@ -263,10 +263,49 @@ static void TestAddAgainAndReplace()
     }
 }
 
+// The example chain: at the top of Chains, limited to Auric Basin, six squad steps that fit a
+// chat line, with waypoint chat links; never added twice (Replace, AddAgain).
+static void TestExampleChain()
+{
+    Tree t;
+    Examples::Add(t);
+    CHECK(t.Chains().Children.size() == 1);
+    const Node* chain = t.Chains().Children.empty() ? nullptr : t.Chains().Children[0].get();
+    CHECK(chain && chain->IsChain() && chain->Name == "Example: Battle in Tarir");
+    if (!chain) return;
+    CHECK(chain->MapIds.size() == 1 && chain->MapIds[0] == Examples::kAuricBasinMapId);
+    CHECK(chain->Children.size() == 6);
+    int links = 0;
+    for (const auto& m : chain->Children)
+    {
+        CHECK(m->IsMacro() && m->Lines.size() == 1 && m->Hotkey.Empty() && !m->Favourite);
+        for (const Line& l : m->Lines)
+        {
+            CHECK(l.Channel == EChannel::Squad && !l.SquadBroadcast);
+            CHECK(ChatLine::Utf16Length(ChatLine::TypedText(l)) <= ChatLine::kMaxChatLength);
+            CHECK(!Placeholders::UsesRemoved(l.Message));
+            if (l.Message.find("[&B") != std::string::npos) links++;
+        }
+    }
+    CHECK(links == 3);
+    CHECK(chain->Children[1]->Lines[0].Message.find("[&BN0HAAA=]") != std::string::npos); // Northwatch Waypoint
+    CHECK(t.HasChains() && t.Format() == kFormatWithChains);
+
+    // Replace and AddAgain don't add a second chain while it's there.
+    Node* ex = Examples::Find(t);
+    CHECK(ex && Examples::Replace(t, *ex, true, "now") != nullptr);
+    CHECK(t.Chains().Children.size() == 1);
+    CHECK(Examples::AddChain(t) == nullptr);
+    // Renamed by the player: a fresh one comes with the next Add.
+    t.Chains().Children[0]->Name = "Our Tarir run";
+    CHECK(Examples::AddChain(t) != nullptr && t.Chains().Children.size() == 2);
+}
+
 void RunExamplesTests()
 {
     TestShape();
     TestAddedAgain();
     TestReservedId();
     TestAddAgainAndReplace();
+    TestExampleChain();
 }

@@ -73,7 +73,34 @@ namespace Examples
         Node* la = Folder(aTree, filters, TR("In Lion's Arch"));
         if (Node* m = Macro(aTree, la, TR("Meet at the bank"), {Say(EChannel::Map, TR("Meet me at the bank in Lion's Arch."))}))
             m->MapIds = {kLionsArchMapId};
+        AddChain(aTree);
         return root;
+    }
+
+    Node* AddChain(Tree& aTree)
+    {
+        const std::string name = TR("Example: Battle in Tarir");
+        for (const auto& c : aTree.Chains().Children)
+            if (c->IsChain() && c->Name == name) return nullptr; // there already (kept as the player left it)
+        Node* chain = aTree.AddChain(nullptr, name).Target;
+        if (!chain) return nullptr;
+        chain->MapIds = {kAuricBasinMapId}; // its window is dimmed elsewhere
+        // The steps of Auric Basin's meta, in order (the GW2 wiki: Defending Tarir, Trial by Fire,
+        // Battle in Tarir). The [&...] codes are the waypoints' chat links (the same in every language).
+        const auto step = [&](const char* aName, const char* aText)
+        {
+            Macro(aTree, chain, aName, {Say(EChannel::Squad, aText)});
+        };
+        step(TR("Formup"), TR("Auric Basin meta (Tarir) starts soon! Join the squad at Forgotten City [&BMYHAAA=]."));
+        step(TR("Pylons: split up"), TR("Defending Tarir: split up and help all four outposts! "
+                                        "North [&BN0HAAA=] East [&BGwIAAA=] South [&BAIIAAA=] West [&BAYIAAA=]"));
+        step(TR("Trial by Fire"), TR("Outposts done! Trial by Fire: win the outpost challenges for an enchanted armor. "
+                                     "The octovines come next."));
+        step(TR("Octovines: pick a gate"), TR("Battle in Tarir: pick a gate and stay there! "
+                                              "North [&BN0HAAA=] East [&BGwIAAA=] South [&BAIIAAA=] West [&BAYIAAA=]"));
+        step(TR("Kill timer"), TR("First octovine down! The other three must fall within 2 minutes, or they heal back up."));
+        step(TR("Thanks"), TR("Tarir is saved! Thanks for coming, everyone."));
+        return chain;
     }
 
     Node* Find(const Tree& aTree)

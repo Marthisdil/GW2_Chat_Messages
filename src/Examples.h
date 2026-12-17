@@ -4,6 +4,7 @@
 // folders of macros showing lines and channels, a whisper, placeholders and filters. It's added
 // on the first run (no macros.json yet) and with "Add the example macros" on the options page.
 // Names and lines are in the addon's current language. No hotkeys and no cooldowns are set.
+// With it comes an example chain (AddChain), at the top of Chains.
 // No Nexus or ImGui dependency. Tested by tests/ExamplesTests.cpp.
 
 #include "MacroTree.h"
@@ -36,6 +37,13 @@ namespace Examples
     // folder: nothing changes).
     MacroTree::Node* Replace(MacroTree::Tree& aTree, MacroTree::Node& aOld, bool aToTrash, const std::string& aWhen);
 
+    // Adds the example chain (docs/design.md, "Chained macros"): "Example: Battle in Tarir", the
+    // steps of Auric Basin's meta, at the top of Chains, limited to Auric Basin. Add() calls it.
+    // Nothing when a chain of that name is already at the top of Chains. Returns the new chain.
+    MacroTree::Node* AddChain(MacroTree::Tree& aTree);
+
     // Lion's Arch, the map the map-filter example is limited to.
     constexpr int kLionsArchMapId = 50;
+    // Auric Basin, the example chain's map.
+    constexpr int kAuricBasinMapId = 1043;
 }

@@ -10,9 +10,9 @@
 // that also started on it: SEC-071), when the folder window closes, and a label cut to fit.
 // Ui.cpp draws them. Positions and sizes are screen pixels (ImGui's display size).
 //
-// Chained macros (docs/todo.md) will use the same window: a chain is one more EKind, its window
-// adds Prev/Next and a step counter under the main button, and its entry in this list is the
-// chain's id. Nothing here assumes a button has one row.
+// A chain (docs/design.md, "Chained macros") uses the same window: its kind is EKind::Chain, its
+// window adds the step counter and Prev/Next under the main button, and its entry in this list is
+// the chain's id. Its step's rules are in ChainSteps.*.
 // No Nexus or ImGui dependency. Tested by tests/OnScreenButtonsTests.cpp.
 
 #include <cstddef>
@@ -37,11 +37,13 @@ namespace OnScreenButtons
     constexpr int    kAppearFrames   = 2;    // a window is drawn unseen (and takes no clicks) while its size settles
     constexpr float  kMaxLabelBasePx = 200.0f; // the longest label at the base text size (times the text size's scale)
 
-    // What a button points at. A chain will be one more kind (docs/design.md, "On-screen buttons").
+    // What a button points at (docs/design.md, "On-screen buttons", "Chained macros"). The kind
+    // isn't saved: it's found from the id.
     enum class EKind
     {
         Macro,
         Folder,
+        Chain, // its window adds the step counter and Prev / Next under the main button
     };
 
     // One button. Id is the macro's or folder's id (a rename, move or reorder keeps it). No spot:
@@ -126,7 +128,7 @@ namespace OnScreenButtons
         Trashed,  // it's in the trash bin (greyed)
         Blocked,  // a macro using an advanced option while Advanced options is off (greyed)
         Inactive, // a macro that isn't active on this map (dimmed; a click does nothing)
-        Empty,    // a folder with nothing active on this map (dimmed; a click opens nothing)
+        Empty,    // a folder with nothing active on this map, or a chain with no macros (dimmed; a click does nothing)
     };
 
     struct Facts
@@ -137,6 +139,8 @@ namespace OnScreenButtons
         bool Blocked    = false; // a macro: Advanced::Blocked
         bool ActiveHere = false; // a macro: its filters and its folders' match this map
         bool HasActive  = false; // a folder: an active macro somewhere inside
+        bool IsChain    = false; // a chain: Blocked and ActiveHere are its current macro's
+        bool HasSteps   = false; // a chain: it has a macro
     };
 
     EState StateOf(const Facts& aFacts);

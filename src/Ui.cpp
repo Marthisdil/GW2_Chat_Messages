@@ -36,6 +36,7 @@
 #include "Advanced.h"
 #include "Backups.h"
 #include "ButtonPicker.h"
+#include "ChainSteps.h"
 #include "BuildStamp.h"
 #include "HostInfo.h"
 #include "ChatLine.h"
@@ -609,6 +610,112 @@ namespace
         return false;
     }
 
+    // --- Chained macros: the current step (docs/design.md, "Chained macros") -------------------------
+    // Which macro of a chain is current, saved per chain in settings.json ("chain_positions"). Only
+    // Prev, Next, Start over and "Make this the current step" move it; a send never does. Rules in
+    // ChainSteps.*. Render thread only.
+
+    ChainSteps::Positions s_ChainPos;
+
+    // A chain's macros' ids in order, kept until the library changes (never built per frame).
+    std::unordered_map<uint64_t, std::vector<uint64_t>> s_ChainStepIds;
+    uint64_t                                            s_ChainStepIdsGen = ~0ull;
+
+    const std::vector<uint64_t>& ChainStepIds(const Node& aChain)
+    {
+        if (s_ChainStepIdsGen != s_TreeGen)
+        {
+            s_ChainStepIdsGen = s_TreeGen;
+            s_ChainStepIds.clear();
+        }
+        auto it = s_ChainStepIds.find(aChain.Id);
+        if (it == s_ChainStepIds.end())
+        {
+            std::vector<uint64_t> ids;
+            ids.reserve(aChain.Children.size());
+            for (const auto& c : aChain.Children) ids.push_back(c->Id);
+            it = s_ChainStepIds.emplace(aChain.Id, std::move(ids)).first;
+        }
+        return it->second;
+    }
+
+    // The current step's index (-1: an empty chain).
+    int ChainStep(const Node& aChain) { return ChainSteps::Resolve(ChainStepIds(aChain), s_ChainPos.Get(aChain.Id)); }
+
+    // The current step's macro (nullptr: an empty chain).
+    const Node* ChainCurrent(const Node& aChain)
+    {
+        const int i = ChainStep(aChain);
+        return i >= 0 && static_cast<size_t>(i) < aChain.Children.size() ? aChain.Children[static_cast<size_t>(i)].get() : nullptr;
+    }
+
+    void SaveChainPositions()
+    {
+        if (!Storage::SaveSetting(ChainSteps::kSetting, s_ChainPos.ToJson()))
+            LogF(LOGL_WARNING, "The chains' current steps couldn't be saved.");
+    }
+
+    // Moves aChain to step aIndex (clamped into the chain) and saves it. Nothing is sent.
+    void SetChainStep(const Node& aChain, int aIndex)
+    {
+        if (!aChain.IsChain() || aChain.Children.empty()) return;
+        if (!s_ChainPos.Set(aChain.Id, ChainSteps::At(ChainStepIds(aChain), aIndex))) return;
+        SaveChainPositions();
+        s_RowLabels.clear(); // the tree marks the current step
+    }
+
+    // "Make this the current step" on a chain's macro.
+    void MakeCurrentStep(const Node& aMacro)
+    {
+        const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr;
+        if (!chain) return;
+        for (size_t i = 0; i < chain->Children.size(); i++)
+            if (chain->Children[i].get() == &aMacro) SetChainStep(*chain, static_cast<int>(i));
+    }
+
+    // After every library change (once, at the start of the next frame): a chain whose current
+    // macro left it moves to the macro now in its place (or the new last); a reorder keeps the
+    // macro. A chain in the trash bin keeps its entry as it was, so restoring it brings its step
+    // back. An entry is dropped only for a chain that was there at the last check and is now gone
+    // for good: a library that couldn't be read never loses the saved steps.
+    uint64_t                     s_ChainSyncGen = ~0ull;
+    std::unordered_set<uint64_t> s_ChainSyncSeen; // the chains in the library or the bin at the last check
+
+    void CollectChains(const Node& aNode, std::unordered_set<uint64_t>& aOut)
+    {
+        if (aNode.IsChain()) aOut.insert(aNode.Id);
+        if (!aNode.IsFolder()) return;
+        for (const auto& c : aNode.Children) CollectChains(*c, aOut);
+    }
+
+    void SyncChainPositions()
+    {
+        if (s_ChainSyncGen == s_TreeGen) return;
+        const bool first = s_ChainSyncGen == ~0ull;
+        s_ChainSyncGen = s_TreeGen;
+        std::unordered_set<uint64_t> inTree, inBin;
+        CollectChains(s_Tree.Chains(), inTree);
+        for (const MacroTree::TrashItem& t : s_Tree.Trash())
+            if (t.Item) CollectChains(*t.Item, inBin);
+        bool changed = false;
+        for (const uint64_t id : s_ChainPos.Chains())
+        {
+            const ChainSteps::Pos* saved = s_ChainPos.Get(id);
+            if (!saved) continue;
+            const Node* chain = inTree.count(id) ? s_Tree.Find(id) : nullptr;
+            const bool trashed = inBin.count(id) != 0;
+            const ChainSteps::Fix fix = ChainSteps::Check(chain ? &ChainStepIds(*chain) : nullptr, trashed, *saved);
+            if (fix.Act == ChainSteps::EFix::Update) changed = s_ChainPos.Set(id, fix.To) || changed;
+            else if (fix.Act == ChainSteps::EFix::Drop && !first && s_ChainSyncSeen.count(id))
+                changed = s_ChainPos.Remove(id) || changed;
+        }
+        s_ChainSyncSeen = std::move(inTree);
+        s_ChainSyncSeen.insert(inBin.begin(), inBin.end());
+        if (!changed) return;
+        SaveChainPositions();
+        s_RowLabels.clear();
+    }
+
     const char* ModeName(uint8_t aMode)
     {
         switch (aMode)
@@ -1034,7 +1141,8 @@ namespace
         SendLog::Entry e;
         e.Time     = ClockText();
         e.MacroId  = aMacro.Id;
-        e.Macro    = aMacro.Name;
+        const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // a chain's macro: "Chain: macro"
+        e.Macro    = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
         e.From     = aFrom == ESendFrom::Hotkey ? SendLog::EFrom::Hotkey
                    : aFrom == ESendFrom::Menu   ? SendLog::EFrom::QuickMenu
                    : aFrom == ESendFrom::Button ? SendLog::EFrom::Button
@@ -2589,6 +2697,16 @@ namespace
         else
         {
             if (ImGui::MenuItem(T("Send now"), nullptr, false, !Sender::IsBusy())) SendMacro(aNode); // doesn't change the tree
+            if (const Node* chain = inChains ? ChainOf(aNode) : nullptr)
+            {
+                // Moves the chain's step here; nothing is sent (docs/design.md, "Chained macros").
+                const bool current = ChainCurrent(*chain) == &aNode;
+                if (ImGui::MenuItem(T("Make this the current step"), nullptr, current, !current)) MakeCurrentStep(aNode);
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                    ImGui::SetTooltip("%s", current ? T("It's the chain's current step: its on-screen button and the quick menu send it.")
+                                                    : T("The chain's on-screen button and the quick menu send this macro next.\n"
+                                                        "Nothing is sent now."));
+            }
             if (ImGui::MenuItem(T("Duplicate"))) s_Pending = {EAction::Duplicate, aNode.Id};
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Makes a copy right below it, with the same lines, filters and note.\n"
@@ -2740,6 +2858,9 @@ namespace
         std::string suffix = SearchSuffix(aNode);
         suffix += FolderTag(aNode); // "[WvW, 2 maps]": the folder's own filter
         if (aNode.Favourite) suffix += "  *"; // a favourite (the quick menu's top)
+        if (aNode.IsMacro())
+            if (const Node* chain = ChainOf(aNode); chain && ChainCurrent(*chain) == &aNode)
+                suffix += std::string("  ") + T("(current step)"); // the chain's main button sends this one
         if (aNode.IsChain()) l.Text = aNode.Name + "  " + Fmt(T("(chain, %zu)"), aNode.Children.size()) + suffix;
         else if (aNode.IsFolder() || aNode.Hotkey.Empty()) l.Text = aNode.Name + suffix;
         else if (Hotkey::NeedsModifier(aNode.Hotkey))
@@ -4884,6 +5005,19 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Shows what Send now would type, with placeholders filled in,\n"
                                   "and runs the same checks. Nothing is sent."));
+            // A chain's macro: Send now and Preview never move the chain; this does (and sends nothing).
+            if (const Node* chain = ChainOf(aNode))
+            {
+                const bool current = ChainCurrent(*chain) == &aNode;
+                head.Next(UiFont::ButtonWidth(T("Make this the current step")));
+                if (current) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+                if (ImGui::Button(T("Make this the current step")) && !current) MakeCurrentStep(aNode);
+                if (current) ImGui::PopStyleVar();
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("%s", current ? T("It's the chain's current step: its on-screen button and the quick menu send it.")
+                                                    : T("The chain's on-screen button and the quick menu send this macro next.\n"
+                                                        "Nothing is sent now."));
+            }
         }
         head.Next(UiFont::ButtonWidth("..."));
         if (ImGui::Button("...##more")) ImGui::OpenPopup("##more");
@@ -4950,12 +5084,35 @@ namespace
         if (aChain.Children.empty())
             ImGui::TextDisabled("%s", T("No macros yet: drag macros here, or click New macro inside."));
         int i = 0;
+        const Node* current = ChainCurrent(aChain);
         for (const auto& c : aChain.Children)
         {
             const EChannel first = c->Lines.empty() ? EChannel::Current : c->Lines.front().Channel;
             ImGui::TextColored(ChannelColorVec(first), "%d. %s", ++i, c->Name.c_str());
+            if (c.get() == current)
+            {
+                ImGui::SameLine();
+                ImGui::TextDisabled("%s", T("(current step)"));
+            }
         }
         ImGui::TextDisabled("%s", T("Drag them in the tree, or use Move up and Move down, to change the order."));
+        if (!aChain.Children.empty())
+        {
+            // Only Prev, Next, Start over and "Make this the current step" move the step; a send never does.
+            const int step = ChainStep(aChain);
+            UiFont::Row stepRow;
+            const bool first = step <= 0;
+            if (first) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+            if (ImGui::Button(T("Start over")) && !first) SetChainStep(aChain, 0);
+            if (first) ImGui::PopStyleVar();
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Goes back to the chain's first macro. Nothing is sent."));
+            const std::string stepText = Fmt(T("Step %s"), ChainSteps::Counter(step, aChain.Children.size()).c_str());
+            stepRow.Next(UiFont::TextWidth(stepText.c_str()));
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("%s", stepText.c_str());
+        }
+        DrawScreenButtonBox(aChain);
         DrawFolderColourRow(aChain);
         DrawFilters(aChain);
         ImGui::Spacing();
@@ -5392,6 +5549,178 @@ namespace
         return sent;
     }
 
+
+    // --- Chains in the quick menu (docs/design.md, "Chained macros") -----------------------------------
+    // After the library's folders: a Chains row (opening in place in the window, a sub-menu in the
+    // Quick Access menu) with the folders of chains and every chain that has a macro active here.
+    // A chain's row reads "Meta formups: 2/4 Formup: Tangled Depths"; a click sends the current
+    // step (never moving the chain). Its step can't be sent here (not set for this map, or
+    // blocked): the row is faded and does nothing. Chains are never favourites, so no pin menu.
+
+    void ChainTooltip(const Node& aChain, int aShow, int aCurrent, OnScreenButtons::EState aState, const char* aClick, const char* aMore);
+
+    OnScreenButtons::EState ChainStateHere(const Node& aChain, const Here& aHere)
+    {
+        OnScreenButtons::Facts f;
+        f.Exists  = true;
+        f.IsChain = true;
+        f.IsFolder = true;
+        if (const Node* cur = ChainCurrent(aChain))
+        {
+            f.HasSteps   = true;
+            f.Blocked    = IsBlocked(*cur);
+            f.ActiveHere = IsActiveHere(*cur, aHere);
+        }
+        return OnScreenButtons::StateOf(f);
+    }
+
+    // One chain's row. True when the click started a send (or it's held for chat).
+    bool DrawMenuChain(const Node& aChain, const Here& aHere, bool aBusy)
+    {
+        const Node* cur = ChainCurrent(aChain);
+        if (!cur) return false;
+        const int step = ChainStep(aChain);
+        const OnScreenButtons::EState state = ChainStateHere(aChain, aHere);
+        const bool can = OnScreenButtons::Acts(state);
+        const std::string label = LabelText::Label(Fmt(T("%s: %s %s"), aChain.Name.c_str(),
+                                                       ChainSteps::Counter(step, aChain.Children.size()).c_str(), cur->Name.c_str()));
+        const EChannel first = cur->Lines.empty() ? EChannel::Current : cur->Lines.front().Channel;
+        ImVec4 color = ChannelColorVec(first);
+        if (!can) color.w *= kDimAlpha;
+        ImGui::PushStyleColor(ImGuiCol_Text, color);
+        const bool clicked = ImGui::MenuItem(label.c_str(), nullptr, false, can && !aBusy) && PressStartedOnItem();
+        ImGui::PopStyleColor();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+            ChainTooltip(aChain, step, step, state, can ? T("Click to send this step. It doesn't move the chain: use its on-screen window's Next.")
+                                                         : nullptr, nullptr);
+        if (!clicked || !SendMacro(*cur, s_MenuFrom)) return false;
+        s_MenuSent = true;
+        return true;
+    }
+
+    // A row that opens in place, without the pin menu (the Chains row and folders of chains).
+    bool ChainsFolderRow(const char* aLabel, const ImVec4& aColour, FolderList& aState)
+    {
+        const ImGuiID id = ImGui::GetID("##folder");
+        ImGui::SetNextItemOpen(aState.Open.count(id) != 0, ImGuiCond_Always);
+        ImGui::PushStyleColor(ImGuiCol_Text, aColour);
+        const bool nowOpen = ImGui::TreeNodeEx("##folder", ImGuiTreeNodeFlags_SpanAvailWidth, "%s", aLabel); // SEC-052: drawn whole
+        ImGui::PopStyleColor();
+        if (ImGui::IsItemToggledOpen())
+        {
+            if (nowOpen) aState.Open.insert(id);
+            else aState.Open.erase(id);
+        }
+        return nowOpen;
+    }
+
+    // The chains and folders of chains in aFolder that have a macro active here. aInPlace: the
+    // quick menu window (rows open in place); nullptr: the Quick Access menu (sub-menus).
+    void DrawMenuChainsIn(const Node& aFolder, const Here& aHere, FolderList* aInPlace)
+    {
+        const bool busy = Sender::IsBusy();
+        for (const auto& child : aFolder.Children)
+        {
+            const Node& n = *child;
+            if (!n.IsFolder() || !HasActiveMacros(n, aHere)) continue;
+            ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
+            if (n.IsChain()) DrawMenuChain(n, aHere, busy);
+            else if (aInPlace)
+            {
+                if (ChainsFolderRow(n.Name.c_str(), FolderColourVec(n), *aInPlace))
+                {
+                    DrawMenuChainsIn(n, aHere, aInPlace);
+                    ImGui::TreePop();
+                }
+            }
+            else
+            {
+                ImGui::PushStyleColor(ImGuiCol_Text, FolderColourVec(n));
+                const bool open = ImGui::BeginMenu(LabelText::NeedsFix(n.Name) ? LabelText::Label(n.Name).c_str() : n.Name.c_str());
+                ImGui::PopStyleColor();
+                if (open)
+                {
+                    DrawMenuChainsIn(n, aHere, nullptr);
+                    ImGui::EndMenu();
+                }
+            }
+            ImGui::PopID();
+        }
+    }
+
+    // The Chains row, after the library's folders: only when a chain has a macro active here.
+    void DrawMenuChains(const Here& aHere, FolderList* aInPlace)
+    {
+        const Node& chains = s_Tree.Chains();
+        if (!HasActiveMacros(chains, aHere)) return;
+        ImGui::PushID("##menuchains");
+        if (aInPlace)
+        {
+            if (ChainsFolderRow(T("Chains"), kChainsColor, *aInPlace))
+            {
+                DrawMenuChainsIn(chains, aHere, aInPlace);
+                ImGui::TreePop();
+            }
+        }
+        else
+        {
+            ImGui::PushStyleColor(ImGuiCol_Text, kChainsColor);
+            const bool open = ImGui::BeginMenu(T("Chains"));
+            ImGui::PopStyleColor();
+            if (open)
+            {
+                DrawMenuChainsIn(chains, aHere, nullptr);
+                ImGui::EndMenu();
+            }
+        }
+        ImGui::PopID();
+    }
+
+    // The quick menu's search finds chains by their name only (case and accents ignored), active
+    // here. Worked out again only when the text, where you are or the library changes. The rows
+    // never send on Enter (owner, 2026-12-16: only a click), and the arrow keys skip them.
+    struct ChainSearch
+    {
+        bool        Valid = false;
+        std::string Query;
+        uint8_t     Mode  = 0;
+        uint32_t    MapId = 0;
+        uint64_t    Gen   = ~0ull;
+        double      At    = 0.0;
+        std::vector<const Node*> Found; // valid while s_TreeGen is unchanged
+    };
+    ChainSearch s_MenuChainSearch;
+
+    void CollectChainMatches(const Node& aFolder, const std::string& aFolded, const Here& aHere, std::vector<const Node*>& aOut)
+    {
+        for (const auto& c : aFolder.Children)
+        {
+            if (!c->IsFolder()) continue;
+            if (!c->IsChain()) CollectChainMatches(*c, aFolded, aHere, aOut);
+            else if (HasActiveMacros(*c, aHere) && Search::Fold(c->Name).find(aFolded) != std::string::npos) aOut.push_back(c.get());
+        }
+    }
+
+    const std::vector<const Node*>& MenuChainMatches(const std::string& aQuery, const Here& aHere)
+    {
+        ChainSearch& c = s_MenuChainSearch;
+        const double now = ImGui::GetTime();
+        if (!(c.Valid && c.Query == aQuery && c.Mode == aHere.Mode && c.MapId == aHere.MapId && c.Gen == s_TreeGen &&
+              now >= c.At && now - c.At < kCacheRefreshSec))
+        {
+            c.Valid = true;
+            c.Query = aQuery;
+            c.Mode  = aHere.Mode;
+            c.MapId = aHere.MapId;
+            c.Gen   = s_TreeGen;
+            c.At    = now;
+            c.Found.clear();
+            const std::string folded = Search::Fold(Search::Trim(aQuery));
+            if (!folded.empty()) CollectChainMatches(s_Tree.Chains(), folded, aHere, c.Found);
+        }
+        return c.Found;
+    }
+
     // The quick menu's search box. The quick menu window and the Quick Access menu each have their own; the
     // text is cleared whenever the menu wasn't drawn the frame before (it was closed).
     struct MenuSearch
@@ -5462,9 +5791,29 @@ namespace
         std::vector<const Node*> found;
         CollectShownMacros(s_Tree.Root(), s_MenuResult, found);
         const bool busy = Sender::IsBusy();
+        const std::vector<const Node*>& chains = MenuChainMatches(aQuery, aHere); // chains by name
+        const auto drawChains = [&]()
+        {
+            if (chains.empty()) return;
+            ImGui::TextColored(kChainsColor, "%s", T("Chains"));
+            ImGui::PushID("##chainresults");
+            for (size_t i = 0; i < chains.size() && i < kMenuResultsMax; i++)
+            {
+                ImGui::PushID(static_cast<int>(i));
+                DrawMenuChain(*chains[i], aHere, busy); // a click only: Enter never sends a chain
+                ImGui::PopID();
+            }
+            ImGui::PopID();
+        };
         if (found.empty())
         {
-            ImGui::TextDisabled(T("No macro active here matches \"%s\"."), Search::Trim(aQuery).c_str());
+            if (chains.empty())
+            {
+                ImGui::TextDisabled(T("No macro active here matches \"%s\"."), Search::Trim(aQuery).c_str());
+                return;
+            }
+            if (busy) ImGui::TextColored(kWarnColor, T("Sending..."));
+            drawChains();
             return;
         }
         if (busy) ImGui::TextColored(kWarnColor, T("Sending..."));
@@ -5530,6 +5879,7 @@ namespace
         }
         if (found.size() > kMenuResultsMax)
             ImGui::TextDisabled(T("...and %zu more: type more to narrow it down."), found.size() - kMenuResultsMax);
+        drawChains();
         // Enter sends the highlighted one; if none can be sent (all blocked), the menu stays open, faded.
         if (aEnter && !busy && sendable(aSearch.Pick))
         {
@@ -5669,7 +6019,7 @@ namespace
 
         const Here here = WhereAmI();
         // Favourites show on every map, so the menu has something to list whenever one is marked.
-        if (!HasActiveMacros(s_Tree.Root(), here) && QuickLists::CountFavourites(s_Tree) == 0)
+        if (!HasActiveMacros(s_Tree.Root(), here) && !HasActiveMacros(s_Tree.Chains(), here) && QuickLists::CountFavourites(s_Tree) == 0)
             ImGui::TextDisabled("%s", s_Tree.Root().Children.empty() ? T("No macros yet: open the library to make one.")
                                                                       : T("No macros for this map."));
         else
@@ -5699,6 +6049,7 @@ namespace
                     DrawQuickLists(here, aWin ? &aWin->Folders : nullptr);
                     if (aWin) DrawFolderList(s_Tree.Root(), here, aWin->Folders, false);
                     else DrawQuickMenuItems(s_Tree.Root(), here);
+                    DrawMenuChains(here, aWin ? &aWin->Folders : nullptr); // after the folders, as in the library
                 }
             }
             if (aWin) EndMenuList(*aWin, listDrawn);
@@ -5952,7 +6303,7 @@ namespace
             for (const OnScreenButtons::Entry& e : s_Buttons.Entries()) s_ButtonRefs[e.Id] = {};
             if (!s_ButtonRefs.empty())
             {
-                std::vector<const Node*> todo{&s_Tree.Root()};
+                std::vector<const Node*> todo{&s_Tree.Root(), &s_Tree.Chains()}; // a chain's window is found under Chains
                 while (!todo.empty())
                 {
                     const Node* n = todo.back();
@@ -5993,7 +6344,20 @@ namespace
         OnScreenButtons::Facts f;
         f.InTrash = aRef.InTrash;
         f.Exists  = aRef.Item != nullptr;
-        if (aRef.Item)
+        if (aRef.Item && aRef.Item->IsChain())
+        {
+            // A chain: its current step's macro decides (dimmed where it isn't set, greyed when blocked).
+            f.IsChain  = true;
+            f.IsFolder = true;
+            const Node* cur = ChainCurrent(*aRef.Item);
+            f.HasSteps = cur != nullptr;
+            if (cur)
+            {
+                f.Blocked    = IsBlocked(*cur);
+                f.ActiveHere = IsActiveHere(*cur, aHere);
+            }
+        }
+        else if (aRef.Item)
         {
             f.IsFolder = aRef.Item->IsFolder();
             if (f.IsFolder) f.HasActive = HasActiveMacros(*aRef.Item, aHere);
@@ -6056,7 +6420,11 @@ namespace
         if (ImGui::Checkbox(T("Show a button on the screen"), &on))
             SetScreenButton(aNode, on, T("Ticked Show a button on the screen"));
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", aNode.IsFolder()
+            ImGui::SetTooltip("%s", aNode.IsChain()
+                                        ? T("Puts this chain's window on the screen: its main button sends the current step,\n"
+                                            "Prev and Next move along the chain. Drag it by the grip on its left;\n"
+                                            "right-click it to lock it, start over, hide it or find it here.")
+                                    : aNode.IsFolder()
                                         ? T("Puts a button for this folder on the screen: a click opens a list of what's in it.\n"
                                             "Drag it by the grip on its left; right-click it to lock it, hide it or find it here.")
                                         : T("Puts a button for this macro on the screen: a click sends it.\n"
@@ -6079,6 +6447,10 @@ namespace
         std::string      LabelFor;
         float            LabelFont = 0.0f;
         std::string      Label;
+        // A chain's window: its title (the chain's name), cut to fit, kept the same way.
+        std::string      TitleFor;
+        float            TitleFont = 0.0f;
+        std::string      Title;
     };
     std::unordered_map<uint64_t, ButtonWin> s_ButtonWins;
 
@@ -6116,6 +6488,28 @@ namespace
     // folder button does. Built only while hovered.
     constexpr size_t kButtonTipLines = 30;
 
+    // A macro's note (grey) and every line it could send, with their channels, as Preview shows them.
+    void ButtonTipLines(const Node& aMacro)
+    {
+        if (!aMacro.Note.empty())
+        {
+            ImGui::TextDisabled("%s", aMacro.Note.c_str()); // never sent: grey, above the lines
+        }
+        ImGui::Separator();
+        size_t shown = 0, withText = 0;
+        if (aMacro.Lines.empty()) ImGui::TextDisabled("%s", T("No lines yet."));
+        else if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("One of these, at random:"));
+        for (const Line& l : aMacro.Lines)
+        {
+            if (aMacro.RandomLine && l.Message.empty()) continue; // never picked (RandomLine::Choices)
+            withText++;
+            if (shown >= kButtonTipLines) continue;
+            DrawLinePreview(l);
+            shown++;
+        }
+        if (withText > shown) ImGui::TextDisabled(T("...and %zu more line(s)"), withText - shown);
+    }
+
     void ScreenButtonTooltip(const ButtonRef& aRef, OnScreenButtons::EState aState, bool aLocked)
     {
         using OnScreenButtons::EState;
@@ -6140,26 +6534,7 @@ namespace
         {
             if (aState == EState::Ready) ImGui::TextDisabled("%s", T("Click to see what's in it."));
         }
-        else if (n)
-        {
-            if (!n->Note.empty())
-            {
-                ImGui::TextDisabled("%s", n->Note.c_str()); // never sent: grey, above the lines
-            }
-            ImGui::Separator();
-            size_t shown = 0, withText = 0;
-            if (n->Lines.empty()) ImGui::TextDisabled("%s", T("No lines yet."));
-            else if (n->RandomLine) ImGui::TextDisabled("%s", T("One of these, at random:"));
-            for (const Line& l : n->Lines)
-            {
-                if (n->RandomLine && l.Message.empty()) continue; // never picked (RandomLine::Choices)
-                withText++;
-                if (shown >= kButtonTipLines) continue;
-                DrawLinePreview(l);
-                shown++;
-            }
-            if (withText > shown) ImGui::TextDisabled(T("...and %zu more line(s)"), withText - shown);
-        }
+        else if (n) ButtonTipLines(*n);
         if (!aLocked) ImGui::TextDisabled("%s", T("Drag the grip on its left to move it. Right-click for more."));
         else ImGui::TextDisabled("%s", T("Right-click for more."));
         ImGui::PopTextWrapPos();
@@ -6239,12 +6614,19 @@ namespace
 
     // Right-click on the button (or its grip): Lock/Unlock, Hide this button, Open in the library.
     // Only records what to do; the list changes after the window is drawn.
-    enum class EButtonAct { None, Lock, Unlock, Hide, OpenInLibrary };
+    enum class EButtonAct { None, Lock, Unlock, Hide, OpenInLibrary, StartOver };
 
     EButtonAct DrawScreenButtonContext(const OnScreenButtons::Entry& aEntry, const ButtonRef& aRef)
     {
         EButtonAct act = EButtonAct::None;
         if (!ImGui::BeginPopup("##btnctx")) return act;
+        if (aRef.Item && aRef.Item->IsChain())
+        {
+            // A chain's window: back to its first macro (greyed on the first step). Nothing is sent.
+            if (ImGui::MenuItem(T("Start over"), nullptr, false, ChainStep(*aRef.Item) > 0)) act = EButtonAct::StartOver;
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", T("Goes back to the chain's first macro. Nothing is sent."));
+        }
         if (ImGui::MenuItem(aEntry.Locked ? T("Unlock") : T("Lock"))) act = aEntry.Locked ? EButtonAct::Unlock : EButtonAct::Lock;
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", aEntry.Locked ? T("Shows the grip again, to move the button.") : T("Hides the grip, so the button can't be moved by mistake."));
@@ -6344,6 +6726,155 @@ namespace
         return clicked;
     }
 
+
+    // --- The chain window (docs/design.md, "Chained macros") ------------------------------------------
+    // A chain's on-screen window is DrawScreenButtonWindow with this inside: the chain's name and the
+    // step counter ("2/4"), the main button (DrawScreenButtonFace, for the current step's macro:
+    // a click sends it and never moves the chain), then Prev and Next (greyed where there's no step
+    // that way; they only move the step) and, on the last step, Start over. Every button acts only
+    // when the press began on it (SEC-071). The tooltips are built only while hovered.
+
+    enum class EChainAct { None, Send, Prev, Next, StartOver };
+
+    constexpr size_t kChainTipTitles = 20; // the chain's titles listed in a tooltip, around the current step
+
+    // The hover text of a chain's button: which step it is, why it can't be sent (the main button),
+    // that macro's note and lines, the chain's titles with "you are here", and what a click does.
+    void ChainTooltip(const Node& aChain, int aShow, int aCurrent, OnScreenButtons::EState aState, const char* aClick, const char* aMore)
+    {
+        using OnScreenButtons::EState;
+        ImGui::BeginTooltip();
+        UiFont::PushTooltipWrap();
+        ImGui::TextDisabled(T("Chain: %s"), aChain.Name.c_str());
+        const size_t count = aChain.Children.size();
+        const Node* m = aShow >= 0 && static_cast<size_t>(aShow) < count ? aChain.Children[static_cast<size_t>(aShow)].get() : nullptr;
+        if (!m) ImGui::TextDisabled("%s", T("No macros in this chain yet: add some in the library."));
+        else
+        {
+            ImGui::Text(T("Step %d of %zu: %s"), aShow + 1, count, m->Name.c_str());
+            if (aShow == aCurrent)
+            {
+                switch (aState)
+                {
+                case EState::Trashed:  ImGui::TextColored(kWarnColor, "%s", T("It's in the trash bin: restore it to use this button.")); break;
+                case EState::Blocked:
+                    ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off:\n"
+                                                           "turn on \"Advanced options\" on the addon's options page to send it."));
+                    break;
+                case EState::Inactive: ImGui::TextDisabled("%s", T("Not set for this map or game mode: the button doesn't send here.")); break;
+                default: break;
+                }
+            }
+            else if (IsBlocked(*m)) ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off."));
+            else if (!IsActiveHere(*m, WhereAmI())) ImGui::TextDisabled("%s", T("Not set for this map or game mode."));
+            ButtonTipLines(*m);
+        }
+        if (count > 0)
+        {
+            ImGui::Separator();
+            const size_t cur = aCurrent >= 0 ? static_cast<size_t>(aCurrent) : 0;
+            const size_t from = count <= kChainTipTitles ? 0 : std::min(cur > kChainTipTitles / 2 ? cur - kChainTipTitles / 2 : 0, count - kChainTipTitles);
+            const size_t to = std::min(count, from + kChainTipTitles);
+            if (from > 0) ImGui::TextDisabled("...");
+            for (size_t i = from; i < to; i++)
+            {
+                const Node& c = *aChain.Children[i];
+                if (static_cast<int>(i) == aCurrent)
+                    ImGui::Text("%zu. %s  %s", i + 1, c.Name.c_str(), T("(you are here)"));
+                else if (static_cast<int>(i) == aShow) ImGui::Text("%zu. %s", i + 1, c.Name.c_str());
+                else ImGui::TextDisabled("%zu. %s", i + 1, c.Name.c_str());
+            }
+            if (to < count) ImGui::TextDisabled("...");
+        }
+        if (aClick) ImGui::TextDisabled("%s", aClick);
+        if (aMore) ImGui::TextDisabled("%s", aMore);
+        ImGui::PopTextWrapPos();
+        ImGui::EndTooltip();
+    }
+
+    // A small step button (Prev, Next, Start over): greyed and doing nothing when aOn is false.
+    // True when it was clicked by a press that also began on it (SEC-071).
+    bool ChainStepButton(const char* aLabel, bool aOn)
+    {
+        if (!aOn) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
+        const bool clicked = ImGui::Button(aLabel);
+        if (!aOn) ImGui::PopStyleVar();
+        const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+        const ImVec2 mn = ImGui::GetItemRectMin(), mx = ImGui::GetItemRectMax();
+        return aOn && clicked && OnScreenButtons::PressStartedIn({press.x, press.y}, {mn.x, mn.y}, {mx.x, mx.y});
+    }
+
+    EChainAct DrawChainFace(ButtonWin& aWin, const Node& aChain, OnScreenButtons::EState aState, bool aBusy, bool aLocked)
+    {
+        EChainAct act = EChainAct::None;
+        const char* more = aLocked ? T("Right-click for more.") : T("Drag the grip on its left to move it. Right-click for more.");
+        const size_t count = aChain.Children.size();
+        const int step = ChainStep(aChain);
+        const float font = ImGui::GetFontSize();
+        if (aWin.TitleFor != aChain.Name || aWin.TitleFont != font || aWin.Title.empty())
+        {
+            aWin.TitleFor  = aChain.Name;
+            aWin.TitleFont = font;
+            aWin.Title = OnScreenButtons::FitLabel(aChain.Name.empty() ? std::string(" ") : aChain.Name, Px(OnScreenButtons::kMaxLabelBasePx),
+                                                   [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; });
+        }
+        // The title row: the chain's name and the step counter.
+        ImGui::BeginGroup();
+        ImGui::TextDisabled("%s", aWin.Title.c_str());
+        ImGui::SameLine();
+        ImGui::TextDisabled("%s", ChainSteps::Counter(step, count).c_str());
+        ImGui::EndGroup();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+            ChainTooltip(aChain, step, step, aState, T("The chain's name and its step. Right-click for Start over."), more);
+        if (RightClickedHere()) ImGui::OpenPopup("##btnctx"); // every part of the window has the menu
+
+        // The main button: the current step's macro.
+        const Node* cur = ChainCurrent(aChain);
+        ButtonRef curRef;
+        curRef.Item = cur;
+        if (cur)
+        {
+            if (DrawScreenButtonFace(aWin, curRef, aState, aBusy)) act = EChainAct::Send;
+        }
+        else
+        {
+            ImGui::TextDisabled("%s", T("No macros yet"));
+            aWin.FaceMin = ImGui::GetItemRectMin();
+            aWin.FaceMax = ImGui::GetItemRectMax();
+        }
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+            ChainTooltip(aChain, step, step, aState, T("Click to send this step. It stays on this step: Next moves on."), more);
+        if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+
+        // Prev, Next and, on the last step, Start over.
+        const bool prev = ChainSteps::HasPrev(step, count);
+        const bool next = ChainSteps::HasNext(step, count);
+        if (ChainStepButton(T("Prev"), prev)) act = EChainAct::Prev;
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+        {
+            if (prev) ChainTooltip(aChain, step - 1, step, aState, T("Click to go back to this step. Nothing is sent."), more);
+            else ImGui::SetTooltip("%s", T("This is the chain's first step."));
+        }
+        if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+        ImGui::SameLine();
+        if (ChainStepButton(T("Next"), next)) act = EChainAct::Next;
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+        {
+            if (next) ChainTooltip(aChain, step + 1, step, aState, T("Click to move on to this step. Nothing is sent."), more);
+            else ImGui::SetTooltip("%s", count ? T("This is the chain's last step: Start over goes back to the first.")
+                                               : T("No macros in this chain yet: add some in the library."));
+        }
+        if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+        if (ChainSteps::AtLast(step, count) && count > 1)
+        {
+            ImGui::SameLine();
+            if (ChainStepButton(T("Start over"), true)) act = EChainAct::StartOver;
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+                ChainTooltip(aChain, 0, step, aState, T("Click to go back to the first step. Nothing is sent."), more);
+        }
+        return act;
+    }
+
     // Every shown button, then the open folder window. Nothing when every button is hidden or the
     // game isn't in gameplay.
     void DrawFolderWindow(const Here& aHere);
@@ -6383,7 +6914,14 @@ namespace
             const OnScreenButtons::EState state = ButtonStateOf(ref, here);
             ButtonWin& w = s_ButtonWins[e.Id];
             EButtonAct a = EButtonAct::None;
+            const bool chain = ref.Item && ref.Item->IsChain();
+            EChainAct chainAct = EChainAct::None;
             const bool clicked = DrawScreenButtonWindow(e, i, w, ref, [&]() {
+                if (chain)
+                {
+                    chainAct = DrawChainFace(w, *ref.Item, state, busy, e.Locked);
+                    return chainAct != EChainAct::None;
+                }
                 const bool c = DrawScreenButtonFace(w, ref, state, busy);
                 if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) ScreenButtonTooltip(ref, state, e.Locked);
                 return c;
@@ -6392,6 +6930,28 @@ namespace
             {
                 act  = e.Id;
                 what = a;
+            }
+            if (chain)
+            {
+                // Prev, Next and Start over only move the step (they work while the step can't be
+                // sent here); the main button sends the current step and never moves it.
+                if (!clicked) continue;
+                const int step = ChainStep(*ref.Item);
+                switch (chainAct)
+                {
+                case EChainAct::None: break;
+                case EChainAct::Prev: SetChainStep(*ref.Item, step - 1); break;
+                case EChainAct::Next: SetChainStep(*ref.Item, step + 1); break;
+                case EChainAct::StartOver: SetChainStep(*ref.Item, 0); break;
+                case EChainAct::Send:
+                    if (const Node* cur = ChainCurrent(*ref.Item); cur && OnScreenButtons::Acts(state))
+                    {
+                        CloseFolderWindow();
+                        SendMacro(*cur, ESendFrom::Button); // every check and refusal as for Send now
+                    }
+                    break;
+                }
+                continue;
             }
             if (!clicked || !OnScreenButtons::Acts(state) || !ref.Item) continue;
             if (ref.Item->IsFolder())
@@ -6422,6 +6982,9 @@ namespace
                 SaveScreenButtons();
             break;
         case EButtonAct::OpenInLibrary: s_OpenInLibraryId = act; break;
+        case EButtonAct::StartOver:
+            if (const Node* chain = ButtonRefOf(act).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
+            break;
         }
     }
 
@@ -7578,8 +8141,9 @@ namespace
         p.Gen      = s_TreeGen;
         p.Lang     = Localization::Active();
         p.At       = now;
-        RunSearch(p.Query, Search::Where{}, p.Found);
+        RunSearch(p.Query, Search::Where{}, p.Found, true); // the chains too
         ButtonPicker::Build(s_Tree.Root(), p.Found, p.Rows);
+        ButtonPicker::AddChains(s_Tree.Chains(), p.Found, p.Rows);
     }
 
     // A pick in the picker (after the list is drawn: never while drawing it).
@@ -7645,6 +8209,21 @@ namespace
             for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i)
             {
                 const ButtonPicker::Row& r = rows[static_cast<size_t>(i)];
+                if (r.Heading) // "Chains": not a pick
+                {
+                    ImGui::TextColored(kChainsColor, "%s", T("Chains"));
+                    continue;
+                }
+                if (!r.Pickable) // a folder of chains: it only groups them
+                {
+                    const float in = Px(16.0f) * static_cast<float>(r.Depth);
+                    if (in > 0.0f) ImGui::Indent(in);
+                    const FolderColours::Entry* e = FolderColours::Find(r.Colour);
+                    ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, kDimAlpha) : ImVec4(kFolderColor.x, kFolderColor.y, kFolderColor.z, kDimAlpha),
+                                       "%s", r.Name.c_str());
+                    if (in > 0.0f) ImGui::Unindent(in);
+                    continue;
+                }
                 const bool has = s_Buttons.IsShown(r.Id);
                 ImGui::PushID(i);
                 const float indent = Px(16.0f) * static_cast<float>(r.Depth);
@@ -7656,6 +8235,8 @@ namespace
                     ImGui::SetTooltip("%s", has ? (s_ButtonsAllShown ? T("It has a button on the screen already. Picking it selects it in the library.")
                                                                      : T("It has a button already. Picking it shows the on-screen buttons again\n"
                                                                          "and selects it in the library."))
+                                                : r.Chain ? T("Puts this chain's window on the screen, as its\n"
+                                                              "\"Show a button on the screen\" box does, and selects it.")
                                                 : r.Folder ? T("Puts a button for this folder on the screen, as its\n"
                                                                "\"Show a button on the screen\" box does, and selects it.")
                                                            : T("Puts a button for this macro on the screen, as its\n"
@@ -7667,10 +8248,15 @@ namespace
                     const ImVec2 size = ImGui::CalcTextSize(r.Name.c_str());
                     ImGui::GetWindowDrawList()->AddRectFilled(min, ImVec2(min.x + size.x, min.y + size.y), kSearchHighlight);
                 }
-                if (r.Folder)
+                if (r.Folder || r.Chain)
                 {
                     const FolderColours::Entry* e = FolderColours::Find(r.Colour);
                     ImGui::TextColored(e ? ImVec4(e->R, e->G, e->B, 1.0f) : kFolderColor, "%s", r.Name.c_str());
+                    if (r.Chain)
+                    {
+                        ImGui::SameLine(0.0f, st.ItemSpacing.x * 2.0f);
+                        ImGui::TextDisabled("%s", T("(chain)"));
+                    }
                 }
                 else ImGui::TextUnformatted(r.Name.c_str());
                 if (has)
@@ -7704,7 +8290,7 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip("%s", T("Make a macro or a folder (it goes into the folder that's selected),\n"
                                       "or put a button on the screen for one you have."));
-        enum class ENew { None, Macro, Folder, Button };
+        enum class ENew { None, Macro, Folder, Button, Chain };
         ENew pick = ENew::None;
         if (ImGui::BeginPopup("##new_menu"))
         {
@@ -7719,10 +8305,10 @@ namespace
             if (ImGui::MenuItem(T("Button"))) pick = ENew::Button;
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Puts a button on the screen for one of your macros or folders."));
-            ImGui::MenuItem(T("Chained macro"), nullptr, false, false);
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ImGui::SetTooltip("%s", T("Not here yet: right-click Chains, at the bottom of the library's tree,\n"
-                                          "and pick New chain."));
+            if (ImGui::MenuItem(T("Chained macro"))) pick = ENew::Chain;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("A new chain: macros sent one at a time, in order, from one button.\n"
+                                          "It goes into the folder of chains that's selected, else at the top of Chains."));
             ImGui::EndPopup();
         }
         switch (pick)
@@ -7734,6 +8320,16 @@ namespace
                            Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
             break;
         case ENew::Button: OpenButtonPicker(); break;
+        case ENew::Chain:
+        {
+            // The selected folder of chains (or the one holding the selected chain or its macro), else Chains' top.
+            Node* sel = s_Tree.Find(s_SelectedId);
+            Node& at = sel && InChains(*sel) ? into : s_Tree.Chains();
+            if (&at == &s_Tree.Chains() || Tree::FolderLevel(at) < kMaxFolderDepth) OpenNamePopup(ENameMode::NewChain, at.Id);
+            else ShowError(Fmt(T("Clicked New > Chained macro with \"%s\" selected"), at.Name.c_str()),
+                           Fmt(T("Folders can be nested at most %d levels deep."), static_cast<int>(kMaxFolderDepth)));
+            break;
+        }
         case ENew::None:   break;
         }
         DrawButtonPicker();
@@ -10567,6 +11163,10 @@ void Ui::Init()
         s_MenuSpot       = QuickWindow::SpotFromSettings(settings);
         s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(settings); // on by default
         if (const auto b = settings.find(OnScreenButtons::kSetting); b != settings.end()) s_Buttons.FromJson(*b);
+        s_ChainPos = ChainSteps::Positions{};
+        if (const auto c = settings.find(ChainSteps::kSetting); c != settings.end()) s_ChainPos.FromJson(*c);
+        s_ChainSyncGen = ~0ull; // checked against the library at the next frame
+        s_ChainSyncSeen.clear();
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
         s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
@@ -10796,6 +11396,12 @@ void Ui::Shutdown()
     s_ButtonRefs.clear();
     s_ButtonRefsTree = ~0ull;
     s_ButtonWins.clear();
+    s_ChainPos = ChainSteps::Positions{};
+    s_ChainStepIds.clear();
+    s_ChainStepIdsGen = ~0ull;
+    s_ChainSyncGen = ~0ull;
+    s_ChainSyncSeen.clear();
+    s_MenuChainSearch = ChainSearch{};
     s_FolderWin = FolderWin{};
     s_QuickMenuToggleRequest = false;
     s_MenuSent = false;
@@ -10848,6 +11454,7 @@ void Ui::Render()
     {
         // First, so they start behind our other windows (and never come in front of them).
         const PerfRec::Scope perf(Perf::Section::Windows);
+        SyncChainPositions(); // after a library change: a chain whose current macro left it moves on
         DrawScreenButtons();
         ApplyOpenInLibrary(); // a button's "Open in the library", before the tree is drawn
     }

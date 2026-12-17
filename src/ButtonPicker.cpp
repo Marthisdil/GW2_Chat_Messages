@@ -22,6 +22,45 @@ namespace
     }
 }
 
+namespace
+{
+    // True when a chain was added (folders of chains without a shown chain are left out).
+    bool AddChainRows(const MacroTree::Node& aFolder, int aDepth, const Search::Result& aResult,
+                      std::vector<ButtonPicker::Row>& aOut)
+    {
+        bool any = false;
+        for (const auto& c : aFolder.Children)
+        {
+            if (!c || !c->IsFolder() || !aResult.Shows(c->Id)) continue;
+            ButtonPicker::Row row;
+            row.Id     = c->Id;
+            row.Name   = c->Name;
+            row.Chain  = c->IsChain();
+            row.Folder = !row.Chain;
+            row.Depth  = aDepth;
+            row.Match  = aResult.Active && aResult.Matches.count(c->Id) != 0;
+            row.Colour = c->Colour;
+            row.Pickable = row.Chain; // a folder of chains has no button of its own
+            const size_t at = aOut.size();
+            aOut.push_back(std::move(row));
+            if (aOut[at].Chain) any = true;
+            else if (AddChainRows(*c, aDepth + 1, aResult, aOut)) any = true;
+            else aOut.resize(at); // a folder of chains with no chain to show
+        }
+        return any;
+    }
+}
+
+void ButtonPicker::AddChains(const MacroTree::Node& aChains, const Search::Result& aResult, std::vector<Row>& aOut)
+{
+    const size_t at = aOut.size();
+    Row heading;
+    heading.Heading  = true;
+    heading.Pickable = false;
+    aOut.push_back(heading);
+    if (!AddChainRows(aChains, 1, aResult, aOut)) aOut.resize(at);
+}
+
 void ButtonPicker::Build(const MacroTree::Node& aRoot, const Search::Result& aResult, std::vector<Row>& aOut)
 {
     aOut.clear();
