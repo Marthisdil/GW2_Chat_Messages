@@ -1276,7 +1276,7 @@ Details: `docs/design.md`, "The New button" (**New** > **Macro**, **Folder**, **
 picker, and a **Chained macro** entry that was greyed until section 7, item g). In-game session AO (V7, V9 and W2
 re-tests); screenshots #77 and #78. Advanced options: no.
 
-### g) ~~Chained macros: one button that steps through a list~~ (added 2026-12-04, owner; built 2026-12-16 in two parts: the library side, then sending, [PR #TBD](https://github.com/Marthisdil/GW2_Chat_Messages/pulls))
+### g) ~~Chained macros: one button that steps through a list~~ (added 2026-12-04, owner; built 2026-12-16 in two parts: the library side, [PR #252](https://github.com/Marthisdil/GW2_Chat_Messages/pull/252) and [PR #253](https://github.com/Marthisdil/GW2_Chat_Messages/pull/253), then sending, [PR #255](https://github.com/Marthisdil/GW2_Chat_Messages/pull/255))
 
 Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`, "Chained macros"
 (the library side, saved format 2) and its part "Sending" (the step, the on-screen chain window with
