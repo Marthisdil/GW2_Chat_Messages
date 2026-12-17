@@ -43,8 +43,7 @@ namespace
             row.Pickable = row.Chain; // a folder of chains has no button of its own
             const size_t at = aOut.size();
             aOut.push_back(std::move(row));
-            if (aOut[at].Chain) any = true;
-            else if (AddChainRows(*c, aDepth + 1, aResult, aOut)) any = true;
+            if (aOut[at].Chain || AddChainRows(*c, aDepth + 1, aResult, aOut)) any = true;
             else aOut.resize(at); // a folder of chains with no chain to show
         }
         return any;
