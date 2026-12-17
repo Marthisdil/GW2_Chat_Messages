@@ -951,7 +951,8 @@ Chains row, its tooltip and the chain's details (**Start over**, "Step 2/4") fit
 between the name `Meta` and `1/4` there's a clear gap (about the width of two letters), also at
 the biggest and the smallest text size (session M). With the window unlocked, press on the title
 row and drag: the window follows and can't leave the screen; let go and change map or restart:
-it's where you left it. A click on the title alone does nothing (no send, no step). Hold the left
+it's where you left it. A click on the title alone does nothing (no send, no step, and the window
+doesn't shift). Hold the left
 mouse button on the game world (the camera turns) and let go over the title row: the window
 doesn't move. Hover the main button: its tooltip ends "Drag the grip on its left or its title to
 move it. Right-click for more." Right-click > **Lock**: the title row no longer drags (the grip is
@@ -971,7 +972,8 @@ grip: the keys move it. Hide `Meta`'s window (right-click > **Hide this button**
 the second one, and with one window left nothing is underlined. Press your **Show/hide on-screen
 buttons** key to hide them all: the step keys do nothing; show them again. Restart the game with
 two chain windows shown and press next-step before clicking either: neither moves; click one,
-then it does. With chat open (typing a message), the keys behave as Nexus' other keybinds do.
+then it does. Open the game's chat and type a message, pressing the step keys in it: the chain
+doesn't move (whatever the keys type in the message is Nexus' and the game's business).
 Set the keys back to none afterwards if you like.
 
 ### P. Search box

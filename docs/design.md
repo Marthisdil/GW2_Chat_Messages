@@ -1612,7 +1612,8 @@ time, counted in the limit of 50).
   window looks like the other on-screen buttons). It's an invisible button over the row, up to
   the window's right edge, with the name and counter drawn under it: it's active only when the
   press began on it (SEC-071's rule), so a camera drag that ends over it moves nothing; a click
-  alone does nothing. The main button's tooltip says "Drag the grip on its left or its title to
+  alone does nothing (the drag starts past ImGui's drag threshold, from where the press began, so
+  a click never changes the saved place). The main button's tooltip says "Drag the grip on its left or its title to
   move it." Locked, the title row doesn't drag.
 - **Keybinds for Prev and Next:** two Nexus InputBinds, **Chained macros: previous step**
   (`KB_CHATMSG_CHAIN_PREV`) and **Chained macros: next step** (`KB_CHATMSG_CHAIN_NEXT`), registered
@@ -1626,7 +1627,9 @@ time, counted in the limit of 50).
   **Button**), else the only chain window shown, else none: with several windows and none used,
   a press moves nothing (`ChainSteps::KeyTarget`, tested). Only a chain whose window is on the
   screen now (not hidden by its box, the show/hide keybind, loading screens, character select or
-  cutscenes; not in the trash bin). Remembered for the session only (nothing saved). With two or
+  cutscenes; not in the trash bin; not in its first unseen frames), and never while the game's chat
+  box is open (MumbleLink's `IsTextboxFocused`: a key typed into a message moves nothing).
+  Remembered for the session only (nothing saved). With two or
   more chain windows shown, the target's name is underlined in the Chains node's light blue, and
   its title tooltip says "The Prev and Next keybinds move this chain." The 2026-12-04 decision "no
   hotkeys in chains" still holds: a chain's macros have no hotkey, and these keys never send.

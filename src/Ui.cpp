@@ -6737,7 +6737,10 @@ namespace
                 {
                     w.Dragging  = true;
                     w.DragFrom  = w.Pos;
-                    w.DragMouse = {mouse.x, mouse.y};
+                    // From where the press began: the title only starts dragging past ImGui's drag
+                    // threshold, and the window still follows the point that was grabbed.
+                    const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+                    w.DragMouse = {press.x, press.y};
                 }
                 w.Pos = QuickWindow::Clamp({w.DragFrom.X + mouse.x - w.DragMouse.X, w.DragFrom.Y + mouse.y - w.DragMouse.Y}, w.Size, screen);
             }
@@ -6913,6 +6916,9 @@ namespace
         ImGui::TextUnformatted(ChainSteps::Counter(step, count).c_str());
         ImGui::EndGroup();
         const ImVec2 titleMin = ImGui::GetItemRectMin(), titleMax = ImGui::GetItemRectMax();
+        // The row's bottom (the grip is a frame tall, the text less): the invisible button keeps it,
+        // so the main button stays below the grip.
+        const float rowBottom = ImGui::GetCursorScreenPos().y - style.ItemSpacing.y;
         if (aKeyTarget)
         {
             const float thick = std::max(1.0f, std::floor(Px(1.0f)));
@@ -6920,8 +6926,9 @@ namespace
                                                       ImGui::GetColorU32(kChainsColor));
         }
         ImGui::SetCursorScreenPos(titleMin);
-        ImGui::InvisibleButton("##title", ImVec2(std::max(titleMax.x - titleMin.x, rows.Width - titleX), std::max(titleMax.y - titleMin.y, 1.0f)));
-        aWin.TitleHeld = !aLocked && ImGui::IsItemActive();
+        ImGui::InvisibleButton("##title", ImVec2(std::max(titleMax.x - titleMin.x, rows.Width - titleX), std::max(rowBottom - titleMin.y, 1.0f)));
+        // It drags only once the pointer moves (a plain click keeps the window's place as it is).
+        aWin.TitleHeld = !aLocked && ImGui::IsItemActive() && (aWin.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
         if (!aWin.TitleHeld && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
             ChainTooltip(aChain, step, step, aState,
                          aKeyTarget ? T("The chain's name and its step. The Prev and Next keybinds move this chain. Right-click for Start over.")
@@ -7043,7 +7050,7 @@ namespace
             }
             if (chain)
             {
-                s_ChainWinsShown.push_back(e.Id);
+                if (w.Appearing == 0) s_ChainWinsShown.push_back(e.Id); // seen: a window still settling isn't moved by the keys
                 if (clicked || w.Dragging || a == EButtonAct::StartOver) s_ChainKeyLast = e.Id; // the chain keybinds move it now
                 // Prev, Next and Start over only move the step (they work while the step can't be
                 // sent here); the main button sends the current step and never moves it.
@@ -7085,7 +7092,8 @@ namespace
         {
             const int dir = s_ChainKeyRequest;
             s_ChainKeyRequest = 0;
-            if (const Node* chain = s_ChainKeyTarget ? ButtonRefOf(s_ChainKeyTarget).Item : nullptr; chain && chain->IsChain())
+            // Not while the game's chat box is open: a key typed into a message never moves a chain.
+            if (const Node* chain = s_ChainKeyTarget && !ChatOpen() ? ButtonRefOf(s_ChainKeyTarget).Item : nullptr; chain && chain->IsChain())
             {
                 s_ChainKeyLast = s_ChainKeyTarget;
                 const int step = ChainStep(*chain);

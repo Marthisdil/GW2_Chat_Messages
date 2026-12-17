@@ -289,7 +289,8 @@ Neither has a key until you set one.
 - With two or more chain windows shown, the one the keys move has its name **underlined in light
   blue**.
 - They only work while the chain's window is on the screen: not while it's hidden (its box
-  unticked, **Show/hide on-screen buttons**, loading screens, character select, cutscenes).
+  unticked, **Show/hide on-screen buttons**, loading screens, character select, cutscenes), and
+  never while the game's chat box is open, so a key typed into a message doesn't move a chain.
 - They're Nexus keybinds, so they work like the addon's other keybinds; the chain's macros still
   can't have hotkeys of their own.
 
