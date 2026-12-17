@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.17.1920] - 2026-12-17 (Rel)
+
 ### Changed
 - **Chain windows: keys for Prev and Next, and a draggable title.** Set **Chained macros: previous
   step** and **Chained macros: next step** in Nexus > Options > Keybinds (no key until you set
