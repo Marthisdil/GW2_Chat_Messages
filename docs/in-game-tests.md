@@ -807,8 +807,12 @@ chain goes next to `Meta` (into the folder that holds it, or the top of Chains),
 Delete what you made.
 
 **AQ2. Turning the window on.** Select `Meta`, tick **Show a button on the screen**: a small window
-appears near the middle of the screen: a grey title row `Meta` with `1/4`, the main button `Step 1`
-with a thin bar in its channel colour, and **Prev** (greyed) and **Next** below. Hover the box: its
+appears near the middle of the screen: a title row `Meta` with `1/4` in the normal text colour
+(as easy to read as the buttons' text, not grey), the main button `Step 1` across the whole window
+with its name centred and a thin bar in its channel colour, and below it **< Prev** (greyed) at
+the bottom left and **Next >** at the bottom right, their outer edges in line with the main
+button's. Give `Step 2` a long name (about 30 letters): the window is that wide on every step, and
+**Next >** doesn't move as you step (layout changed 2026-12-17). Hover the box: its
 tooltip says what the window does. Untick it: the window goes; tick it again: it comes back where it
 was. Drag the dotted grip: it moves and can't leave the screen; right-click > **Lock**: the grip
 goes; **Unlock**: it's back. Use your show/hide key: the window goes and comes back; the chat bubble's right-click
@@ -828,7 +832,8 @@ waits and sends when you close chat.
 
 **AQ4. Prev, Next and Start over.** On `1/4`, **Prev** is greyed (a click does nothing). Click
 **Next**: `2/4 Step 2`, and nothing is sent (check the chat and the send log). **Next** twice more:
-`4/4 Step 4`; **Next** is greyed now and **Start over** appears beside it. Click **Prev**: `3/4`;
+`4/4 Step 4`; **Next** is greyed now and **Start over** appears in the middle between **Prev** and
+**Next** (the window keeps its width). Click **Prev**: `3/4`;
 **Start over** goes away. Back on `4/4`, click **Start over**: `1/4`, nothing sent. A chain with one
 macro has no **Start over**. While a long macro is sending (session B's `Long`), **Prev** and
 **Next** still move the chain.
@@ -846,8 +851,8 @@ the first step. Nothing is sent." Give a macro a note: the tooltip shows it in g
 lines; a macro with **Send one line at random** lists "One of these, at random:". A chain of 25
 macros: the titles are cut to about 20 around the current one, with "...".
 
-**AQ6. The right-click menu.** Right-click the title row, the main button, **Prev**, **Next** and
-the grip in turn: each opens the same menu with **Start over** (greyed on step 1), **Lock** or
+**AQ6. The right-click menu.** Right-click the title row, the main button, **Prev**, **Next**,
+**Start over** (on `4/4`) and the grip in turn: each opens the same menu with **Start over** (greyed on step 1), **Lock** or
 **Unlock**, **Hide this button** and **Open in the library**. **Start over** from the menu
 goes to step 1. **Lock** hides the grip. **Hide this button** removes the window and unticks the
 chain's box. **Open in the library** opens the library with the chain selected.
@@ -937,7 +942,8 @@ then untick **Advanced options**: the main button is greyed with the reason, a c
 and **Prev** and **Next** still work; the quick menu's row is faded. Tick it again and unlink the macro.
 
 **AQ18. Text size.** At the biggest and the smallest text size (session M): the chain window's title,
-main button, **Prev**, **Next** and **Start over** fit, a long chain name or macro name is cut with "..."
+main button, **Prev**, **Next** and **Start over** fit (the main button's name centred, Prev and
+Next at its left and right edges, Start over never over either), a long chain name or macro name is cut with "..."
 (the tooltip shows it in full), the window still drags and stays on the screen, and the quick menu's
 Chains row, its tooltip and the chain's details (**Start over**, "Step 2/4") fit.
 

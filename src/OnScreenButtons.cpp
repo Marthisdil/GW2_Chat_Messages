@@ -272,4 +272,20 @@ namespace OnScreenButtons
         while (!out.empty() && out.back() == ' ') out.pop_back(); // "A much..." rather than "A much ..."
         return out + kDots;
     }
+
+    // --- A chain's window -------------------------------------------------------------------------
+
+    ChainRows ChainLayout(const ChainWidths& aW)
+    {
+        const auto pos = [](float v) { return v > 0.0f ? v : 0.0f; };
+        const float prev = pos(aW.Prev), next = pos(aW.Next), over = pos(aW.StartOver), gap = pos(aW.Spacing);
+        const float bottom = prev + gap + next + (over > 0.0f ? over + gap : 0.0f);
+        ChainRows r;
+        r.Width = std::max({pos(aW.Title), pos(aW.Step), bottom});
+        r.NextX = r.Width - next;
+        // Start over centred, but never over Prev or Next (they can differ in width).
+        const float lo = prev + gap, hi = r.NextX - gap - over;
+        r.StartOverX = std::min(std::max((r.Width - over) * 0.5f, lo), hi);
+        return r;
+    }
 }

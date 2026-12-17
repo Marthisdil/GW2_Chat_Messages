@@ -177,4 +177,29 @@ namespace OnScreenButtons
     // aText cut to fit aMaxW (as aWidth measures it), ending in "..." when cut, never inside a
     // UTF-8 character. Fits already: unchanged. Even "..." doesn't fit: "...".
     std::string FitLabel(const std::string& aText, float aMaxW, const std::function<float(const std::string&)>& aWidth);
+
+    // --- A chain's window (docs/design.md, "Chained macros") ---------------------------------------
+    // Its rows: the title row, the step button across the whole width, then Prev at the left,
+    // Start over in the middle (only on the last step) and Next at the right. The width fits the
+    // widest of the title row, the chain's longest step and the bottom row, Start over's room
+    // included (StartOver 0 for a chain that never shows it), so it stays the same while the
+    // chain steps. Widths are what the caller measured; a negative one counts as 0.
+    struct ChainWidths
+    {
+        float Title     = 0.0f; // the whole title row, the grip included
+        float Step      = 0.0f; // the widest step button
+        float Prev      = 0.0f;
+        float StartOver = 0.0f;
+        float Next      = 0.0f;
+        float Spacing   = 0.0f; // between the bottom row's buttons
+    };
+
+    struct ChainRows
+    {
+        float Width      = 0.0f; // the step button's width, and the bottom row's
+        float StartOverX = 0.0f; // from the row's left edge
+        float NextX      = 0.0f;
+    };
+
+    ChainRows ChainLayout(const ChainWidths& aW);
 }

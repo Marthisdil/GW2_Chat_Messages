@@ -23,10 +23,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - **Sending chains: a window with Prev and Next.** Tick **Show a button on the screen** on a
   chain (or pick it from **New** > **Button**) and a small window appears in the game: the chain's
-  name and step ("2/6"), a main button that sends the current step's macro, and **Prev** and
-  **Next** buttons that move along the chain without sending anything. Hover **Prev** or **Next**
-  to see the macro it would move to, with its lines. On the last step **Next** is greyed and
-  **Start over** appears. The main button never moves the chain: you click **Next** when you're
+  name and step ("2/6") in the normal text colour, a main button across the window that sends the
+  current step's macro (its name centred), and below it **< Prev** at the left and **Next >** at
+  the right, which move along the chain without sending anything. The window is as wide as the
+  chain's longest step, so the buttons stay put while you step. Hover **Prev** or **Next** to see
+  the macro it would move to, with its lines. On the last step **Next** is greyed and **Start
+  over** appears between them. The main button never moves the chain: you click **Next** when you're
   ready for the next message. The step is remembered across maps and restarts; **Make this the
   current step** (a chain macro's header and right-click menu) moves it by hand. The window is
   dimmed where the current macro isn't set for the map, can be dragged, locked or hidden like any

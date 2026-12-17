@@ -236,6 +236,62 @@ static void TestFitLabel()
     CHECK(cut2 == "\xC3\xA9...");
 }
 
+static void TestChainLayout()
+{
+    ChainWidths w;
+    w.Title     = 100.0f;
+    w.Step      = 150.0f;
+    w.Prev      = 40.0f;
+    w.Next      = 40.0f;
+    w.StartOver = 60.0f;
+    w.Spacing   = 5.0f;
+    ChainRows r = ChainLayout(w);
+    CHECK(r.Width == 150.0f);     // the longest step
+    CHECK(r.NextX == 110.0f);     // Next at the right edge
+    CHECK(r.StartOverX == 45.0f); // centred: (150 - 60) / 2
+    // The bottom row is the widest: Start over's room is kept, so the width is the same on the last step.
+    w.Step = 50.0f;
+    r = ChainLayout(w);
+    CHECK(r.Width == 150.0f); // 40 + 5 + 60 + 5 + 40
+    CHECK(r.NextX == 110.0f);
+    CHECK(r.StartOverX == 45.0f);
+    // The title row is the widest.
+    w.Title = 300.0f;
+    CHECK(ChainLayout(w).Width == 300.0f);
+    // No Start over (a chain of one macro): Prev and Next only.
+    w = ChainWidths();
+    w.Prev    = 40.0f;
+    w.Next    = 50.0f;
+    w.Spacing = 5.0f;
+    r = ChainLayout(w);
+    CHECK(r.Width == 95.0f);
+    CHECK(r.NextX == 45.0f);
+    // Centring would put Start over on a wide Prev: it goes just after it instead.
+    w = ChainWidths();
+    w.Prev      = 100.0f;
+    w.Next      = 20.0f;
+    w.StartOver = 30.0f;
+    w.Spacing   = 4.0f;
+    r = ChainLayout(w);
+    CHECK(r.Width == 158.0f);
+    CHECK(r.StartOverX == 104.0f);
+    CHECK(r.StartOverX + 30.0f + 4.0f <= r.NextX);
+    // ...and on a wide Next: just before it.
+    w.Prev = 20.0f;
+    w.Next = 100.0f;
+    r = ChainLayout(w);
+    CHECK(r.StartOverX == 24.0f);
+    CHECK(r.StartOverX + 30.0f + 4.0f == r.NextX);
+    // Negative widths count as 0.
+    w = ChainWidths();
+    w.Title   = -5.0f;
+    w.Step    = -1.0f;
+    w.Spacing = -3.0f;
+    r = ChainLayout(w);
+    CHECK(r.Width == 0.0f);
+    CHECK(r.NextX == 0.0f);
+}
+
 void RunOnScreenButtonsTests()
 {
     TestListJson();
@@ -248,4 +304,5 @@ void RunOnScreenButtonsTests()
     TestStates();
     TestDecide();
     TestFitLabel();
+    TestChainLayout();
 }
