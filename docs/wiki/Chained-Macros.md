@@ -183,9 +183,14 @@ it to lock it, start over, hide it or find it here."
 
 ```
  ⋮ Example: Battle in Tarir  2/6       <- the title row: the chain's name and the step
- ⋮ ┃ Pylons: split up                  <- the main button: the current step's macro
-   [Prev] [Next]                       <- on the last step: [Prev] [Next] [Start over]
+ ┃     Pylons: split up       ┃        <- the main button: the current step's macro
+ [< Prev]              [Next >]        <- on the last step: [< Prev] [Start over] [Next >]
 ```
+
+The main button spans the whole window with the macro's name in the middle, **< Prev** is at the
+bottom left and **Next >** at the bottom right. The window is as wide as the chain's longest
+step, so it doesn't change size while you step through, and **Prev** and **Next** stay where your
+mouse expects them.
 
 <!-- screenshot: chain-window.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the chain window for Example: Battle in Tarir on step 2/6, with the main button's tooltip open.*
@@ -194,11 +199,11 @@ it to lock it, start over, hide it or find it here."
 
 | Part | Click | Mouse over |
 |---|---|---|
-| **Title row** (grey): the chain's name, cut to fit, and the step, like "2/6" | Nothing. | The current step's tooltip (below), with "The chain's name and its step. Right-click for Start over." |
-| **Main button**: the current step's macro, with a thin bar in its first line's channel colour (a chain with no macros shows "No macros yet") | **Sends the current step's macro**, with every check a normal send has (see below). **It never moves the chain**: to send the next step, click **Next** first. | "Chain: *name*", "Step 2 of 6: *macro name*", the reason it can't send (if any), the macro's note (grey) and every line with its channel (a random-line macro: "One of these, at random:"), then the chain's titles and "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left to move it. Right-click for more." |
-| **Prev** | Goes back one step. Nothing is sent. | The macro it would go back to, with its lines (and a note if that macro isn't set for this map or can't be sent), the titles, and "Click to go back to this step. Nothing is sent." |
-| **Next** | Moves on one step. Nothing is sent. | The macro it would move to, with its lines, the titles, and "Click to move on to this step. Nothing is sent." |
-| **Start over** (only on the **last** step of a chain of two or more) | Goes back to step 1. Nothing is sent. | Step 1's macro and lines, and "Click to go back to the first step. Nothing is sent." |
+| **Title row**: the chain's name, cut to fit, and the step, like "2/6" | Nothing. | The current step's tooltip (below), with "The chain's name and its step. Right-click for Start over." |
+| **Main button** (the whole width, its name centred): the current step's macro, with a thin bar in its first line's channel colour (a chain with no macros shows "No macros yet") | **Sends the current step's macro**, with every check a normal send has (see below). **It never moves the chain**: to send the next step, click **Next** first. | "Chain: *name*", "Step 2 of 6: *macro name*", the reason it can't send (if any), the macro's note (grey) and every line with its channel (a random-line macro: "One of these, at random:"), then the chain's titles and "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left to move it. Right-click for more." |
+| **< Prev** (bottom left) | Goes back one step. Nothing is sent. | The macro it would go back to, with its lines (and a note if that macro isn't set for this map or can't be sent), the titles, and "Click to go back to this step. Nothing is sent." |
+| **Next >** (bottom right) | Moves on one step. Nothing is sent. | The macro it would move to, with its lines, the titles, and "Click to move on to this step. Nothing is sent." |
+| **Start over** (only on the **last** step of a chain of two or more, between Prev and Next) | Goes back to step 1. Nothing is sent. | Step 1's macro and lines, and "Click to go back to the first step. Nothing is sent." |
 | **The grip** (the dotted strip on the left, only while the window is unlocked) | Drag to move the window (it can't leave the screen). | "Drag to move the button." Right-click it for the window's menu too. |
 
 <!-- screenshot: chain-window-next-tooltip.png (docs/screenshots.md) -->
@@ -215,7 +220,8 @@ channels (up to 30).
 - **Prev** is **greyed** on the first step. Hover it: "This is the chain's first step."
 - **Next** is **greyed** on the last step. Hover it: "This is the chain's last step: Start over
   goes back to the first." The chain **stops** on the last step; it never wraps round by itself.
-- **Start over** only appears on the last step (a chain with one macro has none).
+- **Start over** only appears on the last step, in the middle between **Prev** and **Next** (a
+  chain with one macro has none).
 - **Prev, Next and Start over work whatever the current step can do:** even when the current macro
   isn't set for this map (so a commander can set the step before arriving) and while another macro
   is sending. They never skip a step because it's inactive here: a step that isn't set for this
@@ -252,7 +258,7 @@ over** or the grip) for:
 | **Open in the library** | Opens the library with the chain selected. |
 
 <!-- screenshot: chain-window-last-step.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the chain window on its last step: Next greyed, Start over beside it, and the right-click menu open.*
+> 📷 *Screenshot to come: the chain window on its last step: Next greyed, Start over between Prev and Next, and the right-click menu open.*
 
 <!-- screenshot: chain-window-dimmed.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the chain window dimmed outside its map, with the tooltip saying "Not set for this map or game mode".*

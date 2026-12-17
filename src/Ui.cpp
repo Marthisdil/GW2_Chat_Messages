@@ -6454,6 +6454,13 @@ namespace
         std::string      TitleFor;
         float            TitleFont = 0.0f;
         std::string      Title;
+        // A chain's window: the widest of its steps' labels (cut to fit), for the window's width.
+        // Kept until the library or the text size changes, and at least every kCacheRefreshSec.
+        uint64_t         StepsGen  = ~0ull;
+        float            StepsFont = 0.0f;
+        double           StepsAt   = -1.0;
+        float            StepsTextW = 0.0f;
+        float            CounterW   = 0.0f; // the step counter at its widest ("88/88")
     };
     std::unordered_map<uint64_t, ButtonWin> s_ButtonWins;
 
@@ -6544,10 +6551,23 @@ namespace
         ImGui::EndTooltip();
     }
 
+    // The width of a button face whose label is aTextW wide: the channel bar (or a folder's icon),
+    // the label and the frame's padding.
+    float ScreenFaceWidth(float aTextW, bool aFolder)
+    {
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const float font = ImGui::GetFontSize();
+        const float barW = std::max(Px(3.0f), std::floor(font * 0.2f));
+        const float iconW = aFolder ? std::floor(font * 1.1f) : 0.0f;
+        const float gap = style.ItemInnerSpacing.x;
+        return barW + gap + (aFolder ? iconW + gap : 0.0f) + aTextW + style.FramePadding.x;
+    }
+
     // The button itself: a thin bar in its first line's channel colour (a macro) or a folder symbol
     // in the folder's colour, then the name, cut to fit. Dimmed when it does nothing here, greyed
     // when it can't be used. True when it was clicked by a press that also began on it (SEC-071).
-    bool DrawScreenButtonFace(ButtonWin& aWin, const ButtonRef& aRef, OnScreenButtons::EState aState, bool aBusy)
+    // aWidth > 0 (a chain's step button): that wide, its label centred.
+    bool DrawScreenButtonFace(ButtonWin& aWin, const ButtonRef& aRef, OnScreenButtons::EState aState, bool aBusy, float aWidth = 0.0f)
     {
         const ImGuiStyle& style = ImGui::GetStyle();
         const Node* n = aRef.Item;
@@ -6567,7 +6587,7 @@ namespace
         const float iconW = folder ? std::floor(font * 1.1f) : 0.0f;
         const float gap   = style.ItemInnerSpacing.x;
         const ImVec2 text = ImGui::CalcTextSize(aWin.Label.c_str());
-        const ImVec2 size(barW + gap + (folder ? iconW + gap : 0.0f) + text.x + style.FramePadding.x, ImGui::GetFrameHeight());
+        const ImVec2 size(std::max(ScreenFaceWidth(text.x, folder), aWidth), ImGui::GetFrameHeight());
         const ImVec2 pos = ImGui::GetCursorScreenPos();
         const bool clicked = ImGui::InvisibleButton("##face", size);
         const bool hovered = ImGui::IsItemHovered();
@@ -6608,6 +6628,7 @@ namespace
         }
         ImVec4 tc = style.Colors[greyed ? ImGuiCol_TextDisabled : ImGuiCol_Text];
         if (dimmed) tc.w *= kDimAlpha;
+        if (aWidth > 0.0f) x = std::max(x, std::floor(pos.x + (size.x - text.x) * 0.5f)); // centred, clear of the bar
         dl->AddText(ImVec2(x, pos.y + style.FramePadding.y), ImGui::GetColorU32(tc), aWin.Label.c_str());
 
         const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
@@ -6732,10 +6753,13 @@ namespace
 
     // --- The chain window (docs/design.md, "Chained macros") ------------------------------------------
     // A chain's on-screen window is DrawScreenButtonWindow with this inside: the chain's name and the
-    // step counter ("2/4"), the main button (DrawScreenButtonFace, for the current step's macro:
-    // a click sends it and never moves the chain), then Prev and Next (greyed where there's no step
-    // that way; they only move the step) and, on the last step, Start over. Every button acts only
-    // when the press began on it (SEC-071). The tooltips are built only while hovered.
+    // step counter ("2/4") in the normal text colour, the main button across the window's width
+    // with its label centred (DrawScreenButtonFace, for the current step's macro: a click sends it
+    // and never moves the chain), then Prev at the left and Next at the right (greyed where there's
+    // no step that way; they only move the step) and, on the last step, Start over between them
+    // (OnScreenButtons::ChainLayout). The width fits the longest step, so it stays the same while
+    // the chain steps. Every button acts only when the press began on it (SEC-071). The tooltips
+    // are built only while hovered.
 
     enum class EChainAct { None, Send, Prev, Next, StartOver };
 
@@ -6796,11 +6820,14 @@ namespace
     }
 
     // A small step button (Prev, Next, Start over): greyed and doing nothing when aOn is false.
-    // True when it was clicked by a press that also began on it (SEC-071).
-    bool ChainStepButton(const char* aLabel, bool aOn)
+    // True when it was clicked by a press that also began on it (SEC-071). aId keeps the buttons
+    // apart even when a language file gives two labels the same text.
+    bool ChainStepButton(const char* aLabel, bool aOn, int aId)
     {
         if (!aOn) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * kDimAlpha);
+        ImGui::PushID(aId);
         const bool clicked = ImGui::Button(aLabel);
+        ImGui::PopID();
         if (!aOn) ImGui::PopStyleVar();
         const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
         const ImVec2 mn = ImGui::GetItemRectMin(), mx = ImGui::GetItemRectMax();
@@ -6821,11 +6848,53 @@ namespace
             aWin.Title = OnScreenButtons::FitLabel(aChain.Name.empty() ? std::string(" ") : aChain.Name, Px(OnScreenButtons::kMaxLabelBasePx),
                                                    [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; });
         }
-        // The title row: the chain's name and the step counter.
+        // The widest step label and counter, for a width that stays the same while the chain steps.
+        const double now = ImGui::GetTime();
+        if (aWin.StepsGen != s_TreeGen || aWin.StepsFont != font || now < aWin.StepsAt || now - aWin.StepsAt >= kCacheRefreshSec)
+        {
+            aWin.StepsGen  = s_TreeGen;
+            aWin.StepsFont = font;
+            aWin.StepsAt   = now;
+            const auto width = [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; };
+            float widest = 0.0f;
+            for (const auto& c : aChain.Children)
+            {
+                const std::string shown = c->Name.empty() ? std::string(T("Missing macro")) : c->Name;
+                widest = std::max(widest, width(OnScreenButtons::FitLabel(shown, Px(OnScreenButtons::kMaxLabelBasePx), width)));
+            }
+            aWin.StepsTextW = widest;
+            float digit = 0.0f;
+            for (char d = '0'; d <= '9'; d++)
+            {
+                const char s[2] = {d, '\0'};
+                digit = std::max(digit, ImGui::CalcTextSize(s).x);
+            }
+            const size_t digits = std::to_string(std::max<size_t>(count, 1)).size();
+            aWin.CounterW = digit * static_cast<float>(digits * 2) + ImGui::CalcTextSize("/").x;
+        }
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const char* prevLabel = T("< Prev");
+        const char* nextLabel = T("Next >");
+        const char* overLabel = T("Start over");
+        const auto buttonW = [&](const char* l) { return ImGui::CalcTextSize(l, nullptr, true).x + style.FramePadding.x * 2.0f; };
+        const bool canStartOver = count > 1;
+        OnScreenButtons::ChainWidths widths;
+        // The title row starts after the grip (drawn before this, on the same line).
+        widths.Title     = ImGui::GetCursorPosX() - ImGui::GetCursorStartPos().x + ImGui::CalcTextSize(aWin.Title.c_str()).x +
+                           style.ItemSpacing.x + aWin.CounterW;
+        widths.Step      = count ? ScreenFaceWidth(aWin.StepsTextW, false) : ImGui::CalcTextSize(T("No macros yet")).x;
+        widths.Prev      = buttonW(prevLabel);
+        widths.Next      = buttonW(nextLabel);
+        widths.StartOver = canStartOver ? buttonW(overLabel) : 0.0f;
+        widths.Spacing   = style.ItemSpacing.x;
+        const OnScreenButtons::ChainRows rows = OnScreenButtons::ChainLayout(widths);
+
+        // The title row: the chain's name and the step counter, in the normal text colour (readable
+        // on every theme, Pie UI's included).
         ImGui::BeginGroup();
-        ImGui::TextDisabled("%s", aWin.Title.c_str());
+        ImGui::TextUnformatted(aWin.Title.c_str());
         ImGui::SameLine();
-        ImGui::TextDisabled("%s", ChainSteps::Counter(step, count).c_str());
+        ImGui::TextUnformatted(ChainSteps::Counter(step, count).c_str());
         ImGui::EndGroup();
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
             ChainTooltip(aChain, step, step, aState, T("The chain's name and its step. Right-click for Start over."), more);
@@ -6837,7 +6906,7 @@ namespace
         curRef.Item = cur;
         if (cur)
         {
-            if (DrawScreenButtonFace(aWin, curRef, aState, aBusy)) act = EChainAct::Send;
+            if (DrawScreenButtonFace(aWin, curRef, aState, aBusy, rows.Width)) act = EChainAct::Send;
         }
         else
         {
@@ -6849,18 +6918,29 @@ namespace
             ChainTooltip(aChain, step, step, aState, T("Click to send this step. It stays on this step: Next moves on."), more);
         if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
 
-        // Prev, Next and, on the last step, Start over.
+        // Prev at the left, Start over in the middle (on the last step) and Next at the right.
         const bool prev = ChainSteps::HasPrev(step, count);
         const bool next = ChainSteps::HasNext(step, count);
-        if (ChainStepButton(T("Prev"), prev)) act = EChainAct::Prev;
+        const ImVec2 row = ImGui::GetCursorScreenPos();
+        if (ChainStepButton(prevLabel, prev, 1)) act = EChainAct::Prev;
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
         {
             if (prev) ChainTooltip(aChain, step - 1, step, aState, T("Click to go back to this step. Nothing is sent."), more);
             else ImGui::SetTooltip("%s", T("This is the chain's first step."));
         }
         if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+        if (ChainSteps::AtLast(step, count) && canStartOver)
+        {
+            ImGui::SameLine();
+            ImGui::SetCursorScreenPos(ImVec2(std::floor(row.x + rows.StartOverX), row.y)); // whole pixels: sharp text
+            if (ChainStepButton(overLabel, true, 2)) act = EChainAct::StartOver;
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+                ChainTooltip(aChain, 0, step, aState, T("Click to go back to the first step. Nothing is sent."), more);
+            if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
+        }
         ImGui::SameLine();
-        if (ChainStepButton(T("Next"), next)) act = EChainAct::Next;
+        ImGui::SetCursorScreenPos(ImVec2(std::floor(row.x + rows.NextX), row.y));
+        if (ChainStepButton(nextLabel, next, 3)) act = EChainAct::Next;
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
         {
             if (next) ChainTooltip(aChain, step + 1, step, aState, T("Click to move on to this step. Nothing is sent."), more);
@@ -6868,13 +6948,6 @@ namespace
                                                : T("No macros in this chain yet: add some in the library."));
         }
         if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
-        if (ChainSteps::AtLast(step, count) && count > 1)
-        {
-            ImGui::SameLine();
-            if (ChainStepButton(T("Start over"), true)) act = EChainAct::StartOver;
-            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
-                ChainTooltip(aChain, 0, step, aState, T("Click to go back to the first step. Nothing is sent."), more);
-        }
         return act;
     }
 

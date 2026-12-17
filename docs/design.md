@@ -1601,10 +1601,21 @@ the screen size, hidden on loading screens, character select and cutscenes, the 
 on-screen buttons" keybind and the Quick Access menu's Hide/Show hide it, near the middle the first
 time, counted in the limit of 50).
 ```
- ⋮ Example: Battle in Tarir  2/6      grey title: the chain's name (cut to fit) and the step counter
- ⋮ ┃ Pylons: split up                 the main button: the current step's macro (bar in its first
-   [Prev] [Next]                      line's channel colour); on the last step: [Prev] [Next] [Start over]
+ ⋮ Example: Battle in Tarir  2/6      title row: the chain's name (cut to fit) and the step counter
+ ┃     Pylons: split up       ┃       the main button across the window, its label centred (bar in its
+ [< Prev]              [Next >]       first line's channel colour); on the last step: [< Prev] [Start over] [Next >]
 ```
+**Layout (owner, 2026-12-17, after testing PR 255):** the title row is drawn in the normal text
+colour (`ImGuiCol_Text`), not the disabled grey, so it reads on dark and light themes and under
+Pie UI's. The main button spans the window with its label centred. **< Prev** sits at the bottom
+left and **Next >** at the bottom right; on the last step **Start over** sits between them,
+centred but never over either (`OnScreenButtons::ChainLayout`, tested), so a quick second click on
+Next can't hit it. The width fits the widest of the title row (grip, name and the counter at its
+widest), the chain's longest step label (cut at the usual label limit) and the bottom row with
+Start over's room, so it stays the same while the chain steps and Prev and Next never move. The
+widest step and counter are cached per window (`ButtonWin`, keyed on `s_TreeGen` and the text
+size, rebuilt at least every `kCacheRefreshSec`). Not behind Advanced options: only the layout
+changed.
 - **Main button:** sends the current step's macro through `SendMacro` (every check, refusal,
   "Wait until I've finished typing in chat", the 1-second guard, one macro at a time, the send
   log). It **never moves the chain**: to send the next step, click Next first. **Dimmed** (does
