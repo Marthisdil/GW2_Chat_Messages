@@ -22,6 +22,7 @@ void RunLabelTextTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunChainTests();
+void RunChainStepsTests();
 void RunLocalizationTests();
 void RunPathTextTests();
 void RunGameKeysTests();
@@ -72,6 +73,7 @@ int main()
     RunTrashTests();
     RunSearchTests();
     RunChainTests();
+    RunChainStepsTests();
     RunLocalizationTests();
     RunPathTextTests();
     RunGameKeysTests();

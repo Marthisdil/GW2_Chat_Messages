@@ -27,6 +27,9 @@ namespace ButtonPicker
         int         Depth  = 0;     // 0 at the top level
         bool        Match  = false; // matches the search text (highlighted)
         std::string Colour;         // a folder's colour key (Node::Colour), drawn in that colour
+        bool        Chain   = false; // a chain (its window goes on the screen)
+        bool        Heading = false; // the "Chains" heading above the chains: not a pick (Id 0)
+        bool        Pickable = true; // false: the heading and folders of chains (they only group chains)
     };
 
     // The tree under aRoot in the library's order, every folder open (the root itself isn't a
@@ -34,6 +37,12 @@ namespace ButtonPicker
     // and what's inside a matched folder. The trash bin isn't in the tree, so never listed.
     // aOut is cleared first.
     void Build(const MacroTree::Node& aRoot, const Search::Result& aResult, std::vector<Row>& aOut);
+
+    // Then the chains (docs/design.md, "Chained macros"): a "Chains" heading row and, under it, the
+    // folders of chains and the chains in aChains (the Chains node) that aResult shows; a chain's
+    // macros aren't listed (they're sent from their chain). Nothing, not even the heading, when no
+    // chain is shown. Appended to aOut.
+    void AddChains(const MacroTree::Node& aChains, const Search::Result& aResult, std::vector<Row>& aOut);
 
     // What picking an item does.
     enum class EPick

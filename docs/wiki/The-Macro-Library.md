@@ -59,6 +59,12 @@ Examples
 ```
 
 - The examples are in the addon's language at the time, and none has a hotkey.
+- With them comes one **chain**, **Example: Battle in Tarir**, at the top of **Chains** (just above
+  the trash bin): six Squad messages for the Auric Basin meta event, with waypoint chat links. It's
+  limited to Auric Basin, so its on-screen window is dimmed elsewhere. The
+  [Chained macros](Chained-Macros#walk-through-the-battle-in-tarir-chain) page builds it step by
+  step. Because it's a chain, a new library is saved in the newer format (see
+  [Chained macros](Chained-Macros#saved-files-and-older-versions)).
 - The welcome only asks once. If you delete the examples, or start over by removing
   `macros.json`, they don't come back by themselves.
 - To get them back, click **Add the example macros** on the addon's page in Nexus options. The
@@ -88,8 +94,9 @@ Examples
 - **New** > **Folder** is refused where the folder would go past level 6.
 - **New** > **Button** puts a button on the screen for a macro or folder you already have: pick it
   from a searchable list (see [On-screen buttons](Sending-Macros#on-screen-buttons)).
-- **New** > **Chained macro** is still greyed out. Make chains from the **Chains** node at the
-  bottom of the tree instead (see [Chained macros](Chained-Macros)).
+- **New** > **Chained macro** makes a new chain under **Chains** at the bottom of the tree: it asks
+  for a name ("New chain name:"), and puts the chain into the selected folder of chains, or at the
+  top of Chains (see [Chained macros](Chained-Macros#making-chains-and-folders)).
 - When you create or rename a folder, the name box also has **Active in:** PvE, WvW, PvP: the
   game modes everything in the folder is limited to (see
   [Filters on folders](Filters#filters-on-folders)).
@@ -97,7 +104,7 @@ Examples
 ![The New folder name box with "Active in:"](../images/new-folder-modes.png)
 
 <!-- screenshot: new-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the toolbar's New menu open, with Chained macro greyed.*
+> 📷 *Screenshot to come: the toolbar's New menu open, with Macro, Folder, Button and Chained macro, and the mouse over Chained macro so its tooltip shows.*
 
 ### Folder colours
 
@@ -192,8 +199,10 @@ buttons, but new items always go to the top level).
 Just above the trash bin, a light blue **Chains** entry holds your **chains**: lists of macros in
 an order of your own, for things like a meta train. Right-click it for **New chain** or **New
 folder for chains**. Macros in a chain have no hotkey, so they're only sent in order, when you
-send them. Drag a macro onto a chain, or use **Move to chain...** / **Copy to chain...**. See
-[Chained macros](Chained-Macros) for everything about them.
+send them, one at a time, from the chain's small on-screen window (**Prev**, **Next** and a button
+that sends the current step) or from the quick menu. Drag a macro onto a chain, or use **Move to
+chain...** / **Copy to chain...**. See [Chained macros](Chained-Macros) for everything about
+them, with a step-by-step example.
 
 <!-- screenshot: chains-tree.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list.*
@@ -246,8 +255,7 @@ The buttons are in groups:
 
 - **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
   the toolbar says which), **Button** (a button on the screen for a macro or folder you have)
-  and **Chained macro** (greyed out for now: right-click **Chains** in the tree and pick **New
-  chain**, see [Chained macros](Chained-Macros)).
+  and **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)).
 - **Expand all** / **Collapse all**, and **Sort A-Z**: sorts every folder, folders first and then
   macros, each alphabetically. It sorts folders of chains too, but never the macros inside a
   chain.

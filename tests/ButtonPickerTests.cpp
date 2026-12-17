@@ -93,6 +93,47 @@ static void TestBuildLeavesOutTrash()
     CHECK(rows.empty());
 }
 
+// The chains: a heading, folders of chains and chains, never a chain's macros; a folder of chains
+// without a chain is left out; no heading when no chain shows.
+static void TestChains()
+{
+    Tree t;
+    t.AddMacro(nullptr, "Hello");
+    Node* metas = t.AddFolder(&t.Chains(), "Metas").Target;
+    Node* empty = t.AddFolder(&t.Chains(), "Empty folder").Target;
+    Node* tarir = t.AddChain(metas, "Tarir").Target;
+    Node* formup = t.AddMacro(tarir, "Formup").Target;
+    Node* top = t.AddChain(nullptr, "Top chain").Target;
+    CHECK(metas && empty && tarir && formup && top);
+
+    Search::Result r;
+    Search::Run(t.Root(), &t.Chains(), "", Search::Where{}, r);
+    std::vector<ButtonPicker::Row> rows;
+    ButtonPicker::Build(t.Root(), r, rows);
+    ButtonPicker::AddChains(t.Chains(), r, rows);
+    CHECK(rows.size() == 5); // Hello, the heading, Metas, Tarir, Top chain
+    if (rows.size() == 5)
+    {
+        CHECK(rows[1].Heading && rows[1].Id == 0);
+        CHECK(rows[2].Id == metas->Id && rows[2].Folder && !rows[2].Chain && rows[2].Depth == 1 && !rows[2].Pickable);
+        CHECK(rows[3].Id == tarir->Id && rows[3].Chain && !rows[3].Folder && rows[3].Depth == 2 && rows[3].Pickable);
+        CHECK(rows[0].Pickable && !rows[1].Pickable);
+        CHECK(rows[4].Id == top->Id && rows[4].Chain);
+    }
+
+    // A search for a chain's macro shows its chain (not the macro).
+    Search::Run(t.Root(), &t.Chains(), "formup", Search::Where{}, r);
+    ButtonPicker::Build(t.Root(), r, rows);
+    ButtonPicker::AddChains(t.Chains(), r, rows);
+    CHECK(rows.size() == 3 && rows[0].Heading && rows[1].Id == metas->Id && rows[2].Id == tarir->Id);
+
+    // Nothing in Chains matches: no heading.
+    Search::Run(t.Root(), &t.Chains(), "hello", Search::Where{}, r);
+    ButtonPicker::Build(t.Root(), r, rows);
+    ButtonPicker::AddChains(t.Chains(), r, rows);
+    CHECK(rows.size() == 1 && !rows[0].Heading);
+}
+
 static void TestDecide()
 {
     using ButtonPicker::EPick;
@@ -108,4 +149,5 @@ void RunButtonPickerTests()
     TestBuildSearch();
     TestBuildLeavesOutTrash();
     TestDecide();
+    TestChains();
 }

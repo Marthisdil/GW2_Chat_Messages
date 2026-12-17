@@ -200,6 +200,15 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `MakeChainFromFolder`. Hotkeys, the quick menu, favourites and on-screen buttons walk `Root()`
   only. A library or export with chains is saved as format 2 (`kFormatWithChains`), without as
   format 1 (`Tree::Format`). Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format2.json`).
+- `src/ChainSteps.*`: chained macros' sending side (`docs/design.md`, "Chained macros"): a chain's
+  current step (`Resolve`, `At`, Prev/Next/Start over: `HasPrev`, `HasNext`, `AtLast`, the counter),
+  the `"chain_positions"` setting (`Positions`: chain id -> macro id and step) and what a library
+  change does to it (`Check`: the current macro gone -> the one now in its place; a chain in the bin
+  keeps its step). No Nexus or ImGui dependency. Tested by `tests/ChainStepsTests.cpp`. `Ui.cpp` draws
+  the chain window (`DrawChainFace` inside `DrawScreenButtonWindow`), the quick menu's Chains entry
+  and its name search (`DrawMenuChains`, `MenuChainMatches`: a click only, never Enter), and runs
+  `SyncChainPositions` once after every library change. Only Prev, Next, Start over and "Make this
+  the current step" move a chain; every send goes through `SendMacro` and never moves it.
 - `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
   `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
   `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui
@@ -304,7 +313,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   hook (registered after `Hotkeys`, removed first on unload), `BeginFrame` (start of
   `AddonRender`) and `Watch` around each of our draws in `entry.cpp`.
 - `src/Examples.*`: the starter library (the Examples folder added on the first run and by
-  "Add the example macros"); its names and lines are `TR` texts. Its top folder has the reserved
+  "Add the example macros"); its names and lines are `TR` texts. With it comes an example chain
+  (`AddChain`: "Example: Battle in Tarir", Auric Basin's meta with waypoint chat links), added only
+  when no chain of that name is at the top of Chains. Its top folder has the reserved
   id `MacroTree::kReservedExamplesId`, which nothing else may ever get: never hand it out
   except through `Tree::ClaimReservedId`. No Nexus or ImGui dependency. Tested by
   `tests/ExamplesTests.cpp`.

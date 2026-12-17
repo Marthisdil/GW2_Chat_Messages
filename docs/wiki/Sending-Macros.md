@@ -162,7 +162,8 @@ The menu you open with its **key** is a window:
   macro hotkeys work as normal.
 
 What the window lists is the same as the right-click menu: Favourites (pinned first), Recently
-sent, the search box and the folders.
+sent, the search box, the folders and, after them, a light blue **Chains** row (see
+[Chains in the quick menu](#chains-in-the-quick-menu)).
 
 **When it closes.** Two settings in the settings' **Library** tab, under **Quick menu**, decide:
 
@@ -237,6 +238,22 @@ go to the box, never to the game.
 <!-- screenshot: quick-menu-search.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the quick menu with a search typed and its flat result list.*
 
+**Chains found by search:** the search also finds your [chains](Chained-Macros) by their **name
+only**. They're listed under a **Chains** heading after the matching macros. **Enter never sends a
+chain** and the arrow keys skip them: click the chain to send its current step. (It's too easy to
+press Enter out of habit at the end of a search.)
+
+### Chains in the quick menu
+
+After the folders, a light blue **Chains** row opens your [chains](Chained-Macros) (in place in the
+window, a sub-menu in the right-click menu), with their folders. A chain's row reads like
+`Meta formups: 2/4 Formup: Tangled Depths` (the chain, its step and its current macro) in the
+macro's channel colour. A click sends the current step and closes the menu, and **never moves the
+chain**: use its on-screen window's **Next** for that. Hover a row to see the lines it will send
+and the chain's list of steps. Only chains with a step active where you are are listed; when the
+current step isn't set for this map, the row is faded and does nothing. See
+[Chained macros](Chained-Macros#the-quick-menu).
+
 ![The quick menu with a macro's line preview](../images/quick-menu.png)
 
 ## On-screen buttons
@@ -302,6 +319,13 @@ or open a folder's list, without opening the library or a menu.
   take your keys. Only a click that **starts** on a button sends: if you drag on the game world
   (turning the camera) and let go over a button or a row, nothing is sent. Nothing sends by
   itself: one click, one macro.
+
+**A chain's window:** a [chain](Chained-Macros) can have a window too (tick **Show a button on the
+screen** in its details, or use **New** > **Button**): the chain's name and step, a button that
+sends the current step, and **Prev** and **Next** buttons that move along the chain without
+sending. It's moved, locked and hidden like any on-screen button, and a click only counts when it
+starts on the button. Every button and mouse-over of it is described in
+[Chained macros](Chained-Macros#the-chain-window-on-the-screen).
 
 On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
 **Advanced options** on or off. Exports leave them out.

@@ -225,7 +225,8 @@ namespace OnScreenButtons
     {
         if (f.InTrash) return EState::Trashed;
         if (!f.Exists) return EState::Missing;
-        if (f.IsFolder) return f.HasActive ? EState::Ready : EState::Empty;
+        if (f.IsChain && !f.HasSteps) return EState::Empty;
+        if (f.IsFolder && !f.IsChain) return f.HasActive ? EState::Ready : EState::Empty;
         if (f.Blocked) return EState::Blocked;
         return f.ActiveHere ? EState::Ready : EState::Inactive;
     }

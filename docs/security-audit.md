@@ -136,7 +136,9 @@ around it.
   comment at the top of that file and a row in the "Tuning decisions" table of
   [security-findings.md](security-findings.md).
 - clangd lines with `tweak: ... FAIL` are clangd testing its own refactorings, not problems in
-  the code; `run_audit.ps1` leaves them out.
+  the code. Since 2026-12-17 (owner) `run_audit.ps1` runs clangd with `--check-locations=false`,
+  so these self-tests don't run at all: clangd still parses every file and reports its errors.
+  The self-tests took about 10 minutes on `Ui.cpp` and pushed CI past its 30-minute limit.
 - A claude-security patch is a suggestion: check it against `CLAUDE.md` (input safety rules, no
   new libraries, C++17, nothing in `vendor/`) before applying it.
 
