@@ -144,8 +144,22 @@ static void TestChainButtonState()
     CHECK(StateOf(f) == EState::Trashed);
 }
 
+static void TestKeyTarget()
+{
+    using ChainSteps::KeyTarget;
+    CHECK(KeyTarget(0, {}) == 0);                 // no chain window shown
+    CHECK(KeyTarget(0xa, {}) == 0);               // the last-used one isn't shown
+    CHECK(KeyTarget(0, {0xa}) == 0xa);            // the only one shown
+    CHECK(KeyTarget(0xb, {0xa}) == 0xa);          // the last-used one is hidden: the only one shown
+    CHECK(KeyTarget(0, {0xa, 0xb}) == 0);         // several, none used yet: nothing moves
+    CHECK(KeyTarget(0xc, {0xa, 0xb}) == 0);       // several, the last-used one hidden: nothing
+    CHECK(KeyTarget(0xb, {0xa, 0xb}) == 0xb);     // several: the last used
+    CHECK(KeyTarget(0xa, {0xa, 0xb, 0xc}) == 0xa);
+}
+
 void RunChainStepsTests()
 {
+    TestKeyTarget();
     TestResolve();
     TestMoves();
     TestJson();

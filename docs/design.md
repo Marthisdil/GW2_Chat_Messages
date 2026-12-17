@@ -1605,6 +1605,36 @@ time, counted in the limit of 50).
  ┃     Pylons: split up       ┃       the main button across the window, its label centred (bar in its
  [< Prev]              [Next >]       first line's channel colour); on the last step: [< Prev] [Start over] [Next >]
 ```
+**Keys and the title row (owner, 2026-12-17, after testing PR 257):**
+- **A little space between the name and the counter:** `font * 0.75` (it follows the text size),
+  in place of the item spacing.
+- **The title row drags the window** while it's unlocked, as the grip does (the grip stays, so the
+  window looks like the other on-screen buttons). It's an invisible button over the row, up to
+  the window's right edge, with the name and counter drawn under it: it's active only when the
+  press began on it (SEC-071's rule), so a camera drag that ends over it moves nothing; a click
+  alone does nothing (the drag starts past ImGui's drag threshold, from where the press began, so
+  a click never changes the saved place). The main button's tooltip says "Drag the grip on its left or its title to
+  move it." Locked, the title row doesn't drag.
+- **Keybinds for Prev and Next:** two Nexus InputBinds, **Chained macros: previous step**
+  (`KB_CHATMSG_CHAIN_PREV`) and **Chained macros: next step** (`KB_CHATMSG_CHAIN_NEXT`), registered
+  with `"(null)"` (no default key), deregistered in `AddonUnload`; the handler only sets an atomic,
+  and the render thread applies it (`Ui::ChainKey`, in `DrawScreenButtons`). Nexus' API v6 has no
+  sections for an addon's keybinds, so the names start alike. They do exactly what **< Prev** and
+  **Next >** do (one step, nothing sent; nothing on the first or the last step; no Start over key).
+  **Which chain** (owner's choice of two: this, or a pair of keybinds per chain, rejected because
+  Nexus would keep a deleted chain's binds and the list would grow): the chain window **last used**
+  (its main button, Prev, Next or Start over clicked, dragged, or turned on by its box or **New** >
+  **Button**), else the only chain window shown, else none: with several windows and none used,
+  a press moves nothing (`ChainSteps::KeyTarget`, tested). Only a chain whose window is on the
+  screen now (not hidden by its box, the show/hide keybind, loading screens, character select or
+  cutscenes; not in the trash bin; not in its first unseen frames), and never while the game's chat
+  box is open (MumbleLink's `IsTextboxFocused`: a key typed into a message moves nothing).
+  Remembered for the session only (nothing saved). With two or
+  more chain windows shown, the target's name is underlined in the Chains node's light blue, and
+  its title tooltip says "The Prev and Next keybinds move this chain." The 2026-12-04 decision "no
+  hotkeys in chains" still holds: a chain's macros have no hotkey, and these keys never send.
+  Advanced options: **no** (they only move the step, like the buttons; no default key).
+
 **Layout (owner, 2026-12-17, after testing PR 255):** the title row is drawn in the normal text
 colour (`ImGuiCol_Text`), not the disabled grey, so it reads on dark and light themes and under
 Pie UI's. The main button spans the window with its label centred. **< Prev** sits at the bottom
@@ -1636,7 +1666,8 @@ changed.
 - **Start over:** only on the last step; back to step 1. Hover: step 1's macro, "Click to go back
   to the first step. Nothing is sent."
 - **The title row's tooltip** is the current step's, with "The chain's name and its step.
-  Right-click for Start over."
+  Right-click for Start over." (with "The Prev and Next keybinds move this chain." when it's the
+  keys' chain and another chain window is shown). Dragging it moves the window (above).
 - **Right-click** anywhere on the window (title, main button, Prev, Next, grip): **Start over**
   (greyed on step 1), **Lock** / **Unlock**, **Hide this button**, **Open in the library**.
 - **A chain in the trash bin:** its window is greyed ("It's in the trash bin: restore it to use
@@ -1671,7 +1702,9 @@ always through `SendMacro`. `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `Ch
 `PasteRules`, `Clipboard` and `TextInput` are unchanged; no key or message is stopped; the windows
 never take the keyboard.
 
-**Saved files:** additive. `settings.json` gets `"chain_positions"`; `macros.json` has no new field
+**Saved files:** additive. (The Prev and Next keybinds and the title drag save nothing new: the
+keys are Nexus', in its `InputBinds.json`, and a dragged window's place is the button entry's.)
+`settings.json` gets `"chain_positions"`; `macros.json` has no new field
 (an example chain makes a new player's library format 2, which is how chains are saved anyway: an
 older build would open it read-only); exports are unchanged (the step is the player's, never
 exported).

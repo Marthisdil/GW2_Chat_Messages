@@ -118,7 +118,7 @@ current build.
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | Not run yet | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
-| 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note and a random-line macro. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18: session M's text sizes. All new (2026-12-16). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
+| 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note and a random-line macro. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
@@ -947,6 +947,35 @@ Next at its left and right edges, Start over never over either), a long chain na
 (the tooltip shows it in full), the window still drags and stays on the screen, and the quick menu's
 Chains row, its tooltip and the chain's details (**Start over**, "Step 2/4") fit.
 
+**AQ19. The title row: a little space, and it drags.** *(new, 2026-12-17)* On `Meta`'s window:
+between the name `Meta` and `1/4` there's a clear gap (about the width of two letters), also at
+the biggest and the smallest text size (session M). With the window unlocked, press on the title
+row and drag: the window follows and can't leave the screen; let go and change map or restart:
+it's where you left it. A click on the title alone does nothing (no send, no step, and the window
+doesn't shift). Hold the left
+mouse button on the game world (the camera turns) and let go over the title row: the window
+doesn't move. Hover the main button: its tooltip ends "Drag the grip on its left or its title to
+move it. Right-click for more." Right-click > **Lock**: the title row no longer drags (the grip is
+gone too); **Unlock** again. The dotted grip still drags as before.
+
+**AQ20. Keys for Prev and Next.** *(new, 2026-12-17)* In Nexus > Options > Keybinds, this addon's
+list has **Chained macros: previous step** and **Chained macros: next step**, next to each other,
+with no key. Set free keys for both (e.g. Ctrl+Shift+F3 and Ctrl+Shift+F4). With only `Meta`'s
+window shown, on `1/4`: press the next-step key: `2/4`, nothing is sent (no line in Say, nothing
+in the send log); again to `4/4`; once more: it stays `4/4`. The previous-step key goes back to
+`3/4`; on `1/4` it does nothing. The library's "(current step)" mark follows. Tick a second chain's
+box (it's the one the keys move now, since you just turned it on): both names show, the second
+one's name is underlined in light blue, and hovering its title says "The Prev and Next keybinds
+move this chain."; press next-step: only the second chain moves. Click **Next >** on `Meta`'s
+window: the underline moves to `Meta`, and the keys now move `Meta`. Drag the second window by its
+grip: the keys move it. Hide `Meta`'s window (right-click > **Hide this button**): the keys move
+the second one, and with one window left nothing is underlined. Press your **Show/hide on-screen
+buttons** key to hide them all: the step keys do nothing; show them again. Restart the game with
+two chain windows shown and press next-step before clicking either: neither moves; click one,
+then it does. Open the game's chat and type a message, pressing the step keys in it: the chain
+doesn't move (whatever the keys type in the message is Nexus' and the game's business).
+Set the keys back to none afterwards if you like.
+
 ### P. Search box
 
 P7 and P10 are back for a re-test (2026-12-16: the quick menu window). Every other P check passed
@@ -1472,7 +1501,7 @@ AM1  AM2  AM3  AM4  AM5  AM6  AM7  AM8  AM9 (any key or click where it shouldn't
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 AO1  AO2  AO3  AO4  AO5  AO6
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14
-AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18
+AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Z5

@@ -6281,6 +6281,12 @@ namespace
     OnScreenButtons::List s_Buttons;
     bool                  s_ButtonsAllShown      = true;  // "Show/hide on-screen buttons" (settings.json "screen_buttons_shown")
     bool                  s_ButtonsToggleRequest = false; // its keybind was pressed (entry.cpp)
+    // The "Chained macros: previous/next step" keybinds (entry.cpp): they move the chain window last
+    // used (ChainSteps::KeyTarget), this session only.
+    int                   s_ChainKeyRequest = 0;  // -1 Prev, +1 Next, applied in DrawScreenButtons
+    uint64_t              s_ChainKeyLast    = 0;  // the chain window last clicked, dragged or turned on
+    uint64_t              s_ChainKeyTarget  = 0;  // what the keybinds move, from the last frame's windows
+    std::vector<uint64_t> s_ChainWinsShown;       // the chain windows drawn in the last frame (kept: no allocation per frame)
     uint64_t              s_OpenInLibraryId      = 0;     // a button's "Open in the library": applied before the library draws
 
     // What each button points at, found once per library change or list change (never a walk of
@@ -6410,6 +6416,7 @@ namespace
         }
         if (r == OnScreenButtons::ESet::Changed)
         {
+            if (aOn && aNode.IsChain()) s_ChainKeyLast = aNode.Id; // the chain keybinds move the window just turned on
             if (aOn) SetScreenButtonsShown(true); // hidden with the keybind: ticking one shows them again
             SaveScreenButtons();
         }
@@ -6446,6 +6453,7 @@ namespace
         QuickWindow::Vec DragMouse;
         ImVec2           FaceMin, FaceMax; // the button itself, for its folder window's place
         bool             Hovered   = false;
+        bool             TitleHeld = false; // a chain's window: its title row is being dragged (set by DrawChainFace)
         // The label, cut to fit, kept until the name or the text size changes.
         std::string      LabelFor;
         float            LabelFont = 0.0f;
@@ -6717,16 +6725,22 @@ namespace
                 if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
                 ImGui::SameLine();
             }
+            w.TitleHeld = false;
             clicked = aFace();
             if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
             const ImVec2 mouse = ImGui::GetIO().MousePos;
-            if (gripHeld)
+            // A chain's title row drags it too (owner, 2026-12-17), only while unlocked and only by a
+            // press that began on it (an ImGui item is only active then: SEC-071).
+            if (gripHeld || (!aEntry.Locked && w.TitleHeld))
             {
                 if (!w.Dragging) // the drag starts: the window follows the pointer from where it was grabbed
                 {
                     w.Dragging  = true;
                     w.DragFrom  = w.Pos;
-                    w.DragMouse = {mouse.x, mouse.y};
+                    // From where the press began: the title only starts dragging past ImGui's drag
+                    // threshold, and the window still follows the point that was grabbed.
+                    const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+                    w.DragMouse = {press.x, press.y};
                 }
                 w.Pos = QuickWindow::Clamp({w.DragFrom.X + mouse.x - w.DragMouse.X, w.DragFrom.Y + mouse.y - w.DragMouse.Y}, w.Size, screen);
             }
@@ -6834,10 +6848,12 @@ namespace
         return aOn && clicked && OnScreenButtons::PressStartedIn({press.x, press.y}, {mn.x, mn.y}, {mx.x, mx.y});
     }
 
-    EChainAct DrawChainFace(ButtonWin& aWin, const Node& aChain, OnScreenButtons::EState aState, bool aBusy, bool aLocked)
+    // aKeyTarget: the chain keybinds move this chain and another chain window is shown (its name is
+    // underlined then, so the player can see which one the keys move).
+    EChainAct DrawChainFace(ButtonWin& aWin, const Node& aChain, OnScreenButtons::EState aState, bool aBusy, bool aLocked, bool aKeyTarget)
     {
         EChainAct act = EChainAct::None;
-        const char* more = aLocked ? T("Right-click for more.") : T("Drag the grip on its left to move it. Right-click for more.");
+        const char* more = aLocked ? T("Right-click for more.") : T("Drag the grip on its left or its title to move it. Right-click for more.");
         const size_t count = aChain.Children.size();
         const int step = ChainStep(aChain);
         const float font = ImGui::GetFontSize();
@@ -6878,10 +6894,12 @@ namespace
         const char* overLabel = T("Start over");
         const auto buttonW = [&](const char* l) { return ImGui::CalcTextSize(l, nullptr, true).x + style.FramePadding.x * 2.0f; };
         const bool canStartOver = count > 1;
+        // A little room between the name and the step counter (owner, 2026-12-17): it follows the text size.
+        const float titleGap = std::floor(font * 0.75f);
+        const float nameW    = ImGui::CalcTextSize(aWin.Title.c_str()).x;
+        const float titleX   = ImGui::GetCursorPosX() - ImGui::GetCursorStartPos().x; // after the grip, on the same line
         OnScreenButtons::ChainWidths widths;
-        // The title row starts after the grip (drawn before this, on the same line).
-        widths.Title     = ImGui::GetCursorPosX() - ImGui::GetCursorStartPos().x + ImGui::CalcTextSize(aWin.Title.c_str()).x +
-                           style.ItemSpacing.x + aWin.CounterW;
+        widths.Title     = titleX + nameW + titleGap + aWin.CounterW;
         widths.Step      = count ? ScreenFaceWidth(aWin.StepsTextW, false) : ImGui::CalcTextSize(T("No macros yet")).x;
         widths.Prev      = buttonW(prevLabel);
         widths.Next      = buttonW(nextLabel);
@@ -6890,14 +6908,32 @@ namespace
         const OnScreenButtons::ChainRows rows = OnScreenButtons::ChainLayout(widths);
 
         // The title row: the chain's name and the step counter, in the normal text colour (readable
-        // on every theme, Pie UI's included).
+        // on every theme, Pie UI's included). An invisible button over the row, up to the window's
+        // right edge, takes the press: it drags the window while unlocked (DrawScreenButtonWindow).
         ImGui::BeginGroup();
         ImGui::TextUnformatted(aWin.Title.c_str());
-        ImGui::SameLine();
+        ImGui::SameLine(0.0f, titleGap);
         ImGui::TextUnformatted(ChainSteps::Counter(step, count).c_str());
         ImGui::EndGroup();
-        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
-            ChainTooltip(aChain, step, step, aState, T("The chain's name and its step. Right-click for Start over."), more);
+        const ImVec2 titleMin = ImGui::GetItemRectMin(), titleMax = ImGui::GetItemRectMax();
+        // The row's bottom (the grip is a frame tall, the text less): the invisible button keeps it,
+        // so the main button stays below the grip.
+        const float rowBottom = ImGui::GetCursorScreenPos().y - style.ItemSpacing.y;
+        if (aKeyTarget)
+        {
+            const float thick = std::max(1.0f, std::floor(Px(1.0f)));
+            ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(titleMin.x, titleMax.y - thick), ImVec2(titleMin.x + nameW, titleMax.y),
+                                                      ImGui::GetColorU32(kChainsColor));
+        }
+        ImGui::SetCursorScreenPos(titleMin);
+        ImGui::InvisibleButton("##title", ImVec2(std::max(titleMax.x - titleMin.x, rows.Width - titleX), std::max(rowBottom - titleMin.y, 1.0f)));
+        // It drags only once the pointer moves (a plain click keeps the window's place as it is).
+        aWin.TitleHeld = !aLocked && ImGui::IsItemActive() && (aWin.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
+        if (!aWin.TitleHeld && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+            ChainTooltip(aChain, step, step, aState,
+                         aKeyTarget ? T("The chain's name and its step. The Prev and Next keybinds move this chain. Right-click for Start over.")
+                                    : T("The chain's name and its step. Right-click for Start over."),
+                         more);
         if (RightClickedHere()) ImGui::OpenPopup("##btnctx"); // every part of the window has the menu
 
         // The main button: the current step's macro.
@@ -6966,6 +7002,9 @@ namespace
         if (!s_ButtonsAllShown || !gameplay || s_Buttons.CountShown() == 0)
         {
             if (s_FolderWin.Open) CloseFolderWindow();
+            s_ChainKeyRequest = 0; // the chain keybinds move only a chain whose window is on the screen
+            s_ChainKeyTarget  = 0;
+            s_ChainWinsShown.clear();
             const QuickWindow::Vec screen = ScreenSize();
             bool moved = false;
             for (auto& kv : s_ButtonWins)
@@ -6982,6 +7021,8 @@ namespace
         uint64_t act = 0;
         EButtonAct what = EButtonAct::None;
         const std::vector<OnScreenButtons::Entry>& entries = s_Buttons.Entries();
+        const bool markTarget = s_ChainWinsShown.size() > 1; // last frame's: underline the keybinds' chain
+        s_ChainWinsShown.clear();
         for (size_t i = 0; i < entries.size(); i++)
         {
             const OnScreenButtons::Entry& e = entries[i];
@@ -6995,7 +7036,7 @@ namespace
             const bool clicked = DrawScreenButtonWindow(e, i, w, ref, [&]() {
                 if (chain)
                 {
-                    chainAct = DrawChainFace(w, *ref.Item, state, busy, e.Locked);
+                    chainAct = DrawChainFace(w, *ref.Item, state, busy, e.Locked, markTarget && e.Id == s_ChainKeyTarget);
                     return chainAct != EChainAct::None;
                 }
                 const bool c = DrawScreenButtonFace(w, ref, state, busy);
@@ -7009,6 +7050,8 @@ namespace
             }
             if (chain)
             {
+                if (w.Appearing == 0) s_ChainWinsShown.push_back(e.Id); // seen: a window still settling isn't moved by the keys
+                if (clicked || w.Dragging || a == EButtonAct::StartOver) s_ChainKeyLast = e.Id; // the chain keybinds move it now
                 // Prev, Next and Start over only move the step (they work while the step can't be
                 // sent here); the main button sends the current step and never moves it.
                 if (!clicked) continue;
@@ -7040,6 +7083,22 @@ namespace
             {
                 CloseFolderWindow();
                 SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
+            }
+        }
+        // The chain keybinds: Prev or Next of the chain window last used, or of the only one shown
+        // (ChainSteps::KeyTarget). They only move the step, as the window's buttons do; never a send.
+        s_ChainKeyTarget = ChainSteps::KeyTarget(s_ChainKeyLast, s_ChainWinsShown);
+        if (s_ChainKeyRequest != 0)
+        {
+            const int dir = s_ChainKeyRequest;
+            s_ChainKeyRequest = 0;
+            // Not while the game's chat box is open: a key typed into a message never moves a chain.
+            if (const Node* chain = s_ChainKeyTarget && !ChatOpen() ? ButtonRefOf(s_ChainKeyTarget).Item : nullptr; chain && chain->IsChain())
+            {
+                s_ChainKeyLast = s_ChainKeyTarget;
+                const int step = ChainStep(*chain);
+                const size_t count = chain->Children.size();
+                if (dir < 0 ? ChainSteps::HasPrev(step, count) : ChainSteps::HasNext(step, count)) SetChainStep(*chain, step + dir);
             }
         }
         DrawFolderWindow(here);
@@ -11467,6 +11526,10 @@ void Ui::Shutdown()
     s_Buttons = OnScreenButtons::List{};
     s_ButtonsAllShown = true;
     s_ButtonsToggleRequest = false;
+    s_ChainKeyRequest = 0;
+    s_ChainKeyLast    = 0;
+    s_ChainKeyTarget  = 0;
+    s_ChainWinsShown  = {};
     s_OpenInLibraryId = 0;
     s_Picker = ButtonPickerState{};
     s_ButtonRefs.clear();
@@ -11630,6 +11693,11 @@ void Ui::RenderQuickAccessMenu()
 void Ui::ToggleScreenButtons()
 {
     s_ButtonsToggleRequest = true; // DrawScreenButtons shows or hides them
+}
+
+void Ui::ChainKey(int aDir)
+{
+    s_ChainKeyRequest = aDir < 0 ? -1 : 1; // DrawScreenButtons moves the chain (ChainSteps::KeyTarget)
 }
 
 void Ui::ToggleQuickMenu()

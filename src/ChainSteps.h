@@ -49,6 +49,13 @@ namespace ChainSteps
     // "2/4" (the step counted from 1). "0/0" for an empty chain.
     std::string Counter(int aIndex, size_t aCount);
 
+    // The "Chained macros: previous/next step" keybinds (Nexus InputBinds, entry.cpp): which chain
+    // they move. aShown: the chains whose window is on the screen now, in the button list's order.
+    // The last-used chain (aLast: the window last clicked, dragged or turned on) when it's shown,
+    // else the only shown chain, else none (0): with several windows and none used yet, a key
+    // press moves nothing rather than a chain the player didn't pick.
+    uint64_t KeyTarget(uint64_t aLast, const std::vector<uint64_t>& aShown);
+
     class Positions
     {
     public:

@@ -19,6 +19,7 @@ namespace Ui
     void  RenderQuickAccessMenu(); // QuickAccess_AddContextMenu callback: the library as nested menus
     void  ToggleQuickMenu();       // opens (at the mouse, or its remembered spot) or closes the quick menu window
     void  ToggleScreenButtons();   // shows or hides every on-screen button (its keybind, the Quick Access menu)
+    void  ChainKey(int aDir);      // the "Chained macros: previous/next step" keybinds: -1 or +1, applied in the next frame
 
     void  ToggleMainWindow();
     void  ToggleSettingsWindow(); // our own Settings window: the options page's settings, one click away

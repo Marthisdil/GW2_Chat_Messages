@@ -49,6 +49,9 @@ In **Nexus > Options > Keybinds** you can set keys for:
 - **Show/hide Chat Messages library**
 - **Open Chat Messages quick menu** (opens the [quick menu window](Sending-Macros#the-quick-menu-window); press it again to close it)
 - **Show/hide Chat Messages settings** (the addon's [Settings window](The-Macro-Library#settings))
+- **Show/hide on-screen buttons** (every [on-screen button](Sending-Macros#on-screen-buttons) and chain window)
+- **Chained macros: previous step** and **Chained macros: next step** (Prev and Next of the
+  [chain window](Chained-Macros#keys-for-prev-and-next) you used last; they never send)
 
 None has a key by default. Your macro hotkeys are set in the addon itself (see
 [Sending macros](Sending-Macros)), not here.
