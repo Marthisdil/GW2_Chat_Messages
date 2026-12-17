@@ -88,8 +88,8 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL) |
 | [SEC-070](#sec-070) | 2026-12-16 02:41 | Info | `src/Ui.cpp` (`DrawPinnedSettings`) | `i + 1` added in `int` before the cast to `size_t` (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #243, commit `35c9ef1`, build `e764645` |
 | [SEC-071](#sec-071) | 2026-12-16 14:50 | Medium | `src/Ui.cpp` (`DrawMenuMacro`, `BeginMenuList`) | The new quick menu window sent a row on a left-button release over it that started elsewhere (a camera drag on the game), and its list took clicks while it was still unseen | Fixed | PR #245, commit `8de2c83`, build `aabafad` (never in a published DLL) |
-| [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, before merging |
-| [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, before merging |
+| [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9` |
+| [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1385,7 +1385,7 @@ triage stands as first written.
   analyzer can't tell the second call returns the same non-null pointer.
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #252 before merging: the result is kept in one pointer and checked
-  once. Commit and first build recorded at the merge cleanup. Not released yet.
+  once. Commit `e71ecc7`, first build `6ead0c9` (`main`, 2026-12-16). Not released yet.
 
 ### SEC-073
 
@@ -1398,8 +1398,8 @@ triage stands as first written.
 - **Decision:** fix it on the same branch, without reordering the other fields (their order
   follows the folder/macro grouping the comments describe).
 - **Status:** Fixed in PR #252 before merging: `Chain` moved next to `RandomLine`, into the
-  padding that bool already had. Commit and first build recorded at the merge cleanup. Not
-  released yet.
+  padding that bool already had. Commit `e71ecc7`, first build `6ead0c9`
+  (`main`, 2026-12-16). Not released yet.
 
 ## Scan log
 
