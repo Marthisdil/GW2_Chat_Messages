@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- **The settings' tabs stay at the top.** In the Settings window and on the addon's page in
+  Nexus > Options, only the tab's contents scroll now, and each tab remembers how far down you
+  were. The version and the links are at the end of every tab.
 - **The library is sorted A-Z by default.** Folders come first, then macros (and in **Chains**,
   folders, then chains), at every level: case and accents are ignored and numbers are in number
   order ("Boss 2" before "Boss 10"). New, renamed, moved and imported items take their place on

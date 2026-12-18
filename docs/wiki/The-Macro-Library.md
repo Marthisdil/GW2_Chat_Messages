@@ -351,6 +351,8 @@ Both show the same settings, in five tabs: a change in one shows in the other at
 - **Backups** and **Restore:** see [Backups and Restore](Backups-and-Restore).
 
 The tabs are framed boxes at the top; the selected one is filled and joins the line under them.
+They stay at the top while you scroll: only the tab's contents scroll, and each tab remembers how
+far down you were. The addon's version, its build and the links are at the end of every tab.
 Each tab is split into titled sections. Where a setting has a longer explanation, hover the grey
 **(?)** after it: the explanation opens beside or below the mouse cursor, never under it, at any
 interface size and with any mouse contrast setting (this goes for all of the addon's tooltips).

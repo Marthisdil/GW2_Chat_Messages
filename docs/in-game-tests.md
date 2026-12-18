@@ -138,7 +138,7 @@ current build.
 | 39 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
 | 40 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 41 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. All new (2026-12-04). | AC1 to AC3 passed (`44fe326`, in Done). AC4 not run yet. | Can wait |
+| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17. | AC1 to AC3 passed (`44fe326`, in Done). AC4 and AC5 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -1601,7 +1601,7 @@ log mentioning Pie UI or `Chat Messages`.
 
 ### AC. Settings tabs and tooltips
 
-New, 2026-12-04. AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
+New, 2026-12-04 (AC5 2026-12-17). AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
 
 **AC4. Restore tab columns.** *(new, 2026-12-04)* Needs at least one backup and one safety copy
 (session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
@@ -1611,6 +1611,20 @@ one line; only then does blank space grow after the button. Making it narrow aga
 blank space first, then **Type** (it wraps between words while there's room for a word). The
 columns never flicker while you hold the window still. Try the smallest Text size, German,
 French and Spanish (session Q), and **Advanced options** on: the same.
+
+**AC5. The tabs stay at the top.** *(new, 2026-12-17)* With **Advanced options** off, at the
+biggest **Text size**, open the Settings window (the gear) and make it short, so the **General**
+tab doesn't fit. Scroll down with the mouse wheel and by dragging the scroll bar: only the tab's
+contents move; the five tabs and the line under them stay at the top, and the scroll bar starts
+just under that line. The version, the build and the two links are at the end of the tab's
+contents (scroll to the bottom). Scroll **General** halfway, open **Library**, scroll it to the
+end, then go back to **General**: it's still halfway, and **Library** is still at its end when
+you open it again. In the **Restore** tab (with a backup), **Restore...** still opens its
+confirmation in front, and **Cancel** closes it. Drag a pinned favourite's handle in **Library**
+(session AL): the drop line still shows. Then the same on the addon's page in **Nexus >
+Options**: the grey "also under the gear" line and the tabs stay put while the tab scrolls, and
+the page itself doesn't scroll (or only a little, when Nexus' window is very short). Tick
+**Advanced options**, and try Pie UI's colours (session AA) and the smallest Text size: the same.
 
 ## Report template
 
@@ -1638,7 +1652,7 @@ S1  S2  S3
 AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
 Q6  Q7  Q9   Translations that read oddly:
 AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
-AC4
+AC4  AC5
 Nexus log warnings:
 ```
 
