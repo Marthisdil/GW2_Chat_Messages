@@ -116,9 +116,13 @@ switches the model in the app. Claude can't do it unasked.
   - code reviews and security reviews or scans;
   - new features or bigger changes in `Ui.cpp`;
   - design decisions and anything about saved-file formats.
+- **Haiku:**
+  - viewing or showing the todo list (`docs/todo.md`), read only (owner, 2026-12-18).
 - **Sonnet:**
   - merge cleanups, publishing the wiki, restore zips;
-  - todo and docs-only PRs, translations;
+  - todo and docs-only PRs, translations. Every change to the todo list runs in a Sonnet
+    session (owner, 2026-12-18), also one asked for inside a Haiku session: that session never
+    edits `docs/todo.md`, it starts a new Sonnet sub-session for the change;
   - screenshot and in-game-test list updates, small fixes outside the input path.
 - **Ask before starting, only at a break:** at the start of a new session or a big new task,
   the first reply names the model the task needs. If the session is on another one, it stops
