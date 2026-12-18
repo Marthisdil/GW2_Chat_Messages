@@ -4,9 +4,7 @@ Chat macros for Guild Wars 2, as a [Nexus](https://raidcore.gg/Nexus) addon.
 
 **New here? Read the [Quick start guide](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Quick-Start-Guide).**
 
-> **Status:** early releases. They're tested in game, but think of them as a beta: please
-> [report](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Reporting-a-Problem) anything
-> odd. Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
+> Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
 
 ## What it does
 
@@ -22,8 +20,8 @@ chat for you, from a hotkey, a menu or a button.
   stands out.
 - **Chains:** put macros in order in a chain under **Chains** in the library, for a meta train or
   another event. Chain macros have no hotkeys, so nothing is sent out of order. Drag macros in,
-  copy them, or make a chain from a folder. A window to step through a chain with Prev and Next
-  comes in a later update.
+  copy them, or make a chain from a folder. A small on-screen window shows the current step:
+  one button sends it, and Prev and Next move along the chain.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text

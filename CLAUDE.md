@@ -538,7 +538,7 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `.Beta` suffix in the version text, the DLL's Properties, the release title or `{nexus}`; date
   and time both UTC). The channel is kept apart. **Channels (owner,
   2026-12-07):** releases for players are `Rel` (full GitHub releases, offered by Nexus to
-  everyone; the first one is presented as a beta); test builds are `Dev` pre-releases (Nexus
+  everyone); test builds are `Dev` pre-releases (Nexus
   offers them only to players who allow pre-release updates for the addon). `Beta` isn't used
   for now. For every release run `tools\set_version.ps1 -Channel Rel` (or `-Channel Dev` for a
   test build) and commit

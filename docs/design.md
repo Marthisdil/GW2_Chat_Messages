@@ -2802,7 +2802,7 @@ The options page also links the repository (`kRepositoryUrl`).
   and `Beta` builds are published as GitHub pre-releases (Nexus offers those only to users who
   allow pre-release updates for the addon); `Rel` builds as normal releases.
 - **Which channel (owner, 2026-12-07):** releases for players are `Rel`, starting with the first
-  public release (presented to players as a beta: expect rough edges, please report them). Test
+  public release. Test
   builds between them are `Dev` pre-releases, with a higher version than the last `Rel` (the
   date does that). `Beta` isn't used for now: under `docs/security-audit.md` every Beta needs
   the full audit, which is too much for test builds.

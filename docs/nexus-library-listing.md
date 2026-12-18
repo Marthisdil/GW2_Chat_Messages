@@ -59,11 +59,6 @@ Paste as the page's text (it's plain Markdown).
 **GW2 Chat Messages** keeps your chat macros in a library you organise yourself, and types
 them into chat for you, from a hotkey, a menu or a button.
 
-> **First public release.** Sending, hotkeys, the quick menu, the editor, saving and backups
-> have been tested in game; a few extras are still being tested. Think of this release as a
-> beta: please report anything odd on
-> [GitHub](https://github.com/Marthisdil/GW2_Chat_Messages/issues).
-
 ### What it does
 
 - **Folders:** keep macros in folders up to 6 levels deep (expansion › map › event), drag and
