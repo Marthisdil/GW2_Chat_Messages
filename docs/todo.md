@@ -363,6 +363,56 @@ the search's filters, to tidy a library that has grown.
 **Advanced option?** No: read-only numbers. (Off switch in the settings for those who'd rather
 not keep them.)
 
+**Open questions (2026-12-17, recommendations by Claude; not answered yet, the owner will come
+back to this item later).** Nothing is built. **Model:** Opus (a `Ui.cpp` feature and a
+saved-data decision). Each point is a recommendation, to be confirmed or changed:
+
+1. **Which sends count:** only sends that finished (the sender reported Done, seen in
+   `PollSender`; the moment the send log says **Sent**). Not counted: ignored presses (busy,
+   cooldown, the 1 s guard), refused sends, a macro held for chat until it really goes out, and
+   failed sends (even when line 1 went out before line 2 failed). `Sender` and `SendPlan` stay
+   unchanged. A "Send one line at random" macro counts once per send.
+2. **Where the send started:** Send now, a hotkey, the quick menu and an on-screen button count
+   the same, as one total; no split by source (more data and UI for little gain).
+3. **Chains:** each chain step is its own macro with its own id, so it gets its own count; no
+   separate total for the chain itself.
+4. **Where it's saved:** `settings.json`, a new key `"send_counts"` keyed by the 16-digit hex id:
+   `{"<id>": {"count": 34, "last": "2026-12-17T14:03:00Z"}}`. Not in `macros.json`, so exports,
+   backups and shared libraries never carry it. Keyed by id, a count survives a move, a rename,
+   the trash bin and a restore (from the bin or a backup); a Duplicate or an imported copy gets a
+   new id and starts at 0. Entries for ids that exist nowhere (library, chains, bin) are pruned
+   at load, never during a frame. At most 10,000 entries; bad values are skipped.
+5. **Additive or breaking:** additive (one new `settings.json` key; no format change to
+   `macros.json` or exports; an older build ignores it).
+6. **How it's written:** counts kept in memory on the render thread and changed only when a send
+   finishes; written debounced, one `SaveSetting` at most every 10 s after a finished send and at
+   unload, through the writer thread's existing keyed `settings` job (a burst of sends is one
+   write). Nothing new runs per frame.
+7. **Last-sent time:** yes, kept in UTC like `deleted_at`, shown as "today", "yesterday", "3 days
+   ago", and a date after 60 days, with the exact local time in a tooltip.
+8. **Where it's shown:**
+   - the editor header's grey line under the name: "Sent 34 times · last 3 days ago" or "Never
+     sent" (macros and chain steps only; folders show nothing);
+   - a search filter: a box under **Only active here**, "Only macros not sent in 30 days"
+     (never-sent included, chain steps too; saved as `"unsent_only"`; 30 days fixed);
+   - not shown: no tree column or tooltip (clutter), no "Most used" list in the quick menu
+     (Favourites and Recently sent cover it; could become its own todo item if wanted).
+9. **When counting began:** save the start date (`"send_counts_since"`) and show "Counted since
+   17 Dec 2026" in the settings, so "Never sent" right after the update isn't misleading.
+10. **Reset:** one macro: "Reset send count" in the editor's **...** menu, no confirmation. All:
+    "Clear all send counts" in the settings' Library tab next to Recently sent's **Clear the
+    list**, with a confirmation; it also resets the "since" date.
+11. **Off switch:** a Library tab box "Count how often each macro is sent", on by default. While
+    off: nothing recorded, the header line and the filter box hidden, saved counts kept until
+    cleared (as Advanced options keeps settings).
+12. **Advanced options:** not behind the box (read-only numbers that change nothing about
+    sending).
+
+**How it would be built:** the rules in a new tested module (`src/SendCounts.*`,
+`tests/SendCountsTests.cpp`), small `Ui.cpp` changes (the count added in `PollSender` on Done,
+the header line, the filter, the reset entries), plus `CHANGELOG.md`, the wiki pages,
+`docs/in-game-tests.md` and `docs/screenshots.md`.
+
 ### f) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
 
 A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
