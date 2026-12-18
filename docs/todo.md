@@ -1391,7 +1391,7 @@ Quick Start Guide - generate a new wiki page with a quick start guide - quick st
 ```
 
 
-### i) ~~Sort A-Z by default, manual order as a setting~~ (added 2026-12-13, owner; built 2026-12-17, PR: (to come))
+### i) ~~Sort A-Z by default, manual order as a setting~~ (added 2026-12-13, owner; built 2026-12-17, PR #268)
 
 Details: `docs/design.md`, "Library order" (the setting **Arrange the library by hand**, the
 **Sort A-Z?** window, how an existing library is treated on the first start). In-game session AR
