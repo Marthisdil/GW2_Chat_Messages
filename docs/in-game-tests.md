@@ -406,11 +406,11 @@ open until I send a macro** ticked, **Close the quick menu after this many idle 
 **AM4. Keep-open on and off.** *(re-test, 2026-12-18: Escape and a click on the game world didn't close it with `05e35d1`; fixed)* With **Keep the quick menu open until I send a macro** ticked:
 open the window, click on the game world, on the library window and on the chat bubble icon:
 the window stays open. Click in the window (on its background), then press **Escape**: it
-closes. Untick the option: open the window and click on the game world: it closes. Open it,
+closes. Open it again, click in it, then click on the game world and press Escape: the window
+stays open (the game gets the Escape, as always: a click outside gives the keyboard back to the
+game). Untick the option: open the window and click on the game world: it closes. Open it,
 click a folder: it stays open (a folder isn't a send); click **Open macro library**: it stays
-open too. Press Escape after clicking in it: it closes. Open it, click in it, then click on the game
-world and press Escape: the window stays open (the game gets the Escape, as always: a click
-outside gives the keyboard back to the game). Tick the option again. With the option unticked, a
+open too. Press Escape after clicking in it: it closes. Tick the option again. With the option unticked, a
 click anywhere outside the window closes it, the library's boxes (a macro's note) included: that
 part of the `05e35d1` report was the option working as it should.
 
