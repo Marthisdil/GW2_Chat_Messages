@@ -31,6 +31,7 @@
 #include "imgui_internal.h" // BringWindowToDisplayFront: keep the error window on top
 
 #include "Languages.h"
+#include "LibraryOrder.h"
 #include "Localization.h"
 
 #include "Advanced.h"
@@ -398,6 +399,34 @@ namespace
         s_Dirty  = true;
         s_SaveAt = s_Unloading ? 0.0 : ImGui::GetTime() + kSaveDelaySec; // unloading: saved at once anyway
         ++s_TreeGen;
+    }
+
+    // The library's order (docs/design.md, "Library order"): A-Z, kept so after every change,
+    // unless "Arrange the library by hand" is ticked. The tree itself is sorted (once a frame
+    // at most, before anything is drawn, and only after a change: s_TreeGen), never a chain.
+    bool                 s_ManualSort = false;  // settings.json "manual_sorting"
+    LibraryOrder::Keeper s_SortKeeper;
+    uint64_t             s_SortedGen  = ~0ull;  // s_TreeGen when the library was last kept sorted
+    bool                 s_SortNote   = false;  // this start ticked "Arrange the library by hand" (What's new says so)
+    enum class ESortAsk { None, SortAll, TurnOff };
+    ESortAsk             s_SortAsk    = ESortAsk::None; // the "Sort A-Z?" window's question
+
+    // aParent's children are kept A-Z: their order isn't the player's to change.
+    bool SortedHere(const Node& aParent) { return !s_ManualSort && LibraryOrder::Sortable(aParent); }
+
+    const char* SortedHint()
+    {
+        return T("The library is sorted A-Z. To set your own order, tick \"Arrange the library by hand\"\n"
+                 "in the settings (Library tab).");
+    }
+
+    // Once a frame, before anything is drawn: puts a changed library back in A-Z order. A newer
+    // version's library is read-only and left as it is.
+    void KeepLibrarySorted()
+    {
+        if (s_ManualSort || s_SortedGen == s_TreeGen || s_Tree.FromNewerVersion()) return;
+        if (s_SortKeeper.Run(s_Tree)) MarkDirty();
+        s_SortedGen = s_TreeGen;
     }
 
     // Opens the error window: aAction is what the user did, in their words ("Clicked Export all").
@@ -2649,7 +2678,19 @@ namespace
             uint64_t draggedId;
             std::memcpy(&draggedId, peek->Data, sizeof(draggedId));
             Node* dragged = s_Tree.Find(draggedId);
-            const EDrop drop = aIntoOnly ? EDrop::Into : DropZone(aNode);
+            EDrop drop = aIntoOnly ? EDrop::Into : DropZone(aNode);
+            // Sorted A-Z: a row's place is its name's, so only "into" a folder or a chain counts.
+            if (drop != EDrop::Into && aNode.Parent && SortedHere(*aNode.Parent))
+            {
+                if (aNode.IsFolder()) drop = EDrop::Into;
+                else
+                {
+                    if (dragged != &aNode)
+                        s_DragErrorNext = std::string(T("Drop it onto a folder: the library is sorted A-Z.")) + "\n" + SortedHint();
+                    ImGui::EndDragDropTarget();
+                    return;
+                }
+            }
             Result can = dragged ? s_Tree.CanMove(*dragged, aNode, drop) : Result::Fail("");
             if (can.Ok && dragged != &aNode)
             {
@@ -2730,12 +2771,15 @@ namespace
             const bool  top   = aNode.Parent->Parent == nullptr || aNode.Parent->IsChain();
             const bool  first = sib.front().get() == &aNode;
             const bool  last  = sib.back().get() == &aNode;
-            if (ImGui::MenuItem(T("Move up"), nullptr, false, !s_Search.Active && !(top && first)))
+            const bool  sorted = SortedHere(*aNode.Parent); // greyed: its place is its name's
+            if (ImGui::MenuItem(T("Move up"), nullptr, false, !sorted && !s_Search.Active && !(top && first)))
                 s_Pending = {EAction::Shift, aNode.Id, 0, EDrop::Into, -1};
-            if (first && !top && ImGui::IsItemHovered()) ImGui::SetTooltip(T("It's first in its folder: it moves out of it, just above the folder."));
-            if (ImGui::MenuItem(T("Move down"), nullptr, false, !s_Search.Active && !(top && last)))
+            if (sorted && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", SortedHint());
+            else if (first && !top && ImGui::IsItemHovered()) ImGui::SetTooltip(T("It's first in its folder: it moves out of it, just above the folder."));
+            if (ImGui::MenuItem(T("Move down"), nullptr, false, !sorted && !s_Search.Active && !(top && last)))
                 s_Pending = {EAction::Shift, aNode.Id, 0, EDrop::Into, +1};
-            if (last && !top && ImGui::IsItemHovered()) ImGui::SetTooltip(T("It's last in its folder: it moves out of it, just below the folder."));
+            if (sorted && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", SortedHint());
+            else if (last && !top && ImGui::IsItemHovered()) ImGui::SetTooltip(T("It's last in its folder: it moves out of it, just below the folder."));
         }
         if (ImGui::MenuItem(T("Move to..."))) OpenMoveTo(aNode); // opens a window; the tree is untouched
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Pick a folder (or the top level) from a list to move it there."));
@@ -2790,7 +2834,7 @@ namespace
         }
         if (aNode.IsFolder() && !aNode.IsChain()) // a chain's order is the order it's sent in
         {
-            if (ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aNode.Id};
+            if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aNode.Id}; // sorted already otherwise
             if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, aNode.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
             if (ImGui::MenuItem(T("Collapse all inside"))) s_Pending = {EAction::ExpandAll, aNode.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
         }
@@ -2938,15 +2982,17 @@ namespace
             const ImVec2 rowPos = ImGui::GetCursorScreenPos();
             ImGui::SetCursorScreenPos(ImVec2(s_TreeGripX, rowPos.y));
             const bool canDrag = !s_Search.Active;
-            if (GripHandle("##grip", ImGui::GetTextLineHeight(), canDrag)) s_SelectedId = aNode.Id;
+            const bool sorted  = canDrag && aNode.Parent && SortedHere(*aNode.Parent); // its place is its name's
+            if (GripHandle("##grip", ImGui::GetTextLineHeight(), canDrag && !sorted)) s_SelectedId = aNode.Id;
             if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload())
             {
-                if (canDrag) ImGui::SetTooltip("%s", T("Drag to move it"));
+                if (sorted) ImGui::SetTooltip("%s\n%s", T("Drag the row onto a folder to move it there."), SortedHint());
+                else if (canDrag) ImGui::SetTooltip("%s", T("Drag to move it"));
                 else ImGui::SetTooltip("%s", Search::Trim(s_SearchBuf).empty()
                                                  ? T("Untick \"Only active...\" above the tree to drag and drop.")
                                                  : T("Clear the search to drag and drop."));
             }
-            if (canDrag) DragSourceFor(aNode);
+            if (canDrag && !sorted) DragSourceFor(aNode);
             ImGui::SameLine();
             ImGui::SetCursorScreenPos(rowPos);
         }
@@ -3365,7 +3411,7 @@ namespace
                 s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewFolder};
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
             ImGui::Separator();
-            if (ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, chains.Id};
+            if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, chains.Id}; // sorted already otherwise
             if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, chains.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
             if (ImGui::MenuItem(T("Collapse all inside"))) s_Pending = {EAction::ExpandAll, chains.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
             ImGui::EndPopup();
@@ -3427,8 +3473,11 @@ namespace
             ImGui::Separator();
             if (ImGui::MenuItem(T("Expand all")))   s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
             if (ImGui::MenuItem(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
-            if (ImGui::MenuItem(T("Sort A-Z")))     s_Pending = {EAction::Sort, 0};
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
+            if (s_ManualSort) // sorted already otherwise
+            {
+                if (ImGui::MenuItem(T("Sort A-Z"))) s_SortAsk = ESortAsk::SortAll; // asks first
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
+            }
             ImGui::EndPopup();
         }
         if (!s_Search.Active && ImGui::BeginDragDropTarget())
@@ -3448,7 +3497,7 @@ namespace
                         // The marker goes where it will land: under the last row of the tree.
                         const ImVec2 min = ImGui::GetItemRectMin();
                         DrawDropLine(min.x + gripIndent, ImGui::GetItemRectMax().x, min.y - ImGui::GetStyle().ItemSpacing.y * 0.5f);
-                        s_DragHintNext = T("At the end of the top level");
+                        s_DragHintNext = s_ManualSort ? T("At the end of the top level") : T("To the top level");
                         if (p->IsDelivery()) s_Pending = {EAction::Move, draggedId, 0, EDrop::Into};
                     }
                 }
@@ -3517,14 +3566,9 @@ namespace
                 }
             }
             break;
-        case EAction::Sort: // 0: the whole library and the folders of chains (the empty space's menu), as the toolbar's Sort A-Z
-            if (a.Id == 0)
-            {
-                s_Tree.SortChildren(s_Tree.Root(), true);
-                s_Tree.SortChildren(s_Tree.Chains(), true); // never inside a chain: its order is the sending order
-                MarkDirty();
-            }
-            else if (Node* node = s_Tree.Find(a.Id)) { s_Tree.SortChildren(*node, false); MarkDirty(); }
+        case EAction::Sort: // a folder's (or the Chains node's) "Sort contents A-Z"; the whole library is DrawSortAskWindow's
+            if (Node* node = s_Tree.Find(a.Id))
+                if (LibraryOrder::Sort(*node, false)) MarkDirty();
             break;
         case EAction::ExpandAll:
             if (Node* node = NodeOrRoot(a.Id))
@@ -8480,9 +8524,12 @@ namespace
         if (ImGui::Button(T("Expand all")))   s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
         row.Next(UiFont::ButtonWidth(T("Collapse all")));
         if (ImGui::Button(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
-        row.Next(UiFont::ButtonWidth(T("Sort A-Z")));
-        if (ImGui::Button(T("Sort A-Z"))) s_Pending = {EAction::Sort, 0}; // the library and the folders of chains
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
+        if (s_ManualSort) // sorted already otherwise: no button that does nothing
+        {
+            row.Next(UiFont::ButtonWidth(T("Sort A-Z")));
+            if (ImGui::Button(T("Sort A-Z"))) s_SortAsk = ESortAsk::SortAll; // asks first (DrawSortAskWindow)
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Sorts every folder: folders first, then macros, each A-Z."));
+        }
         // Import and export share one menu (the text size is in Settings > Text and language).
         nextGroup(UiFont::ButtonWidth(T("Import and export")));
         if (ImGui::Button(T("Import and export"))) ImGui::OpenPopup("##import_export");
@@ -9109,6 +9156,15 @@ namespace
                                  (english ? 0.0f : ImGui::GetTextLineHeightWithSpacing());
             ImGui::BeginChild("##notes", ImVec2(0.0f, -footer), true);
             ImGui::PushTextWrapPos(0.0f);
+            if (s_SortNote) // this start kept the player's own order (Ui::Init)
+            {
+                ImGui::TextColored(kWarnColor, "%s", T("Your library keeps its order."));
+                ImGui::TextWrapped("%s", T("The library is now sorted A-Z by default. Yours was arranged by hand, so "
+                                           "\"Arrange the library by hand\" is ticked for you and nothing moved. To have "
+                                           "it sorted A-Z from now on, untick it in the settings (Library tab)."));
+                ImGui::Spacing();
+                ImGui::Separator();
+            }
             for (size_t i = 0; i < s_Notes.size() && i < s_NoteBlocks.size(); i++)
             {
                 if (i > 0)
@@ -10360,6 +10416,104 @@ namespace
         });
     }
 
+    // --- Library order: the setting and the "Sort A-Z?" window ---------------------------------
+
+    void SetManualSort(bool aOn)
+    {
+        s_ManualSort = aOn;
+        s_SortedGen  = ~0ull; // turned off: sorted at the next frame
+        if (!Storage::SaveSetting(LibraryOrder::kSetting, aOn))
+            LogF(LOGL_WARNING, "The \"arrange the library by hand\" setting couldn't be saved.");
+    }
+
+    // Unticking "Arrange the library by hand" sorts the library: a backup of the order as it is
+    // comes first. The copy is made at once (a click, not every frame), so it's the order before
+    // the sort; the writer thread turns it into JSON and writes it, as a backup or a safety copy
+    // (whichever is in effect), and it counts as one of the copies kept.
+    void BackUpBeforeSorting()
+    {
+        if (s_Tree.FromNewerVersion() || Storage::BackupsDir().empty()) return; // never sorted / nowhere to write
+        MacroTree::TreeCopier copier;
+        copier.Start(s_Tree);
+        while (!copier.Step(4096)) {}
+        std::shared_ptr<const Tree> copy = copier.Take();
+        if (!copy) return;
+        const Backups::EKind kind = Backups::Kind(s_Backup);
+        const int            keep = Backups::KeepInEffect(s_Backup);
+        Storage::Post([copy, kind, keep] {
+            try
+            {
+                std::string name;
+                const auto json = std::make_shared<const nlohmann::json>(copy->ToJson());
+                if (WriteBackupFile(json, kind, keep, true, name) != EBackup::Made)
+                    LogF(LOGL_WARNING, "The backup before sorting the library couldn't be written.");
+            }
+            catch (const std::exception& e)
+            {
+                LogF(LOGL_WARNING, "The backup before sorting the library failed: %s", e.what());
+            }
+        });
+        s_BackupCheckAt = 0.0; // the Restore tab lists it at the next look at the folder
+    }
+
+    // The whole library and the Chains node's folders, A-Z (never inside a chain).
+    void SortWholeLibrary()
+    {
+        const bool a = LibraryOrder::Sort(s_Tree.Root(), true);
+        const bool b = LibraryOrder::Sort(s_Tree.Chains(), true);
+        if (a || b) MarkDirty();
+    }
+
+    // Asks before the library is sorted while it's arranged by hand: the toolbar's (or the empty
+    // space's) Sort A-Z, or unticking "Arrange the library by hand". Drawn after the library
+    // window, so the tree isn't being drawn when it changes.
+    void DrawSortAskWindow()
+    {
+        if (s_SortAsk == ESortAsk::None) return;
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        ImGui::SetNextWindowPos(ImVec2(screen.x * 0.5f, screen.y * 0.4f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+        ImGui::SetNextWindowSize(ImVec2(std::min(Px(440.0f), screen.x * 0.9f), 0.0f), ImGuiCond_Always);
+        ImGui::SetNextWindowFocus();
+        bool open = true;
+        bool confirm = false;
+        if (ImGui::Begin(T("Sort A-Z?###chatmsg_sortask"), &open,
+                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoResize))
+        {
+            ImGui::PushTextWrapPos(0.0f);
+            if (s_SortAsk == ESortAsk::SortAll)
+            {
+                ImGui::TextWrapped("%s", T("You have chosen to arrange the library by hand. Clicking this button could move "
+                                           "folders and macros from where you set them. Is this what you want to do?"));
+                ImGui::TextDisabled("%s", T("\"Arrange the library by hand\" stays ticked. A chain's macros keep their order."));
+            }
+            else
+            {
+                ImGui::TextWrapped("%s", T("Unticking \"Arrange the library by hand\" sorts the whole library A-Z now and keeps "
+                                           "it sorted. Folders and macros could move from where you set them. Is this what "
+                                           "you want to do?"));
+                ImGui::TextDisabled("%s", T("A backup of the library as it is now is made first (Settings, Backups). "
+                                            "A chain's macros keep their order."));
+            }
+            ImGui::Spacing();
+            confirm = ImGui::Button(T("Confirm"), ImVec2(UiFont::ButtonWidth(T("Confirm")) + Px(24.0f), 0.0f));
+            ImGui::SameLine();
+            if (ImGui::Button(T("Cancel"), ImVec2(UiFont::ButtonWidth(T("Cancel")) + Px(24.0f), 0.0f))) open = false;
+            ImGui::PopTextWrapPos();
+        }
+        ImGui::End();
+        if (confirm)
+        {
+            if (s_SortAsk == ESortAsk::SortAll) SortWholeLibrary();
+            else
+            {
+                BackUpBeforeSorting();
+                SetManualSort(false); // KeepLibrarySorted sorts it at the next frame
+            }
+            s_SortAsk = ESortAsk::None;
+        }
+        else if (!open) s_SortAsk = ESortAsk::None;
+    }
+
     // Restore tab entries whose file is gone.
     void ForgetMissingBackupInfos()
     {
@@ -11124,6 +11278,16 @@ namespace
             }
             HelpMarker(T("In the library and the quick menu, a macro's channels follow its name in words, "
                          "for example \"[Party + Say]\" or \"[W: Name]\", not only in its colour."));
+            bool manual = s_ManualSort;
+            if (ImGui::Checkbox(T("Arrange the library by hand"), &manual))
+            {
+                if (manual) SetManualSort(true);
+                else s_SortAsk = ESortAsk::TurnOff; // asks first: it sorts the library
+            }
+            HelpMarker(T("Off (the default): the library is always in A-Z order, folders first, then macros, at "
+                         "every level. New, renamed and moved items go to their place, and dragging moves an item "
+                         "into a folder. On: you set the order yourself by dragging and with Move up and Move down, "
+                         "and Sort A-Z sorts it once when you ask. A chain's macros always keep their order."));
 
             SettingsHeading(T("Trash bin"));
             if (ImGui::Checkbox(T("Use a trash bin for deleted folders and macros"), &s_TrashOn))
@@ -11267,6 +11431,7 @@ void Ui::Init()
     UiFont::Init();
     std::string notesSeen;       // settings.json "notes_seen"
     bool        welcomePending = false; // settings.json "welcome_pending"
+    LibraryOrder::Setting sortSetting;  // settings.json "manual_sorting"
     {
         const nlohmann::json settings = Storage::LoadSettings();
         const auto it = settings.find(kTrashSetting);
@@ -11305,6 +11470,7 @@ void Ui::Init()
         const auto tags = settings.find(kChannelTagsSetting);
         s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
         s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
+        sortSetting   = LibraryOrder::FromSettings(settings);
         const auto asked = settings.find(kKeysAskedSetting);
         s_KeysAsked = asked != settings.end() && asked->is_boolean() && asked->get<bool>();
         const auto sections = settings.find(EditorLayout::kSetting);
@@ -11323,6 +11489,23 @@ void Ui::Init()
     s_NexusLink = static_cast<NexusLinkData_t*>(g_Api->DataLink_Get(DL_NEXUS_LINK));
     s_LoadMessages.clear();
     const bool noLibrary = Storage::LoadMacros(s_Tree, s_LoadMessages);
+    // The library's order: the first start of a version with the setting looks at the library
+    // once. One already A-Z (or empty, or only the Examples) is kept sorted; any other order was
+    // made by hand and is kept, with "Arrange the library by hand" ticked (docs/design.md,
+    // "Library order"). Saved at once, so it's decided once.
+    s_SortKeeper.Clear();
+    s_SortedGen = ~0ull;
+    s_SortAsk   = ESortAsk::None;
+    s_SortNote  = false;
+    s_ManualSort = sortSetting.Manual;
+    if (!sortSetting.Known && !Storage::AddonDir().empty())
+    {
+        s_ManualSort = LibraryOrder::FirstStartManual(s_Tree);
+        s_SortNote   = s_ManualSort;
+        if (!Storage::SaveSetting(LibraryOrder::kSetting, s_ManualSort))
+            LogF(LOGL_WARNING, "The \"arrange the library by hand\" setting couldn't be saved.");
+        LogF(LOGL_INFO, "Library order: %s.", s_ManualSort ? "kept as arranged by hand" : "A-Z");
+    }
     // A first run (no macros.json yet) gets the Examples folder, unasked, and the welcome, which
     // offers the tour. A library that already exists counts as seen, so removing macros.json
     // later starts empty, as before (docs/design.md, "First-run welcome and tour").
@@ -11593,6 +11776,7 @@ void Ui::Render()
     {
         // First, so they start behind our other windows (and never come in front of them).
         const PerfRec::Scope perf(Perf::Section::Windows);
+        KeepLibrarySorted();  // after a library change, before anything is drawn (unless arranged by hand)
         SyncChainPositions(); // after a library change: a chain whose current macro left it moves on
         DrawScreenButtons();
         ApplyOpenInLibrary(); // a button's "Open in the library", before the tree is drawn
@@ -11611,6 +11795,7 @@ void Ui::Render()
         DrawMoveToWindow();
         DrawExportWindow();
         DrawSettingsWindow();
+        DrawSortAskWindow();
         DrawSendLogWindow();
         DrawChatWaitBox();
     }
