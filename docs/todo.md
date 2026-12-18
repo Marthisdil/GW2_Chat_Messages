@@ -147,60 +147,6 @@ names.
 
 **Advanced option?** **No** (owner, 2026-12-14; was yes): it is local builds only and never shipped, so the box has nothing to hide.
 
-### e) Sort A-Z by default, manual order as a setting (added 2026-12-13, owner) (moved from section 3 to section 1, 2026-12-14, owner)
-
-**The owner's request (2026-12-13, verbatim):**
-
-```text
-feature - enable sorting a-z by default - folders at top, standalone macros after, at every level.  checkbox in the appropriate tab in settings to enable manual sorting (which would enable the drag/drop handles).  if manual sorting is enabled, clicking the Sort A-Z button at the top of the window would display a confirmation warning along the lines of "You have enabled manual sorting. Clicking this button could move folders/macros from where you set them.  Is this what you want to do?" with a Confirm/Cancel selection.  If confirmed, sort as directed (and leave manual sorting enabled in settings).  section 3 of todo
-```
-
-What's there today (`docs/design.md`, "Grab handles", "Moving items"): the tree is in the order
-the player makes, by dragging (the row or its grab handle), **Move up / Move down** and **Move
-to...**. The toolbar's **Sort A-Z** (and the tree-end right-click menu's) runs `EAction::Sort`
-once, `Tree::SortChildren`: folders first, then macros, each by name without regard to case, at
-every level. That is already exactly the order asked for; the idea is to make it the **rule**
-instead of a one-off button.
-
-Proposed (to settle when it's built):
-- **Setting:** **Arrange the library by hand** (off by default), in the settings' **Library** tab
-  under *How macros look*. Off: the tree is always A-Z, folders first; new, renamed, moved and
-  imported items land in their place, and the drag handles, the row drag, **Move up / Move down**
-  and the drop lines are greyed out with a tooltip pointing at the setting (dropping a macro **into
-  a folder** and **Move to...** stay: the item just takes its sorted place there). On: today's
-  behaviour, unchanged.
-- **The Sort A-Z button with it on:** a confirmation window (**Confirm** / **Cancel**, not the
-  error window) with the owner's wording, "You have enabled manual sorting. Clicking this button
-  could move folders and macros from where you set them. Is this what you want to do?". Confirm
-  sorts and leaves the setting on. With it off the button isn't needed: hide it (the toolbar
-  keeps its place for the others) rather than leave a button that does nothing.
-- **Not sorted, because the order is the point:** a macro's lines, the Favourites' **pinned**
-  order, a chain's macros (`Chained macros`, section 7, item g), the Trash bin and the **Chains** node's
-  place at the bottom. Only the library tree is sorted.
-- **Existing libraries when this ships** (the one real question): never reshuffle a library on
-  update. On the first start of the version that has the setting, the library is looked at once:
-  already in A-Z order (or the Examples folder only) -> the setting stays off; any other order is
-  a hand-made one -> **Arrange the library by hand is turned on for them** and a one-time line in
-  "What's new" says so and where to turn it off (and that turning it off sorts the library, so it
-  asks first, like the button). The choice is written to `settings.json` at once, so it's made
-  once. A new install starts sorted.
-- **Saved files: additive.** Only a new `settings.json` key (`"manual_sorting"`); `macros.json`
-  keeps the same format (the order is still the children's order in the file, now simply kept
-  sorted by us when the setting is off). An older build ignores the key and shows the order in
-  the file. Nothing about the meaning of an old name changes. A test for the first-start
-  decision (sorted, hand-made, empty, only Examples) in `tests/MacroTreeTests.cpp` or a small
-  module.
-- **Frame rate:** sorting happens when the tree changes (the `Action` queue's apply step), never
-  per frame; the existing sort is a stable sort of one folder's children, cheap for a few
-  thousand items. Import of a big package sorts once at the end.
-- **Advanced option?** **No.** Sorting by default is the everyday, expected behaviour, and the
-  checkbox that turns it off is itself the switch: hiding "arrange by hand" behind Advanced
-  options would hide drag and drop from everyone who has used it. It isn't surprising (the
-  default is the common one), and it has nothing to do with ArenaNet's macro policy. It works
-  with Advanced options off and on.
-- In-game checks and screenshots when it's built: sorted default, the greyed handles with their
-  tooltip, the setting, the confirmation window, and an existing hand-ordered library keeping its
-  order after the update.
 
 ## 2. Requests from players
 
@@ -1427,7 +1373,6 @@ mousing over the buttons will show their respective messages that would be sent 
 review the above feature request, analyze its feasibility, ask me as many clarifying questions that you need to get full understanding, present options for the display and use of this feature on the screen - it shouldn't go against ArenaNets macro policy because it's only sending messages when you click the button (like clicking any other macro)
 ```
 
-
 ### h) ~~Quick Start Guide (a wiki page)~~ (added 2026-12-16, owner; built 2026-12-17, moved from section 1, item f)
 
 Details: the wiki page `docs/wiki/Quick-Start-Guide.md`, linked from the top of `README.md`, from
@@ -1444,6 +1389,21 @@ guide in the same PR (the wiki rule in `CLAUDE.md`). Advanced options: n/a (docu
 ```text
 Quick Start Guide - generate a new wiki page with a quick start guide - quick step by step, with some screenshots, creating a macro, folder, marking a favorite, creating a new button on screen, etc. keep it updated as we add new, main, features. at the top of the readme, have a link to the quick start guide wiki entry
 ```
+
+
+### i) ~~Sort A-Z by default, manual order as a setting~~ (added 2026-12-13, owner; built 2026-12-17, PR #268)
+
+Details: `docs/design.md`, "Library order" (the setting **Arrange the library by hand**, the
+**Sort A-Z?** window, how an existing library is treated on the first start). In-game session AR
+(with A2, U4 to U7, V7, AP1 and AP5 updated); screenshots #96 to #98. Advanced options: no. The
+owner's request, kept as the record:
+
+**The owner's request (2026-12-13, verbatim):**
+
+```text
+feature - enable sorting a-z by default - folders at top, standalone macros after, at every level.  checkbox in the appropriate tab in settings to enable manual sorting (which would enable the drag/drop handles).  if manual sorting is enabled, clicking the Sort A-Z button at the top of the window would display a confirmation warning along the lines of "You have enabled manual sorting. Clicking this button could move folders/macros from where you set them.  Is this what you want to do?" with a Confirm/Cancel selection.  If confirmed, sort as directed (and leave manual sorting enabled in settings).  section 3 of todo
+```
+
 
 ## 8. Removed
 

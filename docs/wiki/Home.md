@@ -15,7 +15,7 @@ chat macros in folders and types them into chat for you.
 - [Installation](Installation): install the addon and set the keys it needs.
 - [Uninstalling](Uninstalling): remove the addon through Nexus or by hand; your macros and
   settings stay unless you delete their folder.
-- [The macro library](The-Macro-Library): folders, macros, drag and drop.
+- [The macro library](The-Macro-Library): folders, macros, A-Z order, drag and drop.
 - [Chained macros](Chained-Macros): macros in an order of their own, under Chains in the library,
   sent one at a time from a small on-screen window with Prev and Next, with a step-by-step example
   (a meta event).

@@ -166,11 +166,14 @@ Right-click any item in the tree for:
   [Editing macros](Editing-Macros#duplicate)
 - **Favourite**: ticks or unticks it (folders and macros, up to 10), see [Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)
 - **Rename**
-- **Move up** / **Move down** (not while [searching](#search)): one place up or down. On the
+- **Move up** / **Move down** (only with [**Arrange the library by hand**](#how-the-library-is-ordered)
+  ticked, and not while [searching](#search)): one place up or down. On the
   first item in a folder, **Move up** takes it out of the folder, just above it (click again to
   keep climbing to the top level); **Move down** on the last item takes it out just below it.
+  While the library is sorted A-Z they're greyed out; hover one to see why.
 - **Move to...**: a window lists **Top level** and all your folders, with a search box. Pick
-  one and click **Move** (or double-click it): the item goes to the end of that folder. Places
+  one and click **Move** (or double-click it): the item goes to the end of that folder (or, while
+  the library is sorted A-Z, to its place in it). Places
   it can't go (inside itself, too deep, a name already used there, where it is now) are greyed
   out; hover one to see why.
 - **Move to chain...** / **Copy to chain...** (macros): put the macro, or a copy of it, into a
@@ -180,7 +183,8 @@ Right-click any item in the tree for:
 - **Export**: save as a .json or .txt file, or copy to the clipboard (see
   [Import and export](Import-and-Export))
 - **Import into this folder...** (folders)
-- **Sort contents A-Z**, **Expand all inside**, **Collapse all inside** (folders)
+- **Sort contents A-Z** (folders; only with **Arrange the library by hand** ticked, it doesn't ask
+  first), **Expand all inside**, **Collapse all inside** (folders)
 - **Delete (to trash bin)**: moves it, and everything inside a folder, to the
   [trash bin](#trash-bin). If you turned the trash bin off, this is **Delete...**: it asks first,
   says how many folders and macros are inside, and can't be undone.
@@ -191,8 +195,9 @@ Right-click any item in the tree for:
 *Screenshot to come: the Move to... window.*
 
 Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
-at the top level**, **Expand all**, **Collapse all** and **Sort A-Z** (the same as the toolbar's
-buttons, but new items always go to the top level).
+at the top level**, **Expand all**, **Collapse all** and, with **Arrange the library by hand**
+ticked, **Sort A-Z** (the same as the toolbar's buttons, but new items always go to the top
+level).
 
 ## Chains
 
@@ -229,6 +234,38 @@ The trash bin is never exported, and isn't imported from someone else's `macros.
 
 ![The trash bin opened, with an item selected](../images/trash-bin.png)
 
+## How the library is ordered
+
+The library is **sorted A-Z** by itself: at every level, folders come first and then macros (in
+**Chains**, folders, then chains). Case and accents don't matter, and numbers go in number order:
+"Boss 2" comes before "Boss 10". A new, renamed, moved or imported item takes its place on its
+own, and the [quick menu](Sending-Macros#the-quick-menu-window) and the on-screen folder windows
+show the same order. Never sorted: the macros inside a chain (they're in sending order), a
+macro's lines, your pinned favourites, **Recently sent** and the trash bin.
+
+To keep an order of your own, tick **Arrange the library by hand** in the settings' **Library**
+tab, under **How macros look**. It's one setting for the whole library, and it's off by default.
+Ticked, you can drag items to where you want them, use **Move up** / **Move down**, and the
+toolbar's and the empty space's **Sort A-Z** and a folder's **Sort contents A-Z** are back:
+
+- **Sort A-Z** in the toolbar (or the empty space's menu) asks first, in a **Sort A-Z?** window:
+  "You have chosen to arrange the library by hand. Clicking this button could move folders and
+  macros from where you set them. Is this what you want to do?" **Confirm** sorts the whole
+  library and leaves the setting ticked; **Cancel** does nothing. A folder's **Sort contents A-Z**
+  doesn't ask, as you picked it on that one folder.
+- **Unticking** the setting asks in the same window. **Confirm** makes a
+  [backup](Backups-and-Restore) of your library as it is (it counts as one of the copies kept,
+  or a safety copy while backups are off) and then sorts it A-Z. To get your own order back, tick
+  the setting again and restore that backup.
+
+If you already had a library when this came in, it isn't reshuffled: one that was in A-Z order
+(or empty, or only the Examples folder) is sorted from now on, and one in any other order keeps
+it, with **Arrange the library by hand** ticked for you and a note at the top of **What's new**.
+New installs start sorted.
+
+<!-- screenshot: settings-library-order.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the settings' Library tab with Arrange the library by hand.*
+
 ## Drag and drop
 
 Every row has a small dotted **grab handle** at the left edge of the tree. Drag an item by its
@@ -246,6 +283,13 @@ bin** to delete it (with the bin on).
 Dragging is off while you [search](#search) or have **Only active...** ticked: the handles are
 faded, and hovering one says what to clear.
 
+While the library is [sorted A-Z](#how-the-library-is-ordered) (the default), the handles are
+faded too, and their tooltip says to drag the row onto a folder and where the setting is. A row
+still drags, but only **into** a folder or chain: drop it on a folder or chain row, or on the
+empty space under the tree to put it at the top level. Dropping it on a macro is refused, and the
+tooltip says why. The item takes its sorted place. With **Arrange the library by hand** ticked,
+everything above applies.
+
 <!-- screenshot: tree-grab-handles.png (docs/screenshots.md) -->
 *Screenshot to come: dragging a macro by its handle, with the drop line and the tooltip.*
 
@@ -256,9 +300,10 @@ The buttons are in groups:
 - **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
   the toolbar says which), **Button** (a button on the screen for a macro or folder you have)
   and **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)).
-- **Expand all** / **Collapse all**, and **Sort A-Z**: sorts every folder, folders first and then
-  macros, each alphabetically. It sorts folders of chains too, but never the macros inside a
-  chain.
+- **Expand all** / **Collapse all**, and **Sort A-Z** (only with **Arrange the library by hand**
+  ticked, after asking: see [How the library is ordered](#how-the-library-is-ordered)): sorts
+  every folder, folders first and then macros, each alphabetically. It sorts folders of chains
+  too, but never the macros inside a chain.
 - **Import and export**: a menu with **Import...**, **Export all**, **Export some...** and
   **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see
@@ -297,7 +342,8 @@ Both show the same settings, in five tabs: a change in one shows in the other at
   show).
 - **Look and language:** [Text size](#text-size), [Pie UI's colours](#pie-uis-colours), the
   [Language](Languages), and your own language files.
-- **Library:** [channel names after macros](#channel-names), the [trash bin](#trash-bin),
+- **Library:** [**Arrange the library by hand**](#how-the-library-is-ordered) (off by default),
+  [channel names after macros](#channel-names), the [trash bin](#trash-bin),
   **Add the example macros**, the quick menu (**Recently sent**, **Keep the quick menu open until
   I send a macro** (on by default) and **Close the quick menu after this many idle seconds** (0 =
   never): see [Sending macros](Sending-Macros#the-quick-menu-window)), and the map list the

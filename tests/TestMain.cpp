@@ -23,6 +23,7 @@ void RunTrashTests();
 void RunSearchTests();
 void RunChainTests();
 void RunChainStepsTests();
+void RunLibraryOrderTests();
 void RunLocalizationTests();
 void RunPathTextTests();
 void RunGameKeysTests();
@@ -74,6 +75,7 @@ int main()
     RunSearchTests();
     RunChainTests();
     RunChainStepsTests();
+    RunLibraryOrderTests();
     RunLocalizationTests();
     RunPathTextTests();
     RunGameKeysTests();

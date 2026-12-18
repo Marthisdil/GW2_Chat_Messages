@@ -102,7 +102,7 @@ current build.
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
 | 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | Done: AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
-| 7 | A. Loading and the library | 1 | Nothing. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A2 to A6 passed (`95b3a16`, A2 after the grab-handle fix), A7 passed (`24b8ded`). | Done |
+| 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`). A2 to re-test (2026-12-17: the library is sorted A-Z by default: tick **Arrange the library by hand** first). | Can wait |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
 | 9 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 10 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
@@ -124,12 +124,13 @@ current build.
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 not run yet (needs session K's link). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | Not run yet | Before |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped for now (needs session K's link). | Can wait |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in, re-test it with a build that has them. | Can wait |
-| 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U6 (moving items, new 2026-11-30): the `Test` folder. U7 (new, 2026-12-01): the `Test` folder and the trash bin on; its handle-column point is A2's re-check (2026-12-02). | U7 passed (`757aa8a`, in Done). The rest not run yet | Can wait |
+| 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
 | 37 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
@@ -263,8 +264,29 @@ Every AK check passed (AK1 to AK5 with `44fe326`, 2026-12-13): their text is in
 
 ### A. Loading and the library
 
-A1 to A6 passed (A2 to A6 with the `95b3a16` build), and A7 with `24b8ded`: their text is in
-[Done](#done-passed-checks). A2 and A3 made the `Test` folder and macros the other sessions use.
+A1, A1b, A3 to A6 passed (`95b3a16`) and A7 with `24b8ded`: their text is in
+[Done](#done-passed-checks). A2 passed but is due again (2026-12-17: the library is sorted A-Z by
+default now); A2 and A3 make the `Test` folder and macros the other sessions use.
+
+**A2. Building the tree.** *(re-test, 2026-12-17: library sorted A-Z by default)* Tick **Arrange the library by hand** first (gear > Library tab, *How macros look*): the library is sorted A-Z by default now, and these steps need the hand order. In the library:
+- **New** > **Folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
+  next, so the deepest is 6 folders deep. A 7th folder inside the deepest one is refused with a
+  "levels deep" message: "New folder inside" isn't offered there, so select the deepest folder
+  and click **New** > **Folder** in the toolbar. A macro inside the deepest folder is allowed.
+- A second folder or macro called `test` (any case) in the same folder is refused ("There is
+  already a ..."). *Re-check: the error opens in a window and isn't cut off* (N1 looks at that
+  window in detail).
+- Rename (right-click > Rename), Move up / Move down (a folder keeps the place you give it while the setting is ticked), **Sort contents A-Z**, Expand all / Collapse
+  all: each does what it says.
+- Drag a macro into another folder, and drag a folder into a folder: both move. Dragging a folder
+  into its own sub-folder, or so that it would end up more than 6 deep, is refused. (Dragging by
+  the grab handle: U7.) With the `fe94522` build, dragging by the handles moved nothing (only a
+  row's name took the drop); fixed in PR #140, passed with `95b3a16`.
+- Delete a folder with macros in it: with the trash bin on (the default) it goes straight to
+  the **Trash bin** at the bottom of the tree (session O tests the bin). *Re-check the old
+  pop-up:* untick the trash bin in the addon's Nexus options, delete another folder with macros
+  in it: it asks first, its text about what's inside wraps and can be read in full, then it's
+  removed. Tick the trash bin again.
 
 ### B. Sending: does the game take our keys? (most important)
 
@@ -361,7 +383,8 @@ due again (2026-12-16): the toolbar's one **New** button replaced **New folder**
 **V7. Toolbar, hover preview and empty texts.** *(re-test, 2026-12-16: one New button replaced New folder and New macro)* Still with **Advanced
 options** off:
 - the toolbar is in groups with a wider gap between them: **New** (with a small down arrow) |
-  **Expand all**, **Collapse all**, **Sort A-Z** | **Import and export** | **Send log**, **?** and
+  **Expand all**, **Collapse all**, and **Sort A-Z** only with **Arrange the library by hand** ticked
+  (hidden by default: AR3) | **Import and export** | **Send log**, **?** and
   the gear. There's no **New folder** or **New macro** button any more (session AO has the New
   button), and no **Text size** dropdown (it's in the gear's Look and language tab);
 - **Import and export** opens a menu: **Import...**, **Export all**, **Export some...**,
@@ -685,8 +708,8 @@ button on the screen** ticked, `Two`, and the trash bin on.
 **AP1. The Chains node.** Under the library's last row, just above **Trash bin**: **Chains (0)**
 in light blue. Hover it: a tooltip says what chains are. Click it: the details pane explains
 chains and has **New chain** and **New folder for chains**, but no Rename or Delete. It can't be
-dragged, and right-clicking it gives **New chain**, **New folder for chains**, **Sort contents
-A-Z**, **Expand all inside** and **Collapse all inside** only. **New** > **Chained macro** in the
+dragged, and right-clicking it gives **New chain**, **New folder for chains**, **Expand all inside** and **Collapse all inside** only (and **Sort contents
+A-Z** with **Arrange the library by hand** ticked). **New** > **Chained macro** in the
 toolbar makes a chain too (session AQ1).
 
 **AP2. Making chains and folders.** Right-click **Chains** > **New chain**, name it `Meta`: it's
@@ -719,10 +742,10 @@ every macro in `Test` and `Test > Inner`, in the library's order, none with a ho
 `Test` is unchanged. With no chains at all, **Move to chain...** and **Copy to chain...** are
 greyed with a tooltip saying how to make one.
 
-**AP5. The order and the editor.** In `Meta`, drag `Step 2` above `Step 1`: the order changes,
+**AP5. The order and the editor.** *(2026-12-17: the chain's own macros can be reordered whichever way the setting is; the Sort A-Z buttons need **Arrange the library by hand** ticked)* In `Meta`, drag `Step 2` above `Step 1`: the order changes,
 and the chain's details number them in the new order. **Move up** on the first macro and **Move
 down** on the last are greyed (a macro never leaves its chain that way). A chain's right-click
-menu has no **Sort contents A-Z** and no **Favourite**; the toolbar's **Sort A-Z** sorts the
+menu has no **Sort contents A-Z** and no **Favourite**; with **Arrange the library by hand** ticked, the toolbar's **Sort A-Z** (after its **Confirm**) sorts the
 library and the folders of chains, never inside `Meta`. Select `Step 1`: the editor has the
 lines, filters and note, a grey line "In a chain: no hotkey...", and no **Hotkey and favourite**
 section. **Send now** and **Preview** work. Open the quick menu: its macros aren't listed
@@ -1052,6 +1075,82 @@ Every Y check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
 
+### AR. The library's order (before release)
+
+New (2026-12-17). The library is sorted A-Z by itself; **Arrange the library by hand** (gear >
+Library tab, under *How macros look*, off by default) gives the old drag-and-sort back. Start with
+that box unticked, **Advanced options** off, and a library with folders and macros named out of
+order (use `Test`, plus `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma` at the top level).
+Run AR1 to AR6 and AR9 with **Advanced options** off, then AR1, AR2 and AR9 once more with it on.
+
+**AR1. Sorted by default.** The tree shows, at every level, folders first and then macros, A-Z
+with case and accents ignored: `alpha` before `Boss 2`, `Boss 2` before `Boss 10` (numbers in
+number order), `Émile` before `Emma`. Create a macro and a folder, rename one, move one with
+**Move to...**, import one (**Import...**) and restore one from the trash bin: each takes its
+place in the order at once. Close and reopen the game: the order is the same, and `macros.json`
+lists them in that order. **Chains** (at the bottom) is never moved by the sorting, and its
+folders and chains are sorted too: folders first, then chains.
+
+**AR2. Dragging and Move up / down while sorted.** Every row's grab handle is faded; hover one:
+the tooltip says to drag the row onto a folder and where the setting is (gear > Library tab).
+Drag a macro over another macro: no drop marker, and the drag tooltip says why in red; drop: nothing
+moves. Drag a macro onto a folder (its middle framed, "Into ..."): it goes in, at its sorted
+place. Drag a folder into another folder, a folder or macro onto the empty space under the tree
+("To the top level"), and a macro onto the trash bin: all work. Right-click an item: **Move up**
+and **Move down** are greyed out with the same tooltip; **Move to...** works and puts the item at
+its sorted place. With a search typed, or **Only active...** ticked, the handles are faded with
+that tooltip instead.
+
+**AR3. What's hidden while sorted.** The toolbar has no **Sort A-Z**. The empty space's menu has
+**New folder at the top level**, **New macro at the top level**, **Expand all**, **Collapse
+all** and no **Sort A-Z**. A folder's menu and **Chains**' menu have no **Sort contents A-Z**.
+
+**AR4. Chains.** Under **Chains**, in a chain with three macros (`Step 1` to `Step 3`): drag
+`Step 3` above `Step 1`: it moves, and the chain's details number the new order. **Move up** and
+**Move down** work on its macros (greyed only at the ends). Rename `Step 1` to `Zzz`: it stays
+where it is (never sorted). Rename the chain, and a folder of chains: they take their sorted places
+under **Chains**, folders first.
+
+**AR5. Arrange the library by hand ticked.** Tick it. Handles are no longer faded; dragging above
+and below rows and into folders, **Move up** / **Move down** (including out of a folder at its
+ends), and a folder's **Sort contents A-Z** work as before, and the toolbar's and the empty space's
+**Sort A-Z** are back. Put `Zeta` first by hand: it stays there (nothing re-sorts). Click the
+toolbar's **Sort A-Z**: a **Sort A-Z?** window opens with "You have chosen to arrange the library
+by hand. Clicking this button could move folders and macros from where you set them. Is this
+what you want to do?", **Confirm** and **Cancel**. **Cancel**: nothing moves. Click **Sort A-Z**
+again, **Confirm**: the whole library (and the folders under Chains) sorts, and the setting stays
+ticked. Do the same from the empty space's **Sort A-Z**. A folder's **Sort contents A-Z** sorts
+that folder at once, with no window.
+
+**AR6. Unticking asks first.** With it ticked and the library in your own order, untick it: the
+same kind of window asks, saying it sorts the library now, keeps it sorted and makes a backup
+first. **Cancel**: the box stays ticked and nothing moves. Untick again, **Confirm**: the library
+is sorted, the box is unticked, and in the gear > **Restore** tab there's a new backup (or a
+safety copy, with backups off) dated now. Tick the box again and restore that backup: your hand
+order is back (and it sorts again once the box is unticked).
+
+**AR7. Updating with a library you arranged by hand.** With the previous release (2026.12.17.1920)
+in game, arrange a few folders by hand (not A-Z), then update to this build (the DLL replaced,
+game restarted): nothing is reordered, **Arrange the library by hand** is ticked, and **What's
+new** (open on its own) starts with "Your library keeps its order." with where to untick it.
+Close and reopen the game: the box is still ticked and the line doesn't come back. Then again with
+a library that was already in A-Z order (or has only the Examples folder, or is empty): after the
+update it's sorted, the box is unticked, and there is no such line.
+
+**AR8. A new install.** With a fresh addon folder (rename yours first, as W1 does): the library
+(the Examples folder) is sorted, **Arrange the library by hand** is unticked, and the example
+chain sits in **Chains**. Add some macros: they sort on their own.
+
+**AR9. The quick menu and the on-screen folder windows.** Sorted: open the quick menu and a
+folder in it, and a folder's on-screen button window: the macros and folders are in the same A-Z
+order as the library, and a new macro shows in its place. **Favourites** keep the pinned order
+and **Recently sent** the newest first. With the box ticked and a hand order set: the same views
+follow that order.
+
+**AR10. Looks.** At the biggest text size and in German: the **Sort A-Z?** window and the
+faded-handle tooltip fit and wrap; the setting's **(?)** tooltip in the Library tab opens clear of
+the cursor.
+
 ### AI. Help menu
 
 AI1 and AI2 passed (`107273f`): their text is in [Done](#done-passed-checks).
@@ -1172,7 +1271,9 @@ Also pass if each **Copy** button's command, pasted into PowerShell, makes its f
 ### U. Duplicate, notes, and the map list after a game update
 
 Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6
-(moving items) run after U2, before U3 (which waits for a game update).
+(moving items) run after U2, before U3 (which waits for a game update). Since 2026-12-17 the
+library is sorted A-Z by default: tick **Arrange the library by hand** (gear > Library tab) before
+U4 to U7 and untick it after (session AR has the sorted case).
 
 **U1. Duplicate.** Give `Say` a hotkey, tick **Favourite**, and add a game mode filter (untick
 PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn't copied):
@@ -1201,7 +1302,7 @@ PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn'
   "...").
 - With a big text size (Text size, the largest): the box and the warning fit the pane.
 
-**U4. Move up and down out of a folder.** *(new, 2026-11-30)* In `Test`, make a folder `Sub`
+**U4. Move up and down out of a folder.** *(new, 2026-11-30)* With **Arrange the library by hand** ticked, in `Test`, make a folder `Sub`
 with two macros `S1` and `S2`. Right-click `S1` (first in `Sub`) and hover **Move up**: the
 tooltip says it moves out of the folder. Click it: `S1` is now in `Test`, just above `Sub`.
 **Move up** again: `S1` is at the top level, just above `Test`. Hover a top-level item that's
@@ -1213,9 +1314,11 @@ and **Move down** are greyed out. Tidy up afterwards (Move to... does it quickly
 
 **U5. The empty space's menu.** *(new, 2026-11-30)* Select a macro inside a folder, then
 right-click the empty space under the tree: a menu with **New folder at the top level**, **New
-macro at the top level**, **Expand all**, **Collapse all**, **Sort A-Z**. Both **New** items
+macro at the top level**, **Expand all**, **Collapse all**, **Sort A-Z** (shown only with
+**Arrange the library by hand** ticked). Both **New** items
 make the item at the top level (not in the selected folder). **Collapse all** and **Expand
-all** do what the toolbar's buttons do; **Sort A-Z** sorts every folder (hover: the tooltip).
+all** do what the toolbar's buttons do; **Sort A-Z** asks first in a **Sort A-Z?** window (AR5); after **Confirm** it sorts every folder
+(hover: the tooltip).
 Right-clicking an item still opens the item's menu; dragging onto the empty space still moves
 to the top level.
 
@@ -1235,6 +1338,26 @@ opens, and `S1` is selected. Again with a double-click on a folder: it moves at 
 - open it, close the library window, click **Move**: it moves (open the library to see);
 - with a search typed in the library, **Move to...** still works;
 - at the biggest text size: the window and its rows fit; with Advanced options on: the same.
+
+**U7. Grab handles in the tree.** *(new, 2026-12-01)* *(re-test, 2026-12-17: library sorted A-Z by default)* Tick **Arrange the library by hand** first (gear > Library tab, *How macros look*): the library is sorted A-Z by default now, and these steps need the hand order. (AR2 has the faded handles of the sorted library.) In the `Test` folder:
+- every row has a dotted handle at the tree's left edge, in one column whatever the depth;
+  hover it: it lights up and says "Drag to move it"; clicking it selects the row;
+- drag a macro by its handle over a folder's middle: the folder is framed and lightly filled,
+  and the tooltip says "Into <folder>"; over the top or bottom of a row: a line between the rows
+  and "Above <name>" / "Below <name>". Drop: it moves there. Dragging by the name still works
+  the same way;
+- *(re-check, 2026-12-02)* drag a handle straight down the handle column and let go over
+  another row's handle, and over the empty indent left of a deep row's name: the marker shows
+  there too, and the item moves (this failed in A2 with the `fe94522` build);
+- drag a folder by its handle into its own sub-folder: no marker, the tooltip says why in red,
+  and dropping does nothing;
+- drag onto the empty space under the tree: a line under the last row, "At the end of the top
+  level"; onto the **Trash bin** (bin on): it's framed, "Into the trash bin", and the item goes
+  to the bin (restore it);
+- type a search, or tick **Only active...**: the handles are faded, don't drag, and hovering one
+  says to clear the search or untick the box;
+- with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
+  and stay lined up; at the biggest text size the handles grow with the text.
 
 **U3. The map list after a game update** (only on a patch day, or skip). Before the update, note
 the map list's time on the options page. After the game updates and you're in a map for a
@@ -1494,6 +1617,7 @@ French and Spanish (session Q), and **Advanced options** on: the same.
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
+A2
 W2
 V7  V9  V10 (any Alt code giving another character?):
 G2  G3 (where did it appear?):  G7 (did the names show in full?):
@@ -1504,10 +1628,11 @@ AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
+AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9
-U1  U2  U4 (did the name clash show an error?):  U5  U6  U3
+U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
 K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3
 AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
@@ -1567,7 +1692,6 @@ Progress table.
 | AK5 | Passed | `44fe326` | Accented letters, a dead key and pasted `★ ♥` arrived as typed and pasted. |
 | A1 | Passed | `fe94522` | Loading, the version and stamp, the icon, the options page and its links, the imports/exports folders. |
 | A1b | Passed | `fe94522` | The examples on a first run, Add the example macros, Replace, and the trash bin. |
-| A2 | Passed after a fix | `95b3a16` | Building the tree: folders 6 deep, name clashes, rename, move, sort, drag, delete. Dragging by the grab handles failed with `fe94522` (fixed in PR #140). |
 | A3 | Passed | `95b3a16` | The test macros in `Test`. |
 | A4 | Passed | `95b3a16` | The line editor: raw text, the counter (yellow and red are easy to see), 50 lines at most. |
 | A5 | Passed | `95b3a16` | Saving: the tree, lines, expanded folders and selection after a restart; `macros.json.bak`. |
@@ -1612,7 +1736,6 @@ Progress table.
 | AB6 | Passed | `dd81092` | Cancel, and turning the setting off. |
 | AB7 | Passed | `dd81092` | Dropped with an alert: chat open too long, a map change, the macro deleted. |
 | AB8 | Passed | `dd81092` | The box: shown with the library closed, movable, grows with the text size. |
-| U7 | Passed | `757aa8a` | Grab handles in the tree, the handle column included. |
 | X1 | Passed | `53ef2ff` | The recorder is hidden while Advanced options are off. |
 | X2 | Passed | `53ef2ff` | Start, mark and stop; the live line; the perf folder. |
 | X3 | Passed | `53ef2ff` | No input disturbed while recording. |
@@ -1776,26 +1899,6 @@ the button: the prompt names the new Examples folder, not `Mine`. Turn the trash
 options: the prompt says the old folder is deleted for good. Then close the game, delete
 the new `macros.json` and `macros.json.bak`, put `macros.keep.json` and `macros.keep.bak` back
 under their old names, and start again: your own library, no examples added.
-
-**A2. Building the tree.** In the library:
-- **New** > **Folder** (toolbar) → name `Test`. In it, **New folder inside** five times, one inside the
-  next, so the deepest is 6 folders deep. A 7th folder inside the deepest one is refused with a
-  "levels deep" message: "New folder inside" isn't offered there, so select the deepest folder
-  and click **New** > **Folder** in the toolbar. A macro inside the deepest folder is allowed.
-- A second folder or macro called `test` (any case) in the same folder is refused ("There is
-  already a ..."). *Re-check: the error opens in a window and isn't cut off* (N1 looks at that
-  window in detail).
-- Rename (right-click > Rename), Move up / Move down, **Sort contents A-Z**, Expand all / Collapse
-  all: each does what it says.
-- Drag a macro into another folder, and drag a folder into a folder: both move. Dragging a folder
-  into its own sub-folder, or so that it would end up more than 6 deep, is refused. (Dragging by
-  the grab handle: U7.) With the `fe94522` build, dragging by the handles moved nothing (only a
-  row's name took the drop); fixed in PR #140, passed with `95b3a16`.
-- Delete a folder with macros in it: with the trash bin on (the default) it goes straight to
-  the **Trash bin** at the bottom of the tree (session O tests the bin). *Re-check the old
-  pop-up:* untick the trash bin in the addon's Nexus options, delete another folder with macros
-  in it: it asks first, its text about what's inside wraps and can be read in full, then it's
-  removed. Tick the trash bin again.
 
 **A3. The test macros.** In `Test`, create these (you'll use them in later sessions):
 
@@ -2816,26 +2919,6 @@ from** before importing: the notes come as they were. Load a `.txt` from `import
 `from a text file.` Switch the language to German and import again: the line is in German, and
 importing that macro once more (still in German) replaces it. Give a macro the note
 `Raid starts 2026-12-10 20:00 UTC`, export and import it: that line stays, below the new one.
-
-**U7. Grab handles in the tree.** *(new, 2026-12-01)* In the `Test` folder:
-- every row has a dotted handle at the tree's left edge, in one column whatever the depth;
-  hover it: it lights up and says "Drag to move it"; clicking it selects the row;
-- drag a macro by its handle over a folder's middle: the folder is framed and lightly filled,
-  and the tooltip says "Into <folder>"; over the top or bottom of a row: a line between the rows
-  and "Above <name>" / "Below <name>". Drop: it moves there. Dragging by the name still works
-  the same way;
-- *(re-check, 2026-12-02)* drag a handle straight down the handle column and let go over
-  another row's handle, and over the empty indent left of a deep row's name: the marker shows
-  there too, and the item moves (this failed in A2 with the `fe94522` build);
-- drag a folder by its handle into its own sub-folder: no marker, the tooltip says why in red,
-  and dropping does nothing;
-- drag onto the empty space under the tree: a line under the last row, "At the end of the top
-  level"; onto the **Trash bin** (bin on): it's framed, "Into the trash bin", and the item goes
-  to the bin (restore it);
-- type a search, or tick **Only active...**: the handles are faded, don't drag, and hovering one
-  says to clear the search or untick the box;
-- with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
-  and stay lined up; at the biggest text size the handles grow with the text.
 
 **N1. Looks and buttons.** In the library, make a second folder called `test` next to `Test`:
 an error pop-up opens over the name box with the error (wrapped, not cut off), "What you did:

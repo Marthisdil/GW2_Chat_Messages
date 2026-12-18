@@ -210,6 +210,14 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   and its name search (`DrawMenuChains`, `MenuChainMatches`: a click only, never Enter), and runs
   `SyncChainPositions` once after every library change. Only Prev, Next, Start over and "Make this
   the current step" move a chain; every send goes through `SendMacro` and never moves it.
+- `src/LibraryOrder.*`: the library's A-Z order (`docs/design.md`, "Library order"): folders,
+  then chains, then macros, by folded name with numbers in number order (`CompareKeys`), never
+  inside a chain (`Sortable`); `IsSorted`, `Sort`, the first-start decision (`FirstStartManual`),
+  the `"manual_sorting"` setting and `Keeper` (keys cached by node id). No Nexus or ImGui
+  dependency. Tested by `tests/LibraryOrderTests.cpp`. `Ui.cpp` keeps the tree itself sorted
+  (`KeepLibrarySorted`, once a frame before anything is drawn, only after a change) unless
+  "Arrange the library by hand" is ticked, and draws the **Sort A-Z?** window
+  (`DrawSortAskWindow`).
 - `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
   `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
   `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui
