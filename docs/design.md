@@ -26,8 +26,9 @@ channel ∈ Current, Emote, Say, Map, Party, Squad, Team, Reply, Whisper,
           Guild, Guild1..Guild6
 ```
 
-- Folders are sorted the way the user arranges them, using drag and drop (with an option to
-  sort A–Z).
+- The library is in A-Z order by default (folders first, then macros, at every level), or the
+  order the user arranges by hand when **Arrange the library by hand** is ticked ("Library
+  order", built 2026-12-17).
 - The 6-folder limit is checked on create, move and import. If moving a folder would push any of
   its descendants past level 6, the move is refused and the UI explains why.
 - Storage is `<GW2>\addons\GW2_Chat_Messages\macros.json`, written via a temp file and then renamed.
@@ -136,8 +137,9 @@ reading a newer one (someone going back a version, or importing a friend's expor
   - **The empty space under the tree** (`##tree_end`, the top-level drop target) has its own
     right-click menu, like the items' menus: **New folder at the top level**, **New macro at the
     top level** (always the top level, whatever is selected: owner, 2026-11-30), **Expand all**,
-    **Collapse all**, **Sort A-Z** (the whole library, as the toolbar's button; `EAction::Sort`
-    with id 0). Every change goes through the `Action` queue.
+    **Collapse all**, **Sort A-Z** (the whole library, as the toolbar's button; only while the
+    library is arranged by hand, and it asks first: "Library order"). Every other change goes
+    through the `Action` queue.
 - **Notes** (built 2026-11-26 from the todo list): a macro's **Note (never sent)**, a box about 3
   lines tall in the editor, under the link file. It's shown in grey above the lines in the quick
   menu's hover preview, found by the search ("(found in its note)"), copied by Duplicate,
@@ -448,6 +450,66 @@ works with the box off and on.
   top level." or "In %s." (the folders, joined by " > "); "Hotkey %s." for a macro with a hotkey;
   `ActiveSentence`: "Active everywhere.", "Active in %s." (modes), "Active on %s." (maps), "Active
   in %s on %s.". Each is a `T()` sentence; they're joined with a space.
+
+## Library order (built 2026-12-17)
+
+From the todo list (section 1, item e; owner's request 2026-12-13, answers 2026-12-17). Not
+behind Advanced options (owner, 2026-12-14): sorting by default is the everyday, expected
+behaviour, and the checkbox that turns it off is itself the switch. Works with the box off and on.
+
+- **A-Z is the default** (`src/LibraryOrder.*`, tested by `tests/LibraryOrderTests.cpp`): folders
+  first, then chains (only in the Chains node), then macros, at every level, each by name with
+  case and accents ignored (`Search::Fold`, as the search box) and numbers in number order
+  ("Boss 2" before "Boss 10", leading zeros ignored: `CompareKeys`); equal names keep their order
+  (a stable sort). The same rule is used by every Sort A-Z.
+- **What's sorted:** the library's folders at every level and the Chains node's folders and
+  chains. **Never:** a chain's macros (the sending order), a macro's lines, the pinned
+  favourites, Recently sent, the Trash bin, and the Chains node's place at the bottom. The quick
+  menu and the on-screen folder windows show the library's order, so they're sorted too.
+- **The tree itself is kept sorted** (owner, 2026-12-17: not a sorted view over an unsorted
+  file), so `macros.json`, the quick menu, the folder windows and the keys all simply follow it.
+  `KeepLibrarySorted` runs once a frame in `Ui::Render`, before anything is drawn, and only after
+  a library change (`s_TreeGen`): `LibraryOrder::Keeper` walks the sortable folders with each
+  name's key cached by node id (a rename is noticed by the name, so nothing has to say so), sorts
+  a folder that's out of order, and calls `MarkDirty` when something moved. New, renamed,
+  dropped, moved, restored and imported items take their place at the next frame. A newer
+  version's library (read-only) is left as it is. Measured on the frame recorder's sample
+  library (about 1,050 macros): about 0.4 ms the first time, about 0.06 ms after a change
+  (nothing on frames without one).
+- **Arrange the library by hand** (Settings > **Library**, under *How macros look*; saved as
+  `"manual_sorting"` in `settings.json`, off by default): one setting for the whole library
+  (owner: not per folder). Ticked: today's behaviour, unchanged (drag, **Move up / Move down**,
+  the toolbar's **Sort A-Z** and a folder's **Sort contents A-Z**).
+- **While the library is sorted:** a row's grab handle is faded, its tooltip saying to drag the
+  row onto a folder and where the setting is. The row still drags, but only **into** a folder or a
+  chain: a folder or chain row takes the whole row as "into", a macro row refuses the drop with
+  the reason in the drag tooltip, and the empty space under the tree moves it to the top level
+  ("To the top level"). **Move up / Move down** are greyed out with the same tooltip; **Move
+  to...** works (the item takes its sorted place). The toolbar's **Sort A-Z**, the empty space's
+  **Sort A-Z** and the folders' (and the Chains node's) **Sort contents A-Z** are hidden: there's
+  nothing for them to do. A chain's own macros keep every way of moving them.
+- **Sort A-Z while arranged by hand** (the toolbar's or the empty space's): a window,
+  **Sort A-Z?** (`###chatmsg_sortask`, not the error window), with the owner's wording ("You have
+  chosen to arrange the library by hand. Clicking this button could move folders and macros from
+  where you set them. Is this what you want to do?"), **Confirm** and **Cancel**. Confirm sorts
+  the whole library and the Chains node's folders, and leaves the setting ticked. A single
+  folder's **Sort contents A-Z** doesn't ask (owner: it's picked on that one folder).
+- **Unticking the setting** asks in the same window ("Unticking ... sorts the whole library A-Z
+  now and keeps it sorted ..."). Confirm makes a backup of the library as it is first (the
+  render thread copies the tree at once, a click and not every frame; the writer thread writes
+  it as a backup, or a safety copy while backups are off, and it counts as one of the copies
+  kept), then the library is sorted at the next frame. To get a hand-made order back: tick the
+  setting, then restore that backup (restoring it while the library is sorted sorts it again).
+- **Existing libraries when this ships** (owner, 2026-12-17): never reshuffled on an update. The
+  first start of a version with the setting (the key missing) looks at the library once
+  (`LibraryOrder::FirstStartManual`): already in A-Z order, empty, or only the Examples folder
+  (its inside doesn't count; its place among the player's folders does) -> sorted from now on;
+  any other order was made by hand -> **Arrange the library by hand** is ticked for them, and
+  "What's new" starts with a line that says so and where to untick it. The choice is written to
+  `settings.json` at once, so it's made once. A new install starts sorted.
+- **Saved files: additive.** Only the new `settings.json` key; `macros.json` keeps its format (the
+  order is still the children's order in the file, now kept sorted while the setting is off). An
+  older build ignores the key and shows the order in the file.
 
 ## Grab handles (built 2026-12-01)
 
@@ -1450,7 +1512,8 @@ while the box is off).
 - **Order:** drag a chain's macros, or **Move up** / **Move down** (they stop at the chain's ends:
   a macro never steps out of its chain). **Sort contents A-Z** isn't offered on a chain (its order
   is the sending order); the toolbar's and the empty space's **Sort A-Z** sort the folders of
-  chains but never inside a chain.
+  chains but never inside a chain. While the library is sorted A-Z ("Library order"), the Chains
+  node's folders and chains are kept in order; a chain's macros never are.
 - **A chain's details:** its macros numbered in order, its colour and filter (game modes and
   maps, like a folder's), and **New macro inside**. A folder of chains: its level, the chains in
   it, colour and filter, **New folder inside** and **New chain inside**. No favourite or on-screen

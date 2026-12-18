@@ -10429,15 +10429,17 @@ namespace
     // Unticking "Arrange the library by hand" sorts the library: a backup of the order as it is
     // comes first. The copy is made at once (a click, not every frame), so it's the order before
     // the sort; the writer thread turns it into JSON and writes it, as a backup or a safety copy
-    // (whichever is in effect), and it counts as one of the copies kept.
-    void BackUpBeforeSorting()
+    // (whichever is in effect), and it counts as one of the copies kept. False when there's
+    // nowhere to write it: then nothing is sorted.
+    bool BackUpBeforeSorting()
     {
-        if (s_Tree.FromNewerVersion() || Storage::BackupsDir().empty()) return; // never sorted / nowhere to write
+        if (s_Tree.FromNewerVersion()) return true; // read-only: never sorted (KeepLibrarySorted)
+        if (Storage::BackupsDir().empty()) return false;
         MacroTree::TreeCopier copier;
         copier.Start(s_Tree);
         while (!copier.Step(4096)) {}
         std::shared_ptr<const Tree> copy = copier.Take();
-        if (!copy) return;
+        if (!copy) return false;
         const Backups::EKind kind = Backups::Kind(s_Backup);
         const int            keep = Backups::KeepInEffect(s_Backup);
         Storage::Post([copy, kind, keep] {
@@ -10454,6 +10456,7 @@ namespace
             }
         });
         s_BackupCheckAt = 0.0; // the Restore tab lists it at the next look at the folder
+        return true;
     }
 
     // The whole library and the Chains node's folders, A-Z (never inside a chain).
@@ -10473,7 +10476,9 @@ namespace
         const ImVec2 screen = ImGui::GetIO().DisplaySize;
         ImGui::SetNextWindowPos(ImVec2(screen.x * 0.5f, screen.y * 0.4f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSize(ImVec2(std::min(Px(440.0f), screen.x * 0.9f), 0.0f), ImGuiCond_Always);
-        ImGui::SetNextWindowFocus();
+        static ESortAsk shown = ESortAsk::None; // in front when it opens (or its question changes), not every frame
+        if (shown != s_SortAsk) ImGui::SetNextWindowFocus();
+        shown = s_SortAsk;
         bool open = true;
         bool confirm = false;
         if (ImGui::Begin(T("Sort A-Z?###chatmsg_sortask"), &open,
@@ -10504,14 +10509,18 @@ namespace
         if (confirm)
         {
             if (s_SortAsk == ESortAsk::SortAll) SortWholeLibrary();
+            else if (BackUpBeforeSorting()) SetManualSort(false); // KeepLibrarySorted sorts it at the next frame
             else
-            {
-                BackUpBeforeSorting();
-                SetManualSort(false); // KeepLibrarySorted sorts it at the next frame
-            }
+                ShowError(T("Unticked \"Arrange the library by hand\""),
+                          T("The backup of your library couldn't be made (the backups folder is missing), so it wasn't "
+                            "sorted and \"Arrange the library by hand\" stays ticked. Check the Nexus log."));
             s_SortAsk = ESortAsk::None;
         }
-        else if (!open) s_SortAsk = ESortAsk::None;
+        if (!open || s_SortAsk == ESortAsk::None)
+        {
+            s_SortAsk = ESortAsk::None;
+            shown     = ESortAsk::None;
+        }
     }
 
     // Restore tab entries whose file is gone.

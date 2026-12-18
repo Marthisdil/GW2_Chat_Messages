@@ -5,6 +5,26 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **The library is sorted A-Z by default.** Folders come first, then macros (and in **Chains**,
+  folders, then chains), at every level: case and accents are ignored and numbers are in number
+  order ("Boss 2" before "Boss 10"). New, renamed, moved and imported items take their place on
+  their own. The quick menu and the on-screen folder windows follow the same order. A chain's
+  macros (the sending order), a macro's lines, your pinned favourites and the trash bin are never
+  sorted. While it's sorted, a row's grab handle is faded: you can still drag a row onto a
+  folder or chain (or onto the empty space under the tree for the top level), **Move to...**
+  works, and **Move up** / **Move down**, the toolbar's **Sort A-Z** and a folder's **Sort contents
+  A-Z** aren't offered.
+- **New setting: Arrange the library by hand** (Settings > **Library**, under **How macros
+  look**, off by default). Tick it to keep your own order: dragging, **Move up** / **Move down**
+  and **Sort A-Z** work as before, and **Sort A-Z** now asks first ("**Sort A-Z?**") before it
+  moves anything. Unticking it asks too, makes a backup of your library first (tick the setting
+  and restore that backup to get your order back), then sorts it.
+- **Your library keeps its order when you update.** If your library was already in A-Z order,
+  it's sorted from now on. If you had arranged it in another order, it isn't touched:
+  **Arrange the library by hand** is ticked for you, and **What's new** says so. New installs
+  start sorted.
+
 ## [2026.12.17.1920] - 2026-12-17 (Rel)
 
 ### Changed

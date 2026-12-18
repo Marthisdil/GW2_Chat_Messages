@@ -891,6 +891,8 @@
     "Unticking \"Arrange the library by hand\" sorts the whole library A-Z now and keeps it sorted. Folders and macros could move from where you set them. Is this what you want to do?": "Desmarcar \"Ordenar la biblioteca a mano\" ordena ahora toda la biblioteca de la A a la Z y la mantiene ordenada. Las carpetas y macros podrían moverse de donde los pusiste. ¿Es esto lo que quieres hacer?",
     "A backup of the library as it is now is made first (Settings, Backups). A chain's macros keep their order.": "Antes se hace una copia de seguridad de la biblioteca tal como está ahora (Ajustes, Copias de seguridad). Las macros de una cadena conservan su orden.",
     "Confirm": "Confirmar",
+    "Unticked \"Arrange the library by hand\"": "Desmarcado \"Ordenar la biblioteca a mano\"",
+    "The backup of your library couldn't be made (the backups folder is missing), so it wasn't sorted and \"Arrange the library by hand\" stays ticked. Check the Nexus log.": "No se pudo hacer la copia de seguridad de tu biblioteca (falta la carpeta de copias), así que no se ordenó y \"Ordenar la biblioteca a mano\" sigue marcado. Revisa el registro de Nexus.",
     "Backed up as %s.": "Copia guardada como %s.",
     "Clicked Back up now in the addon's options": "Clic en Hacer una copia ahora en las opciones del addon",
     "The backup couldn't be written (one may have been made this second already). Check the Nexus log.": "No se pudo escribir la copia de seguridad (quizá ya se hizo una en este segundo). Revisa el registro de Nexus.",

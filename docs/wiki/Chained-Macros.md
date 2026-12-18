@@ -73,9 +73,11 @@ folders is level 6.
 - **New folder for chains** adds a folder to group chains. Library folders can't be moved into
   Chains, and folders of chains can't be moved into the library.
 - Rename, Move up, Move down, Move to... and Delete work as for folders (see the
-  [right-click menu](The-Macro-Library#right-click-menu)). **Sort contents A-Z** on Chains or on
-  a folder of chains sorts the folders and chains, but never the macros inside a chain, because
-  their order is the point.
+  [right-click menu](The-Macro-Library#right-click-menu)). The folders and chains under Chains are
+  [sorted A-Z](The-Macro-Library#how-the-library-is-ordered) like the library's folders (with
+  **Arrange the library by hand** ticked, you order them yourself, and **Sort contents A-Z** on
+  Chains or on a folder of chains sorts them). The macros inside a chain are never sorted,
+  because their order is the point.
 
 <!-- screenshot: chain-new-name.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the "New chain name:" pop-up after New > Chained macro.*
@@ -119,7 +121,8 @@ question. **Copy to chain...** leaves the original untouched, so it asks nothing
 
 The macros of a chain are in the order you send them. Change it by dragging a macro up or down
 inside the chain, or with **Move up** / **Move down** in its right-click menu: they stop at the
-chain's ends. A chain's details show its macros in a numbered list.
+chain's ends. This works whether or not **Arrange the library by hand** is ticked: the library's
+A-Z order never touches a chain's macros. A chain's details show its macros in a numbered list.
 
 ## What a chain's macro can do
 
