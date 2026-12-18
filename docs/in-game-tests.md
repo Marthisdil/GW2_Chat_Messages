@@ -49,8 +49,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What the first release needs
 
 The first public release is a regular release on the **Rel** channel (owner, 2026-12-07), so
-Nexus offers it to everyone, but it's presented to players as a beta: they should expect some
-rough edges and report them. What had to pass first is what could hurt a player who just uses
+Nexus offers it to everyone. What had to pass first is what could hurt a player who just uses
 the addon:
 
 - **all of priority 1** (game input and sending): E only if you can tag up as a commander, and
