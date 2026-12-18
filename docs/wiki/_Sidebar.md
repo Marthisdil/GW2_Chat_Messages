@@ -1,6 +1,7 @@
 **GW2 Chat Messages**
 
 - [Home](Home)
+- [Quick start guide](Quick-Start-Guide)
 - [Installation](Installation)
 - [Uninstalling](Uninstalling)
 - [The macro library](The-Macro-Library)

@@ -1,0 +1,138 @@
+# Quick start guide
+
+This page takes you from installing the addon to sending your first macro, with a hotkey, the
+quick menu, an on-screen button and a chain. It shows the **default setup** (the **Advanced
+options** box off). Each step ends with a link to the full page if you want more.
+
+## 1. Install it
+
+1. Install [Nexus](https://raidcore.gg/Nexus) and start the game once.
+2. Download `GW2_Chat_Messages.dll` from the
+   [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it
+   into `<GW2>\addons\`.
+3. Start the game. A chat bubble icon appears in the Nexus bar.
+
+![The chat bubble icon in the Nexus bar](../images/nexus-quick-access.png)
+
+4. In **Nexus > Options > Game Keybinds**, check that your **Chat** key is set to the same key as
+   in the game. The addon opens chat with it. (Set **Squad Broadcast** too if you're a commander
+   and want broadcast lines.)
+
+More: [Installation](Installation).
+
+## 2. Open the library and look at the examples
+
+Left-click the chat bubble icon. The first time, the library opens by itself with an **Examples**
+folder and offers a short tour. The tree is on the left, and the details of what you select are on
+the right.
+
+![The macro library with the Examples folder](../images/starter-library.png)
+
+Click a macro in **Examples** to see how it's made. Nothing is sent until you choose to: none of
+the examples has a hotkey.
+
+More: [The macro library](The-Macro-Library), [the Examples folder](The-Macro-Library#the-examples-folder).
+
+## 3. Make a folder and a macro
+
+1. Click **New** > **Folder**, type a name and confirm. A folder can hold folders (up to 6 levels)
+   and macros.
+2. With the folder selected, click **New** > **Macro**, type a name and confirm. The new macro
+   goes into the selected folder.
+3. In the editor, type your message in the first line. It goes to **Current** (the chat tab that's
+   open in game): open the channel dropdown to pick another, like **Say**, **Party** or **Squad**.
+   Click **Add line** for more lines, each with its own channel.
+
+<!-- screenshot: quick-start-macro.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a new macro in the editor with one line typed, its channel dropdown, and Send now and Preview in its header.*
+
+More: [Editing macros](Editing-Macros), [Folders and macros](The-Macro-Library#folders-and-macros).
+
+## 4. Try it: Preview and Send now
+
+- **Preview** shows exactly what would be typed, without sending anything.
+- **Send now** types it into game chat. Let it finish: don't type or press keys while it runs.
+
+The editor shows the result under the macro's name, and the **Send log** (in the toolbar) lists
+every send and why one didn't go.
+
+More: [Sending macros](Sending-Macros).
+
+## 5. Give it a hotkey
+
+In the macro's editor, open **Hotkey and favourite**, click **Set...** next to **Hotkey:** and
+press the key you want, with Ctrl, Alt or Shift if you like. A hotkey sends the macro without
+opening the library. It works while you play, never while you're typing, and it only sends macros
+that are [active where you are](Filters).
+
+If the key is one the game or Nexus uses, a pop-up says so: pick another one.
+
+<!-- screenshot: hotkey-set.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a macro's hotkey row.*
+
+More: [Hotkeys](Sending-Macros#hotkeys), [Game keys](Game-Keys).
+
+## 6. Use the quick menu
+
+Right-click the chat bubble icon to see your library as a menu: click a macro to send it. Your
+**Favourites** and the macros you sent last are at the top, and a search box finds a macro by
+name. Set a key for **Open Chat Messages quick menu** in **Nexus > Options > Keybinds** to open it
+as a small window at the mouse pointer instead.
+
+![The quick menu](../images/quick-menu.png)
+
+More: [The quick menu](Sending-Macros#quick-menu).
+
+## 7. Mark a favourite and put a button on the screen
+
+In the same **Hotkey and favourite** section of a macro (or a folder's details):
+
+- Tick **Favourite**, and it's listed at the top of the quick menu on every map. You can have up
+  to 10. Tick **Pin to Favourites** to keep it above the others.
+- Tick **Show a button on the screen**, and a small button appears in the game. Click it to send
+  the macro (a folder's button opens a list of what's inside it). Drag it by the dotted grip on
+  its left, then right-click it > **Lock** to keep it in place.
+
+You can also use **New** > **Button** in the library to pick a macro or folder from a list.
+
+<!-- screenshot: quick-start-favourite-button.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked.*
+
+<!-- screenshot: screen-buttons.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a few on-screen buttons over the game.*
+
+More: [Favourites](Sending-Macros#favourites-and-recently-sent),
+[On-screen buttons](Sending-Macros#on-screen-buttons).
+
+## 8. Send messages in order with a chain
+
+A **chain** is a list of macros you send one at a time, in an order of your own, for something like
+a meta event. Nothing in it is sent by itself.
+
+1. Click **New** > **Chained macro**, name it, and add macros with **New macro inside**.
+2. Tick **Show a button on the screen** on the chain. A small window appears.
+3. Its big button sends the current step. **Next** and **Prev** move along the chain without
+   sending anything.
+
+A finished chain, **Example: Battle in Tarir**, comes with the examples: open it under **Chains**
+at the bottom of the tree.
+
+<!-- screenshot: chain-window.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the chain window for Example: Battle in Tarir on step 2/6.*
+
+More: [Chained macros](Chained-Macros).
+
+## Where to find the rest
+
+- The **gear** at the end of the library's toolbar opens the settings (text size, language, the
+  trash bin, backups and more).
+- The **?** menu in the toolbar links to the wiki, the FAQ and the forms to report a problem or
+  suggest a feature.
+- Deleted items go to the **Trash bin** at the bottom of the tree, so you can restore them.
+- The addon makes backups of your library by itself: see [Backups and restore](Backups-and-Restore).
+- Everything else, such as [filters](Filters), [placeholders](Placeholders) and
+  [import and export](Import-and-Export), has its own page: see [Home](Home).
+- Some extras most players never need are behind one checkbox, **Advanced options**: see
+  [Advanced options](Advanced-Options).
+
+Read ArenaNet's rules too: [ArenaNet's policies](ArenaNet-Policies).

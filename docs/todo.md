@@ -202,31 +202,6 @@ Proposed (to settle when it's built):
   tooltip, the setting, the confirmation window, and an existing hand-ordered library keeping its
   order after the update.
 
-### f) Quick Start Guide (a wiki page) (added 2026-12-16, owner)
-
-**The owner's request (2026-12-16, verbatim):**
-
-```text
-Quick Start Guide - generate a new wiki page with a quick start guide - quick step by step, with some screenshots, creating a macro, folder, marking a favorite, creating a new button on screen, etc. keep it updated as we add new, main, features. at the top of the readme, have a link to the quick start guide wiki entry
-```
-
-Decided (owner, 2026-12-16):
-- **Default setup only:** the guide shows the default setup (**Advanced options off**), with one
-  line pointing to the full wiki pages for everything else.
-- **Screenshots:** they get new ids in `docs/screenshots.md` when the page is built (next id as
-  listed there), grouped with the other first-run pictures.
-- **A new wiki page** (`docs/wiki/Quick-Start-Guide.md`) goes into `_Sidebar.md` and gets a link
-  from `Home.md`, in the same order in both (`CLAUDE.md`, Wiki).
-- **The README link** goes at the very top, above the status note.
-- **Kept up to date:** every PR that adds a main feature updates the guide in the same PR (the
-  wiki rule already asks for the right pages; this page joins that list).
-- Steps to cover: make a macro, make a folder, send it, mark a favourite, pin it, put a button on
-  the screen, and where the settings and the Help (?) menu are. It follows the **New** button
-  (built 2026-12-16: section 7, item f; `docs/design.md`, "The New button"): **New** > **Macro**,
-  **New** > **Folder**, and **New** > **Button** for an on-screen button.
-- **Advanced options: n/a** (documentation, not a feature of the addon).
-- **Model:** Sonnet (docs only).
-
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
@@ -408,7 +383,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
   ImGui dependency.
 - **A wiki page on making themes** (only if feasible): the file format, each colour slot with a
   screenshot, where to put the file, and how to share one. It goes into `_Sidebar.md` and
-  `Home.md`; the Quick Start Guide (section 1, item f) links to it.
+  `Home.md`; the Quick Start Guide (section 7, item h) links to it.
 - **A themes repository with user submissions:** a separate GitHub repository where players
   submit a theme (an issue or PR form), each reviewed and checked before it's published
   (validated against the format, size limits, readable contrast), with a preview picture. It is
@@ -1402,6 +1377,23 @@ mousing over the buttons will show their respective messages that would be sent 
 review the above feature request, analyze its feasibility, ask me as many clarifying questions that you need to get full understanding, present options for the display and use of this feature on the screen - it shouldn't go against ArenaNets macro policy because it's only sending messages when you click the button (like clicking any other macro)
 ```
 
+
+### h) ~~Quick Start Guide (a wiki page)~~ (added 2026-12-16, owner; built 2026-12-17, moved from section 1, item f)
+
+Details: the wiki page `docs/wiki/Quick-Start-Guide.md`, linked from the top of `README.md`, from
+`Home.md` and as the first page after Home in `_Sidebar.md`. Decided by the owner (2026-12-16 and
+2026-12-17): the default setup only (**Advanced options** off); eight short steps (install and the
+Chat key, the examples, a folder and a macro, Preview and Send now, a hotkey, the quick menu, a
+favourite and an on-screen button, a chain) and a closing list of where the rest is; existing
+pictures reused where they fit, with new rows #94 and #95 in `docs/screenshots.md`. The library's
+sort order isn't mentioned. **Kept up to date:** every PR that adds a main feature updates the
+guide in the same PR (the wiki rule in `CLAUDE.md`). Advanced options: n/a (documentation).
+
+**The owner's request (2026-12-16, verbatim):**
+
+```text
+Quick Start Guide - generate a new wiki page with a quick start guide - quick step by step, with some screenshots, creating a macro, folder, marking a favorite, creating a new button on screen, etc. keep it updated as we add new, main, features. at the top of the readme, have a link to the quick start guide wiki entry
+```
 
 ## 8. Removed
 

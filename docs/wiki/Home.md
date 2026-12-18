@@ -10,6 +10,8 @@ chat macros in folders and types them into chat for you.
 
 ## Pages
 
+- [Quick start guide](Quick-Start-Guide): from install to your first macro, hotkey, quick menu,
+  on-screen button and chain, in a few short steps.
 - [Installation](Installation): install the addon and set the keys it needs.
 - [Uninstalling](Uninstalling): remove the addon through Nexus or by hand; your macros and
   settings stay unless you delete their folder.
@@ -44,6 +46,8 @@ chat macros in folders and types them into chat for you.
   for), and the disclaimer.
 
 ## In short
+
+New here? Follow the [Quick start guide](Quick-Start-Guide).
 
 1. Open the library by left-clicking the chat bubble icon in the Nexus bar. The first time, it
    opens by itself with the [example macros](The-Macro-Library#the-examples-folder) to look at
