@@ -28,6 +28,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   **Arrange the library by hand** is ticked for you, and **What's new** says so. New installs
   start sorted.
 
+### Fixed
+- **The quick menu window closes when it should.** With **Keep the quick menu open until I send
+  a macro** unticked, a click on the game world now closes it (before, only a click on another
+  window did). **Escape** closes it again after you've clicked in it; a click elsewhere (the game,
+  the library) hands Escape back to the game. The click and Escape still reach the game as always.
+- **An on-screen folder button's window** now closes on a click on the game world too.
+- **Restore tab:** "Safety copy" in the **Type** column fits on one line again once the window is
+  wide enough, at every text size (with some sizes it always wrapped).
+
 ## [2026.12.17.1920] - 2026-12-17 (Rel)
 
 ### Changed

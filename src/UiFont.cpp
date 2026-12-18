@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <cfloat>
+#include <cmath>
 #include <string>
 #include <vector>
 
@@ -187,5 +188,13 @@ float UiFont::CheckboxWidth(const char* aLabel)
 }
 
 float UiFont::TextWidth(const char* aText) { return ImGui::CalcTextSize(aText).x; }
+
+float UiFont::OneLineWidth(const char* aText)
+{
+    // CalcTextSize rounds with floor(w + 0.95): a width just over a whole pixel (111.028) comes
+    // back as 111, and the text wraps in a space that wide (in-game check AC4, 05e35d1).
+    const float w = ImGui::GetFont()->CalcTextSizeA(ImGui::GetFontSize(), FLT_MAX, 0.0f, aText).x;
+    return std::ceil(w);
+}
 
 void UiFont::PushTooltipWrap() { ImGui::PushTextWrapPos(ImGui::GetFontSize() * 35.0f); }

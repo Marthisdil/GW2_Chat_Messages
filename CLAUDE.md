@@ -309,7 +309,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   Tested by `tests/SearchTests.cpp`.
 - `src/Hotkeys.*`: the WndProc hook that reads presses and captures a new hotkey. It only queues
   presses; the render thread (`Ui.cpp`) matches them to macros and starts the sender.
-  `PopMissed` (render thread, only during a capture) reads key states with `GetAsyncKeyState`
+  `SeenPresses` counts the mouse presses and Escapes that reach the hook (ImGui never sees a
+  click on the game world: Nexus only hands it what it wants), for the quick menu window and the
+  on-screen folder window to close on; nothing is stopped. `PopMissed` (render thread, only during a capture) reads key states with `GetAsyncKeyState`
   to spot a key that Nexus, another addon or another program's shortcut kept from the hook.
   `WindowsShortcut` (render thread, cached) checks on its own probe thread whether another
   program holds a combo as a Windows global shortcut (`RegisterHotKey`, let go at once); its

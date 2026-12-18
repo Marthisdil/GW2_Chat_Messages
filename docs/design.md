@@ -1104,7 +1104,12 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Restore tab:** every backup and safety copy, newest first: Date (UTC), Time (UTC), Folders,
   Macros (the tree, not the trash bin), Type, and **Restore...**. Hovering the date shows the file
   name. The files are read in the background, one job each (at most 32 MB each); one that can't be read shows
-  "Can't be read" with the reason, and no button. **Refresh** reads the folder again.
+  "Can't be read" with the reason, and no button. **Refresh** reads the folder again. The last
+  column is as wide as its button; spare width widens **Type** until its widest text fits on one
+  line, and only then goes after the button. Type's full width is the texts' exact width rounded
+  up (`UiFont::OneLineWidth`): `CalcTextSize` rounds with `floor(w + 0.95)`, so 111.03 came back
+  as 111 and "Safety copy" wrapped at every window width with some fonts (in-game check AC4,
+  `05e35d1`).
 - **Restore:** a pop-up asks first (date, time, counts; "the trash bin too"). The file is read
   and checked into a new tree before anything changes; then the whole library is replaced, the
   library window opens, and **Undo restore** (the Undo import bar) puts the old one back until
@@ -1265,6 +1270,18 @@ the box off and on.
   on Escape while it has focus (after a click in it), on a map change (the map id at opening
   differs) and when the game isn't in front (MumbleLink's `IsGameFocused`). A click on a folder,
   **Keep it here** or **Open macro library** never counts as a send.
+- **Clicks and Escape that ImGui never sees** (fixed 2026-12-18 after in-game check AM4 failed
+  with `05e35d1`): Nexus gives ImGui a mouse press only while ImGui wants the mouse (over one of
+  its windows, or while a pop-up is open, which is why the old pop-up closed on a game click) and a
+  key only while an ImGui text box is active. So a click on the game world and an Escape with no
+  text box of ours active only reach the WndProc hooks. `Hotkeys`' hook counts them
+  (`Hotkeys::SeenPresses`: left, right and middle presses; Escape, not auto-repeat, not while the
+  game's chat box is focused) and never blocks or changes them; the window compares the counts
+  with last frame's. A click outside = ImGui's click or the hook's, not over the window or a
+  pop-up of ours. **Focus is ours** (`QuickWindow::FocusAfter`): ImGui's focus stays on the window
+  after a game click, so the window keeps its own: none on opening, a click in it gives it, a
+  click anywhere else takes it. Escape closes it only with that focus (`Decide`); otherwise the
+  Escape is the game's alone. The on-screen folder window counts the hook's clicks the same way.
 - **A send closes it** when `SendMacro` starts it or holds it for chat ("Wait until I've finished
   typing in chat"); a refused send (the error window explains it) leaves it open (owner,
   2026-12-16), and while a macro is sending the entries are greyed out as before. `SendMacro`
