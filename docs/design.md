@@ -797,7 +797,8 @@ its own box.
 Nexus has no "open my options" API (as of API v6), so the addon has a **Settings window** of its
 own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Options.
 - **One function for both places:** `DrawSettings(bool aOwnWindow)` draws the settings (the
-  tabs, then the version and links at the bottom: see "Settings tabs" below). `Ui::RenderOptions` calls it
+  tabs, each tab's contents scrolling under them and ending with the version and links: see
+  "Settings tabs" below). `Ui::RenderOptions` calls it
   for Nexus' page and `DrawSettingsWindow` for ours, so both always show the same settings and
   read and write the same values; a setting added later appears in both, and a change in one
   shows in the other at once (ImGui keeps each window's widgets apart). Nexus' page keeps the
@@ -858,9 +859,19 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   2 px line in the selected tab's colour is drawn across the bar's bottom edge, so the selected
   tab joins it. Works with Nexus' style and Pie UI's (both give the button colours), in both
   places the settings are drawn. The library and the other windows have no tab bar.
-- **Version and links at the bottom** (owner, 2026-12-04): the version, the build, the two links
-  and the macro policy line are drawn after the tabs, under a `Separator`
-  (`DrawSettingsFooter`); Nexus' page keeps its grey "also under the gear" line at the top.
+- **Version and links at the end of every tab** (owner, 2026-12-04; at the end of each tab since
+  2026-12-17): the version, the build, the two links and the macro policy line, under a
+  `Separator` (`DrawSettingsFooter`); Nexus' page keeps its grey "also under the gear" line at
+  the top.
+- **The tabs stay at the top** (owner, 2026-12-17, both places): each tab's contents are drawn in
+  a child region (`BeginSettingsPage`/`EndSettingsPage`, `##page` inside the tab item's ID) that
+  fills the rest of the window and has the scroll bar, so the tab bar and the line under it never
+  scroll away. Each tab has its own child, so it keeps its own scroll position while the game
+  runs. The child is never shorter than six frame rows (Nexus' page may give little room; that
+  page then scrolls a little, as before). A child starts without the parent's wrap position, so
+  it pushes `TextWrapPos(0)` itself. The Restore confirmation is still drawn after `EndTabBar`,
+  at the window's ID level; "Check my setup" from the error window scrolls the General tab's
+  child. **Render-thread budget:** one child window per frame for the shown tab; no change.
 - **Advanced options:** neither is behind the box (looks; everyone sees the settings).
 
 ## Tooltips and the cursor

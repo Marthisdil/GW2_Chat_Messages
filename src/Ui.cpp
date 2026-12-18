@@ -11139,6 +11139,25 @@ namespace
         ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
     }
 
+    // A tab's contents, in a child region that fills the rest of the window and has the scroll bar,
+    // so the tabs stay at the top (owner, 2026-12-17). Each tab has its own child (inside its tab
+    // item's ID), so it keeps its own scroll position. The footer ends every tab. A child starts
+    // without the parent's wrap position, so it pushes its own. Nexus' page may give us little room:
+    // the child is never shorter than a few rows (its page then scrolls a little, as before).
+    void BeginSettingsPage()
+    {
+        const float least = ImGui::GetFrameHeightWithSpacing() * 6.0f;
+        ImGui::BeginChild("##page", ImVec2(0.0f, std::max(ImGui::GetContentRegionAvail().y, least)), false);
+        ImGui::PushTextWrapPos(0.0f);
+    }
+
+    void EndSettingsPage()
+    {
+        DrawSettingsFooter();
+        ImGui::PopTextWrapPos();
+        ImGui::EndChild();
+    }
+
     // The options page's settings, drawn in Nexus' page (Ui::RenderOptions) and in our Settings
     // window (docs/design.md, "Settings window"). One function, so both always show the same
     // settings: they read and write the same values, and a change in one shows in the other at
@@ -11261,6 +11280,7 @@ namespace
         const bool setupHere = aOwnWindow && s_SetupTabRequest;
         if (SettingsTab(T("General###chatmsg_tab_general"), setupHere ? ImGuiTabItemFlags_SetSelected : 0))
         {
+            BeginSettingsPage();
             SettingsHeading(T("Your library"), true);
             ImGui::TextDisabled(T("Your macros are saved in <GW2>\\addons\\GW2_Chat_Messages\\macros.json."));
             if (ImGui::Button(T("Open macro library"))) s_ShowMainWindow = true;
@@ -11285,10 +11305,12 @@ namespace
             // Last on the first tab: it changes what the other tabs show.
             SettingsHeading(T("Advanced options"));
             DrawAdvancedOption();
+            EndSettingsPage();
             ImGui::EndTabItem();
         }
         if (SettingsTab(T("Look and language###chatmsg_tab_text")))
         {
+            BeginSettingsPage();
             SettingsHeading(T("Text size"), true);
             UiFont::DrawCombo(T("Text size"));
             if (aOwnWindow) ImGui::TextDisabled(T("The size of the text in this addon's windows, this one included."));
@@ -11299,10 +11321,12 @@ namespace
 
             SettingsHeading(T("Language"));
             DrawLanguageOptions();
+            EndSettingsPage();
             ImGui::EndTabItem();
         }
         if (SettingsTab(T("Library###chatmsg_tab_library")))
         {
+            BeginSettingsPage();
             SettingsHeading(T("How macros look"), true);
             if (ImGui::Checkbox(T("Show each macro's channels after its name"), &s_ChannelTags))
             {
@@ -11414,16 +11438,21 @@ namespace
 
             SettingsHeading(T("Map list"));
             DrawMapListOptions();
+            EndSettingsPage();
             ImGui::EndTabItem();
         }
         if (SettingsTab(T("Backups###chatmsg_tab_backups")))
         {
+            BeginSettingsPage();
             DrawBackupOptions();
+            EndSettingsPage();
             ImGui::EndTabItem();
         }
         if (SettingsTab(T("Restore###chatmsg_tab_restore")))
         {
+            BeginSettingsPage();
             DrawRestoreOptions();
+            EndSettingsPage();
             ImGui::EndTabItem();
         }
         ImGui::EndTabBar();
@@ -11434,7 +11463,6 @@ namespace
         ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(barStart.x, barBottom - thick), ImVec2(right, barBottom),
                                                   ImGui::ColorConvertFloat4ToU32(SettingsTabStyle::Selected()));
         DrawRestoreBackupPopup();
-        DrawSettingsFooter();
     }
 
     void DrawSettingsWindow()
