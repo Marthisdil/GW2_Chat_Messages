@@ -410,6 +410,11 @@ namespace
     bool                 s_SortNote   = false;  // this start ticked "Arrange the library by hand" (What's new says so)
     enum class ESortAsk { None, SortAll, TurnOff };
     ESortAsk             s_SortAsk    = ESortAsk::None; // the "Sort A-Z?" window's question
+    // Unticking waits for the backup made before the sort (BackUpBeforeSorting): set by the
+    // writer thread, read once a frame by KeepLibrarySorted.
+    enum class ESortBackup : int { None, Waiting, Made, Failed };
+    std::atomic<int>     s_SortBackup{static_cast<int>(ESortBackup::None)};
+    void FinishSortBackup(); // with the backups, below
 
     // aParent's children are kept A-Z: their order isn't the player's to change.
     bool SortedHere(const Node& aParent) { return !s_ManualSort && LibraryOrder::Sortable(aParent); }
@@ -424,6 +429,7 @@ namespace
     // version's library is read-only and left as it is.
     void KeepLibrarySorted()
     {
+        FinishSortBackup(); // the setting is unticked only once its backup is written
         if (s_ManualSort || s_SortedGen == s_TreeGen || s_Tree.FromNewerVersion()) return;
         if (s_SortKeeper.Run(s_Tree)) MarkDirty();
         s_SortedGen = s_TreeGen;
@@ -10429,11 +10435,12 @@ namespace
     // Unticking "Arrange the library by hand" sorts the library: a backup of the order as it is
     // comes first. The copy is made at once (a click, not every frame), so it's the order before
     // the sort; the writer thread turns it into JSON and writes it, as a backup or a safety copy
-    // (whichever is in effect), and it counts as one of the copies kept. False when there's
-    // nowhere to write it: then nothing is sorted.
+    // (whichever is in effect), and it counts as one of the copies kept. The setting goes off
+    // only once it's written (FinishSortBackup). False when it can't even start: then nothing
+    // is sorted.
     bool BackUpBeforeSorting()
     {
-        if (s_Tree.FromNewerVersion()) return true; // read-only: never sorted (KeepLibrarySorted)
+        if (s_SortBackup.load() == static_cast<int>(ESortBackup::Waiting)) return true; // one is on its way already
         if (Storage::BackupsDir().empty()) return false;
         MacroTree::TreeCopier copier;
         copier.Start(s_Tree);
@@ -10442,21 +10449,39 @@ namespace
         if (!copy) return false;
         const Backups::EKind kind = Backups::Kind(s_Backup);
         const int            keep = Backups::KeepInEffect(s_Backup);
+        s_SortBackup = static_cast<int>(ESortBackup::Waiting);
         Storage::Post([copy, kind, keep] {
+            ESortBackup result = ESortBackup::Failed;
             try
             {
                 std::string name;
                 const auto json = std::make_shared<const nlohmann::json>(copy->ToJson());
-                if (WriteBackupFile(json, kind, keep, true, name) != EBackup::Made)
-                    LogF(LOGL_WARNING, "The backup before sorting the library couldn't be written.");
+                if (WriteBackupFile(json, kind, keep, true, name) == EBackup::Made) result = ESortBackup::Made;
+                else LogF(LOGL_WARNING, "The backup before sorting the library couldn't be written.");
             }
             catch (const std::exception& e)
             {
                 LogF(LOGL_WARNING, "The backup before sorting the library failed: %s", e.what());
             }
+            s_SortBackup = static_cast<int>(result); // always handed back, or the setting would stay waiting
         });
         s_BackupCheckAt = 0.0; // the Restore tab lists it at the next look at the folder
         return true;
+    }
+
+    // Once a frame: the backup before unticking is in. Written: the setting goes off (and the
+    // library is sorted at once, in KeepLibrarySorted). Not written: nothing is sorted, the
+    // setting stays ticked, and the player is told.
+    void FinishSortBackup()
+    {
+        const int state = s_SortBackup.load();
+        if (state != static_cast<int>(ESortBackup::Made) && state != static_cast<int>(ESortBackup::Failed)) return;
+        s_SortBackup = static_cast<int>(ESortBackup::None);
+        if (state == static_cast<int>(ESortBackup::Made)) SetManualSort(false);
+        else
+            ShowError(T("Unticked \"Arrange the library by hand\""),
+                      T("The backup of your library couldn't be written, so it wasn't sorted and \"Arrange the library "
+                        "by hand\" stays ticked. Check the Nexus log, then try again."));
     }
 
     // The whole library and the Chains node's folders, A-Z (never inside a chain).
@@ -10509,7 +10534,8 @@ namespace
         if (confirm)
         {
             if (s_SortAsk == ESortAsk::SortAll) SortWholeLibrary();
-            else if (BackUpBeforeSorting()) SetManualSort(false); // KeepLibrarySorted sorts it at the next frame
+            else if (s_Tree.FromNewerVersion()) SetManualSort(false); // read-only: never sorted (KeepLibrarySorted)
+            else if (BackUpBeforeSorting()) {} // unticked once the backup is written (FinishSortBackup)
             else
                 ShowError(T("Unticked \"Arrange the library by hand\""),
                           T("The backup of your library couldn't be made (the backups folder is missing), so it wasn't "
@@ -11507,7 +11533,15 @@ void Ui::Init()
     s_SortAsk   = ESortAsk::None;
     s_SortNote  = false;
     s_ManualSort = sortSetting.Manual;
-    if (!sortSetting.Known && !Storage::AddonDir().empty())
+    s_SortBackup = static_cast<int>(ESortBackup::None);
+    // A library that couldn't be read as it is (renamed aside, the .bak used, or empty) isn't
+    // looked at: it's kept as it is, by hand, for this start, and decided at the next one.
+    if (!sortSetting.Known && !s_LoadMessages.empty())
+    {
+        s_ManualSort = true;
+        LogF(LOGL_INFO, "Library order: not decided this start (macros.json couldn't be read as it is).");
+    }
+    else if (!sortSetting.Known && !Storage::AddonDir().empty())
     {
         s_ManualSort = LibraryOrder::FirstStartManual(s_Tree);
         s_SortNote   = s_ManualSort;

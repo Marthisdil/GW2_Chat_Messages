@@ -498,7 +498,9 @@ behaviour, and the checkbox that turns it off is itself the switch. Works with t
   now and keeps it sorted ..."). Confirm makes a backup of the library as it is first (the
   render thread copies the tree at once, a click and not every frame; the writer thread writes
   it as a backup, or a safety copy while backups are off, and it counts as one of the copies
-  kept), then the library is sorted at the next frame. To get a hand-made order back: tick the
+  kept). The setting goes off, and the library is sorted, only once the writer thread says the
+  backup is written (`FinishSortBackup`); if it isn't, nothing is sorted, the box stays ticked
+  and the error window says so. To get a hand-made order back: tick the
   setting, then restore that backup (restoring it while the library is sorted sorts it again).
 - **Existing libraries when this ships** (owner, 2026-12-17): never reshuffled on an update. The
   first start of a version with the setting (the key missing) looks at the library once
@@ -506,7 +508,9 @@ behaviour, and the checkbox that turns it off is itself the switch. Works with t
   (its inside doesn't count; its place among the player's folders does) -> sorted from now on;
   any other order was made by hand -> **Arrange the library by hand** is ticked for them, and
   "What's new" starts with a line that says so and where to untick it. The choice is written to
-  `settings.json` at once, so it's made once. A new install starts sorted.
+  `settings.json` at once, so it's made once. A new install starts sorted. A library that
+  couldn't be read as it is (the load had problems: renamed aside, the `.bak` used) isn't looked
+  at: it's kept by hand for that start, nothing is saved, and the next start decides.
 - **Saved files: additive.** Only the new `settings.json` key; `macros.json` keeps its format (the
   order is still the children's order in the file, now kept sorted while the setting is off). An
   older build ignores the key and shows the order in the file.
