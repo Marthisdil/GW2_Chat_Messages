@@ -2,6 +2,8 @@
 
 Chat macros for Guild Wars 2, as a [Nexus](https://raidcore.gg/Nexus) addon.
 
+**New here? Read the [Quick start guide](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Quick-Start-Guide).**
+
 > **Status:** early releases. They're tested in game, but think of them as a beta: please
 > [report](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Reporting-a-Problem) anything
 > odd. Download it from the [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest).
