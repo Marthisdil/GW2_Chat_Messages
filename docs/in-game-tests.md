@@ -114,7 +114,7 @@ current build.
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1, W3 to W5 passed (`b07d110`, `2ca43dd`, in Done). W2 re-test (2026-12-16: the toolbar step is about the New button). | Can wait |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, again 2026-12-18), so it stays open for someone who has one. | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
-| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on, and session K's linked macro (or skip that part). AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 without its linked-macro part: the owner didn't test a macro linked to a text file). **AM4 FAILED (`05e35d1`):** "hitting ESC didn't close the window. With the option unticked, clicking the game world didn't close it. Clicking the text entry box to add notes to this item DID close it. The idle seconds setting is set to 0." | Can wait |
+| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). **AM4 FAILED (`05e35d1`):** "hitting ESC didn't close the window. With the option unticked, clicking the game world didn't close it. Clicking the text entry box to add notes to this item DID close it. The idle seconds setting is set to 0." | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18, in Done). AO3 to AO6 not run yet. | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
@@ -391,7 +391,8 @@ tags: its entry shows the whole tag, `[W: Bob# #x]`, with nothing cut off.
 ### AM. Quick menu window
 
 AM1 to AM3 and AM5 to AM13 passed with `05e35d1` (2026-12-18; their text is in
-[Done](#done-passed-checks)). **AM4 failed with `05e35d1`**: see its check below.
+[Done](#done-passed-checks)). **AM4 failed with `05e35d1`**: see its check below. **AM14** is
+AM12's linked-macro part, which the owner didn't test (kept open, 2026-12-18).
 
 All new (2026-12-16). The quick menu opened by its **key** is a window now: it stays open until
 you send a macro, its folders open in place, you can drag it, and **Keep it here** opens it at
@@ -410,6 +411,9 @@ click a folder: it stays open (a folder isn't a send); click **Open macro librar
 open too. Press Escape after clicking in it: it closes. Tick the option again.
 
 **FAILED with `05e35d1` (2026-12-18):** Escape didn't close the window. With the option unticked, a click on the game world didn't close it. A click in the text box for a macro's note (to add notes to the item) did close it. Close the quick menu after this many idle seconds was 0. Needs a fix (`Ui.cpp`), then this check again.
+
+**AM14. A linked macro with Advanced options off.** *(split from AM12, 2026-12-18; needs session K's linked macro)* With a macro linked to a text file (session K) and **Advanced options** off, it's greyed out with "(advanced option)" in the quick menu window and clicking it sends nothing; the window stays open.
+
 
 ### AN. On-screen buttons
 
@@ -1473,7 +1477,7 @@ AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
 W2
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
-AM4
+AM4  AM14
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 AO3  AO4  AO5  AO6
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14
@@ -1777,7 +1781,7 @@ under their old names, and start again: your own library, no examples added.
 | AM9 | Passed | `05e35d1` | Your keys and mouse while it's open (most important). No key reached the game that shouldn't have, as far as the owner could tell. |
 | AM10 | Passed | `05e35d1` | A long list. |
 | AM11 | Passed | `05e35d1` | The right-click menu is unchanged. |
-| AM12 | Passed | `05e35d1` | Advanced options on: AM1 to AM3 and AM7 look and work the same (AM4 failed, see it). The owner did not test a macro linked to a text file (the greyed-out part). |
+| AM12 | Passed | `05e35d1` | Advanced options on: AM1 to AM3 and AM7 look and work the same (AM4 failed, see it). The linked-macro part wasn't tested; it's AM14 now. |
 | AM13 | Passed | `05e35d1` | Saved settings. |
 | AO1 | Passed | `05e35d1` | The menu. |
 | AO2 | Passed | `05e35d1` | Macro and Folder go where they did. |
