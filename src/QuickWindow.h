@@ -82,6 +82,10 @@ namespace QuickWindow
         Escape,       // Escape while the menu has focus
     };
 
+    // A click or an Escape counts wherever it went: ImGui's own (a click on any ImGui window, an
+    // Escape in a text box of ours) or one only our WndProc hook saw (Nexus gives ImGui a click or a
+    // key only while ImGui wants it, so a click on the game world or an Escape with no text box
+    // active never reaches ImGui: in-game check AM4 with 05e35d1). Neither is ever stopped.
     struct Facts
     {
         bool KeepOpen       = true;
@@ -91,8 +95,14 @@ namespace QuickWindow
         bool GameFocused    = true;
         bool IdleOver       = false;
         bool ClickedOutside = false;
-        bool Escape         = false;
+        bool Escape         = false; // Escape pressed this frame
+        bool HasFocus       = false; // the menu has focus (FocusAfter): only then does Escape close it
     };
 
     EClose Decide(const Facts& aFacts);
+
+    // The menu's focus, ours (ImGui's never sees a click on the game world, so it would stay on the
+    // menu): it opens without focus; a click in it gives it focus, a click anywhere else (the game,
+    // the library, another window) takes it away.
+    bool FocusAfter(bool aHadFocus, bool aClickedInside, bool aClickedOutside);
 }

@@ -40,4 +40,17 @@ namespace Hotkeys
     Hotkey::EShortcut WindowsShortcut(const Hotkey::Combo& aCombo, double aNow);
     // Counts the checks that came back: a list built from WindowsShortcut rebuilds when it changes.
     uint32_t ShortcutGen();
+
+    // Presses that reached the hook, counted (the window thread counts, any thread reads; never
+    // blocked or changed): left, right and middle mouse-button presses, and Escape presses (not
+    // auto-repeat, not while the game's chat box is focused). Nexus gives ImGui a click or a key only
+    // while ImGui wants it, so these are the ones ImGui never sees: a click on the game world, an
+    // Escape with no text box of ours active. Our windows that close on them (the quick menu window,
+    // an on-screen folder's window) compare the counts with the ones they last saw.
+    struct Seen
+    {
+        uint32_t Clicks  = 0;
+        uint32_t Escapes = 0;
+    };
+    Seen SeenPresses();
 }

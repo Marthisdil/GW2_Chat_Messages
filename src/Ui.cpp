@@ -5294,6 +5294,8 @@ namespace
         QuickWindow::Vec DragMouse;
         std::string LastQuery;        // the search text last frame (typing counts as use)
         FolderList Folders;
+        bool       HasFocus  = false; // ours (QuickWindow::FocusAfter): a click in it, until a click elsewhere
+        Hotkeys::Seen Seen;           // the hook's counts as of the last frame
     };
     MenuWindow s_MenuWin;
     bool                  s_MenuKeepOpen = true;  // "Keep the quick menu open until I send a macro"
@@ -6158,6 +6160,8 @@ namespace
         w.Dragging  = false;
         w.LastQuery.clear();
         w.Folders.Reset(); // every folder starts closed
+        w.HasFocus  = false;                  // it opens without focus
+        w.Seen      = Hotkeys::SeenPresses(); // presses from before it opened never count
         PlaceQuickMenu(w);
     }
 
@@ -6299,6 +6303,12 @@ namespace
             w.LastQuery = s_MenuWinSearch.Buf;
             w.LastUse   = now;
         }
+        // What only our hook saw (QuickWindow::Facts): a click on the game world, an Escape with no
+        // text box of ours active. Nothing is stopped: the game gets them as always.
+        const Hotkeys::Seen seen = Hotkeys::SeenPresses();
+        const bool hookClick  = seen.Clicks != w.Seen.Clicks;
+        const bool hookEscape = seen.Escapes != w.Seen.Escapes;
+        w.Seen = seen;
         QuickWindow::Facts after;
         after.KeepOpen = s_MenuKeepOpen;
         after.Sent     = s_MenuSent;
@@ -6307,8 +6317,11 @@ namespace
         bool ourPopup = false;
         for (const ImGuiPopupData& p : GImGui->OpenPopupStack)
             if (!p.Window || (p.Window->ParentWindow && p.Window->ParentWindow->RootWindow == win)) ourPopup = true; // not begun yet: ours to be safe
-        after.ClickedOutside = !hidden && clicked && !hovered && !ourPopup;
-        after.Escape         = !hidden && focused && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false);
+        after.ClickedOutside = !hidden && (clicked || hookClick) && !hovered && !ourPopup;
+        const bool clickedIn = !hidden && clicked && hovered;
+        w.HasFocus     = QuickWindow::FocusAfter(w.HasFocus, clickedIn, after.ClickedOutside);
+        after.HasFocus = w.HasFocus;
+        after.Escape   = !hidden && (hookEscape || (focused && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false)));
         s_MenuSent = false;
         if (QuickWindow::Decide(after) != QuickWindow::EClose::None) CloseQuickMenuWindow();
     }
@@ -6531,6 +6544,7 @@ namespace
         QuickWindow::Vec Size{0.0f, 0.0f};
         uint32_t         MapId     = 0;
         FolderList       Folders;
+        uint32_t         SeenClicks = 0; // the hook's click count as of the last frame (a click on the game world)
     };
     FolderWin s_FolderWin;
 
@@ -6549,6 +6563,7 @@ namespace
         w.Size      = {0.0f, 0.0f};
         w.MapId     = WhereAmI().MapId;
         w.Folders.Reset(); // every folder starts closed
+        w.SeenClicks = Hotkeys::SeenPresses().Clicks; // clicks from before it opened never count
     }
 
     // The hover text: why it can't be used (when it can't), the macro's note and every line it
@@ -7241,8 +7256,13 @@ namespace
         }
         OnScreenButtons::CloseFacts after;
         after.Sent = sent;
+        // A click on the game world reaches only our hook (Nexus gives ImGui a click only while ImGui
+        // wants it); it's never stopped.
+        const uint32_t seenClicks = Hotkeys::SeenPresses().Clicks;
+        const bool     hookClick  = seenClicks != w.SeenClicks;
+        w.SeenClicks = seenClicks;
         const bool clicked = ImGui::IsMouseClicked(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Right) ||
-                             ImGui::IsMouseClicked(ImGuiMouseButton_Middle);
+                             ImGui::IsMouseClicked(ImGuiMouseButton_Middle) || hookClick;
         // Outside: not on the window, a pop-up of it (a right-click's pin menu) or its own button (a
         // click there toggles it when released).
         bool ourPopup = false;
@@ -10882,10 +10902,11 @@ namespace
         // until that column gets narrower than the button. Both checks read last frame's cells.
         bool anyBackup = false, anySafety = false;
         for (const Row& r : rows) (r.Kind == Backups::EKind::Backup ? anyBackup : anySafety) = true;
-        float typeW = ImGui::CalcTextSize(T("Type")).x;
-        if (anyBackup) typeW = std::max(typeW, ImGui::CalcTextSize(T("Backup")).x);
-        if (anySafety) typeW = std::max(typeW, ImGui::CalcTextSize(T("Safety copy")).x);
-        typeW = std::ceil(typeW);
+        // Exact widths rounded up (UiFont::OneLineWidth): CalcTextSize can round 111.03 down to 111,
+        // and "Safety copy" then wrapped at every window width (AC4, 05e35d1).
+        float typeW = UiFont::OneLineWidth(T("Type"));
+        if (anyBackup) typeW = std::max(typeW, UiFont::OneLineWidth(T("Backup")));
+        if (anySafety) typeW = std::max(typeW, UiFont::OneLineWidth(T("Safety copy")));
         const float buttonW = std::ceil(ImGui::CalcTextSize(T("Restore...")).x + ImGui::GetStyle().FramePadding.x * 2.0f);
         float typeAvail = -1.0f, buttonAvail = -1.0f;
         // Kept per window: Nexus' page and our Settings window can both show this tab at once.

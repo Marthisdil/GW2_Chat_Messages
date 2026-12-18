@@ -114,7 +114,7 @@ current build.
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1, W3 to W5 passed (`b07d110`, `2ca43dd`, in Done). W2 re-test (2026-12-16: the toolbar step is about the New button). | Can wait |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, again 2026-12-18), so it stays open for someone who has one. | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
-| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). **AM4 FAILED (`05e35d1`):** "hitting ESC didn't close the window. With the option unticked, clicking the game world didn't close it. Clicking the text entry box to add notes to this item DID close it. The idle seconds setting is set to 0." | Can wait |
+| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). **AM4 re-test** (failed with `05e35d1`: Escape and a click on the game world didn't close it; fixed 2026-12-18). | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18, in Done). AO3 to AO6 not run yet. | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
@@ -138,7 +138,7 @@ current build.
 | 39 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
 | 40 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 41 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 FAILED (`05e35d1`, 2026-12-18):** "widening the window, safety copy isn't ever on one line: it stays as 2 no matter how wide I drag the window". AC5 not run yet. | Can wait |
+| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 re-test** (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). AC5 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -391,7 +391,7 @@ tags: its entry shows the whole tag, `[W: Bob# #x]`, with nothing cut off.
 ### AM. Quick menu window
 
 AM1 to AM3 and AM5 to AM13 passed with `05e35d1` (2026-12-18; their text is in
-[Done](#done-passed-checks)). **AM4 failed with `05e35d1`**: see its check below. **AM14** is
+[Done](#done-passed-checks)). **AM4** failed with `05e35d1` and is fixed: run it again. **AM14** is
 AM12's linked-macro part, which the owner didn't test (kept open, 2026-12-18).
 
 All new (2026-12-16). The quick menu opened by its **key** is a window now: it stays open until
@@ -403,14 +403,16 @@ Ctrl+F1 (F1), and a key for **Open Chat Messages quick menu** in Nexus > Options
 Settings > Library > **Quick menu** has the two new options (defaults: **Keep the quick menu
 open until I send a macro** ticked, **Close the quick menu after this many idle seconds** 0).
 
-**AM4. Keep-open on and off.** With **Keep the quick menu open until I send a macro** ticked:
+**AM4. Keep-open on and off.** *(re-test, 2026-12-18: Escape and a click on the game world didn't close it with `05e35d1`; fixed)* With **Keep the quick menu open until I send a macro** ticked:
 open the window, click on the game world, on the library window and on the chat bubble icon:
 the window stays open. Click in the window (on its background), then press **Escape**: it
-closes. Untick the option: open the window and click on the game world: it closes. Open it,
+closes. Open it again, click in it, then click on the game world and press Escape: the window
+stays open (the game gets the Escape, as always: a click outside gives the keyboard back to the
+game). Untick the option: open the window and click on the game world: it closes. Open it,
 click a folder: it stays open (a folder isn't a send); click **Open macro library**: it stays
-open too. Press Escape after clicking in it: it closes. Tick the option again.
-
-**FAILED with `05e35d1` (2026-12-18):** Escape didn't close the window. With the option unticked, a click on the game world didn't close it. A click in the text box for a macro's note (to add notes to the item) did close it. Close the quick menu after this many idle seconds was 0. Needs a fix (`Ui.cpp`), then this check again.
+open too. Press Escape after clicking in it: it closes. Tick the option again. With the option unticked, a
+click anywhere outside the window closes it, the library's boxes (a macro's note) included: that
+part of the `05e35d1` report was the option working as it should.
 
 **AM14. A linked macro with Advanced options off.** *(split from AM12, 2026-12-18; needs session K's linked macro)* With a macro linked to a text file (session K) and **Advanced options** off, it's greyed out with "(advanced option)" in the quick menu window and clicking it sends nothing; the window stays open.
 
@@ -1458,7 +1460,7 @@ log mentioning Pie UI or `Chat Messages`.
 
 New, 2026-12-04 (AC5 2026-12-17). AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
 
-**AC4. Restore tab columns.** *(new, 2026-12-04)* Needs at least one backup and one safety copy
+**AC4. Restore tab columns.** *(re-test, 2026-12-18: "Safety copy" never fit on one line with `05e35d1`; fixed)* Needs at least one backup and one safety copy
 (session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
 the Settings window narrow, then slowly wider. The last column is just as wide as the
 **Restore...** button. Widening the window first widens **Type**, until "Safety copy" fits on
@@ -1466,9 +1468,6 @@ one line; only then does blank space grow after the button. Making it narrow aga
 blank space first, then **Type** (it wraps between words while there's room for a word). The
 columns never flicker while you hold the window still. Try the smallest Text size, German,
 French and Spanish (session Q), and **Advanced options** on: the same.
-
-**FAILED with `05e35d1` (2026-12-18):** widening the window, "Safety copy" is never on one line: it stays on two lines however wide the window is dragged. Needs a fix (`Ui.cpp`), then this check again.
-
 **AC5. The tabs stay at the top.** *(new, 2026-12-17)* With **Advanced options** off, at the
 biggest **Text size**, open the Settings window (the gear) and make it short, so the **General**
 tab doesn't fit. Scroll down with the mouse wheel and by dragging the scroll bar: only the tab's

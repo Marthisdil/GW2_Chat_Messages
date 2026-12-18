@@ -120,8 +120,15 @@ namespace QuickWindow
         if (f.MapChanged) return EClose::MapChanged;
         if (!f.GameFocused) return EClose::FocusLost;
         if (f.IdleOver) return EClose::Idle;
-        if (f.Escape) return EClose::Escape;
+        if (f.Escape && f.HasFocus) return EClose::Escape;
         if (!f.KeepOpen && f.ClickedOutside) return EClose::ClickOutside;
         return EClose::None;
+    }
+
+    bool FocusAfter(bool aHadFocus, bool aClickedInside, bool aClickedOutside)
+    {
+        if (aClickedInside) return true;
+        if (aClickedOutside) return false;
+        return aHadFocus;
     }
 }

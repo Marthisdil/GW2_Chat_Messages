@@ -53,6 +53,9 @@ namespace UiFont
     float ButtonWidth(const char* aLabel);   // Button or SmallButton ("##" ids are ignored)
     float CheckboxWidth(const char* aLabel); // Checkbox or RadioButton
     float TextWidth(const char* aText);
+    // The whole pixels a space needs for aText on one line with no wrapping (a fixed column's width):
+    // its exact width rounded up, never down as CalcTextSize can.
+    float OneLineWidth(const char* aText);
 
     // Wraps text in a tooltip (or another window that sizes itself to its contents) at a
     // comfortable width. Pair with ImGui::PopTextWrapPos().

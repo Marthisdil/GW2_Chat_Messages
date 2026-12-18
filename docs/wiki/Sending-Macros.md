@@ -171,12 +171,14 @@ sent, the search box, the folders and, after them, a light blue **Chains** row (
   through clicks anywhere, opening folders and searching, and closes after you send one macro (or
   when a macro is held by [Wait until I've finished typing in chat](#waiting-until-youve-finished-typing)).
   A send that's refused (the error window says why) leaves it open. Off, a click outside the
-  window closes it too.
+  window (on the game world or on another window) closes it too. The click still reaches the game
+  or the window you clicked.
 - **Close the quick menu after this many idle seconds:** 0 to 120, and **0 means never** (the
   default). Idle means no click, scroll or typing in the window. It works with keep-open on or off.
 
 Either way, it also closes when you press its key again, on **Escape** while it has focus (after
-you clicked in it), when you change map, and when you switch to another program. Clicking a
+you clicked in it; after a click on the game or another window, Escape is the game's again), when
+you change map, and when you switch to another program. Clicking a
 folder, **Keep it here** or **Open macro library** never counts as a send.
 
 <!-- screenshot: quick-menu-window.png (docs/screenshots.md) -->

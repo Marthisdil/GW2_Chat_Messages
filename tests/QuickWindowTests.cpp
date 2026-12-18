@@ -87,9 +87,18 @@ static void TestDecide()
     CHECK(Decide(f) == EClose::ClickOutside);
     f = Facts{};
     f.Escape = true;
+    CHECK(Decide(f) == EClose::None); // no focus (a click in it first): Escape is the game's
+    f.HasFocus = true;
     CHECK(Decide(f) == EClose::Escape);
     f.KeepOpen = false;
     CHECK(Decide(f) == EClose::Escape);
+    f = Facts{};
+    f.HasFocus = true; // focus alone closes nothing
+    CHECK(Decide(f) == EClose::None);
+    // AM4 (05e35d1): keep-open off, a click on the game world (seen only by the hook) closes it.
+    f.KeepOpen       = false;
+    f.ClickedOutside = true;
+    CHECK(Decide(f) == EClose::ClickOutside);
     f = Facts{};
     f.Sent = true;
     CHECK(Decide(f) == EClose::Sent);
@@ -108,6 +117,29 @@ static void TestDecide()
     f.Toggled = true;
     f.Sent    = true;
     CHECK(Decide(f) == EClose::Toggle);
+}
+
+static void TestFocus()
+{
+    // It opens without focus; a click in it gives it focus.
+    bool focus = FocusAfter(false, false, false);
+    CHECK(!focus);
+    focus = FocusAfter(focus, true, false);
+    CHECK(focus);
+    // Nothing clicked: kept.
+    CHECK(FocusAfter(focus, false, false));
+    // A click on the game world (or the library) takes it away; Escape then goes to the game.
+    focus = FocusAfter(focus, false, true);
+    CHECK(!focus);
+    Facts f;
+    f.Escape   = true;
+    f.HasFocus = focus;
+    CHECK(Decide(f) == EClose::None);
+    // Clicked back in: Escape closes it.
+    f.HasFocus = FocusAfter(focus, true, false);
+    CHECK(Decide(f) == EClose::Escape);
+    // Both in one frame (two clicks): the one in it wins.
+    CHECK(FocusAfter(false, true, true));
 }
 
 static void TestSettings()
@@ -167,5 +199,6 @@ void RunQuickWindowTests()
     TestHeights();
     TestIdle();
     TestDecide();
+    TestFocus();
     TestSettings();
 }

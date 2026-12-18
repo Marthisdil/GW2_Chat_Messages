@@ -123,10 +123,38 @@ namespace
         }
     }
 
+    // Hotkeys::SeenPresses: counted here, only read elsewhere.
+    std::atomic<uint32_t> s_SeenClicks{0};
+    std::atomic<uint32_t> s_SeenEscapes{0};
+
+    void CountSeen(UINT uMsg, WPARAM wParam, LPARAM lParam)
+    {
+        switch (uMsg)
+        {
+        case WM_LBUTTONDOWN:
+        case WM_LBUTTONDBLCLK:
+        case WM_RBUTTONDOWN:
+        case WM_RBUTTONDBLCLK:
+        case WM_MBUTTONDOWN:
+        case WM_MBUTTONDBLCLK:
+            s_SeenClicks++;
+            break;
+        case WM_KEYDOWN:
+            if (wParam != VK_ESCAPE || (lParam & (LPARAM(1) << 30))) break;           // auto-repeat
+            if (static_cast<uintptr_t>(GetMessageExtraInfo()) == PasteRules::kInputTag) break;
+            if (s_Mumble && s_Mumble->Context.IsTextboxFocused) break;                // closing the game's chat
+            s_SeenEscapes++;
+            break;
+        default:
+            break;
+        }
+    }
+
     UINT OnWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
     {
         (void)hWnd;
         [[maybe_unused]] const PerfRec::WndProcTimer perf; // the frame recorder (only while recording)
+        CountSeen(uMsg, wParam, lParam);
         const uint16_t key = KeyOf(uMsg, wParam, lParam);
         if (key == 0 || Hotkey::IsModifierKey(key)) return uMsg;
         // Our own paste's Ctrl+V (SendInput, tagged: PasteRules::kInputTag) is never a hotkey
@@ -189,6 +217,14 @@ void Hotkeys::Shutdown()
 }
 
 void Hotkeys::SetUiTyping(bool aTyping) { s_UiTyping = aTyping; }
+
+Hotkeys::Seen Hotkeys::SeenPresses()
+{
+    Seen s;
+    s.Clicks  = s_SeenClicks.load();
+    s.Escapes = s_SeenEscapes.load();
+    return s;
+}
 
 bool Hotkeys::PopPress(Hotkey::Combo& aOut)
 {
