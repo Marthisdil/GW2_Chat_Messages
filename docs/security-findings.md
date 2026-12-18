@@ -63,34 +63,34 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-044](#sec-044) | 2026-12-09 04:05 | High | `src/ChatShorts.cpp:261` (`Build`) | The Blish HUD import renames a repeated title by trying "Title (2)" to "Title (1000)" in turn, each try comparing with every macro already added: 4,999 macros with one title freeze the game for about a minute | Fixed | PR #178, commit `038942f`, build `90a959c`; released in 2026.12.09.0548 |
 | [SEC-045](#sec-045) | 2026-12-09 16:45 | High | `src/Sender.cpp` (`TypeUtf8`) | Typed text reached the game (not a Unicode window) as UTF-16 units it read as one byte: a character above U+00FF lost its high byte, so `č` was typed as Enter, `ě` as Escape and `į` as "/", and ★ was lost | Fixed | PR #185, commits `139cf25` + `092f3e3`, build `1a03e90`; released in 2026.12.09.1951 |
 | [SEC-046](#sec-046) | 2026-12-13 02:16 | Low | `src/PasteRules.cpp` (`SpacesForRefused`) | The editor's new "Replace characters that can't be sent with a space?" could bring a "/" to the start of a message: `▀/w Name hi` became `/w Name hi`, a whisper the original only had as text | Fixed | PR #214, commit `c03671b` (never on `main` before the fix); released in 2026.12.13.2018 |
-| [SEC-047](#sec-047) | 2026-12-15 23:08 | Low | `src/PieTheme.cpp:19` (`Copy`) | Pie UI's theme payload is copied whole (396 bytes) before its count is checked: a sender with a shorter buffer is over-read | Fixed | PR #237, commit `9159046`, build `b385a17` |
-| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Fixed | PR #238, commits `4080613`, `01b2c86`, `bbca0f0`, build `624d3dd` |
+| [SEC-047](#sec-047) | 2026-12-15 23:08 | Low | `src/PieTheme.cpp:19` (`Copy`) | Pie UI's theme payload is copied whole (396 bytes) before its count is checked: a sender with a shorter buffer is over-read | Fixed | PR #237, commit `9159046`, build `b385a17`; released in 2026.12.17.1920 |
+| [SEC-048](#sec-048) | 2026-12-15 23:08 | Medium | `src/MacroTree.cpp:419`, `src/Ui.cpp` (`SyncOne`, `DrawLinkFile`) | A `link_file` loaded from `macros.json` (or a restored backup) skips `LinkSync::CheckPath`: any extension, a UNC path, synced every second and opened with **Open file** | Fixed | PR #238, commits `4080613`, `01b2c86`, `bbca0f0`, build `624d3dd`; released in 2026.12.17.1920 |
 | [SEC-049](#sec-049) | 2026-12-15 23:08 | - | `src/KeyFiles.cpp` | Key file caches not reset on unload | Not a bug | - |
-| [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Fixed | PR #238, commits `481093c`, `428f6ad`, build `624d3dd` |
+| [SEC-050](#sec-050) | 2026-12-15 23:08 | Info | `src/Ui.cpp:8684` (`Ui::Shutdown`) and other modules | Module state not reset on unload (not a bug); `Ui::Shutdown` calls `ImGui::GetTime()` through `SyncLinks` | Fixed | PR #238, commits `481093c`, `428f6ad`, build `624d3dd`; released in 2026.12.17.1920 |
 | [SEC-051](#sec-051) | 2026-12-15 23:08 | - | `src/entry.cpp`, `src/Localization.cpp` and others | Unchecked null API pointers, keybind identifiers and format strings | Not a bug | - |
-| [SEC-052](#sec-052) | 2026-12-15 23:08 | Low | `src/Ui.cpp` (quick menu, map list, import list) | A `##` in a macro, folder or file name hides the rest of it where the name is an ImGui label | Fixed | PR #237, commit `5d6ad3c`, build `b385a17` |
+| [SEC-052](#sec-052) | 2026-12-15 23:08 | Low | `src/Ui.cpp` (quick menu, map list, import list) | A `##` in a macro, folder or file name hides the rest of it where the name is an ImGui label | Fixed | PR #237, commit `5d6ad3c`, build `b385a17`; released in 2026.12.17.1920 |
 | [SEC-053](#sec-053) | 2026-12-15 23:08 | - | `src/Ui.cpp:2161` (`MakeExportText`) | `aNodes.front()` on an empty list | Not a bug | - |
 | [SEC-054](#sec-054) | 2026-12-15 23:08 | - | `src/Checklist.cpp` (`FillCommand`) | `<addon>` inside double quotes; locale-dependent `<cctype>` | Not a bug | - |
 | [SEC-055](#sec-055) | 2026-12-15 23:08 | - | `src/Storage.cpp:682` (`SaveSetting`) | Null key or a non-object `settings.json` | Not a bug | - |
-| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Fixed | PR #239, commit `9a06615`, merge `e63dd11` (a tool: not in the DLL) |
-| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Fixed | PR #239, commits `ddc0772`, `e75a51a`, merge `e63dd11` (a tool: not in the DLL) |
+| [SEC-056](#sec-056) | 2026-12-15 23:08 | Low | `tools/compile_commands.ps1` (`Values`) | The clang audit never sees `CHATMSG_PERF_RECORDER`/`CHATMSG_CHAR_LAB`: the character lab's `SendInput` code and the recorder are compiled out of it | Fixed | PR #239, commit `9a06615`, merge `e63dd11` (a tool: not in the DLL); on `main` at release 2026.12.17.1920 |
+| [SEC-057](#sec-057) | 2026-12-15 23:08 | Low | `tools/run_audit.ps1:33` | `-Changed` doesn't check `git`: a bad `-Base` gives "No C++ files to audit" and exit 0 (the rest of the report's item: not a bug) | Fixed | PR #239, commits `ddc0772`, `e75a51a`, merge `e63dd11` (a tool: not in the DLL); on `main` at release 2026.12.17.1920 |
 | [SEC-058](#sec-058) | 2026-12-15 23:08 | - | `tools/localization.ps1`, `virustotal_scan.ps1`, `perf_report.ps1`, `update_screenshots.ps1`, `set_version.ps1` | Parser and error-handling edge cases in the automation scripts | Not a bug | - |
-| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Fixed | PR #239, commits `04ffd42`, `3647f94`, merge `e63dd11` (the hook: not in the DLL) |
+| [SEC-059](#sec-059) | 2026-12-15 23:08 | Low | `.claude/hooks/guard_testing_results.py` | The private-notes guard misses `git.exe`, `Git` and quoted targets (`git add "."`): with any of them, an add and a commit pass it | Fixed | PR #239, commits `04ffd42`, `3647f94`, merge `e63dd11` (the hook: not in the DLL); on `main` at release 2026.12.17.1920 |
 | [SEC-060](#sec-060) | 2026-12-15 23:08 | - | `src/LinkSync.cpp`, `Placeholders.cpp`, `KeyFiles.cpp`, `Languages.cpp`, `GameBinds.cpp` | Locale-dependent `<cctype>` calls | Not a bug | - |
 | [SEC-061](#sec-061) | 2026-12-15 23:08 | - | `src/Http.cpp:15` (`Widen`) | Second `MultiByteToWideChar` result unchecked | Not a bug | - |
-| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Fixed | PR #238, commit `ebabcf0`, build `624d3dd` |
+| [SEC-062](#sec-062) | 2026-12-15 23:08 | Info | `src/Storage.cpp:264` (`OpenFolder`, `OpenWebPage`) | `ShellExecuteW`'s result is ignored: a failed **Open file** or link shows nothing | Fixed | PR #238, commit `ebabcf0`, build `624d3dd`; released in 2026.12.17.1920 |
 | [SEC-063](#sec-063) | 2026-12-15 23:08 | - | `src/Storage.cpp`, `src/KeyFiles.cpp` | Symlinks followed; size checked before the read (TOCTOU) | Not a bug | - |
 | [SEC-064](#sec-064) | 2026-12-15 23:08 | - | `src/MapNames.cpp:69` (`LoadFile`), `src/GameBinds.cpp:299` | Stream state unchecked; long XML attributes dropped silently | Not a bug | - |
 | [SEC-065](#sec-065) | 2026-12-15 23:08 | - | `tools/build_stamp.ps1:39`, `tools/run_tests.ps1:26` | Relative `-OutFile` and the `cmd /c` line | Not a bug | - |
 | [SEC-066](#sec-066) | 2026-12-15 23:08 | - | `tools/draw_chat_icon.ps1`, `tools/draw_gear_icon.ps1` | GDI+ objects not disposed; `-OutDir` not mandatory | Not a bug | - |
 | [SEC-067](#sec-067) | 2026-12-15 23:08 | Info | `tests/TestCheck.h` | `CHECK`'s counters aren't atomic | Accepted | - |
 | [SEC-068](#sec-068) | 2026-12-15 23:08 | Info | `tests/*Tests.cpp` | Fixed temp folder names, unchecked test file writes, fixtures read from the working folder | Accepted | - |
-| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL) |
-| [SEC-070](#sec-070) | 2026-12-16 02:41 | Info | `src/Ui.cpp` (`DrawPinnedSettings`) | `i + 1` added in `int` before the cast to `size_t` (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #243, commit `35c9ef1`, build `e764645` |
-| [SEC-071](#sec-071) | 2026-12-16 14:50 | Medium | `src/Ui.cpp` (`DrawMenuMacro`, `BeginMenuList`) | The new quick menu window sent a row on a left-button release over it that started elsewhere (a camera drag on the game), and its list took clicks while it was still unseen | Fixed | PR #245, commit `8de2c83`, build `aabafad` (never in a published DLL) |
-| [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9` |
-| [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9` |
-| [SEC-074](#sec-074) | 2026-12-17 02:25 | Info | `src/ButtonPicker.cpp` (`AddChainRows`) | Two branches with the same body (clang-tidy `bugprone-branch-clone`) | Fixed | PR #255, commit `90b2bdb`, build `e9d26b9` |
+| [SEC-069](#sec-069) | 2026-12-15 | Info | `src/CharLabRun.cpp`, `Checklist.cpp`, `PerfRecorder.cpp` | Eight clang-tidy findings the SEC-056 defines uncovered: four fixed, four false positives | Fixed (4), Accepted (4) | PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL); on `main` at release 2026.12.17.1920 |
+| [SEC-070](#sec-070) | 2026-12-16 02:41 | Info | `src/Ui.cpp` (`DrawPinnedSettings`) | `i + 1` added in `int` before the cast to `size_t` (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #243, commit `35c9ef1`, build `e764645`; released in 2026.12.17.1920 |
+| [SEC-071](#sec-071) | 2026-12-16 14:50 | Medium | `src/Ui.cpp` (`DrawMenuMacro`, `BeginMenuList`) | The new quick menu window sent a row on a left-button release over it that started elsewhere (a camera drag on the game), and its list took clicks while it was still unseen | Fixed | PR #245, commit `8de2c83`, build `aabafad` (never in a published DLL); released in 2026.12.17.1920 |
+| [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9`; on `main` at release 2026.12.17.1920 |
+| [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9`; released in 2026.12.17.1920 |
+| [SEC-074](#sec-074) | 2026-12-17 02:25 | Info | `src/ButtonPicker.cpp` (`AddChainRows`) | Two branches with the same body (clang-tidy `bugprone-branch-clone`) | Fixed | PR #255, commit `90b2bdb`, build `e9d26b9`; released in 2026.12.17.1920 |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1019,8 +1019,7 @@ triage stands as first written.
   only `min(Count, aOurCount)` colours from offset 12. Test in `tests/PieThemeTests.cpp` with a
   buffer of exactly `12 + Count * 4` bytes.
 - **Decision (2026-12-15, owner):** fix as proposed (Sonnet, Opus medium review after).
-- **Status:** Fixed in PR #237, commit `9159046`, first build `b385a17` (main). Not
-  released yet.
+- **Status:** Fixed in PR #237, commit `9159046`, first build `b385a17` (main). Released in 2026.12.17.1920.
 
 ### SEC-048
 
@@ -1061,7 +1060,7 @@ triage stands as first written.
   right before `ShellExecuteW`. The value stays in the macro and in `macros.json`. Tests:
   `tests/LinkSyncTests.cpp` (UNC, `//`, mixed slashes, `\\?\`, `\\.\`, a program, one leading
   slash still allowed) and `tests/MacroTreeTests.cpp` (`TestJsonKeepsRefusedLink`).
-- **Status:** Fixed in PR #238, commits `4080613`, `01b2c86`, `bbca0f0`, build `624d3dd` (main). Not released yet.
+- **Status:** Fixed in PR #238, commits `4080613`, `01b2c86`, `bbca0f0`, build `624d3dd` (main). Released in 2026.12.17.1920.
 
 ### SEC-049
 
@@ -1090,7 +1089,7 @@ triage stands as first written.
   `Ui::Shutdown` runs it (elsewhere it still schedules the next round a second later), and `MarkDirty`, which a linked file loaded during that
   last sync calls, skips the clock while `Ui::Shutdown` runs it (`s_Unloading`; the save follows
   at once in `Shutdown` anyway).
-- **Status:** Fixed in PR #238, commits `481093c`, `428f6ad`, build `624d3dd` (main). Not released yet.
+- **Status:** Fixed in PR #238, commits `481093c`, `428f6ad`, build `624d3dd` (main). Released in 2026.12.17.1920.
 
 ### SEC-051
 
@@ -1121,8 +1120,7 @@ triage stands as first written.
 - **Decision (2026-12-15, owner):** fix it only where names are drawn (`src/LabelText.*`:
   a space after the first `#` of every `##`, so `A##B` shows as `A# #B`); saved names never
   change. A space, not a zero-width character, because Nexus' fonts may lack that glyph.
-- **Status:** Fixed in PR #237, commit `5d6ad3c`, first build `b385a17` (main). Not
-  released yet.
+- **Status:** Fixed in PR #237, commit `5d6ad3c`, first build `b385a17` (main). Released in 2026.12.17.1920.
 - **Follow-up (2026-12-15, the Opus medium review of PR #237, after its merge):** two nits,
   fixed on `feature/label-nits`. With channel tags on, a quick-menu entry's tag holds whisper
   recipients, and only the name went through `LabelText`, so a recipient `Bob##x` still cut
@@ -1169,7 +1167,7 @@ triage stands as first written.
   clang reads, never the DLL), and say so in the script. Then run `run_audit.ps1 -Tests` and
   fix or accept what it finds.
 - **Decision (2026-12-15, owner):** fix: always add the two defines to the analysis commands.
-- **Status:** Fixed in PR #239, commit `9a06615`, merge `e63dd11` (a tool: not in the DLL). Not released yet.
+- **Status:** Fixed in PR #239, commit `9a06615`, merge `e63dd11` (a tool: not in the DLL). On `main` at release 2026.12.17.1920.
 
 ### SEC-057
 
@@ -1191,7 +1189,7 @@ triage stands as first written.
   `$names` was a string and `+=` glued the names into one (`src/A.cppsrc/B.cpp src/C.cpp`), so
   `Test-Path` dropped them and the script said "No C++ files" and exited 0. Each result is now
   wrapped in `@(...)`.
-- **Status:** Fixed in PR #239, commits `ddc0772`, `e75a51a`, merge `e63dd11` (a tool: not in the DLL). Not released yet.
+- **Status:** Fixed in PR #239, commits `ddc0772`, `e75a51a`, merge `e63dd11` (a tool: not in the DLL). On `main` at release 2026.12.17.1920.
 
 ### SEC-058
 
@@ -1232,7 +1230,7 @@ triage stands as first written.
   quotes are dropped only in an add's arguments, so a commit message that mentions an add isn't
   blocked. Globs like `git add docs/*.txt` stay uncovered by the hook; the exclude line covers
   them.
-- **Status:** Fixed in PR #239, commits `04ffd42`, `3647f94`, merge `e63dd11` (the hook: not in the DLL). Not released yet.
+- **Status:** Fixed in PR #239, commits `04ffd42`, `3647f94`, merge `e63dd11` (the hook: not in the DLL). On `main` at release 2026.12.17.1920.
 
 ### SEC-060
 
@@ -1262,7 +1260,7 @@ triage stands as first written.
   empty path or a refused address is false), and every caller in `Ui.cpp` goes through
   `OpenFolderOrError` / `OpenWebPageOrError` (or `OpenLinkFile`), which show a failure in the
   error window with the clicked label and the path, or the address to copy.
-- **Status:** Fixed in PR #238, commit `ebabcf0`, build `624d3dd` (main). Not released yet.
+- **Status:** Fixed in PR #238, commit `ebabcf0`, build `624d3dd` (main). Released in 2026.12.17.1920.
 
 ### SEC-063
 
@@ -1334,7 +1332,7 @@ triage stands as first written.
 - `src/Checklist.cpp:407` and `:503` (`cert-err34-c`, `std::atoi`): **Fixed.** Only CI's clang-tidy
   reports them (the local one doesn't); the numbers come from the checklist docs (digits only).
   Now `std::strtol`, same result.
-- **Status:** the four fixes are in PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL); the four false positives are Accepted with a `NOLINT` and its reason. Not released yet.
+- **Status:** the four fixes are in PR #239, commits `4cd33c3`, `5c720c8`, `84b083b`, build `e63dd11` (local-only code: not in a published DLL); the four false positives are Accepted with a `NOLINT` and its reason. On `main` at release 2026.12.17.1920.
 
 ### SEC-070
 
@@ -1347,7 +1345,7 @@ triage stands as first written.
 - **Finding:** `bugprone-misplaced-widening-cast`: the `+ 1` is done in `int` before the cast.
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #243 before merging: `static_cast<size_t>(i) + 1`, same result. Commit
-  `35c9ef1`, first build `e764645` (`main`, 2026-12-16). Not released yet.
+  `35c9ef1`, first build `e764645` (`main`, 2026-12-16). Released in 2026.12.17.1920.
 
 ### SEC-071
 
@@ -1368,7 +1366,7 @@ triage stands as first written.
   spot whatever the pointer does).
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #245 before merging, commit `8de2c83`, first build `aabafad` (`main`,
-  2026-12-16). Not released yet. In the window, a row (and **Open macro library**)
+  2026-12-16). Released in 2026.12.17.1920. In the window, a row (and **Open macro library**)
   acts only when the left press also started on it (`PressStartedOnItem`: the item's rectangle
   holds `io.MouseClickedPos[0]`); the Quick Access menu is unchanged. The list's child gets
   `NoInputs` while the window is unseen. In-game check AM9 covers the drag.
@@ -1386,7 +1384,7 @@ triage stands as first written.
   analyzer can't tell the second call returns the same non-null pointer.
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #252 before merging: the result is kept in one pointer and checked
-  once. Commit `e71ecc7`, first build `6ead0c9` (`main`, 2026-12-16). Not released yet.
+  once. Commit `e71ecc7`, first build `6ead0c9` (`main`, 2026-12-16; a test: not in the DLL). On `main` at release 2026.12.17.1920.
 
 ### SEC-073
 
@@ -1400,7 +1398,7 @@ triage stands as first written.
   follows the folder/macro grouping the comments describe).
 - **Status:** Fixed in PR #252 before merging: `Chain` moved next to `RandomLine`, into the
   padding that bool already had. Commit `e71ecc7`, first build `6ead0c9`
-  (`main`, 2026-12-16). Not released yet.
+  (`main`, 2026-12-16). Released in 2026.12.17.1920.
 
 ### SEC-074
 
@@ -1415,8 +1413,7 @@ triage stands as first written.
   the same body in two branches.
 - **Decision:** fix it on the same branch.
 - **Status:** Fixed in PR #255 before merging: the two conditions joined with `||` (the same
-  behaviour). Commit `90b2bdb`, first build `e9d26b9` (`main`, 2026-12-17). Not released
-  yet.
+  behaviour). Commit `90b2bdb`, first build `e9d26b9` (`main`, 2026-12-17). Released in 2026.12.17.1920.
 
 ## Scan log
 
