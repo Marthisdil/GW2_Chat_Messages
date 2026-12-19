@@ -785,6 +785,12 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
   9. Shipped as a download, not in the addon (only the Tarir example stays built in).
   10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
+- **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
+  and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
+  The HoT pack is `packs/heart-of-thorns.json` (messages in `packs/src/heart-of-thorns.json`,
+  facts in `packs/heart-of-thorns.facts.json`), checked by `tests/PackTests.cpp`. The note sits
+  on each chain's Formup step until chains get a note of their own (section 1). In-game check:
+  session AS.
 
 ### o) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j; was 4n)
 
