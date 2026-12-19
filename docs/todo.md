@@ -413,7 +413,7 @@ and whether they must be built in. Three ways, which can be combined:
    - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
      in several languages; the window shows the player's language first, then English.
 3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
-   forum, Discord), imported with the Import window as today, or as a share code (see section 4, item n). No code beyond what's there, but nothing reviewed either.
+   forum, Discord), imported with the Import window as today, or as a share code (see section 4, item o). No code beyond what's there, but nothing reviewed either.
 - **Versions and updates:** a pack has a version; an import remembers which pack and version a
   folder came from (an optional field, additive), so the window can say "a newer version of
   Commander is available" and offer the import preview again (changed lines shown, the player's
@@ -756,7 +756,37 @@ pack for an event, raid, whatever."
 - **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
   are versioned and updated (and what happens to a pack the player already imported).
 
-### n) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j)
+### n) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner)
+
+Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
+Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
+`/usage`, before the rest. The goal is item m's pack library; the pilot is an importable export file.
+- **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
+  separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
+  computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
+  Wiki text is GNU FDL 1.3 and game content is ArenaNet's, so messages are written from scratch
+  using facts only, crediting the wiki as a source. ArenaNet's fan content terms are still to be
+  read before publishing.
+- **Method:** a script pulls the facts (wikitext through the wiki's `api.php`, events, waypoint ids
+  to chat codes, page revision). Sonnet writes the messages in batches by expansion, one subagent
+  per meta; Opus designs the message template and reviews a sample. **The script is kept in the
+  repo and updated as things change, never rewritten from scratch.** The wiki refuses plain
+  fetches: the owner allows the script's API reads (permission rule), or the built-in browser is used.
+- **Usage estimate:** whole pack (about 90 chains) 3-6M tokens in batches; the agreed scope (about
+  50 chains) 1.5-3M; Sonnet is about 40-50% of Opus in limit terms. One big session is the worst choice.
+- **Owner's decisions (2026-12-19):**
+  1. Scope: world bosses + HoT and later; HoT is the pilot.
+  2. English first. After a successful pilot each other language (de, fr, es) becomes its own todo item, one per language.
+  3. Map chat for the formup step, squad for the calls, no broadcast by default.
+  4. Short lines written from scratch; more or longer messages per step are fine when needed; no `{time}` countdowns; the UTC schedule goes in the chain's note.
+  5. Waypoint chat links in the messages.
+  6. One file per expansion: a chain folder named for the expansion at the top, one chain per meta.
+  7. A script validates the format, the owner reviews each expansion's file, and each pack gets one import check and one real meta run before release.
+  8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
+  9. Shipped as a download, not in the addon (only the Tarir example stays built in).
+  10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
+
+### o) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j; was 4n)
 
 The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
 where users can share more easily (similar to how you can generate and share build links in game
@@ -792,7 +822,7 @@ player sees everything in the import preview, and nothing sends by itself. A sha
 uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
 (network host) would need a second look.
 
-### o) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k)
+### p) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o)
 
 The owner's words: a form opened in the game for a bug report or feature request, submitted to the
 repository automatically instead of opening GitHub in a browser.
