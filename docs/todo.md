@@ -148,6 +148,37 @@ names.
 **Advanced option?** **No** (owner, 2026-12-14; was yes): it is local builds only and never shipped, so the box has nothing to hide.
 
 
+### e) A note on the chain itself (added 2026-12-19, owner)
+
+The owner: on a chain, allow a notes field on the chain's own entry, not just on its macros.
+- **Today:** `Node::Note` is a macro's field only. It's written and read in `MacroTree.cpp`
+  inside the macro branch (`"note"`), cleaned by `Tree::CleanNote` (10 lines, 1000 bytes, never
+  sent) and drawn by `Ui.cpp`'s `DrawNote` in the macro editor. A chain is a folder-type node,
+  so it is saved without a note and `DrawChainDetails` has no box: a `"note"` on a chain in a
+  file would be dropped or kept only as a newer version's field (`Extra`). So this is new, not
+  a switch to flip. Its steps are ordinary macros and already have notes.
+- **Why:** the meta chain packs (item 4n; owner's decision 4 and 8) put each meta's UTC schedule
+  and the date it was last updated in the chain's note, and chain packs (4m) need a place for
+  "what this chain is for".
+- **Open points:**
+  1. Shown where: the chain's details pane only, or also the chain window's tooltip and the
+     quick menu's Chains entry (hover preview, as a macro's note is)?
+  2. Searched like a macro's note ("found in its note")?
+  3. Copied by `MakeChainFromFolder` (a folder has no note, so nothing to copy), a chain
+     duplicate if there is one, and exports/imports (an exported chain carries it; the import
+     preview shows it; `Exchange` and `NoteWithSource`)?
+  4. Folders of chains: only chains, or every folder under Chains? (Suggest chains only.)
+  5. Saved file: **additive** (`"note"` on a chain node, written only when there is one; the
+     format stays 2, `kFormatWithChains`). An older version keeps it as an unknown field
+     (`Extra`); a test and an addition to `tests/samples/macros_format2.json` are needed.
+- **Size:** small (a field, one save/read path, one editor box reusing `DrawNote`, search, export,
+  tests); the chain window's tooltip would add a little.
+- **Model:** Opus when built (`Ui.cpp` and the saved format).
+
+**Advanced option?** **No** (owner's call to confirm): it's a note that is never sent, macros
+already have one without the box, and it's useful to anyone who writes a chain. Hiding it would
+only make chains differ from macros.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
