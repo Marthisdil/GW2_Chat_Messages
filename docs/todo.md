@@ -179,6 +179,49 @@ The owner: on a chain, allow a notes field on the chain's own entry, not just on
 already have one without the box, and it's useful to anyone who writes a chain. Hiding it would
 only make chains differ from macros.
 
+### f) No "Send one line at random" in chains (added 2026-12-19, owner)
+
+The owner: "chains do not need the send a line at random box to be present (as we will never want
+to do that in a chain). same with any macro in a chain series."
+- **Today (checked 2026-12-19 against `8f37fc8`):**
+  - The box is drawn only by `Ui.cpp`'s `DrawRandomLine`, called from `DrawMacroEditor`. A
+    chain's own pane (`DrawChainDetails`) already has none, so for the chain itself nothing is
+    to be done. A chain's step is an ordinary macro opened in `DrawMacroEditor`, so it shows the
+    box.
+  - `random_line` is a macro field (`Node::RandomLine`, saved when true). `Tree::CopyToChain`
+    and `Tree::Duplicate` copy it, `MakeChainFromFolder` and a move into Chains go through
+    `StripForChain`, which clears only the hotkey, cooldown and favourite, and
+    `Exchange::Apply` copies it. So a macro with it set arrives in a chain with it still set.
+  - `design.md` ("Chained macros": a chain's macro "has the ordinary editor (lines, random
+    line, ...)"; the chain window's step hover and the quick menu's Chains entry list "One of
+    these, at random:") describes it as allowed; those lines change with the build.
+- **The change:** hide the box on a chain's steps (`DrawMacroEditor`: skip `DrawRandomLine`
+  when `InChains(aMacro)`, as `DrawCooldownRow` already is), and keep a step's `RandomLine` off.
+- **Open points:**
+  1. A step that already has it set (copied in, or from an older file): clear it on the way in
+     (add it to `StripForChain`: copy, make-from-folder, move, import **and** loading a file
+     already call it, so one line covers all), or keep the flag and just ignore it? A flag that is kept but hidden would be a
+     step that quietly sends one line, which is exactly what a chain must not do, so the send
+     must ignore it too (`SendMacro`: random only when not a chain step). Suggest: clear it in
+     `StripForChain`, ignore it in the send as a second guard.
+  2. Moving a step back out of Chains to the library: its random choice is gone (cleared); fine,
+     it was off in the chain anyway. Say so in the changelog.
+  3. Remove the "random" paths for chains: `RandomTag`, the hover preview's "One of these, at
+     random:" and the quick menu's Chains lines, since a step can no longer have it (only
+     reachable through a stale flag, so cheap to leave, but dead).
+  4. Saved file: **additive** (no new field; a chain step's `"random_line"` is no longer
+     written, and one found in a file is dropped on load). The format stays 2. An older
+     version reads the file without it. Needs a test in `tests/ChainTests.cpp` (`StripForChain`,
+     copy, make-from-folder, load) and the sample `tests/samples/macros_format2.json` checked
+     for a step with it.
+- **Size:** small (one UI condition, one line in `StripForChain`, the load clean-up, the send
+  guard, tests, `design.md` and wiki lines).
+- **Model:** Opus when built (`Ui.cpp` and the tree rules).
+
+**Advanced option?** **No**: this removes an option where it makes no sense, so there is
+nothing to hide behind the box and no new feature to gate. It works the same with the box off
+and on.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
