@@ -240,40 +240,7 @@ Process:
 
 **Advanced option:** no. It's how the addon works for everyone.
 
-### d) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21)
-
-Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
-older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
-ranges). **Model:** Opus for the code (font loading in `UiFont`/`entry.cpp`, a resource in the
-`.rc`, `Ui.cpp`); the measuring step is small and comes first.
-
-Found in in-game check B6: `č` shows as `?` in the macro editor, so Nexus' font has Western
-accents (Latin-1) but not the Central European letters (Latin Extended-A: č ě ł ő ś ž ...).
-A Czech or Polish player, whose code page (1250) can type those letters, can't read their own
-line in the addon, though it's sent correctly (SEC-045). Same for Cyrillic (1251), Greek (1253),
-Turkish (1254) and the East Asian code pages. **Cyrillic and Greek are covered by the same
-merge** (they show `?` today too), so Russian and Greek players are served as well.
-
-- **First, measure:** with `ImFont::FindGlyphNoFallback`, log which ranges each Nexus font
-  really has (Latin Extended-A, Cyrillic, Greek, ...), once at load. Maybe only some sizes lack
-  them.
-- **The ranges to cover:** at least the letters of the PC's own code page (`GetACP`), since only
-  those can be typed (`CodePage::CanType`); Latin Extended-A covers 1250 and 1254 and most of the
-  Baltic page (1257).
-- **Fonts, if Nexus' lack them:** a font with an open licence (Noto Sans, OFL), embedded as a
-  resource (the updater ships only the DLL), loaded with `Fonts_AddFromMemory` and merged into the
-  font we use (`MergeMode`, glyph ranges limited to what's needed to keep the atlas small); the
-  `ImFont*` arrives through a callback and is never kept (`CLAUDE.md`). Latin Extended-A, Greek
-  and Cyrillic together add maybe 100-200 KB; Chinese, Japanese and Korean stay a later, separate
-  decision (fonts of several MB; see "Brainstorm: languages that need other fonts").
-- **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
-  dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
-- Together with the picker's font plan in section 4. "More text sizes from a font of our own"
-  (section 5) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
-- **Advanced options:** suggested **no**: it's about reading your own text, for every player on
-  such a PC, and changes no behaviour.
-
-### e) How often each macro is used (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
+### d) How often each macro is used (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner) (was 3e)
 
 Count sends and the last send per macro (in `settings.json`, by id, like Recently sent), show
 them in the editor's header ("Sent 34 times, last 3 days ago"), and add "Not sent in 30 days" to
@@ -334,7 +301,7 @@ saved-data decision). Each point is a recommendation, to be confirmed or changed
 the header line, the filter, the reset entries), plus `CHANGELOG.md`, the wiki pages,
 `docs/in-game-tests.md` and `docs/screenshots.md`.
 
-### f) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner)
+### e) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner) (was 3f)
 
 A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
 `tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
@@ -344,85 +311,7 @@ format change shows up as a schema change.
 
 **Advanced option?** No: documentation and tests, nothing in game.
 
-### g) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner)
-
-**The owner's request (2026-12-16, verbatim):**
-
-```text
-Brainstorm the idea of themes for the look/feel of the library, windows, buttons, etc. We need to determine IF it's possible with the Nexus framework, and, if so, coming up with how to implement, etc. If it IS possible, we need to also create a wiki page on creating themes for users, as well as brainstorm the idea of a new repo for themes and user submissions in a library they can select from
-```
-
-**Who it's for (owner, 2026-12-16):** players who don't use Pie UI, or who use it but have the
-**Use Pie UI's theme** box unticked. When that box is ticked, Pie UI's theme is followed, as now
-(`src/PieTheme.*`, `docs/design.md`, "Pie UI theme"), and it **wins over our own themes**.
-
-Points for the brainstorm (nothing is decided; the first job is to answer "is it possible"):
-- **Feasibility with Nexus:** very likely yes, in the way the Pie UI theme already works: ImGui
-  1.80 style colours (`ImGuiCol_*`) and sizes (rounding, padding, borders) pushed around **our own
-  windows only** and popped after, never changed on Nexus' shared ImGui context, which the game's
-  other addons and Nexus' own windows use. To check: which parts are drawn outside our push
-  (popups, tooltips, the on-screen buttons, the quick menu window, Nexus' options page), fonts
-  (a theme can't add fonts; the Text size setting stays separate) and anything an ImGui 1.80
-  style can't express (gradients, images, per-widget shapes).
-- **Settings:** whether the setting becomes one **Theme** choice (Default, our built-in themes,
-  and **Pie UI** as one of its options, which keeps "Use Pie UI's theme" as that option and wins
-  as it does now), or stays a separate box next to a theme dropdown. A single choice is simpler to
-  explain; a saved `"pie_ui_theme"` setting must keep its meaning (`CLAUDE.md`: never give a
-  setting a new meaning under the same name), so a new key (for example `"theme"`) and an
-  additive migration.
-- **A theme file format:** a small JSON file (a name, an author, a format number, colours as
-  hex values per style slot, a few sizes), versioned like the language files. It is an
-  **untrusted input** (a player or a download can supply one): size and depth caps, only known
-  keys, colour and number ranges checked, unknown fields ignored (`FromNewer`), never code or
-  paths. When it's built: `docs/security-review.md` gets it, and a changes-only scan covers it.
-  The rules live in a pure module with tests (like `PieTheme` and `Localization`), no Nexus or
-  ImGui dependency.
-- **A wiki page on making themes** (only if feasible): the file format, each colour slot with a
-  screenshot, where to put the file, and how to share one. It goes into `_Sidebar.md` and
-  `Home.md`; the Quick Start Guide (section 7, item h) links to it.
-- **A themes repository with user submissions:** a separate GitHub repository where players
-  submit a theme (an issue or PR form), each reviewed and checked before it's published
-  (validated against the format, size limits, readable contrast), with a preview picture. It is
-  like the chain packs repository idea (section 3, item h): the addon lists the themes
-  from an **address built into the addon** (never one from a file or a macro), fetched through
-  `Http` on a worker thread and shown in a picker; a download goes through the same checks as a
-  theme file. Open: who reviews, the licence for submitted themes, versioning and updates.
-- **Frame rate:** a theme is a handful of style pushes per window per frame, the same cost as the
-  Pie UI theme today; nothing per macro. The picker's list is cached.
-- **Advanced options (to decide in the brainstorm):** proposed **no** for picking a built-in
-  theme (a look, nothing surprising, off means the default look). A downloaded or hand-made theme
-  file, or the repository browser, could sit behind the box or behind its own opt-in, like the
-  own language files (`"own_language_files"`); to decide with the format.
-- **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
-  with the box off and on; the welcome tour and error window must stay readable in all of them.
-
-
-### h) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner)
-
-(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) **Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
-"setting up a separate repo for chained macro packs - where users can submit them, they get
-reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
-pack for an event, raid, whatever."
-- **The pack repository:** a separate GitHub repository. Players submit a pack through an issue or
-  PR form. Each pack is reviewed and checked before it's published: validated against the export
-  format, channel and placeholder checks, size limits, and no text that breaks ArenaNet's macro
-  policy.
-- **Browsing in the addon:** the player opens a list of packs (an event, a raid, ...) from the
-  library and picks one.
-  - It's fetched only from an address built into the addon, never one written in a macro
-    (CLAUDE.md's rule), through `Http` on a worker thread, never the render thread.
-  - It goes through the existing import preview (`Exchange::BuildPlan`), so nothing is added
-    unseen.
-  - A downloaded pack is an untrusted input: `docs/security-review.md` gets it added when it's
-    built, with an area C/A scan.
-- **Advanced option?** Proposed **no** for picking a reviewed pack through the import preview: the
-  player sees everything before it's added, and nothing sends by itself. The chained parts inside
-  a pack follow whatever chained macros decide (also no); a pack with a feature that is behind
-  Advanced options is blocked while the box is off, like any macro.
-- **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
-  are versioned and updated (and what happens to a pack the player already imported).
-
-### i) A compact chain window (added 2026-12-16, owner: left out of chains' second part)
+### f) A compact chain window (added 2026-12-16, owner: left out of chains' second part) (was 3i)
 
 A smaller layout for a chain's on-screen window: the arrows only (**◀** and **▶**), without the
 chain's title row and the Prev and Next labels, for a commander who wants as little on the screen
@@ -438,73 +327,7 @@ a compact layout would start from that.
 **Advanced option?** No, for the same reasons as chains: it only changes how the window looks, and
 each click still moves the chain or sends one macro the player chose.
 
-### j) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4)
-
-The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
-where users can share more easily (similar to how you can generate and share build links in game
-with others)". Today sharing means files in the exports folder.
-
-**Difficulty:** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact
-text (a prefix, a version, base64, a size cap), a **Copy share code** command and a paste box in
-the Import window, and their checks. The pasted code is a new untrusted input: tests,
-`docs/security-review.md`, and a quick audit.
-
-**Copy share code** on a macro, a folder or a chain puts a compact, versioned text on the
-clipboard (for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord, a guild
-note or the game's chat, like a build template link. The Import window gets **Paste share code**:
-a box to paste it into, then the usual import preview, so nothing is added unseen.
-- **Player:** guilds and raid groups hand out their callouts in one message. **Developer:** reuses
-  the export format (a chain is exported as format 2) and `Exchange::BuildPlan`.
-- **Points to settle:**
-  - A length limit that fits a Discord message and GW2's 199-unit chat line; a big macro or chain
-    won't fit, so a code may need to be split, compressed, or replaced by a link.
-  - A **link** instead of a code: it needs somewhere to host the text (a paste service or our own
-    repository) and so a network call to an address built into the addon only (CLAUDE.md's rule,
-    `Http` on a worker thread). That is a bigger step than a code and could share the host with
-    the chain packs (item h).
-  - No hotkeys in shared text (as with an export); the source line (`Exchange::SourceNoteLine`)
-    says it came from a code.
-  - Whether a code the addon reads out of the game's own chat (a player pastes it into chat and
-    another copies it) is wanted: reading chat is not possible for us, so it stays a copy and paste.
-- Pasted text is an untrusted input (size cap, same checks as an import file; add it to
-  `docs/security-review.md`). Clipboard use is the player's own copy and paste, never the sender.
-
-**Advanced option?** Proposed **no**: it's the same as export and import in a handier form, the
-player sees everything in the import preview, and nothing sends by itself. A shared macro that
-uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
-(network host) would need a second look.
-
-### k) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner)
-
-The owner's words: a form opened in the game for a bug report or feature request, submitted to the
-repository automatically instead of opening GitHub in a browser.
-- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
-  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
-- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
-  built into the DLL would be found and abused (anyone could post as the repository), and the
-  player's own GitHub login can't be reached from the game. Options to weigh:
-  1. **A small web service we host** that takes the form and creates the issue with its own token
-     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
-     built into the addon).
-  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
-     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
-     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
-     it needs a GitHub account.
-  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
-- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
-  log, maybe character or map names). Never without the player seeing exactly what's sent and
-  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
-  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
-- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
-  the render thread; the response is untrusted data.
-- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
-  players report that a GitHub account is the obstacle.
-
-**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
-themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
-at least behind an explicit opt-in on each report, until the privacy side is settled.
-
-### l) Brainstorm: "Show all steps" in a chain window (added 2026-12-17, owner)
+### g) Brainstorm: "Show all steps" in a chain window (added 2026-12-17, owner) (was 3l)
 
 The owner's words: "checkbox in the library, option when right-clicking chained macro button/box
 title - show all steps". A chain's on-screen window would list every step, not only the current
@@ -590,7 +413,7 @@ and whether they must be built in. Three ways, which can be combined:
    - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
      in several languages; the window shows the player's language first, then English.
 3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
-   forum, Discord), imported with the Import window as today, or as a share code (see section 3, item j). No code beyond what's there, but nothing reviewed either.
+   forum, Discord), imported with the Import window as today, or as a share code (see section 4, item n). No code beyond what's there, but nothing reviewed either.
 - **Versions and updates:** a pack has a version; an import remembers which pack and version a
   folder came from (an optional field, additive), so the window can say "a newer version of
   Commander is available" and offer the import preview again (changed lines shown, the player's
@@ -606,18 +429,7 @@ and whether they must be built in. Three ways, which can be combined:
 to settle in the brainstorm (it fetches from the internet on the player's click, like the map
 list, which isn't behind the box).
 
-### c) Translator mode (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
-
-With **Use language files from the localization folder** on, a second box shows untranslated
-texts in a marked colour and each text's English key on hover, so a translator sees in game what
-is missing and where. `CONTRIBUTING.md` points to it.
-- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
-
-**Advanced option?** No: it sits under the language files' own opt-in.
-
-### d) On-screen icon bar for macros (added 2026-11-20)
+### c) On-screen icon bar for macros (added 2026-11-20) (was 4d)
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
 version of this; its window code is the base for the bar (one window per button, or one window
@@ -649,7 +461,7 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### e) A tabbed macro editor, chosen in the settings (added 2026-11-26)
+### d) A tabbed macro editor, chosen in the settings (added 2026-11-26) (was 4e)
 
 **Difficulty (2026-12-02):** **medium to large**. Layout B's pieces can be shared, but every check and screenshot of the editor then needs both layouts, with Advanced options off and on; the warning marks on tabs and the folder view add design work.
 
@@ -676,7 +488,7 @@ default. Layout **C**, tabs, should be offered too, as a choice on the options p
 anyone with a small window or a big text size; nothing surprising, and nothing to do with
 sending.
 
-### f) Emote list, and which emotes the player has (added 2026-11-21)
+### e) Emote list, and which emotes the player has (added 2026-11-21) (was 4f)
 
 Start with a built-in list (no API key needed); the "which emotes the player has" part can come
 later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
@@ -714,7 +526,7 @@ To look into (none of this is checked yet):
 
 **Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
 
-### g) Special character picker (added 2026-11-20)
+### f) Special character picker (added 2026-11-20) (was 4g)
 
 Add an icon next to the message box that opens a small window of special characters, so they can
 be clicked into a message.
@@ -766,7 +578,7 @@ be clicked into a message.
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
 keeps it from offering what can't be sent.
 
-### h) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm)
+### g) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4h)
 
 **Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
 
@@ -782,7 +594,7 @@ cursor. Cached like `maps.json`, fetched on a worker thread.
 
 **Advanced option?** No: it inserts ordinary chat text, like typing it.
 
-### i) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion)
+### h) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion) (was 4i)
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
 checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
@@ -795,7 +607,7 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### j) Scheduled and repeating macros (added 2026-11-24)
+### i) Scheduled and repeating macros (added 2026-11-24) (was 4j)
 
 **Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
 further first; the points below are a start, not a design.
@@ -828,18 +640,193 @@ the box is off.
   - Times: the user's local time or UTC, and one-off dates versus "every day at".
   - Whether it shares the per-line delay with timed lines (above): both are "wait, then send".
 
-### k) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner)
+### j) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4k)
 
 Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
 each needs (a translator, or AI with a native speaker to check).
 
+### k) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d)
+
+Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
+older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
+ranges). **Model:** Opus for the code (font loading in `UiFont`/`entry.cpp`, a resource in the
+`.rc`, `Ui.cpp`); the measuring step is small and comes first.
+
+Found in in-game check B6: `č` shows as `?` in the macro editor, so Nexus' font has Western
+accents (Latin-1) but not the Central European letters (Latin Extended-A: č ě ł ő ś ž ...).
+A Czech or Polish player, whose code page (1250) can type those letters, can't read their own
+line in the addon, though it's sent correctly (SEC-045). Same for Cyrillic (1251), Greek (1253),
+Turkish (1254) and the East Asian code pages. **Cyrillic and Greek are covered by the same
+merge** (they show `?` today too), so Russian and Greek players are served as well.
+
+- **First, measure:** with `ImFont::FindGlyphNoFallback`, log which ranges each Nexus font
+  really has (Latin Extended-A, Cyrillic, Greek, ...), once at load. Maybe only some sizes lack
+  them.
+- **The ranges to cover:** at least the letters of the PC's own code page (`GetACP`), since only
+  those can be typed (`CodePage::CanType`); Latin Extended-A covers 1250 and 1254 and most of the
+  Baltic page (1257).
+- **Fonts, if Nexus' lack them:** a font with an open licence (Noto Sans, OFL), embedded as a
+  resource (the updater ships only the DLL), loaded with `Fonts_AddFromMemory` and merged into the
+  font we use (`MergeMode`, glyph ranges limited to what's needed to keep the atlas small); the
+  `ImFont*` arrives through a callback and is never kept (`CLAUDE.md`). Latin Extended-A, Greek
+  and Cyrillic together add maybe 100-200 KB; Chinese, Japanese and Korean stay a later, separate
+  decision (fonts of several MB; see "Brainstorm: languages that need other fonts").
+- **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
+  dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
+- Together with the picker's font plan in section 4. "More text sizes from a font of our own"
+  (section 5) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
+- **Advanced options:** suggested **no**: it's about reading your own text, for every player on
+  such a PC, and changes no behaviour.
+
+### l) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g)
+
+**The owner's request (2026-12-16, verbatim):**
+
+```text
+Brainstorm the idea of themes for the look/feel of the library, windows, buttons, etc. We need to determine IF it's possible with the Nexus framework, and, if so, coming up with how to implement, etc. If it IS possible, we need to also create a wiki page on creating themes for users, as well as brainstorm the idea of a new repo for themes and user submissions in a library they can select from
+```
+
+**Who it's for (owner, 2026-12-16):** players who don't use Pie UI, or who use it but have the
+**Use Pie UI's theme** box unticked. When that box is ticked, Pie UI's theme is followed, as now
+(`src/PieTheme.*`, `docs/design.md`, "Pie UI theme"), and it **wins over our own themes**.
+
+Points for the brainstorm (nothing is decided; the first job is to answer "is it possible"):
+- **Feasibility with Nexus:** very likely yes, in the way the Pie UI theme already works: ImGui
+  1.80 style colours (`ImGuiCol_*`) and sizes (rounding, padding, borders) pushed around **our own
+  windows only** and popped after, never changed on Nexus' shared ImGui context, which the game's
+  other addons and Nexus' own windows use. To check: which parts are drawn outside our push
+  (popups, tooltips, the on-screen buttons, the quick menu window, Nexus' options page), fonts
+  (a theme can't add fonts; the Text size setting stays separate) and anything an ImGui 1.80
+  style can't express (gradients, images, per-widget shapes).
+- **Settings:** whether the setting becomes one **Theme** choice (Default, our built-in themes,
+  and **Pie UI** as one of its options, which keeps "Use Pie UI's theme" as that option and wins
+  as it does now), or stays a separate box next to a theme dropdown. A single choice is simpler to
+  explain; a saved `"pie_ui_theme"` setting must keep its meaning (`CLAUDE.md`: never give a
+  setting a new meaning under the same name), so a new key (for example `"theme"`) and an
+  additive migration.
+- **A theme file format:** a small JSON file (a name, an author, a format number, colours as
+  hex values per style slot, a few sizes), versioned like the language files. It is an
+  **untrusted input** (a player or a download can supply one): size and depth caps, only known
+  keys, colour and number ranges checked, unknown fields ignored (`FromNewer`), never code or
+  paths. When it's built: `docs/security-review.md` gets it, and a changes-only scan covers it.
+  The rules live in a pure module with tests (like `PieTheme` and `Localization`), no Nexus or
+  ImGui dependency.
+- **A wiki page on making themes** (only if feasible): the file format, each colour slot with a
+  screenshot, where to put the file, and how to share one. It goes into `_Sidebar.md` and
+  `Home.md`; the Quick Start Guide (section 7, item h) links to it.
+- **A themes repository with user submissions:** a separate GitHub repository where players
+  submit a theme (an issue or PR form), each reviewed and checked before it's published
+  (validated against the format, size limits, readable contrast), with a preview picture. It is
+  like the chain packs repository idea (section 4, item m): the addon lists the themes
+  from an **address built into the addon** (never one from a file or a macro), fetched through
+  `Http` on a worker thread and shown in a picker; a download goes through the same checks as a
+  theme file. Open: who reviews, the licence for submitted themes, versioning and updates.
+- **Frame rate:** a theme is a handful of style pushes per window per frame, the same cost as the
+  Pie UI theme today; nothing per macro. The picker's list is cached.
+- **Advanced options (to decide in the brainstorm):** proposed **no** for picking a built-in
+  theme (a look, nothing surprising, off means the default look). A downloaded or hand-made theme
+  file, or the repository browser, could sit behind the box or behind its own opt-in, like the
+  own language files (`"own_language_files"`); to decide with the format.
+- **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
+  with the box off and on; the welcome tour and error window must stay readable in all of them.
+
+### m) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h)
+
+(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) **Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
+"setting up a separate repo for chained macro packs - where users can submit them, they get
+reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
+pack for an event, raid, whatever."
+- **The pack repository:** a separate GitHub repository. Players submit a pack through an issue or
+  PR form. Each pack is reviewed and checked before it's published: validated against the export
+  format, channel and placeholder checks, size limits, and no text that breaks ArenaNet's macro
+  policy.
+- **Browsing in the addon:** the player opens a list of packs (an event, a raid, ...) from the
+  library and picks one.
+  - It's fetched only from an address built into the addon, never one written in a macro
+    (CLAUDE.md's rule), through `Http` on a worker thread, never the render thread.
+  - It goes through the existing import preview (`Exchange::BuildPlan`), so nothing is added
+    unseen.
+  - A downloaded pack is an untrusted input: `docs/security-review.md` gets it added when it's
+    built, with an area C/A scan.
+- **Advanced option?** Proposed **no** for picking a reviewed pack through the import preview: the
+  player sees everything before it's added, and nothing sends by itself. The chained parts inside
+  a pack follow whatever chained macros decide (also no); a pack with a feature that is behind
+  Advanced options is blocked while the box is off, like any macro.
+- **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
+  are versioned and updated (and what happens to a pack the player already imported).
+
+### n) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j)
+
+The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
+where users can share more easily (similar to how you can generate and share build links in game
+with others)". Today sharing means files in the exports folder.
+
+**Difficulty:** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact
+text (a prefix, a version, base64, a size cap), a **Copy share code** command and a paste box in
+the Import window, and their checks. The pasted code is a new untrusted input: tests,
+`docs/security-review.md`, and a quick audit.
+
+**Copy share code** on a macro, a folder or a chain puts a compact, versioned text on the
+clipboard (for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord, a guild
+note or the game's chat, like a build template link. The Import window gets **Paste share code**:
+a box to paste it into, then the usual import preview, so nothing is added unseen.
+- **Player:** guilds and raid groups hand out their callouts in one message. **Developer:** reuses
+  the export format (a chain is exported as format 2) and `Exchange::BuildPlan`.
+- **Points to settle:**
+  - A length limit that fits a Discord message and GW2's 199-unit chat line; a big macro or chain
+    won't fit, so a code may need to be split, compressed, or replaced by a link.
+  - A **link** instead of a code: it needs somewhere to host the text (a paste service or our own
+    repository) and so a network call to an address built into the addon only (CLAUDE.md's rule,
+    `Http` on a worker thread). That is a bigger step than a code and could share the host with
+    the chain packs (item m).
+  - No hotkeys in shared text (as with an export); the source line (`Exchange::SourceNoteLine`)
+    says it came from a code.
+  - Whether a code the addon reads out of the game's own chat (a player pastes it into chat and
+    another copies it) is wanted: reading chat is not possible for us, so it stays a copy and paste.
+- Pasted text is an untrusted input (size cap, same checks as an import file; add it to
+  `docs/security-review.md`). Clipboard use is the player's own copy and paste, never the sender.
+
+**Advanced option?** Proposed **no**: it's the same as export and import in a handier form, the
+player sees everything in the import preview, and nothing sends by itself. A shared macro that
+uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
+(network host) would need a second look.
+
+### o) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k)
+
+The owner's words: a form opened in the game for a bug report or feature request, submitted to the
+repository automatically instead of opening GitHub in a browser.
+- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
+  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
+- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
+  built into the DLL would be found and abused (anyone could post as the repository), and the
+  player's own GitHub login can't be reached from the game. Options to weigh:
+  1. **A small web service we host** that takes the form and creates the issue with its own token
+     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
+     built into the addon).
+  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
+     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
+     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
+     it needs a GitHub account.
+  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
+- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
+  log, maybe character or map names). Never without the player seeing exactly what's sent and
+  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
+  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
+- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
+  the render thread; the response is untrusted data.
+- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
+  players report that a GitHub account is the obstacle.
+
+**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
+themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
+at least behind an explicit opt-in on each report, until the privacy side is settled.
 
 ## 5. Later, or when someone asks
 
 ### a) More text sizes from a font of our own (added 2026-11-21)
 
-Separate from "Show every letter a player can type, in our own windows" (section 3): merging
+Separate from "Show every letter a player can type, in our own windows" (section 4): merging
 glyphs into Nexus' fonts doesn't need a font of our own for sizes, though this could reuse the
 font that item embeds. The Text size dropdown (built, see
 `docs/design.md`, "Text size") offers only the fonts Nexus provides, so there are usually just
@@ -857,7 +844,7 @@ Japanese, Russian and other Cyrillic, Greek, Arabic or Hebrew), and for each: wh
 with a licence that allows shipping it (Noto, for example), how big it is, how the addon would
 store it (embedded as a resource, since the updater ships only the DLL, or downloaded into the
 addon folder), and how it's loaded (`Fonts_AddFromMemory`, glyph ranges; see "Show every letter a
-player can type, in our own windows" in section 3, which covers Latin Extended-A, Greek and
+player can type, in our own windows" in section 4, which covers Latin Extended-A, Greek and
 Cyrillic).
 
 ### c) Signed language files (added 2026-11-21)
@@ -886,6 +873,17 @@ owner 2026-11-23, documented in the README and the wiki's Sending Macros page). 
   work).
 - Depends on in-game check F2: whether mouse buttons reach our hook at all while the pointer is
   over the addon window.
+
+### f) Translator mode (added 2026-12-02, brainstorm) (moved from section 4 to section 5, 2026-12-19, owner; was 4c)
+
+**Difficulty (2026-12-02):** **medium**. Knowing which texts are untranslated is easy (`Localization`), but marking them where they're drawn isn't: `T()` returns plain text used by many kinds of widgets. A simpler first version: a window listing this language's missing and unused texts, with a search, and the key copied on click.
+
+With **Use language files from the localization folder** on, a second box shows untranslated
+texts in a marked colour and each text's English key on hover, so a translator sees in game what
+is missing and where. `CONTRIBUTING.md` points to it.
+- **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
+
+**Advanced option?** No: it sits under the language files' own opt-in.
 
 ## 6. New ideas to discuss
 
@@ -1333,8 +1331,8 @@ Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`
 (the library side, saved format 2) and its part "Sending" (the step, the on-screen chain window with
 **Prev**, **Next** and **Start over**, the quick menu's Chains entry, **New** > **Chained macro**,
 the example chain). In-game sessions AP and AQ; wiki page "Chained macros". Advanced options: no.
-Left out and added to section 3: "A compact chain window" (item i); the chain packs repository
-stayed an idea (item h). The owner's request, kept as the record:
+Left out and added to section 3: "A compact chain window" (section 3, item f); the chain packs repository
+stayed an idea (section 4, item m). The owner's request, kept as the record:
 
 **The owner's request (2026-12-04, verbatim):**
 
