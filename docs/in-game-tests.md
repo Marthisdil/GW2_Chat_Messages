@@ -129,6 +129,7 @@ current build.
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asks for them again, so they weren't seen: to find out why. | Can wait |
+| 44 | AS. Meta chain packs (pilot: Heart of Thorns) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` from the branch or `main`, Advanced options off. AS2: one of the four Heart of Thorns maps at its meta time (the start times are in the **Formup** notes) and a squad (as commander, or a friend who checks what arrives). All new (2026-12-19). | Not run yet | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -1124,6 +1125,32 @@ Delete the five files afterwards:
 `Set-Location -LiteralPath <addon>\imports ; Remove-Item broken.json, braces.txt, spaces.txt, long.json, far.json`.
 Also pass if each **Copy** button's command, pasted into PowerShell, makes its file.
 
+### AS. Meta chain packs (pilot: Heart of Thorns)
+
+All new (2026-12-19). The first chain pack made from the GW2 wiki's facts (`docs/todo.md`,
+section 4, item n): `packs/heart-of-thorns.json`, a "Heart of Thorns" folder with four chains
+(Verdant Brink: Night bosses, Auric Basin: Tarir, Tangled Depths: Chak Gerent, Dragon's Stand).
+It isn't built into the addon: it's a file you import. Advanced options off (nothing in it needs
+the box).
+
+**AS1. Import the pack.** Copy `packs/heart-of-thorns.json` into `<addon>\imports\` and open
+the Import window: the preview lists it under a **Chains** heading as the folder **Heart of
+Thorns** with four chains and 25 macros, all new, with no warnings or flags. Import it: the folder
+is at the top of **Chains** (whatever library folder was picked), and each chain's steps are in
+order, the first one called **Formup**. Open a chain's **Formup**: its note has the "Imported ...
+from" line on top, then the pack and map, the UTC start times, the wiki credit, the wiki
+revisions and the build time, all readable. Away from a chain's map, its window is dimmed.
+
+**AS2. Run one meta with the chain.** On one of the four maps, in a squad (as commander, or with
+a friend who checks what arrives), before and during that map's meta: show the chain's window and
+send each step with the button, **Next** between them. **Formup** goes to map chat; every other
+step goes to squad chat, not as a broadcast. Every waypoint link in a message shows the waypoint
+the message names (hover or click it in chat). Each step's text matches what's happening at that
+point of the meta. Report the meta, any step that was wrong, unclear or too long, and whether
+these waypoints were right where they're used: Dragon's Stand, central and south lanes: Pact Base
+Camp Southern; Tangled Depths lanes: Rata Novus, Teku Nuhoch and Ogre Camp; Auric Basin pylons:
+the four "watch" waypoints. (They were matched by distance or by name, not stated by the wiki.)
+
 ### U. Duplicate, notes, and the map list after a game update
 
 Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6
@@ -1500,6 +1527,7 @@ AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR1
 Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9
+AS1  AS2 (which meta; any step wrong or unclear; were the matched waypoints right?):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
 K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3

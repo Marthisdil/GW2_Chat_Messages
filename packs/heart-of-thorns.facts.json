@@ -1,0 +1,1743 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-19 20:00 UTC",
+    "source":  "packs/src/heart-of-thorns.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "vb",
+                     "map_id":  1052,
+                     "name":  "Verdant Brink",
+                     "timer":  "hot-vb",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "Day: Securing Verdant Brink",
+                                          "wiki_link":  "Securing Verdant Brink",
+                                          "duration_min":  75,
+                                          "starts_utc":  [
+                                                             "00:30",
+                                                             "02:30",
+                                                             "04:30",
+                                                             "06:30",
+                                                             "08:30",
+                                                             "10:30",
+                                                             "12:30",
+                                                             "14:30",
+                                                             "16:30",
+                                                             "18:30",
+                                                             "20:30",
+                                                             "22:30"
+                                                         ],
+                                          "chatlink":  null
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Night: Night and the Enemy",
+                                          "wiki_link":  "Night and the Enemy",
+                                          "duration_min":  25,
+                                          "starts_utc":  [
+                                                             "01:45",
+                                                             "03:45",
+                                                             "05:45",
+                                                             "07:45",
+                                                             "09:45",
+                                                             "11:45",
+                                                             "13:45",
+                                                             "15:45",
+                                                             "17:45",
+                                                             "19:45",
+                                                             "21:45",
+                                                             "23:45"
+                                                         ],
+                                          "chatlink":  null
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "Night Bosses",
+                                          "wiki_link":  "Night and the Enemy",
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "00:10",
+                                                             "02:10",
+                                                             "04:10",
+                                                             "06:10",
+                                                             "08:10",
+                                                             "10:10",
+                                                             "12:10",
+                                                             "14:10",
+                                                             "16:10",
+                                                             "18:10",
+                                                             "20:10",
+                                                             "22:10"
+                                                         ],
+                                          "chatlink":  "[&BAgIAAA=]",
+                                          "chatlink_waypoint":  "Pact Encampment Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Night and the Enemy",
+                                       "title":  "Night and the Enemy",
+                                       "revid":  3066917,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Rewards",
+                                                        "Progression rewards",
+                                                        "Walkthrough",
+                                                        "Summary",
+                                                        "Bosses",
+                                                        "Map meta icons",
+                                                        "Related achievements",
+                                                        "Notes",
+                                                        "Trivia"
+                                                    ],
+                                       "events":  [
+                                                      "Escort the Pact soldier to the nearest rally point",
+                                                      "Kill the rampaging Mordrem",
+                                                      "Recapture the rally point from the Mordrem",
+                                                      "Retain control of the rally point",
+                                                      "Salvage Pact supplies from the wreckage before it collapses",
+                                                      "Kill Axemaster Gwyllion",
+                                                      "Kill Cotoni and Huetzi",
+                                                      "Kill the tetrad of Mordrem champions",
+                                                      "Kill the wyvern matriarch",
+                                                      "Kill the Wyvern Patriarch"
+                                                  ],
+                                       "waypoints_named":  [
+                                                               {
+                                                                   "written":  "Faren's Flyer Waypoint",
+                                                                   "name":  "Faren's Flyer Waypoint",
+                                                                   "chat_link":  "[&BO8HAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "Jaka Itzel Waypoint",
+                                                                   "name":  "Jaka Itzel Waypoint",
+                                                                   "chat_link":  "[&BOAHAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "Mellaggan's Valor Waypoint",
+                                                                   "name":  "Mellaggan's Valor Waypoint",
+                                                                   "chat_link":  "[&BNUHAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "2056",
+                                                                   "name":  "Pact Encampment Waypoint",
+                                                                   "chat_link":  "[&BAgIAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "Shipwreck Peak Waypoint",
+                                                                   "name":  "Shipwreck Peak Waypoint",
+                                                                   "chat_link":  "[&BN4HAAA=]"
+                                                               }
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Mellaggan's Valor Waypoint",
+                                           "id":  2005,
+                                           "chat_link":  "[&BNUHAAA=]",
+                                           "coord":  [
+                                                         34501.6,
+                                                         31503.7
+                                                     ],
+                                           "wiki_page":  "Broken Bluffs",
+                                           "wiki_revid":  2892372
+                                       },
+                                       {
+                                           "name":  "Shipwreck Peak Waypoint",
+                                           "id":  2014,
+                                           "chat_link":  "[&BN4HAAA=]",
+                                           "coord":  [
+                                                         36479.7,
+                                                         31660.6
+                                                     ],
+                                           "wiki_page":  "Maguuma's Breach",
+                                           "wiki_revid":  3068824
+                                       },
+                                       {
+                                           "name":  "Jaka Itzel Waypoint",
+                                           "id":  2016,
+                                           "chat_link":  "[&BOAHAAA=]",
+                                           "coord":  [
+                                                         36032.8,
+                                                         31135.7
+                                                     ],
+                                           "wiki_page":  "Jaka Itzel",
+                                           "wiki_revid":  3085114
+                                       },
+                                       {
+                                           "name":  "Faren's Flyer Waypoint",
+                                           "id":  2031,
+                                           "chat_link":  "[&BO8HAAA=]",
+                                           "coord":  [
+                                                         34083.3,
+                                                         32201.2
+                                                     ],
+                                           "wiki_page":  "Noble Ledges",
+                                           "wiki_revid":  3208212
+                                       },
+                                       {
+                                           "name":  "Shrouded Ruins Waypoint",
+                                           "id":  2049,
+                                           "chat_link":  "[&BAEIAAA=]",
+                                           "coord":  [
+                                                         35554.9,
+                                                         32384.1
+                                                     ],
+                                           "wiki_page":  "Shrouded Ruins",
+                                           "wiki_revid":  3006062
+                                       },
+                                       {
+                                           "name":  "Pact Encampment Waypoint",
+                                           "id":  2056,
+                                           "chat_link":  "[&BAgIAAA=]",
+                                           "coord":  [
+                                                         35165.7,
+                                                         31785.4
+                                                     ],
+                                           "wiki_page":  "Stonetwist Paths",
+                                           "wiki_revid":  3121145
+                                       },
+                                       {
+                                           "name":  "Treacherous Path Waypoint",
+                                           "id":  2076,
+                                           "chat_link":  "[&BBwIAAA=]",
+                                           "coord":  [
+                                                         33681.2,
+                                                         32396.7
+                                                     ],
+                                           "wiki_page":  "Noble Ledges",
+                                           "wiki_revid":  3208212
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1216,
+                                         "name":  "Coztic Grounds",
+                                         "coord":  [
+                                                       34519.7,
+                                                       31911.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1228,
+                                         "name":  "Stonetwist Paths",
+                                         "coord":  [
+                                                       35244.4,
+                                                       31688.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1229,
+                                         "name":  "Noble Ledges",
+                                         "coord":  [
+                                                       34221.3,
+                                                       32284.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1232,
+                                         "name":  "The Doomteeth",
+                                         "coord":  [
+                                                       33829.6,
+                                                       31295.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1243,
+                                         "name":  "Jaka Itzel",
+                                         "coord":  [
+                                                       36250.8,
+                                                       31282.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1249,
+                                         "name":  "Blighted Depths",
+                                         "coord":  [
+                                                       34441.8,
+                                                       31257
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1250,
+                                         "name":  "Shrouded Ruins",
+                                         "coord":  [
+                                                       35778.2,
+                                                       32227.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1254,
+                                         "name":  "Wyvern Cliffs",
+                                         "coord":  [
+                                                       35654.4,
+                                                       31333.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1256,
+                                         "name":  "Creeping Crevasse",
+                                         "coord":  [
+                                                       35941.9,
+                                                       31804.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1259,
+                                         "name":  "Dry Step Mesas",
+                                         "coord":  [
+                                                       36289.2,
+                                                       31844.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1263,
+                                         "name":  "Heartless Pass",
+                                         "coord":  [
+                                                       36206.2,
+                                                       31528.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1264,
+                                         "name":  "Broken Bluffs",
+                                         "coord":  [
+                                                       34204.8,
+                                                       31606.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1265,
+                                         "name":  "Hidden Copse",
+                                         "coord":  [
+                                                       34923.6,
+                                                       32288.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1266,
+                                         "name":  "Thistlevine Ravine",
+                                         "coord":  [
+                                                       35221.2,
+                                                       32041.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1267,
+                                         "name":  "Snarled Frontier",
+                                         "coord":  [
+                                                       36464.5,
+                                                       32148.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1268,
+                                         "name":  "Skyclaw Peaks",
+                                         "coord":  [
+                                                       35238.1,
+                                                       31357.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1269,
+                                         "name":  "Treacherous Paths",
+                                         "coord":  [
+                                                       33963.8,
+                                                       31977.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1271,
+                                         "name":  "Maguuma's Breach",
+                                         "coord":  [
+                                                       36431.1,
+                                                       31664.5
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "ab",
+                     "map_id":  1043,
+                     "name":  "Auric Basin",
+                     "timer":  "hot-ab",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "Defending Tarir (Pylons)",
+                                          "wiki_link":  "Defending Tarir",
+                                          "duration_min":  75,
+                                          "starts_utc":  [
+                                                             "01:30",
+                                                             "03:30",
+                                                             "05:30",
+                                                             "07:30",
+                                                             "09:30",
+                                                             "11:30",
+                                                             "13:30",
+                                                             "15:30",
+                                                             "17:30",
+                                                             "19:30",
+                                                             "21:30",
+                                                             "23:30"
+                                                         ],
+                                          "chatlink":  "[&BN0HAAA=]",
+                                          "chatlink_waypoint":  "Northwatch Waypoint"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Challenges",
+                                          "wiki_link":  "Battle in Tarir",
+                                          "duration_min":  15,
+                                          "starts_utc":  [
+                                                             "00:45",
+                                                             "02:45",
+                                                             "04:45",
+                                                             "06:45",
+                                                             "08:45",
+                                                             "10:45",
+                                                             "12:45",
+                                                             "14:45",
+                                                             "16:45",
+                                                             "18:45",
+                                                             "20:45",
+                                                             "22:45"
+                                                         ],
+                                          "chatlink":  "[&BGwIAAA=]",
+                                          "chatlink_waypoint":  "Eastwatch Waypoint"
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "Battle in Tarir (Octovine)",
+                                          "wiki_link":  "Battle in Tarir",
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "01:00",
+                                                             "03:00",
+                                                             "05:00",
+                                                             "07:00",
+                                                             "09:00",
+                                                             "11:00",
+                                                             "13:00",
+                                                             "15:00",
+                                                             "17:00",
+                                                             "19:00",
+                                                             "21:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  "[&BAIIAAA=]",
+                                          "chatlink_waypoint":  "Southwatch Waypoint"
+                                      },
+                                      {
+                                          "segment":  3,
+                                          "name":  "Reset",
+                                          "wiki_link":  "A Moment's Rest",
+                                          "duration_min":  10,
+                                          "starts_utc":  [
+                                                             "01:20",
+                                                             "03:20",
+                                                             "05:20",
+                                                             "07:20",
+                                                             "09:20",
+                                                             "11:20",
+                                                             "13:20",
+                                                             "15:20",
+                                                             "17:20",
+                                                             "19:20",
+                                                             "21:20",
+                                                             "23:20"
+                                                         ],
+                                          "chatlink":  null
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Defending Tarir",
+                                       "title":  "Defending Tarir",
+                                       "revid":  3221794,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "Meta events",
+                                                        "Historical Map Meta Rewards",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Collect sediment from the fallen Exalted for Arcanist Mariette",
+                                                      "Protect Burnisher Kengo as she activates the mirrors around the Northwatch outpost",
+                                                      "Guard Scholar Keenwit as he translates druid markings",
+                                                      "Destroy the vinewraths and their Mordrem infestation so Scholar Keenwit can complete the druid ritual",
+                                                      "Help Sage Zende defeat the colossal Mordrem thrasher and power up the pylon",
+                                                      "Help the Priory expedition team gather supplies and reach their new research site",
+                                                      "Defend Scholar Morrat from Mordrem as he sets up the research site",
+                                                      "Harvest bramble offshoots for Scholar Morrat's research",
+                                                      "Use the Priory's \"Bramble Begone\" rifle to clear vines and reach Bramble Plateau",
+                                                      "Defeat the bramble's main stalk",
+                                                      "Destroy the Mordrem breachers, and secure Southwatch",
+                                                      "Defeat Overseer Rannik and rescue Adanich",
+                                                      "Clear Mordrem near Exalted mirrors while Adanich powers-up Southwatch",
+                                                      "Escort Sage Vasanni to the airship wreckage in Mossheart Walk",
+                                                      "Rescue the Pact survivors trapped in debris",
+                                                      "Gather meat from saurian nests to attract the wyvern away from the Mossheart pylon",
+                                                      "Help Sage Vasanni defeat the legendary wyvern and power up the pylon",
+                                                      "Escort Exalted Sage Manssir to Morwood Wilds",
+                                                      "Destroy the feeder to prevent the blighted sapling from producing Mordrem",
+                                                      "Defend Exalted Sage Manssir as he activates the Thornwatch pylon",
+                                                      "Prevent Blight Tender Monocot from reaching the blighted saplings",
+                                                      "Prevent Blight Tenders from reaching the blighted saplings (Dicot)",
+                                                      "Prevent Blight Tenders from reaching the blighted saplings (Tricot)",
+                                                      "Escort Sage Gorra to the Pact rally point",
+                                                      "Take medical supplies to downed Pact soldiers and escort them back to the Pact Rally point",
+                                                      "Rescue Jett from the belly of the champion Mordrem teragriff",
+                                                      "Escort and defend Sage Gorra as she activates the Griffonfall pylon",
+                                                      "Defeat the vine crawler to recover the mirror pieces",
+                                                      "Defend Tarocheeki as he searches his stashes to find the missing mirror piece",
+                                                      "Protect skritt foragers as they return with supplies from the jungle",
+                                                      "Catch mushrooms and plant them for Tarocheeki's farm",
+                                                      "Defend Tarocheeki's mushrooms until they have all popped out of the ground",
+                                                      "Help Speelunkk explore the cave",
+                                                      "Defeat Auran the Golden Ooze to free Sage Essher",
+                                                      "Defend Dawkkurra as she gathers saurian eggs for her feast",
+                                                      "Help Dawkkurra with her feast",
+                                                      "Defeat the gold guzzler to find the remaining pieces of Sage Volaar",
+                                                      "Defeat vine tenders and defend Sage Korin so he can activate the pylon",
+                                                      "Ward Mordrem away from Sage Korin as he activates the Eastwatch pylon",
+                                                      "Protect Sage Korin as he activates the final Eastwatch pylon",
+                                                      "Defeat Vinetooth Prime"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Battle in Tarir",
+                                       "title":  "Battle in Tarir",
+                                       "revid":  3221790,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Meta events",
+                                                        "Map Meta Rewards",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Enchanted Armor Challenge: Kick mushrooms into their tyrant king three times!",
+                                                      "Defeat the mustering Mordrem before the attack on Tarir begins (Northwatch)",
+                                                      "Destroy the vines blocking Tarir's north entrance",
+                                                      "Slay the octovine! (northgate)",
+                                                      "Enchanted Armor Challenge: Last one standing wins!",
+                                                      "Defeat the mustering Mordrem before the attack on Tarir begins (Eastwatch)",
+                                                      "Destroy the vines blocking Tarir's east entrance",
+                                                      "Slay the octovine! (eastgate)",
+                                                      "Enchanted Armor Challenge: Be the first to reach the finish line!",
+                                                      "Defeat the mustering Mordrem before the attack on Tarir begins (Southwatch)",
+                                                      "Destroy the vines blocking Tarir's south entrance",
+                                                      "Slay the octovine! (southgate)",
+                                                      "Enchanted Armor Challenge: Bid aurillium for use of an enchanted armor",
+                                                      "Defeat the mustering Mordrem before the attack on Tarir begins (Westwatch)",
+                                                      "Destroy the vines blocking Tarir's west entrance",
+                                                      "Slay the octovine! (westgate)"
+                                                  ],
+                                       "waypoints_named":  [
+                                                               {
+                                                                   "written":  "Northwatch Waypoint",
+                                                                   "name":  "Northwatch Waypoint",
+                                                                   "chat_link":  "[&BN0HAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "Eastwatch Waypoint",
+                                                                   "name":  "Eastwatch Waypoint",
+                                                                   "chat_link":  "[&BGwIAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "Southwatch Waypoint",
+                                                                   "name":  "Southwatch Waypoint",
+                                                                   "chat_link":  "[&BAIIAAA=]"
+                                                               },
+                                                               {
+                                                                   "written":  "Westwatch Waypoint",
+                                                                   "name":  "Westwatch Waypoint",
+                                                                   "chat_link":  "[&BAYIAAA=]"
+                                                               }
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Forgotten City Waypoint",
+                                           "id":  1990,
+                                           "chat_link":  "[&BMYHAAA=]",
+                                           "coord":  [
+                                                         34318.4,
+                                                         33966.2
+                                                     ],
+                                           "wiki_page":  "Tarir, the Forgotten City",
+                                           "wiki_revid":  3193325
+                                       },
+                                       {
+                                           "name":  "Wanderer's Waypoint",
+                                           "id":  2006,
+                                           "chat_link":  "[&BNYHAAA=]",
+                                           "coord":  [
+                                                         33672.4,
+                                                         32820.5
+                                                     ],
+                                           "wiki_page":  "Tarnished Treetop",
+                                           "wiki_revid":  3208229
+                                       },
+                                       {
+                                           "name":  "Northwatch Waypoint",
+                                           "id":  2013,
+                                           "chat_link":  "[&BN0HAAA=]",
+                                           "coord":  [
+                                                         34402.5,
+                                                         33143.6
+                                                     ],
+                                           "wiki_page":  "Northwatch Descent",
+                                           "wiki_revid":  3012634
+                                       },
+                                       {
+                                           "name":  "Southwatch Waypoint",
+                                           "id":  2050,
+                                           "chat_link":  "[&BAIIAAA=]",
+                                           "coord":  [
+                                                         34227.8,
+                                                         34590.9
+                                                     ],
+                                           "wiki_page":  "Southwatch Creep",
+                                           "wiki_revid":  2555482
+                                       },
+                                       {
+                                           "name":  "Westwatch Waypoint",
+                                           "id":  2054,
+                                           "chat_link":  "[&BAYIAAA=]",
+                                           "coord":  [
+                                                         33703.9,
+                                                         33522.1
+                                                     ],
+                                           "wiki_page":  "Westwatch Patch",
+                                           "wiki_revid":  3014047
+                                       },
+                                       {
+                                           "name":  "Chak Hollow Waypoint",
+                                           "id":  2121,
+                                           "chat_link":  "[&BEkIAAA=]",
+                                           "coord":  [
+                                                         34864.1,
+                                                         35025
+                                                     ],
+                                           "wiki_page":  "Chak Hollow",
+                                           "wiki_revid":  3083811
+                                       },
+                                       {
+                                           "name":  "Eastwatch Waypoint",
+                                           "id":  2156,
+                                           "chat_link":  "[&BGwIAAA=]",
+                                           "coord":  [
+                                                         35047.7,
+                                                         33802.8
+                                                     ],
+                                           "wiki_page":  "Eastwatch Bluff",
+                                           "wiki_revid":  2751120
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1218,
+                                         "name":  "Southwatch Creep",
+                                         "coord":  [
+                                                       34351.9,
+                                                       34715.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1219,
+                                         "name":  "Balthazar's Rest",
+                                         "coord":  [
+                                                       33879.3,
+                                                       35100.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1220,
+                                         "name":  "Burnisher Quarry",
+                                         "coord":  [
+                                                       34947.3,
+                                                       32796.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1222,
+                                         "name":  "Westwatch Patch",
+                                         "coord":  [
+                                                       33654.8,
+                                                       33521.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1224,
+                                         "name":  "Tarnished Treetop",
+                                         "coord":  [
+                                                       33694.9,
+                                                       32853
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1225,
+                                         "name":  "Mossheart Walk",
+                                         "coord":  [
+                                                       34880.8,
+                                                       34672
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1226,
+                                         "name":  "Arrowhead Vale",
+                                         "coord":  [
+                                                       34197,
+                                                       33265.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1230,
+                                         "name":  "Maguuma Shallows",
+                                         "coord":  [
+                                                       34744.4,
+                                                       33233.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1236,
+                                         "name":  "Northwatch Descent",
+                                         "coord":  [
+                                                       34474.7,
+                                                       32887
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1240,
+                                         "name":  "Chak Hollow",
+                                         "coord":  [
+                                                       34912.7,
+                                                       35054.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1241,
+                                         "name":  "Bristleback Chasm",
+                                         "coord":  [
+                                                       35030.9,
+                                                       33824.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1244,
+                                         "name":  "Tarir, the Forgotten City",
+                                         "coord":  [
+                                                       34256.9,
+                                                       33880.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1245,
+                                         "name":  "Eastwatch Bluff",
+                                         "coord":  [
+                                                       35192.6,
+                                                       34030.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1248,
+                                         "name":  "Griffonfall",
+                                         "coord":  [
+                                                       33744.4,
+                                                       34794.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1258,
+                                         "name":  "The Falls",
+                                         "coord":  [
+                                                       33850.5,
+                                                       34371.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1260,
+                                         "name":  "Lastgear Standing",
+                                         "coord":  [
+                                                       33548.4,
+                                                       34170.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1262,
+                                         "name":  "Morwood Wilds",
+                                         "coord":  [
+                                                       34324.3,
+                                                       35092.1
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "td",
+                     "map_id":  1045,
+                     "name":  "Tangled Depths",
+                     "timer":  "hot-td",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "Advancing Across Tangled Roots (Outposts)",
+                                          "wiki_link":  "Advancing Across Tangled Roots",
+                                          "duration_min":  95,
+                                          "starts_utc":  [
+                                                             "00:50",
+                                                             "02:50",
+                                                             "04:50",
+                                                             "06:50",
+                                                             "08:50",
+                                                             "10:50",
+                                                             "12:50",
+                                                             "14:50",
+                                                             "16:50",
+                                                             "18:50",
+                                                             "20:50",
+                                                             "22:50"
+                                                         ],
+                                          "chatlink":  null
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Prep",
+                                          "wiki_link":  "King of the Jungle",
+                                          "duration_min":  5,
+                                          "starts_utc":  [
+                                                             "00:25",
+                                                             "02:25",
+                                                             "04:25",
+                                                             "06:25",
+                                                             "08:25",
+                                                             "10:25",
+                                                             "12:25",
+                                                             "14:25",
+                                                             "16:25",
+                                                             "18:25",
+                                                             "20:25",
+                                                             "22:25"
+                                                         ],
+                                          "chatlink":  null
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "King of the Jungle (Chak Gerent)",
+                                          "wiki_link":  "King of the Jungle",
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "00:30",
+                                                             "02:30",
+                                                             "04:30",
+                                                             "06:30",
+                                                             "08:30",
+                                                             "10:30",
+                                                             "12:30",
+                                                             "14:30",
+                                                             "16:30",
+                                                             "18:30",
+                                                             "20:30",
+                                                             "22:30"
+                                                         ],
+                                          "chatlink":  "[&BPUHAAA=]",
+                                          "chatlink_waypoint":  "Ley-Line Confluence Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Advancing Across Tangled Roots",
+                                       "title":  "Advancing Across Tangled Roots",
+                                       "revid":  2775729,
+                                       "headings":  [
+                                                        "Meta events",
+                                                        "Historical Map Meta Rewards",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Join Nokta as he tracks the chak using magic trails",
+                                                      "Collect chak eggs so the ogres can research them",
+                                                      "Destroy ley-energy combs to release ley-energy",
+                                                      "Defeat the enraged chak",
+                                                      "Protect the ogres as they carry chak eggs to the Mordrem nest",
+                                                      "Join the ogres in defeating the Mordrem",
+                                                      "Bring golem parts to Agent Zildi",
+                                                      "Draw the shielded golem's fire while Agent Zildi reprograms it",
+                                                      "Power East Sentry L.O.X. with energy from the ley-line energy collectors",
+                                                      "Repel the invading chak. Power up the golem for added firepower! (East)",
+                                                      "Power West Sentry L.O.X. with energy from the ley-line energy collectors",
+                                                      "Repel the invading chak. Power up the golem for added firepower! (West)",
+                                                      "Use ley energy to power the golem's shields so Zildi can reach the console room",
+                                                      "Protect Zildi while she hacks the defense matrix",
+                                                      "Kill the golem that is preventing Zildi from hacking the mainframe!",
+                                                      "Help Vincere Shieldstep find the scattered members of his team",
+                                                      "Help Terrill reinforce the camp with scrap metal barricades and cannons",
+                                                      "Climb up to the chopper wreckage and toss scrap metal down for Terrill Tinkerclaw",
+                                                      "Keep the resonators running until they draw in a large target",
+                                                      "Bring down the enraged pair of chak!",
+                                                      "Don't let the Mordrem break the cannon before it reaches the wall",
+                                                      "Protect the cannon until the Mordrem migration is stopped",
+                                                      "Clear the chak out of the beetle larvae feeding grounds",
+                                                      "Protect the newly hatched beetle larvae until they reach a stable population",
+                                                      "Defend the beetle larvae as they search for a place to metamorphose",
+                                                      "Transform into a Nuhoch, and herd young beetles into the pen",
+                                                      "Kill nearby mushrooms to provide the Nuhoch's beetles with food",
+                                                      "Lure the beetles near mushrooms to calm them by releasing spores from nodules",
+                                                      "Take the young beetles on their first chak patrol",
+                                                      "Slay the Malignant Chak Blitzer"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Against the Chak Gerent",
+                                       "title":  "King of the Jungle",
+                                       "revid":  3208196,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Events",
+                                                        "Preparation",
+                                                        "Map Meta Rewards",
+                                                        "Dialogue",
+                                                        "Notes",
+                                                        "Trivia"
+                                                    ],
+                                       "events":  [
+                                                      "Destroy enough eggs to cause the chak gerent to emerge",
+                                                      "Destroy the chak gerent before it reaches the cannon (Ogre Lane)",
+                                                      "Stop the chak from reaching the cannon",
+                                                      "Release fungal spores to lure out the gerent and control lesser chaks' minds",
+                                                      "Destroy the chak gerent before it reaches the cannon (Nuhoch Lane)",
+                                                      "Power the golems, forcing the chak gerent to emerge",
+                                                      "Destroy the chak gerent before it reaches the cannon (Rata Novus Lane)",
+                                                      "Defend the charr at the Megathumper until it builds up enough sonic energy to force the chak gerent to emerge",
+                                                      "Destroy the chak gerent before it reaches the cannon (SCAR Lane)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Rata Novus Lane",
+                                       "title":  "Rata Novus Lane",
+                                       "revid":  3200389,
+                                       "headings":  [
+                                                        "Locations and objectives",
+                                                        "NPCs",
+                                                        "Foes",
+                                                        "Objects",
+                                                        "Crafting resources"
+                                                    ],
+                                       "events":  [
+
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Nuhoch Lane",
+                                       "title":  "Nuhoch Lane",
+                                       "revid":  2973300,
+                                       "headings":  [
+                                                        "Locations and objectives",
+                                                        "NPCs",
+                                                        "Allies",
+                                                        "Foes",
+                                                        "Objects",
+                                                        "Crafting resources"
+                                                    ],
+                                       "events":  [
+
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Ogre Lane",
+                                       "title":  "Ogre Lane",
+                                       "revid":  2556488,
+                                       "headings":  [
+                                                        "Locations objectives",
+                                                        "NPCs",
+                                                        "Foes",
+                                                        "Crafting resources"
+                                                    ],
+                                       "events":  [
+
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "SCAR Lane",
+                                       "title":  "SCAR Lane",
+                                       "revid":  2584298,
+                                       "headings":  [
+                                                        "Locations and objectives",
+                                                        "NPCs",
+                                                        "Foes",
+                                                        "Objects",
+                                                        "Crafting resources"
+                                                    ],
+                                       "events":  [
+
+                                                  ],
+                                       "waypoints_named":  [
+                                                               {
+                                                                   "written":  "SCAR Camp Waypoint",
+                                                                   "name":  "SCAR Camp Waypoint",
+                                                                   "chat_link":  "[&BAAIAAA=]"
+                                                               }
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Ogre Camp Waypoint",
+                                           "id":  1996,
+                                           "chat_link":  "[&BMwHAAA=]",
+                                           "coord":  [
+                                                         36673.7,
+                                                         35237.7
+                                                     ],
+                                           "wiki_page":  "Ogre Camp",
+                                           "wiki_revid":  2892380
+                                       },
+                                       {
+                                           "name":  "Ley-Line Confluence Waypoint",
+                                           "id":  2037,
+                                           "chat_link":  "[&BPUHAAA=]",
+                                           "coord":  [
+                                                         37246.5,
+                                                         35515.6
+                                                     ],
+                                           "wiki_page":  "Ley-Line Confluence",
+                                           "wiki_revid":  2657430
+                                       },
+                                       {
+                                           "name":  "SCAR Camp Waypoint",
+                                           "id":  2048,
+                                           "chat_link":  "[&BAAIAAA=]",
+                                           "coord":  [
+                                                         37974.7,
+                                                         35495.3
+                                                     ],
+                                           "wiki_page":  "SCAR Bivouac",
+                                           "wiki_revid":  2896470
+                                       },
+                                       {
+                                           "name":  "Rata Novus Waypoint",
+                                           "id":  2051,
+                                           "chat_link":  "[&BAMIAAA=]",
+                                           "coord":  [
+                                                         37716.8,
+                                                         34709.8
+                                                     ],
+                                           "wiki_page":  "Rata Novus",
+                                           "wiki_revid":  3160321
+                                       },
+                                       {
+                                           "name":  "Teku Nuhoch Waypoint",
+                                           "id":  2060,
+                                           "chat_link":  "[&BAwIAAA=]",
+                                           "coord":  [
+                                                         37039.4,
+                                                         34324.5
+                                                     ],
+                                           "wiki_page":  "Teku Nuhoch",
+                                           "wiki_revid":  3068897
+                                       },
+                                       {
+                                           "name":  "Order of Whispers Camp Waypoint",
+                                           "id":  2062,
+                                           "chat_link":  "[&BA4IAAA=]",
+                                           "coord":  [
+                                                         35826,
+                                                         34605.7
+                                                     ],
+                                           "wiki_page":  "Tangled Descent",
+                                           "wiki_revid":  3068825
+                                       },
+                                       {
+                                           "name":  "Dragon's Passage Waypoint",
+                                           "id":  2184,
+                                           "chat_link":  "[&BIgIAAA=]",
+                                           "coord":  [
+                                                         35651.7,
+                                                         35858.9
+                                                     ],
+                                           "wiki_page":  "Dragon's Passage",
+                                           "wiki_revid":  2751231
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1221,
+                                         "name":  "Undergrowth Connector",
+                                         "coord":  [
+                                                       36603.1,
+                                                       34355.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1223,
+                                         "name":  "Deeproot Sink",
+                                         "coord":  [
+                                                       36020.8,
+                                                       35459
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1227,
+                                         "name":  "Eastern Confluence Tunnel",
+                                         "coord":  [
+                                                       37699.5,
+                                                       35649.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1231,
+                                         "name":  "Chak Stronghold",
+                                         "coord":  [
+                                                       36169.8,
+                                                       34353.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1233,
+                                         "name":  "Dragon's Passage",
+                                         "coord":  [
+                                                       35621.2,
+                                                       35807
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1234,
+                                         "name":  "Decayed Hive",
+                                         "coord":  [
+                                                       37609.1,
+                                                       34204.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1235,
+                                         "name":  "Teku Nuhoch",
+                                         "coord":  [
+                                                       37059.9,
+                                                       34392.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1237,
+                                         "name":  "SCAR Lane",
+                                         "coord":  [
+                                                       37904,
+                                                       35271.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1238,
+                                         "name":  "Rata Novus Lane",
+                                         "coord":  [
+                                                       37385.8,
+                                                       34882.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1239,
+                                         "name":  "Tangled Descent",
+                                         "coord":  [
+                                                       35790,
+                                                       34922.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1242,
+                                         "name":  "Ogre Lane",
+                                         "coord":  [
+                                                       36550.9,
+                                                       35736.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1246,
+                                         "name":  "Nuhoch Lane",
+                                         "coord":  [
+                                                       36656.1,
+                                                       34959.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1247,
+                                         "name":  "Ley-Line Confluence",
+                                         "coord":  [
+                                                       37291.8,
+                                                       35485.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1251,
+                                         "name":  "Northern Confluence Tunnel",
+                                         "coord":  [
+                                                       37074.3,
+                                                       34948
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1252,
+                                         "name":  "Rata Novus",
+                                         "coord":  [
+                                                       37779.7,
+                                                       34917.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1253,
+                                         "name":  "The Great Tree",
+                                         "coord":  [
+                                                       36373.5,
+                                                       35093.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1255,
+                                         "name":  "Ogre Camp",
+                                         "coord":  [
+                                                       36571.6,
+                                                       35288
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1261,
+                                         "name":  "SCAR Bivouac",
+                                         "coord":  [
+                                                       38188.1,
+                                                       35571.6
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "ds",
+                     "map_id":  1041,
+                     "name":  "Dragon's Stand",
+                     "timer":  "hot-ds",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "(continued)",
+                                          "wiki_link":  "Advancing on the Blighting Towers",
+                                          "duration_min":  null,
+                                          "starts_utc":  [
+
+                                                         ],
+                                          "chatlink":  null
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Start advancing on the Blighting Towers",
+                                          "wiki_link":  "Advancing on the Blighting Towers",
+                                          "duration_min":  120,
+                                          "starts_utc":  [
+                                                             "01:30",
+                                                             "03:30",
+                                                             "05:30",
+                                                             "07:30",
+                                                             "09:30",
+                                                             "11:30",
+                                                             "13:30",
+                                                             "15:30",
+                                                             "17:30",
+                                                             "19:30",
+                                                             "21:30",
+                                                             "23:30"
+                                                         ],
+                                          "chatlink":  "[&BBAIAAA=]",
+                                          "chatlink_waypoint":  "Pact Base Camp Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Advancing on the Blighting Towers",
+                                       "title":  "Advancing on the Blighting Towers",
+                                       "revid":  3066822,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Walkthrough",
+                                                        "Event schedule",
+                                                        "Meta events",
+                                                        "Map Meta Rewards",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Gather around Tactician Jazmei for a head count",
+                                                      "Bring Chakata shiny wyvern crystals to get the skritt to join the fight",
+                                                      "Glide up to gather Mordrem vine pods and return them to Briallen",
+                                                      "Escort troops to the Mordrem spitfire (Second Northern Checkpoint)",
+                                                      "Defeat the Mordrem Spitfire (Second Northern Checkpoint)",
+                                                      "Defend the planted mushrooms until they reach maturity",
+                                                      "Bring meat from the saurian nests to build a pile to attract wyverns",
+                                                      "Escort troops to the Mordrem spitfire (Third Northern Checkpoint)",
+                                                      "Defend the camp (Second Northern Checkpoint)",
+                                                      "Defeat the Mordrem Spitfire (Third Northern Checkpoint)",
+                                                      "Help Gammalon Vineripper destroy the brambles and clear a path to the Exalted",
+                                                      "Help Spleecta turn the Exalted machine back on",
+                                                      "Escort troops to the Northern Barbed Gate",
+                                                      "Defend the camp (Third Northern Checkpoint)",
+                                                      "Hold the area while the Pact prepares to breach the gate (North)",
+                                                      "Defeat Mordremoth's Commander",
+                                                      "Stavemaster Adryn approaches",
+                                                      "Gather around Tactician Dutch for a head count",
+                                                      "Retrieve engine parts to keep the cannons online",
+                                                      "Help Grumlukl create his bombs",
+                                                      "Defeat the mushrooms to rescue the trapped Itzel",
+                                                      "Escort troops to the Mordrem spitfire (Second Central Checkpoint)",
+                                                      "Defeat the Mordrem Spitfire (Second Central Checkpoint)",
+                                                      "Toss salvaged scrap to Overseer Braeden so that he can build barricades",
+                                                      "Destroy the Mordrem prisons and get the soldiers to their chopper alive",
+                                                      "Escort troops to the Mordrem spitfire (Third Central Checkpoint)",
+                                                      "Defend the camp (Second Central Checkpoint)",
+                                                      "Defeat the Mordrem Spitfire (Third Central Checkpoint)",
+                                                      "Climb up and retrieve the flamethrower supplies",
+                                                      "Defend Alara the Wolf as she builds turrets",
+                                                      "Escort troops to the Central Barbed Gate",
+                                                      "Defend the camp (Third Central Checkpoint)",
+                                                      "Hold the area while the Pact prepares to breach the gate (Center)",
+                                                      "Defeat Mordremoth's commander",
+                                                      "Blademaster Diarmid Approaches",
+                                                      "Gather around Tactician Ranara for a head count",
+                                                      "Defend Splort as he activates lasers",
+                                                      "Destroy ley-line collectors to gather energy for the Rata Novus device",
+                                                      "Escort troops to the Mordrem spitfire (Second Southern Checkpoint)",
+                                                      "Defeat the Mordrem Spitfire (Second Southern Checkpoint)",
+                                                      "Escort Dolyak to the camp before the assault",
+                                                      "Kill the chak preventing the pets from returning to their ogre masters",
+                                                      "Escort troops to the Mordrem spitfire (Third Southern Checkpoint)",
+                                                      "Defend the camp (Second Southern Checkpoint)",
+                                                      "Defeat the Mordrem Spitfire (Third Southern Checkpoint)",
+                                                      "Protect Skeln Razorfist while he builds thumpers",
+                                                      "Calm angry beetles down by stomping nodules inside the chak nest",
+                                                      "Escort troops to the Southern Barbed Gate",
+                                                      "Defend the camp (Third Southern Checkpoint)",
+                                                      "Hold the area while the Pact prepares to breach the gate (South)",
+                                                      "Defeat Axemaster Hareth",
+                                                      "Axemaster Hareth approaches"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Dragon's Stand (meta event)",
+                                       "title":  "Dragon's Stand (meta event)",
+                                       "revid":  3206342,
+                                       "headings":  [
+                                                        "Events",
+                                                        "Rewards",
+                                                        "Dialogue",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Destroy the Ley-Line Disruption Pod to restore the ley lines to other islands",
+                                                      "Destroy the vine growth before it destroys a section of the island",
+                                                      "Attack the Mouth of Mordremoth's head while evading its attacks",
+                                                      "Attack the dragon's body while evading its attacks",
+                                                      "Stun the Mouth of Mordremoth to keep it in place while your allies collect mortars to damage it from above",
+                                                      "Defeat and stop the Mordrem commander from growing enough explosive pustules to destroy the island",
+                                                      "Defeat and stop the Mordrem commander from shielding allies inside the coils"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+                                  {
+                                      "name":  "Tactician Jazmei",
+                                      "location":  "Vigilant Precipice",
+                                      "revid":  2211254
+                                  },
+                                  {
+                                      "name":  "Tactician Dutch",
+                                      "location":  "Toadstool Mire",
+                                      "revid":  3085749
+                                  },
+                                  {
+                                      "name":  "Tactician Ranara",
+                                      "location":  "Prismatic Postpile",
+                                      "revid":  3097257
+                                  }
+                              ],
+                     "near":  [
+                                  {
+                                      "area":  "Vigilant Precipice",
+                                      "guess":  true,
+                                      "nearest":  [
+                                                      {
+                                                          "name":  "Pact Base Camp Waypoint",
+                                                          "chat_link":  "[&BBAIAAA=]",
+                                                          "distance":  282
+                                                      },
+                                                      {
+                                                          "name":  "Pact Base Camp Southern Waypoint",
+                                                          "chat_link":  "[&BHoIAAA=]",
+                                                          "distance":  504
+                                                      },
+                                                      {
+                                                          "name":  "Northern Forward Camp Waypoint",
+                                                          "chat_link":  "[&BFIIAAA=]",
+                                                          "distance":  697
+                                                      }
+                                                  ]
+                                  },
+                                  {
+                                      "area":  "Toadstool Mire",
+                                      "guess":  true,
+                                      "nearest":  [
+                                                      {
+                                                          "name":  "Pact Base Camp Southern Waypoint",
+                                                          "chat_link":  "[&BHoIAAA=]",
+                                                          "distance":  398
+                                                      },
+                                                      {
+                                                          "name":  "Central Forward Camp Waypoint",
+                                                          "chat_link":  "[&BC4IAAA=]",
+                                                          "distance":  424
+                                                      },
+                                                      {
+                                                          "name":  "Pact Base Camp Waypoint",
+                                                          "chat_link":  "[&BBAIAAA=]",
+                                                          "distance":  441
+                                                      }
+                                                  ]
+                                  },
+                                  {
+                                      "area":  "Prismatic Postpile",
+                                      "guess":  true,
+                                      "nearest":  [
+                                                      {
+                                                          "name":  "Pact Base Camp Southern Waypoint",
+                                                          "chat_link":  "[&BHoIAAA=]",
+                                                          "distance":  263
+                                                      },
+                                                      {
+                                                          "name":  "Southern Forward Camp Waypoint",
+                                                          "chat_link":  "[&BE8IAAA=]",
+                                                          "distance":  397
+                                                      },
+                                                      {
+                                                          "name":  "Pact Base Camp Waypoint",
+                                                          "chat_link":  "[&BBAIAAA=]",
+                                                          "distance":  579
+                                                      }
+                                                  ]
+                                  }
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Pact Base Camp Waypoint",
+                                           "id":  2064,
+                                           "chat_link":  "[&BBAIAAA=]",
+                                           "coord":  [
+                                                         36648.9,
+                                                         36231.5
+                                                     ],
+                                           "wiki_page":  "Vigilant Precipice",
+                                           "wiki_revid":  3068826
+                                       },
+                                       {
+                                           "name":  "Central Forward Camp Waypoint",
+                                           "id":  2094,
+                                           "chat_link":  "[&BC4IAAA=]",
+                                           "coord":  [
+                                                         36204.7,
+                                                         36974.5
+                                                     ],
+                                           "wiki_page":  "Wyvern Scar",
+                                           "wiki_revid":  2555578
+                                       },
+                                       {
+                                           "name":  "Southern Forward Camp Waypoint",
+                                           "id":  2127,
+                                           "chat_link":  "[&BE8IAAA=]",
+                                           "coord":  [
+                                                         36986.7,
+                                                         37143
+                                                     ],
+                                           "wiki_page":  "Exhumed Delve",
+                                           "wiki_revid":  2564259
+                                       },
+                                       {
+                                           "name":  "Northern Forward Camp Waypoint",
+                                           "id":  2130,
+                                           "chat_link":  "[&BFIIAAA=]",
+                                           "coord":  [
+                                                         35730.2,
+                                                         36555.7
+                                                     ],
+                                           "wiki_page":  "Broken Altar",
+                                           "wiki_revid":  2715612
+                                       },
+                                       {
+                                           "name":  "Central Advance Camp Waypoint",
+                                           "id":  2131,
+                                           "chat_link":  "[&BFMIAAA=]",
+                                           "coord":  [
+                                                         36118.5,
+                                                         37357.4
+                                                     ],
+                                           "wiki_page":  "Central Barbed Gate",
+                                           "wiki_revid":  2623313
+                                       },
+                                       {
+                                           "name":  "Dragon's Domain Southern Waypoint",
+                                           "id":  2135,
+                                           "chat_link":  "[&BFcIAAA=]",
+                                           "coord":  [
+                                                         35648.7,
+                                                         38076.6
+                                                     ],
+                                           "wiki_page":  "Southern Blighting Tower",
+                                           "wiki_revid":  2265211
+                                       },
+                                       {
+                                           "name":  "Southern Advance Camp Waypoint",
+                                           "id":  2149,
+                                           "chat_link":  "[&BGUIAAA=]",
+                                           "coord":  [
+                                                         36654.2,
+                                                         37490.9
+                                                     ],
+                                           "wiki_page":  "Exhumed Delve",
+                                           "wiki_revid":  2564259
+                                       },
+                                       {
+                                           "name":  "Pact Base Camp Southern Waypoint",
+                                           "id":  2170,
+                                           "chat_link":  "[&BHoIAAA=]",
+                                           "coord":  [
+                                                         36810.7,
+                                                         36524.6
+                                                     ],
+                                           "wiki_page":  "Pact Base Camp",
+                                           "wiki_revid":  2265175
+                                       },
+                                       {
+                                           "name":  "Dragon's Domain Central Waypoint",
+                                           "id":  2199,
+                                           "chat_link":  "[&BJcIAAA=]",
+                                           "coord":  [
+                                                         35435.9,
+                                                         37715
+                                                     ],
+                                           "wiki_page":  "Central Blighting Tower",
+                                           "wiki_revid":  2563872
+                                       },
+                                       {
+                                           "name":  "Dragon's Domain Northern Waypoint",
+                                           "id":  2222,
+                                           "chat_link":  "[&BK4IAAA=]",
+                                           "coord":  [
+                                                         34756.5,
+                                                         37366.8
+                                                     ],
+                                           "wiki_page":  "Northern Blighting Tower",
+                                           "wiki_revid":  2265215
+                                       },
+                                       {
+                                           "name":  "Northern Advance Camp Waypoint",
+                                           "id":  2304,
+                                           "chat_link":  "[&BAAJAAA=]",
+                                           "coord":  [
+                                                         35531.9,
+                                                         36790.1
+                                                     ],
+                                           "wiki_page":  "Northern Barbed Gate",
+                                           "wiki_revid":  2609851
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1257,
+                                         "name":  "Pact Base Camp",
+                                         "coord":  [
+                                                       36840.4,
+                                                       36287.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1297,
+                                         "name":  "Bitter Harvest",
+                                         "coord":  [
+                                                       36251.2,
+                                                       38282.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1305,
+                                         "name":  "Central Blighting Tower",
+                                         "coord":  [
+                                                       35659.6,
+                                                       37870.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1307,
+                                         "name":  "Southern Barbed Gate",
+                                         "coord":  [
+                                                       36383.8,
+                                                       37899.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1309,
+                                         "name":  "Chak Nest",
+                                         "coord":  [
+                                                       36865.7,
+                                                       37749.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1319,
+                                         "name":  "Exhumed Delve",
+                                         "coord":  [
+                                                       36796.3,
+                                                       37229.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1320,
+                                         "name":  "Central Barbed Gate",
+                                         "coord":  [
+                                                       35926.4,
+                                                       37460.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1327,
+                                         "name":  "Southern Blighting Tower",
+                                         "coord":  [
+                                                       36019.5,
+                                                       38120.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1329,
+                                         "name":  "Northern Barbed Gate",
+                                         "coord":  [
+                                                       35271,
+                                                       37166.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1333,
+                                         "name":  "Prismatic Postpile",
+                                         "coord":  [
+                                                       36809.1,
+                                                       36788
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1334,
+                                         "name":  "Wyvern Scar",
+                                         "coord":  [
+                                                       36311.1,
+                                                       37087.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1335,
+                                         "name":  "Northern Blighting Tower",
+                                         "coord":  [
+                                                       34966.3,
+                                                       37303.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1339,
+                                         "name":  "Toadstool Mire",
+                                         "coord":  [
+                                                       36421.6,
+                                                       36609.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1341,
+                                         "name":  "Rooted Copse",
+                                         "coord":  [
+                                                       35049.9,
+                                                       36734.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1346,
+                                         "name":  "Vigilant Precipice",
+                                         "coord":  [
+                                                       36370.5,
+                                                       36279.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1347,
+                                         "name":  "Dragon's Domain",
+                                         "coord":  [
+                                                       35009.7,
+                                                       37986.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1353,
+                                         "name":  "Broken Altar",
+                                         "coord":  [
+                                                       35596.3,
+                                                       36432.4
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+                     "Wiki page 'Maguuma's Breach' lists 'Shipwreck Peak Waypoint2' (id 1984), which the GW2 API doesn't have on this map",
+                     "Wiki page 'Griffonfall' (for the area 'Griffonfall') isn't marked as within Auric Basin: its waypoints aren't used",
+                     "Wiki page 'Bitter Harvest' (for the area 'Bitter Harvest') isn't marked as within Dragon's Stand: its waypoints aren't used"
+                 ]
+}
