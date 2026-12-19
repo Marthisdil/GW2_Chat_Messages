@@ -134,7 +134,7 @@ $timerRaw = Get-WikiRaw "Widget:Event_timer/data.json"
 $timer = $timerRaw.content | ConvertFrom-Json
 
 $maps = @()
-$allCodes = @{}   # code -> "map: waypoint"
+$allCodes = New-Object "System.Collections.Generic.Dictionary[string,string]" # code -> "map: waypoint" (codes are case-sensitive)
 foreach ($m in $src.maps) {
     Write-Host "Map $($m.map_id) ($($m.key))..."
     $info = Get-Json "$Gw2Api/maps/$($m.map_id)"
@@ -151,7 +151,7 @@ foreach ($m in $src.maps) {
         $p = $pp.Value
         if ([string]$p.type -ne "waypoint") { continue }
         $code = Get-ChatCode ([int64]$p.id)
-        if ($code -ne [string]$p.chat_link) { Fail "Waypoint '$($p.name)' ($($p.id)): computed $code, the GW2 API says $($p.chat_link)" }
+        if ($code -cne [string]$p.chat_link) { Fail "Waypoint '$($p.name)' ($($p.id)): computed $code, the GW2 API says $($p.chat_link)" }
         $waypoints += [pscustomobject]@{ name = [string]$p.name; id = [int64]$p.id; chat_link = $code; coord = @([double]$p.coord[0], [double]$p.coord[1]); wiki_page = $null; wiki_revid = $null }
         $allCodes[$code] = "$($info.name): $($p.name)"
     }
@@ -184,7 +184,7 @@ foreach ($m in $src.maps) {
     $schedule = Get-Schedule $ev.Value
     foreach ($seg in $schedule) {
         if ($seg.chatlink) {
-            $w = $waypoints | Where-Object { $_.chat_link -eq $seg.chatlink }
+            $w = $waypoints | Where-Object { $_.chat_link -ceq $seg.chatlink }
             if (-not $w) { Fail "Schedule '$($seg.name)': its chat link $($seg.chatlink) isn't a waypoint of $($info.name)" }
             else { $seg | Add-Member chatlink_waypoint (@($w)[0].name) }
         }
