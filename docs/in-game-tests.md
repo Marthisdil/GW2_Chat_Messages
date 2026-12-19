@@ -97,7 +97,7 @@ current build.
 |---|---|---|---|---|---|
 | 1 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
-| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 (a friend) not run yet. AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, again 2026-12-18), so it stays open for someone who has one. | Can wait |
+| 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
 | 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | Done: AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
@@ -110,26 +110,26 @@ current build.
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
-| 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W1, W3 to W5 passed (`b07d110`, `2ca43dd`, in Done). W2 re-test (2026-12-16: the toolbar step is about the New button). | Can wait |
-| 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, again 2026-12-18), so it stays open for someone who has one. | Can wait |
+| 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
+| 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
-| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). **AM4 re-test** (failed with `05e35d1`: Escape and a click on the game world didn't close it; fixed 2026-12-18). | Can wait |
+| 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). **AM4 failed again with `8f37fc8`** (2026-12-19; the report's "ok" contradicts its note, so counted as a fail): Escape didn't close the window, and with the option unticked a click on the game world didn't close it either; a click in a macro's note box did close it; idle seconds 0. AM14 not run yet. | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
-| 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18, in Done). AO3 to AO6 not run yet. | Can wait |
+| 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note and a random-line macro. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped with `05e35d1` (2026-12-18; needs session K's link). | Can wait |
+| 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
 | 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | Not run yet | Before |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
-| 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 skipped again with `05e35d1` (2026-12-18; needs session K's link). | Can wait |
+| 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
-| 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asks for them again, so they weren't seen: to find out why. | Can wait |
-| 44 | AS. Meta chain packs (pilot: Heart of Thorns) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` from the branch or `main`, Advanced options off. AS2: one of the four Heart of Thorns maps at its meta time (the start times are in the **Formup** notes) and a squad (as commander, or a friend who checks what arrives). All new (2026-12-19). | Not run yet | Can wait |
+| 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asks for a **Copy** button for each command with the full command to paste into a PowerShell window, placed under the step it belongs to instead of all at the bottom, and the same for every other check with local commands to copy (a request for the main session, see the report). | Can wait |
+| 44 | AS. Meta chain packs (pilot: Heart of Thorns) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` from the branch or `main`, Advanced options off. AS2: one of the four Heart of Thorns maps at its meta time (the start times are in the **Formup** notes) and a squad (as commander, or a friend who checks what arrives). All new (2026-12-19). | Done: AS1 and AS2 passed (`8f37fc8`, 2026-12-19: the report had no notes on the meta or the waypoints). | Done |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -138,7 +138,7 @@ current build.
 | 39 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
 | 40 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 41 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 re-test** (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). AC5 not run yet. | Can wait |
+| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 failed again with `8f37fc8`** (2026-12-19: "widening the window, safety copy isn't ever on one line - it stays as 2 no matter how wide i drag the window"; first failed with `05e35d1`). AC5 not run yet. | Can wait |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -215,11 +215,6 @@ AG1, AG3 and AG4 were answered on 2026-12-12 at the largest chat font size, and 
 smallest (in [Done](#done-passed-checks)); the results are in
 `docs/reference/gw2-chat-characters.md`, "Pasted, every character" and "The smallest font
 size".
-
-**AG5. What another player sees.** *(question; new, 2026-12-12)* With a friend in a party (or a
-squad: change `/p` to `/d`), paste Part 3's two lines (F1 showed for you, F2 didn't). Ask the
-friend for a screenshot of their chat and their chat font size, and take your own. Does the
-friend see the same characters as you?
 
 **AG6. Alt codes straight into the game's chat.** *(question; new, 2026-12-12; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Press Enter to
 open chat, then with Num Lock on, hold **Alt**, type the number on the number pad and let go:
@@ -328,33 +323,6 @@ the New button now.
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run W1 to W4 with **Advanced options** off (the default on a new install), then W5.
 
-**W2. The tour.** *(re-test, 2026-12-16: the toolbar step is about the New button)* Start a first run again (as in W1) and click **Take the tour** in the welcome
-(later, also **Take the tour** on the options page, General tab):
-- step 1 outlines the tree in yellow, with the Examples folder open in it (collapse it first
-  when you start the tour from the options page: step 1 opens it again), and a box beside it:
-  title, text, "Step 1 of 8", **Next**, **Skip the tour**. The box has a thick yellow border
-  like the outline and a solid background, so it stands out from the library behind it, and
-  no scrollbar inside it (one showed on 2026-11-30); then the toolbar (step 2 is called "The New button", and its text says New makes a macro or a
-  folder and New > Button puts a button on the screen), the search box, the
-  selected macro's header (with the Examples folder selected, the tour selects `Two channels`,
-  which has two lines), the lines and the folding sections, each outlined, the box never
-  covering what it's about; steps 7 and 8 (quick menu, options) are boxes in the middle of the
-  library, with no outline;
-- **Back** goes back; **Finish** on step 8 ends it; **Skip the tour** ends it at once;
-- click in the library while the box shows: the box stays in front; type in the search box: the
-  keys go there;
-- move and resize the library window during a step: the outline and the box follow; close the
-  library: the tour ends;
-- open a pop-up during the tour (right-click > Rename): the box hides, and comes back after it;
-- with an empty library (no macros), steps 4 to 6 say "Make a macro, or select one..." in the
-  middle of the window;
-- select a long macro, scroll the details pane to its bottom, take the tour: at step 4 the pane
-  scrolls up to the header, and no outline ever spills outside its pane;
-- type `xyz` in the search box at step 3 (nothing matches), clear it and type `hello`, then
-  **Next**: step 4 selects a macro the search shows;
-- biggest text size: the box and the outline fit and wrap; with the game window made short (or a
-  low resolution), a box taller than the screen gets a scrollbar so **Next** stays reachable.
-
 ### V. The macro editor layout
 
 V1 to V6 and V8 passed with `2ca43dd`, V7 and V9 (their re-test after the one **New** button) with
@@ -391,7 +359,7 @@ tags: its entry shows the whole tag, `[W: Bob# #x]`, with nothing cut off.
 ### AM. Quick menu window
 
 AM1 to AM3 and AM5 to AM13 passed with `05e35d1` (2026-12-18; their text is in
-[Done](#done-passed-checks)). **AM4** failed with `05e35d1` and is fixed: run it again. **AM14** is
+[Done](#done-passed-checks)). **AM4** failed with `05e35d1` and again with `8f37fc8` (2026-12-19: Escape and a click on the game world, option unticked, didn't close it; a click in a note box did): it waits for a fix. **AM14** is
 AM12's linked-macro part, which the owner didn't test (kept open, 2026-12-18).
 
 All new (2026-12-16). The quick menu opened by its **key** is a window now: it stays open until
@@ -403,7 +371,7 @@ Ctrl+F1 (F1), and a key for **Open Chat Messages quick menu** in Nexus > Options
 Settings > Library > **Quick menu** has the two new options (defaults: **Keep the quick menu
 open until I send a macro** ticked, **Close the quick menu after this many idle seconds** 0).
 
-**AM4. Keep-open on and off.** *(re-test, 2026-12-18: Escape and a click on the game world didn't close it with `05e35d1`; fixed)* With **Keep the quick menu open until I send a macro** ticked:
+**AM4. Keep-open on and off.** *(re-test; failed twice: with `05e35d1` and with `8f37fc8`, 2026-12-19: Escape didn't close it, and with the option unticked a click on the game world didn't either; waits for a fix)* With **Keep the quick menu open until I send a macro** ticked:
 open the window, click on the game world, on the library window and on the chat bubble icon:
 the window stays open. Click in the window (on its background), then press **Escape**: it
 closes. Open it again, click in it, then click on the game world and press Escape: the window
@@ -524,34 +492,10 @@ All new (2026-12-16). The library's toolbar has one **New** button in place of *
 A3's `Test` folder (with `Test > Inner`), `Say` and `Two`, the trash bin on, and a key for
 **Show/hide on-screen buttons** (as for AN).
 
-**AO3. The button picker.** Put `Two` in the trash bin first. **New** > **Button**: a small pop-up,
-"Put a button on the screen for:", a search box with the cursor in it (type at once), and your
-folders and macros below, every folder open, sub-folders indented, folders in their colour.
-`Two` isn't listed (it's in the trash bin). Type `say`: `Say` is highlighted, with the folders
-above it; type `test`: `Test` and everything in it; type `zzzz`: "Nothing matches.". Hover a
-row: a tooltip says what picking it does. **Cancel**, Escape and a click outside each close it
-with nothing changed. Restore `Two`.
-
-**AO4. Picking one.** Make sure `Say` has no button (untick its box). **New** > **Button**, pick
-`Say`: the picker closes, `Say`'s button appears near the middle of the screen as if you had
-ticked its box (same place, same look), and the library selects `Say` with **Show a button on
-the screen** ticked. With a search in the library's box that doesn't find `Say`, do it again for
-`Test > Inner`: the search box is cleared, `Test` opens, and `Inner` is selected with its box
-ticked. Open the picker again: `Say` and `Inner` say "(has a button)". Pick `Say`: it's selected,
-and no second button appears. Hide every button with your show/hide key, then open the picker:
-a grey line says picking one shows them again; pick `Say`: every ticked button is back, still
-one for `Say`. Right-click `Say`'s button > **Hide this button**, move nothing, and pick `Say` in
-the picker: its button comes back where it was.
-
 **AO5. Text size and the tour.** At the biggest and the smallest text size (session M): **New**
 and its arrow fit, the toolbar wraps without a gap in front of a moved group, and the picker,
 its rows and its buttons fit. Take the tour from the options page: step 2 outlines the toolbar,
 **New** included.
-
-**AO6. Advanced options on.** Tick **Advanced options**: AO1 to AO4 work the same, and
-**Chained macro** works the same. With session K's linked macro (or skip this part): untick
-**Advanced options**, pick the linked macro in the picker: its button appears, greyed with the
-reason, as when its box is ticked. Untick the buttons you made.
 
 ### AP. Chained macros: the library
 
@@ -1018,11 +962,6 @@ All new (2026-12-02). The **Send log** lists your last 50 sends and what happene
 Z4 and Z6 passed (`107273f`, in [Done](#done-passed-checks)); Z5 is left (it needs session K's
 link).
 
-**Z5. From a failed send.** *(Advanced options off)* **Send now** on a macro linked to a text file
-(session K): a **Refused** row with the "advanced option" reason. Then do N5's failed send: the
-error window's **Send log** opens the window in front of the library (or brings it forward if
-it's open behind), and the error window stays in front of it until you click **OK**.
-
 ### H. Filters (where a macro is active)
 
 **H1. Game modes.** On `Emote`, open **Where it's active**: by default it's everywhere. Untick
@@ -1090,7 +1029,7 @@ Every I check passed (I1 to I5 and I7 to I9 with `2ca43dd`, I6 with `6baa4ee`): 
 
 ### J. Import and export
 
-**J9. Crafted files.** *(re-test, 2026-12-13: a Copy button for each command)* Five files made
+**J9. Crafted files.** *(re-test, 2026-12-13: a Copy button for each command; failed again with `8f37fc8`, 2026-12-19: the owner wants a Copy button under each step, see the Progress table)* Five files made
 to slow the game down; none should. Open the Import window once first (it makes the `imports`
 folder). In **In-game tests** (local builds), each command below has a **Copy** button: it copies
 the whole command with your addon folder filled in, ready to paste into any PowerShell window.
@@ -1127,29 +1066,7 @@ Also pass if each **Copy** button's command, pasted into PowerShell, makes its f
 
 ### AS. Meta chain packs (pilot: Heart of Thorns)
 
-All new (2026-12-19). The first chain pack made from the GW2 wiki's facts (`docs/todo.md`,
-section 4, item n): `packs/heart-of-thorns.json`, a "Heart of Thorns" folder with four chains
-(Verdant Brink: Night bosses, Auric Basin: Tarir, Tangled Depths: Chak Gerent, Dragon's Stand).
-It isn't built into the addon: it's a file you import. Advanced options off (nothing in it needs
-the box).
-
-**AS1. Import the pack.** Copy `packs/heart-of-thorns.json` into `<addon>\imports\` and open
-the Import window: the preview lists it under a **Chains** heading as the folder **Heart of
-Thorns** with four chains and 25 macros, all new, with no warnings or flags. Import it: the folder
-is at the top of **Chains** (whatever library folder was picked), and each chain's steps are in
-order, the first one called **Formup**. Open a chain's **Formup**: its note has the "Imported ...
-from" line on top, then the pack and map, the UTC start times, the wiki credit, the wiki
-revisions and the build time, all readable. Away from a chain's map, its window is dimmed.
-
-**AS2. Run one meta with the chain.** On one of the four maps, in a squad (as commander, or with
-a friend who checks what arrives), before and during that map's meta: show the chain's window and
-send each step with the button, **Next** between them. **Formup** goes to map chat; every other
-step goes to squad chat, not as a broadcast. Every waypoint link in a message shows the waypoint
-the message names (hover or click it in chat). Each step's text matches what's happening at that
-point of the meta. Report the meta, any step that was wrong, unclear or too long, and whether
-these waypoints were right where they're used: Dragon's Stand, central and south lanes: Pact Base
-Camp Southern; Tangled Depths lanes: Rata Novus, Teku Nuhoch and Ogre Camp; Auric Basin pylons:
-the four "watch" waypoints. (They were matched by distance or by name, not stated by the wiki.)
+*AS1 and AS2 are done (see [Done](#done-passed-checks)).*
 
 ### U. Duplicate, notes, and the map list after a game update
 
@@ -1486,7 +1403,7 @@ log mentioning Pie UI or `Chat Messages`.
 
 New, 2026-12-04 (AC5 2026-12-17). AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
 
-**AC4. Restore tab columns.** *(re-test, 2026-12-18: "Safety copy" never fit on one line with `05e35d1`; fixed)* Needs at least one backup and one safety copy
+**AC4. Restore tab columns.** *(re-test; failed twice: "Safety copy" never fit on one line, with `05e35d1` and with `8f37fc8`, 2026-12-19; waits for a fix)* Needs at least one backup and one safety copy
 (session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
 the Settings window narrow, then slowly wider. The last column is just as wide as the
 **Restore...** button. Widening the window first widens **Type**, until "Safety copy" fits on
@@ -1512,22 +1429,19 @@ the page itself doesn't scroll (or only a little, when Nexus' window is very sho
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AG5 (friend's screenshot and font size):  AG6 (what each Alt code gave):
-W2
+AG6 (what each Alt code gave):
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM4  AM14
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
-AO3  AO4  AO5  AO6
+AO5
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
-Z5
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9
-AS1  AS2 (which meta; any step wrong or unclear; were the matched waypoints right?):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
 K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3
@@ -1825,6 +1739,14 @@ under their old names, and start again: your own library, no examples added.
 | AM13 | Passed | `05e35d1` | Saved settings. |
 | AO1 | Passed | `05e35d1` | The menu. |
 | AO2 | Passed | `05e35d1` | Macro and Folder go where they did. |
+| AG5 | Passed | `8f37fc8` | What another player sees: the owner's report said ok with no notes (2026-12-19). |
+| W2 | Passed | `8f37fc8` | The tour, including the toolbar step about the New button. |
+| AO3 | Passed | `8f37fc8` | The button picker. |
+| AO4 | Passed | `8f37fc8` | Picking one. |
+| AO6 | Passed | `8f37fc8` | Advanced options on. |
+| Z5 | Passed | `8f37fc8` | From a failed send (marked ok in the report; it was skipped with `05e35d1` for lack of a linked macro). |
+| AS1 | Passed | `8f37fc8` | Import the pack: the Heart of Thorns folder with four chains and 25 macros. |
+| AS2 | Passed | `8f37fc8` | Run one meta with the chain: ok, no notes on the meta, a wrong step or the matched waypoints (report left that blank). |
 
 **A4. The line editor.** On `Two`:
 - *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
