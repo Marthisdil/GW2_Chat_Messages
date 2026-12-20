@@ -379,10 +379,10 @@ many refer to earlier version locations and no longer match."
   as our own window, not only under Nexus > Options. Earlier layouts moved controls between
   tabs and headings, so some texts point at places that no longer exist.
 - **Owner's answers (2026-12-20):**
-  1. **Timing: the owner starts it** after their weekly usage reset, when there's usage left.
-     It isn't started before that. (Open point: before or after the Advanced tab, 1h, is built?
-     If 1h is built first, one pass covers both; if not, the box and its options need a second,
-     smaller pass when 1h lands.)
+  1. **Timing: after the Advanced tab (1h) is built** (owner, 2026-12-20), and when the owner
+     starts it, after their weekly usage reset with usage left. One pass then covers both the
+     old stale places and the new Advanced tab (the box, its options and the Advanced headings
+     in the other tabs), so there is no second pass. It isn't started before 1h is built.
   2. **Method: read each text against the code, plus a small kept checker** (a tool script
      under `tools/`, run by hand and in CI if cheap): it matches every tab, heading and bold
      control name in the two lists against the tab and heading names in `Ui.cpp` and the texts
