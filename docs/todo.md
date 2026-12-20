@@ -334,6 +334,37 @@ the box off the tab shows the box, its explanation, the warnings and the note; w
 same plus the options moved from General. The other tabs show their Advanced heading only
 while it's on.
 
+### i) Keep the checklist windows open when Advanced options is turned off (added 2026-12-20, owner)
+
+The owner: "if the screenshots needed window is already open, if a screenshot is needing to be
+taken with advanced options off, please KEEP the screenshots window open on the screen for
+reference."
+- **Today (checked 2026-12-20 against `1e4fdb7`):** `DrawShotsWindow` and `DrawTestsWindow`
+  (`Ui.cpp`) close their window on the first frame the box is off (`if (!s_AdvancedOn) {
+  s_ShotsOpen = false; return; }`), and the buttons and Quick Access entries that open them are
+  drawn only while it's on. So a picture that must be taken with the box off (the default look)
+  loses the list. Local builds only (`CHATMSG_PERF_RECORDER`: no published release has them).
+- **Owner's answers (2026-12-20):**
+  1. **Both windows**, **Screenshots needed** and **In-game tests**: one rule.
+  2. **Only an already-open window survives.** With the box off the buttons and menu entries
+     stay hidden (the settings and menus look as a player's do, which is what the pictures
+     show), so a window closed with the box off is opened again only after turning it on.
+  3. **Memory only**: open while the game runs, not saved between runs (no new setting).
+- **The change:** drop the two `if (!s_AdvancedOn) ... = false` lines and let the windows draw
+  while open; nothing else about them is behind the box. The recorder keeps its own rule.
+- **Open points:** the window must not trap the "Advanced options off" look it's there to
+  help: it floats over the screenshot, so say in the build report to move it aside or crop; the
+  checklist windows' own tests (`tests/ChecklistTests.cpp`) don't cover `Ui.cpp`, so this is an
+  in-game check in the session that covers the checklist windows. Wiki: none (local builds are
+  not in the wiki); `design.md`, "Test checklists", changes by a line.
+- **Size:** tiny (two lines, a `design.md` line and an in-game check). Saved files: no change.
+- **Model:** Opus when built (`Ui.cpp`), or Sonnet if the owner says it's a small fix outside
+  the input path (the model rule lists small fixes outside the input path under Sonnet).
+
+**Advanced option?** The windows stay **behind** the box (it isn't changed): only how long an
+open one lasts changes, and only in local builds. Nothing a player sees changes, with the box
+off or on.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
