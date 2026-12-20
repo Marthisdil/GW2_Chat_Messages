@@ -365,6 +365,46 @@ reference."
 open one lasts changes, and only in local builds. Nothing a player sees changes, with the box
 off or on.
 
+### j) Review the in-game tests and screenshots lists for places that moved (added 2026-12-20, owner)
+
+The owner: "review all text in the in-game tests and the screenshots needed and make sure things
+point to the right places (to account for changes to settings locations, etc) - it seems that
+many refer to earlier version locations and no longer match."
+- **Today (counted 2026-12-20 against `0394590`):** `docs/in-game-tests.md` (2,950 lines) and
+  `docs/screenshots.md` (249 lines) name the settings and their places by words: "General tab",
+  "Look and language", "Library tab", "Nexus > Options", "the options page", "gear >", the
+  Advanced options box and so on (the tests name Settings about 50 times and Advanced options
+  about 110 times, the screenshots about 15 and 60). The tabs today are General, Look and
+  language, Library, Backups and Restore (`Ui.cpp`, around line 11300), and Settings also opens
+  as our own window, not only under Nexus > Options. Earlier layouts moved controls between
+  tabs and headings, so some texts point at places that no longer exist.
+- **Owner's answers (2026-12-20):**
+  1. **Timing: the owner starts it** after their weekly usage reset, when there's usage left.
+     It isn't started before that. (Open point: before or after the Advanced tab, 1h, is built?
+     If 1h is built first, one pass covers both; if not, the box and its options need a second,
+     smaller pass when 1h lands.)
+  2. **Method: read each text against the code, plus a small kept checker** (a tool script
+     under `tools/`, run by hand and in CI if cheap): it matches every tab, heading and bold
+     control name in the two lists against the tab and heading names in `Ui.cpp` and the texts
+     in `localization/en.json`, and lists names that don't exist, so a later UI change can be
+     checked in a minute. Its test is a made-up sample, not the real docs.
+  3. **Scope: the two lists and also the wiki (`docs/wiki/`) and the README**, in the same pass.
+     The wiki needs the publish after the merge (`CLAUDE.md`, "Wiki at every merge cleanup"),
+     and the PR says which pages changed.
+  4. **A wording-only fix isn't a re-test.** A check is moved back and labelled `*(re-test)*`
+     only when its steps or expected result change.
+- **How:** per list, go section by section; for each place named, find it in `Ui.cpp` and fix
+  the text; keep every check and picture id (`CLAUDE.md`, "Order of both lists"); list in the PR
+  what was wrong (count per file, a few examples) and anything that points at a control that no
+  longer exists (that one is a real finding: ask before deleting a check).
+- **Size:** medium (about 3,200 lines of lists plus the wiki, mostly reading, little editing;
+  the checker is small).
+- **Model:** Sonnet (docs-only PR and list updates, `CLAUDE.md`, "Which model for which task");
+  the checker script is small and needs no input-path change.
+
+**Advanced option?** No: it's documentation and a developer tool, nothing a player sees. Saved
+files: no change. Wiki: yes, pages named in the PR. CHANGELOG: no change.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
