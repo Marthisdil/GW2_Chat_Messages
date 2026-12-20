@@ -282,6 +282,58 @@ stays hidden until they have turned Advanced options on. With the box off (the d
 setting is hidden and does nothing, a pasted line is refused as today, and the error says how to
 turn it on; with the box on, the row shows in Settings. The saved value is kept either way.
 
+### h) An Advanced tab in the settings (added 2026-12-20, owner)
+
+The owner: "create an advanced tab that contains the checkbox to enable advanced options.
+include any other advanced options that would have appeared in the general tab in this tab
+(after the box is checked). any advanced options in the other tabs, keep in their tabs, but
+have an advanced section where they are shown after the box is enabled. have a note in the
+advanced tab stating what other tabs that would have advanced options displayed when the box is
+checked."
+- **Today (checked 2026-12-20 against `25841ec`):** the box (`DrawAdvancedOption`, with its [?]
+  link and the "linked macros can't be sent" / "cooldowns ignored" warnings) is the last heading
+  of the **General** tab (`Ui.cpp`, around line 11327). Under it, only while the box is on:
+  the frame recorder and the two checklist buttons (local builds only), and the character lab
+  button (local builds only). The one advanced option in another tab is **Refresh map list**
+  (`DrawMapListOptions`, in the **Library** tab). The other advanced features (file links,
+  cooldowns, Raw text, Import's "A whole library", Keep hotkeys on import) are in the macro
+  editor and the Import window, not in the settings.
+- **The change:**
+  1. A new tab **Advanced** (`###chatmsg_tab_advanced`, last, after Restore). It holds the box, its [?] link, the description and the warnings (moved out of
+     General), and after the box is ticked: the frame recorder, the checklist buttons and the
+     character lab button (moved out of General).
+  2. The other tabs keep their own advanced options, but each gets one **Advanced** heading,
+     at the bottom of the tab, that appears only while the box is on and holds them (today:
+     **Refresh map list**, under the Library tab's map list; moved into an Advanced heading).
+     A tab with none shows no heading. Any future option goes under its own tab's heading.
+  3. A note in the Advanced tab names the tabs that show advanced options once the box is
+     ticked (today: "Library: Refresh map list"; and where the macro editor and the Import
+     window show theirs, since those aren't tabs). With the box off the note says which tabs
+     will gain a section. **Build the list from one table in code** (tab, what it shows), so the
+     note can't go stale when an option is added; a test checks every tab with an Advanced
+     heading is in it.
+- **Owner's answers (2026-12-20):**
+  1. **Tab position: last**, after Restore.
+  2. **The note names the non-tab places too**: the macro editor's **Advanced** section and
+     Import's **A whole library**, next to the tabs' sections.
+  3. **A button on the "turn on Advanced options" errors that opens the Advanced tab** (as
+     Check my setup does with `s_SetupTabRequest`), so it's one click. Those messages (blocked
+     linked macro, hidden Raw text and so on) need the button where they're shown.
+- **Still to do when building:** the wiki's `Advanced-Options` and Settings pages, the tour text
+  (it names the box once), the "[?] next to Advanced options" link text, the in-game checks that
+  say "General tab" and the screenshots of the General tab and the box (ids to re-take): grep
+  `docs/` for "General tab". Saved files: **additive**, no new setting (the same
+  `"advanced_options"`).
+- **Size:** small to medium (one tab, two moves, a table and a test, texts in four languages,
+  docs, wiki, screenshots).
+- **Model:** Opus when built (new `Ui.cpp` work).
+
+**Advanced option?** **No**: this is the box's own home, so it can't sit behind itself, and
+the tab must be there with the box off (the default) so a player can find and tick it. With
+the box off the tab shows the box, its explanation, the warnings and the note; with it on, the
+same plus the options moved from General. The other tabs show their Advanced heading only
+while it's on.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
