@@ -222,6 +222,66 @@ to do that in a chain). same with any macro in a chain series."
 nothing to hide behind the box and no new feature to gate. It works the same with the box off
 and on.
 
+### g) Clear a clipboard the paste can't handle (added 2026-12-20, owner)
+
+The owner: "when sending a macro that needs to be pasted in, an option in settings that the user
+can check (unchecked by default) where, if checked, and the contents of the clipboard are
+something we can't handle (say, an image), the clipboard will be cleared first, so that the
+pasting to send will work."
+- **Today (checked 2026-12-20 against `16ec531`):** a pasted line needs a clipboard that is empty
+  or holds text. `PasteRules::Check` returns `EClip::Other` for a picture, a file or anything
+  without a text format, and `ClipboardRefusal` (`Sender.cpp`) refuses the send, before the macro
+  starts and again before each paste: nothing is sent, the clipboard is untouched, and the error
+  window says "your clipboard holds something that isn't plain text (a picture or a file, for
+  example), which the paste would lose. Copy some text instead, or clear the clipboard, then send
+  it again." Text is put back after the paste (`Clipboard::Saved` keeps only the text).
+- **The change:** a setting, off by default. When on and the check finds `EClip::Other`, the
+  sender thread empties the clipboard (`EmptyClipboard` under our owner window) and goes on with
+  the paste; the macro then runs as for an empty clipboard. **The player's picture or file copy
+  is destroyed and can't be brought back.**
+- **Owner's answers (2026-12-20):**
+  1. **Clear it**, don't save every format and restore it (copying handles, delayed formats and
+     file lists is fragile and big images could hit memory limits).
+  2. **Silent once ticked**: no confirm box. The setting's wording says the contents are lost.
+  3. **Only `EClip::Other`** counts (no text format at all). Text with a picture or rich text
+     alongside it already works and is left alone.
+  4. **Settings**, near the paste and sending options, unchecked by default. Wording, roughly:
+     "Clear my clipboard when it holds a picture or a file, so a pasted line can be sent. What's
+     on the clipboard is lost and can't be brought back."
+  5. **Behind Advanced options: yes** (see below). The refusal error that shows today gets one
+     more sentence telling the player where to change this: the setting's name, and that it sits
+     under Advanced options (with the box off the sentence says to turn that on first).
+  6. **Send log: yes**: one entry, "Clipboard cleared (a picture or a file)", naming the kind of
+     formats, never the contents; also one line in the Nexus log.
+  7. **All three** ways of sending (hotkey, Send now, quick menu) may clear it.
+- **Open points:**
+  1. The clear happens at the same two places as the check (before the macro starts, before each
+     paste); a macro with several pasted lines is cleared once, since our own text and then the
+     player's text are put back after that. Check the "put back" step still does the right thing
+     when the original was cleared (nothing to put back: leave the clipboard empty).
+  2. Settings key (additive, e.g. `"clear_clipboard"`, off unless saved as true); never a new
+     meaning under an old name. A macro is never blocked by it (the Advanced rule is the setting
+     itself: with the box off the setting does nothing, its value is kept).
+  3. Where exactly the row goes, the translations (`T`/`TR`, de/fr/es), and the error text.
+- **Rules change:** this changes the input path and `CLAUDE.md`'s "The clipboard" rules (today:
+  refuse when it holds anything but text), and `design.md` ("Pasting characters the code page
+  lacks": "No setting, and not behind Advanced options"). It needs the owner's OK to change the
+  rule before building, Opus, a **high** code review, and a security audit of the paste path
+  (`docs/security-review.md`; log it in `docs/security-findings.md`). Also: tests
+  (`tests/PasteRulesTests.cpp`, `tests/AdvancedTests.cpp`), `docs/in-game-tests.md` (a check that
+  an image on the clipboard is cleared and the line pasted, and that with the setting off it is
+  still refused), the screenshot list, the wiki (Editing-Macros "Pasted lines", Settings) and the
+  changelog.
+- **Size:** medium (a small change in `Sender.cpp`/`Clipboard.*`/`PasteRules.*`, a settings row,
+  texts in four languages, tests, docs and an audit).
+- **Model:** Opus when built (input path, saved-file setting, `Ui.cpp` row).
+
+**Advanced option?** **Yes**: it is rare (a player who copies pictures and also sends pasted
+lines), surprising (a send empties the clipboard), and it destroys the player's data, so it
+stays hidden until they have turned Advanced options on. With the box off (the default) the
+setting is hidden and does nothing, a pasted line is refused as today, and the error says how to
+turn it on; with the box on, the row shows in Settings. The saved value is kept either way.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
