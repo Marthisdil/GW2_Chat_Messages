@@ -299,8 +299,7 @@ checked."
   cooldowns, Raw text, Import's "A whole library", Keep hotkeys on import) are in the macro
   editor and the Import window, not in the settings.
 - **The change:**
-  1. A new tab **Advanced** (`###chatmsg_tab_advanced`, last or after Library; where is open
-     point 1). It holds the box, its [?] link, the description and the warnings (moved out of
+  1. A new tab **Advanced** (`###chatmsg_tab_advanced`, last, after Restore). It holds the box, its [?] link, the description and the warnings (moved out of
      General), and after the box is ticked: the frame recorder, the checklist buttons and the
      character lab button (moved out of General).
   2. The other tabs keep their own advanced options, but each gets one **Advanced** heading,
@@ -313,18 +312,18 @@ checked."
      will gain a section. **Build the list from one table in code** (tab, what it shows), so the
      note can't go stale when an option is added; a test checks every tab with an Advanced
      heading is in it.
-- **Open points:**
-  1. Tab position: last (after Restore), or right after Library? Suggest last: it's the rarest.
-  2. The note should also say (once) that the macro editor's **Advanced** section and the
-     Import window's **A whole library** appear too. Suggest yes.
-  3. The wiki's `Advanced-Options` page and the Settings page, the tour text (it names the
-     box once), the "[?] next to Advanced options" link text, the in-game checks that say
-     "General tab" and the screenshots of the General tab and the box (ids to re-take) all
-     change. Grep `docs/` for "General tab" when building.
-  4. Anything else that points to the box's place ("Turn on \"Advanced options\" on the
-     addon's options page" errors): the wording stays right, but they could open the Advanced
-     tab directly (a "go there" request like the setup check's `s_SetupTabRequest`). Optional.
-  5. Saved files: **additive**, no new setting (the same `"advanced_options"`).
+- **Owner's answers (2026-12-20):**
+  1. **Tab position: last**, after Restore.
+  2. **The note names the non-tab places too**: the macro editor's **Advanced** section and
+     Import's **A whole library**, next to the tabs' sections.
+  3. **A button on the "turn on Advanced options" errors that opens the Advanced tab** (as
+     Check my setup does with `s_SetupTabRequest`), so it's one click. Those messages (blocked
+     linked macro, hidden Raw text and so on) need the button where they're shown.
+- **Still to do when building:** the wiki's `Advanced-Options` and Settings pages, the tour text
+  (it names the box once), the "[?] next to Advanced options" link text, the in-game checks that
+  say "General tab" and the screenshots of the General tab and the box (ids to re-take): grep
+  `docs/` for "General tab". Saved files: **additive**, no new setting (the same
+  `"advanced_options"`).
 - **Size:** small to medium (one tab, two moves, a table and a test, texts in four languages,
   docs, wiki, screenshots).
 - **Model:** Opus when built (new `Ui.cpp` work).
