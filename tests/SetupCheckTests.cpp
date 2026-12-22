@@ -129,6 +129,7 @@ namespace
         std::vector<Item> a = Build(f);
         const Item* adv = Find(a, "Advanced options");
         CHECK(adv && adv->State == EState::Warn && adv->Detail.find('3') != std::string::npos);
+        CHECK(adv && adv->Advanced && !Find(a, "Map list")->Advanced); // only that one gets the button
         CHECK(Find(a, "Map list")->State == EState::Warn);
 
         f.MapListError = "HTTP 503";

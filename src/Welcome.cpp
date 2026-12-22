@@ -58,8 +58,8 @@ const std::vector<Welcome::Step>& Welcome::Steps()
             "Nexus > Options > Keybinds.")},
         {ETarget::None, TX("Options"),
          TX("The addon's options are in Nexus > Options, under Chat Messages: text size, language, the trash bin, "
-            "backups and more. Features for experienced players are behind the Advanced options box there. You "
-            "can run this tour again from that page too.")},
+            "backups and more. Features for experienced players are behind the Advanced options box, in the Advanced "
+            "tab there. You can run this tour again from that page too.")},
     };
     return steps;
 }

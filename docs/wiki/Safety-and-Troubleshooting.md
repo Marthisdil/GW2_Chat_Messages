@@ -57,7 +57,7 @@ nothing is checked until you do, and it never presses a key.
 | Your library | It's saved | **Note** when it's read-only (saved by a newer version of the addon), **Problem** when the last save failed (see the Nexus log). |
 | Hotkeys | No hotkey clashes with anything (only listed when you have keyboard hotkeys) | **Note:** each clash is listed with its macro, the ones that never fire first: another program's Windows shortcut, a Nexus keybind that keeps the key, a hotkey shared by macros active in the same place; then a game key or a Nexus keybind that lets the key through (pressing it does both). Give the macro another hotkey, or change the other key. **Later** for a moment while they're checked. See [Game keys](Game-Keys). |
 | Game keys | Where the game keys in the hotkey warnings come from, and their date | **Note** when only GW2's defaults are known, when the file is over 30 days old, or when a key file can't be used: save your bindings in the game (Options > Control Options > Save Bindings), then **Read them again** in the settings. See [Game keys](Game-Keys). |
-| Advanced options | (only listed when off and it matters) | **Note:** macros linked to a text file can't be sent while it's off. See [Advanced options](Advanced-Options). |
+| Advanced options | (only listed when off and it matters) | **Note:** macros linked to a text file can't be sent while it's off; **Open the Advanced tab** takes you to the box. See [Advanced options](Advanced-Options). |
 | Map list | It's loaded from the GW2 API | **Note:** map names show as numbers until it loads. |
 
 When a macro can't be sent, the error window's **Check my setup** button opens the settings at

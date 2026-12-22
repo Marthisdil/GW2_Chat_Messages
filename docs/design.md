@@ -317,7 +317,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
   - An advanced option (see "Advanced options"): hidden, not synced and not sendable while the
     box is off. The sync state is kept meanwhile, so turning it back on in the same session
     resolves as usual (a file changed meanwhile wins, otherwise the macro is written).
-- **Advanced options** (2026-11-25): one checkbox on the options page (General tab),
+- **Advanced options** (2026-11-25): one checkbox in the settings' **Advanced** tab (in General until 2026-12-22),
   settings.json `"advanced_options"`, with **[?]** opening the wiki page `Advanced-Options`.
   Features most players never need sit behind it, so the editor stays short and nothing
   surprising happens unless the user turned it on. *(`src/Advanced.*`, tested in
@@ -335,13 +335,26 @@ reading a newer one (someone going back a version, or importing a friend's expor
       recording stops when the box is turned off. Not per-macro; behind the box because it's a
       developer's tool (`docs/performance.md`, "The frame recorder").
     - the **test checklists** (2026-12-02), in the same local builds only: the buttons on the
-      options page and the two Quick Access menu items are hidden, and the windows close. A tool
-      for testing, not a feature (see "Test checklists").
+      options page and the two Quick Access menu items are hidden, but a window that's already open
+      stays open. A tool for testing, not a feature (see "Test checklists").
     - the **character lab** (2026-12-10), in the same local builds only (`CHATMSG_CHAR_LAB`):
       its button is hidden and its window closes. Experiments for `docs/todo.md`, section 7, "Special
       characters the code page lacks" (in-game sessions AF and AH; E6 presses Ctrl+V with
       `SendInput`, the owner's exception for the lab, 2026-12-12), not a feature.
     The options page counts the macros that use one (linked, with a cooldown) while it's off.
+  - **The Advanced tab** (owner, 2026-12-20; built 2026-12-22; todo 1h): last, after Restore. The
+    box, its [?], the description and the counts, then a note of the other places that show
+    advanced options, and, with the box on, the local builds' tools (recorder, checklists,
+    character lab). It's shown with the box off too, so the box can be found. A settings tab
+    with advanced options of its own (today: Library, **Refresh map list**) has one **Advanced**
+    heading at its bottom, only while the box is on (`AdvancedHeading`). The note comes from
+    `Advanced::Places()`: the tab sections, the macro editor's Advanced section and the Import
+    window. A new place gets an `Advanced::EPlace` and a row there; a test checks that every place
+    has one, and a tab section without one isn't drawn.
+  - **Open the Advanced tab:** where a linked macro is refused (the error window,
+    `Report::AdvancedHint`; its editor's yellow note; "Check my setup"'s Advanced options line,
+    `Item::Advanced`) a button opens our Settings window at the tab (`ShowAdvancedTab`). Tooltips
+    and Nexus alerts can't hold a button: they keep the text.
   - Your own language files were behind it from 2026-11-25 to 2026-11-26; they now have their
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file
     don't need the other advanced features.
@@ -831,24 +844,26 @@ own (`Chat Messages settings###chatmsg_settings`) next to the page in Nexus > Op
   Restore). By what they're about, in this order:
   - **General** (`###chatmsg_tab_general`): *Your library* (where it's saved, **Open macro
     library**, **Take the tour**), *Updates* (**Show what's new after each update**), *Check my
-    setup* (see "Check my setup"), *Game keys* (see "Game keys"), *Sending macros* (**Wait until
-    I've finished typing in chat**, see "Waiting for chat"), and *Advanced options* last, since it changes what the other tabs show (with the frame recorder
-    in builds that have it);
+    setup* (see "Check my setup"), *Game keys* (see "Game keys") and *Sending macros* (**Wait until
+    I've finished typing in chat**, see "Waiting for chat");
   - **Look and language** (`###chatmsg_tab_text`; "Text and language" until 2026-12-04): *Text
     size*, *Colours* (**Use Pie UI's colours in this addon's windows**, see "Pie UI theme"),
     *Language*, and *Your own language files* (the opt-in and its buttons);
   - **Library** (`###chatmsg_tab_library`): *How macros look* (**Show each macro's channels after
     its name**, see "Channel names after macros"), *Trash bin*, *Example macros* (**Add the example
-    macros**), *Quick menu* (how to open it, Recently sent, **Clear the list**), *Map list*
-    (with **Refresh map list** while Advanced options is on);
-  - **Backups** and **Restore**, as before.
+    macros**), *Quick menu* (how to open it, Recently sent, **Clear the list**), *Map list*,
+    and *Advanced* (**Refresh map list**) while Advanced options is on;
+  - **Backups** and **Restore**, as before;
+  - **Advanced** (`###chatmsg_tab_advanced`, 2026-12-22): the Advanced options box and what's only
+    in the settings behind it (see "Advanced options").
 
   Each group has a title in the folder colour with a line under it (`SettingsHeading`; ImGui
   1.80 has no `SeparatorText`). Long explanations (the trash bin's, Recently sent's, the map
   list's, What's new's) are a grey **(?)** after the setting with the text in a tooltip
   (`HelpMarker`); a one-line summary stays where it helps. The tab bar scrolls when the tabs
   don't fit (`ImGuiTabBarFlags_FittingPolicyScroll`), and ImGui remembers the chosen tab per
-  window while the game runs. Nothing opens a tab by name.
+  window while the game runs. Only "Check my setup" (General) and **Open the Advanced tab** open a
+  tab by name, in our own window.
 - **Framed tabs** (owner, 2026-12-04, look "A" of three: framed, underlined, a label; with Nexus'
   style the tabs read as a line of text). `SettingsTabStyle` is pushed around `BeginTabBar` and
   each `BeginTabItem` (`SettingsTab`), never the tabs' contents: tab colours from the style in
@@ -1950,7 +1965,7 @@ error window's button in `Ui.cpp`.)*
 "Why doesn't it type?" answered in the addon, without the wiki: a list of what sending and saving
 need, each with a plain-word state and what to do.
 - **Where:** a *Check my setup* section in the settings' **General** tab (between *Updates* and
-  *Advanced options*): a grey line, a **Check now** button, then the last check's list and "Checked
+  *Game keys*): a grey line, a **Check now** button, then the last check's list and "Checked
   at <time>". Nothing runs until it's clicked. When a **send fails** (the sender refused to start,
   or failed on the way), the error window adds a line and a **Check my setup** button: it opens
   our Settings window in front at the General tab, scrolled to the section, and runs the check.
@@ -2195,8 +2210,8 @@ Today a macro started while the game's chat box is open (MumbleLink `IsTextboxFo
 is typing) is refused ("A text box is open in game..."). With this setting on, it's held instead
 and sent once the player has finished typing.
 
-- **The setting:** settings window, **General** tab, a new **Sending macros** heading just above
-  "Advanced options" (which stays last): the checkbox **Wait until I've finished typing in chat**
+- **The setting:** settings window, **General** tab, a **Sending macros** heading, the
+  last one there: the checkbox **Wait until I've finished typing in chat**
   (off by default) and, next to it, a number box **2 to 10 seconds** (default **2**), the delay.
   Saved in `settings.json` as `"wait_for_chat"` (bool) and `"wait_for_chat_sec"` (int, clamped
   to 2-10 on load): additive. The delay box is greyed out while the checkbox is off.
@@ -2267,8 +2282,11 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   "needs" from the Progress table, and the template. Screenshots: the rows not yet "Captured",
   plus the retakes with their reason, in their groups. The unit tests parse the real files, so
   a change that breaks the format fails `run_tests.ps1`.
-- **Behind Advanced options:** buttons under the frame recorder (General tab) and two items in
-  the Quick Access right-click menu, only while the box is on.
+- **Behind Advanced options:** buttons under the frame recorder (Advanced tab) and two items in
+  the Quick Access right-click menu, only while the box is on. A window that's already open stays
+  open when the box is turned off (owner, 2026-12-20; built 2026-12-22; todo 1i), for the checks
+  and pictures that need it off; once closed, it opens again only with the box on. Not saved: both
+  are closed at each start.
 - **In-game tests:** one folding header per session; per check Pass / Fail / Skip, Clear and an
   optional note (500 bytes). A check marked **Pass** is hidden at once (and a session whose
   checks all passed): it moves to Done in the doc with the next update. **Show passed checks**

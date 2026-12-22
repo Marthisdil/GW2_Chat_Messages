@@ -179,7 +179,7 @@ namespace SetupCheck
         // Linked macros while Advanced options is off.
         if (f.LinkedBlocked > 0)
             items.push_back({EState::Warn, TR("Advanced options: off"),
-                             Fmt(TR("%zu macro(s) linked to a text file can't be sent while it's off."), f.LinkedBlocked)});
+                             Fmt(TR("%zu macro(s) linked to a text file can't be sent while it's off."), f.LinkedBlocked), true});
 
         // The map list (filters' map search and {map}).
         if (f.MapsListed > 0)

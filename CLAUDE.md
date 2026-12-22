@@ -366,8 +366,9 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `DrawButtonPicker`); a pick goes through `SetScreenButton`, the box's own code.
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it
   (`Uses`, `Count`), which can't be sent while it's off (`Blocked`: linked macros), the cooldown
-  in effect (`CooldownSec`), and the `"advanced_options"` setting (`FromSettings`, off unless
-  saved as true). `Ui.cpp` hides the features while it's off. Settings are always kept. A new feature behind the box: add its
+  in effect (`CooldownSec`), the `"advanced_options"` setting (`FromSettings`, off unless
+  saved as true), and the Advanced tab's note of where advanced options show (`Places`: a new tab
+  section, drawn with `AdvancedHeading`, needs its `EPlace` and row). `Ui.cpp` hides the features while it's off. Settings are always kept. A new feature behind the box: add its
   rule here, and hide it in the UI. No Nexus or ImGui dependency. Tested by `tests/AdvancedTests.cpp`.
 - `src/EditorLayout.*`: the macro editor's folding sections (which are open, saved as
   `"editor_sections"` in `settings.json`) and the note's one-line summary (`ShortNote`). No Nexus

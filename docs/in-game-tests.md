@@ -108,7 +108,7 @@ current build.
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 12 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X1 to X5 and X7 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
+| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X9 to re-test (2026-12-22: open windows stay when Advanced options go off). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Can wait |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
@@ -122,7 +122,7 @@ current build.
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Done: Y1 to Y9 passed (`2ca43dd`). | Done |
+| 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
 | 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | Not run yet | Before |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
@@ -169,7 +169,7 @@ describe what you saw even if nothing went wrong. A copy-paste template is at th
    Chat Messages quick menu** (any free keys, e.g. Ctrl+Shift+M and Ctrl+Shift+Q).
 4. Stand somewhere quiet in the open world (PvE), near an enemy you can target with Tab, but not
    in combat.
-5. On the addon's page in **Nexus > Options** (General tab), tick **Advanced options** (it's off
+5. On the addon's page in **Nexus > Options** (Advanced tab), tick **Advanced options** (it's off
    on a new install). Several checks use a feature behind it: they're marked *(advanced
    option)*. Sessions that need it off say so (W, V and S check it off).
 6. Run A2 and A3 first, whatever else you skip: the `Test` folder and its macros are used all
@@ -296,13 +296,24 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 
 ### X. Frame recorder and test checklists
 
-Every X check passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-checks).
+Every X check but X9 passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-checks). X9 is
+due again (2026-12-22).
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
 first release (a Rel version), re-check X1 on a local build. Turn **Advanced options** on (options page,
-General tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
+Advanced tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
+
+**X9. The Screenshots needed window.** *(re-test, 2026-12-22: open windows stay when Advanced options go off)* Open **Screenshots needed** (from
+the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
+group by group with what to set up first, each with its number, file name and what it shows (and
+the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
+pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
+Open **In-game tests** too, then turn Advanced options off: both windows stay open and still take
+marks, while their buttons, the Quick Access entries, the frame recorder and the character lab's
+window go. Close one: it can't be opened again until the box is ticked. Restart the game: both
+are closed.
 
 ### L. Final checks
 
@@ -858,12 +869,63 @@ sub-folder `Sub` and a macro `Junk` (one line) inside `Sub`.
 
 Features many players use, and the Advanced options box with it off (the default).
 
-### Y. The Settings window
+### Y. The Settings window (before release)
 
-Every Y check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
+Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). Y5 and Y7
+are due again and Y10 is new (2026-12-22): Advanced options have their own tab.
 
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
+
+**Y5. Advanced options.** *(re-test, 2026-12-22: the box has its own Advanced tab)* With the box
+off, the window's last tab is **Advanced**: **Advanced options** unticked, its **[?]** and text,
+and "Tick it and these places get advanced options:" with three rows (Settings' Library tab, the
+macro editor, the Import window). **General** has no Advanced options section any more, and the
+Library tab has no **Refresh map list** button and no **Advanced** heading. Tick it in the window:
+the note says "These places have advanced options now:", the Library tab ends with an **Advanced**
+heading with **Refresh map list** in the window and on the page (click it: a grey "loading"
+line takes its place until the list is back), and the library's editor gets its **Advanced**
+section. In a local build the frame recorder, the test checklists' and the character lab's
+buttons are under the note. Untick it again.
+
+**Y7. Tabs and sections.** *(re-test, 2026-12-22: the new Advanced tab)* With **Advanced options** off, then on, in the
+window and on the Nexus page:
+- **General:** sections *Your library* (where the macros are saved, **Open macro library**,
+  **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
+  *Check my setup* (Y8), *Game keys* (F12), and *Sending macros* (AB1) last;
+- **Look and language** (renamed from "Text and language", 2026-12-04): *Text size* (the
+  dropdown and its note), *Colours* (**Use Pie UI's colours in this addon's windows** with a
+  **(?)**, session AA), *Language* (the dropdown), and *Your own language files* (the checkbox;
+  ticked, its buttons and the folder text);
+- **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
+  off), and how many items it holds when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
+  it, **Recently sent** with **(?)** and **Clear the list** when it isn't empty), *Map list* (the
+  count and date, **(?)**), and *Advanced* (**Refresh map list**) last, only with the box on;
+- **Advanced:** the last tab, after **Backups** and **Restore**: *Advanced options* (Y5), with the
+  box off and on;
+- each section has a title in the folder colour with a line under it, and some space above;
+- hover each **(?)**: its tooltip has the long explanation and wraps (no text off the screen);
+  in a narrow window a **(?)** that doesn't fit goes under its setting instead of off the edge;
+- at the biggest text size, make the window narrow: the tab bar scrolls (arrows) instead of
+  cutting tabs off, and nothing runs off the edge;
+- pick the Library tab, close the window and open it again: it's still on Library (until the
+  game restarts).
+
+**Y10. Open the Advanced tab.** *(new, 2026-12-22)* With a macro linked to a text file (session
+K) and **Advanced options** off:
+- select the macro: under the yellow note in its editor is **Open the Advanced tab**. Click it:
+  the Settings window opens in front at the **Advanced** tab, with the box at the top;
+- pick the **General** tab, leave the window open, and click the macro's faded **Send now**: the
+  error window has **Open the Advanced tab** too. Click it: the open Settings window switches to
+  **Advanced**, and the error stays until **OK**. Press the macro's hotkey (if it has one): the
+  same button in the error window, and nothing is sent;
+- **General** > *Check my setup* > **Check now**: the yellow "Advanced options: off" line has the
+  button, and it switches the tab. On Nexus' page the same button opens our own window;
+- pick **Library**, close the window and open it with the gear: it's still on **Library** (not
+  pulled back to **Advanced**);
+- tick the box: the note and its button are gone, and **Send now** works. Another error (New > Folder
+  with a name that's taken) has no such button.
+Try it in German once (session Q): the button and the tab's rows fit and wrap.
 
 ### AR. The library's order (before release)
 
@@ -1217,7 +1279,7 @@ back.
 
 ### S. Advanced options
 
-The checkbox at the bottom of the options page's **General** tab. Have K's `test.txt` linked to
+The checkbox in the options page's **Advanced** tab. Have K's `test.txt` linked to
 `Two`, and `Say` with Ctrl+F1 and a **Cooldown:** of `10`.
 
 **S1. Linked macros with the box off.** Give `Two` a hotkey (e.g. Ctrl+F7) and give `Emote` the
@@ -1248,7 +1310,8 @@ same one. Untick **Advanced options**:
   unticked the box, the editor is back on Lines;
 - **Import...**: **Macros** and **From Blish HUD** only (no **A whole library**), and no **Keep hotkeys**
   box. Import an export of `Say`: it comes without its hotkey;
-- the options page has no **Refresh map list** button (the map list line is still there). The
+- the options page has no **Refresh map list** button and no **Advanced** heading in its Library tab
+  (the map list line is still there). The
   Language section still has **Use language files from the localization folder** (it has its own
   box now, not this one): ticked, its buttons show, and a file in the folder is listed;
 - in a filter's map search with no map list loaded, the hint says "Try again later" instead of
@@ -1400,10 +1463,10 @@ one line; only then does blank space grow after the button. Making it narrow aga
 blank space first, then **Type** (it wraps between words while there's room for a word). The
 columns never flicker while you hold the window still. Try the smallest Text size, German,
 French and Spanish (session Q), and **Advanced options** on: the same.
-**AC5. The tabs stay at the top.** *(new, 2026-12-17)* With **Advanced options** off, at the
+**AC5. The tabs stay at the top.** *(new, 2026-12-17; six tabs since 2026-12-22)* With **Advanced options** off, at the
 biggest **Text size**, open the Settings window (the gear) and make it short, so the **General**
 tab doesn't fit. Scroll down with the mouse wheel and by dragging the scroll bar: only the tab's
-contents move; the five tabs and the line under them stay at the top, and the scroll bar starts
+contents move; the six tabs and the line under them stay at the top, and the scroll bar starts
 just under that line. The version, the build and the two links are at the end of the tab's
 contents (scroll to the bottom). Scroll **General** halfway, open **Library**, scroll it to the
 end, then go back to **General**: it's still halfway, and **Library** is still at its end when
@@ -1419,6 +1482,7 @@ the page itself doesn't scroll (or only a little, when Nexus' window is very sho
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
+X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -1428,6 +1492,7 @@ AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
+Y5  Y7  Y10
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9
@@ -1543,7 +1608,6 @@ Progress table.
 | X5 | Passed | `53ef2ff` | `perf_report.ps1`'s summary. |
 | X7 | Passed | `53ef2ff` | The sample library: added before the recording starts, once. |
 | X8 | Passed after a re-test | `53ef2ff` | The In-game tests window; re-tested for text that wraps at the window edge and headers cut with ... |
-| X9 | Passed | `53ef2ff` | The Screenshots needed window. |
 | X10 | Passed | `bd31bfc` | The report's first line: Nexus version (matches Nexus), system and languages filled in. |
 | X12 | Passed | `aa8bd12` | A big library's tree: rows in place while scrolling, dragging far down, the sideways scrollbar, a search. |
 | X13 | Passed | `aa8bd12` | Saving a big library: after a wait, straight after an edit (unload within a second), Back up now. |
@@ -1610,9 +1674,7 @@ Progress table.
 | Y2 | Passed | `2ca43dd` | The same settings. |
 | Y3 | Passed | `2ca43dd` | Buttons. |
 | Y4 | Passed | `2ca43dd` | Pop-ups in both places. |
-| Y5 | Passed | `2ca43dd` | Advanced options. |
 | Y6 | Passed | `2ca43dd` | Window. |
-| Y7 | Passed | `2ca43dd` | Tabs and sections. |
 | Y8 | Passed | `2ca43dd` | Check my setup. |
 | Y9 | Passed | `2ca43dd` | Channel names after macros. |
 | AI1 | Passed | `107273f` | The Help menu's four links, Advanced options off and on. |
@@ -2109,13 +2171,6 @@ on the X2 file (move the later ones aside, or use `-File`): it shows the game an
 numbers, the sections, "By what you were doing" with "library open" and "sending" rows, and
 both marks.
 
-**X9. The Screenshots needed window.** *(new, 2026-12-02)* Open **Screenshots needed** (from
-the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
-group by group with what to set up first, each with its number, file name and what it shows (and
-the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
-pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
-Turn Advanced options off: both windows close and the buttons are gone.
-
 **X8. The In-game tests window.** *(passed after a re-test, `53ef2ff`)* With Advanced options off, the options
 page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
 or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
@@ -2591,36 +2646,10 @@ Do the same on the Nexus page. With both open side by side, click **Restore...**
 turn: the confirmation opens in the one you clicked, never in the other. Click into the game world, then into another addon's window,
 while each one is up: report whether it closes.
 
-**Y5. Advanced options.** With the box off, the window's General tab ends with **Advanced
-options** unticked, and the Library tab's Map list section has no **Refresh map list** button;
-tick it in the window: the button shows in the window and on the page, and the library's editor
-gets its **Advanced** section. Untick it again.
-
 **Y6. Window.** Resize and move the window, close it, restart the game and open it again: it
 comes back where it was, at the same size (it's closed at start). Make it narrow: text and the
 Backups tab's rows wrap, nothing runs off the edge. Open the error window (as in N1) while the
 Settings window is in front: the error stays in front.
-
-**Y7. Tabs and sections** (new, 2026-12-01). With **Advanced options** off, then on, in the
-window and on the Nexus page:
-- **General:** sections *Your library* (where the macros are saved, **Open macro library**,
-  **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
-  *Check my setup* (Y8), and *Advanced options* last;
-- **Look and language** (renamed from "Text and language", 2026-12-04): *Text size* (the
-  dropdown and its note), *Colours* (**Use Pie UI's colours in this addon's windows** with a
-  **(?)**, session AA), *Language* (the dropdown), and *Your own language files* (the checkbox;
-  ticked, its buttons and the folder text);
-- **Library:** *Trash bin* (the checkbox, **(?)**, a grey line while it's on (none while it's
-  off), and how many items it holds when it isn't empty), *Example macros* (the button and its tooltip), *Quick menu* (how to open
-  it, **Recently sent** with **(?)** and **Clear the list** when it isn't empty), *Map list* (the
-  count and date, **(?)**; **Refresh map list** only with the box on);
-- each section has a title in the folder colour with a line under it, and some space above;
-- hover each **(?)**: its tooltip has the long explanation and wraps (no text off the screen);
-  in a narrow window a **(?)** that doesn't fit goes under its setting instead of off the edge;
-- at the biggest text size, make the window narrow: the tab bar scrolls (arrows) instead of
-  cutting tabs off, and nothing runs off the edge;
-- pick the Library tab, close the window and open it again: it's still on Library (until the
-  game restarts).
 
 **Y8. Check my setup** (new, 2026-12-02). In the window's General tab, *Check my setup* shows a
 grey line and **Check now**, and no list yet. Then:

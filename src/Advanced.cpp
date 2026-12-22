@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #include "Advanced.h"
 
+#include <algorithm>
+
 #include <nlohmann/json.hpp>
+
+#include "Localization.h"
 
 namespace Advanced
 {
@@ -40,6 +44,23 @@ namespace Advanced
     }
 
     bool AnyUses(const MacroTree::Tree& aTree) { return Count(aTree).Any(); }
+
+    const std::vector<Place>& Places()
+    {
+        static const std::vector<Place> places = {
+            {EPlace::LibraryTab, TX("Settings, Library tab: Refresh map list, in an Advanced section at the bottom.")},
+            {EPlace::MacroEditor, TX("The macro editor: Raw text, the hotkey's cooldown and the text file link, in an Advanced "
+                                     "section at the bottom.")},
+            {EPlace::ImportWindow, TX("The Import window: A whole library, and Keep hotkeys.")},
+        };
+        return places;
+    }
+
+    bool Listed(EPlace aPlace)
+    {
+        const std::vector<Place>& all = Places();
+        return std::any_of(all.begin(), all.end(), [aPlace](const Place& p) { return p.Where == aPlace; });
+    }
 
     bool FromSettings(const nlohmann::json& aSettings)
     {

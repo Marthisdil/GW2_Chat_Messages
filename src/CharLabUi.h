@@ -15,7 +15,7 @@ namespace CharLabUi
 {
     using ShowErrorFn = void (*)(const std::string& aAction, const std::string& aMessage);
 
-    // Settings > General > Advanced options, after the test checklists' buttons.
+    // Settings > Advanced, after the test checklists' buttons.
     void DrawButton(bool aAdvancedOn);
     // Once a frame: the window, if it's open. Advanced options turned off close it.
     void Draw(bool aAdvancedOn, ShowErrorFn aShowError);
