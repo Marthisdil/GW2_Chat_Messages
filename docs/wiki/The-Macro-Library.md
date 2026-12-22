@@ -333,13 +333,11 @@ a **Chat Messages settings** window of its own, so you don't have to go through 
 - a key, if you set one for **Show/hide Chat Messages settings** in Nexus > Options > Keybinds
   (none by default).
 
-Both show the same settings, in five tabs: a change in one shows in the other at once.
+Both show the same settings, in six tabs: a change in one shows in the other at once.
 
 - **General:** **Open macro library**, **Take the tour**, **Show what's new after each update**,
-  [Check my setup](Safety-and-Troubleshooting#check-my-setup), [Game keys](Game-Keys),
-  [Wait until I've finished typing in chat](Sending-Macros#waiting-until-youve-finished-typing),
-  and the [Advanced options](Advanced-Options) box (last, since it changes what the other tabs
-  show).
+  [Check my setup](Safety-and-Troubleshooting#check-my-setup), [Game keys](Game-Keys) and
+  [Wait until I've finished typing in chat](Sending-Macros#waiting-until-youve-finished-typing).
 - **Look and language:** [Text size](#text-size), [Pie UI's colours](#pie-uis-colours), the
   [Language](Languages), and your own language files.
 - **Library:** [**Arrange the library by hand**](#how-the-library-is-ordered) (off by default),
@@ -347,8 +345,10 @@ Both show the same settings, in five tabs: a change in one shows in the other at
   **Add the example macros**, the quick menu (**Recently sent**, **Keep the quick menu open until
   I send a macro** (on by default) and **Close the quick menu after this many idle seconds** (0 =
   never): see [Sending macros](Sending-Macros#the-quick-menu-window)), and the map list the
-  filters use.
+  filters use. With Advanced options ticked, an **Advanced** section at the bottom has **Refresh
+  map list**.
 - **Backups** and **Restore:** see [Backups and Restore](Backups-and-Restore).
+- **Advanced:** the [Advanced options](Advanced-Options) box, and where the options behind it show up.
 
 The tabs are framed boxes at the top; the selected one is filled and joins the line under them.
 They stay at the top while you scroll: only the tab's contents scroll, and each tab remembers how

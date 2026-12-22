@@ -85,7 +85,7 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
   `PerfRecorder.h` is empty inline functions and nothing of it is in the DLL. Any version
   channel works: a local build keeps it when `Version.h` says Beta or Rel (owner, 2026-12-02;
   it needed a Dev version before), like the test checklists.
-- **Behind Advanced options:** on the options page (General tab, under the Advanced options
+- **Behind Advanced options:** on the options page (Advanced tab, under the Advanced options
   box), only while the box is on. Turning the box off stops a recording.
 - **What it measures, every frame while recording:** the game's frame (from one `AddonRender`
   to the next), the addon's time in it (`AddonRender`, the options page and the Quick Access

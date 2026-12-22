@@ -57,6 +57,7 @@
     "Check my setup lists what the addon needs to send, and what's missing. The send log lists your last sends and what happened to each.": "",
     "Check my setup": "",
     "Send log": "",
+    "Open the Advanced tab": "",
     "Report it on GitHub?": "",
     "The error is copied. Report it on GitHub, so it can be fixed?": "",
     "This opens the addon's bug report form in your web browser. Paste the error into it (Ctrl+V) and add what you were doing. You need a GitHub account to send it.": "",
@@ -865,12 +866,14 @@
     "Shows extra features most players never need: text file links, hotkey cooldowns, the Raw text tab, importing a whole library, Keep hotkeys on import and Refresh map list. Off: they're hidden and don't work, but nothing you set is deleted.": "",
     "%zu macro(s) linked to a text file: they can't be sent while this is off.": "",
     "%zu macro(s) with a cooldown: it's ignored while this is off.": "",
+    "These places have advanced options now:": "",
+    "Tick it and these places get advanced options:": "",
     "Map list: loading from the GW2 API...": "",
     "Map list: not loaded yet.": "",
     "Map list: %zu maps, from %s.": "",
-    "Refresh map list": "",
     "Map names for the filters' map search and {map}, in your language where the GW2 API has it. It's fetched on the first run, once a week, and when you change the language.": "",
     "The last refresh failed: %s": "",
+    "Refresh map list": "",
     "Follow Nexus (%s)": "",
     "%s (a language file: turn on language files below)": "",
     "Language": "",
@@ -1013,6 +1016,9 @@
     "Settings": "",
     "Hide on-screen buttons": "",
     "Show on-screen buttons": "",
+    "Settings, Library tab: Refresh map list, in an Advanced section at the bottom.": "",
+    "The macro editor: Raw text, the hotkey's cooldown and the text file link, in an Advanced section at the bottom.": "",
+    "The Import window: A whole library, and Keep hotkeys.": "",
     "Imported macro": "",
     "Its macros' lines hold more than %zu MB of text in all. Only the first macros, up to that much, were read.": "",
     "\"%s\" was left out: none of its lines could be read (%zu aren't in the file, %zu are for a channel this addon doesn't know).": "",
@@ -1510,6 +1516,6 @@
     "Click a heading to open or close it. Where it's active limits a macro to some maps or game modes. A hotkey sends it with one key press. A note says what it's for and is never sent.": "",
     "The quick menu": "",
     "Click the speech bubble with the lightning bolt in the Nexus bar to open this library. Right-click it for the quick menu: your favourites and recent macros, ready to send. You can set keys for both in Nexus > Options > Keybinds.": "",
-    "The addon's options are in Nexus > Options, under Chat Messages: text size, language, the trash bin, backups and more. Features for experienced players are behind the Advanced options box there. You can run this tour again from that page too.": ""
+    "The addon's options are in Nexus > Options, under Chat Messages: text size, language, the trash bin, backups and more. Features for experienced players are behind the Advanced options box, in the Advanced tab there. You can run this tour again from that page too.": ""
   }
 }

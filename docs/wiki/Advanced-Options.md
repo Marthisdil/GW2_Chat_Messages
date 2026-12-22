@@ -2,10 +2,11 @@
 
 Some features are useful to a few players and only get in the way of everyone else. They're kept
 behind one checkbox, **Advanced options**, on the addon's options page (Nexus > Options, the Chat
-Messages page, **General** tab). The **[?]** next to it opens this page.
+Messages page, or the gear in the library's toolbar), in the **Advanced** tab, the last one. The
+**[?]** next to it opens this page. Under the box, a note lists where the options behind it show up.
 
 <!-- screenshot: options-advanced.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Advanced options checkbox on the options page.*
+> 📷 *Screenshot to come: the settings' Advanced tab.*
 
 ## What the checkbox does
 
@@ -20,6 +21,7 @@ A macro linked to a text file can't be sent at all while the box is off:
   menu, and **Send now** explains instead of sending;
 - it's dimmed in the library and the quick menu, with "(advanced option)" in grey after its
   name, and its editor says why it can't be sent;
+- **Open the Advanced tab**, in its editor and in the error window, opens the settings at the box;
 - it keeps all its settings. Its hotkey is kept too, and still counts as in use: if another macro
   active in the same place has the same key, the key sends nothing there (as the editor warns).
 
@@ -48,7 +50,7 @@ changes a macro while you play, for example). Keeping them behind one box means:
 | **Raw text** tab: edit a macro's lines as plain text | Hidden: the editor shows the lines only. | [Editing macros](Editing-Macros#the-raw-text-tab) |
 | Import **A whole library**: someone else's `macros.json` into a folder of its own | Hidden: the Import window offers **Macros** and **From Blish HUD** only. | [Import and export](Import-and-Export#importing-a-whole-library) |
 | Import **Keep hotkeys** | Hidden and off: imported macros come without hotkeys. | [Import and export](Import-and-Export#2-choose-where-it-goes) |
-| **Refresh map list** button | Hidden. The map list still refreshes by itself (first run, weekly, on a language change). | [Filters](Filters#the-map-list) |
+| **Refresh map list** button (settings, **Library** tab, under **Advanced** at the bottom) | Hidden. The map list still refreshes by itself (first run, weekly, on a language change). | [Filters](Filters#the-map-list) |
 
 Your own language files used to be behind this box too. They now have their own checkbox under
 the Language dropdown, so you can use a language file without the other advanced features (see

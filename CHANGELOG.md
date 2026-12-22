@@ -5,7 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **One click to the Advanced options box.** Where a macro linked to a text file can't be sent
+  because **Advanced options** is off (the error window, the macro's editor and **Check my
+  setup**), an **Open the Advanced tab** button opens the settings at the box.
+
 ### Changed
+- **The settings have an Advanced tab** (the last one). The **Advanced options** box moved there
+  from the end of **General**, with a note of where the options behind it show up. In the
+  **Library** tab, **Refresh map list** is now under an **Advanced** heading at the bottom, which
+  only shows while the box is ticked.
 - **The settings' tabs stay at the top.** In the Settings window and on the addon's page in
   Nexus > Options, only the tab's contents scroll now, and each tab remembers how far down you
   were. The version and the links are at the end of every tab.

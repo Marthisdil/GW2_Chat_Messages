@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Tests for Advanced (the features behind the "Advanced options" checkbox).
 
+#include <string>
+
 #include <nlohmann/json.hpp>
 
 #include "Advanced.h"
@@ -72,8 +74,19 @@ static void TestFromSettings()
     CHECK(!Advanced::FromSettings({{Advanced::kSetting, 1}}));
 }
 
+static void TestPlaces()
+{
+    // Every place that shows advanced options is in the Advanced tab's note, once, with a text.
+    CHECK(Advanced::Places().size() == static_cast<size_t>(Advanced::EPlace::Count));
+    for (int i = 0; i < static_cast<int>(Advanced::EPlace::Count); i++)
+        CHECK(Advanced::Listed(static_cast<Advanced::EPlace>(i)));
+    CHECK(!Advanced::Listed(Advanced::EPlace::Count));
+    for (const Advanced::Place& p : Advanced::Places()) CHECK(p.Text && !std::string(p.Text).empty());
+}
+
 void RunAdvancedTests()
 {
+    TestPlaces();
     TestBlockedAndCooldown();
     TestCount();
     TestFromSettings();

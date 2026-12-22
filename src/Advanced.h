@@ -2,7 +2,7 @@
 #pragma once
 
 // Advanced options (docs/design.md, "Advanced options"): features most players never need, kept
-// out of sight behind one checkbox on the options page so the addon stays simple to learn. While
+// out of sight behind one checkbox (the settings' Advanced tab) so the addon stays simple to learn. While
 // the box is off, those features are hidden and don't work; nothing the user set is deleted. No
 // Nexus or ImGui dependency. Tested by tests/AdvancedTests.cpp.
 //
@@ -16,6 +16,8 @@
 // Your own language files have their own opt-in instead (Localization::kOwnFilesSetting).
 
 #include <cstddef>
+#include <cstdint>
+#include <vector>
 
 #include <nlohmann/json_fwd.hpp>
 
@@ -46,6 +48,20 @@ namespace Advanced
     };
     InUse Count(const MacroTree::Tree& aTree);
     bool AnyUses(const MacroTree::Tree& aTree);
+
+    // Where features behind the box show once it's on, besides the Advanced tab itself: a settings
+    // tab's Advanced section, or a window. A new one gets a value here and its row in Places().
+    enum class EPlace : uint8_t { LibraryTab, MacroEditor, ImportWindow, Count };
+    struct Place
+    {
+        EPlace      Where;
+        const char* Text; // the place and what it shows, a TX text (look it up before drawing)
+    };
+    // The Advanced tab's note, in the order it lists them.
+    const std::vector<Place>& Places();
+    // Whether the note names this place. A tab's Advanced section only shows when it does
+    // (Ui.cpp, AdvancedHeading), so the note can't miss one.
+    bool Listed(EPlace aPlace);
 
     // The setting as saved: off unless it's saved as true (the default for everyone).
     bool FromSettings(const nlohmann::json& aSettings);

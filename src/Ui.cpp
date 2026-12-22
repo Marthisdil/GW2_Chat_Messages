@@ -438,9 +438,11 @@ namespace
     // Opens the error window: aAction is what the user did, in their words ("Clicked Export all").
     // aFocus brings it to the front; false for errors from hotkeys and the quick menu, which happen
     // while the user is playing. Defined with the error window below.
-    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus = true, bool aSetupHint = false);
+    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus = true, bool aSetupHint = false,
+                   bool aAdvancedHint = false);
     void RunSetupCheck();               // "Check my setup", below with the settings
     void ShowSetupCheck();              // opens the Settings window at it, and runs it
+    void ShowAdvancedTab();             // opens the Settings window at its Advanced tab
     std::string SetupCheckText();       // the list as text, for the error report
     void OpenSendLog();                 // the Send log window, below with sending
     std::string SendLogReportText();    // its last entries as text, for a send failure's report
@@ -870,9 +872,9 @@ namespace
         return std::string(ModeName(h.Mode)) + ", " + (h.MapId ? MapNames::Label(h.MapId) : std::string(T("no map")));
     }
 
-    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus, bool aSetupHint)
+    void ShowError(const std::string& aAction, const std::string& aMessage, bool aFocus, bool aSetupHint, bool aAdvancedHint)
     {
-        ErrorReport::Add(s_Errors, {aAction, aMessage, NowText(), WhereText(), aSetupHint});
+        ErrorReport::Add(s_Errors, {aAction, aMessage, NowText(), WhereText(), aSetupHint, aAdvancedHint});
         if (aFocus) s_ErrorFocus = true;
     }
 
@@ -952,6 +954,11 @@ namespace
             if (ImGui::Button(T("Check my setup"))) ShowSetupCheck();
             row.Next(UiFont::ButtonWidth(T("Send log")));
             if (ImGui::Button(T("Send log"))) OpenSendLog();
+        }
+        if (e.AdvancedHint) // it needs Advanced options: one click to the box
+        {
+            ImGui::Spacing();
+            if (ImGui::Button(T("Open the Advanced tab"))) ShowAdvancedTab();
         }
         if (ok)
         {
@@ -1401,7 +1408,7 @@ namespace
                       "Turn on \"Advanced options\" on the addon's options page to send it.");
             if (held) LogHeld(aMacro, aFrom, SendLog::EResult::Refused, error);
             else LogSend(aMacro, aFrom, SendLog::EResult::Refused, error);
-            ShowError(action, error, !alert);
+            ShowError(action, error, !alert, false, true);
             if (alert) Alert(aMacro.Name + ": " + error);
             return false;
         }
@@ -5097,10 +5104,13 @@ namespace
         if (macro)
         {
             if (IsBlocked(aNode))
+            {
                 ImGui::TextColored(kWarnColor, "%s", T("This macro is linked to a text file, which is an advanced option. Advanced "
                                                        "options are off, so it can't be sent (its hotkey does nothing) and it isn't "
                                                        "kept in step with its file. Turn on \"Advanced options\" on the addon's "
                                                        "options page to use it again."));
+                if (ImGui::SmallButton(T("Open the Advanced tab"))) ShowAdvancedTab();
+            }
             if (!s_AdvancedOn && !InChains(aNode)) DrawCooldownRow(aNode); // only says so when one is kept but ignored
             DrawSendStatus();
             DrawPreview(aNode);
@@ -9484,6 +9494,7 @@ namespace
     SetupCheck::EKnown s_SetupFolder = SetupCheck::EKnown::Unknown; // the newest test write's result
     std::string s_SetupFolderError;
     bool        s_SetupTabRequest = false;       // the Settings window opens at the General tab and the check
+    bool        s_AdvancedTabRequest = false;    // the Settings window opens at the Advanced tab
     uint32_t    s_MumbleTick   = 0;              // MumbleLink's tick, and when it last moved
     double      s_MumbleTickAt = -1000.0;
 
@@ -9606,9 +9617,18 @@ namespace
     void ShowSetupCheck()
     {
         OpenSettingsWindow(true);
-        s_SettingsFocus   = true; // in front, even when it was open already
-        s_SetupTabRequest = true;
+        s_SettingsFocus      = true; // in front, even when it was open already
+        s_SetupTabRequest    = true;
+        s_AdvancedTabRequest = false;
         RunSetupCheck();
+    }
+
+    void ShowAdvancedTab()
+    {
+        OpenSettingsWindow(true);
+        s_SettingsFocus      = true;
+        s_AdvancedTabRequest = true;
+        s_SetupTabRequest    = false;
     }
 
     std::string SetupCheckText() { return SetupCheck::ToText(SetupCheck::Build(GatherSetupFacts())); }
@@ -9648,6 +9668,15 @@ namespace
         ImGui::Separator();
     }
 
+    // A settings tab's Advanced section, last in the tab: its heading, only while Advanced options
+    // are on. False: draw nothing. A tab the Advanced tab's note doesn't name gets no section.
+    bool AdvancedHeading(Advanced::EPlace aPlace)
+    {
+        if (!s_AdvancedOn || !Advanced::Listed(aPlace)) return false;
+        SettingsHeading(T("Advanced"));
+        return true;
+    }
+
     // "(?)" after the last item (under it when it doesn't fit): the longer explanation shows when
     // it's hovered.
     void HelpMarker(const char* aText)
@@ -9668,8 +9697,9 @@ namespace
     // --- The test checklists (docs/design.md, "Test checklists") ------------------------------------
     // docs/in-game-tests.md and docs/screenshots.md as they were when this DLL was built, with a
     // pass / fail / skip and a note per check and "taken" per picture, saved in checklist.json.
-    // Only in builds made on the owner's PC (CHATMSG_PERF_RECORDER), and only with Advanced
-    // options on, like the frame recorder. Not in any published release, so not in the wiki.
+    // Only in builds made on the owner's PC (CHATMSG_PERF_RECORDER), and opened only with Advanced
+    // options on, like the frame recorder; an open window stays when they're turned off, for the
+    // checks and pictures that need them off. Not in any published release, so not in the wiki.
 
 #ifdef CHATMSG_PERF_RECORDER
     bool s_TestsOpen = false; // the In-game tests window
@@ -9978,7 +10008,6 @@ namespace
     void DrawTestsWindow()
     {
         if (!s_TestsOpen) return;
-        if (!s_AdvancedOn) { s_TestsOpen = false; return; } // behind Advanced options, like the recorder
         EnsureChecklists();
         UiFont::BeforeBegin(s_TestsFit, ImVec2(620.0f, 700.0f), ImVec2(380.0f, 300.0f));
         const bool shown = ImGui::Begin(T("In-game tests###chatmsg_tests"), &s_TestsOpen, ImGuiWindowFlags_NoCollapse);
@@ -10050,7 +10079,6 @@ namespace
     void DrawShotsWindow()
     {
         if (!s_ShotsOpen) return;
-        if (!s_AdvancedOn) { s_ShotsOpen = false; return; }
         EnsureChecklists();
         UiFont::BeforeBegin(s_ShotsFit, ImVec2(560.0f, 640.0f), ImVec2(360.0f, 300.0f));
         const bool shown = ImGui::Begin(T("Screenshots needed###chatmsg_shots"), &s_ShotsOpen, ImGuiWindowFlags_NoCollapse);
@@ -10114,7 +10142,7 @@ namespace
     }
 #endif
 
-    // Settings > General > Advanced options, after the frame recorder: the two windows' buttons.
+    // Settings > Advanced, after the frame recorder: the two windows' buttons.
     void DrawChecklistButtons()
     {
 #ifdef CHATMSG_PERF_RECORDER
@@ -10169,14 +10197,16 @@ namespace
         if (!s_WaitForChat) ImGui::PopStyleVar();
     }
 
-    // "Advanced options": one box for the features most players never need (Advanced.h). [?] opens
-    // the wiki page that explains it.
+    // The Advanced tab. "Advanced options": one box for the features most players never need
+    // (Advanced.h). [?] opens the wiki page that explains it. Then where those features show
+    // (Advanced::Places), and the local builds' tools.
     void DrawAdvancedOption()
     {
         if (ImGui::Checkbox(T("Advanced options"), &s_AdvancedOn))
         {
             if (!Storage::SaveSetting(Advanced::kSetting, s_AdvancedOn)) LogF(LOGL_WARNING, "The advanced options setting couldn't be saved.");
             if (s_AdvancedOn) SyncLinks(true);  // catch up with files changed while it was off
+            if (!s_SetupItems.empty()) BuildSetupItems(); // its "Advanced options: off" line comes or goes
         }
         ImGui::SameLine();
         if (ImGui::SmallButton("[?]##advanced_help")) OpenWebPageOrError(kAdvancedHelpUrl, T("[?] next to Advanced options"));
@@ -10196,6 +10226,14 @@ namespace
             if (in.Cooldowns > 0)
                 ImGui::TextColored(kWarnColor, T("%zu macro(s) with a cooldown: it's ignored while this is off."), in.Cooldowns);
         }
+        ImGui::Spacing();
+        ImGui::TextUnformatted(s_AdvancedOn ? T("These places have advanced options now:")
+                                            : T("Tick it and these places get advanced options:"));
+        for (const Advanced::Place& p : Advanced::Places())
+        {
+            ImGui::Bullet();
+            ImGui::TextWrapped("%s", Localization::Lookup(p.Text));
+        }
         DrawFrameRecorder();
         DrawChecklistButtons();
 #ifdef CHATMSG_CHAR_LAB
@@ -10203,13 +10241,11 @@ namespace
 #endif
     }
 
-    // The options page's map list: when the GW2 API's list was last fetched, and a button to do
-    // it again now (it's also fetched on the first run, weekly, and when the language changes).
+    // The options page's map list: when the GW2 API's list was last fetched (on the first run,
+    // weekly, and when the language changes; Refresh map list is in the tab's Advanced section).
     void DrawMapListOptions()
     {
         const MapNames::State st = MapNames::GetState();
-        UiFont::Row row;
-        ImGui::AlignTextToFramePadding();
         if (st.Refreshing) ImGui::TextUnformatted(T("Map list: loading from the GW2 API..."));
         else if (st.Listed == 0) ImGui::TextUnformatted(T("Map list: not loaded yet."));
         else
@@ -10220,14 +10256,17 @@ namespace
             if (localtime_s(&local, &t) == 0) std::strftime(when, sizeof(when), "%Y-%m-%d %H:%M", &local);
             ImGui::Text(T("Map list: %zu maps, from %s."), st.Listed, when);
         }
-        if (!st.Refreshing && s_AdvancedOn) // an advanced option: the list refreshes by itself anyway
-        {
-            row.Next(UiFont::ButtonWidth(T("Refresh map list")));
-            if (ImGui::SmallButton(T("Refresh map list"))) MapNames::RefreshNow();
-        }
         HelpMarker(T("Map names for the filters' map search and {map}, in your language where the GW2 API has "
                      "it. It's fetched on the first run, once a week, and when you change the language."));
         if (!st.LastError.empty()) ImGui::TextColored(kWarnColor, T("The last refresh failed: %s"), st.LastError.c_str());
+    }
+
+    // The Library tab's Advanced section: the list refreshes by itself anyway.
+    void DrawLibraryAdvanced()
+    {
+        if (!AdvancedHeading(Advanced::EPlace::LibraryTab)) return;
+        if (MapNames::GetState().Refreshing) ImGui::TextDisabled("%s", T("Map list: loading from the GW2 API..."));
+        else if (ImGui::Button(T("Refresh map list"))) MapNames::RefreshNow();
     }
 
     void DrawLanguageOptions()
@@ -11048,6 +11087,12 @@ namespace
                     ImGui::TextDisabled("%s", i.Detail.c_str());
                     ImGui::Unindent();
                 }
+                if (i.Advanced)
+                {
+                    ImGui::Indent();
+                    if (ImGui::SmallButton(T("Open the Advanced tab"))) ShowAdvancedTab();
+                    ImGui::Unindent();
+                }
             }
         }
         ImGui::PopTextWrapPos();
@@ -11322,10 +11367,6 @@ namespace
 
             SettingsHeading(T("Sending macros"));
             DrawChatWaitOption();
-
-            // Last on the first tab: it changes what the other tabs show.
-            SettingsHeading(T("Advanced options"));
-            DrawAdvancedOption();
             EndSettingsPage();
             ImGui::EndTabItem();
         }
@@ -11459,6 +11500,7 @@ namespace
 
             SettingsHeading(T("Map list"));
             DrawMapListOptions();
+            DrawLibraryAdvanced();
             EndSettingsPage();
             ImGui::EndTabItem();
         }
@@ -11473,6 +11515,21 @@ namespace
         {
             BeginSettingsPage();
             DrawRestoreOptions();
+            EndSettingsPage();
+            ImGui::EndTabItem();
+        }
+        // Last. The errors that need the box open our window here (ShowAdvancedTab).
+        const bool advancedHere = aOwnWindow && s_AdvancedTabRequest;
+        if (SettingsTab(T("Advanced###chatmsg_tab_advanced"), advancedHere ? ImGuiTabItemFlags_SetSelected : 0))
+        {
+            BeginSettingsPage();
+            if (advancedHere)
+            {
+                ImGui::SetScrollY(0.0f); // the box is at the top
+                s_AdvancedTabRequest = false;
+            }
+            SettingsHeading(T("Advanced options"), true);
+            DrawAdvancedOption();
             EndSettingsPage();
             ImGui::EndTabItem();
         }
@@ -11609,6 +11666,7 @@ void Ui::Init()
     s_SetupFolderSeq  = 0;
     s_SetupFolder     = SetupCheck::EKnown::Unknown;
     s_SetupTabRequest = false;
+    s_AdvancedTabRequest = false;
     s_SettingsFocus   = false;
     s_SendLog.Clear(); // memory only: a new start begins empty
     s_ShowSendLog     = false;
@@ -11775,6 +11833,7 @@ void Ui::Shutdown()
     s_SetupFolderSeq  = 0;
     s_SetupFolder     = SetupCheck::EKnown::Unknown;
     s_SetupTabRequest = false;
+    s_AdvancedTabRequest = false;
     s_SettingsFocus   = false;
     s_SendLog.Clear(); // memory only: a new start begins empty
     s_ShowSendLog     = false;

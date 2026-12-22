@@ -61,7 +61,8 @@ the first run, once a week, when you change the language, and after a game updat
 after the addon notices the new game build, and once more a day later, since new maps can reach
 the API a little after the patch). The addon's page in **Nexus >
 Options** shows how many maps it knows and from when. With [Advanced options](Advanced-Options)
-ticked it also has a **Refresh map list** button to fetch it again now. If a refresh fails (no internet, the API is down), the old list is kept and
+ticked, its **Library** tab also has a **Refresh map list** button, under **Advanced** at the
+bottom, to fetch it again now. If a refresh fails (no internet, the API is down), the old list is kept and
 the page says why.
 
 <!-- screenshot: options-map-list.png (docs/screenshots.md) -->

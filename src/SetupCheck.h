@@ -68,6 +68,7 @@ namespace SetupCheck
         EState      State = EState::Ok;
         std::string Title;  // "Chat key: set"
         std::string Detail; // what it means, and what to do ("" for nothing more to say)
+        bool        Advanced = false; // it needs Advanced options: the list offers a button to their tab
     };
 
     // The checks, in the order they're shown: what sending needs first.

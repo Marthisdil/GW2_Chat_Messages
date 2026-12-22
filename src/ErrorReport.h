@@ -20,6 +20,7 @@ namespace ErrorReport
         std::string When;    // local time, "2026-11-21 14:03:22"
         std::string Where;   // where in game, e.g. "PvE, Lion's Arch (50)" ("" if unknown)
         bool        SetupHint = false; // a send failed: the window offers "Check my setup"
+        bool        AdvancedHint = false; // Advanced options are off: the window offers their tab
     };
 
     // The text copied to the clipboard: addon and version, time, what was done, the error, where,
