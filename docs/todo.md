@@ -472,8 +472,7 @@ Process:
 4. Look for per-frame work that can be cached (key on what it depends on: `s_TreeGen`, the
    selection, the text size; rebuild at least every `kCacheRefreshSec`), or skipped when nothing
    changed. Behaviour and texts stay the same.
-5. Build, `tools
-un_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
+5. Build, `tools\run_tests.ps1`, re-record X6 the same way and compare with the 0.55 ms. The PR
    body has the before/after numbers and the "Render-thread budget:" line; `/code-review`
    medium; update `Frame-Rate.md` with the new numbers; X6 goes back as a re-test in
    `docs/in-game-tests.md` in that PR.
