@@ -35,6 +35,9 @@ When a macro couldn't be sent, the window also has a **Check my setup** button (
 see [Sending macros](Sending-Macros#send-log)), and **Copy to clipboard** adds the setup check's
 list and your last 10 sends to the copied text.
 
+When the macro is linked to a text file while [Advanced options](Advanced-Options) are off, the
+window has an **Open the Advanced tab** button instead, which opens the settings at that box.
+
 The window stays in front of the library until you click **OK**, even if you click in the
 library meanwhile. Errors from a hotkey or the quick menu also show a Nexus alert, and their
 window opens without taking focus, so you can keep playing and read it later.

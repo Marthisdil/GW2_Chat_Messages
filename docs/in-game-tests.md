@@ -920,7 +920,9 @@ K) and **Advanced options** off:
   **Advanced**, and the error stays until **OK**. Press the macro's hotkey (if it has one): the
   same button in the error window, and nothing is sent;
 - **General** > *Check my setup* > **Check now**: the yellow "Advanced options: off" line has the
-  button, and it switches the tab. On Nexus' page the same button opens our own window;
+  button, and it switches the tab. Tick the box and go back to **General**: the line is gone from
+  the list without another **Check now**; untick it: it's back. On Nexus' page the same button
+  opens our own window;
 - pick **Library**, close the window and open it with the gear: it's still on **Library** (not
   pulled back to **Advanced**);
 - tick the box: the note and its button are gone, and **Send now** works. Another error (New > Folder

@@ -10206,6 +10206,7 @@ namespace
         {
             if (!Storage::SaveSetting(Advanced::kSetting, s_AdvancedOn)) LogF(LOGL_WARNING, "The advanced options setting couldn't be saved.");
             if (s_AdvancedOn) SyncLinks(true);  // catch up with files changed while it was off
+            if (!s_SetupItems.empty()) BuildSetupItems(); // its "Advanced options: off" line comes or goes
         }
         ImGui::SameLine();
         if (ImGui::SmallButton("[?]##advanced_help")) OpenWebPageOrError(kAdvancedHelpUrl, T("[?] next to Advanced options"));
