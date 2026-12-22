@@ -229,7 +229,7 @@
     "Copy to chain...": "In Kette kopieren...",
     "Puts a copy at the end of a chain (without a hotkey or cooldown). This macro stays where it is.": "Legt eine Kopie ans Ende einer Kette (ohne Tastenkürzel und Abklingzeit). Dieses Makro bleibt, wo es ist.",
     "Make a chain from this folder": "Aus diesem Ordner eine Kette machen",
-    "Makes a new chain under Chains with a copy of every macro in this folder (and its folders), in order.\nThe folder isn't changed. The copies have no hotkeys or cooldowns.": "Erstellt unter Ketten eine neue Kette mit einer Kopie jedes Makros in diesem Ordner (und seinen Ordnern), in dieser Reihenfolge.\nDer Ordner bleibt unverändert. Die Kopien haben keine Tastenkürzel und keine Abklingzeiten.",
+    "Makes a new chain under Chains with a copy of every macro in this folder (and its folders), in order.\nThe folder isn't changed. The copies have no hotkeys or cooldowns, and always send all their lines.": "Erstellt unter Ketten eine neue Kette mit einer Kopie jedes Makros in diesem Ordner (und seinen Ordnern), in dieser Reihenfolge.\nDer Ordner bleibt unverändert. Die Kopien haben keine Tastenkürzel und keine Abklingzeiten und senden immer alle ihre Zeilen.",
     "Export": "Exportieren",
     "Save as a .json file": "Als .json-Datei speichern",
     "Save as a .txt file": "Als .txt-Datei speichern",

@@ -94,8 +94,8 @@ folders is level 6.
   of the chain and the original stays where it is. If the chain already has a macro with that
   name, the copy is named "Name (2)".
 - Right-click a library folder > **Make a chain from this folder**: a new chain at the top of
-  Chains with a copy of every macro in the folder and in its sub-folders, in order. The folder
-  isn't changed.
+  Chains with a copy of every macro in the folder and in its sub-folders, in order. The copies lose
+  the same things as below. The folder isn't changed.
 
 <!-- screenshot: move-to-chain.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Move to chain... window.*
@@ -130,8 +130,8 @@ A-Z order never touches a chain's macros. A chain's details show its macros in a
 ## A chain's note
 
 A chain's details have a **Note** section, like a [macro's](Editing-Macros#note): what the chain is
-for, when the meta starts, who it's for. Click **Note: none** to open it and type in the box. It's
-never typed into chat. You see it in grey when you hover the chain's title or main button in
+for, when the meta starts, who it's for. Type in its box (click the section's header to
+fold it away). It's never typed into chat. You see it in grey when you hover the chain's title or main button in
 [its window](#the-chain-window-on-the-screen), or its row in the [quick menu](#the-quick-menu),
 and the library's search finds it ("(found in its note)"). It can have up to 10 lines and 1000
 bytes, and it's exported and imported with the chain. Folders of chains have no note.

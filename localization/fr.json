@@ -229,7 +229,7 @@
     "Copy to chain...": "Copier vers une chaîne...",
     "Puts a copy at the end of a chain (without a hotkey or cooldown). This macro stays where it is.": "Place une copie à la fin d'une chaîne (sans raccourci ni temps de recharge). Cette macro reste où elle est.",
     "Make a chain from this folder": "Créer une chaîne à partir de ce dossier",
-    "Makes a new chain under Chains with a copy of every macro in this folder (and its folders), in order.\nThe folder isn't changed. The copies have no hotkeys or cooldowns.": "Crée une nouvelle chaîne sous Chaînes avec une copie de chaque macro de ce dossier (et de ses dossiers), dans l'ordre.\nLe dossier n'est pas modifié. Les copies n'ont ni raccourci ni temps de recharge.",
+    "Makes a new chain under Chains with a copy of every macro in this folder (and its folders), in order.\nThe folder isn't changed. The copies have no hotkeys or cooldowns, and always send all their lines.": "Crée une nouvelle chaîne sous Chaînes avec une copie de chaque macro de ce dossier (et de ses dossiers), dans l'ordre.\nLe dossier n'est pas modifié. Les copies n'ont ni raccourci ni temps de recharge et envoient toujours toutes leurs lignes.",
     "Export": "Exporter",
     "Save as a .json file": "Enregistrer en fichier .json",
     "Save as a .txt file": "Enregistrer en fichier .txt",

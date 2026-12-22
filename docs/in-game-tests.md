@@ -608,8 +608,8 @@ this build back: everything is there and editable. Then delete every chain and f
 and empty them from the trash bin: `macros.json` says `"format": 1` and has no `"chains"`.
 
 **AP15. A chain's note.** *(new, 2026-12-22)* Run it with **Advanced options** off, then on: it's
-the same. Select `Meta`: under **Where it's active** is **Note: none**. Open it: a grey text says
-what it's for, with a box about 3 lines tall. Type `Starts at 01:00 UTC`, Enter, `Bring a tag`;
+the same. Select `Meta`: under **Where it's active** is **Note: none**, open unless you
+folded it before: a grey text says what it's for, with a box about 3 lines tall. Type `Starts at 01:00 UTC`, Enter, `Bring a tag`;
 close the section: its header says "Note: Starts at 01:00 UTC...". Select another chain and come
 back: each keeps its own. Then:
 - tick `Meta`'s **Show a button on the screen** and hover the window's title and its main button:

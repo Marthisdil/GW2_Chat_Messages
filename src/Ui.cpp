@@ -2821,7 +2821,7 @@ namespace
             if (ImGui::MenuItem(T("Make a chain from this folder"))) s_Pending = {EAction::MakeChain, aNode.Id};
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Makes a new chain under Chains with a copy of every macro in this folder (and its folders), in order.\n"
-                                          "The folder isn't changed. The copies have no hotkeys or cooldowns."));
+                                          "The folder isn't changed. The copies have no hotkeys or cooldowns, and always send all their lines."));
         }
         if (ImGui::BeginMenu(T("Export")))
         {
