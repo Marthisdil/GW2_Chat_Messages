@@ -1436,7 +1436,8 @@ namespace
         // others are emptied, so Sender and SendPlan are unchanged and "Line 3" stays line 3.
         std::vector<Line> pickedLines;
         size_t pick = RandomLine::kNone;
-        if (aMacro.RandomLine)
+        const bool random = SendsRandomLine(aMacro); // never a chain's step: it sends every line
+        if (random)
         {
             const SendPlan::Plan check = SendPlan::Build(aMacro.Lines, false, {});
             if (!check.Error.empty()) error = check.Error;
@@ -1452,10 +1453,10 @@ namespace
         // game a moment ago counts (in-game check AJ9). Only file dates are looked at unless one
         // changed, and that on the writer thread.
         if (error.empty()) KeyFiles::Refresh(ImGui::GetTime(), 0.0);
-        if (error.empty() && Sender::Start(aMacro.Id, aMacro.RandomLine ? pickedLines : aMacro.Lines, error))
+        if (error.empty() && Sender::Start(aMacro.Id, random ? pickedLines : aMacro.Lines, error))
         {
             s_SendPick = {};
-            if (aMacro.RandomLine)
+            if (random)
             {
                 s_LastPick[aMacro.Id] = pick;
                 s_SendPick = {aMacro.Id, pick + 1, aMacro.Lines.size()};
@@ -2425,12 +2426,13 @@ namespace
     size_t ChainCount(); // with the Chains node, below
 
     // Whether moving this macro into a chain takes something away: its hotkey, cooldown,
-    // favourite mark (and pin) or on-screen button. Only then the move asks first.
+    // favourite mark (and pin), on-screen button or "Send one line at random". Only then the move
+    // asks first.
     bool LosesInChain(const Node& aNode)
     {
         return aNode.IsMacro() && !InChains(aNode) &&
                (!aNode.Hotkey.Empty() || aNode.CooldownSec > 0 || aNode.Favourite || s_Tree.IsPinned(aNode.Id) ||
-                HasScreenButton(aNode.Id));
+                HasScreenButton(aNode.Id) || aNode.RandomLine);
     }
 
     // What it loses, one sentence each, for the pop-up and the Move to window.
@@ -2443,6 +2445,7 @@ namespace
         if (aNode.CooldownSec > 0) out.push_back(Fmt(T("Its cooldown of %d s is removed."), aNode.CooldownSec));
         if (aNode.Favourite || s_Tree.IsPinned(aNode.Id)) out.push_back(T("It's no longer a favourite."));
         if (HasScreenButton(aNode.Id)) out.push_back(T("Its on-screen button is hidden."));
+        if (aNode.RandomLine) out.push_back(T("It no longer sends one line at random: in a chain, all its lines are sent."));
         if (!out.empty()) out.push_back(T("Moving it out of the chain later doesn't bring these back."));
         return out;
     }
@@ -4884,24 +4887,28 @@ namespace
         ImGui::Unindent();
     }
 
-    // The note: what the macro is for, never sent. The box keeps what's typed (spaces at the end
-    // too) while it's being edited; the macro gets the cleaned text (Tree::CleanNote).
+    // The note: what the macro (or chain) is for, never sent. The box keeps what's typed (spaces at
+    // the end too) while it's being edited; the item gets the cleaned text (Tree::CleanNote).
     std::string s_NoteBuf;
     uint64_t    s_NoteForId   = 0;
     bool        s_NoteEditing = false;
 
-    void DrawNote(Node& aMacro)
+    void DrawNote(Node& aItem)
     {
         // Once it isn't being edited, the box shows what was kept (cut, merged lines, no end spaces).
-        if (s_NoteForId != aMacro.Id || (!s_NoteEditing && s_NoteBuf != aMacro.Note))
+        if (s_NoteForId != aItem.Id || (!s_NoteEditing && s_NoteBuf != aItem.Note))
         {
-            s_NoteBuf     = aMacro.Note;
-            s_NoteForId   = aMacro.Id;
+            s_NoteBuf     = aItem.Note;
+            s_NoteForId   = aItem.Id;
             s_NoteEditing = false;
         }
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-        ImGui::TextWrapped(T("What it's for, or when to use it. Never typed into chat: it's shown in the quick "
-                             "menu's preview and found by the search. At most %zu lines and %zu bytes."),
+        ImGui::TextWrapped(aItem.IsChain()
+                               ? T("What the chain is for, or when to use it. Never typed into chat: it's shown when you hover "
+                                   "the chain in its on-screen window or the quick menu, and found by the library's search. "
+                                   "At most %zu lines and %zu bytes.")
+                               : T("What it's for, or when to use it. Never typed into chat: it's shown in the quick "
+                                   "menu's preview and found by the search. At most %zu lines and %zu bytes."),
                            kMaxNoteLines, kMaxNoteLength);
         ImGui::PopStyleColor();
         const ImGuiStyle& style = ImGui::GetStyle();
@@ -4909,15 +4916,26 @@ namespace
         if (InputStringMultiline("##note", s_NoteBuf, ImVec2(-1.0f, height)))
         {
             const std::string clean = Tree::CleanNote(s_NoteBuf);
-            if (clean != aMacro.Note)
+            if (clean != aItem.Note)
             {
-                aMacro.Note = clean;
+                aItem.Note = clean;
                 MarkDirty();
             }
         }
         s_NoteEditing = ImGui::IsItemActive();
         if (s_NoteBuf.size() > kMaxNoteLength)
             ImGui::TextColored(kWarnColor, T("A note can be at most %zu bytes long: the rest isn't kept."), kMaxNoteLength);
+    }
+
+    // The folding Note section, in a macro's editor and a chain's details (open or closed together).
+    void DrawNoteSection(Node& aItem)
+    {
+        const std::string note = aItem.Note.empty() ? std::string(T("Note: none"))
+                                                    : Fmt(T("Note: %s"), EditorLayout::ShortNote(aItem.Note).c_str());
+        if (!Section(note, nullptr, s_Sections.Note, "##sec_note")) return;
+        ImGui::Indent();
+        DrawNote(aItem);
+        ImGui::Unindent();
     }
 
     // "Hotkey and favourite: Ctrl+F1, favourite" and its warning (a hotkey that can't work, or
@@ -4994,7 +5012,7 @@ namespace
         }
         ImGui::BeginGroup();
         DrawLinesHeader(aMacro);
-        DrawRandomLine(aMacro);
+        if (!InChains(aMacro)) DrawRandomLine(aMacro); // a chain's step always sends every line
         if (s_EditMode == EEditMode::Lines) DrawLinesEditor(aMacro);
         else DrawRawEditor(aMacro);
         ImGui::EndGroup();
@@ -5023,14 +5041,7 @@ namespace
             ImGui::Unindent();
         }
 
-        const std::string note = aMacro.Note.empty() ? std::string(T("Note: none"))
-                                                     : Fmt(T("Note: %s"), EditorLayout::ShortNote(aMacro.Note).c_str());
-        if (Section(note, nullptr, s_Sections.Note, "##sec_note"))
-        {
-            ImGui::Indent();
-            DrawNote(aMacro);
-            ImGui::Unindent();
-        }
+        DrawNoteSection(aMacro);
         ImGui::EndGroup();
         TourMark(Welcome::ETarget::Sections);
 
@@ -5138,7 +5149,7 @@ namespace
         if (ImGui::Button(T("New folder for chains"))) s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewFolder};
     }
 
-    // A chain's details: its macros in order, its colour and filter, and New macro inside.
+    // A chain's details: its macros in order, its colour, filter and note, and New macro inside.
     void DrawChainDetails(Node& aChain)
     {
         ImGui::TextDisabled(T("Chain with %zu macro(s), sent in this order:"), aChain.Children.size());
@@ -5176,6 +5187,7 @@ namespace
         DrawScreenButtonBox(aChain);
         DrawFolderColourRow(aChain);
         DrawFilters(aChain);
+        DrawNoteSection(aChain);
         ImGui::Spacing();
         if (ImGui::Button(T("New macro inside")))
             s_Pending = {EAction::OpenName, 0, aChain.Id, EDrop::Into, 0, ENameMode::NewMacro};
@@ -6854,14 +6866,21 @@ namespace
 
     constexpr size_t kChainTipTitles = 20; // the chain's titles listed in a tooltip, around the current step
 
-    // The hover text of a chain's button: which step it is, why it can't be sent (the main button),
-    // that macro's note and lines, the chain's titles with "you are here", and what a click does.
+    // The hover text of a chain's button: the chain's own note (for the current step only: Prev,
+    // Next and Start over show another step, and stay short), which step it is, why it can't be sent
+    // (the main button), that macro's note and lines, the chain's titles with "you are here", and
+    // what a click does.
     void ChainTooltip(const Node& aChain, int aShow, int aCurrent, OnScreenButtons::EState aState, const char* aClick, const char* aMore)
     {
         using OnScreenButtons::EState;
         ImGui::BeginTooltip();
         UiFont::PushTooltipWrap();
         ImGui::TextDisabled(T("Chain: %s"), aChain.Name.c_str());
+        if (aShow == aCurrent && !aChain.Note.empty())
+        {
+            ImGui::TextDisabled("%s", aChain.Note.c_str()); // never sent: grey
+            ImGui::Separator();
+        }
         const size_t count = aChain.Children.size();
         const Node* m = aShow >= 0 && static_cast<size_t>(aShow) < count ? aChain.Children[static_cast<size_t>(aShow)].get() : nullptr;
         if (!m) ImGui::TextDisabled("%s", T("No macros in this chain yet: add some in the library."));
@@ -7586,6 +7605,9 @@ namespace
         if (s_MoveToMode != EMoveTo::CopyToChain && s_MoveToPicked && pickedOk)
             if (const Node* pick = s_Tree.Find(s_MoveToPick); pick && pick->IsChain() && LosesInChain(*node))
                 for (const std::string& line : ChainLossLines(*node)) ImGui::TextColored(kWarnColor, "%s", line.c_str());
+        // A copy leaves the macro as it is, but the copy sends more than it does: say so.
+        if (s_MoveToMode == EMoveTo::CopyToChain && s_MoveToPicked && pickedOk && node->RandomLine)
+            ImGui::TextColored(kWarnColor, "%s", T("The copy doesn't send one line at random: in a chain, all its lines are sent."));
 
         const bool canMove = s_MoveToPicked && pickedOk;
         if (!canMove) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, st.Alpha * 0.5f);

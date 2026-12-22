@@ -561,6 +561,7 @@ namespace
                         existing->GameModes = src.GameModes; // a replaced folder takes the import's filter
                         existing->MapIds    = src.MapIds;
                         existing->Colour    = src.Colour; // and its colour
+                        existing->Note      = src.Note;   // a chain's, as it came (its macros say where they're from)
                         existing->Extra     = src.Extra;
                         ApplyItems(aTree, *existing, item.Children, aOpt, aCount);
                     }
@@ -586,13 +587,14 @@ namespace
                 added->GameModes = src.GameModes; // its filter comes along
                 added->MapIds    = src.MapIds;
                 added->Colour    = src.Colour; // its colour too
+                added->Note      = src.Note;   // a chain's, as it came (its macros say where they're from)
                 added->Extra     = src.Extra;
                 ApplyItems(aTree, *added, item.Children, aOpt, aCount);
             }
             else
             {
                 CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
-                if (aDest.IsChain()) MacroTree::StripForChain(*added); // chains have no hotkeys or cooldowns
+                if (aDest.IsChain()) MacroTree::StripForChain(*added); // no hotkey, cooldown or random line in a chain
             }
         }
     }

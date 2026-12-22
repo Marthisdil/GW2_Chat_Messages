@@ -28,12 +28,13 @@ namespace
         return !aText.empty() && Search::Fold(aText).find(aFoldedQuery) != std::string::npos;
     }
 
-    // The texts a node is searched by, in NodeMatches' order: a folder's name; a macro's name,
-    // each line's text and recipient, its note, and its hotkey as stored and as shown.
+    // The texts a node is searched by, in NodeMatches' order: a folder's name; a chain's name
+    // and note; a macro's name, each line's text and recipient, its note, and its hotkey as stored and as shown.
     template <typename F>
     void ForEachText(const MacroTree::Node& aNode, F&& aDo)
     {
         aDo(aNode.Name);
+        if (aNode.IsChain()) aDo(aNode.Note);
         if (!aNode.IsMacro()) return;
         for (const MacroTree::Line& l : aNode.Lines)
         {
@@ -197,6 +198,7 @@ bool Search::NodeMatches(const MacroTree::Node& aNode, const std::string& aFolde
 {
     if (aFoldedQuery.empty()) return false;
     if (Contains(aNode.Name, aFoldedQuery)) return true;
+    if (aNode.IsChain()) return Contains(aNode.Note, aFoldedQuery); // a chain's own note
     if (!aNode.IsMacro()) return false;
     for (const MacroTree::Line& l : aNode.Lines)
         if (Contains(l.Message, aFoldedQuery) || Contains(l.WhisperTo, aFoldedQuery)) return true;

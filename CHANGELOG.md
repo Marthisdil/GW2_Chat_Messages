@@ -9,8 +9,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **One click to the Advanced options box.** Where a macro linked to a text file can't be sent
   because **Advanced options** is off (the error window, the macro's editor and **Check my
   setup**), an **Open the Advanced tab** button opens the settings at the box.
+- **A note on a chain.** A chain's details have a **Note** section, like a macro's: what the chain
+  is for, when it starts, and so on. It's never typed into chat. It shows in grey when you hover
+  the chain in its on-screen window or in the quick menu, the library's search finds it, and it's
+  exported and imported with the chain.
 
 ### Changed
+- **No Send one line at random in chains.** The box isn't shown for a chain's macros any more: a
+  step always sends all its lines. A macro moved or copied into a chain loses the option (moving it
+  asks first and says so), and moving it out again doesn't bring it back. **If a macro already in
+  one of your chains had it ticked, it now sends all its lines.**
 - **The settings have an Advanced tab** (the last one). The **Advanced options** box moved there
   from the end of **General**, with a note of where the options behind it show up. In the
   **Library** tab, **Refresh map list** is now under an **Advanced** heading at the bottom, which

@@ -128,7 +128,7 @@ of:
 - a folder's or macro's **name**,
 - the **text of a macro's lines**, or a whisper's **recipient**,
 - a **hotkey**, like `ctrl+f1`,
-- a macro's [note](Editing-Macros#note).
+- a macro's [note](Editing-Macros#note), or a [chain's](Chained-Macros#a-chains-note).
 
 Case and accents don't matter: `cafe` finds `Café`. While you search:
 

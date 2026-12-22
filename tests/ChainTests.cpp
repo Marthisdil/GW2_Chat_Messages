@@ -171,6 +171,115 @@ namespace
         CHECK(r.Ok && r.Target->Parent == l.formup && r.Target->Name == "A (2)" && l.formup->Children[1].get() == r.Target);
     }
 
+    // "Send one line at random" is never on in a chain (owner, 2026-12-19): every way in clears it,
+    // and a send ignores one that's still set.
+    void TestNoRandomLine()
+    {
+        Lib l;
+        l.ready->RandomLine = true;
+        l.gors->RandomLine  = true;
+        CHECK(SendsRandomLine(*l.ready));
+        Result r = l.t.CopyToChain(*l.ready, *l.solo);
+        CHECK(r.Ok && !r.Target->RandomLine && l.ready->RandomLine); // the original keeps it
+        r = l.t.MakeChainFromFolder(*l.raids, nullptr);
+        CHECK(r.Ok && r.Target->Children.size() == 2);
+        for (const auto& c : r.Target->Children) CHECK(!c->RandomLine);
+        CHECK(l.ready->RandomLine && l.gors->RandomLine);
+        // Moved in: off, and moved out again it stays off.
+        CHECK(l.t.Move(*l.gors, *l.solo, EDrop::Into).Ok && !l.gors->RandomLine);
+        CHECK(l.t.Move(*l.gors, *l.raids, EDrop::Into).Ok && !l.gors->RandomLine);
+        // A stale flag on a step: the send ignores it, and it's gone after a save and a load.
+        l.a->RandomLine = true;
+        CHECK(!SendsRandomLine(*l.a));
+        Tree back;
+        std::vector<std::string> w;
+        CHECK(back.FromJson(l.t.ToJson(), &w) && w.empty());
+        CHECK(back.Find(l.a->Id) && !back.Find(l.a->Id)->RandomLine);
+        CHECK(back.Find(l.ready->Id) && back.Find(l.ready->Id)->RandomLine); // the library's stays
+        // Imported into a chain: off too.
+        Exchange::Package p = Exchange::FromJsonText(R"({"format":2,"kind":"export","root":{"children":[]},
+            "chains":{"children":[{"type":"chain","id":"0000000000000001","name":"R","children":[
+              {"type":"macro","id":"0000000000000002","name":"S","random_line":true,"lines":[]}]}]}})");
+        Tree mine;
+        Exchange::Options o;
+        Exchange::Apply(mine, mine.Root(), Exchange::BuildPlan(mine, mine.Root(), p.Items, o), o);
+        const Node* c = Child(mine.Chains(), "R");
+        CHECK(c && c->Children.size() == 1 && !c->Children[0]->RandomLine);
+    }
+
+    // A chain's own note: saved as "chain_note" (docs/design.md, "Chained macros", "A chain's note").
+    void TestChainNote()
+    {
+        Lib l;
+        CHECK(l.t.ToJson().dump().find("chain_note") == std::string::npos); // none: not written
+        l.formup->Note = "Starts at 01:00 UTC\nF\xC3\xBCr alle"; // Für
+        const json j = l.t.ToJson();
+        const json& jc = j["chains"]["children"][0]["children"][0];
+        // Not "note": a version from before this would drop that, but keeps a name it doesn't know.
+        CHECK(jc.value("chain_note", "") == l.formup->Note && !jc.contains("note"));
+        CHECK(j.value("format", 0) == kFormatWithChains); // additive
+        Tree back;
+        std::vector<std::string> w;
+        CHECK(back.FromJson(j, &w) && w.empty() && back.ToJson() == j);
+        CHECK(back.Find(l.formup->Id) && back.Find(l.formup->Id)->Note == l.formup->Note && !back.Find(l.formup->Id)->Extra);
+        TreeCopier copier;
+        copier.Start(l.t);
+        while (!copier.Step(1)) {}
+        CHECK(copier.Take()->ToJson() == j);
+
+        // The library's search finds it, with and without the fold cache.
+        CHECK(Search::NodeMatches(*l.formup, Search::Fold("fur alle")) && !Search::NodeMatches(*l.solo, Search::Fold("fur alle")));
+        Search::FoldCache cache;
+        for (Search::FoldCache* c : {static_cast<Search::FoldCache*>(nullptr), &cache})
+        {
+            Search::Result r;
+            Search::Run(l.t.Root(), &l.t.Chains(), "01:00 utc", Search::Where{}, r, c);
+            CHECK(r.Matches.count(l.formup->Id) && r.FolderMatches == 1 && r.MacroMatches == 0 && r.Visible.count(l.a->Id));
+        }
+
+        // In the bin and back.
+        l.t.MoveToTrash(*l.formup, "2026-12-22T10:00:00Z");
+        Tree binned;
+        CHECK(binned.FromJson(l.t.ToJson()) && binned.Trash().size() == 1);
+        if (binned.Trash().size() == 1)
+        {
+            const Result r = binned.Restore(0, ERestoreTo::Original);
+            CHECK(r.Ok && r.Target->Note == "Starts at 01:00 UTC\nF\xC3\xBCr alle");
+        }
+
+        // Exported and imported as it is: "Note where it came from" is for the macros' notes only.
+        Lib e;
+        e.formup->Note = std::string(kMaxNoteLength, 'x');
+        e.a->Note      = "step";
+        Exchange::Package p = Exchange::FromJsonText(Exchange::ExportJson({e.formup}).dump());
+        CHECK(p.Ok() && p.Warnings.empty());
+        Tree mine;
+        Exchange::Options o;
+        o.SourceNote = "Imported from a test.";
+        Exchange::Plan plan = Exchange::BuildPlan(mine, mine.Root(), p.Items, o);
+        CHECK(plan.NotesCut == 0 && plan.FromNewer == 0);
+        Exchange::Apply(mine, mine.Root(), plan, o);
+        Node* got = const_cast<Node*>(Child(mine.Chains(), "Formups"));
+        CHECK(got && got->Note == e.formup->Note && Child(*got, "A")->Note == "Imported from a test.\nstep");
+        // Replacing a chain takes the import's note.
+        if (got) got->Note = "mine";
+        o.FolderConflict = Exchange::EChoice::Replace;
+        Exchange::Apply(mine, mine.Root(), Exchange::BuildPlan(mine, mine.Root(), p.Items, o), o);
+        CHECK(got && got->Note == e.formup->Note);
+
+        // Untrusted: cleaned, cut with a warning, and only text; a folder of chains has none.
+        json bad = json::parse(R"({"format":2,"root":{"children":[]},"chains":{"children":[
+            {"type":"chain","id":"0000000000000001","name":"Long","children":[]},
+            {"type":"chain","id":"0000000000000002","name":"Number","chain_note":42,"children":[]},
+            {"type":"folder","id":"0000000000000003","name":"F","chain_note":"x","children":[]}]}})");
+        bad["chains"]["children"][0]["chain_note"] = "tab\there " + std::string(2000, 'x');
+        Tree t;
+        w.clear();
+        CHECK(t.FromJson(bad, &w) && w.size() == 1 && w[0].find("Long") != std::string::npos);
+        CHECK(Child(t.Chains(), "Long")->Note.size() == kMaxNoteLength && Child(t.Chains(), "Long")->Note.compare(0, 9, "tab here ") == 0);
+        CHECK(Child(t.Chains(), "Number")->Note.empty() && Child(t.Chains(), "F")->Note.empty());
+    }
+
     void TestMakeChainFromFolder()
     {
         Lib l;
@@ -369,6 +478,7 @@ namespace
         CHECK(metas && !metas->IsChain() && metas->GameModes == GM_PvE);
         const Node* formups = metas ? Child(*metas, "Meta formups") : nullptr;
         CHECK(formups && formups->IsChain() && formups->MapIds == std::vector<int>({1452}) && formups->Children.size() == 2);
+        CHECK(formups && formups->Note == "Starts at 01:00 UTC\nUpdated 2026-12-22");
         if (formups && formups->Children.size() == 2)
         {
             CHECK(formups->Children[0]->Name == "Formup: Auric" && formups->Children[0]->Lines.size() == 2);
@@ -376,7 +486,8 @@ namespace
             CHECK(IsActive(*formups->Children[0], GM_PvE, 1452) && !IsActive(*formups->Children[0], GM_PvE, 15));
         }
         const Node* inst = Child(t.Chains(), "Instructions");
-        CHECK(inst && inst->IsChain() && !inst->Expanded && inst->Children.size() == 1 && inst->Children[0]->RandomLine);
+        // Its "random_line" (an older file's) is dropped: a chain's step sends every line.
+        CHECK(inst && inst->IsChain() && inst->Note.empty() && !inst->Expanded && inst->Children.size() == 1 && !inst->Children[0]->RandomLine);
         // The bin, newest first: the chain's macro (15th), the library's macro (14th), the old chain (13th).
         CHECK(t.Trash().size() == 3);
         if (t.Trash().size() == 3)
@@ -575,6 +686,8 @@ void RunChainTests()
     TestPlaces();
     TestMoves();
     TestCopies();
+    TestNoRandomLine();
+    TestChainNote();
     TestMakeChainFromFolder();
     TestSortAndFilters();
     TestTrash();
