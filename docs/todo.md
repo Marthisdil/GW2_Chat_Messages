@@ -405,6 +405,80 @@ many refer to earlier version locations and no longer match."
 **Advanced option?** No: it's documentation and a developer tool, nothing a player sees. Saved
 files: no change. Wiki: yes, pages named in the PR. CHANGELOG: no change.
 
+### k) Local builds read the test and screenshot lists from a folder (added 2026-12-21, owner; a brainstorm)
+
+The goal: an update to `docs/in-game-tests.md` or `docs/screenshots.md` shows in the In-game
+tests and Screenshots windows without building a new DLL.
+- **Today:** the `.rc` builds both files into the DLL (`TESTLIST`, `SHOTLIST`), so the windows show
+  the lists as they were at build time (`docs/design.md`, "Test checklists"). The windows are
+  only in builds made on the owner's PC.
+- **Owner's answers (2026-12-21):**
+  1. The files are read from a **folder on this computer**: it can be the repo's `docs` folder,
+     but may be anywhere.
+  2. A **file-picker box** chooses the location.
+  3. **No built-in copy**, if possible, so that a changed list never needs a new DLL.
+- **Ideas:** save the folder in `settings.json`; with none chosen, or a file missing or not
+  parseable, the window says so and offers the picker; read the files on the writer thread
+  (render-thread budget), when a window opens, on a **Reload** button and perhaps when a file's
+  time changes. Dropping the built-in copy also removes the two resource types from the `.rc`.
+- **Open points:**
+  - The picker: the Windows folder dialog (on its own thread, never the render thread; check it
+    over the game and under Wine) or a small folder browser drawn by us.
+  - A folder (both files by their usual names) or one picker per file.
+  - Lists newer than the DLL can name features the build doesn't have, and the copied report
+    would give the build's stamp but not which lists were used (add the files' dates?).
+  - Marks in `checklist.json` are keyed by id, which never changes, so they should carry over;
+    check how a check moved back as *(re-test)* behaves.
+
+**Advanced option?** Already behind it, like the windows themselves; local builds only, never in a
+release (`check_no_recorder.ps1` must still pass). Saved files: one setting (additive). Wiki: no
+change.
+
+### l) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; a brainstorm)
+
+The goal: put the library in, for example, a Dropbox folder, so several computers use the same
+macros at the same time, with **only one able to change them**.
+- **Owner's answers (2026-12-21):**
+  1. For **players**, behind **Advanced options**.
+  2. **First in gets write access**, with a lock file; a computer that finds the lock is
+     **read-only**. Brainstorm a **Take over editing** button.
+  3. A read-only computer can **send but not edit**: macros and hotkeys work and pick up the
+     writer's changes while the game runs.
+- **The catch with Dropbox:** a Windows file lock is not passed on by Dropbox (or OneDrive and the
+  like); it only works on a real network share. So the lock has to be a small file beside the
+  library (say `macros.lock`: a computer id and name, and a time the writer keeps refreshing), and
+  sync delay means two computers started close together, or one that is offline, can both think
+  they are the writer. "Only one writer" can be made very likely, not guaranteed.
+- **Ideas:**
+  - Before each save, the writer checks the lock is still its own and the file hasn't changed
+    since it read it; if not, it saves its copy under another name and goes read-only. Never
+    overwrite.
+  - A lock not refreshed for some minutes (a crash, a closed laptop) counts as left over.
+  - **Take over editing:** write a request into the lock; the writer finishes saving, lets go and
+    goes read-only. With no answer, the player can force it after a warning.
+  - Say in the library window who is editing ("Read-only: being edited on <computer>").
+  - Read-only computers watch the file and reload it, like the newer-format read-only state
+    (`FromNewerVersion`) plus text file links' once-a-second poll, off the render thread.
+  - `settings.json` and backups stay on each computer. Chain positions and on-screen buttons
+    there refer to ids in the shared file.
+- **Open points:**
+  - The folder can't be reached at start (not synced yet, drive gone, online-only file): never
+    treat it as a first run or write an empty library; use the last copy read, read-only?
+  - Choosing a folder that already has a `macros.json`, or moving the local one there; going back.
+  - With Advanced options off, the rule says the feature doesn't work: that would switch the
+    library back to the local file, which needs a clear message (or an exception).
+  - Hotkeys, favourites and pinned order are in `macros.json`, so they are shared too: wanted, or
+    a per-computer override?
+  - Text file links hold paths that may not exist on the other computers.
+  - Different addon versions on the computers (a newer format is already read-only).
+- **Security:** anyone who can write to that folder can change what a hotkey sends, and the file
+  changes while the game runs. It's an untrusted input change: update `docs/security-review.md`,
+  and the release needs the full audit.
+- **Size:** large. **Model:** Opus (saved files, `Storage`, `Ui.cpp`).
+
+**Advanced option?** Yes (owner): a rare need with surprising behaviour. Saved files: additive if
+only settings and the lock file are new. Wiki: yes, when built. CHANGELOG: when built.
+
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
