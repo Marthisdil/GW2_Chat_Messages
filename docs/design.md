@@ -439,7 +439,7 @@ works with the box off and on.
 - **Kept as they are, on purpose:** Nexus' ImGui theme (every addon shares it, so a palette of
   our own would look foreign; Pie UI's theme is the player's own opt-in, see "Pie UI theme"), Nexus' fonts
   (until a font of our own, `docs/todo.md` section 5), and no animation (it would cost frames).
-  The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 4).
+  The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 3).
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
   than the item spacing, none at the start of a wrapped row): **New** (2026-12-16: replaced
   **New folder** and **New macro**; see "The New button") |

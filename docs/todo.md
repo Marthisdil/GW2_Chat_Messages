@@ -58,6 +58,11 @@ then the build, the tests, `/code-review`, and the in-game checks of every scree
 named in the PR. Not before the in-game testing, so a break can't be mixed up with a feature
 bug.
 
+**Discuss first (added 2026-12-22, owner):** before starting this task, talk further about
+whether to use ultracode (a multi-agent workflow) for it. So far the advice is to leave
+ultracode off for the project (it works against the Pro plan's usage limits), with planning
+this cleanup as one place where a single workflow, asked for by name, could be worth it.
+
 ### c) Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
 
 **Status (2026-12-14):** not started; nothing decided yet (no `docs/videos.md`, no clips, and many
@@ -173,6 +178,142 @@ Decided (owner, 2026-12-22):
 shipped, so the box has nothing to hide. Its buttons are in the Screenshots needed window, which
 opens only with the box on and stays open when a group's set-up turns the box off.
 
+### e) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h) (moved from section 4 to section 1, 2026-12-22, owner; was 4m)
+
+(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) **Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
+"setting up a separate repo for chained macro packs - where users can submit them, they get
+reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
+pack for an event, raid, whatever."
+- **The pack repository:** a separate GitHub repository. Players submit a pack through an issue or
+  PR form. Each pack is reviewed and checked before it's published: validated against the export
+  format, channel and placeholder checks, size limits, and no text that breaks ArenaNet's macro
+  policy.
+- **Browsing in the addon:** the player opens a list of packs (an event, a raid, ...) from the
+  library and picks one.
+  - It's fetched only from an address built into the addon, never one written in a macro
+    (CLAUDE.md's rule), through `Http` on a worker thread, never the render thread.
+  - It goes through the existing import preview (`Exchange::BuildPlan`), so nothing is added
+    unseen.
+  - A downloaded pack is an untrusted input: `docs/security-review.md` gets it added when it's
+    built, with an area C/A scan.
+- **Advanced option?** Proposed **no** for picking a reviewed pack through the import preview: the
+  player sees everything before it's added, and nothing sends by itself. The chained parts inside
+  a pack follow whatever chained macros decide (also no); a pack with a feature that is behind
+  Advanced options is blocked while the box is off, like any macro.
+- **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
+  are versioned and updated (and what happens to a pack the player already imported).
+
+### f) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n)
+
+Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
+Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
+`/usage`, before the rest. The goal is item e's pack library; the pilot is an importable export file.
+- **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
+  separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
+  computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
+  Wiki text is GNU FDL 1.3 and game content is ArenaNet's, so messages are written from scratch
+  using facts only, crediting the wiki as a source. ArenaNet's fan content terms are still to be
+  read before publishing.
+- **Method:** a script pulls the facts (wikitext through the wiki's `api.php`, events, waypoint ids
+  to chat codes, page revision). Sonnet writes the messages in batches by expansion, one subagent
+  per meta; Opus designs the message template and reviews a sample. **The script is kept in the
+  repo and updated as things change, never rewritten from scratch.** The wiki refuses plain
+  fetches: the owner allows the script's API reads (permission rule), or the built-in browser is used.
+- **Usage estimate:** whole pack (about 90 chains) 3-6M tokens in batches; the agreed scope (about
+  50 chains) 1.5-3M; Sonnet is about 40-50% of Opus in limit terms. One big session is the worst choice.
+- **Owner's decisions (2026-12-19):**
+  1. Scope: world bosses + HoT and later; HoT is the pilot.
+  2. English first. After a successful pilot each other language (de, fr, es) becomes its own todo item, one per language.
+  3. Map chat for the formup step, squad for the calls, no broadcast by default.
+  4. Short lines written from scratch; more or longer messages per step are fine when needed; no `{time}` countdowns; the UTC schedule goes in the chain's note.
+  5. Waypoint chat links in the messages.
+  6. One file per expansion: a chain folder named for the expansion at the top, one chain per meta.
+  7. A script validates the format, the owner reviews each expansion's file, and each pack gets one import check and one real meta run before release.
+  8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
+  9. Shipped as a download, not in the addon (only the Tarir example stays built in).
+  10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
+- **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
+  and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
+  The HoT pack is `packs/heart-of-thorns.json` (messages in `packs/src/heart-of-thorns.json`,
+  facts in `packs/heart-of-thorns.facts.json`), checked by `tests/PackTests.cpp`. The note sits
+  on each chain's Formup step until chains get a note of their own (section 1). In-game check:
+  session AS.
+
+### g) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j; was 4n) (moved from section 4 to section 1, 2026-12-22, owner; was 4o)
+
+The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
+where users can share more easily (similar to how you can generate and share build links in game
+with others)". Today sharing means files in the exports folder.
+
+**Difficulty:** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact
+text (a prefix, a version, base64, a size cap), a **Copy share code** command and a paste box in
+the Import window, and their checks. The pasted code is a new untrusted input: tests,
+`docs/security-review.md`, and a quick audit.
+
+**Copy share code** on a macro, a folder or a chain puts a compact, versioned text on the
+clipboard (for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord, a guild
+note or the game's chat, like a build template link. The Import window gets **Paste share code**:
+a box to paste it into, then the usual import preview, so nothing is added unseen.
+- **Player:** guilds and raid groups hand out their callouts in one message. **Developer:** reuses
+  the export format (a chain is exported as format 2) and `Exchange::BuildPlan`.
+- **Points to settle:**
+  - A length limit that fits a Discord message and GW2's 199-unit chat line; a big macro or chain
+    won't fit, so a code may need to be split, compressed, or replaced by a link.
+  - A **link** instead of a code: it needs somewhere to host the text (a paste service or our own
+    repository) and so a network call to an address built into the addon only (CLAUDE.md's rule,
+    `Http` on a worker thread). That is a bigger step than a code and could share the host with
+    the chain packs (item e).
+  - No hotkeys in shared text (as with an export); the source line (`Exchange::SourceNoteLine`)
+    says it came from a code.
+  - Whether a code the addon reads out of the game's own chat (a player pastes it into chat and
+    another copies it) is wanted: reading chat is not possible for us, so it stays a copy and paste.
+- Pasted text is an untrusted input (size cap, same checks as an import file; add it to
+  `docs/security-review.md`). Clipboard use is the player's own copy and paste, never the sender.
+
+**Advanced option?** Proposed **no**: it's the same as export and import in a handier form, the
+player sees everything in the import preview, and nothing sends by itself. A shared macro that
+uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
+(network host) would need a second look.
+
+### h) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p)
+
+The owner's words: a form opened in the game for a bug report or feature request, submitted to the
+repository automatically instead of opening GitHub in a browser.
+- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
+  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
+- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
+  built into the DLL would be found and abused (anyone could post as the repository), and the
+  player's own GitHub login can't be reached from the game. Options to weigh:
+  1. **A small web service we host** that takes the form and creates the issue with its own token
+     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
+     built into the addon).
+  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
+     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
+     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
+     it needs a GitHub account.
+  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
+- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
+  log, maybe character or map names). Never without the player seeing exactly what's sent and
+  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
+  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
+- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
+  the render thread; the response is untrusted data.
+- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
+  players report that a GitHub account is the obstacle.
+
+**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
+themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
+at least behind an explicit opt-in on each report, until the privacy side is settled.
+
+### i) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner) (was 3f) (moved from section 3 to section 1, 2026-12-22, owner; was 3e)
+
+A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
+`tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
+format change shows up as a schema change.
+- **Player:** none directly. **Developer:** the saved-file rules ("Saved files") become
+  checkable; the YAML/JSON checker is already in use for the workflows.
+
+**Advanced option?** No: documentation and tests, nothing in game.
 
 ## 2. Requests from players
 
@@ -215,7 +356,7 @@ Two things were left out of its PR:
    UI: the tag's text (`pasted`, a clipboard icon), and whether the quick menu shows it or only
    the tree. **Advanced option?** No: it only says what already happens, like the editor's red
    line.
-2. **The special character picker's paste list** (needs the picker itself: section 4, "Special
+2. **The special character picker's paste list** (needs the picker itself: section 3, "Special
    character picker"; it can be built with it, or right after). The characters on
    `PasteRules::Allowed` that this PC's code page lacks (★ ♥ ← → ■ ● ① ...) are clickable instead
    of dimmed, in their own group marked "pasted" ("will be pasted", no setting: owner,
@@ -326,17 +467,7 @@ saved-data decision). Each point is a recommendation, to be confirmed or changed
 the header line, the filter, the reset entries), plus `CHANGELOG.md`, the wiki pages,
 `docs/in-game-tests.md` and `docs/screenshots.md`.
 
-### e) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner) (was 3f)
-
-A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
-`tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
-format change shows up as a schema change.
-- **Player:** none directly. **Developer:** the saved-file rules ("Saved files") become
-  checkable; the YAML/JSON checker is already in use for the workflows.
-
-**Advanced option?** No: documentation and tests, nothing in game.
-
-### f) A compact chain window (added 2026-12-16, owner: left out of chains' second part) (was 3i)
+### e) A compact chain window (added 2026-12-16, owner: left out of chains' second part) (was 3i; was 3f)
 
 A smaller layout for a chain's on-screen window: the arrows only (**◀** and **▶**), without the
 chain's title row and the Prev and Next labels, for a commander who wants as little on the screen
@@ -352,7 +483,7 @@ a compact layout would start from that.
 **Advanced option?** No, for the same reasons as chains: it only changes how the window looks, and
 each click still moves the chain or sends one macro the player chose.
 
-### g) Brainstorm: "Show all steps" in a chain window (added 2026-12-17, owner) (was 3l)
+### f) Brainstorm: "Show all steps" in a chain window (added 2026-12-17, owner) (was 3l; was 3g)
 
 The owner's words: "checkbox in the library, option when right-clicking chained macro button/box
 title - show all steps". A chain's on-screen window would list every step, not only the current
@@ -379,14 +510,7 @@ that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 **Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
 click still sends one macro the player chose, as the quick menu does.
 
-## 4. Bigger features
-
-Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
-bigger pickers, then the items that need more brainstorming and sit closest to ArenaNet's
-macro policy. (Chained macros moved to section 2 on 2026-12-13, to be built with the
-on-screen button.)
-
-### a) Preview in the game's chat look (added 2026-11-29, owner: from the UI review)
+### g) Preview in the game's chat look (added 2026-11-29, owner: from the UI review) (moved from section 4 to section 3, 2026-12-22, owner; was 4a)
 
 From the frontend-design review (the rest of it is built: `docs/design.md`, "Library look"):
 spend the UI's one bold touch on the thing at the heart of the addon, the chat line in GW2's own
@@ -399,62 +523,7 @@ reference in `docs/reference/`, and what to show for the player's own name (the 
 from MumbleLink, or "You"). A new screenshot row and in-game check when built.
 **Advanced option?** No: it's how Preview looks, for everyone.
 
-### b) Starter packs for roles (added 2026-12-02, brainstorm)
-
-**Difficulty (2026-12-02):** **medium**, mostly content: each pack's macros written, filters set, and every name and line translated into German, French and Spanish; the code reuses `Examples` (one reserved id per pack, or plain copies with none).
-
-Next to **Add the example macros**: optional packs a player picks from, for example *Commander
-(WvW and squads)*, *Raids and strikes*, *Fractals*, *Trading and LFG*, each a folder of ready
-lines with filters set (squad broadcasts for commanders, map-filtered callouts). Built in and
-translated like the examples.
-- **Player:** useful macros on day one. **Developer:** content work and translations; reuses
-  `Examples` (each pack needs its own reserved id, or none and a plain copy).
-
-**Brainstorm: a pack library to pick from (owner, 2026-12-02).** How players find and get packs,
-and whether they must be built in. Three ways, which can be combined:
-1. **Built in** (like the examples): the packs are resources in the DLL.
-   - Works offline, nothing new to trust: the packs went through the same release, VirusTotal
-     scan and review as the code. Translated with the rest (`TR`/`TX` texts, the tests require
-     de/fr/es).
-   - But every new or fixed pack needs a release, and the DLL grows with each (small: a pack is
-     a few KB of JSON). A good fit for a handful of packs the project maintains.
-2. **A list in a repository, downloaded on demand:** a `packs/` folder in this repository (or a
-   repository of its own, `GW2_Chat_Messages_Packs`) with an `index.json` (each pack's id, name,
-   description, language(s), version, size, SHA-256) and one export file per pack. A **Get packs**
-   window fetches the index from a built-in address (`raw.githubusercontent.com/...`, the
-   `Http` module, worker thread, as for the map list), lists the packs, and imports the one
-   picked through the import preview (`Exchange::BuildPlan`).
-   - Packs can change between releases, and players could send in packs as pull requests,
-     reviewed before they're merged.
-   - New: a network input and downloaded content, both untrusted (`docs/security-review.md`):
-     the index and each pack get size caps, the pack's hash must match the index, the address is
-     built in (never from the index), and a pack goes through the same checks as any import
-     (what's refused, unknown channels, `{txt}`/`{json}`, control characters). A quick audit
-     and a new area in the security scan.
-   - Trust: anyone with write access to the repository can change what players download. Branch
-     protection and review on `packs/` help; signing the index (a key built into the DLL, as
-     under "Signed language files" in section 5) would make a changed index fail.
-   - Offline or GitHub down: the window says so, and the built-in packs (if any) still show.
-   - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
-     in several languages; the window shows the player's language first, then English.
-3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
-   forum, Discord), imported with the Import window as today, or as a share code (see section 4, item o). No code beyond what's there, but nothing reviewed either.
-- **Versions and updates:** a pack has a version; an import remembers which pack and version a
-  folder came from (an optional field, additive), so the window can say "a newer version of
-  Commander is available" and offer the import preview again (changed lines shown, the player's
-  own edits kept or replaced: their choice).
-- **Size and frame rate:** the index is fetched only when the window opens (and at most once an
-  hour), never at start; the list is cached in memory; nothing runs per frame but drawing.
-- **ArenaNet's macro policy:** packs hold ordinary macros, each line sent by the player; the
-  list's rules would refuse packs that try to automate anything (timed or repeating lines).
-- A start: built-in packs first (1), then the downloaded list (2) once there are more than a
-  few, with the same index format so built-in packs can move there later.
-
-**Advanced option?** No for built-in packs: they're ordinary macros. For the downloaded list,
-to settle in the brainstorm (it fetches from the internet on the player's click, like the map
-list, which isn't behind the box).
-
-### c) On-screen icon bar for macros (added 2026-11-20) (was 4d)
+### h) On-screen icon bar for macros (added 2026-11-20) (was 4d) (moved from section 4 to section 3, 2026-12-22, owner; was 4c)
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
 version of this; its window code is the base for the bar (one window per button, or one window
@@ -486,72 +555,7 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### d) A tabbed macro editor, chosen in the settings (added 2026-11-26) (was 4e)
-
-**Difficulty (2026-12-02):** **medium to large**. Layout B's pieces can be shared, but every check and screenshot of the editor then needs both layouts, with Advanced options off and on; the warning marks on tabs and the folder view add design work.
-
-From the layout brainstorm for "Look at the layout of the macro settings" (built 2026-11-26, `docs/design.md`): the owner
-picked layout **B** (one column, most-used first: the lines, then folding sections for where
-it's active, hotkey and favourite, and the note, with one Advanced section at the bottom) as the
-default. Layout **C**, tabs, should be offered too, as a choice on the options page (e.g.
-**Macro editor:** One page / Tabs), saved in `settings.json`.
-
-- **Tabs:** the header keeps the name, **Send now** and **Preview**, and a summary line (folder
-  path, hotkey, where it's active). Under it the tabs **Lines (n)**, **Where**, **Hotkey**,
-  **Note**, and **Advanced** only while the Advanced options box is ticked. The shortest pane:
-  good for small windows and big text sizes.
-- Points to settle: a mark on a tab that holds a warning (a shared hotkey, "can't be active
-  anywhere", a line over 199 characters), so a problem isn't hidden on a tab you're not on;
-  whether the open tab is remembered between macros; what a folder shows (no Lines, Hotkey or
-  Note tabs); and that a macro using an advanced feature while the box is off still shows its
-  note and faded Send now above the tabs.
-- Build it after layout B, sharing B's pieces (the line rows and each section's contents), so
-  both layouts draw the same controls and only the arrangement differs. Every UI check and
-  screenshot then needs both layouts, with the Advanced options box off and on.
-
-**Advanced option?** No (2026-11-26): a display preference on the options page, useful to
-anyone with a small window or a big text size; nothing surprising, and nothing to do with
-sending.
-
-### e) Emote list, and which emotes the player has (added 2026-11-21) (was 4f)
-
-Start with a built-in list (no API key needed); the "which emotes the player has" part can come
-later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
-a line can pick an emote instead of typing `/wave` by hand. Also find out whether we can see
-which emotes the player has: many have to be earned or unlocked. Then decide what to do about the
-ones they don't have.
-
-To look into (none of this is checked yet):
-- **Where the list could come from:**
-  - The GW2 API's `/v2/emotes` (no key needed, as far as I know) may list each emote's commands
-    and the items that unlock it. It could be cached like `maps.json`.
-  - The wiki's emote page as a fallback. Scraping a wiki page is fragile, so it's only for
-    whatever the API lacks.
-  - A built-in list, updated with addon releases.
-  - Whether the game client itself exposes the list. Probably not, since MumbleLink has no emote
-    data.
-- **Emotes in the player's language:** the commands differ per language (`/wave`, `/winken` ...).
-  Check whether the API gives every language's command.
-- **Which emotes the player has:** the GW2 API's `/v2/account/emotes` may list the unlocked
-  ones. It needs the player's API key with the `unlocks` permission. Nexus has no shared API key
-  (as of API v6), so the addon would need a key field of its own, or
-  another addon's shared key if one exists. The key must be stored safely, and never sent
-  anywhere but the official API.
-  - Without a key: the list is shown as "unknown" with no warnings, or only the default emotes
-    are marked as known.
-- **What to do about emotes they don't have (to decide):**
-  - Show them greyed out with "Not unlocked" (and how to get it, from the API's unlock items).
-  - Or hide them, or allow them with a warning. In game, a locked emote shows an error message
-    in chat and does nothing.
-  - Warn in the editor when a macro line uses a locked emote, the same way as the line-length
-    warning.
-  - Refresh the unlocked list now and then (unlocks change), like "Refresh map info".
-- **UI idea:** an "Emote..." picker next to the line's message box (search box + list), which
-  fills in `/command`. It could share the pop-up idea of the special character picker.
-
-**Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
-
-### f) Special character picker (added 2026-11-20) (was 4g)
+### i) Special character picker (added 2026-11-20) (was 4g) (moved from section 4 to section 3, 2026-12-22, owner; was 4f)
 
 Add an icon next to the message box that opens a small window of special characters, so they can
 be clicked into a message.
@@ -603,7 +607,134 @@ be clicked into a message.
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
 keeps it from offering what can't be sent.
 
-### g) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4h)
+## 4. Bigger features
+
+Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
+bigger pickers, then the items that need more brainstorming and sit closest to ArenaNet's
+macro policy. (Chained macros moved to section 2 on 2026-12-13, to be built with the
+on-screen button.)
+
+### a) Starter packs for roles (added 2026-12-02, brainstorm) (was 4b)
+
+**Difficulty (2026-12-02):** **medium**, mostly content: each pack's macros written, filters set, and every name and line translated into German, French and Spanish; the code reuses `Examples` (one reserved id per pack, or plain copies with none).
+
+Next to **Add the example macros**: optional packs a player picks from, for example *Commander
+(WvW and squads)*, *Raids and strikes*, *Fractals*, *Trading and LFG*, each a folder of ready
+lines with filters set (squad broadcasts for commanders, map-filtered callouts). Built in and
+translated like the examples.
+- **Player:** useful macros on day one. **Developer:** content work and translations; reuses
+  `Examples` (each pack needs its own reserved id, or none and a plain copy).
+
+**Brainstorm: a pack library to pick from (owner, 2026-12-02).** How players find and get packs,
+and whether they must be built in. Three ways, which can be combined:
+1. **Built in** (like the examples): the packs are resources in the DLL.
+   - Works offline, nothing new to trust: the packs went through the same release, VirusTotal
+     scan and review as the code. Translated with the rest (`TR`/`TX` texts, the tests require
+     de/fr/es).
+   - But every new or fixed pack needs a release, and the DLL grows with each (small: a pack is
+     a few KB of JSON). A good fit for a handful of packs the project maintains.
+2. **A list in a repository, downloaded on demand:** a `packs/` folder in this repository (or a
+   repository of its own, `GW2_Chat_Messages_Packs`) with an `index.json` (each pack's id, name,
+   description, language(s), version, size, SHA-256) and one export file per pack. A **Get packs**
+   window fetches the index from a built-in address (`raw.githubusercontent.com/...`, the
+   `Http` module, worker thread, as for the map list), lists the packs, and imports the one
+   picked through the import preview (`Exchange::BuildPlan`).
+   - Packs can change between releases, and players could send in packs as pull requests,
+     reviewed before they're merged.
+   - New: a network input and downloaded content, both untrusted (`docs/security-review.md`):
+     the index and each pack get size caps, the pack's hash must match the index, the address is
+     built in (never from the index), and a pack goes through the same checks as any import
+     (what's refused, unknown channels, `{txt}`/`{json}`, control characters). A quick audit
+     and a new area in the security scan.
+   - Trust: anyone with write access to the repository can change what players download. Branch
+     protection and review on `packs/` help; signing the index (a key built into the DLL, as
+     under "Signed language files" in section 5) would make a changed index fail.
+   - Offline or GitHub down: the window says so, and the built-in packs (if any) still show.
+   - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
+     in several languages; the window shows the player's language first, then English.
+3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
+   forum, Discord), imported with the Import window as today, or as a share code (see section 1, item g). No code beyond what's there, but nothing reviewed either.
+- **Versions and updates:** a pack has a version; an import remembers which pack and version a
+  folder came from (an optional field, additive), so the window can say "a newer version of
+  Commander is available" and offer the import preview again (changed lines shown, the player's
+  own edits kept or replaced: their choice).
+- **Size and frame rate:** the index is fetched only when the window opens (and at most once an
+  hour), never at start; the list is cached in memory; nothing runs per frame but drawing.
+- **ArenaNet's macro policy:** packs hold ordinary macros, each line sent by the player; the
+  list's rules would refuse packs that try to automate anything (timed or repeating lines).
+- A start: built-in packs first (1), then the downloaded list (2) once there are more than a
+  few, with the same index format so built-in packs can move there later.
+
+**Advanced option?** No for built-in packs: they're ordinary macros. For the downloaded list,
+to settle in the brainstorm (it fetches from the internet on the player's click, like the map
+list, which isn't behind the box).
+
+### b) A tabbed macro editor, chosen in the settings (added 2026-11-26) (was 4e; was 4d)
+
+**Difficulty (2026-12-02):** **medium to large**. Layout B's pieces can be shared, but every check and screenshot of the editor then needs both layouts, with Advanced options off and on; the warning marks on tabs and the folder view add design work.
+
+From the layout brainstorm for "Look at the layout of the macro settings" (built 2026-11-26, `docs/design.md`): the owner
+picked layout **B** (one column, most-used first: the lines, then folding sections for where
+it's active, hotkey and favourite, and the note, with one Advanced section at the bottom) as the
+default. Layout **C**, tabs, should be offered too, as a choice on the options page (e.g.
+**Macro editor:** One page / Tabs), saved in `settings.json`.
+
+- **Tabs:** the header keeps the name, **Send now** and **Preview**, and a summary line (folder
+  path, hotkey, where it's active). Under it the tabs **Lines (n)**, **Where**, **Hotkey**,
+  **Note**, and **Advanced** only while the Advanced options box is ticked. The shortest pane:
+  good for small windows and big text sizes.
+- Points to settle: a mark on a tab that holds a warning (a shared hotkey, "can't be active
+  anywhere", a line over 199 characters), so a problem isn't hidden on a tab you're not on;
+  whether the open tab is remembered between macros; what a folder shows (no Lines, Hotkey or
+  Note tabs); and that a macro using an advanced feature while the box is off still shows its
+  note and faded Send now above the tabs.
+- Build it after layout B, sharing B's pieces (the line rows and each section's contents), so
+  both layouts draw the same controls and only the arrangement differs. Every UI check and
+  screenshot then needs both layouts, with the Advanced options box off and on.
+
+**Advanced option?** No (2026-11-26): a display preference on the options page, useful to
+anyone with a small window or a big text size; nothing surprising, and nothing to do with
+sending.
+
+### c) Emote list, and which emotes the player has (added 2026-11-21) (was 4f; was 4e)
+
+Start with a built-in list (no API key needed); the "which emotes the player has" part can come
+later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
+a line can pick an emote instead of typing `/wave` by hand. Also find out whether we can see
+which emotes the player has: many have to be earned or unlocked. Then decide what to do about the
+ones they don't have.
+
+To look into (none of this is checked yet):
+- **Where the list could come from:**
+  - The GW2 API's `/v2/emotes` (no key needed, as far as I know) may list each emote's commands
+    and the items that unlock it. It could be cached like `maps.json`.
+  - The wiki's emote page as a fallback. Scraping a wiki page is fragile, so it's only for
+    whatever the API lacks.
+  - A built-in list, updated with addon releases.
+  - Whether the game client itself exposes the list. Probably not, since MumbleLink has no emote
+    data.
+- **Emotes in the player's language:** the commands differ per language (`/wave`, `/winken` ...).
+  Check whether the API gives every language's command.
+- **Which emotes the player has:** the GW2 API's `/v2/account/emotes` may list the unlocked
+  ones. It needs the player's API key with the `unlocks` permission. Nexus has no shared API key
+  (as of API v6), so the addon would need a key field of its own, or
+  another addon's shared key if one exists. The key must be stored safely, and never sent
+  anywhere but the official API.
+  - Without a key: the list is shown as "unknown" with no warnings, or only the default emotes
+    are marked as known.
+- **What to do about emotes they don't have (to decide):**
+  - Show them greyed out with "Not unlocked" (and how to get it, from the API's unlock items).
+  - Or hide them, or allow them with a warning. In game, a locked emote shows an error message
+    in chat and does nothing.
+  - Warn in the editor when a macro line uses a locked emote, the same way as the line-length
+    warning.
+  - Refresh the unlocked list now and then (unlocks change), like "Refresh map info".
+- **UI idea:** an "Emote..." picker next to the line's message box (search box + list), which
+  fills in `/command`. It could share the pop-up idea of the special character picker.
+
+**Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
+
+### d) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4h; was 4g)
 
 **Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
 
@@ -619,7 +750,7 @@ cursor. Cached like `maps.json`, fetched on a worker thread.
 
 **Advanced option?** No: it inserts ordinary chat text, like typing it.
 
-### h) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion) (was 4i)
+### e) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion) (was 4i; was 4h)
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
 checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
@@ -632,7 +763,7 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### i) Scheduled and repeating macros (added 2026-11-24) (was 4j)
+### f) Scheduled and repeating macros (added 2026-11-24) (was 4j; was 4i)
 
 **Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
 further first; the points below are a start, not a design.
@@ -665,13 +796,13 @@ the box is off.
   - Times: the user's local time or UTC, and one-off dates versus "every day at".
   - Whether it shares the per-line delay with timed lines (above): both are "wait, then send".
 
-### j) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4k)
+### g) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4k; was 4j)
 
 Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
 each needs (a translator, or AI with a native speaker to check).
 
-### k) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d)
+### h) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4k)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -699,12 +830,12 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
   decision (fonts of several MB; see "Brainstorm: languages that need other fonts").
 - **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
   dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
-- Together with the picker's font plan in section 4. "More text sizes from a font of our own"
+- Together with the picker's font plan in section 3. "More text sizes from a font of our own"
   (section 5) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### l) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g)
+### i) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4l)
 
 **The owner's request (2026-12-16, verbatim):**
 
@@ -743,7 +874,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **A themes repository with user submissions:** a separate GitHub repository where players
   submit a theme (an issue or PR form), each reviewed and checked before it's published
   (validated against the format, size limits, readable contrast), with a preview picture. It is
-  like the chain packs repository idea (section 4, item m): the addon lists the themes
+  like the chain packs repository idea (section 1, item e): the addon lists the themes
   from an **address built into the addon** (never one from a file or a macro), fetched through
   `Http` on a worker thread and shown in a picker; a download goes through the same checks as a
   theme file. Open: who reviews, the licence for submitted themes, versioning and updates.
@@ -756,134 +887,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
   with the box off and on; the welcome tour and error window must stay readable in all of them.
 
-### m) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h)
-
-(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) **Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
-"setting up a separate repo for chained macro packs - where users can submit them, they get
-reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
-pack for an event, raid, whatever."
-- **The pack repository:** a separate GitHub repository. Players submit a pack through an issue or
-  PR form. Each pack is reviewed and checked before it's published: validated against the export
-  format, channel and placeholder checks, size limits, and no text that breaks ArenaNet's macro
-  policy.
-- **Browsing in the addon:** the player opens a list of packs (an event, a raid, ...) from the
-  library and picks one.
-  - It's fetched only from an address built into the addon, never one written in a macro
-    (CLAUDE.md's rule), through `Http` on a worker thread, never the render thread.
-  - It goes through the existing import preview (`Exchange::BuildPlan`), so nothing is added
-    unseen.
-  - A downloaded pack is an untrusted input: `docs/security-review.md` gets it added when it's
-    built, with an area C/A scan.
-- **Advanced option?** Proposed **no** for picking a reviewed pack through the import preview: the
-  player sees everything before it's added, and nothing sends by itself. The chained parts inside
-  a pack follow whatever chained macros decide (also no); a pack with a feature that is behind
-  Advanced options is blocked while the box is off, like any macro.
-- **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
-  are versioned and updated (and what happens to a pack the player already imported).
-
-### n) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner)
-
-Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
-Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
-`/usage`, before the rest. The goal is item m's pack library; the pilot is an importable export file.
-- **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
-  separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
-  computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
-  Wiki text is GNU FDL 1.3 and game content is ArenaNet's, so messages are written from scratch
-  using facts only, crediting the wiki as a source. ArenaNet's fan content terms are still to be
-  read before publishing.
-- **Method:** a script pulls the facts (wikitext through the wiki's `api.php`, events, waypoint ids
-  to chat codes, page revision). Sonnet writes the messages in batches by expansion, one subagent
-  per meta; Opus designs the message template and reviews a sample. **The script is kept in the
-  repo and updated as things change, never rewritten from scratch.** The wiki refuses plain
-  fetches: the owner allows the script's API reads (permission rule), or the built-in browser is used.
-- **Usage estimate:** whole pack (about 90 chains) 3-6M tokens in batches; the agreed scope (about
-  50 chains) 1.5-3M; Sonnet is about 40-50% of Opus in limit terms. One big session is the worst choice.
-- **Owner's decisions (2026-12-19):**
-  1. Scope: world bosses + HoT and later; HoT is the pilot.
-  2. English first. After a successful pilot each other language (de, fr, es) becomes its own todo item, one per language.
-  3. Map chat for the formup step, squad for the calls, no broadcast by default.
-  4. Short lines written from scratch; more or longer messages per step are fine when needed; no `{time}` countdowns; the UTC schedule goes in the chain's note.
-  5. Waypoint chat links in the messages.
-  6. One file per expansion: a chain folder named for the expansion at the top, one chain per meta.
-  7. A script validates the format, the owner reviews each expansion's file, and each pack gets one import check and one real meta run before release.
-  8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
-  9. Shipped as a download, not in the addon (only the Tarir example stays built in).
-  10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
-- **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
-  and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
-  The HoT pack is `packs/heart-of-thorns.json` (messages in `packs/src/heart-of-thorns.json`,
-  facts in `packs/heart-of-thorns.facts.json`), checked by `tests/PackTests.cpp`. The note sits
-  on each chain's Formup step until chains get a note of their own (section 1). In-game check:
-  session AS.
-
-### o) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j; was 4n)
-
-The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
-where users can share more easily (similar to how you can generate and share build links in game
-with others)". Today sharing means files in the exports folder.
-
-**Difficulty:** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact
-text (a prefix, a version, base64, a size cap), a **Copy share code** command and a paste box in
-the Import window, and their checks. The pasted code is a new untrusted input: tests,
-`docs/security-review.md`, and a quick audit.
-
-**Copy share code** on a macro, a folder or a chain puts a compact, versioned text on the
-clipboard (for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord, a guild
-note or the game's chat, like a build template link. The Import window gets **Paste share code**:
-a box to paste it into, then the usual import preview, so nothing is added unseen.
-- **Player:** guilds and raid groups hand out their callouts in one message. **Developer:** reuses
-  the export format (a chain is exported as format 2) and `Exchange::BuildPlan`.
-- **Points to settle:**
-  - A length limit that fits a Discord message and GW2's 199-unit chat line; a big macro or chain
-    won't fit, so a code may need to be split, compressed, or replaced by a link.
-  - A **link** instead of a code: it needs somewhere to host the text (a paste service or our own
-    repository) and so a network call to an address built into the addon only (CLAUDE.md's rule,
-    `Http` on a worker thread). That is a bigger step than a code and could share the host with
-    the chain packs (item m).
-  - No hotkeys in shared text (as with an export); the source line (`Exchange::SourceNoteLine`)
-    says it came from a code.
-  - Whether a code the addon reads out of the game's own chat (a player pastes it into chat and
-    another copies it) is wanted: reading chat is not possible for us, so it stays a copy and paste.
-- Pasted text is an untrusted input (size cap, same checks as an import file; add it to
-  `docs/security-review.md`). Clipboard use is the player's own copy and paste, never the sender.
-
-**Advanced option?** Proposed **no**: it's the same as export and import in a handier form, the
-player sees everything in the import preview, and nothing sends by itself. A shared macro that
-uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
-(network host) would need a second look.
-
-### p) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o)
-
-The owner's words: a form opened in the game for a bug report or feature request, submitted to the
-repository automatically instead of opening GitHub in a browser.
-- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
-  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
-- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
-  built into the DLL would be found and abused (anyone could post as the repository), and the
-  player's own GitHub login can't be reached from the game. Options to weigh:
-  1. **A small web service we host** that takes the form and creates the issue with its own token
-     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
-     built into the addon).
-  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
-     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
-     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
-     it needs a GitHub account.
-  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
-- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
-  log, maybe character or map names). Never without the player seeing exactly what's sent and
-  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
-  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
-- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
-  the render thread; the response is untrusted data.
-- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
-  players report that a GitHub account is the obstacle.
-
-**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
-themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
-at least behind an explicit opt-in on each report, until the privacy side is settled.
-
-### q) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l)
+### j) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4q)
 
 The goal: put the library in, for example, a Dropbox folder, so several computers use the same
 macros at the same time, with **only one able to change them**. Designed, but the owner set no
@@ -1175,7 +1179,6 @@ macros sit among the old ones.
 
 **Advanced option?** No: a marker only, no behaviour change.
 
-
 ## 7. Completed
 
 Features and updates we built from this list (from 2026-12-12 on; earlier ones were taken out of
@@ -1236,7 +1239,7 @@ not an option as it is; step 4's B below takes its working core (a real Ctrl+V t
 **The plan, in order:**
 
 1. **No new sending path:** "Replace a character the game can't take with the nearest one"
-   (removed 2026-12-14, section 8) and the clearer red line; the picker (section 4) offers only what this PC can
+   (removed 2026-12-14, section 8) and the clearer red line; the picker (section 3) offers only what this PC can
    type. Done in the wiki 2026-12-10: the chart of usable characters with Alt codes, and the FAQ's
    why.
 2. **Experiments, no clipboard code of ours.** A local-only lab (a compile-time switch like the
@@ -1458,8 +1461,8 @@ Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`
 (the library side, saved format 2) and its part "Sending" (the step, the on-screen chain window with
 **Prev**, **Next** and **Start over**, the quick menu's Chains entry, **New** > **Chained macro**,
 the example chain). In-game sessions AP and AQ; wiki page "Chained macros". Advanced options: no.
-Left out and added to section 3: "A compact chain window" (section 3, item f); the chain packs repository
-stayed an idea (section 4, item m). The owner's request, kept as the record:
+Left out and added to section 3: "A compact chain window" (section 3, item e); the chain packs repository
+stayed an idea (section 1, item e). The owner's request, kept as the record:
 
 **The owner's request (2026-12-04, verbatim):**
 
@@ -1514,7 +1517,6 @@ guide in the same PR (the wiki rule in `CLAUDE.md`). Advanced options: n/a (docu
 ```text
 Quick Start Guide - generate a new wiki page with a quick start guide - quick step by step, with some screenshots, creating a macro, folder, marking a favorite, creating a new button on screen, etc. keep it updated as we add new, main, features. at the top of the readme, have a link to the quick start guide wiki entry
 ```
-
 
 ### i) ~~Sort A-Z by default, manual order as a setting~~ (added 2026-12-13, owner; built 2026-12-17, PR #268)
 
