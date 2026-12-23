@@ -1535,7 +1535,7 @@ Details: `docs/design.md`, "Special character picker"; what's in it and what's l
 translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
 options: no.
 
-### w) ~~Preview in the game's chat look~~ (added 2026-11-29, owner: from the UI review; decided and built 2026-12-23, [PR #PRNUM](https://github.com/Marthisdil/GW2_Chat_Messages/pull/PRNUM); was 3g)
+### w) ~~Preview in the game's chat look~~ (added 2026-11-29, owner: from the UI review; decided and built 2026-12-23, [PR #315](https://github.com/Marthisdil/GW2_Chat_Messages/pull/315); was 3g)
 
 Details: `docs/design.md`, "Preview in the chat look"; the colours: `docs/reference/gw2-chat-look.md`.
 The player is always "You", and only Preview has the look for now (owner), not the editor's line rows
