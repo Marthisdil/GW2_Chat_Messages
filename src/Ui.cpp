@@ -2015,8 +2015,8 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Seconds the hotkey waits before it sends this macro again (0 = off, at most 600).\n"
                               "Presses during the cooldown are ignored; the first one shows an alert.\n"
-                              "Send now, the quick menu and on-screen buttons always send, but\n"
-                              "they start the cooldown too.\n"
+                              "Send now, the quick menu and on-screen buttons don't wait for it,\n"
+                              "but they start the cooldown too.\n"
                               "Even with 0, a hotkey ignores presses for 1 second after its macro was sent."));
         row.Next(UiFont::TextWidth(T("seconds")));
         ImGui::TextDisabled(T("seconds"));
@@ -2180,8 +2180,8 @@ namespace
             ImGui::TextWrapped(T("A folder's filter limits everything inside it, sub-folders too: a macro is active "
                                "only where its own filter and every folder above it allow."));
         else
-            ImGui::TextWrapped(T("Hotkeys, the quick menu and on-screen buttons only use a macro where it's active. "
-                               "Send now here in the library always works."));
+            ImGui::TextWrapped(T("Hotkeys, on-screen buttons and the quick menu only use a macro where it's active (a "
+                               "favourite is faded elsewhere, but still sends). Send now here in the library always works."));
         const std::string limits = FolderLimits(aNode);
         if (!limits.empty()) ImGui::TextWrapped(T("Also limited by the folders above it: %s"), limits.c_str());
         if (NeverActive(aNode))
@@ -4543,7 +4543,7 @@ namespace
         if (MacroTree::HasUnknownChannel(aMacro))
         {
             ImGui::TextColored(kErrorColor, T("A line's channel is from a newer version of the addon, which raw text can't show. "
-                                              "To edit this macro, pick Lines under Edit the lines as."));
+                                              "To edit this macro, pick Lines under Edit the lines as, in the Advanced section."));
             return;
         }
         if (s_RawForId != aMacro.Id)
