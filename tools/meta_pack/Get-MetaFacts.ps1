@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-3.0-only
-# Reads the facts for a meta chain pack (docs/todo.md, item 1f) from the Guild Wars 2
+# Reads the facts for a meta chain pack (docs/todo.md, section 1a, item b) from the Guild Wars 2
 # Wiki's api.php and the GW2 API, and writes them as one JSON facts file for Build-MetaPack.ps1.
 # Kept and extended in place for future packs; never rewritten from scratch (owner, 2026-12-19).
 #

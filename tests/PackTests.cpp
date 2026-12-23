@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-// The meta chain packs in packs/ (docs/todo.md, item 1f; built by tools/meta_pack/):
+// The meta chain packs in packs/ (docs/todo.md, section 1a, item b; built by tools/meta_pack/):
 // each one is read by the addon's own import (Exchange::FromPath), previewed (BuildPlan) and
 // applied into an empty library, and every line goes through SendPlan::Build as a send would.
 // A pack must be a format 2 export with one folder of chains at the top of Chains and nothing in

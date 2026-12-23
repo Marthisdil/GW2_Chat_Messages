@@ -1,6 +1,6 @@
 # Meta chain packs: the scripts
 
-These two scripts make the importable chain packs for GW2 meta events (`docs/todo.md`, item 1f). **Keep them and extend them in place for new packs. Never rewrite them from scratch**
+These two scripts make the importable chain packs for GW2 meta events (`docs/todo.md`, section 1a, item b). **Keep them and extend them in place for new packs. Never rewrite them from scratch**
 (owner, 2026-12-19).
 
 | File | What it is |

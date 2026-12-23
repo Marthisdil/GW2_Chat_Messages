@@ -1220,7 +1220,7 @@ imported.
 ### AS. Meta chain packs (Heart of Thorns, world bosses)
 
 *AS2 is done (see [Done](#done-passed-checks)).* The chain packs in `packs/` are made from the GW2
-wiki's facts (`docs/todo.md`, item 1f). They aren't built into the addon: they're files you import.
+wiki's facts (`docs/todo.md`, section 1a, item b). They aren't built into the addon: they're files you import.
 Advanced options off (nothing in them needs the box).
 
 **AS1. Import the Heart of Thorns pack.** *(re-test, 2026-12-22: the note is now the chain's, not the
