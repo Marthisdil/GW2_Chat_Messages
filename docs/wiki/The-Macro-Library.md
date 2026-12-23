@@ -338,6 +338,8 @@ Both show the same settings, in six tabs: a change in one shows in the other at 
 - **General:** **Open macro library**, **Take the tour**, **Show what's new after each update**,
   [Check my setup](Safety-and-Troubleshooting#check-my-setup), [Game keys](Game-Keys) and
   [Wait until I've finished typing in chat](Sending-Macros#waiting-until-youve-finished-typing).
+  With Advanced options ticked, an **Advanced** section at the bottom has
+  [**Clear a picture or file from my clipboard to send a pasted line**](Advanced-Options#clearing-the-clipboard).
 - **Look and language:** [Text size](#text-size), [Pie UI's colours](#pie-uis-colours), the
   [Language](Languages), and your own language files.
 - **Library:** [**Arrange the library by hand**](#how-the-library-is-ordered) (off by default),

@@ -19,6 +19,7 @@ namespace Clipboard
         bool              Opened = false; // false: it couldn't be opened (another program holds it)
         PasteRules::EClip Kind   = PasteRules::EClip::Empty;
         std::string       Others;         // Kind Other: the formats that aren't text (for the log)
+        PasteRules::ELost Lost = PasteRules::ELost::None; // Kind Other: what clearing it would lose
         bool              TooBig = false; // Kind Text: over PasteRules::kMaxSavedUnits, not kept
         bool              Unreadable = false; // Kind Text: its text couldn't be read
         std::u16string    Text;           // Kind Text: the text
@@ -56,6 +57,12 @@ namespace Clipboard
     bool Write(void* aOwner, const std::u16string& aText, uint32_t& aSeq);
     // Puts aSaved back (CanKeep must be true): its text with the same marks, or an empty clipboard.
     bool PutBack(void* aOwner, const Saved& aSaved, uint32_t& aSeq);
+
+    // Empties the clipboard, only while it still holds what Read saw (aSeq, Saved::Seq), checked
+    // with the clipboard open so nothing newer can be lost. Only for the player's setting
+    // (PasteRules::Decide's Clear): what was on it is gone for good.
+    enum class ECleared { Done, Changed, Failed };
+    ECleared Clear(void* aOwner, uint32_t aSeq);
 
     // UTF-8 to UTF-16 (CF_UNICODETEXT). A broken sequence becomes U+FFFD.
     std::u16string FromUtf8(const std::string& aUtf8);

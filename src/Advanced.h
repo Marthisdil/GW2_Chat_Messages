@@ -11,6 +11,8 @@
 // - a macro's hotkey cooldown: ignored while it's off (CooldownSec);
 // - the Raw text tab, importing a whole library, Keep hotkeys on import, the Refresh map list
 //   button: hidden while it's off;
+// - "Clear a picture or file from my clipboard...": hidden and not used while it's off, its value
+//   kept (ClearClipboard);
 // - the frame recorder (only in builds made on the owner's PC, src/PerfRecorder.h): hidden, and
 //   a recording stops, while it's off.
 // Your own language files have their own opt-in instead (Localization::kOwnFilesSetting).
@@ -22,6 +24,7 @@
 #include <nlohmann/json_fwd.hpp>
 
 #include "MacroTree.h"
+#include "PasteRules.h"
 
 namespace Advanced
 {
@@ -51,7 +54,7 @@ namespace Advanced
 
     // Where features behind the box show once it's on, besides the Advanced tab itself: a settings
     // tab's Advanced section, or a window. A new one gets a value here and its row in Places().
-    enum class EPlace : uint8_t { LibraryTab, MacroEditor, ImportWindow, Count };
+    enum class EPlace : uint8_t { GeneralTab, LibraryTab, MacroEditor, ImportWindow, Count };
     struct Place
     {
         EPlace      Where;
@@ -65,4 +68,13 @@ namespace Advanced
 
     // The setting as saved: off unless it's saved as true (the default for everyone).
     bool FromSettings(const nlohmann::json& aSettings);
+
+    // Clearing a clipboard the paste can't put back (docs/design.md, "Pasting characters the code
+    // page lacks"): settings.json, off unless saved as true.
+    constexpr const char* kClearSetting = "clear_clipboard";
+    bool ClearFromSettings(const nlohmann::json& aSettings);
+    // The box's label, a TX text: the settings draw it and the refusal names it.
+    const char* ClearLabel();
+    // The setting in effect for a send: nothing is ever cleared with Advanced options off.
+    PasteRules::EClear ClearClipboard(bool aTicked, bool aAdvancedOn);
 }

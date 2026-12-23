@@ -65,7 +65,7 @@ namespace PasteRules
     {
         Empty, // nothing on it: emptied again afterwards
         Text,  // text, maybe with formats that only describe it: its text is put back afterwards
-        Other, // a picture, a file, rich text...: refused, so it's never lost
+        Other, // a picture, a file, rich text...: refused, so it's never lost (but see Decide)
     };
     // What the clipboard holds, by its formats. Text: CF_TEXT, CF_OEMTEXT, CF_UNICODETEXT,
     // CF_LOCALE (Windows makes the others from one of them), the marks for clipboard history and
@@ -74,6 +74,21 @@ namespace PasteRules
     // plain text is put back, so a browser copy's formatting is lost, never its text). Text needs
     // one of the three text formats. aOthers lists what isn't text ("CF 2", "PNG"), for the log.
     EClip Check(const std::vector<Format>& aFormats, std::string& aOthers);
+
+    // What a clipboard Check calls Other holds, when there's no text on it at all: the only kind
+    // the player's setting below may clear. None: there's text (plain, rich, CSV, or HTML without
+    // a picture or a file), a registered format whose name couldn't be read, or nothing that
+    // Check calls Other; never cleared.
+    enum class ELost { None, Picture, File, Else };
+    ELost Clearable(const std::vector<Format>& aFormats);
+
+    // The player's setting "clear_clipboard" (Advanced.h; docs/todo.md 1g, owner 2026-12-20), as
+    // it stands when a send starts: AdvancedOff (not offered, does nothing), Off or On.
+    enum class EClear { AdvancedOff, Off, On };
+    // What a paste does with a clipboard before it uses it: Use (it's put back whole), Clear (its
+    // contents are lost, as the player chose), Refuse.
+    enum class EUse { Use, Clear, Refuse };
+    EUse Decide(EClip aHeld, ELost aLost, EClear aSetting);
 
     // The registered formats that keep our text out of Windows' clipboard history and the cloud
     // clipboard, and out of clipboard managers that honour the first one.

@@ -99,7 +99,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12). All new (2026-12-12); AJ12 new (2026-12-13). | Done: AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). | AJ13 to AJ15 new (2026-12-22: the setting that clears a picture or a file), not run yet. Done: AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
@@ -241,7 +241,37 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 `my own text` in Notepad, unless the check says otherwise; after it, press Ctrl+V in Notepad to
 see what's on the clipboard.
 
-Every AJ check passed (AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
+**AJ13. A picture, the setting off.** *(new, 2026-12-22: todo 1g)* With **Advanced
+options** off, press Win+Shift+S and take a picture of anything, then send `Paste` with **Send
+now**: refused, nothing is typed (chat doesn't open), and the error ends with how to turn on
+**Clear a picture or file from my clipboard to send a pasted line** (Advanced options first). Ctrl+V in
+Paint: the picture is still there. Tick **Advanced options**, leave the setting unticked, send
+again: refused, and the error now only names the setting and the **General** tab. The picture is
+still there.
+
+**AJ14. The setting on.** *(new, 2026-12-22; advanced option: clear the clipboard)* Settings >
+**General**, at the bottom: an **Advanced** heading with **Clear a picture or file from my clipboard
+to send a pasted line**, unticked, a (?) and a grey line saying it's lost. Tick it.
+- A picture on the clipboard, send `Paste` with its hotkey: the line arrives, Ctrl+V in Paint
+  pastes nothing, and the send log's entry ends with "Clipboard cleared (a picture).". The Nexus
+  log has one line about it.
+- Copy a file in Explorer, send from the quick menu: the same with "(a file)", and the file is
+  still in its folder.
+- Copy `my own text` in Notepad and send: it's back on the clipboard, and the log says nothing
+  about clearing.
+- A macro with two `★` lines and a picture on the clipboard: both lines arrive.
+
+**AJ15. What it never clears.** *(new, 2026-12-22; advanced option: clear the clipboard)* The setting
+still on. Copy a few cells in Excel (or formatted text in Word; skip without either), send
+`Paste`: refused, the error ends with "It wasn't cleared for you because there's text on it too.",
+and the cells still paste. Then a picture on the clipboard and a macro with only typed lines
+(`Say`): it's sent and the picture is still there. Then `Paste` with your Chat key unbound in
+Nexus > Options > Game Keybinds: the error is about the key, and the picture is still there (bind it again). The
+same with Shift held for 3 seconds after clicking **Send now**. Untick
+**Advanced options** and send `Paste`: refused as in AJ13; tick it again: the setting is still
+ticked. Restart the game: still ticked. Untick it when you're done.
+
+Every other AJ check passed (AJ1, AJ2, AJ4 to AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
 `a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13): their text is in
 [Done](#done-passed-checks).
 
@@ -906,20 +936,22 @@ Options. Start with **Advanced options** off.
 
 **Y5. Advanced options.** *(re-test, 2026-12-22: the box has its own Advanced tab)* With the box
 off, the window's last tab is **Advanced**: **Advanced options** unticked, its **[?]** and text,
-and "Tick it and these places get advanced options:" with three rows (Settings' Library tab, the
-macro editor, the Import window). **General** has no Advanced options section any more, and the
-Library tab has no **Refresh map list** button and no **Advanced** heading. Tick it in the window:
-the note says "These places have advanced options now:", the Library tab ends with an **Advanced**
-heading with **Refresh map list** in the window and on the page (click it: a grey "loading"
-line takes its place until the list is back), and the library's editor gets its **Advanced**
-section. In a local build the frame recorder, the test checklists' and the character lab's
-buttons are under the note. Untick it again.
+and "Tick it and these places get advanced options:" with four rows (Settings' General and Library
+tabs, the macro editor, the Import window). **General** has no Advanced options section any more
+and no **Advanced** heading, and the Library tab has no **Refresh map list** button and no
+**Advanced** heading. Tick it in the window: the note says "These places have advanced options
+now:", the General tab ends with an **Advanced** heading with the clipboard setting (AJ14), the
+Library tab with one with **Refresh map list**, in the window and on the page (click it: a grey
+"loading" line takes its place until the list is back), and the library's editor gets its
+**Advanced** section. In a local build the frame recorder, the test checklists' and the character
+lab's buttons are under the note. Untick it again.
 
 **Y7. Tabs and sections.** *(re-test, 2026-12-22: the new Advanced tab)* With **Advanced options** off, then on, in the
 window and on the Nexus page:
 - **General:** sections *Your library* (where the macros are saved, **Open macro library**,
   **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
-  *Check my setup* (Y8), *Game keys* (F12), and *Sending macros* (AB1) last;
+  *Check my setup* (Y8), *Game keys* (F12), *Sending macros* (AB1), and *Advanced* (the clipboard
+  setting, AJ14) last, only with the box on;
 - **Look and language** (renamed from "Text and language", 2026-12-04): *Text size* (the
   dropdown and its note), *Colours* (**Use Pie UI's colours in this addon's windows** with a
   **(?)**, session AA), *Language* (the dropdown), and *Your own language files* (the checkbox;
@@ -1511,6 +1543,7 @@ the page itself doesn't scroll (or only a little, when Nexus' window is very sho
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
+AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15
 X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):

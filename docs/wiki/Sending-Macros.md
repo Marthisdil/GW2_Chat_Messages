@@ -403,6 +403,10 @@ Each row has the time, the macro, how you started it (**Send now**, **Hotkey** w
 A hotkey pressed while a text box is open (chat, or a box in the addon) goes to that box, so it
 isn't listed.
 
+If you ticked [clearing the clipboard](Advanced-Options#clearing-the-clipboard) and a pasted line
+did it, the entry ends with "Clipboard cleared (a picture)." (or "a file", or "something that isn't
+text").
+
 **Copy to clipboard** copies the list for a bug report, and **Clear** empties it. It's kept only
 until the game closes, and what your lines say is never kept: only the macro's name and its
 channels (whispers without the name).

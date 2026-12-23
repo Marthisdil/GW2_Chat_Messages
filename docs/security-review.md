@@ -55,7 +55,11 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    missing character is on the allow-list is pasted; that pasted text never starts a command
    (`StartsCommand`, after any space-like character), has no control character and fits 199
    units; that the player's clipboard is never lost (anything but text refused, the text put
-   back only while the sequence number is ours) and never pasted into chat (the sequence number
+   back only while the sequence number is ours; the one exception is the player's own setting
+   `"clear_clipboard"`, off by default and only with Advanced options on: then a clipboard with no
+   text format at all is cleared right before the paste, only while its sequence number is the one
+   that was checked; report any other way it could be cleared, a clipboard with text on it above
+   all) and never pasted into chat (the sequence number
    checked right before the press and after it); and the `SendInput` guards below. The
    player's own clipboard text is read only to be put back: never logged, sent or kept after
    the line.

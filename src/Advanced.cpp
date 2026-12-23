@@ -48,6 +48,8 @@ namespace Advanced
     const std::vector<Place>& Places()
     {
         static const std::vector<Place> places = {
+            {EPlace::GeneralTab, TX("Settings, General tab: clearing a picture or file from your clipboard to send a pasted line, "
+                                    "in an Advanced section at the bottom.")},
             {EPlace::LibraryTab, TX("Settings, Library tab: Refresh map list, in an Advanced section at the bottom.")},
             {EPlace::MacroEditor, TX("The macro editor: Raw text, the hotkey's cooldown and the text file link, in an Advanced "
                                      "section at the bottom.")},
@@ -62,10 +64,25 @@ namespace Advanced
         return std::any_of(all.begin(), all.end(), [aPlace](const Place& p) { return p.Where == aPlace; });
     }
 
-    bool FromSettings(const nlohmann::json& aSettings)
+    namespace
     {
-        if (!aSettings.is_object()) return false;
-        const auto it = aSettings.find(kSetting);
-        return it != aSettings.end() && it->is_boolean() && it->get<bool>();
+        bool SavedAsTrue(const nlohmann::json& aSettings, const char* aKey)
+        {
+            if (!aSettings.is_object()) return false;
+            const auto it = aSettings.find(aKey);
+            return it != aSettings.end() && it->is_boolean() && it->get<bool>();
+        }
+    }
+
+    bool FromSettings(const nlohmann::json& aSettings) { return SavedAsTrue(aSettings, kSetting); }
+
+    bool ClearFromSettings(const nlohmann::json& aSettings) { return SavedAsTrue(aSettings, kClearSetting); }
+
+    const char* ClearLabel() { return TX("Clear a picture or file from my clipboard to send a pasted line"); }
+
+    PasteRules::EClear ClearClipboard(bool aTicked, bool aAdvancedOn)
+    {
+        if (!aAdvancedOn) return PasteRules::EClear::AdvancedOff;
+        return aTicked ? PasteRules::EClear::On : PasteRules::EClear::Off;
     }
 }
