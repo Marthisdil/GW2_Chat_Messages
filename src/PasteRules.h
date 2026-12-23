@@ -72,7 +72,8 @@ namespace PasteRules
     // the cloud clipboard, and what Windows 11 Notepad and Chromium browsers add to copied text
     // ("DataObject", "Ole Private Data", "EnterpriseDataProtectionId", "HTML Format": only the
     // plain text is put back, so a browser copy's formatting is lost, never its text). Text needs
-    // one of the three text formats. aOthers lists what isn't text ("CF 2", "PNG"), for the log.
+    // one of the three text formats; "HTML Format" without one is Other, the rest of those alone are
+    // Empty. aOthers lists what isn't text ("CF 2", "PNG"), for the log.
     EClip Check(const std::vector<Format>& aFormats, std::string& aOthers);
 
     // What a clipboard Check calls Other holds, when there's no text on it at all: the only kind
