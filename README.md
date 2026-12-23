@@ -60,8 +60,9 @@ chat for you, from a hotkey, a menu or a button.
   module.
 - **Advanced options:** extras most players never need stay hidden behind one checkbox, so the
   addon stays simple: **text file links** (keep a macro in step with a `.txt` file, both ways),
-  hotkey cooldowns, the Raw text tab, importing a whole library, keeping hotkeys on import and
-  refreshing the map list by hand.
+  hotkey cooldowns, Raw text, importing a whole library, keeping hotkeys on import, refreshing
+  the map list by hand and clearing a picture or file off the clipboard so a pasted line can be
+  sent.
 - **Trash bin:** deleted folders and macros can be restored, until you empty the bin (can be
   turned off).
 - **Backups:** copies of your library every few hours, days, weeks or months, as many as you

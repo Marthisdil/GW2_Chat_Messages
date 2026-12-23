@@ -91,9 +91,9 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9`; on `main` at release 2026.12.17.1920 |
 | [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9`; released in 2026.12.17.1920 |
 | [SEC-074](#sec-074) | 2026-12-17 02:25 | Info | `src/ButtonPicker.cpp` (`AddChainRows`) | Two branches with the same body (clang-tidy `bugprone-branch-clone`) | Fixed | PR #255, commit `90b2bdb`, build `e9d26b9`; released in 2026.12.17.1920 |
-| [SEC-075](#sec-075) | 2026-12-23 00:45 | Medium | `src/PasteRules.cpp` (`Clearable`) | With the new "clear the clipboard" setting on, text held only as HTML (a web page's own Copy button), CSV or an unreadable format counted as "not text" and was cleared | Fixed | PR #290, commit `6f8f841`; in no published DLL |
-| [SEC-076](#sec-076) | 2026-12-23 00:45 | Low | `src/PasteRules.cpp` (`Clearable`) | Format names were compared with their case, but Windows gives them as first registered: rich text under another casing could be cleared | Fixed | PR #290, commit `6f8f841`; in no published DLL |
-| [SEC-077](#sec-077) | 2026-12-23 00:45 | Low | `src/Sender.cpp` (`PasteText`) | An unload in the middle of a send could still clear the clipboard for a line that was then not sent | Fixed | PR #290, commit `6f8f841`; in no published DLL |
+| [SEC-075](#sec-075) | 2026-12-23 00:45 | Medium | `src/PasteRules.cpp` (`Clearable`) | With the new "clear the clipboard" setting on, text held only as HTML (a web page's own Copy button), CSV or an unreadable format counted as "not text" and was cleared | Fixed | PR #290, commit `6f8f841`, first `main` build `3699f94`; in no published DLL |
+| [SEC-076](#sec-076) | 2026-12-23 00:45 | Low | `src/PasteRules.cpp` (`Clearable`) | Format names were compared with their case, but Windows gives them as first registered: rich text under another casing could be cleared | Fixed | PR #290, commit `6f8f841`, first `main` build `3699f94`; in no published DLL |
+| [SEC-077](#sec-077) | 2026-12-23 00:45 | Low | `src/Sender.cpp` (`PasteText`) | An unload in the middle of a send could still clear the clipboard for a line that was then not sent | Fixed | PR #290, commit `6f8f841`, first `main` build `3699f94`; in no published DLL |
 | [SEC-078](#sec-078) | 2026-12-23 00:45 | Info | `src/Sender.cpp` (`s_Cleared`) | Two pasted lines of one macro that each clear something: the send log names only the last | Open | - |
 | [SEC-079](#sec-079) | 2026-12-23 00:45 | Low | `src/Clipboard.cpp` (`Write`, `PutBack`) | The clipboard is emptied without checking, once it is open, that it still holds what was read: something copied in between is lost (older than PR #290, setting on or off) | Open | - |
 | [SEC-080](#sec-080) | 2026-12-23 00:45 | Info | `src/Clipboard.cpp` (`Write`) | Our own sequence number is read after the clipboard is closed: another program writing in those microseconds would be taken for us (older) | Open | - |
@@ -1433,7 +1433,7 @@ triage stands as first written.
   next to any format `Check` doesn't know (Chromium adds its own), came out as "something that isn't
   text" and was cleared. So did CSV, `text/...` names and a format whose name couldn't be read.
 - **Decision:** fix it on the same branch (2026-12-23).
-- **Status:** Fixed in PR #290 before merging, commit `6f8f841`. All of these count as text now and are refused; HTML
+- **Status:** Fixed in PR #290 before merging, commit `6f8f841`, first `main` build `3699f94`. All of these count as text now and are refused; HTML
   beside a picture or a file (a browser's Copy image) can still be cleared. Tests in
   `tests/PasteRulesTests.cpp`, `TestClearing`.
 
@@ -1445,7 +1445,7 @@ triage stands as first written.
 - **Finding:** Windows' registered format names ignore case, and a program gets the casing first registered. An
   exact compare could miss "rich text format".
 - **Decision:** fix it on the same branch (2026-12-23).
-- **Status:** Fixed in PR #290 before merging, commit `6f8f841`. `Clearable` compares without case; `Check` is unchanged: a name
+- **Status:** Fixed in PR #290 before merging, commit `6f8f841`, first `main` build `3699f94`. `Clearable` compares without case; `Check` is unchanged: a name
   it misses is refused, which loses nothing.
 
 ### SEC-077
@@ -1456,7 +1456,7 @@ triage stands as first written.
 - **Finding:** the wait for keys to be let go tests its condition before the stop flag, so with no key held the
   clear still ran after `Shutdown` had set it.
 - **Decision:** fix it on the same branch (2026-12-23).
-- **Status:** Fixed in PR #290 before merging, commit `6f8f841`. The stop flag is checked right before the clear.
+- **Status:** Fixed in PR #290 before merging, commit `6f8f841`, first `main` build `3699f94`. The stop flag is checked right before the clear.
 
 ### SEC-078
 

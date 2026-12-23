@@ -89,7 +89,7 @@ lines.
 <!-- screenshot: random-line.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the editor with Send one line at random ticked, and the tag in the library.*
 
-### The "Lines" tab
+### Editing the lines
 
 Each line is one row: a grab handle, its number, a channel dropdown, the message box, its
 [character count](#the-199-character-limit), arrows to move it up or down, and **X** to remove
@@ -100,7 +100,7 @@ In a narrow window the message box gets a row of its own. **Add line** adds one 
 the same channel as the last line.
 
 <!-- screenshot: macro-editor-lines.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Lines tab.*
+> 📷 *Screenshot to come: a macro's lines.*
 
 <!-- screenshot: line-drag.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: dragging a line by its handle, with the drop line and the tooltip.*
@@ -125,7 +125,7 @@ the same channel as the last line.
   you're the commander; otherwise it's a normal squad message. It needs the Squad Broadcast chat
   key (see [Installation](Installation)).
 
-### The "Raw text" tab
+### Raw text
 
 > **Advanced option:** only with **Advanced options** ticked on the addon's options page; see
 > [Advanced options](Advanced-Options). Pick it in the editor's **Advanced** section, under
@@ -142,7 +142,7 @@ Just a line in the current channel
 ```
 
 <!-- screenshot: macro-editor-raw.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Raw text tab and its "Will send" list.*
+> 📷 *Screenshot to come: the lines as Raw text and the "Will send" list.*
 
 - `/w [Name] message` whispers to Name.
 - `/d ! message` is a squad broadcast.

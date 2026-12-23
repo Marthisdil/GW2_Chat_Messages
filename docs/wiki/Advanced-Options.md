@@ -47,7 +47,7 @@ changes a macro while you play, for example). Keeping them behind one box means:
 |---|---|---|
 | **Text file links**: keep a macro in step with a `.txt` file | Hidden. A linked macro can't be sent, and isn't kept in step with its file. | [below](#text-file-links) |
 | **Cooldown**: how long a macro's hotkey waits before it sends again | Hidden and ignored: the hotkey only waits the usual 1 second. The editor shows the cooldown greyed out, and keeps it. | [Sending macros](Sending-Macros#cooldown) |
-| **Raw text** tab: edit a macro's lines as plain text | Hidden: the editor shows the lines only. | [Editing macros](Editing-Macros#the-raw-text-tab) |
+| **Raw text** (under **Edit the lines as:** in the editor's **Advanced** section): edit a macro's lines as plain text | Hidden: the editor shows the lines only. | [Editing macros](Editing-Macros#raw-text) |
 | Import **A whole library**: someone else's `macros.json` into a folder of its own | Hidden: the Import window offers **Macros** and **From Blish HUD** only. | [Import and export](Import-and-Export#importing-a-whole-library) |
 | Import **Keep hotkeys** | Hidden and off: imported macros come without hotkeys. | [Import and export](Import-and-Export#2-choose-where-it-goes) |
 | **Refresh map list** button (settings, **Library** tab, under **Advanced** at the bottom) | Hidden. The map list still refreshes by itself (first run, weekly, on a language change). | [Filters](Filters#the-map-list) |
@@ -85,7 +85,7 @@ default. While it's ticked:
 ## Text file links
 
 A macro can be kept in step with a `.txt` file, so you can edit it in Notepad (or any text
-editor) while the game runs. The file uses the same format as the Raw text tab: one chat line per
+editor) while the game runs. The file uses the same format as Raw text: one chat line per
 row.
 
 Tick **Advanced options** first. Then open **Advanced** at the bottom of the macro editor; under

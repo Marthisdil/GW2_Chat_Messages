@@ -37,6 +37,10 @@ Push-Location $root
 try { & "$out\UnitTests.exe"; $code = $LASTEXITCODE } finally { Pop-Location }
 if ($code -ne 0) { exit $code }
 
+# The docs' UI-name checker, on a made-up sample (run it by hand for the real docs).
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "check_doc_places.ps1") -SelfTest
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 # localization\en.json and template.json must list exactly the texts in the code.
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "localization.ps1")
 exit $LASTEXITCODE

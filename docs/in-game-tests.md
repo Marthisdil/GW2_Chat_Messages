@@ -1132,8 +1132,8 @@ Restart the game: the list is still there.
 **H7. A map the API doesn't list.** **Add id** `99999`: it's shown in yellow with **(!)**, and
 hovering it says the GW2 API doesn't list that map. Remove it.
 
-**H8. The map list on the options page.** *(advanced option: Refresh map list)* On the addon's page in **Nexus > Options**: "Map list:
-N maps, from (date)." Click **Refresh map list**: it says it's loading, then shows the new date,
+**H8. The map list on the options page.** *(advanced option: Refresh map list)* With **Advanced options** on, on the addon's page in
+**Nexus > Options**, **Library** tab: "Map list: N maps, from (date)." Click **Refresh map list**: it says it's loading, then shows the new date,
 and the game doesn't stutter. Disconnect from the internet and click it again: the old count stays
 and a yellow line says the refresh failed and why. Reconnect.
 
@@ -1368,7 +1368,7 @@ The checkbox in the options page's **Advanced** tab. Have K's `test.txt` linked 
 
 **S1. Linked macros with the box off.** Give `Two` a hotkey (e.g. Ctrl+F7) and give `Emote` the
 same one. Untick **Advanced options**:
-- the options page shows two yellow lines: 1 macro linked to a text file, 1 macro with a cooldown;
+- the options page's **Advanced** tab shows two yellow lines: 1 macro linked to a text file, 1 macro with a cooldown;
 - no macro's editor has the **Advanced** section any more (no text file link, cooldown or Raw text);
 - `Two` is dimmed in the library, with "(advanced option)" in grey after its name (new,
   2026-11-30); hovering it says why it can't be sent; its editor shows the yellow note that it's linked to a text
@@ -1959,8 +1959,8 @@ Western PC; the stars may show as `?` in the addon's font, the codes are right);
 why. **Preview** and **Send now**: the error window ("Line 1: it has characters that can't be
 typed into chat on this PC: ..."), chat never opens and nothing is sent. Take the three
 characters out: `x!Hop` is sent. If you imported Blish HUD macros with ★ or ☀ (J12), they're
-refused the same way. Then tick **Advanced options**: the same red line under the line in the
-**Lines** tab.
+refused the same way. Then tick **Advanced options**: the same red line under the line, under
+**Lines**.
 
 **B4. Leftover text.** *(failed with `95b3a16`: `leftover/s test 1` was sent; fixed in PR #142, passed
 with `757aa8a`)*
@@ -2214,8 +2214,8 @@ copy is ticked.
 has **Welcome (random)**, ticked, with three greetings to Say and the `random (3)` tag. Send it
 twice: two different greetings.
 
-**X1. Hidden while the box is off.** With Advanced options off, the options page shows no
-frame recorder. Turn the box on: it appears under it.
+**X1. Hidden while the box is off.** With Advanced options off, the options page's **Advanced**
+tab shows no frame recorder. Turn the box on: it appears under it.
 
 **X2. Start, mark and stop.** Pick **5 minutes**, click **Start recording**: no recording
 starts yet. It asks "Add the sample library first?" with **Add it, then start**, **Start without
@@ -2636,8 +2636,8 @@ within about 5 seconds the library saves (the file has the new name), with no ne
 the game: the rename is kept.
 
 **R1. The tabs.** The page has **General**, **Look and language**, **Library**, **Backups** and
-**Restore** tabs (session Y7 checks the first three); the version, build and links stay above the
-tabs. `<GW2>\addons\GW2_Chat_Messages\backups\`
+**Restore** tabs, and **Advanced** last (session Y7 checks them); the version, build and links are
+at the end of every tab. `<GW2>\addons\GW2_Chat_Messages\backups\`
 exists.
 
 **R2. The safety copy (backups off).** With **Make backups of my macros** unticked (the default)
@@ -2706,7 +2706,7 @@ the bin stay, and the bin still shows until emptied. Tick it again. Delete `Bin 
  six teeth and a hole, in the text colour, at every text size; not a sun-like shape): its tooltip says
 "Settings: the same as this addon's page in Nexus > Options.". Click it: **Chat Messages
 settings** opens, with the version, the links and the **General / Look and language / Library / Backups /
-Restore** tabs; click
+Restore / Advanced** tabs; click
 the gear again: it closes. Close the library, right-click the chat bubble icon: **Settings** is
 at the end of the menu (under a line) and opens the window. In Nexus > Options > Keybinds, set a
 key for **Show/hide Chat Messages settings**: it opens and closes the window, also while chat is
