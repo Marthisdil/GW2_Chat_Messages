@@ -1646,7 +1646,7 @@ code only, without a link and so without any network; no compression in this ver
 hotkeys stay out; **Paste from clipboard** reads a code, so there's no second paste button.
 In-game J14 and J15; screenshots #101 and #13 (retake). Advanced options: no.
 
-### s) ~~Addon text bugs found by the wiki audit, A1-A5~~ (added 2026-12-23, owner; built 2026-12-23, PR_LINK)
+### s) ~~Addon text bugs found by the wiki audit, A1-A5~~ (added 2026-12-23, owner; built 2026-12-23, [PR #307](https://github.com/Marthisdil/GW2_Chat_Messages/pull/307))
 
 Details: texts only, so no `docs/design.md` section. Help texts now name on-screen buttons
 (waiting for chat, the Send log, and the same omission in the cooldown, filter and **Only
