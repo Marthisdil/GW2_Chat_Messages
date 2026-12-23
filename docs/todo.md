@@ -235,9 +235,18 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
 - **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
   and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
   The HoT pack is `packs/heart-of-thorns.json` (messages in `packs/src/heart-of-thorns.json`,
-  facts in `packs/heart-of-thorns.facts.json`), checked by `tests/PackTests.cpp`. The note sits
-  on each chain's Formup step until chains get a note of their own (section 1). In-game check:
+  facts in `packs/heart-of-thorns.facts.json`), checked by `tests/PackTests.cpp`. In-game check:
   session AS.
+- **World bosses built (2026-12-22):** `packs/world-bosses.json` (13 chains, the bosses on the
+  wiki's main timer; Drakkar, Dragonstorm and the like belong to their expansions' packs). Pack
+  notes are now the chain's own note. **Left:** the other expansions and releases, the owner's
+  review of each file, and the in-game checks (AS).
+- **ArenaNet's Content Terms of Use** (read 2026-12-22, updated 2025-10-28,
+  https://www.arena.net/en/legal/content-terms-of-use): the owner decides on publishing. Free,
+  non-commercial fan projects with some originality are typically allowed; they need the ArenaNet
+  notice and must look unofficial; ArenaNet can withdraw permission. Translations of their content
+  are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
+  Agreement.
 
 ### g) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j; was 4n) (moved from section 4 to section 1, 2026-12-22, owner; was 4o)
 
