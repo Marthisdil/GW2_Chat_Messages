@@ -140,12 +140,38 @@ and the channel's name and owner.
 ### d) A screenshot mode (local builds only) (added 2026-12-02, brainstorm) (moved from section 5 to section 1, 2026-12-14, owner)
 
 `docs/screenshots.md` asks for 55 pictures in set-ups that take time to arrange. A local-build
-switch (like the frame recorder) that loads the sample library, opens the windows at fixed sizes
-and positions for a chosen screenshot group, and hides the player's own character and account
-names.
+switch (like the frame recorder) that loads a demo library and sets the windows up for a chosen
+screenshot group.
 - **Developer:** consistent pictures and quicker retakes. **Player:** none, so never shipped.
 
-**Advanced option?** **No** (owner, 2026-12-14; was yes): it is local builds only and never shipped, so the box has nothing to hide.
+Decided (owner, 2026-12-22):
+- **Purpose:** quick, matching retakes.
+- **Names:** the addon never shows the player's character or account name; only the game does, and
+  the addon doesn't touch that. So the mode hides no names: made-up macros and whisper recipients
+  cover it.
+- **Demo folder:** a button makes the addon use `<addon>\demo\` for its library and settings,
+  after the addon is reloaded in Nexus. The real `macros.json` and `settings.json` aren't opened
+  for writing meanwhile, so a crash can't harm them. The screenshot ticks (`checklist.json`) stay
+  in the real folder.
+- **Content:** a small demo library of its own with the names `docs/screenshots.md` uses
+  (Raids > Wing 3, `Meta trains`, `Meta formups`), not the frame recorder's sample library (about
+  1,050 test macros).
+- **Set up this group:** one button per group in the **Screenshots needed** window. It sets the
+  Advanced options box, the settings that group needs, and the windows' sizes and positions.
+  Hovering, opening menus and dragging stay manual.
+- **Groups covered:** 1 to 4 and 6 to 9 of `docs/screenshots.md`. Sending in game (5) and Pie UI
+  (10) stay manual.
+- **How you see it's on:** a line in the Screenshots needed window with **Back to my own
+  library**; nothing in the windows being photographed.
+- **When:** before the owner's next big screenshot sitting.
+- **Not chosen:** a script that swaps a prepared folder in (no window sizes, and swapping back by
+  hand); staging every picture by a button (too much code to keep in step with the UI).
+- **Saved files:** one new setting, local builds only, additive. `check_no_recorder.ps1` must
+  still pass.
+
+**Advanced option?** **No** (owner, 2026-12-14; was yes): it is local builds only and never
+shipped, so the box has nothing to hide. Its buttons are in the Screenshots needed window, which
+opens only with the box on and stays open when a group's set-up turns the box off.
 
 
 ### e) A note on the chain itself (added 2026-12-19, owner)
@@ -433,51 +459,6 @@ tests and Screenshots windows without building a new DLL.
 **Advanced option?** Already behind it, like the windows themselves; local builds only, never in a
 release (`check_no_recorder.ps1` must still pass). Saved files: one setting (additive). Wiki: no
 change.
-
-### l) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; a brainstorm)
-
-The goal: put the library in, for example, a Dropbox folder, so several computers use the same
-macros at the same time, with **only one able to change them**.
-- **Owner's answers (2026-12-21):**
-  1. For **players**, behind **Advanced options**.
-  2. **First in gets write access**, with a lock file; a computer that finds the lock is
-     **read-only**. Brainstorm a **Take over editing** button.
-  3. A read-only computer can **send but not edit**: macros and hotkeys work and pick up the
-     writer's changes while the game runs.
-- **The catch with Dropbox:** a Windows file lock is not passed on by Dropbox (or OneDrive and the
-  like); it only works on a real network share. So the lock has to be a small file beside the
-  library (say `macros.lock`: a computer id and name, and a time the writer keeps refreshing), and
-  sync delay means two computers started close together, or one that is offline, can both think
-  they are the writer. "Only one writer" can be made very likely, not guaranteed.
-- **Ideas:**
-  - Before each save, the writer checks the lock is still its own and the file hasn't changed
-    since it read it; if not, it saves its copy under another name and goes read-only. Never
-    overwrite.
-  - A lock not refreshed for some minutes (a crash, a closed laptop) counts as left over.
-  - **Take over editing:** write a request into the lock; the writer finishes saving, lets go and
-    goes read-only. With no answer, the player can force it after a warning.
-  - Say in the library window who is editing ("Read-only: being edited on <computer>").
-  - Read-only computers watch the file and reload it, like the newer-format read-only state
-    (`FromNewerVersion`) plus text file links' once-a-second poll, off the render thread.
-  - `settings.json` and backups stay on each computer. Chain positions and on-screen buttons
-    there refer to ids in the shared file.
-- **Open points:**
-  - The folder can't be reached at start (not synced yet, drive gone, online-only file): never
-    treat it as a first run or write an empty library; use the last copy read, read-only?
-  - Choosing a folder that already has a `macros.json`, or moving the local one there; going back.
-  - With Advanced options off, the rule says the feature doesn't work: that would switch the
-    library back to the local file, which needs a clear message (or an exception).
-  - Hotkeys, favourites and pinned order are in `macros.json`, so they are shared too: wanted, or
-    a per-computer override?
-  - Text file links hold paths that may not exist on the other computers.
-  - Different addon versions on the computers (a newer format is already read-only).
-- **Security:** anyone who can write to that folder can change what a hotkey sends, and the file
-  changes while the game runs. It's an untrusted input change: update `docs/security-review.md`,
-  and the release needs the full audit.
-- **Size:** large. **Model:** Opus (saved files, `Storage`, `Ui.cpp`).
-
-**Advanced option?** Yes (owner): a rare need with surprising behaviour. Saved files: additive if
-only settings and the lock file are new. Wiki: yes, when built. CHANGELOG: when built.
 
 ## 2. Requests from players
 
@@ -1187,6 +1168,72 @@ repository automatically instead of opening GitHub in a browser.
 **Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
 themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
 at least behind an explicit opt-in on each report, until the privacy side is settled.
+
+### q) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l)
+
+The goal: put the library in, for example, a Dropbox folder, so several computers use the same
+macros at the same time, with **only one able to change them**. Designed, but the owner set no
+build date and no release for it.
+- **Owner's answers (2026-12-21):**
+  1. For **players**, behind **Advanced options**.
+  2. **First in gets write access**, with a lock file; a computer that finds the lock is
+     **read-only**. Brainstorm a **Take over editing** button.
+  3. A read-only computer can **send but not edit**: macros and hotkeys work and pick up the
+     writer's changes while the game runs.
+- **The catch with Dropbox:** a Windows file lock is not passed on by Dropbox (or OneDrive and the
+  like); it only works on a real network share. So the lock has to be a small file beside the
+  library, and sync delay means two computers started close together, or one that is offline, can
+  both think they are the writer. "Only one writer" can be made very likely, not guaranteed.
+- **Decided (owner, 2026-12-22):**
+  1. **Folder missing or unreachable:** each computer keeps its last good copy locally, starts from
+     it read-only and keeps trying. It never counts as a first run and never writes an empty
+     library.
+  2. **Advanced options turned off:** syncing stops; the last copy stays, read-only but sendable,
+     so hotkeys don't change meaning. A bar offers **Open the Advanced tab** and **Go back to my
+     own library**.
+  3. **Starting and going back:** the player's own local `macros.json` is never touched. A folder
+     that has a library: use it after showing its folder and macro counts. An empty one: offer to
+     copy the player's library there. Going back offers the old library or a copy of the shared one.
+  4. **What's shared:** everything in `macros.json` (macros, chains, hotkeys, favourites, pins,
+     trash bin). Per computer: settings, backups, chain steps, on-screen buttons. Hotkeys that
+     differ per computer: maybe later.
+  5. **Order:** the library's order (A-Z or by hand) is saved with the shared library and every
+     computer follows it, so one set to A-Z can't re-sort a library arranged by hand.
+  6. **Lock:** `macros.lock` beside the library, with a random computer id, a name the player can
+     change (it starts as the Windows computer name) and a counter. The counter goes up every 2
+     minutes; unchanged for 10 minutes means the lock is left over (a crash, a closed laptop); the
+     computers' clocks are never compared. Before each save the writer checks that the lock is
+     still its own and the file hasn't changed since it read it; if either changed, its version is
+     saved locally under another name and it goes read-only with a message. Never overwrite.
+  7. **Take over editing:** the writer saves and lets go by itself, with a notice, unless someone
+     edited there in the last 2 minutes. With no answer after 2 minutes the player can force it
+     after a warning.
+  8. **Text file links** sync only on the computer where the link was made; the others send the
+     saved lines (else a link in the shared file could make another computer write a `.txt` at a
+     path it never chose).
+  9. **Choosing the folder:** a box to paste the path into, with a **Check** button. Not the
+     Windows folder dialog: it loads other programs' Explorer extensions into the game, so it stays
+     out of players' builds. Network shares are allowed only when typed there.
+- **Also:**
+  - Say in the library window who is editing ("Read-only: being edited on <computer>").
+  - Read-only computers watch the file and reload it, like the newer-format read-only state
+    (`FromNewerVersion`, which also covers computers on different addon versions) plus text file
+    links' once-a-second poll.
+- **Threading:** an online-only file or a dead network drive can block for a long time, so
+  shared-folder work gets its own thread, apart from the writer thread that saves the settings. The
+  render thread never waits on it, and unloading must not hang on it.
+- **Security:** anyone who can write to that folder can change what a hotkey sends, and the file
+  changes while the game runs. It's an untrusted input: same checks and size limit as other
+  libraries, never swapped in during a send or an edit. `docs/security-review.md` gets an update
+  when it's built, and that release needs the full audit.
+- **Saved files:** additive: new settings, one new field for the order, and the lock file with its
+  own format number. The `macros.json` format number stays.
+- **Size:** large. **Model:** Opus (saved files, `Storage`, `Ui.cpp`). Suggested split: two PRs
+  that ship together (first the shared folder and read-only use, then the lock, editing and take
+  over).
+
+**Advanced option?** Yes (owner): a rare need with surprising behaviour. Wiki: yes, when built.
+CHANGELOG: when built.
 
 ## 5. Later, or when someone asks
 
