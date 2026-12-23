@@ -50,7 +50,8 @@ More: [Editing macros](Editing-Macros), [Folders and macros](The-Macro-Library#f
 
 ## 4. Try it: Preview and Send now
 
-- **Preview** shows exactly what would be typed, without sending anything.
+- **Preview** shows how your lines will read in chat and what's typed for them, without sending
+  anything.
 - **Send now** types it into game chat. Let it finish: don't type or press keys while it runs.
 
 The editor shows the result under the macro's name, and the **Send log** (in the toolbar) lists

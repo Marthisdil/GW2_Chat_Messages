@@ -414,27 +414,7 @@ that [PR #261](https://github.com/Marthisdil/GW2_Chat_Messages/pull/261) built).
 **Advanced option?** Proposed **no**: it only changes what the window shows; with option 2 each
 click still sends one macro the player chose, as the quick menu does.
 
-### g) Preview in the game's chat look (added 2026-11-29, owner: from the UI review) (moved from section 4 to section 3, 2026-12-22, owner; was 4a)
-
-From the frontend-design review (the rest of it is built: `docs/design.md`, "Library look"):
-spend the UI's one bold touch on the thing at the heart of the addon, the chat line in GW2's own
-channel colours. Today **Preview** shows the command that gets typed (`/p I'll wait for you...`,
-`DrawLinePreview`). Show each line the way it will appear in the game's chat, in its channel's
-colour, with the typed command small and grey under it, so players see the result rather than
-the mechanics. The line rows in the editor could use the same look. Needs an in-game look at the
-chat first: how each channel's lines read (tags, name, whisper "To"), with a screenshot for
-reference in `docs/reference/`, and what to show for the player's own name (the character name
-from MumbleLink, or "You"). A new screenshot row and in-game check when built.
-**Decided (owner, 2026-12-23):**
-- The player's name is shown as **You**, never the character name (the addon doesn't show it:
-  see "Screenshot mode" in `docs/design.md`). This settles the question above.
-- Only in **Preview** at first, not in the editor's line rows or tooltips.
-- The build session starts by asking the owner for one screenshot of the game's chat with a line
-  in each channel, for `docs/reference/`.
-
-**Advanced option?** No: it's how Preview looks, for everyone.
-
-### h) On-screen icon bar for macros (added 2026-11-20) (was 4d) (moved from section 4 to section 3, 2026-12-22, owner; was 4c)
+### g) On-screen icon bar for macros (added 2026-11-20) (was 4d) (moved from section 4 to section 3, 2026-12-22, owner; was 4c; was 3h)
 
 **Related (2026-12-13):** "A button on the screen for a macro or a folder" in section 2 is the few-buttons
 version of this; its window code is the base for the bar (one window per button, or one window
@@ -1554,6 +1534,12 @@ Details: `docs/design.md`, "Special character picker"; what's in it and what's l
 `docs/reference/gw2-chat-characters.md`. Names are English only for now (section 4, "Brainstorm:
 translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
 options: no.
+
+### w) ~~Preview in the game's chat look~~ (added 2026-11-29, owner: from the UI review; decided and built 2026-12-23, [PR #PRNUM](https://github.com/Marthisdil/GW2_Chat_Messages/pull/PRNUM); was 3g)
+
+Details: `docs/design.md`, "Preview in the chat look"; the colours: `docs/reference/gw2-chat-look.md`.
+The player is always "You", and only Preview has the look for now (owner), not the editor's line rows
+or the tooltips. In-game checks B3b and B7; screenshot #29. Advanced options: no.
 
 ## 8. Removed
 

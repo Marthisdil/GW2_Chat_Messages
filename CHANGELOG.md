@@ -13,6 +13,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   with its name, its Alt code on your PC, and whether it's typed or pasted into chat.
 - **A line shows what it will look like in chat.** The message box shows a **?** for characters its
   font doesn't have. Such a line now has an **In chat:** line under it with the real characters.
+- **Preview looks like the game's chat.** Each line now shows the way it will read in chat,
+  `[P] You: I'll wait for you`, in the game's own colours, with what's typed for it small and grey
+  underneath. Your character's name is never shown, only "You". Commands like `/wave` say that the game
+  shows its own text.
 - **Report a problem or suggest a feature from the game.** The library's **?** menu, and the
   question after an error's **Copy to clipboard**, now open a small form in the game. The addon
   fills in what it knows (the error, the versions, a few settings, the setup check and your last

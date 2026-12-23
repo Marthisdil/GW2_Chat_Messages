@@ -403,6 +403,11 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   saved as true), and the Advanced tab's note of where advanced options show (`Places`: a new tab
   section, drawn with `AdvancedHeading`, needs its `EPlace` and row). `Ui.cpp` hides the features while it's off. Settings are always kept. A new feature behind the box: add its
   rule here, and hide it in the UI. No Nexus or ImGui dependency. Tested by `tests/AdvancedTests.cpp`.
+- `src/ChatLook.*`: how a sent line reads in the game's chat, for **Preview** (`docs/design.md`,
+  "Preview in the chat look"): the tag, "You" (never the character's name) and the message with their
+  colours (from `docs/reference/gw2-chat-look.md`: change both together), and the grey line of what's
+  typed (`Build`, from `SendPlan::Typed`). No Nexus or ImGui dependency. Tested by
+  `tests/ChatLookTests.cpp`. `Ui.cpp` draws it (`DrawPreview`, `LayOutText`).
 - `src/CharPicker.*` and `src/CharTable.cpp`: the special character picker's rules
   (`docs/design.md`, "Special character picker"): the table (only characters tested in game;
   English names, not `TX`), how each gets into chat on this PC (`HowSent`), its Alt code, what
