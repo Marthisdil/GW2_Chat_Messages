@@ -125,8 +125,8 @@ More: [Chained macros](Chained-Macros).
 
 - The **gear** at the end of the library's toolbar opens the settings (text size, language, the
   trash bin, backups and more).
-- The **?** menu in the toolbar links to the wiki, the FAQ and the forms to report a problem or
-  suggest a feature.
+- The **?** menu in the toolbar has forms to report a problem or suggest a feature, and links to
+  the wiki and the FAQ.
 - Deleted items go to the **Trash bin** at the bottom of the tree, so you can restore them.
 - The addon keeps a weekly safety copy of your library by itself. For more, turn on backups: see
   [Backups and restore](Backups-and-Restore).

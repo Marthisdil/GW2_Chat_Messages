@@ -142,54 +142,6 @@ paste path and the quick menu, where seeing the game react matters. Open: which 
 (many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
 and the channel's name and owner.
 
-### d) Send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h; was 1g) (was 1e)
-
-The owner's words: a form opened in the game for a bug report or feature request, submitted to the
-repository automatically instead of opening GitHub in a browser.
-- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
-  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
-- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
-  built into the DLL would be found and abused (anyone could post as the repository), and the
-  player's own GitHub login can't be reached from the game. Options to weigh:
-  1. **A small web service we host** that takes the form and creates the issue with its own token
-     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
-     built into the addon).
-  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
-     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
-     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
-     it needs a GitHub account.
-  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
-- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
-  log, maybe character or map names). Never without the player seeing exactly what's sent and
-  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
-  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
-- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
-  the render thread; the response is untrusted data.
-
-**Decided (owner, 2026-12-23):** option 2, for both bug reports and ideas; this is no longer a
-brainstorm. (The points above are kept as the record; with option 2 the player's **Submit** on
-GitHub takes the place of a **Send** button in the addon.)
-- The addon gathers all it can and opens GitHub's form pre-filled. The player sees everything
-  there, signs in if needed, adds pictures or details and presses **Submit**. The addon submits
-  nothing; no token, no server.
-- The text is shown in the addon first. The clipboard stays as the fallback for a report too long
-  for an address.
-- No macro text, account names or API keys by default.
-- This changes today's rule in `docs/design.md`, "Error window" and "Help menu" (nothing from the
-  error goes into the address). The building PR updates it, `docs/security-review.md`, the README
-  and the wiki.
-
-**Findings (2026-12-23):**
-- The fields to fill are the `id`s in `.github/ISSUE_TEMPLATE/bug_report.yml` and `idea.yml`.
-- In a test without signing in, GitHub accepted a 6,000-character field, answered 500 at 7,500
-  and 414 at 9,000. Percent-encoding makes text longer, so the build needs a conservative cap,
-  measured on the encoded address.
-- Still to check when building: a signed-in browser, that the text survives GitHub's sign-in
-  step, and how long an address Windows opens.
-
-**Advanced option?** **No** (owner, 2026-12-23): it only opens a page the player submits
-themselves.
-
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
@@ -1655,6 +1607,13 @@ on-screen button sends. In-game check AC6. Advanced options: no.
 Details: `docs/design.md`, "Screenshot mode"; how to use it: `docs/screenshots.md`. The switch is a
 file of its own (`screenshot_mode.json`), not a setting: `settings.json` mustn't be written while the
 demo library is in use. In-game checks X16 to X18. Advanced options: no.
+
+### u) ~~Send a bug report or feature request from the game~~ (added 2026-12-17, decided 2026-12-23, owner; built 2026-12-23, [PR #311](https://github.com/Marthisdil/GW2_Chat_Messages/pull/311); was 1d)
+
+Details: `docs/design.md`, "Reports from the game". The addon opens GitHub's form pre-filled and the
+player submits it: a web service of our own, or a token in the DLL, were decided against (owner).
+Found on the way: GitHub can't pre-fill a dropdown, and its sign-in page has the tightest limit.
+In-game checks AI3 to AI7 and N4; screenshots #102 and #103. Advanced options: no.
 
 ## 8. Removed
 

@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Report a problem or suggest a feature from the game.** The library's **?** menu, and the
+  question after an error's **Copy to clipboard**, now open a small form in the game. The addon
+  fills in what it knows (the error, the versions, a few settings, the setup check and your last
+  sends), you see all of it, and you can edit it or leave parts out. **Open it on GitHub** then
+  opens GitHub's form in your browser with everything filled in; you check it there and submit it.
+  Nothing leaves your PC before that click, the addon never submits anything itself, and what your
+  lines say and whisper names aren't filled in.
 - **Share codes.** Right-click a macro, a folder or a chain > **Export** > **Copy share code** puts
   it on your clipboard as one line of text to paste into Discord. Your friend copies the line and
   clicks **Paste from clipboard** in the Import window, with the usual preview. Hotkeys and notes

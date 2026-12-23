@@ -5,4 +5,4 @@ contact_links:
     about: How the library, sending, filters, placeholders and the rest work, and what to check when something goes wrong.
   - name: Reporting a problem
     url: https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Reporting-a-Problem
-    about: What to include in a bug report, and how to copy the error from the game.
+    about: How to send a bug report from the game, and what to include.

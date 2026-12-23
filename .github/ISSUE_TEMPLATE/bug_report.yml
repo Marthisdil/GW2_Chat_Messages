@@ -6,22 +6,25 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting a problem. There are **two ways** to fill this in:
+        Thanks for reporting a problem.
 
-        1. **You saw an error window in game:** click **Copy to clipboard** in it, then paste the
-           text into **Error report** below (Ctrl+V). It already has the version, the build, the
-           time, what you did and the error, so you can skip **Version and build**.
-        2. **No error window, or you can't copy it:** leave **Error report** empty and fill in
-           **Version and build** by hand.
+        - **You came here from the game** (the library's **?** > **Report a problem**, or an
+          error's **Copy to clipboard**): the addon has filled in what it knows. Check it, fill in
+          what's still empty, add pictures if you like, and press the button at the end. If the
+          addon said something was too long, paste it into **Error report** (Ctrl+V).
+        - **You opened this page yourself:** the easiest way is from the game, with the library's
+          **?** > **Report a problem**. Otherwise, fill in **Version and build** by hand and leave
+          **Error report** empty.
 
-        Please take out anything private before you send it (character names in whispers can be
-        replaced with `Name.1234`). Never paste passwords or API keys.
+        **Everyone can read a report.** Please take out anything private before you send it
+        (character names in whispers can be replaced with `Name.1234`). Never paste passwords or
+        API keys.
 
   - type: textarea
     id: error
     attributes:
       label: Error report
-      description: Paste the text from the error window's **Copy to clipboard** here. Leave it empty if you're filling in the version by hand.
+      description: What the addon knows about the error, your setup and your last sends (names of macros and folders, never what your lines say). The error window's **Copy to clipboard** text can go here too.
       placeholder: |
         Chat Messages 2026.11.30.1412 (build abc1234, 2026-11-30 14:12 UTC) error
         When: 2026-11-30 15:03:22
@@ -36,10 +39,10 @@ body:
     attributes:
       value: |
         ### Version and build
-        **Skip these if you pasted the error report above.** You'll find the version and the
-        build at the top of the addon's settings: the gear at the end of the library's toolbar,
-        or Nexus > Options > Chat Messages ("Chat Messages 2026.11.30.1412" and
-        "Build abc1234, ...").
+        **Filled in when you come from the game; skip these if you pasted the error report
+        above.** You'll find the version and the build at the end of every tab of the addon's
+        settings: the gear at the end of the library's toolbar, or Nexus > Options > Chat
+        Messages ("Chat Messages 2026.11.30.1412" and "Build abc1234, ...").
 
   - type: input
     id: version
@@ -97,14 +100,13 @@ body:
     validations:
       required: true
 
-  - type: dropdown
+  # A text field, not a dropdown: GitHub can't fill in a dropdown from the addon's link.
+  - type: input
     id: often
     attributes:
       label: How often does it happen?
-      options:
-        - Every time
-        - Sometimes
-        - Only once so far
+      description: Every time, sometimes, or only once so far?
+      placeholder: Every time
     validations:
       required: true
 
@@ -123,7 +125,7 @@ body:
     id: setup
     attributes:
       label: Your settings
-      description: The text size, the language, whether "Advanced options" is ticked, and any other addons that might be involved.
+      description: The text size, the language and whether "Advanced options" is ticked (filled in when you come from the game). Add any other addons that might be involved.
       placeholder: |
         Text size: Nexus font
         Language: English

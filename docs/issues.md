@@ -2,8 +2,13 @@
 
 How the owner and Claude handle a GitHub issue (owner, 2026-11-30). Players report bugs with the
 **Bug report** form and ideas with the **Idea or request** form (`.github/ISSUE_TEMPLATE/`;
-blank issues are off). The addon's error window leads to the bug form: after **Copy to
-clipboard** it asks "Report it on GitHub?" (`docs/design.md`, "Error window").
+blank issues are off). Most come from the game: **?** > **Report a problem** or **Suggest a
+feature**, or the question after an error's **Copy to clipboard**, open a form in the addon, which
+opens GitHub's form filled in (`docs/design.md`, "Reports from the game"). The **Error report**
+field then holds up to three parts: the error, "Setup check:" and "Last sends (newest first):". A
+player can edit or leave out any of them, so a missing part isn't a sign of anything, and "(Too
+long to fill in: ...)" means they were asked to paste the rest: ask for it if they didn't. An
+account name in a path shows as `...`.
 
 ## Asking for a check
 

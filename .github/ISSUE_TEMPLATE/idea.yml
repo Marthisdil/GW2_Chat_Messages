@@ -10,6 +10,9 @@ body:
         may take a while, and some won't fit (for example anything close to what ArenaNet's
         macro policy doesn't allow: see the wiki page "ArenaNet's policies").
 
+        If you came here from the game (**?** > **Suggest a feature**), what you wrote there is
+        filled in already: check it and press the button at the end. Everyone can read it.
+
   - type: textarea
     id: idea
     attributes:

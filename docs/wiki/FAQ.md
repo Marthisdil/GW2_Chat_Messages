@@ -12,8 +12,14 @@ back as you left them. To remove them too, delete that folder yourself. See
 ## Where do I report a problem or suggest a feature?
 
 On GitHub. In game, click the **?** button at the end of the library's toolbar (just before the
-gear): **Report a problem** opens the bug report form, **Suggest a feature** the idea form. You
-need a (free) GitHub account to send one. See [Reporting a problem](Reporting-a-Problem).
+gear), then **Report a problem** or **Suggest a feature**. A form opens in the game; the addon fills
+in what it knows, shows you all of it, and opens GitHub's form in your browser for you to submit. You
+need a (free) GitHub account. See [Reporting a problem](Reporting-a-Problem).
+
+## Does the addon send reports or data by itself?
+
+No. A report only goes along when you fill in the form, click **Open it on GitHub** and submit it
+there. [What a report contains](Reporting-a-Problem#what-a-report-contains) lists every part.
 
 ## Do updates keep my macros?
 

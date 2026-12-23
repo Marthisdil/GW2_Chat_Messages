@@ -68,6 +68,9 @@ chat for you, from a hotkey, a menu or a button.
   sent.
 - **Trash bin:** deleted folders and macros can be restored, until you empty the bin (can be
   turned off).
+- **Reports from the game:** report a problem or suggest a feature from the library's **?** menu.
+  The addon fills in what it knows, shows you all of it, and opens GitHub's form in your browser
+  for you to check and submit. It never sends anything by itself.
 - **Backups:** copies of your library every few hours, days, weeks or months, as many as you
   choose, named with the date and time in UTC; a weekly safety copy if you leave them off. The
   Restore tab puts one back (with undo).
