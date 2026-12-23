@@ -2631,6 +2631,61 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   and the README that match no text in `localization/en.json` or no tab or settings heading in
   `Ui.cpp`. A hit is something to read, not always a mistake (a check's own macro names are bold
   too). `run_tests.ps1` runs its self-test, not the real docs.
+- **The Screenshots needed window also runs the screenshot mode:** see the next section. In a demo
+  run both lists' files (`checklist.json`, `checklist_report.txt`) stay in the real addon folder.
+
+## Screenshot mode
+
+Owner, 2026-12-02, decided 2026-12-22 and 2026-12-23; built 2026-12-23 (todo 1d). A demo library
+and one set-up button per group of `docs/screenshots.md`, for quick retakes that look alike.
+*(`src/ScreenshotMode.*`, the rules, the demo library and the set-ups, tested by
+`tests/ScreenshotModeTests.cpp`; the files are in `Storage`, the windows in `Ui.cpp`.)*
+
+- **Only in builds made on the owner's PC** (`CHATMSG_PERF_RECORDER`), English only, never in a
+  release: `check_no_recorder.ps1` looks for `ScreenshotMode::kMarker`. Without the define nothing
+  of it is compiled, in `Storage` either.
+- **Two folders.** A **demo run** is a start that uses `<addon>\demo\` as the addon folder:
+  `Storage::Init` picks it before anything is read, so every file (library, settings, backups,
+  exports, imports, link files, `maps.json`, recordings) is the demo's, without the code that uses
+  them knowing. It changes only at a load, never while the addon runs.
+- **The player's files can't be written in a demo run.** All writes go through
+  `Storage::WriteText`, `WriteJson` and `AppendText`, or use names inside `AddonDir()`; those three
+  also ask `ScreenshotMode::MayWrite`, which refuses everything in the real addon folder except
+  `demo\`, `checklist.json`, `checklist_report.txt` and the switch. A file outside the addon folder
+  is allowed: only a link file picked by hand can be there. After the unload save `AddonDir()` is
+  empty, never the real folder.
+- **The switch is a file of its own,** `<addon>\screenshot_mode.json` (`"format"` 1), not a setting:
+  going back has to be recorded during a demo run, when `settings.json` mustn't be written. It holds
+  the mode and the window places from before.
+  - **On:** the next start is a demo run, if the switch can be written and the demo folder is a
+    real folder (not a link) with a library and settings that this build reads. If not: the
+    player's own library, and the window says why.
+  - **Running:** written before the demo folder is used. A start that finds it knows the last demo
+    run never ended (a crash, or a game closed without unloading addons): own library.
+  - A clean unload in a demo run writes **On** again, so the mode survives reloads until **Back to
+    my own library** is clicked. That writes **Back**, at once and again at unload.
+  - **Back:** own library, and the windows are put back; then the file is deleted.
+  - A file that can't be read, is over 64 KB or has another format counts as no switch.
+- **Window places** are ImGui's, in Nexus' own ini file, which the addon never writes. **Use the
+  demo library** reads where each of our windows is (the open window, or what ImGui read from the
+  ini). Back in the own library, the places are given back to ImGui, which is told its settings
+  changed and saves them itself; the switch goes only after that, so a crash in between puts them
+  back again. A window that had no place gets its first size.
+- **Set up this group** (demo runs only; groups 1 to 4 and 6 to 9): a new demo library, the full
+  set of settings a set-up decides (the same keys for every group, so nothing is left from the one
+  before), the language, then the windows, over three frames. Changes made in the demo library are
+  gone. A set-up is found by the group's whole heading, so a renumbered list never gets the wrong
+  one; the unit tests fail when a group in the real list has none and isn't one of the two done by
+  hand (5, sending in game, and 10, Pie UI). What a set-up can't do is in a line under its button.
+- **The demo library** has the names `docs/screenshots.md` uses (Raids > Wing 3, `Meta trains`,
+  `Meta formups`), made-up macros and a whisper recipient with a digit in the name, which no
+  character can have. Its hotkeys send for real. It hides no names: the addon never shows
+  the player's character or account name, only the game does (owner, 2026-12-22).
+- **The Screenshots needed window opens by itself** once per demo run: with Advanced options off
+  there'd be no other way to reach **Back to my own library**.
+- **Advanced options:** no (owner, 2026-12-14). **Saved files:** a new file, additive, local builds
+  only. **Render-thread budget:** a few compares per frame; the files are read at load and written
+  on the writer thread.
 
 ## Import / export
 

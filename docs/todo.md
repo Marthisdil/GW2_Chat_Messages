@@ -142,46 +142,7 @@ paste path and the quick menu, where seeing the game react matters. Open: which 
 (many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
 and the channel's name and owner.
 
-### d) A screenshot mode (local builds only) (added 2026-12-02, brainstorm) (moved from section 5 to section 1, 2026-12-14, owner)
-
-`docs/screenshots.md` asks for 55 pictures in set-ups that take time to arrange. A local-build
-switch (like the frame recorder) that loads a demo library and sets the windows up for a chosen
-screenshot group.
-- **Developer:** consistent pictures and quicker retakes. **Player:** none, so never shipped.
-
-Decided (owner, 2026-12-22):
-- **Purpose:** quick, matching retakes.
-- **Names:** the addon never shows the player's character or account name; only the game does, and
-  the addon doesn't touch that. So the mode hides no names: made-up macros and whisper recipients
-  cover it.
-- **Demo folder:** a button makes the addon use `<addon>\demo\` for its library and settings,
-  after the addon is reloaded in Nexus. The real `macros.json` and `settings.json` aren't opened
-  for writing meanwhile, so a crash can't harm them. The screenshot ticks (`checklist.json`) stay
-  in the real folder.
-- **Content:** a small demo library of its own with the names `docs/screenshots.md` uses
-  (Raids > Wing 3, `Meta trains`, `Meta formups`), not the frame recorder's sample library (about
-  1,050 test macros).
-- **Set up this group:** one button per group in the **Screenshots needed** window. It sets the
-  Advanced options box, the settings that group needs, and the windows' sizes and positions.
-  Hovering, opening menus and dragging stay manual.
-- **Groups covered:** 1 to 4 and 6 to 9 of `docs/screenshots.md`. Sending in game (5) and Pie UI
-  (10) stay manual.
-- **How you see it's on:** a line in the Screenshots needed window with **Back to my own
-  library**; nothing in the windows being photographed.
-- **Decided (owner, 2026-12-23):** agreed to build as written here, plus: **Back to my own
-  library** also puts the player's window positions and sizes back, because a group's set-up
-  moves them.
-- **When:** before the owner's next big screenshot sitting.
-- **Not chosen:** a script that swaps a prepared folder in (no window sizes, and swapping back by
-  hand); staging every picture by a button (too much code to keep in step with the UI).
-- **Saved files:** one new setting, local builds only, additive. `check_no_recorder.ps1` must
-  still pass.
-
-**Advanced option?** **No** (owner, 2026-12-14; was yes): it is local builds only and never
-shipped, so the box has nothing to hide. Its buttons are in the Screenshots needed window, which
-opens only with the box on and stays open when a group's set-up turns the box off.
-
-### e) Send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h; was 1g)
+### d) Send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h; was 1g) (was 1e)
 
 The owner's words: a form opened in the game for a bug report or feature request, submitted to the
 repository automatically instead of opening GitHub in a browser.
@@ -521,7 +482,7 @@ reference in `docs/reference/`, and what to show for the player's own name (the 
 from MumbleLink, or "You"). A new screenshot row and in-game check when built.
 **Decided (owner, 2026-12-23):**
 - The player's name is shown as **You**, never the character name (the addon doesn't show it:
-  see section 1, item d). This settles the question above.
+  see "Screenshot mode" in `docs/design.md`). This settles the question above.
 - Only in **Preview** at first, not in the editor's line rows or tooltips.
 - The build session starts by asking the owner for one screenshot of the game's chat with a line
   in each channel, for `docs/reference/`.
@@ -1688,6 +1649,12 @@ Details: texts only, so no `docs/design.md` section. Help texts now name on-scre
 active** texts), notes (both search boxes), the map list's refresh after a game update, and no
 "Lines tab" or "Raw text tab". The Send log doesn't name chain windows: their sends are logged as
 on-screen button sends. In-game check AC6. Advanced options: no.
+
+### t) ~~A screenshot mode (local builds only)~~ (added 2026-12-02; decided 2026-12-22 and 2026-12-23, owner; built 2026-12-23, [PR #309](https://github.com/Marthisdil/GW2_Chat_Messages/pull/309); was 1d)
+
+Details: `docs/design.md`, "Screenshot mode"; how to use it: `docs/screenshots.md`. The switch is a
+file of its own (`screenshot_mode.json`), not a setting: `settings.json` mustn't be written while the
+demo library is in use. In-game checks X16 to X18. Advanced options: no.
 
 ## 8. Removed
 

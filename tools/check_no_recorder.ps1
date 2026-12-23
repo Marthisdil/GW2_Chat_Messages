@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # Checks that a DLL doesn't contain the frame recorder (src/PerfRecorder.*), the test
-# checklists (src/Checklist.*, src/FolderDialog.*) or the character lab (src/CharLab*.*), which
+# checklists (src/Checklist.*, src/FolderDialog.*), the screenshot mode (src/ScreenshotMode.*) or
+# the character lab (src/CharLab*.*), which
 # are only for builds made on the owner's PC. CI runs it on every DLL it builds, and the Release
 # workflow before publishing, so no published release can have them.
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools\check_no_recorder.ps1 -Dll build\Release\GW2_Chat_Messages.dll
@@ -12,10 +13,12 @@ param(
 )
 $ErrorActionPreference = "Stop"
 
-# The same text as kMarker in src/PerfRecorder.cpp, src/Checklist.cpp, src/FolderDialog.cpp and src/CharLab.cpp.
+# The same text as kMarker in src/PerfRecorder.cpp, src/Checklist.cpp, src/FolderDialog.cpp,
+# src/ScreenshotMode.cpp and src/CharLab.cpp.
 $marker = "CHATMSG-FRAME-RECORDER"
 $checklistMarker = "CHATMSG-TEST-CHECKLIST"
 $dialogMarker = "CHATMSG-FOLDER-DIALOG"
+$screenshotMarker = "CHATMSG-SCREENSHOT-MODE"
 $labMarker = "CHATMSG-CHAR-LAB"
 
 if (-not (Test-Path -LiteralPath $Dll)) { throw "No such file: $Dll" }
@@ -28,18 +31,19 @@ $marks = [ordered]@{
     "the frame recorder ($marker)"            = $text.Contains($marker)
     "the test checklists ($checklistMarker)"  = $text.Contains($checklistMarker)
     "the checklists' folder dialog ($dialogMarker)" = $text.Contains($dialogMarker)
+    "the screenshot mode ($screenshotMarker)" = $text.Contains($screenshotMarker)
     "the character lab ($labMarker)"          = $text.Contains($labMarker)
 }
 $found   = @($marks.Keys | Where-Object { $marks[$_] })
 $missing = @($marks.Keys | Where-Object { -not $marks[$_] })
 
 if ($ExpectRecorder) {
-    if ($missing.Count -eq 0) { Write-Host "The frame recorder, the test checklists and the character lab are in $Dll (as expected for a local build)."; exit 0 }
+    if ($missing.Count -eq 0) { Write-Host "The frame recorder, the test checklists, the screenshot mode and the character lab are in $Dll (as expected for a local build)."; exit 0 }
     Write-Host "Not in ${Dll}: $($missing -join ', ')."; exit 1
 }
 if ($found.Count -gt 0) {
     Write-Host "::error::$Dll contains $($found -join ', '). They must never be in a CI or released build."
     exit 1
 }
-Write-Host "No frame recorder, test checklists or character lab in $Dll."
+Write-Host "No frame recorder, test checklists, screenshot mode or character lab in $Dll."
 exit 0

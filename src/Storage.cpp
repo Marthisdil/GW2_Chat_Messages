@@ -49,6 +49,24 @@ namespace
     // The same for macros.json (LoadMacros / WriteLibrary).
     std::atomic<bool> s_MacrosBackupHeld{false};
 
+#ifdef CHATMSG_PERF_RECORDER
+    // The screenshot mode. s_Home and s_DemoRun are set by Init only: read-only while loaded, and
+    // s_DemoRun stays set after Shutdown, so nothing late can fall back to the player's own files.
+    fs::path               s_Home;
+    std::atomic<bool>      s_DemoRun{false};
+    std::mutex             s_DemoMutex; // guards the two below; held for moments, never during file work
+    ScreenshotMode::Switch s_DemoSwitch;
+    Storage::DemoState     s_DemoState; // its Mode isn't used: s_DemoSwitch has it
+
+    // A demo run never writes the player's own files, whichever code asks.
+    bool Refused(const fs::path& aFile)
+    {
+        if (!s_DemoRun || ScreenshotMode::MayWrite(s_Home, aFile)) return false;
+        LogF(LOGL_WARNING, "Screenshot mode: refused to write %s (not in the demo folder).", PathText::Utf8(aFile).c_str());
+        return true;
+    }
+#endif
+
     // The macros.json saves (SaveMacrosLater).
     std::atomic<uint64_t> s_MacrosSeq{0};
     std::mutex            s_ResultMutex;
@@ -116,6 +134,9 @@ namespace
         return aJson.dump(2, ' ', false, nlohmann::json::error_handler_t::replace);
     }
 
+    // A file directly in aDir (Storage::ReadAddonFile).
+    bool ReadFileIn(const fs::path& aDir, const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing);
+
     // The path of a backup in the backups folder, or empty when aName isn't a backup's name.
     fs::path BackupFile(const std::string& aName)
     {
@@ -135,11 +156,111 @@ namespace
         std::strftime(buf, sizeof(buf), "%Y%m%d-%H%M%S", &local);
         return buf;
     }
+
+#ifdef CHATMSG_PERF_RECORDER
+    // Whether aHome's demo folder is a real folder there, not a link to another one (which could be
+    // the player's own). Checked before anything is written in it, too.
+    bool OwnDemoFolder(const fs::path& aHome)
+    {
+        const fs::path demo = aHome / ScreenshotMode::kDemoFolder;
+        std::error_code ec;
+        if (!fs::is_directory(demo, ec)) return false;
+        const fs::path home = fs::canonical(aHome, ec);
+        if (ec) return false;
+        const fs::path real = fs::canonical(demo, ec);
+        return !ec && real.parent_path() == home && _wcsicmp(real.filename().c_str(), demo.filename().c_str()) == 0;
+    }
+
+    // aHome's demo folder, if it can be used: its own folder, with a library and settings this
+    // build can read. Else empty.
+    fs::path UsableDemo(const fs::path& aHome)
+    {
+        const fs::path demo = aHome / ScreenshotMode::kDemoFolder;
+        if (!OwnDemoFolder(aHome)) return {};
+        std::string library, settings;
+        bool missing = false;
+        if (!ReadFileIn(demo, kLibraryFile, Storage::kMaxBackupBytes, library, missing) ||
+            !ReadFileIn(demo, kSettingsFile, Storage::kMaxSettingsBytes, settings, missing) ||
+            !ScreenshotMode::DemoUsable(library, settings))
+            return {};
+        return demo;
+    }
+
+    bool WriteSwitch(const ScreenshotMode::Switch& aSwitch)
+    {
+        return Storage::WriteText(s_Home / ScreenshotMode::kSwitchFile, ScreenshotMode::SwitchText(aSwitch));
+    }
+
+    // At load, before anything is read: which folder this start uses. s_Dir is the real one; it
+    // only becomes the demo folder once "running" is on the disk, so a crash is seen next time.
+    void PickFolder()
+    {
+        s_Home    = s_Dir;
+        s_DemoRun = false;
+        ScreenshotMode::Switch sw;
+        ScreenshotMode::ENote  note = ScreenshotMode::ENote::None;
+        fs::path demo;
+        try
+        {
+            std::string text;
+            bool missing = false;
+            if (!s_Home.empty() && ReadFileIn(s_Home, ScreenshotMode::kSwitchFile, ScreenshotMode::kMaxSwitchFile, text, missing))
+                sw = ScreenshotMode::ParseSwitch(text);
+            if (sw.Mode == ScreenshotMode::EMode::On) demo = UsableDemo(s_Home);
+            const ScreenshotMode::Start start = ScreenshotMode::Decide(sw.Mode, !demo.empty());
+            sw.Mode = start.Next;
+            note    = start.Note;
+            if (start.UseDemo && !WriteSwitch(sw))
+            {
+                sw.Mode = ScreenshotMode::EMode::Back;
+                note    = ScreenshotMode::ENote::NoSwitch;
+                demo.clear();
+            }
+            if (!start.UseDemo) demo.clear();
+        }
+        catch (const std::exception& e)
+        {
+            LogF(LOGL_WARNING, "Screenshot mode: the switch couldn't be used (%s).", e.what());
+            demo.clear();
+            if (sw.Mode != ScreenshotMode::EMode::Off) sw.Mode = ScreenshotMode::EMode::Back;
+            note = ScreenshotMode::ENote::NoDemo;
+        }
+        if (!demo.empty())
+        {
+            s_Dir     = demo;
+            s_DemoRun = true;
+            LogF(LOGL_INFO, "Screenshot mode: this start uses the demo library in %s.", PathText::Utf8(demo).c_str());
+        }
+        else if (note != ScreenshotMode::ENote::None)
+            LogF(LOGL_WARNING, "Screenshot mode: back to your own library (reason %d).", static_cast<int>(note));
+        std::lock_guard<std::mutex> lock(s_DemoMutex);
+        s_DemoSwitch     = std::move(sw);
+        s_DemoState      = {};
+        s_DemoState.Note = note;
+    }
+
+    // At unload, after the last write: a demo run goes on at the next start, unless Back to my own
+    // library was clicked. If this can't be written, "running" stays and the next start goes back.
+    void LeaveDemo()
+    {
+        if (!s_DemoRun) return;
+        ScreenshotMode::Switch sw;
+        {
+            std::lock_guard<std::mutex> lock(s_DemoMutex);
+            sw = s_DemoSwitch;
+        }
+        sw.Mode = ScreenshotMode::AfterUnload(sw.Mode);
+        WriteSwitch(sw);
+    }
+#endif
 }
 
 void Storage::Init()
 {
     s_Dir = LookUpAddonDir();
+#ifdef CHATMSG_PERF_RECORDER
+    PickFolder(); // the screenshot mode: the demo folder instead, when that was asked for
+#endif
     {
         std::lock_guard<std::mutex> lock(s_SettingsMutex);
         s_Settings = nlohmann::json::object();
@@ -164,6 +285,9 @@ void Storage::Shutdown()
     }
     s_SettingsBackupHeld = false;
     s_MacrosBackupHeld = false;
+#ifdef CHATMSG_PERF_RECORDER
+    LeaveDemo();
+#endif
     s_Dir.clear();
 }
 
@@ -176,6 +300,9 @@ fs::path Storage::AddonDir()
     // Looked up once: Nexus' answer never changes while the addon is loaded, and asking (and
     // creating the folder) every frame cost a file-system call each time.
     if (!s_Dir.empty()) return s_Dir;
+#ifdef CHATMSG_PERF_RECORDER
+    if (s_DemoRun) return {}; // after a demo run's Shutdown: never the player's own folder
+#endif
     return LookUpAddonDir(); // before Init (or after Shutdown)
 }
 
@@ -210,6 +337,9 @@ fs::path Storage::DocumentsDir()
 bool Storage::AppendText(const fs::path& aFile, const std::string& aText, bool aStart)
 {
     if (aFile.empty()) return false;
+#ifdef CHATMSG_PERF_RECORDER
+    if (Refused(aFile)) return false;
+#endif
     MakeParent(aFile);
     std::ofstream out(aFile, std::ios::binary | (aStart ? std::ios::trunc : std::ios::app));
     if (!out) return false;
@@ -236,6 +366,9 @@ fs::path Storage::FreeFile(const fs::path& aDir, const std::string& aFileName)
 bool Storage::WriteText(const fs::path& aFile, const std::string& aText)
 {
     if (aFile.empty()) return false;
+#ifdef CHATMSG_PERF_RECORDER
+    if (Refused(aFile)) return false;
+#endif
     MakeParent(aFile);
     const fs::path tmp = WithSuffix(aFile, ".tmp");
     {
@@ -283,6 +416,9 @@ bool Storage::OpenWebPage(const char* aUrl)
 bool Storage::WriteJson(const fs::path& aFile, const nlohmann::json& aJson, bool aKeepBackup)
 {
     if (aFile.empty()) return false;
+#ifdef CHATMSG_PERF_RECORDER
+    if (Refused(aFile)) return false;
+#endif
     MakeParent(aFile);
     const fs::path tmp = WithSuffix(aFile, ".tmp");
     try
@@ -585,28 +721,120 @@ bool Storage::ReadBackupText(const std::string& aName, std::string& aText)
     return !in.bad();
 }
 
+namespace
+{
+    bool ReadFileIn(const fs::path& aDir, const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing)
+    {
+        aText.clear();
+        aMissing = false;
+        if (aDir.empty() || !aName) return false;
+        const fs::path file = aDir / aName;
+        std::error_code ec;
+        if (!fs::exists(file, ec))
+        {
+            aMissing = !ec;
+            return false;
+        }
+        const auto size = fs::file_size(file, ec);
+        if (ec || size > aMaxBytes) return false;
+        std::ifstream in(file, std::ios::binary);
+        if (!in) return false;
+        aText.resize(static_cast<size_t>(size));
+        in.read(aText.data(), static_cast<std::streamsize>(aText.size()));
+        aText.resize(static_cast<size_t>(in.gcount()));
+        return !in.bad();
+    }
+}
+
 bool Storage::ReadAddonFile(const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing)
 {
-    aText.clear();
-    aMissing = false;
-    const fs::path dir = AddonDir();
-    if (dir.empty() || !aName) return false;
-    const fs::path file = dir / aName;
-    std::error_code ec;
-    if (!fs::exists(file, ec))
-    {
-        aMissing = !ec;
-        return false;
-    }
-    const auto size = fs::file_size(file, ec);
-    if (ec || size > aMaxBytes) return false;
-    std::ifstream in(file, std::ios::binary);
-    if (!in) return false;
-    aText.resize(static_cast<size_t>(size));
-    in.read(aText.data(), static_cast<std::streamsize>(aText.size()));
-    aText.resize(static_cast<size_t>(in.gcount()));
-    return !in.bad();
+    return ReadFileIn(AddonDir(), aName, aMaxBytes, aText, aMissing);
 }
+
+#ifdef CHATMSG_PERF_RECORDER
+fs::path Storage::HomeDir() { return s_Home; }
+
+bool Storage::ReadHomeFile(const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing)
+{
+    return ReadFileIn(s_Home, aName, aMaxBytes, aText, aMissing);
+}
+
+bool Storage::DemoRun() { return s_DemoRun; }
+
+Storage::DemoState Storage::DemoNow()
+{
+    std::lock_guard<std::mutex> lock(s_DemoMutex);
+    DemoState s = s_DemoState;
+    s.Mode = s_DemoSwitch.Mode;
+    return s;
+}
+
+std::vector<ScreenshotMode::Place> Storage::DemoPlaces()
+{
+    std::lock_guard<std::mutex> lock(s_DemoMutex);
+    return s_DemoSwitch.Places;
+}
+
+void Storage::StartDemoLater(std::vector<ScreenshotMode::Place> aPlaces, std::string aLibrary, std::string aSettings)
+{
+    if (s_DemoRun || s_Home.empty()) return;
+    {
+        std::lock_guard<std::mutex> lock(s_DemoMutex);
+        if (s_DemoState.Working || s_DemoSwitch.Mode != ScreenshotMode::EMode::Off) return;
+        s_DemoState.Working = true;
+        s_DemoState.Failed  = false;
+        s_DemoState.Note    = ScreenshotMode::ENote::None;
+    }
+    s_Writer.Post([places = std::move(aPlaces), library = std::move(aLibrary), settings = std::move(aSettings)]() mutable {
+        ScreenshotMode::Switch sw;
+        sw.Mode   = ScreenshotMode::EMode::On;
+        sw.Places = std::move(places);
+        bool ok = false;
+        try
+        {
+            const fs::path demo = s_Home / ScreenshotMode::kDemoFolder;
+            std::error_code ec;
+            fs::create_directory(demo, ec); // there already: no error
+            // The switch last, and only once the folder reads back as one a start would take.
+            ok = OwnDemoFolder(s_Home) && WriteText(demo / kLibraryFile, library) && WriteText(demo / kSettingsFile, settings) &&
+                 !UsableDemo(s_Home).empty() && WriteSwitch(sw);
+        }
+        catch (const std::exception& e) { LogF(LOGL_WARNING, "Screenshot mode: %s", e.what()); }
+        if (!ok) LogF(LOGL_WARNING, "Screenshot mode: the demo folder couldn't be made; nothing changes.");
+        std::lock_guard<std::mutex> lock(s_DemoMutex);
+        s_DemoState.Working = false;
+        s_DemoState.Failed  = !ok;
+        if (ok) s_DemoSwitch = std::move(sw);
+    });
+}
+
+void Storage::EndDemoLater()
+{
+    if (!s_DemoRun) return;
+    ScreenshotMode::Switch sw;
+    {
+        std::lock_guard<std::mutex> lock(s_DemoMutex);
+        s_DemoSwitch.Mode = ScreenshotMode::EMode::Back;
+        sw = s_DemoSwitch;
+    }
+    // Shutdown writes it again; written now too, so it holds even if the game closes first.
+    s_Writer.Post([sw = std::move(sw)] { WriteSwitch(sw); });
+}
+
+void Storage::ClearDemoLater()
+{
+    if (s_DemoRun || s_Home.empty()) return;
+    {
+        std::lock_guard<std::mutex> lock(s_DemoMutex);
+        s_DemoSwitch = {};
+    }
+    s_Writer.Post([] {
+        std::error_code ec;
+        fs::remove(s_Home / ScreenshotMode::kSwitchFile, ec);
+        if (ec) LogF(LOGL_WARNING, "Screenshot mode: %s couldn't be deleted: %s", ScreenshotMode::kSwitchFile, ec.message().c_str());
+    });
+}
+#endif
 
 bool Storage::ReadBackup(const std::string& aName, MacroTree::Tree& aTree, std::string& aError)
 {

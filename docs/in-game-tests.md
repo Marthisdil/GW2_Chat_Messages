@@ -108,7 +108,7 @@ current build.
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 12 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X15 to run (new, 2026-12-22: the lists come from a folder); X9 to re-test after it (2026-12-22: open windows stay when Advanced options go off). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Can wait |
+| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X15 to run (new, 2026-12-22: the lists come from a folder); X16 to X18 to run after it (new, 2026-12-23: the screenshot mode); X9 to re-test after X15 (2026-12-22: open windows stay when Advanced options go off). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Can wait |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
@@ -350,7 +350,7 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 ### X. Frame recorder and test checklists
 
 Every X check but X9 passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-checks). X9 is
-due again (2026-12-22), and X15 is new: run X15 first, the windows are empty until it's done.
+due again (2026-12-22), and X15 to X18 are new: run X15 first, the windows are empty until it's done.
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
@@ -380,6 +380,50 @@ time, open **In-game tests** (options page, Advanced tab):
 
 If you play with the game in true full screen, say what happens when the folder window opens.
 Under Wine or Proton, say whether it opens at all.
+
+**X16. The screenshot mode, there and back.** *(new, 2026-12-23)* Make a backup first (gear >
+Backups > **Back up now**). Move the library window and the settings window somewhere you'll
+recognise and give them an odd size. Now click this check's **Copy** button and paste the command in
+a PowerShell window, which stays open until the end (don't copy it again later: in the demo library
+it names the demo folder):
+`Set-Location -LiteralPath <addon> ; Get-Item macros.json, settings.json | % { $_.Name, $_.LastWriteTime, (Get-FileHash $_).Hash }`.
+- click **Use the demo library**: the window says to reload, and your own library is still there.
+  Unload the addon and run the command again (Up arrow, Enter): these hashes and dates are the
+  starting point;
+- load the addon: the library is the demo one, and **Screenshots needed** opens by itself and
+  says that screenshot mode is on. Your picture ticks are still there;
+- rename a demo macro, change the text size, make a backup and an export. Unload, load: still the
+  demo library, with your change. Then click **Set up this group** in group 2 and unload;
+- run the command again (Up arrow): both hashes **and** both dates are the same as at the starting point;
+- load the addon, click **Back to my own library**, unload and load: your own library, settings,
+  hotkeys and favourites are back, the demo changes aren't in them, and the library and settings
+  windows are where you put them, with their odd size. Restart the game: still so, and
+  `screenshot_mode.json` is gone from the addon folder.
+
+**X17. The screenshot mode when something goes wrong.** *(new, 2026-12-23)* After X16. Each time, your own library
+must be the one that comes back, with your windows in their places:
+- **a normal restart:** with the demo library in use, close the game normally and start it again.
+  Say which library you get: the demo one if Nexus unloads its addons when the game closes, else
+  your own with a line in **Screenshots needed** that the last run didn't end cleanly. Both are fine;
+- **a crash:** with the demo library in use, end `Gw2-64.exe` in Task Manager and start the game:
+  your own library, and that line;
+- **no demo folder:** click **Use the demo library**, unload, rename the addon folder's `demo` folder,
+  load: your own library, and a line that the demo folder was missing. Rename it back;
+- **a broken one:** the same, but put `x` in front of the text in `demo\macros.json`: the same line;
+- **changed your mind:** click **Use the demo library**, then **Stay in my own library**, and reload:
+  your own library.
+
+**X18. Set up this group.** *(new, 2026-12-23)* With the demo library in use, click **Set up this
+group** in groups 1 to 4 and 6 to 9, one after another. Each time compare with the group's first line
+and rows in the list: the right macros are there, the **Advanced options** box is as asked, and the
+windows are fully on the screen, not over the Screenshots needed window's button. Also:
+- group 1: the welcome shows; after **Not now**, What's new opens with the newest release's notes;
+- group 4, with Advanced options on, then group 2: the box is off and Screenshots needed stays open;
+- group 6: the on-screen buttons and the chain window are there;
+- group 8: the Restore tab lists three backups and a safety copy;
+- group 9: everything is in German but the Screenshots needed window; group 2 brings English back;
+- groups 5 and 10 have no button and say so;
+- **In-game tests** opened during a demo run still has your marks.
 
 **X9. The Screenshots needed window.** *(re-test, 2026-12-22: open windows stay when Advanced options go off)* Open **Screenshots needed** (from
 the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
@@ -1663,7 +1707,7 @@ Spanish too (session Q).
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
 AJ2  AJ5  AJ6  AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15  AJ16
-X15 (any stuck key or freeze around the folder window?):  X9
+X15 (any stuck key or freeze around the folder window?):  X16 (were both hashes and dates the same?):  X17 (which library after a normal game restart, and after the forced close?):  X18 (which group's set-up was off?):  X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14

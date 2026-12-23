@@ -82,6 +82,7 @@
 #include "PerfSample.h"
 #include "Checklist.h"
 #include "FolderDialog.h"
+#include "ScreenshotMode.h"
 #ifdef CHATMSG_CHAR_LAB
 #include "CharLabUi.h"
 #endif
@@ -9901,7 +9902,7 @@ namespace
             ChkLoaded r;
             std::string text;
             bool missing = false;
-            if (Storage::ReadAddonFile(Checklist::kResultsFile, Checklist::kMaxFile, text, missing))
+            if (Storage::ReadHomeFile(Checklist::kResultsFile, Checklist::kMaxFile, text, missing))
                 r.Ok = Checklist::ParseResults(text, r.Results, r.Error);
             else if (missing) r.Ok = true; // nothing marked yet
             else r.Error = TR("it couldn't be read, or it's bigger than 1 MB");
@@ -9953,9 +9954,9 @@ namespace
                      "not the ones in that file.\r\n" + report;
         auto reportText = std::make_shared<const std::string>(std::move(report));
         Storage::Post([text, reportText, json] {
-            if (json && !Storage::WriteText(Storage::AddonDir() / Checklist::kResultsFile, *text))
+            if (json && !Storage::WriteText(Storage::HomeDir() / Checklist::kResultsFile, *text))
                 LogF(LOGL_WARNING, "Test checklists: %s couldn't be saved.", Checklist::kResultsFile);
-            if (!Storage::WriteText(Storage::AddonDir() / Checklist::kReportFile, *reportText))
+            if (!Storage::WriteText(Storage::HomeDir() / Checklist::kReportFile, *reportText))
                 LogF(LOGL_WARNING, "Test checklists: %s couldn't be saved.", Checklist::kReportFile);
         }, "checklist");
     }
@@ -10298,6 +10299,87 @@ namespace
         ImGui::End();
     }
 
+    // The screenshot mode (ScreenshotMode.h; docs/design.md, "Screenshot mode"): the window only asks;
+    // ScreenshotStep (above Ui::Init) does it at the start of the next frame.
+    bool s_DemoStartAsked = false;                          // Use the demo library
+    const ScreenshotMode::GroupSetup* s_ShotSetup = nullptr; // Set up this group
+    int  s_ShotSetupStep  = 0;                              // its next step (0: none going on)
+    std::string s_ShotSetupDone;                            // the title of the group set up last
+
+    // At the window's top, also while there's no list to show: the way back is always here.
+    void DrawScreenshotMode()
+    {
+        using ScreenshotMode::EMode;
+        using ScreenshotMode::ENote;
+        const Storage::DemoState demo = Storage::DemoNow();
+        if (Storage::DemoRun())
+        {
+            if (demo.Mode == EMode::Back)
+                ImGui::TextColored(kWarnColor, "Reload the addon in Nexus (or restart the game) to get back to your own library, "
+                                               "settings and window places.");
+            else
+            {
+                ImGui::TextColored(kWarnColor, "Screenshot mode is on: this is the demo library. Your own library and settings "
+                                               "aren't touched.");
+                if (ImGui::Button("Back to my own library")) Storage::EndDemoLater();
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("From the next time the addon is loaded. Your windows go back where they were, too.");
+            }
+            ImGui::Separator();
+            return;
+        }
+        if (demo.Note == ENote::NotEnded)
+            ImGui::TextColored(kWarnColor, "The last screenshot run didn't end cleanly, so you're back in your own library.");
+        else if (demo.Note == ENote::NoDemo)
+            ImGui::TextColored(kWarnColor, "The demo folder was missing or couldn't be read, so this is your own library.");
+        else if (demo.Note == ENote::NoSwitch)
+            ImGui::TextColored(kWarnColor, "screenshot_mode.json couldn't be written, so this is your own library.");
+        if (demo.Failed) ImGui::TextColored(kErrorColor, "The demo folder couldn't be made (see the Nexus log). Nothing changed.");
+        if (demo.Working) ImGui::TextDisabled("Making the demo library...");
+        else if (demo.Mode == EMode::On)
+        {
+            ImGui::TextColored(kWarnColor, "Reload the addon in Nexus to start with the demo library.");
+            if (ImGui::Button("Stay in my own library")) Storage::ClearDemoLater();
+        }
+        else if (demo.Mode == EMode::Off)
+        {
+            if (ImGui::Button("Use the demo library")) s_DemoStartAsked = true;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("Screenshot mode: after you reload the addon in Nexus, it uses a made-up library and settings of\n"
+                                  "their own (the demo folder in the addon's folder) until you come back. Your own files aren't\n"
+                                  "written meanwhile. Each group below then has a set-up button.");
+        }
+        ImGui::Separator();
+    }
+
+    // Under an open group's text.
+    void DrawGroupSetup(const std::string& aTitle)
+    {
+        const ScreenshotMode::GroupSetup* setup = ScreenshotMode::FindGroup(aTitle);
+        if (!setup)
+        {
+            ImGui::TextDisabled("%s", ScreenshotMode::ByHandGroup(aTitle)
+                                          ? "No set-up button for this group: it's done by hand."
+                                          : "This build has no set-up for this group (new, or its heading changed).");
+            return;
+        }
+        if (!Storage::DemoRun()) return; // the player's own library is never set up
+        if (ImGui::Button("Set up this group") && s_ShotSetupStep == 0)
+        {
+            s_ShotSetup     = setup;
+            s_ShotSetupStep = 1;
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("Puts a fresh demo library in, and sets the settings, windows and Advanced options box for this group.\n"
+                              "What you changed in the demo library since is gone.");
+        if (s_ShotSetupDone == aTitle)
+        {
+            ImGui::SameLine();
+            ImGui::TextDisabled("Set up last.");
+        }
+        ImGui::TextUnformatted(setup->ByHand);
+    }
+
     void DrawShotsWindow()
     {
         if (!s_ShotsOpen) return;
@@ -10311,6 +10393,7 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
+        DrawScreenshotMode();
         if (!DrawChecklistTop(Checklist::kShotsFile, s_ChkLists.ShotsFile))
         {
             ImGui::PopTextWrapPos();
@@ -10340,6 +10423,7 @@ namespace
             if (!open) continue;
             ImGui::Indent();
             if (!g.Setup.empty()) ImGui::TextDisabled("%s", g.Setup.c_str());
+            DrawGroupSetup(g.Title);
             for (const Checklist::Shot& sh : g.Shots)
             {
                 ImGui::PushID(sh.File.c_str());
@@ -11815,59 +11899,341 @@ namespace
         ImGui::PopTextWrapPos();
         ImGui::End();
     }
+
+    // The settings Init doesn't keep in a variable of ours.
+    struct LoadedSettings
+    {
+        std::string           NotesSeen;              // settings.json "notes_seen"
+        bool                  WelcomePending = false; // settings.json "welcome_pending"
+        LibraryOrder::Setting Sort;                   // settings.json "manual_sorting"
+    };
+
+    // Our settings from settings.json's object, at load (and by the screenshot mode's set-ups).
+    LoadedSettings ReadUiSettings(const nlohmann::json& aSettings)
+    {
+        LoadedSettings out;
+        const auto it = aSettings.find(kTrashSetting);
+        s_TrashOn = it == aSettings.end() || !it->is_boolean() || it->get<bool>(); // on by default
+        const auto active = aSettings.find(kActiveOnlySetting);
+        s_ActiveOnly = active != aSettings.end() && active->is_boolean() && active->get<bool>(); // off by default
+        const auto examples = aSettings.find(kExamplesSetting);
+        s_ExamplesAdded = examples != aSettings.end() && examples->is_boolean() && examples->get<bool>();
+        const auto welcome = aSettings.find(Welcome::kShownSetting);
+        s_WelcomeShown = welcome != aSettings.end() && welcome->is_boolean() && welcome->get<bool>();
+        const auto pending = aSettings.find(Welcome::kPendingSetting);
+        out.WelcomePending = pending != aSettings.end() && pending->is_boolean() && pending->get<bool>();
+        s_ShowNotes = ReleaseNotes::ShowFromSettings(aSettings);
+        const auto seen = aSettings.find(ReleaseNotes::kSeenSetting);
+        out.NotesSeen = seen != aSettings.end() && seen->is_string() ? seen->get<std::string>() : std::string();
+        const auto recent = aSettings.find(kRecentSetting);
+        if (recent != aSettings.end()) s_Recent.FromJson(*recent);
+        else s_Recent.Clear();
+        const auto recentCount = aSettings.find(kRecentCountSetting);
+        s_RecentCount = recentCount != aSettings.end() ? QuickLists::CountFromJson(*recentCount) : QuickLists::kDefaultRecent;
+        const auto backups = aSettings.find(kBackupsSetting);
+        s_Backup = backups != aSettings.end() ? Backups::FromJson(*backups) : Backups::Settings{};
+        s_AdvancedOn = Advanced::FromSettings(aSettings); // off unless the user turned it on
+        s_ClearClipboard = Advanced::ClearFromSettings(aSettings); // off by default; kept while Advanced options are off
+        s_WaitForChat    = ChatWait::OnFromSettings(aSettings);    // off by default
+        s_WaitForChatSec = ChatWait::DelayFromSettings(aSettings); // 2-10 s, 2 by default
+        s_MenuKeepOpen   = QuickWindow::KeepOpenFromSettings(aSettings); // on by default
+        s_MenuIdleSec    = QuickWindow::IdleFromSettings(aSettings);     // 0-120 s, 0 (never) by default
+        s_MenuLock       = QuickWindow::LockFromSettings(aSettings);     // off by default
+        s_MenuSpot       = QuickWindow::SpotFromSettings(aSettings);
+        s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(aSettings); // on by default
+        if (const auto b = aSettings.find(OnScreenButtons::kSetting); b != aSettings.end()) s_Buttons.FromJson(*b);
+        s_ChainPos = ChainSteps::Positions{};
+        if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
+        s_ChainSyncGen = ~0ull; // checked against the library at the next frame
+        s_ChainSyncSeen.clear();
+        const auto tags = aSettings.find(kChannelTagsSetting);
+        s_ChannelTags = tags != aSettings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
+        s_PieThemeOn  = PieTheme::FromSettings(aSettings); // off by default
+        out.Sort      = LibraryOrder::FromSettings(aSettings);
+        const auto asked = aSettings.find(kKeysAskedSetting);
+        s_KeysAsked = asked != aSettings.end() && asked->is_boolean() && asked->get<bool>();
+        const auto sections = aSettings.find(EditorLayout::kSetting);
+        s_Sections = sections != aSettings.end() ? EditorLayout::FromJson(*sections) : EditorLayout::Sections{};
+        return out;
+    }
+
+#ifdef CHATMSG_PERF_RECORDER
+    // --- The screenshot mode (docs/design.md, "Screenshot mode") -------------------------------------
+    // Only in builds made on the owner's PC. The rules and the demo library are in ScreenshotMode.*,
+    // the files in Storage; here are the windows' places and the set-ups. Nothing of it runs on the
+    // player's own library except reading the places and putting them back.
+
+    enum class EPlacesBack { Look, Saving, Done };
+    EPlacesBack s_PlacesBack    = EPlacesBack::Look; // putting the player's window places back
+    bool        s_DemoShotsOpened = false;           // the Screenshots needed window, once per demo run
+    bool        s_ShotNotesWait = false;             // What's new opens once the welcome is answered
+
+    void ResetScreenshotMode()
+    {
+        s_PlacesBack      = EPlacesBack::Look;
+        s_DemoShotsOpened = false;
+        s_ShotNotesWait   = false;
+        s_DemoStartAsked  = false;
+        s_ShotSetup       = nullptr;
+        s_ShotSetupStep   = 0;
+        s_ShotSetupDone.clear();
+    }
+
+    // Where ImGui has our windows now: the window itself, or what it read from its ini file for one
+    // that wasn't open yet.
+    std::vector<ScreenshotMode::Place> WindowPlaces()
+    {
+        std::vector<ScreenshotMode::Place> out;
+        for (const ScreenshotMode::Window& known : ScreenshotMode::Windows())
+        {
+            ScreenshotMode::Place p;
+            p.Window = known.Name;
+            if (const ImGuiWindow* w = ImGui::FindWindowByName(known.Name))
+            {
+                p.X = static_cast<int>(w->Pos.x);
+                p.Y = static_cast<int>(w->Pos.y);
+                p.W = static_cast<int>(w->SizeFull.x);
+                p.H = static_cast<int>(w->SizeFull.y);
+            }
+            else if (const ImGuiWindowSettings* s = ImGui::FindWindowSettings(ImHashStr(known.Name)))
+            {
+                p.X = s->Pos.x;
+                p.Y = s->Pos.y;
+                p.W = s->Size.x;
+                p.H = s->Size.y;
+            }
+            p.Known = p.W > 0 && p.H > 0;
+            out.push_back(std::move(p));
+        }
+        return out;
+    }
+
+    // Puts a window somewhere, open or not. ImGui saves it in Nexus' ini file itself, a few seconds
+    // later; we never write that file.
+    void PutWindow(const char* aName, float aX, float aY, float aW, float aH)
+    {
+        if (ImGuiWindow* w = ImGui::FindWindowByName(aName))
+        {
+            ImGui::SetWindowPos(w, ImVec2(aX, aY), 0);
+            ImGui::SetWindowSize(w, ImVec2(aW, aH), 0);
+        }
+        else
+        {
+            ImGuiWindowSettings* s = ImGui::FindWindowSettings(ImHashStr(aName));
+            if (!s) s = ImGui::CreateNewWindowSettings(aName);
+            s->Pos  = ImVec2ih(static_cast<short>(aX), static_cast<short>(aY));
+            s->Size = ImVec2ih(static_cast<short>(aW), static_cast<short>(aH));
+        }
+        ImGui::MarkIniSettingsDirty();
+    }
+
+    // The window sizes were set on purpose: a text size change since the last frame doesn't rescale them.
+    void ForgetWindowFits()
+    {
+        for (UiFont::WindowFit* f : {&s_MainFit, &s_ImportFit, &s_MoveToFit, &s_ExportFit, &s_SettingsFit, &s_SendLogFit})
+            *f = UiFont::WindowFit{};
+    }
+
+    void PutWindowsBack(const std::vector<ScreenshotMode::Place>& aPlaces)
+    {
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        for (const ScreenshotMode::Place& p : aPlaces)
+        {
+            if (p.Known)
+            {
+                PutWindow(p.Window.c_str(), static_cast<float>(p.X), static_cast<float>(p.Y), static_cast<float>(p.W),
+                          static_cast<float>(p.H));
+                continue;
+            }
+            // It had no place before (never opened): its first size again, if a demo run opened it.
+            if (!ImGui::FindWindowByName(p.Window.c_str()) && !ImGui::FindWindowSettings(ImHashStr(p.Window.c_str()))) continue;
+            for (const ScreenshotMode::Window& known : ScreenshotMode::Windows())
+                if (p.Window == known.Name && known.W > 0.0f)
+                {
+                    const ScreenshotMode::Box b = ScreenshotMode::Fit({60.0f, 60.0f, known.W, known.H}, Px(1.0f), screen.x, screen.y);
+                    PutWindow(known.Name, b.X, b.Y, b.W, b.H);
+                }
+        }
+    }
+
+    // "Use the demo library": the demo folder is made with the library window's group, and used
+    // from the next load on. The player's own library and settings are only read (from memory).
+    void StartDemo()
+    {
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        const ScreenshotMode::Demo demo =
+            ScreenshotMode::Build(ScreenshotMode::Groups()[1], screen.x, screen.y, std::time(nullptr));
+        nlohmann::json settings{{"format", Storage::kSettingsFormat}, {ReleaseNotes::kSeenSetting, std::string(kVersionTag)}};
+        if (!s_ChkFolder.empty()) settings[Checklist::kFolderSetting] = s_ChkFolder; // the same lists
+        Storage::StartDemoLater(WindowPlaces(), Storage::LibraryText(demo.Library),
+                                Storage::JsonText(ScreenshotMode::SettingsOver(std::move(settings), demo.Settings)));
+    }
+
+    // A set-up's library and settings, in place of the demo run's.
+    void ApplySetup(const ScreenshotMode::GroupSetup& aGroup)
+    {
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        const std::time_t now = std::time(nullptr);
+        ScreenshotMode::Demo demo = ScreenshotMode::Build(aGroup, screen.x, screen.y, now);
+
+        // As RestoreBackup does, and everything else that was about the library before.
+        CloseImport();
+        CancelCapture();
+        s_UndoImport.reset();
+        s_ShowExport  = false;
+        s_ExportPick  = {};
+        s_ShowMoveTo  = false;
+        s_Tree        = std::move(demo.Library);
+        s_LinkStates.clear();
+        s_LinkProblems.clear();
+        s_SelectedId  = demo.Selected;
+        s_TrashSelId  = 0;
+        s_RawForId    = 0;
+        s_LinkPathFor = 0;
+        s_Preview     = {};
+        s_SearchBuf[0] = '\0';
+        s_Cooldowns.Clear();
+        s_ButtonRefs.clear();
+        s_ButtonRefsTree = ~0ull;
+        s_ButtonWins.clear();
+        s_ChainStepIds.clear();
+        s_ChainStepIdsGen = ~0ull;
+        s_ChainKeyLast = 0;
+        s_FolderWin = FolderWin{};
+        s_MenuWin   = MenuWindow{};
+        s_Picker    = ButtonPickerState{};
+
+        const nlohmann::json settings = ScreenshotMode::SettingsOver(Storage::LoadSettings(), demo.Settings);
+        Storage::SaveSettings(settings);
+        const LoadedSettings loaded = ReadUiSettings(settings);
+        UiFont::Init();
+        s_ManualSort = loaded.Sort.Manual;
+        s_SortKeeper.Clear();
+        s_SortedGen  = ~0ull;
+        s_SortAsk    = ESortAsk::None;
+        s_WelcomePending = loaded.WelcomePending;
+        s_WelcomeOpen    = false;
+        s_TourOn         = false;
+        s_NotesPending   = false;
+        s_NotesOpen      = false;
+        s_ShotNotesWait  = ScreenshotMode::WantsNotes(aGroup);
+        MarkDirty();
+
+        // The files that go with it, all in the demo folder.
+        if (!demo.LinkFile.empty())
+            Storage::Post([file = LinkSync::Resolve(Storage::AddonDir(), demo.LinkFile), text = demo.LinkText] {
+                Storage::WriteText(file, text);
+            });
+        if (ScreenshotMode::WantsBackups(aGroup))
+        {
+            Storage::Post([names = ScreenshotMode::BackupNames(now), text = Storage::LibraryText(s_Tree)] {
+                const std::vector<std::string> there = Storage::BackupNames();
+                for (const std::string& name : names)
+                {
+                    Backups::EKind kind;
+                    std::time_t when = 0;
+                    if (Backups::ParseFileName(name, kind, when) && Backups::Newest(there, kind) == 0) Storage::WriteBackup(name, text);
+                }
+            });
+            s_BackupCheckAt = 0.0; // the Restore tab lists them
+        }
+    }
+
+    // What's new as after an update: the newest release's notes (docs/screenshots.md, group 1).
+    void OpenNewestNotes()
+    {
+        const std::vector<ReleaseNotes::Section> all = ReleaseNotes::Parse(ReadChangelog());
+        if (all.empty()) return;
+        s_Notes.assign(1, all.front());
+        s_NoteBlocks.assign(1, ReleaseNotes::ToBlocks(all.front().Body));
+        s_NotesPending = true;
+    }
+
+    // Once a frame, before our windows are drawn: a few compares unless something was clicked.
+    void ScreenshotStep()
+    {
+        if (!Storage::DemoRun())
+        {
+            if (s_PlacesBack == EPlacesBack::Look)
+            {
+                s_PlacesBack = EPlacesBack::Done;
+                if (Storage::DemoNow().Mode == ScreenshotMode::EMode::Back)
+                {
+                    PutWindowsBack(Storage::DemoPlaces());
+                    ImGui::MarkIniSettingsDirty(); // also when there was nothing to put back
+                    s_PlacesBack = EPlacesBack::Saving;
+                }
+            }
+            else if (s_PlacesBack == EPlacesBack::Saving && GImGui->SettingsDirtyTimer <= 0.0f)
+            {
+                // ImGui has saved them: the switch can go. Until then a crash puts them back again.
+                s_PlacesBack = EPlacesBack::Done;
+                Storage::ClearDemoLater();
+            }
+            if (s_DemoStartAsked)
+            {
+                s_DemoStartAsked = false;
+                StartDemo();
+            }
+            return;
+        }
+
+        if (!s_DemoShotsOpened && InGameplay()) // its set-up buttons and the way back
+        {
+            s_DemoShotsOpened = true;
+            OpenChecklistWindow(s_ShotsOpen);
+        }
+        if (s_ShotNotesWait && !s_WelcomePending && !s_WelcomeOpen && !s_TourOn)
+        {
+            s_ShotNotesWait = false;
+            OpenNewestNotes();
+        }
+        if (s_ShotSetupStep == 0 || !s_ShotSetup) return;
+        const ScreenshotMode::GroupSetup& group = *s_ShotSetup;
+        switch (s_ShotSetupStep)
+        {
+        case 1: // the language first: it's in use from the next frame, and the Examples follow it
+            Languages::UseFolder(false);
+            if (Languages::Choice() != group.Language) Languages::Choose(group.Language);
+            s_ShotSetupStep = 2;
+            break;
+        case 2:
+            ApplySetup(group);
+            s_ShotSetupStep = 3;
+            break;
+        default: // the windows, now that the text size is the set-up's
+        {
+            const ImVec2 screen = ImGui::GetIO().DisplaySize;
+            ForgetWindowFits();
+            s_ShowMainWindow = false;
+            bool settingsOpen = false;
+            for (const ScreenshotMode::WindowSetup& w : group.Windows)
+            {
+                const ScreenshotMode::Box b = ScreenshotMode::Fit(w.At, Px(1.0f), screen.x, screen.y);
+                PutWindow(w.Name, b.X, b.Y, b.W, b.H);
+                if (!w.Open) continue;
+                if (std::strcmp(w.Name, ScreenshotMode::kLibraryWindow) == 0) s_ShowMainWindow = true;
+                else if (std::strcmp(w.Name, ScreenshotMode::kSettingsWindow) == 0) settingsOpen = true;
+            }
+            OpenSettingsWindow(settingsOpen);
+            s_ShotSetupDone = group.Title;
+            s_ShotSetupStep = 0;
+            LogF(LOGL_INFO, "Screenshot mode: set up \"%s\" (%s).", group.Title, ScreenshotMode::kMarker);
+            break;
+        }
+        }
+    }
+#endif
 }
 
 void Ui::Init()
 {
     UiFont::Init();
-    std::string notesSeen;       // settings.json "notes_seen"
-    bool        welcomePending = false; // settings.json "welcome_pending"
-    LibraryOrder::Setting sortSetting;  // settings.json "manual_sorting"
-    {
-        const nlohmann::json settings = Storage::LoadSettings();
-        const auto it = settings.find(kTrashSetting);
-        s_TrashOn = it == settings.end() || !it->is_boolean() || it->get<bool>(); // on by default
-        const auto active = settings.find(kActiveOnlySetting);
-        s_ActiveOnly = active != settings.end() && active->is_boolean() && active->get<bool>(); // off by default
-        const auto examples = settings.find(kExamplesSetting);
-        s_ExamplesAdded = examples != settings.end() && examples->is_boolean() && examples->get<bool>();
-        const auto welcome = settings.find(Welcome::kShownSetting);
-        s_WelcomeShown = welcome != settings.end() && welcome->is_boolean() && welcome->get<bool>();
-        const auto pending = settings.find(Welcome::kPendingSetting);
-        welcomePending = pending != settings.end() && pending->is_boolean() && pending->get<bool>();
-        s_ShowNotes = ReleaseNotes::ShowFromSettings(settings);
-        const auto seen = settings.find(ReleaseNotes::kSeenSetting);
-        notesSeen = seen != settings.end() && seen->is_string() ? seen->get<std::string>() : std::string();
-        const auto recent = settings.find(kRecentSetting);
-        if (recent != settings.end()) s_Recent.FromJson(*recent);
-        else s_Recent.Clear();
-        const auto recentCount = settings.find(kRecentCountSetting);
-        s_RecentCount = recentCount != settings.end() ? QuickLists::CountFromJson(*recentCount) : QuickLists::kDefaultRecent;
-        const auto backups = settings.find(kBackupsSetting);
-        s_Backup = backups != settings.end() ? Backups::FromJson(*backups) : Backups::Settings{};
-        s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
-        s_ClearClipboard = Advanced::ClearFromSettings(settings); // off by default; kept while Advanced options are off
-        s_WaitForChat    = ChatWait::OnFromSettings(settings);    // off by default
-        s_WaitForChatSec = ChatWait::DelayFromSettings(settings); // 2-10 s, 2 by default
-        s_MenuKeepOpen   = QuickWindow::KeepOpenFromSettings(settings); // on by default
-        s_MenuIdleSec    = QuickWindow::IdleFromSettings(settings);     // 0-120 s, 0 (never) by default
-        s_MenuLock       = QuickWindow::LockFromSettings(settings);     // off by default
-        s_MenuSpot       = QuickWindow::SpotFromSettings(settings);
-        s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(settings); // on by default
-        if (const auto b = settings.find(OnScreenButtons::kSetting); b != settings.end()) s_Buttons.FromJson(*b);
-        s_ChainPos = ChainSteps::Positions{};
-        if (const auto c = settings.find(ChainSteps::kSetting); c != settings.end()) s_ChainPos.FromJson(*c);
-        s_ChainSyncGen = ~0ull; // checked against the library at the next frame
-        s_ChainSyncSeen.clear();
-        const auto tags = settings.find(kChannelTagsSetting);
-        s_ChannelTags = tags != settings.end() && tags->is_boolean() && tags->get<bool>(); // off by default
-        s_PieThemeOn  = PieTheme::FromSettings(settings); // off by default
-        sortSetting   = LibraryOrder::FromSettings(settings);
-        const auto asked = settings.find(kKeysAskedSetting);
-        s_KeysAsked = asked != settings.end() && asked->is_boolean() && asked->get<bool>();
-        const auto sections = settings.find(EditorLayout::kSetting);
-        s_Sections = sections != settings.end() ? EditorLayout::FromJson(*sections) : EditorLayout::Sections{};
-    }
+    const nlohmann::json settings = Storage::LoadSettings();
+    const LoadedSettings loaded = ReadUiSettings(settings);
+    const std::string&          notesSeen      = loaded.NotesSeen;
+    const bool                  welcomePending = loaded.WelcomePending;
+    const LibraryOrder::Setting sortSetting    = loaded.Sort;
     s_TrashSelId = 0;
     // The imports and exports folders exist from the start, so there's never one to make by hand.
     if (Storage::ImportsDir().empty() || Storage::ExportsDir().empty() || Storage::BackupsDir().empty())
@@ -11929,6 +12295,7 @@ void Ui::Init()
     s_PerfAsk          = EPerfAsk::None; // the frame recorder's question (and a sample add waiting)
 #ifdef CHATMSG_PERF_RECORDER
     s_PerfSampleRequest = false;
+    ResetScreenshotMode();
 #endif
     Welcome::Start start;
     bool examplesNow = false; // added below: saved soon after load (s_Dirty is set again at the end)
@@ -12147,6 +12514,9 @@ void Ui::Render()
         HandleHotkeys();
         if (s_ShowMainWindow || s_MenuWin.Open) WarmSearch(); // the first search finds the cache ready
     }
+#ifdef CHATMSG_PERF_RECORDER
+    ScreenshotStep(); // the screenshot mode (local builds only): before anything of ours is drawn
+#endif
     UiFont::NewFrame();
     bool newCursor = false;
     {

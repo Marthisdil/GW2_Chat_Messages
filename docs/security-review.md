@@ -116,6 +116,14 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    unformatted. The one way out of the window is a check's **Copy** button: a PowerShell command
    from the file goes on the clipboard, only on a click, with the whole command shown next to it,
    on one line so a paste can't run it by itself. Nothing is ever run from the file.
+10. **The screenshot mode's files** (`src/ScreenshotMode.*`, `Storage`'s demo part, since 2026-12-23;
+   **local builds only**, never in a release): `<addon>\screenshot_mode.json` and the library and
+   settings in `<addon>\demo\`. Our own files, but may be edited or damaged. Check that a switch
+   that isn't exactly ours means the player's own library, the size cap (64 KB) and that only our
+   own windows' names and numbers in range come out of it; that a demo folder that is a link, or
+   with files this build can't read, isn't used or written to; and that nothing in a demo run can
+   write the player's own `macros.json` or `settings.json` (`MayWrite`; the renames and deletes in
+   `Storage.cpp` only use names inside `AddonDir()`, the demo folder then).
 
 ## Bug classes that matter here
 

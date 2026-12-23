@@ -10,6 +10,10 @@
 
 #include <nlohmann/json_fwd.hpp>
 
+#ifdef CHATMSG_PERF_RECORDER
+#include "ScreenshotMode.h"
+#endif
+
 namespace MacroTree { class Tree; }
 
 // On-disk locations for everything this addon stores.
@@ -148,4 +152,34 @@ namespace Storage
         std::string KeptAs;             // the name the unreadable file was kept under ("" if it couldn't be renamed)
     };
     SettingsLoadNote TakeSettingsLoadNote();
+
+#ifdef CHATMSG_PERF_RECORDER
+    // --- The screenshot mode (ScreenshotMode.h; docs/design.md, "Screenshot mode"), only in builds
+    // made on the owner's PC. Init picks the folder: in a demo run AddonDir() is <addon>\demo, so
+    // every file above is the demo's, and WriteText, WriteJson and AppendText refuse a file of the
+    // player's own (ScreenshotMode::MayWrite). Render thread only, except where said.
+
+    // The real addon folder, in a demo run too: the test checklists' files stay there.
+    std::filesystem::path HomeDir();
+    bool ReadHomeFile(const char* aName, size_t aMaxBytes, std::string& aText, bool& aMissing); // ReadAddonFile, there (writer jobs)
+    bool DemoRun(); // this start uses the demo folder. Never changes while the addon is loaded (any thread)
+
+    struct DemoState
+    {
+        ScreenshotMode::EMode Mode = ScreenshotMode::EMode::Off;
+        ScreenshotMode::ENote Note = ScreenshotMode::ENote::None; // why this start isn't the demo run asked for
+        bool Working = false; // the demo folder is being made
+        bool Failed  = false; // it couldn't be: nothing changed
+    };
+    DemoState DemoNow();
+    std::vector<ScreenshotMode::Place> DemoPlaces(); // the windows' places from before the mode
+    // Not in a demo run: writes the demo folder's two files, then the switch, so the next start uses
+    // it. On the writer thread; DemoNow says how it went.
+    void StartDemoLater(std::vector<ScreenshotMode::Place> aPlaces, std::string aLibrary, std::string aSettings);
+    // In a demo run: the next start is the player's own library again.
+    void EndDemoLater();
+    // Not in a demo run: no demo at the next start, or the windows are back in their places. The
+    // switch's file goes.
+    void ClearDemoLater();
+#endif
 }
