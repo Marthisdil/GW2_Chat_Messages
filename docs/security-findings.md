@@ -91,6 +91,15 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-072](#sec-072) | 2026-12-16 21:20 (approx.) | Info | `tests/ChainTests.cpp` (`TestTrash`) | A second `Find` result used without its own null check (clang-analyzer `core.CallAndMessage`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9`; on `main` at release 2026.12.17.1920 |
 | [SEC-073](#sec-073) | 2026-12-16 21:20 (approx.) | Info | `src/MacroTree.h` (`Node`) | The new `Chain` field added a padding hole (clang-analyzer `optin.performance.Padding`) | Fixed | PR #252, commit `e71ecc7`, build `6ead0c9`; released in 2026.12.17.1920 |
 | [SEC-074](#sec-074) | 2026-12-17 02:25 | Info | `src/ButtonPicker.cpp` (`AddChainRows`) | Two branches with the same body (clang-tidy `bugprone-branch-clone`) | Fixed | PR #255, commit `90b2bdb`, build `e9d26b9`; released in 2026.12.17.1920 |
+| [SEC-075](#sec-075) | 2026-12-23 00:45 | Medium | `src/PasteRules.cpp` (`Clearable`) | With the new "clear the clipboard" setting on, text held only as HTML (a web page's own Copy button), CSV or an unreadable format counted as "not text" and was cleared | Fixed | PR #290, commit `6f8f841`; in no published DLL |
+| [SEC-076](#sec-076) | 2026-12-23 00:45 | Low | `src/PasteRules.cpp` (`Clearable`) | Format names were compared with their case, but Windows gives them as first registered: rich text under another casing could be cleared | Fixed | PR #290, commit `6f8f841`; in no published DLL |
+| [SEC-077](#sec-077) | 2026-12-23 00:45 | Low | `src/Sender.cpp` (`PasteText`) | An unload in the middle of a send could still clear the clipboard for a line that was then not sent | Fixed | PR #290, commit `6f8f841`; in no published DLL |
+| [SEC-078](#sec-078) | 2026-12-23 00:45 | Info | `src/Sender.cpp` (`s_Cleared`) | Two pasted lines of one macro that each clear something: the send log names only the last | Open | - |
+| [SEC-079](#sec-079) | 2026-12-23 00:45 | Low | `src/Clipboard.cpp` (`Write`, `PutBack`) | The clipboard is emptied without checking, once it is open, that it still holds what was read: something copied in between is lost (older than PR #290, setting on or off) | Open | - |
+| [SEC-080](#sec-080) | 2026-12-23 00:45 | Info | `src/Clipboard.cpp` (`Write`) | Our own sequence number is read after the clipboard is closed: another program writing in those microseconds would be taken for us (older) | Open | - |
+| [SEC-081](#sec-081) | 2026-12-23 00:45 | Low | `src/PasteRules.cpp` (`Check`) | A clipboard with only "HTML Format" (or "DataObject") counts as empty, so it is emptied without a word, setting on or off (older) | Open | - |
+| [SEC-082](#sec-082) | 2026-12-23 00:45 | Info | `src/Sender.cpp` (`PasteText`) | With an unload pending and no key held, Ctrl+V is still pressed, then let go at once (older) | Open | - |
+| [SEC-083](#sec-083) | 2026-12-23 00:45 | Info | `src/Ui.cpp` (`SendMacro`) | A send that ends between `PollSender` and `Sender::Start` can lose its result: its send log entry stays "Sending" (older) | Open | - |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1415,6 +1424,105 @@ triage stands as first written.
 - **Status:** Fixed in PR #255 before merging: the two conditions joined with `||` (the same
   behaviour). Commit `90b2bdb`, first build `e9d26b9` (`main`, 2026-12-17). Released in 2026.12.17.1920.
 
+### SEC-075
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Medium (the player's copied text is lost; only with the opt-in setting on). **Where:** `src/PasteRules.cpp`, `Clearable`.
+- **Finding:** only the three plain text formats and rich text counted as text. HTML without plain text beside it,
+  next to any format `Check` doesn't know (Chromium adds its own), came out as "something that isn't
+  text" and was cleared. So did CSV, `text/...` names and a format whose name couldn't be read.
+- **Decision:** fix it on the same branch (2026-12-23).
+- **Status:** Fixed in PR #290 before merging, commit `6f8f841`. All of these count as text now and are refused; HTML
+  beside a picture or a file (a browser's Copy image) can still be cleared. Tests in
+  `tests/PasteRulesTests.cpp`, `TestClearing`.
+
+### SEC-076
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Low (needs another program that registered the name first with another casing). **Where:** `src/PasteRules.cpp`, `Clearable`.
+- **Finding:** Windows' registered format names ignore case, and a program gets the casing first registered. An
+  exact compare could miss "rich text format".
+- **Decision:** fix it on the same branch (2026-12-23).
+- **Status:** Fixed in PR #290 before merging, commit `6f8f841`. `Clearable` compares without case; `Check` is unchanged: a name
+  it misses is refused, which loses nothing.
+
+### SEC-077
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Low (a moment during an unload; only with the setting on). **Where:** `src/Sender.cpp`, `PasteText`.
+- **Finding:** the wait for keys to be let go tests its condition before the stop flag, so with no key held the
+  clear still ran after `Shutdown` had set it.
+- **Decision:** fix it on the same branch (2026-12-23).
+- **Status:** Fixed in PR #290 before merging, commit `6f8f841`. The stop flag is checked right before the clear.
+
+### SEC-078
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Info (the Nexus log has a line for each). **Where:** `src/Sender.cpp`, `s_Cleared`.
+- **Finding:** a picture cleared by line 1 and a file copied during the pause and cleared by line 2: the send
+  log says only "a file".
+- **Decision:** not decided. Proposed: accept, since it takes a new copy in the middle of a macro.
+- **Status:** Open.
+
+### SEC-079
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Low (needs a copy within the milliseconds before the paste, or before the put-back). **Where:** `src/Clipboard.cpp`, `Write` and `PutBack`.
+- **Finding:** both open the clipboard (up to 200 ms of tries) and empty it without comparing the sequence number
+  with the one that was read. What another program put there in between is lost, and the older text
+  is put back.
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+  Proposed: pass the expected number in, checked with the clipboard open, as `Clear` does.
+- **Status:** Open.
+
+### SEC-080
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Info (microseconds). **Where:** `src/Clipboard.cpp`, `Write`.
+- **Finding:** the number that marks our own text is read after `CloseClipboard`. A program writing right then
+  would have its contents taken for ours, and pasted.
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+  Proposed: also check that we still own the clipboard before the press.
+- **Status:** Open.
+
+### SEC-081
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Low (HTML without plain text is rare). **Where:** `src/PasteRules.cpp`, `Check`.
+- **Finding:** "HTML Format" and "DataObject" count as describing the text beside them. With no text beside them
+  the clipboard counts as empty, and is emptied by the paste.
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+  Proposed: refuse HTML without plain text.
+- **Status:** Open.
+
+### SEC-082
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Info (the key is let go at once, and nothing is sent). **Where:** `src/Sender.cpp`, `PasteText`.
+- **Finding:** the same order of checks as SEC-077, at the press.
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+  Proposed: check the stop flag before the press too.
+- **Status:** Open.
+
+### SEC-083
+
+- **Found:** 2026-12-23 00:45 UTC, by `/security-review` with this project's rules, in PR #290's quick audit
+  (clearing the clipboard, todo 1g). By reading the code.
+- **Severity:** Info (a log entry, not security). **Where:** `src/Ui.cpp`, `SendMacro`.
+- **Finding:** `SendMacro` takes in an ended send first, but one ending right after that, before `Sender::Start`,
+  has its status overwritten. The "Clipboard cleared" note would be lost with it.
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+  Proposed: keep the last ended result apart from the current status.
+- **Status:** Open.
+
 ## Scan log
 
 Every claude-security scan, for planning the next one ([security-audit.md](security-audit.md),
@@ -1488,7 +1596,7 @@ and C, skipped by the owner for that one comment line.
 
 **The release after 2026.12.13.2018:** the fixes from the outside report (PRs #237 to #241, 2026-12-15/16) changed area A (`PieTheme`; `LinkSync`/`MacroTree`: how a loaded `link_file` is checked, an untrusted input), area B (`CharLabRun.cpp`, local builds only: SEC-069) and area D (`Ui`, `Storage`, the new `LabelText`, `Checklist`, `PerfRecorder`, `tools/`, the hook). An untrusted input changed, so by the table in [security-audit.md](security-audit.md) it is a major release: changes-only scans of A (from `8bd53a9`), B (from `917780b`, only `CharLabRun.cpp`) and D (from `79c0578`). Area C's files are unchanged. PR #243 (Pin to Favourites, 2026-12-16) added to areas A (`MacroTree` reads the new `"pinned"` list from `macros.json`, backups and import files) and D (`Ui`, `QuickLists`); the same scans, from the same commits, cover it. PR #245 (the quick menu window, 2026-12-16) added to area D only (`Ui`, and the new `QuickWindow`, which reads four values from `settings.json`, a file a player may hand-edit: they're checked and clamped there); area D's scan from `79c0578` covers it. Its quick audit found SEC-071, fixed before the merge. PR #247 (on-screen buttons, 2026-12-16) added to area D only (`Ui`, `entry`, and the new `OnScreenButtons`, which reads the `"screen_buttons"` list from `settings.json`: ids, a 50-button cap and finite, bounded places checked there); area D's scan from `79c0578` covers it. Its quick audit found nothing. PR #252 (chained macros, part 1: the library, 2026-12-16) adds to area A (`MacroTree` reads the new `"chains"` section from `macros.json`, backups and import files; `Exchange` exports and imports chains) and area D (`Ui`, `Search`, `Advanced`, `SetupCheck`, the tests); the same scans, from the same commits, cover it. Its quick audit found SEC-072 and SEC-073 (Info, clang), fixed before the merge. PR #253 (2026-12-16) saves a library or export with chains as format 2 (`MacroTree`, `Exchange`, `Storage`: area A; a missing `"format"` still reads as 1), covered by the same area A scan. Its quick audit found nothing. PR #255 (chained macros, part 2: sending, 2026-12-17) adds to area D only (`Ui`, `OnScreenButtons`, `ButtonPicker`, `Examples`, and the new `ChainSteps`, which reads the `"chain_positions"` setting from `settings.json`: ids, steps and the entry count checked and capped there); area D's scan from `79c0578` covers it. Its quick audit found SEC-074 (Info, clang), fixed before the merge. PR #257 (the chain window's layout, 2026-12-17) adds to area D only (`Ui`, and `OnScreenButtons::ChainLayout`, a pure width rule; no new input); area D's scan from `79c0578` covers it. Its quick audit (clang on the changed files, `/security-review`) found nothing; the code review's fix gives Prev, Next and Start over fixed ImGui ids, so a language file that gives two of them the same text can't make one click count for the other. PR #261 (the chain window's Prev/Next keybinds and dragging by its title row, 2026-12-17) adds to area D only (`Ui`, `entry`'s two new Nexus InputBinds, `ChainSteps::KeyTarget`; nothing saved); area D's scan from `79c0578` covers it. Its quick audit was skipped by the owner. The scans (2026-12-17, all at `082d24d`): area D's (`79c0578`..`082d24d`, low), area B's (`917780b`..`082d24d`, medium) and area A's (`8bd53a9`..`082d24d`, high) found nothing, so A, B and D are covered at `082d24d`. **Owner's decision (2026-12-17):** area C was **not scanned** for this release. Its only change since its last scan (`a5730ea`) is still PR #186's SPDX licence comment line, skipped by the owner for the last two releases too. No finding is open, so the full audit for this release is complete: A `8bd53a9`..`082d24d`, B `917780b`..`082d24d` and D `79c0578`..`082d24d` (PR #263) found nothing, and C was skipped by the owner for that one comment line.
 
-**The release after 2026.12.17.1920:** the library's A-Z order (todo 1e, 2026-12-17) adds to area D only (`Ui`, and the new `LibraryOrder`, which reads the `"manual_sorting"` bool from `settings.json`, type-checked there, and sorts the names read from `macros.json`; no new file, path or parse). Its quick audit (clang on the changed files, `/security-review`, 2026-12-18 01:20 UTC approx.) found nothing; the code review's two fixes (sort only after the backup is written; no order decision after a failed load) are data-safety, not security.
+**The release after 2026.12.17.1920:** the library's A-Z order (todo 1e, 2026-12-17) adds to area D only (`Ui`, and the new `LibraryOrder`, which reads the `"manual_sorting"` bool from `settings.json`, type-checked there, and sorts the names read from `macros.json`; no new file, path or parse). Its quick audit (clang on the changed files, `/security-review`, 2026-12-18 01:20 UTC approx.) found nothing; the code review's two fixes (sort only after the backup is written; no order decision after a failed load) are data-safety, not security. PR #290 (clearing a picture or a file off the clipboard, todo 1g, 2026-12-23) changes **area B** (`Sender`, `PasteRules`, `Clipboard`: the input path) and area D (`Ui`, `Advanced`, which reads the `"clear_clipboard"` bool from `settings.json`, type-checked there). The input path changed, so by the table in [security-audit.md](security-audit.md) this release is a major one: changes-only scans of B (from `082d24d`) and D are needed. The PR's quick audit (2026-12-23 00:42-00:50 UTC; `origin/main` `7ccce66`..`6f8f841`; clang on the changed files, and `/security-review` with 1 agent, about 0.15M subagent tokens; 5-hour window 24% → 31%, weekly 4% → 4%, the session's code review and builds included) found SEC-075 to SEC-083: 075 to 077 are in the new code and fixed before the merge; 078 is in the new code and open (Info); 079 to 083 are older and open.
 
 ## Tuning decisions (checks turned off)
 
