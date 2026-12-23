@@ -3,17 +3,17 @@
 A place to collect ideas, brainstorming and possible features before they are designed or built.
 Items here are **not decided** until the owner agrees them. The sections:
 
-- **Sections 1 to 6** hold what is still open. Once an item is agreed and built, its full details
-  live in `docs/design.md`; the item here is struck through and moved to **section 7, Completed**
+- **Sections 1, 1a and 2 to 6** hold what is still open. Once an item is agreed and built, its
+  full details live in `docs/design.md`; the item here is struck through and moved to **section 7, Completed**
   (a short entry: the struck-through title, the date built, the PR, and where in `docs/design.md`
   the details are).
 - **Section 7, Completed:** features and updates we built from this list, struck through.
 - **Section 8, Removed:** only items we decided **not** to implement, struck through, with the
   date and "owner". The text stays as the record, so the idea isn't suggested again by accident.
 
-The open sections are in priority order: what comes next after the first release, then requests
-from players, quick wins, bigger features, later items, and new ideas still to discuss. Within each
-section, items are in priority order too. Items inside a section are lettered (a, b, c ...) so
+The open sections are in priority order: what comes next after the first release, then the
+owner's list (1a), requests from players, quick wins, bigger features, later items, and new ideas
+still to discuss. Within each section, items are in priority order too. Items inside a section are lettered (a, b, c ...) so
 they are easy to point at and reorder; a letter changes when an item moves or is taken out. (On
 2026-12-14 "Requests from players" became section 2 and the later sections moved up by one; on
 2026-12-16 "Completed" became section 7 and "Removed" section 8. Dated "moved from section N"
@@ -178,7 +178,42 @@ Decided (owner, 2026-12-22):
 shipped, so the box has nothing to hide. Its buttons are in the Screenshots needed window, which
 opens only with the box on and stays open when a group's set-up turns the box off.
 
-### e) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h) (moved from section 4 to section 1, 2026-12-22, owner; was 4m)
+### e) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h; was 1g)
+
+The owner's words: a form opened in the game for a bug report or feature request, submitted to the
+repository automatically instead of opening GitHub in a browser.
+- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
+  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
+- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
+  built into the DLL would be found and abused (anyone could post as the repository), and the
+  player's own GitHub login can't be reached from the game. Options to weigh:
+  1. **A small web service we host** that takes the form and creates the issue with its own token
+     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
+     built into the addon).
+  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
+     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
+     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
+     it needs a GitHub account.
+  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
+- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
+  log, maybe character or map names). Never without the player seeing exactly what's sent and
+  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
+  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
+- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
+  the render thread; the response is untrusted data.
+- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
+  players report that a GitHub account is the obstacle.
+
+**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
+themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
+at least behind an explicit opt-in on each report, until the privacy side is settled.
+
+## 1a. Next, from the owner's list (added 2026-12-23)
+
+What the owner listed to be built next after section 1: the chain pack library and the meta
+chain packs that fill it.
+
+### a) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h) (moved from section 4 to section 1, 2026-12-22, owner; was 4m) (moved from section 1, 2026-12-23, owner; was 1e)
 
 (Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) **Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
 "setting up a separate repo for chained macro packs - where users can submit them, they get
@@ -203,11 +238,11 @@ pack for an event, raid, whatever."
 - **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
   are versioned and updated (and what happens to a pack the player already imported).
 
-### f) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n)
+### b) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
 
 Claude generates importable chain packs for GW2 meta events and world bosses; first a **pilot with
 Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), measured with
-`/usage`, before the rest. The goal is item e's pack library; the pilot is an importable export file.
+`/usage`, before the rest. The goal is section 1a, item a's pack library; the pilot is an importable export file.
 - **Findings (2026-12-19):** the wiki's Meta_event page has 134 entries on 61 maps (about 90
   separate trains); world bosses are on the separate "World boss" page. Waypoint chat codes are
   computed from the wiki's waypoint ids (`id=2013` -> `[&BN0HAAA=]`, matches `src/Examples.cpp`).
@@ -254,36 +289,6 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   notice and must look unofficial; ArenaNet can withdraw permission. Translations of their content
   are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
   Agreement.
-
-### g) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h)
-
-The owner's words: a form opened in the game for a bug report or feature request, submitted to the
-repository automatically instead of opening GitHub in a browser.
-- **What exists:** the error window's clipboard text (`ErrorReport`), the setup check, the send log
-  and the **Bug report** and **Idea or request** issue forms in `.github/ISSUE_TEMPLATE/`.
-- **The hard part is the sending, not the form:** creating an issue needs a GitHub token. A token
-  built into the DLL would be found and abused (anyone could post as the repository), and the
-  player's own GitHub login can't be reached from the game. Options to weigh:
-  1. **A small web service we host** that takes the form and creates the issue with its own token
-     (rate limits, spam filtering and a server to run and pay for; the addon sends to one address
-     built into the addon).
-  2. **Open a pre-filled issue page** in the player's browser (`ShellExecute` on
-     `issues/new?template=...&body=...`): no token, no server, the text comes from the form and
-     the error report, and the player only presses **Submit** on GitHub. Limited by URL length, and
-     it needs a GitHub account.
-  3. **Stay as it is:** the error window already copies the report for pasting into an issue.
-- **Privacy:** the report would send the player's data off the PC (versions, the setup check, the
-  log, maybe character or map names). Never without the player seeing exactly what's sent and
-  pressing **Send**; no account names, API keys or macro text by default; no automatic sending.
-  Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
-- **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
-  the render thread; the response is untrusted data.
-- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
-  players report that a GitHub account is the obstacle.
-
-**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
-themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
-at least behind an explicit opt-in on each report, until the privacy side is settled.
 
 ## 2. Requests from players
 
@@ -844,7 +849,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **A themes repository with user submissions:** a separate GitHub repository where players
   submit a theme (an issue or PR form), each reviewed and checked before it's published
   (validated against the format, size limits, readable contrast), with a preview picture. It is
-  like the chain packs repository idea (section 1, item e): the addon lists the themes
+  like the chain packs repository idea (section 1a, item a): the addon lists the themes
   from an **address built into the addon** (never one from a file or a macro), fetched through
   `Http` on a worker thread and shown in a picker; a download goes through the same checks as a
   theme file. Open: who reviews, the licence for submitted themes, versioning and updates.
@@ -1432,7 +1437,7 @@ Details and the owner's decisions of 2026-12-04 and 2026-12-16: `docs/design.md`
 **Prev**, **Next** and **Start over**, the quick menu's Chains entry, **New** > **Chained macro**,
 the example chain). In-game sessions AP and AQ; wiki page "Chained macros". Advanced options: no.
 Left out and added to section 3: "A compact chain window" (section 3, item e); the chain packs repository
-stayed an idea (section 1, item e). The owner's request, kept as the record:
+stayed an idea (section 1a, item a). The owner's request, kept as the record:
 
 **The owner's request (2026-12-04, verbatim):**
 
