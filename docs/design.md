@@ -2399,7 +2399,7 @@ keeps the existing item's id and place.
 is loaded, that puts one line at the top of every imported macro's note:
 `Imported 2026-12-05 23:41 UTC from Blish HUD (Chat Shorts).` (`Exchange::SourceNoteLine`: one
 whole sentence per kind of source, `Package::Kind`: an export file, a text file, the clipboard,
-someone's library, Blish HUD; in the language active at the import; the time in UTC, as the
+someone's library, Blish HUD, a share code; in the language active at the import; the time in UTC, as the
 import is applied). Only the kind of source, never a file name or path. A first line that
 is one of these sentences, in English or the active language, with a ` YYYY-MM-DD HH:MM UTC` time
 in it (`IsSourceLine`, at most 200 bytes) is replaced, not stacked, so re-importing your own exports
@@ -2436,7 +2436,33 @@ folder**.)*
     (`Exchange::Pick`), so editing the library while the window is open is safe; items that are
     gone are ignored. Rules in `src/Exchange.*` (`SetPicked`, `ExportPickedJson`), tested in
     `tests/ExchangeTests.cpp`.
-- **Import sources**: our JSON format, a raw `.txt` (becomes one macro), or a folder of `.txt`
+- **Share codes** (owner, 2026-12-22, todo 1g; `src/ShareCode.*`, `Exchange::ShareCodeText` and
+  `FromShareCode`, tested in `tests/ShareCodeTests.cpp`): right-click a macro, folder or chain >
+  Export > **Copy share code** copies `CHATMSG1:` and the base64 of its compact export JSON, one
+  line to paste into Discord. **Paste from clipboard** in the Import window recognises it (in the
+  **Macros** choice; pasted under **A whole library** it switches to **Macros**) and goes through
+  the usual preview. The wiki's `Share-Codes` page describes the encoding step by step.
+  - **Text only:** no link and no network. No compression in version 1, so untrusted data is never
+    unpacked. The number after `CHATMSG` is the version of the *encoding*: another way to make the
+    part after the `:` raises `ShareCode::kVersion`, and new addons keep reading the old ones. A
+    change to the JSON inside is the saved files' `"format"` instead.
+  - **Left out:** hotkeys, link files, ids, favourites, `saved_by`, `kind`, and fields at their
+    default. A hotkey put in by hand is dropped on import (`ClearHotkeys`), also with Keep hotkeys
+    ticked.
+  - **Notes are left out:** they're the player's own and never sent, so passing them on could
+    surprise, and they cost too much room. Measured on the packs: the Heart of Thorns chains are
+    1,657 to 2,485 characters without notes (three of four fit in a Discord message) and 2,377 to
+    3,133 with them (none does). The message says so when there was a note. A note in a code is
+    still read. A .json export keeps notes.
+  - **Too long:** over 2,000 characters (`kDiscordLimit`, one Discord message) it's still copied, and
+    the message says to send a file. Over 256 KB (`kMaxCodeBytes`) there's no code. No code fits
+    the game's 199-unit chat line.
+  - **Damaged codes** are refused as a whole: strict standard base64 (white space skipped), then
+    complete JSON, so a cut-off code never imports as something shorter. There's no checksum: a
+    changed character that still gives good JSON isn't noticed, but the preview shows the result.
+  - Not behind Advanced options: every player can use it, nothing is sent, and it reads no more than
+    the paste that was already there.
+- **Import sources**: our JSON format, a share code, a raw `.txt` (becomes one macro), or a folder of `.txt`
   files (sub-folders become folders).
   - Raw text (`.txt` imports, pasted text and link files) is read as UTF-8. Bytes that aren't
     UTF-8 (an ANSI file, say) become U+FFFD, with a warning (`ChatLine::RepairUtf8`); they're

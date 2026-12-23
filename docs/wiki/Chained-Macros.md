@@ -510,7 +510,8 @@ import preview lists them under a **Chains** heading too. Imported chains always
 Chains and are never merged into one you have: a taken name gets " (2)". A macro imported into a
 chain loses its hotkey. A chain's [note](#a-chains-note) comes along as it is. Importing a whole library puts its chains in a folder of the same name
 under Chains. Blish HUD and Chat Shorts imports make no chains. The step and the on-screen window
-are yours: they aren't exported. See [Import and export](Import-and-Export).
+are yours: they aren't exported. See [Import and export](Import-and-Export). A chain can also be
+shared as one line of text, without its notes: see [Share codes](Share-Codes).
 
 ## Saved files and older versions
 

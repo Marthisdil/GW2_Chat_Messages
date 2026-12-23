@@ -180,8 +180,8 @@ Right-click any item in the tree for:
   chain (see [Chained macros](Chained-Macros#putting-macros-in-a-chain)).
 - **Make a chain from this folder** (folders): a new chain under **Chains** with a copy of every
   macro inside, in order; the folder isn't changed.
-- **Export**: save as a .json or .txt file, or copy to the clipboard (see
-  [Import and export](Import-and-Export))
+- **Export**: copy a [share code](Share-Codes) for Discord, save as a .json or .txt file, or copy
+  to the clipboard (see [Import and export](Import-and-Export))
 - **Import into this folder...** (folders)
 - **Sort contents A-Z** (folders; only with **Arrange the library by hand** ticked, it doesn't ask
   first), **Expand all inside**, **Collapse all inside** (folders)

@@ -25,6 +25,8 @@ chat macros in folders and types them into chat for you.
 - [Filters](Filters): limit a macro, or a whole folder, to game modes and maps.
 - [Placeholders](Placeholders): `{time}`, `{random}`, `{map}` and more.
 - [Import and export](Import-and-Export): share and back up macros, with a preview and undo.
+- [Share codes](Share-Codes): a macro, folder or chain as one line of text for Discord, and how
+  the codes are made and read.
 - [Languages](Languages): show the addon in English, German, French, Spanish, or a language
   file of your own.
 - [Files and data](Files-and-Data): where your macros are saved.

@@ -72,6 +72,7 @@
 #include "resource.h"
 #include "Search.h"
 #include "SetupCheck.h"
+#include "ShareCode.h"
 #include "SendLog.h"
 #include "SendPlan.h"
 #include "Sender.h"
@@ -2555,6 +2556,44 @@ namespace
                         : WithTrashNote(T("Copied to the clipboard. Paste it into the Import window to import it.")));
     }
 
+    // Whether it (or anything inside a folder or chain) has a note, which a share code leaves out.
+    bool AnyNote(const Node& aNode)
+    {
+        if (!aNode.Note.empty()) return true;
+        for (const auto& c : aNode.Children)
+            if (AnyNote(*c)) return true;
+        return false;
+    }
+
+    // "Copy share code" (docs/design.md, "Share codes"): one line of text for Discord.
+    void CopyShareCode(const Node& aNode)
+    {
+        const std::string action = Fmt(T("Copied a share code for \"%s\""), aNode.Name.c_str());
+        std::string code;
+        try { code = Exchange::ShareCodeText(aNode, s_Tree.Format()); }
+        catch (const std::exception& e) // an exception must never leave the render callback
+        {
+            LogF(LOGL_WARNING, "Could not make the share code: %s", e.what());
+            ShowError(action, T("The share code couldn't be made. Check the Nexus log."));
+            return;
+        }
+        if (code.empty())
+        {
+            ShowError(action, T("It's too big for a share code. Send it as a file instead: right-click it > Export > Save as a .json file."));
+            return;
+        }
+        ImGui::SetClipboardText(code.c_str());
+        std::string text = code.size() > ShareCode::kDiscordLimit
+            ? Fmt(T("Copied a share code for \"%s\", but at %zu characters it's too long for one Discord message (%zu). "
+                    "Send a file instead: right-click it > Export > Save as a .json file."),
+                  aNode.Name.c_str(), code.size(), ShareCode::kDiscordLimit)
+            : Fmt(T("Copied a share code for \"%s\" (%zu characters). Your friend copies it and clicks Paste from clipboard "
+                    "in the Import window."), aNode.Name.c_str(), code.size());
+        if (AnyNote(aNode)) text += std::string(" ") + T("Notes aren't in it.");
+        SetInfo(text);
+        s_StatusUntil = ImGui::GetTime() + 2.0 * kStatusShowSec; // two or three sentences to read
+    }
+
     // Export all: the library's top level, and every chain (the Chains node stands for them all).
     std::vector<const Node*> TopLevelNodes()
     {
@@ -2845,6 +2884,11 @@ namespace
         if (ImGui::BeginMenu(T("Export")))
         {
             const std::vector<const Node*> one{&aNode};
+            if (ImGui::MenuItem(T("Copy share code"))) CopyShareCode(aNode);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Copies it as one line of text to paste into Discord. Whoever gets it copies the line and clicks\n"
+                                          "Paste from clipboard in the Import window. Hotkeys and notes aren't in it.\n"
+                                          "It's too long for the game's chat, and a big folder or chain for a Discord message: use a file then."));
             if (ImGui::MenuItem(T("Save as a .json file"))) ExportToFile(one, aNode.Name, false);
             if (aNode.IsMacro() && ImGui::MenuItem(T("Save as a .txt file"))) ExportToFile(one, aNode.Name, true);
             if (aNode.RandomLine && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", RandomTextWarning());
@@ -7869,17 +7913,25 @@ namespace
         if (s_ImportMode != EImportMode::Blish)
         {
             row.Next(UiFont::ButtonWidth(T("Paste from clipboard")));
-            if (ImGui::SmallButton(T("Paste from clipboard")))
+            const bool paste = ImGui::SmallButton(T("Paste from clipboard"));
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("A share code, an export someone copied for you, or lines of text (one macro)."));
+            if (paste)
             {
                 const char* text = ImGui::GetClipboardText();
                 if (!text || !*text) ShowError(T("Clicked Paste from clipboard in the Import window"), T("The clipboard has no text."));
                 else
                 {
+                    // A share code is never a whole library: it's read under Macros, wherever it was pasted.
+                    if (ShareCode::IsCode(text)) SetImportMode(EImportMode::Macros);
                     Exchange::Package pkg = s_ImportMode == EImportMode::Library ? Exchange::FromJsonText(text)
                                                                                  : Exchange::FromText(T("Pasted macro"), text);
-                    pkg.Source = T("Pasted text");
-                    // A pasted library is still someone's library; anything else came from the clipboard.
-                    pkg.Kind = s_ImportMode == EImportMode::Library ? Exchange::ESource::Library : Exchange::ESource::Clipboard;
+                    if (pkg.Kind != Exchange::ESource::ShareCode)
+                    {
+                        pkg.Source = T("Pasted text");
+                        // A pasted library is still someone's library; anything else came from the clipboard.
+                        pkg.Kind = s_ImportMode == EImportMode::Library ? Exchange::ESource::Library : Exchange::ESource::Clipboard;
+                    }
                     LoadImport(std::move(pkg), true);
                 }
             }

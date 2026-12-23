@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Share codes.** Right-click a macro, a folder or a chain > **Export** > **Copy share code** puts
+  it on your clipboard as one line of text to paste into Discord. Your friend copies the line and
+  clicks **Paste from clipboard** in the Import window, with the usual preview. Hotkeys and notes
+  aren't in a code. If it's too long for one Discord message, the addon says so: send a file then.
 - **Send a pasted line with a picture on your clipboard** (an advanced option, off by default). A
   line with characters like ★ is pasted, and that isn't possible while your clipboard holds a
   picture or a file. Tick **Clear a picture or file from my clipboard to send a pasted line**
