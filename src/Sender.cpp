@@ -486,6 +486,10 @@ namespace
         if (std::string why = PasteNotReady(owner); !why.empty()) return why;
         if (!owner.Holds(back.Ours)) return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
 
+        // SEC-082: the addon unloads. It draws no more frames, so after a press the player's text
+        // couldn't go back (the wait for a drawn frame below); without one it goes back at once.
+        if (s_Stop) return TR("Stopped.");
+
         KeysUp keys;
         const std::vector<PasteRules::KeyEvent> press   = PasteRules::PressEvents();
         const std::vector<PasteRules::KeyEvent> release = PasteRules::ReleaseEvents();
