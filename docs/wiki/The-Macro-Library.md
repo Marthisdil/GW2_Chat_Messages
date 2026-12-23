@@ -443,3 +443,13 @@ shows them after the name too. It's off by default.
 
 <!-- screenshot: channel-tags.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the library with channel names after the macros.*
+
+## Credits
+
+- The library is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), the [Blish HUD](https://www.blishhud.com)
+module by Nekres; the chat channels' colours
+  and the length limit on names are facts learnt from it. No code was copied.
+- The example chain's facts come from the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/) (GNU FDL 1.3; facts only, no wiki text
+  copied).
+- [Pie UI's colours](#pie-uis-colours) use the cross-addon API that
+  [PieOrCake](https://github.com/PieOrCake) publishes.

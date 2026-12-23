@@ -55,3 +55,7 @@ If you've never been online on that map, `{map}` needs an internet connection.
 
 The 199-character limit applies to the filled-in text. The editor marks the length of lines with
 placeholders with "~", since it can only guess.
+
+## Credits
+
+The map names behind `{map}` come from ArenaNet's official [Guild Wars 2 API](https://wiki.guildwars2.com/wiki/API:Main).

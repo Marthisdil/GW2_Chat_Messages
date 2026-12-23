@@ -104,3 +104,7 @@ its sub-folders.
 Because hotkeys only use active macros, you can give the same key to macros whose filters never
 overlap, for example "WvW only" and "PvE only" (a folder's filter counts too). The editor warns only when two macros with the
 same key could be active in the same place.
+
+## Credits
+
+The map list and map names come from ArenaNet's official [Guild Wars 2 API](https://wiki.guildwars2.com/wiki/API:Main).

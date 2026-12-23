@@ -256,3 +256,10 @@ Every save also keeps the previous version as `macros.json.bak` (see
   left out.
 - If the game runs out of memory while importing, nothing is imported and the error window says
   so.
+
+## Credits
+
+The Blish HUD import reads the macros of [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), the [Blish HUD](https://www.blishhud.com)
+module by Nekres.
+Its database is read by the addon's own small reader, written from the file layout in the source
+of [LiteDB](https://github.com/mbdavid/LiteDB) by Mauricio David. No code of either was copied.

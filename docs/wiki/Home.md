@@ -84,7 +84,21 @@ To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-
 author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
 making it available.
 
+It's built with [Dear ImGui](https://github.com/ocornut/imgui) by Omar Cornut and
+[JSON for Modern C++](https://github.com/nlohmann/json) by Niels Lohmann (all licences:
+[third-party notices](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/THIRD-PARTY-NOTICES.txt)).
+Thank you also to the writers of the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/).
+
 The [special character window](Editing-Macros#the-special-character-window) draws with a font made
 from [JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https://github.com/cormullion)
 and [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p) by the M+ Project Authors,
 both under the [SIL Open Font License 1.1](https://openfontlicense.org). Thank you for sharing them.
+
+## Guild Wars 2
+
+This is an unofficial, fan-made addon. It isn't made, approved or endorsed by ArenaNet or NCSOFT.
+
+> © ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of
+> Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity,
+> and all associated logos, designs, and composite marks are trademarks or registered trademarks of
+> NCSOFT Corporation. All other trademarks are the property of their respective owners.

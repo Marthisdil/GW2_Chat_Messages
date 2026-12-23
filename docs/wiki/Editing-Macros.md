@@ -399,3 +399,13 @@ addon's options page. See [Advanced options](Advanced-Options#text-file-links).
 
 Words in `{ }` like `{time}` or `{map}` are filled in when the message is sent. Hover over
 **Placeholders (?)** in the editor for the list, or see [Placeholders](Placeholders).
+
+## Credits
+
+- The chat commands in the English, German, French and Spanish clients are facts I learnt from
+  [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), the [Blish HUD](https://www.blishhud.com)
+module by Nekres. No code was copied.
+- Research on which characters the chat can show started from
+  [MithranArkanere's Charset page](https://wiki.guildwars2.com/wiki/User:MithranArkanere/Charset)
+  on the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/), then was tested in game.
+- The special character window's fonts: see [above](#the-special-character-window).
