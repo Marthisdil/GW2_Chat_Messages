@@ -2704,7 +2704,7 @@ Rules this addon follows:
     Ctrl+V and paste the player's own text into the box. If no frame comes within 1.5 s, our
     line is left on the clipboard (the player's copy is lost, never pasted) and the error says
     so. While the addon unloads no frame is drawn at all, so Ctrl+V isn't pressed any more then
-    (SEC-082). The Ctrl+V check uses a fresh read of the key files: every send asks for one
+    (SEC-082: `AddonUnload` calls `Sender::Stop` before it stops the drawing). The Ctrl+V check uses a fresh read of the key files: every send asks for one
     (`KeyFiles::Refresh(now, 0)` in `Ui.cpp`'s `SendMacro`, right before `Sender::Start`), and the
     sender thread waits for it (`CtrlVNow` in `Sender.cpp`, up to 2 s, else refused as "still being
     read") before anything is sent, then checks Ctrl+V in that table (`GameBinds::CtrlVTaken`).

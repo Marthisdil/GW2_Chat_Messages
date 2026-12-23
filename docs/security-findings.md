@@ -1518,6 +1518,8 @@ triage stands as first written.
   during the few frames Ctrl is held still ends that way: putting the text back sooner could
   paste it into chat.
 - **Status:** Fixed in PR #PRNUM, commit `fb6f71b`. The stop flag is checked right before the press; the text then goes back at once.
+  The code review's fix (the commit after it) sets the flag first thing in `AddonUnload` (`Sender::Stop`), before the
+  drawing stops: `Shutdown` set it only several steps later.
 
 ### SEC-083
 
