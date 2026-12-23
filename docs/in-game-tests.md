@@ -1169,8 +1169,10 @@ name, character name or account name is in them. Then:
   shows;
 - type fast in every box, with accents and Enter in the big ones: no letter is lost and nothing
   reaches the game. Your hotkeys don't fire while you type;
-- close it with the x and open it again: what you typed is still there. Click **Report a problem**
-  while it's open: it only comes to the front;
+- close it with the x and open it again: what you typed, the word you changed and what you unticked
+  are as you left them. Click **Report a problem** while it's open: it only comes to the front;
+- right after starting the game, before using **Check my setup**: a moment after the form opens, its
+  **Setup check** says whether the addon folder can be written, with no "checking..." left in it;
 - turn **Advanced options** on: the form is the same, and a new report says "Advanced options: on".
 
 **AI4. GitHub's form, filled in (signed in).** *(new, 2026-12-23)* Be signed in to GitHub in your

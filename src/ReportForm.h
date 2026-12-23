@@ -43,6 +43,11 @@ namespace ReportForm
         bool Used() const { return Include && !Text.empty(); }
     };
 
+    // Newer gathered text for a part of a report that's still being written: only in place of what
+    // the addon put there itself (aAuto), so nothing the player took out or changed comes back. The
+    // tick is never touched. True if the text changed.
+    bool Renew(Extra& aExtra, std::string& aAuto, const std::string& aNew);
+
     struct Form
     {
         EKind       Kind = EKind::Bug;

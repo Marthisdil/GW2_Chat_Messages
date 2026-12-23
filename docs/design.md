@@ -2542,13 +2542,18 @@ page, signs in if needed, adds pictures and submits it there.
   one of the two addresses, known fields, each once, valid escapes, within the cap.
 - **If Windows can't open it,** the report goes on the clipboard and the error window gives the
   form's plain address.
-- **What was typed is kept** (in memory only) when the window is closed, until the page was
-  opened. A new error replaces the gathered parts, and the title and time unless the player
-  changed them.
+- **What the player did is kept** (in memory only) when the window is closed, until the page was
+  opened: the words, the edits, the ticks and the error. Opened again from the menu, only the
+  gathered texts the player didn't change are brought up to date (`ReportForm::Renew`), so nothing
+  taken out comes back. A report nobody touched is gathered from scratch. A new error replaces the
+  gathered parts, and the title and time unless the player changed them.
+- **The setup check is run** when the form opens (as **Check now** does; its folder test is on the
+  writer thread). The list in the form is taken again when the answers are back, unless the player
+  changed it, is editing it, or has opened the page.
 - **Advanced options (owner, 2026-12-23):** no. **Saved files:** no change. **Render-thread
   budget:** the window is drawn only while it's open; the address is made again only after a
-  change; the setup check and the sends are gathered once, on the click, from memory. No disk or
-  network; `ShellExecuteW` runs on the click, as for every link.
+  change; the sends are gathered once, on the click, from memory, and the setup check's text
+  again only when its list was built again. No disk or network on the render thread; `ShellExecuteW` runs on the click, as for every link.
 
 ## Waiting for chat
 

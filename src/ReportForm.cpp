@@ -156,6 +156,13 @@ namespace ReportForm
         }
     }
 
+    bool Renew(Extra& aExtra, std::string& aAuto, const std::string& aNew)
+    {
+        if (aExtra.Text != aAuto || aNew == aAuto) return false;
+        aExtra.Text = aAuto = aNew;
+        return true;
+    }
+
     Page Build(const Form& aForm)
     {
         std::vector<Part> parts = PartsOf(aForm);

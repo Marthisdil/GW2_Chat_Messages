@@ -231,6 +231,21 @@ namespace
         CHECK(p.LeftOut.size() == 6 && InCaps(p.Url) && IsFormAddress(p.Url));
     }
 
+    // Gathered again while the report is still being written: the player's changes stay.
+    void TestRenew()
+    {
+        Extra e{"old", true};
+        std::string shown = "old";
+        CHECK(Renew(e, shown, "new") && e.Text == "new" && shown == "new" && e.Include);
+        CHECK(!Renew(e, shown, "new"));
+        e.Include = false; // unticked: stays so
+        CHECK(Renew(e, shown, "newer") && !e.Include && e.Text == "newer");
+        e.Text = "newer without a name"; // edited: kept
+        CHECK(!Renew(e, shown, "newest") && e.Text == "newer without a name");
+        e.Text.clear(); // emptied by the player: stays empty
+        CHECK(!Renew(e, shown, "newest") && e.Text.empty());
+    }
+
     // The field ids and types in an issue form: "    id: x" under "  - type: y".
     std::map<std::string, std::string> FormFields(const char* aFile)
     {
@@ -279,5 +294,6 @@ void RunReportFormTests()
     TestInjection();
     TestAddress();
     TestTooLong();
+    TestRenew();
     TestIssueForms();
 }

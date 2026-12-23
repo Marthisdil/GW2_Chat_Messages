@@ -448,6 +448,8 @@ namespace
     void ShowSetupCheck();              // opens the Settings window at it, and runs it
     void ShowAdvancedTab();             // opens the Settings window at its Advanced tab
     std::string SetupCheckText();       // the list as text, for the error report
+    std::string SetupListText();        // the last check's list as text: complete once its answers are back
+    uint32_t    SetupListGen();         // counts up when that list is built again
     void OpenSendLog();                 // the Send log window, below with sending
     std::string SendLogReportText();    // its last entries as text, for a send failure's report
     std::string ReportLanguages();      // "de, addon de": Nexus' language and ours, for the test report
@@ -912,7 +914,7 @@ namespace
     bool s_ReportFocus = false; // bring it forward once, when Copy was clicked
     // The error that was copied, for the report form: it may be gone from the queue by then.
     ErrorReport::Report s_ReportError;
-    std::string         s_ReportErrorSetup, s_ReportErrorSends; // a send failure's lists, as copied
+    std::string         s_ReportErrorSends; // a send failure's last sends, as copied
 
     // The version line of a copied error, "2026.12.17.1920 (build abc1234, ..., Nexus 2026.12.8)".
     std::string ReportVersion()
@@ -939,9 +941,8 @@ namespace
         {
             // A send failed: "Check my setup"'s list and the last sends go with it (gathered now: no disk work).
             s_ReportError      = e;
-            s_ReportErrorSetup = e.SetupHint ? SetupCheckText() : std::string();
             s_ReportErrorSends = e.SetupHint ? SendLogReportText() : std::string();
-            ImGui::SetClipboardText(ErrorReport::ToText(e, ReportVersion(), s_ReportErrorSetup, s_ReportErrorSends, ReportSystem()).c_str());
+            ImGui::SetClipboardText(ErrorReport::ToText(e, ReportVersion(), e.SetupHint ? SetupCheckText() : std::string(), s_ReportErrorSends, ReportSystem()).c_str());
             s_ErrorCopiedUntil = ImGui::GetTime() + 3.0;
             s_ReportAsk   = true; // then: report it on GitHub?
             s_ReportFocus = true;
@@ -4171,6 +4172,9 @@ namespace
         bool   Opened     = false;       // the page was opened: closing the window ends this report
         bool   EditError  = false, EditSettings = false, EditSetup = false, EditSends = false;
         double CopiedUntil = 0.0;
+        bool   Touched    = false;       // the player changed something: opened again, it goes on
+        uint32_t SetupGen = 0;           // SetupListGen of the setup check in it
+        std::string AutoSettings, AutoSetup, AutoSends; // the gathered texts as the addon put them (ReportForm::Renew)
         std::string AutoTitle, AutoWhen; // what the addon filled in: replaced by the next report's, the player's own isn't
     };
     ReportDraft s_BugForm, s_IdeaForm; // what was typed is kept (in memory) until the page was opened
@@ -4201,6 +4205,9 @@ namespace
         if (upAlready && !aFromError) return; // open already, maybe with an error in it: only brought forward
         if (d.Opened) d = ReportDraft{}; // that one was sent: a new report
         Form& f = d.Form;
+        // Closed while it was being written: the player's words, edits and ticks stay, and the error
+        // too. Only a new error, or a report nobody touched, is gathered from scratch.
+        const bool goOn = d.Touched && !aFromError;
         f.Kind    = aKind;
         f.Version = kVersionText;
         if (aKind == EKind::Bug)
@@ -4208,8 +4215,15 @@ namespace
             const std::string nexus = HostInfo::NexusVersion();
             f.Build = BuildStamp::Text();
             f.Nexus = nexus == "unknown" ? std::string() : nexus;
-            f.Settings = {Gathered(std::string("Text size: ") + UiFont::ChoiceKey() + "\nLanguage: Nexus " + ReportLanguages() +
-                                   "\nAdvanced options: " + (s_AdvancedOn ? "on" : "off") + "\nSystem: " + HostInfo::System()), true};
+            const auto gather = [goOn](ReportForm::Extra& aExtra, std::string& aAuto, const std::string& aText, bool aTick)
+            {
+                const std::string text = Gathered(aText);
+                if (goOn) { Renew(aExtra, aAuto, text); return; }
+                aExtra = {text, aTick};
+                aAuto  = text;
+            };
+            gather(f.Settings, d.AutoSettings, std::string("Text size: ") + UiFont::ChoiceKey() + "\nLanguage: Nexus " + ReportLanguages() +
+                                   "\nAdvanced options: " + (s_AdvancedOn ? "on" : "off") + "\nSystem: " + HostInfo::System(), true);
             std::string title, when = NowText();
             if (aFromError)
             {
@@ -4220,17 +4234,22 @@ namespace
                 std::replace(title.begin(), title.end(), '\n', ' ');
                 title = ChatLine::CutToUtf16(title, kMaxTitle);
             }
-            else f.Error = {};
+            else if (!goOn) f.Error = {};
             when += " " + UtcOffsetText();
-            if (f.Title.empty() || f.Title == d.AutoTitle) f.Title = title;
-            if (f.When.empty() || f.When == d.AutoWhen)    f.When  = when;
-            d.AutoTitle = title;
-            d.AutoWhen  = when;
+            if (!goOn || f.Error.Text.empty()) // going on with an error's report: its title and time stay
+            {
+                if (f.Title.empty() || f.Title == d.AutoTitle) f.Title = title;
+                if (f.When.empty() || f.When == d.AutoWhen)    f.When  = when;
+                d.AutoTitle = title;
+                d.AutoWhen  = when;
+            }
             // The setup and the last sends say why a send failed. For another error they're offered,
             // not ticked; without an error the addon can't tell, so they're ticked.
             const bool sendFailed = aFromError && s_ReportError.SetupHint;
-            f.Setup = {Gathered(sendFailed ? s_ReportErrorSetup : SetupCheckText()), sendFailed || !aFromError};
-            f.Sends = {Gathered(sendFailed ? s_ReportErrorSends : SendLogReportText()), sendFailed || !aFromError};
+            RunSetupCheck(); // its answers come back in a moment: DrawReportForm takes them over
+            d.SetupGen = SetupListGen();
+            gather(f.Setup, d.AutoSetup, SetupListText(), sendFailed || !aFromError);
+            gather(f.Sends, d.AutoSends, sendFailed ? s_ReportErrorSends : SendLogReportText(), sendFailed || !aFromError);
             d.EditError = d.EditSettings = d.EditSetup = d.EditSends = false;
         }
         d.Dirty          = true;
@@ -4324,7 +4343,7 @@ namespace
             DrawReportExtra(T("Your last sends###sends"), f.Sends, aDraft.EditSends, changed,
                             T("From the send log: the names of macros and their channels, never what the lines say."));
         }
-        if (changed) aDraft.Dirty = true;
+        if (changed) aDraft.Dirty = aDraft.Touched = true;
     }
 
     void OpenReportPage(ReportDraft& aDraft)
@@ -4405,6 +4424,13 @@ namespace
                                         "leave empty you can fill in there, and you can add pictures."));
             ImGui::TextColored(kWarnColor, "%s", T("Everyone can read it: take out anything private."));
             ImGui::Spacing();
+            // The setup check's answers came back: the new list, unless the player changed that text,
+            // has it open for editing, or opened the page already.
+            if (bug && !draft.Opened && !draft.EditSetup && draft.SetupGen != SetupListGen())
+            {
+                draft.SetupGen = SetupListGen();
+                if (ReportForm::Renew(draft.Form.Setup, draft.AutoSetup, ReportForm::Gathered(SetupListText()))) draft.Dirty = true;
+            }
             DrawReportFields(draft);
             ImGui::PopTextWrapPos();
             ImGui::EndChild();
@@ -9968,6 +9994,7 @@ namespace
     // out, PollSetupCheck builds it again when an answer comes back.
     uint32_t s_SetupShortcutGen    = 0;
     uint32_t s_SetupKeysGen        = 0; // KeyFiles::Gen the list was built with
+    uint32_t s_SetupListGen        = 0; // counts up with every list built (SetupListGen)
     bool     s_SetupHotkeysPending = false;
     double   s_SetupBuiltAt        = 0; // a skipped check (keys held) is asked again later: rebuild then too
 
@@ -9979,6 +10006,7 @@ namespace
         const SetupCheck::Facts f = GatherSetupFacts();
         s_SetupHotkeysPending = f.HotkeysUnknown > 0;
         s_SetupItems = SetupCheck::Build(f);
+        s_SetupListGen++;
     }
 
     void RunSetupCheck()
@@ -10007,6 +10035,8 @@ namespace
         s_SetupTabRequest    = false;
     }
 
+    std::string SetupListText() { return SetupCheck::ToText(s_SetupItems); }
+    uint32_t    SetupListGen() { return s_SetupListGen; }
     std::string SetupCheckText() { return SetupCheck::ToText(SetupCheck::Build(GatherSetupFacts())); }
 
     // The game doesn't tell addons its language: the report gives Nexus' and ours, and the tester adds the game's.
@@ -12724,7 +12754,6 @@ void Ui::Shutdown()
     s_ReportAsk       = false;
     s_ReportFocus     = false;
     s_ReportError     = {};
-    s_ReportErrorSetup.clear();
     s_ReportErrorSends.clear();
     s_BugForm         = ReportDraft{};
     s_IdeaForm        = ReportDraft{};
