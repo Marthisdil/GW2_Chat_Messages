@@ -168,6 +168,9 @@ Decided (owner, 2026-12-22):
   (10) stay manual.
 - **How you see it's on:** a line in the Screenshots needed window with **Back to my own
   library**; nothing in the windows being photographed.
+- **Decided (owner, 2026-12-23):** agreed to build as written here, plus: **Back to my own
+  library** also puts the player's window positions and sizes back, because a group's set-up
+  moves them.
 - **When:** before the owner's next big screenshot sitting.
 - **Not chosen:** a script that swaps a prepared folder in (no window sizes, and swapping back by
   hand); staging every picture by a button (too much code to keep in step with the UI).
@@ -178,7 +181,7 @@ Decided (owner, 2026-12-22):
 shipped, so the box has nothing to hide. Its buttons are in the Screenshots needed window, which
 opens only with the box on and stays open when a group's set-up turns the box off.
 
-### e) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h; was 1g)
+### e) Send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h; was 1g)
 
 The owner's words: a form opened in the game for a bug report or feature request, submitted to the
 repository automatically instead of opening GitHub in a browser.
@@ -201,12 +204,30 @@ repository automatically instead of opening GitHub in a browser.
   Needs a clear note in the README and wiki, and a mention in `docs/security-review.md`.
 - **Network and rules:** only to an address built into the addon, on a worker thread (`Http`), never
   the render thread; the response is untrusted data.
-- Leaning (not decided): option 2 first, as it needs no secret and no server; option 1 only if
-  players report that a GitHub account is the obstacle.
 
-**Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
-themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
-at least behind an explicit opt-in on each report, until the privacy side is settled.
+**Decided (owner, 2026-12-23):** option 2, for both bug reports and ideas; this is no longer a
+brainstorm. (The points above are kept as the record; with option 2 the player's **Submit** on
+GitHub takes the place of a **Send** button in the addon.)
+- The addon gathers all it can and opens GitHub's form pre-filled. The player sees everything
+  there, signs in if needed, adds pictures or details and presses **Submit**. The addon submits
+  nothing; no token, no server.
+- The text is shown in the addon first. The clipboard stays as the fallback for a report too long
+  for an address.
+- No macro text, account names or API keys by default.
+- This changes today's rule in `docs/design.md`, "Error window" and "Help menu" (nothing from the
+  error goes into the address). The building PR updates it, `docs/security-review.md`, the README
+  and the wiki.
+
+**Findings (2026-12-23):**
+- The fields to fill are the `id`s in `.github/ISSUE_TEMPLATE/bug_report.yml` and `idea.yml`.
+- In a test without signing in, GitHub accepted a 6,000-character field, answered 500 at 7,500
+  and 414 at 9,000. Percent-encoding makes text longer, so the build needs a conservative cap,
+  measured on the encoded address.
+- Still to check when building: a signed-in browser, that the text survives GitHub's sign-in
+  step, and how long an address Windows opens.
+
+**Advanced option?** **No** (owner, 2026-12-23): it only opens a page the player submits
+themselves.
 
 ### f) Addon text bugs found by the wiki audit, A1-A5 (added 2026-12-23, owner)
 
@@ -222,6 +243,15 @@ are from that commit). The wiki itself was fixed in #302.
 - **A5** (`src/Ui.cpp:4541`, `:10458`, and the text file link's help): texts name a "Lines tab" or
   "Raw text tab". They aren't tabs any more: it's **Edit the lines as:** in the **Advanced**
   section.
+
+**Decided (owner, 2026-12-23):** agreed to build.
+
+**Findings (2026-12-23):**
+- All five were re-checked on `f69eb3d` and are still wrong.
+- **A2:** check whether chain windows need naming too (their sends are logged as on-screen button
+  sends).
+- **A5:** also check the text file link's help (`src/Ui.cpp:4899`, "like the Raw text tab") for
+  the same wrong "tab" wording.
 
 Fixing them changes `T("...")` texts, so it needs `tools\localization.ps1 -Write` and new German,
 French and Spanish texts.
@@ -357,6 +387,8 @@ Two things were left out of its PR:
    of dimmed, in their own group marked "pasted" ("will be pasted", no setting: owner,
    2026-12-10), and the hover says "Pasted into chat (no Alt code)". Characters on neither list
    stay dimmed ("Can't be sent from this PC"). **Advanced option?** No: the same as the picker.
+   **Decided (owner, 2026-12-23):** the pasted characters are in the picker from the start
+   (section 3, item i), so this part is built with it.
 
 ### b) Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
 
@@ -516,6 +548,13 @@ the mechanics. The line rows in the editor could use the same look. Needs an in-
 chat first: how each channel's lines read (tags, name, whisper "To"), with a screenshot for
 reference in `docs/reference/`, and what to show for the player's own name (the character name
 from MumbleLink, or "You"). A new screenshot row and in-game check when built.
+**Decided (owner, 2026-12-23):**
+- The player's name is shown as **You**, never the character name (the addon doesn't show it:
+  see section 1, item d). This settles the question above.
+- Only in **Preview** at first, not in the editor's line rows or tooltips.
+- The build session starts by asking the owner for one screenshot of the game's chat with a line
+  in each channel, for `docs/reference/`.
+
 **Advanced option?** No: it's how Preview looks, for everyone.
 
 ### h) On-screen icon bar for macros (added 2026-11-20) (was 4d) (moved from section 4 to section 3, 2026-12-22, owner; was 4c)
@@ -598,6 +637,16 @@ be clicked into a message.
 - **The paste list** (the paste path is built, 2026-12-12): section 3, "Pasted lines: the
   follow-ups", part 2.
 - The wiki already says a picker is planned (FAQ, Editing macros).
+
+**Decided (owner, 2026-12-23):** agreed to build.
+- Pasted characters (`PasteRules::Allowed`, section 3, item a, part 2) are included from the
+  start.
+- Political and religious symbols are left out, and the wiki page says so and why.
+- Character names are English only for now (translating them: section 4, "Brainstorm: translate
+  the special character picker's names").
+- A tab with nothing this PC can send is hidden.
+- `docs/reference/gw2-chat-characters.md`, "What this means for the picker", still says the names
+  are translatable `TX` texts and leaves the hidden tabs open: the building PR updates it.
 
 **Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
 keeps it from offering what can't be sent.
@@ -687,49 +736,13 @@ default. Layout **C**, tabs, should be offered too, as a choice on the options p
   both layouts draw the same controls and only the arrangement differs. Every UI check and
   screenshot then needs both layouts, with the Advanced options box off and on.
 
+**Decided (owner, 2026-12-23):** not now: it would double every editor check and screenshot.
+
 **Advanced option?** No (2026-11-26): a display preference on the options page, useful to
 anyone with a small window or a big text size; nothing surprising, and nothing to do with
 sending.
 
-### c) Emote list, and which emotes the player has (added 2026-11-21) (was 4f; was 4e)
-
-Start with a built-in list (no API key needed); the "which emotes the player has" part can come
-later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
-a line can pick an emote instead of typing `/wave` by hand. Also find out whether we can see
-which emotes the player has: many have to be earned or unlocked. Then decide what to do about the
-ones they don't have.
-
-To look into (none of this is checked yet):
-- **Where the list could come from:**
-  - The GW2 API's `/v2/emotes` (no key needed, as far as I know) may list each emote's commands
-    and the items that unlock it. It could be cached like `maps.json`.
-  - The wiki's emote page as a fallback. Scraping a wiki page is fragile, so it's only for
-    whatever the API lacks.
-  - A built-in list, updated with addon releases.
-  - Whether the game client itself exposes the list. Probably not, since MumbleLink has no emote
-    data.
-- **Emotes in the player's language:** the commands differ per language (`/wave`, `/winken` ...).
-  Check whether the API gives every language's command.
-- **Which emotes the player has:** the GW2 API's `/v2/account/emotes` may list the unlocked
-  ones. It needs the player's API key with the `unlocks` permission. Nexus has no shared API key
-  (as of API v6), so the addon would need a key field of its own, or
-  another addon's shared key if one exists. The key must be stored safely, and never sent
-  anywhere but the official API.
-  - Without a key: the list is shown as "unknown" with no warnings, or only the default emotes
-    are marked as known.
-- **What to do about emotes they don't have (to decide):**
-  - Show them greyed out with "Not unlocked" (and how to get it, from the API's unlock items).
-  - Or hide them, or allow them with a warning. In game, a locked emote shows an error message
-    in chat and does nothing.
-  - Warn in the editor when a macro line uses a locked emote, the same way as the line-length
-    warning.
-  - Refresh the unlocked list now and then (unlocks change), like "Refresh map info".
-- **UI idea:** an "Emote..." picker next to the line's message box (search box + list), which
-  fills in `/command`. It could share the pop-up idea of the special character picker.
-
-**Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
-
-### d) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4h; was 4g)
+### c) A chat link picker (items, skills, waypoints) (added 2026-12-02, brainstorm) (was 4d; was 4h; was 4g)
 
 **Difficulty (2026-12-02):** **large**. Skills are a manageable list, but the GW2 API has no search by name for items: it lists about 70,000 ids, fetched in pages of 200 per language, so the item list means a big download and cache (or only items the player looks up by id). Waypoint codes need the continent and floor data (shared with the location placeholders in section 6).
 
@@ -745,7 +758,7 @@ cursor. Cached like `maps.json`, fetched on a worker thread.
 
 **Advanced option?** No: it inserts ordinary chat text, like typing it.
 
-### e) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion) (was 4i; was 4h)
+### d) Timed lines ("Pull in 5... 4... 3...") (moved from section 5, 2026-11-23, for more discussion) (was 4e; was 4i; was 4h)
 
 **Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
 checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
@@ -758,46 +771,35 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### f) Scheduled and repeating macros (added 2026-11-24) (was 4j; was 4i)
+### e) Reminder box for a macro (added 2026-11-24 as "Scheduled and repeating macros", split 2026-12-23, owner) (was 4f; was 4j; was 4i)
 
-**Needs more brainstorming (owner, 2026-12-02):** if we look at building it, brainstorm it
-further first; the points below are a start, not a design.
+**Status:** being designed; not agreed for building yet. Open questions are being brainstormed
+with the owner. The sends that happen by themselves are now section 6, "Re-explore repeating
+macros that send by themselves".
 
-**Advanced option (owner, 2026-11-25):** when it's built, it goes behind the **Advanced options**
-checkbox (`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while
-the box is off.
+The design so far (owner, 2026-12-23):
+- At the set time a small box appears on the screen, which the player can move: the macro's name
+  at the top, a large **Send**, a small **Skip**, and a small **Cancel** that stops that macro's
+  reminders from popping up again.
+- Nothing is ever sent without the player's click.
+- Times:
+  - at a set local time (7:15 pm);
+  - every X minutes or hours;
+  - every X between a start and an end time (7:00 pm to 9:00 pm, every 10 minutes);
+  - every X for N times (every 20 minutes, 10 times).
+- A send is logged in the send log like any other; Skip and Cancel are logged too.
 
-- **Scheduled:** the user sets a date and time, and the macro sends itself then (for example a
-  guild event reminder at 19:55).
-- **Repeating:** the user starts the macro, and it sends again on a timer they set (every N
-  minutes), either until they stop it or for X repeats.
-- **Must (owner):** before every send, the addon checks that the chat box isn't open and the user
-  isn't typing. If it is, the send **waits** until the box is free, and doesn't skip it or
-  interrupt. All the existing send rules still apply on top (game focused, in gameplay, one macro
-  at a time; see `docs/design.md`, "Input safety").
-- Points to settle:
-  - **ArenaNet's macro policy:** this is the closest idea to it, closer than timed lines. A
-    macro that sends on its own, or again and again, is the "automation" and "while away" the
-    policy warns about, and repeated chat can count as spam. Read the policy again (the wiki's
-    ArenaNet's policies page), decide limits (for example a minimum interval, a maximum number of
-    repeats, stop when the map changes or the player is idle), and say so when registering with
-    Raidcore. This may decide whether it's built at all.
-  - How long a waiting send may wait (the user typing for minutes), and whether it's dropped or
-    still sent after that. Is a late scheduled message still useful?
-  - What shows that something is scheduled or repeating: a line in the library, the quick menu,
-    an on-screen marker, and a clear **Stop** (and whether a hotkey stops it too).
-  - What happens on a map change, a loading screen, a character switch, alt-tab, or the game
-    closing. Are schedules kept across restarts?
-  - Times: the user's local time or UTC, and one-off dates versus "every day at".
-  - Whether it shares the per-line delay with timed lines (above): both are "wait, then send".
+**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox
+(`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while the box
+is off. It's being asked again (2026-12-23), since the macro is now sent by a click.
 
-### g) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4k; was 4j)
+### f) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4g; was 4k; was 4j)
 
 Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
 each needs (a translator, or AI with a native speaker to check).
 
-### h) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4k)
+### g) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4h; was 4k)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -830,7 +832,7 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### i) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4l)
+### h) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4i; was 4l)
 
 **The owner's request (2026-12-16, verbatim):**
 
@@ -882,7 +884,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
   with the box off and on; the welcome tour and error window must stay readable in all of them.
 
-### j) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4q)
+### i) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4j; was 4q)
 
 The goal: put the library in, for example, a Dropbox folder, so several computers use the same
 macros at the same time, with **only one able to change them**. Designed, but the owner set no
@@ -948,6 +950,15 @@ build date and no release for it.
 **Advanced option?** Yes (owner): a rare need with surprising behaviour. Wiki: yes, when built.
 CHANGELOG: when built.
 
+### j) Brainstorm: translate the special character picker's names (added 2026-12-23, owner)
+
+Needs the picker first (section 3, "Special character picker"), whose names are English only at
+first. A few hundred short names in German, French and Spanish. The tests require those languages
+to be complete for every `TX` text, so the names must stay outside that check until this is
+decided.
+
+**Advanced option?** No: the same as the picker.
+
 ## 5. Later, or when someone asks
 
 ### a) More text sizes from a font of our own (added 2026-11-21)
@@ -1010,6 +1021,57 @@ is missing and where. `CONTRIBUTING.md` points to it.
 - **Player:** none directly. **Developer/translators:** much quicker checks of a new language.
 
 **Advanced option?** No: it sits under the language files' own opt-in.
+
+### g) Emote list, and which emotes the player has (added 2026-11-21) (moved from section 4 to section 5, 2026-12-23, owner; was 4c; was 4f; was 4e)
+
+**Decided (owner, 2026-12-23):** not now. Which emotes an account has can't be reliably detected
+through the API. Look again if the API's list becomes complete.
+
+**Findings (2026-12-23):**
+- The API's `/v2/emotes` lists only 14 emotes. The GW2 wiki's Emote page lists 71, 46 of them with
+  an unlock item (25 are available to every account).
+- `/v2/account/emotes` wasn't tried (it needs a key); it could be expected to cover no more than
+  the same 14.
+- The API gives each of its emotes' commands in English, French, German and Spanish, though some
+  are missing. The wiki has them for all but 3 (`/clap`, `/fingerguns`, `/lean`).
+- In game, `/emotelist` lists all emotes, and trying a locked one says what unlocks it.
+- `@` after an emote aims it at the target; `*` syncs it with others.
+
+Start with a built-in list (no API key needed); the "which emotes the player has" part can come
+later. Investigate pulling the list of emotes (from the wiki, or from the game/API directly), so
+a line can pick an emote instead of typing `/wave` by hand. Also find out whether we can see
+which emotes the player has: many have to be earned or unlocked. Then decide what to do about the
+ones they don't have.
+
+To look into (written before the findings above; corrected where they settle it):
+- **Where the list could come from:**
+  - The GW2 API's `/v2/emotes` (no key needed) is incomplete (14 emotes, see the findings). It
+    could be cached like `maps.json`.
+  - The wiki's emote page as a fallback. Scraping a wiki page is fragile, so it's only for
+    whatever the API lacks.
+  - A built-in list, updated with addon releases.
+  - Whether the game client itself exposes the list. Probably not, since MumbleLink has no emote
+    data.
+- **Emotes in the player's language:** the commands differ per language (`/wave`, `/winken` ...).
+  The API doesn't have them all; the wiki has nearly all (see the findings).
+- **Which emotes the player has:** the GW2 API's `/v2/account/emotes` may list the unlocked
+  ones (at most the 14 above, see the findings). It needs the player's API key with the `unlocks` permission. Nexus has no shared API key
+  (as of API v6), so the addon would need a key field of its own, or
+  another addon's shared key if one exists. The key must be stored safely, and never sent
+  anywhere but the official API.
+  - Without a key: the list is shown as "unknown" with no warnings, or only the default emotes
+    are marked as known.
+- **What to do about emotes they don't have (to decide):**
+  - Show them greyed out with "Not unlocked" (and how to get it, from the API's unlock items).
+  - Or hide them, or allow them with a warning. In game, a locked emote shows an error message
+    in chat and does nothing.
+  - Warn in the editor when a macro line uses a locked emote, the same way as the line-length
+    warning.
+  - Refresh the unlocked list now and then (unlocks change), like "Refresh map info".
+- **UI idea:** an "Emote..." picker next to the line's message box (search box + list), which
+  fills in `/command`. It could share the pop-up idea of the special character picker.
+
+**Advanced option?** No (2026-11-26): a picker that fills in a normal chat command.
 
 ## 6. New ideas to discuss
 
@@ -1173,6 +1235,44 @@ macros sit among the old ones.
 - Points to settle: whether duplicates and restored-from-trash macros count as new (suggest no).
 
 **Advanced option?** No: a marker only, no behaviour change.
+
+### m) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f)
+
+**Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
+"Scheduled and repeating macros"; the version that sends only on a click is section 4, "Reminder
+box for a macro".
+
+**Findings (2026-12-23):** ArenaNet's macro policy (read again 2026-12-23; page last updated
+2025-03-27) prohibits unattended macros and asks that each macro be a single action needing the
+user's input before it repeats, so a macro that repeats by itself conflicts with it. Our wiki's
+ArenaNet's policies page and the README promise that nothing is sent on a timer.
+
+- **Scheduled:** the user sets a date and time, and the macro sends itself then (for example a
+  guild event reminder at 19:55).
+- **Repeating:** the user starts the macro, and it sends again on a timer they set (every N
+  minutes), either until they stop it or for X repeats.
+- **Must (owner):** before every send, the addon checks that the chat box isn't open and the user
+  isn't typing. If it is, the send **waits** until the box is free, and doesn't skip it or
+  interrupt. All the existing send rules still apply on top (game focused, in gameplay, one macro
+  at a time; see `docs/design.md`, "Input safety").
+- Points to settle:
+  - **ArenaNet's macro policy:** this is the closest idea to it, closer than timed lines. A
+    macro that sends on its own, or again and again, is the "automation" and "while away" the
+    policy warns about, and repeated chat can count as spam. Read the policy again (the wiki's
+    ArenaNet's policies page), decide limits (for example a minimum interval, a maximum number of
+    repeats, stop when the map changes or the player is idle), and say so when registering with
+    Raidcore. This may decide whether it's built at all.
+  - How long a waiting send may wait (the user typing for minutes), and whether it's dropped or
+    still sent after that. Is a late scheduled message still useful?
+  - What shows that something is scheduled or repeating: a line in the library, the quick menu,
+    an on-screen marker, and a clear **Stop** (and whether a hotkey stops it too).
+  - What happens on a map change, a loading screen, a character switch, alt-tab, or the game
+    closing. Are schedules kept across restarts?
+  - Times: the user's local time or UTC, and one-off dates versus "every day at".
+  - Whether it shares the per-line delay with timed lines (section 4): both are "wait, then
+    send".
+
+**Advanced option?** Yes, if it's ever built.
 
 ## 7. Completed
 

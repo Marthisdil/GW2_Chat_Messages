@@ -377,7 +377,9 @@ reading a newer one (someone going back a version, or importing a friend's expor
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file
     don't need the other advanced features.
   - Planned behind it (owner, 2026-11-25; each in `docs/todo.md`): timed lines, scheduled and
-    repeating macros, copy to the clipboard as a fallback, and your own text values (`{v:...}`).
+    repeating macros (split 2026-12-23 into a reminder box, sent by a click, whose box decision is
+    being asked again, and repeating sends by themselves), copy to the clipboard as a fallback,
+    and your own text values (`{v:...}`).
     Reading the player's real keybinds was on this list too; on 2026-12-03 the
     owner took it off: it only makes the hotkey warnings right, so it works with the box off
     (`docs/todo.md`, section 1). `{pick a|b|c}` was on it too; on 2026-12-06 the owner took it off
