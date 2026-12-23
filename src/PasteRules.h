@@ -75,7 +75,7 @@ namespace PasteRules
     // one of the three text formats. aOthers lists what isn't text ("CF 2", "PNG"), for the log.
     EClip Check(const std::vector<Format>& aFormats, std::string& aOthers);
 
-    // What a clipboard Check calls Other holds, when there's no text on it at all: the only kind
+    // What a clipboard Check calls Other holds, when there's no text on it at all (rich text counts as text): the only kind
     // the player's setting below may clear. None: there's text too (rich text from Word, cells
     // from Excel...), or nothing that Check calls Other; never cleared.
     enum class ELost { None, Picture, File, Else };

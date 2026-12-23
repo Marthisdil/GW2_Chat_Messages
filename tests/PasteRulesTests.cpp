@@ -157,6 +157,9 @@ static void TestClearing()
         CHECK(Clearable({{2, ""}, {15, ""}, {text, ""}}) == ELost::None);
     }
     CHECK(Clearable({{13, ""}, {0xC030, "Rich Text Format"}}) == ELost::None);
+    // Rich text alone is text as well.
+    CHECK(Clearable({{0xC030, "Rich Text Format"}}) == ELost::None);
+    CHECK(Clearable({{2, ""}, {0xC032, "Rich Text Format Without Objects"}}) == ELost::None);
     // Nothing on it, only marks, or plain text: nothing to clear.
     CHECK(Clearable({}) == ELost::None);
     CHECK(Clearable({{0xC021, PasteRules::kNoHistory}}) == ELost::None);

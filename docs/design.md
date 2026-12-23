@@ -2649,7 +2649,7 @@ Rules this addon follows:
     player's copy. With the box off it's hidden and does nothing, and its value is kept
     (`Advanced::ClearClipboard`). The value counts as it is when the send starts
     (`Sender::Start`'s `aClear`), for every way of sending; there's no question asked.
-    - **What it clears:** only a clipboard with no text format on it (`PasteRules::Clearable`,
+    - **What it clears:** only a clipboard with no text format on it, rich text included (`PasteRules::Clearable`,
       `Decide`): a picture, copied files, anything else. Text with more beside it (Excel cells,
       text from Word) is still refused, setting or not, and the error says so.
     - **When:** right before the paste, with chat open (`PasteText`), not at the check before the

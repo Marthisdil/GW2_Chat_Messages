@@ -164,6 +164,8 @@ namespace PasteRules
         for (const Format& f : aFormats)
         {
             if (std::find(std::begin(kText), std::end(kText), f.Id) != std::end(kText)) return ELost::None;
+            // Text too, also when the program added no plain text beside it.
+            if (f.Name == "Rich Text Format" || f.Name == "Rich Text Format Without Objects") return ELost::None;
             if (f.Id == kHdrop) file = true;
             if (std::find(std::begin(kPictures), std::end(kPictures), f.Id) != std::end(kPictures) || f.Name == "PNG") picture = true;
         }

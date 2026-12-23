@@ -430,9 +430,9 @@ namespace
         if (!owner.Hwnd()) return TR("it's pasted into chat, and the clipboard couldn't be used.");
 
         // The player's setting: a picture or a file is cleared, only here, with every check of the
-        // press passed first (and made again below), so a send that fails earlier loses nothing. Then it's read
-        // again and goes on as an empty clipboard (put back as empty). Anything else on it by now
-        // is newer: never cleared too, and text is kept as always.
+        // press passed first (and made again below), so a send that fails earlier loses nothing.
+        // Then it's read again and goes on as an empty clipboard (put back as empty). Anything else
+        // on it by now is newer: never cleared too, and text is kept as always.
         if (PasteRules::Decide(saved.Kind, saved.Lost, s_Clear) == PasteRules::EUse::Clear)
         {
             if (std::string why = PasteNotReady(owner); !why.empty()) return why;
