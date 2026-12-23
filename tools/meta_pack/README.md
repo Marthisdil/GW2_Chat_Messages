@@ -53,7 +53,7 @@ evaluated.
 
 A map in `maps` names its event timer entry with `timer`, or, where one entry is shared by many
 maps (the world bosses), with `timers`: a list of `{ "timer", "segments" }` that takes only those
-segments. A chain's `schedule` entry then names the `timer` too.
+segments. A chain's `schedule` entry then names the `timer` too. A map with neither (most zone metas have no fixed times) has no schedule, and its chains have `"schedule": []`.
 
 In `packs/src/<pack>.json`, a chain has `map` (a `maps[].key`), `name`, `pages` (the wiki
 pages its facts come from, listed in its note), `schedule` (segments of the event timer data to

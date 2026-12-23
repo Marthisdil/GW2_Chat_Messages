@@ -1,0 +1,388 @@
+{
+  "pack": "janthir-wilds",
+  "folder": "Janthir Wilds",
+  "maps": [
+    {
+      "key": "ls",
+      "map_id": 1550,
+      "pages": [
+        "Sleuth Brawlfields"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "js",
+      "map_id": 1554,
+      "timer": "jw-js",
+      "pages": [
+        "Of Mists and Monsters"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "mb",
+      "map_id": 1575,
+      "pages": [
+        "Survey: Into the Valley of Agony",
+        "Survey: Wraith's Pass",
+        "Survey: The Blood Phenom's Corridor"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bn",
+      "map_id": 1574,
+      "timer": "jw-bn",
+      "pages": [
+        "A Titanic Voyage"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "ls",
+      "name": "Lowland Shore: Sleuth Brawlfields",
+      "pages": [
+        "Sleuth Brawlfields"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sleuth Brawlfields in Lowland Shore: come watch and fight in the kodan arena! Join the squad."
+            }
+          ]
+        },
+        {
+          "name": "Matches",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Step into the arena to fight. Events alternate between sparring matches and cub training, 3 to 5 minutes apart."
+            }
+          ]
+        },
+        {
+          "name": "Cheering",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sit in a seat or talk to Brushing Branches for cheer skills."
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Barbed Vale enters the ring: prove your mettle!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Good fights! Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "js",
+      "name": "Janthir Syntri: Of Mists and Monsters",
+      "pages": [
+        "Of Mists and Monsters"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Of Mists and Monsters soon in Janthir Syntri! Join the squad, waypoint Stricken Plains <<wp:Stricken Plains Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Split",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split evenly: north to Decima (Kindle Barrens), south to Greer (Infested Quag). Both titans must die within 30 seconds of each other."
+            }
+          ]
+        },
+        {
+          "name": "Mechanics",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Decima: at least 3 players stand in the green line to the conduits. Greer: 3 stack on each green circle. Avoid red and purple; bring cleanses south."
+            }
+          ]
+        },
+        {
+          "name": "Warclaw phase",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "At 75% and 25%: break the defiance bar, then ride your warclaw counterclockwise around the boss through the gates."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The titans are denied their feast. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Mistburned Barrens: Valley of Agony",
+      "pages": [
+        "Survey: Into the Valley of Agony"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Into the Valley of Agony (north lane, Mistburned Barrens)! Join the squad, waypoint Alliance Staging Ground <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Escort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Collect Mists energy from fallen foes and throw it into the jade construct, then escort it through the valley."
+            }
+          ]
+        },
+        {
+          "name": "Finale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Depending on the chain: overload the construct, keep it alive against the titans, or defeat Yagon and the captured construct."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The spectral agony is gone for now. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Mistburned Barrens: Wraith's Pass",
+      "pages": [
+        "Survey: Wraith's Pass"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Wraith's Pass (central lane, Mistburned Barrens)! Join the squad, waypoint Alliance Staging Ground <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Prepare",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Help the survey team first: craft bows and tranquilizers, or program the golems and take them to the ruins entrance."
+            }
+          ]
+        },
+        {
+          "name": "Trek",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Find and destroy the source of the Mists runoff scent."
+            }
+          ]
+        },
+        {
+          "name": "Survey",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Last step: tranquilize the creatures for research, or clear the area while the golems take samples."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Survey done! Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Mistburned Barrens: Blood Phenom's Corridor",
+      "pages": [
+        "Survey: The Blood Phenom's Corridor"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: The Blood Phenom's Corridor (south lane, Mistburned Barrens)! Join the squad, waypoint Alliance Staging Ground <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Escort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Priory Scholar Ciana to the southern ruins."
+            }
+          ]
+        },
+        {
+          "name": "Middle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Then either sniff out bloodstone samples with your warclaw and guard Ciana, or protect the scanners from bees and put the ghosts to rest."
+            }
+          ]
+        },
+        {
+          "name": "Manikaz",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop Manikaz from completing his ritual!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The southern team has set up at the laboratory. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bn",
+      "name": "Bava Nisos: A Titanic Voyage",
+      "pages": [
+        "A Titanic Voyage"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "A Titanic Voyage soon in Bava Nisos! Join the squad, waypoint Mantle's Arrival <<wp:Mantle's Arrival Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Livia",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Feed titanspawn energy into Livia's spell, then chase her into the titan and beat Lextalion the Merciless."
+            }
+          ]
+        },
+        {
+          "name": "Organs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split north, central and south and ready up with your contact: the alliance assaults the organ chambers once all three are ready."
+            }
+          ]
+        },
+        {
+          "name": "Barriers",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Break the membranes: turtle or skyscale siege damage, or pull down debris with your warclaw chain."
+            }
+          ]
+        },
+        {
+          "name": "Assault",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Attack the North Lung, the titanic heart and the South Lung before Spectral Agony floods the body."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saevus Saxum is critically wounded! Meet in the Pericardial Nexus. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

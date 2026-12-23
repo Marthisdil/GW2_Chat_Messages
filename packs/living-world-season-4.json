@@ -1,0 +1,732 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "6d6676cc2eeb38d0",
+                                        "name":  "Living World Season 4",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "7c6afb0f5eb08f4f",
+                                                             "name":  "Istan: Palawadan",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1263
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Istan: Palawadan (Domain of Istan, map 1263).\nStarts (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Palawadan, Jewel of Istan (meta event) 3087509, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9c07bbe2c0f2c905",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Palawadan soon in Istan! Join the squad, waypoint Chalon Docks [&BAkLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "dc76b9345603a64b",
+                                                                                  "name":  "Breach",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill Joko's champions to open the way into Palawadan.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c3086e1ad21d686d",
+                                                                                  "name":  "Raid",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Clear the north and south Awakened forces, kill the loyalist leaders and tear down Joko's statue.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e9e776a03519ff0e",
+                                                                                  "name":  "Docks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Sink the ships bringing corsair reinforcements.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "80451081aa901887",
+                                                                                  "name":  "Iberu",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill Awakened Archon Iberu!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "53715c3f179ffcfb",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Grab supplies while you can. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "feb92535d0f3f5ad",
+                                                             "name":  "Istan: Sunspear Uprising",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1263
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Istan: Sunspear Uprising (Domain of Istan, map 1263).\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Sunspear Uprising 3052698, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "65e372d55fdd0a8d",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Sunspear Uprising in Istan: join the squad! Intercept the corpse caravans and fight Joko's forces. Champion's Dawn [&BBoLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c560dfa6f7e0ea9d",
+                                                                                  "name":  "Gate",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Great Hall: break through the main gate, clear the courtyard and kill the Mordant Crescent Captain (15 minutes).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e9ddbbf608e471e2",
+                                                                                  "name":  "Warden",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Destroy Joko's mesmerizing fountains and defeat Warden Amala!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "96f25f1dce042efe",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Grab the supply stashes. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "c0551bc1fa3e3b3f",
+                                                             "name":  "Sandswept Isles: Gathering Storms",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1271
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Sandswept Isles: Gathering Storms (Sandswept Isles, map 1271).\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Gathering Storms 3036147, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c8d4bc65c267d08e",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Gathering Storms in the Sandswept Isles! Join the squad, waypoint Anniogel Encampment [&BCULAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "307e6cc2f4152150",
+                                                                                  "name":  "Elementals",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the elementals and destroy the stormcaller echoes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "dede6e8a599c3ca9",
+                                                                                  "name":  "Rhona",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Help Elder Rhona track down the source of the storm.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e288a75286b326a0",
+                                                                                  "name":  "Zohaqan",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Defeat Zohaqan in his cove!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d2ceb848aee79b7f",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The weather is calm. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "bd05245f5d4ceaf0",
+                                                             "name":  "Sandswept Isles: The Specimen Chamber",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1271
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Sandswept Isles: The Specimen Chamber (Sandswept Isles, map 1271).\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: The Specimen Chamber 3003001, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "3b67c7b862009881",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "The Specimen Chamber in the Sandswept Isles! Join the squad, waypoint Atholma [&BEMLAAA=] The way in is by Tunnel Access Epsilon."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "cc95c569bf4e9ddb",
+                                                                                  "name":  "Defense",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Portals around Rata Primus: hold out at the vault door until the lasers run out of power (7 minutes).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "96cec3496fb80e68",
+                                                                                  "name":  "Simulacra",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Inside: beat two random simulacrum bosses one after the other (15 minutes).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a333cab10a65b787",
+                                                                                  "name":  "Both",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Both bosses return together: they share health, so hit either one.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "18494c9c4a14db24",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The test subjects are down. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "9939e199d7f5f62a",
+                                                             "name":  "Domain of Kourna: Scarab Plague",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1288
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Domain of Kourna: Scarab Plague (Domain of Kourna, map 1288).\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Containing the Scarab Plague 3070116, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c05bc518e45e166c",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Containing the Scarab Plague in Kourna! Join the squad, waypoint Allied Encampment [&BFcLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e3ea9c2699b374c6",
+                                                                                  "name":  "Prepare",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Collect spare parts from the Awakened and Inquest, and destroy the north, southeast and southwest control pylons.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "32074264cc14e0fb",
+                                                                                  "name":  "Cannons",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Guard the saboteurs and secure the west, north and east cannons, then reprogram them to fire on the facility.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "75b14e91e5edcc9c",
+                                                                                  "name":  "Experiments",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "End the plague experiments before the necrotic field returns.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "11709ec0d5c70653",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Well done. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "8efd7ef7f178ef50",
+                                                             "name":  "Jahai Bluffs: Death-Branded Shatterer",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1301
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Jahai Bluffs: Death-Branded Shatterer (Jahai Bluffs, map 1301).\nEscorts (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nShatterer (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Dangerous Prey 3203295, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5c72bdc9eae08f66",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Death-Branded Shatterer soon in Jahai Bluffs! Join the squad, waypoint Soul's Vendetta [&BIMLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "1d1ea49887407ad5",
+                                                                                  "name":  "Prepare",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Feed the Awakened from the garrison, protect the junundu and escort the DERVs to the Shatterer Trenches.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "51123795159b12b4",
+                                                                                  "name":  "Shatterer",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Destroy the Death-Branded Shatterer! Venta Pass [&BJMLAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8e6f8dee0dcab670",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The Shatterer is down. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "e9b9f0e39378e1b7",
+                                                             "name":  "Jahai Bluffs: Hunt the Hunter",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1301
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Jahai Bluffs: Hunt the Hunter (Jahai Bluffs, map 1301).\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Hunt the Hunter 2712610, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "449ce6cd6fd69dc4",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Hunt the Hunter in Jahai Bluffs! Join the squad, waypoint Yatendi Village [&BH4LAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ec0f5f79baad217d",
+                                                                                  "name":  "Supplies",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Bring lost supplies to Second Spears Koja and Nimani.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "114298e769702973",
+                                                                                  "name":  "Bait",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Gather dolyak meat as bait for the Branded hydra.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "3d0865d10dc57d60",
+                                                                                  "name":  "Hydra",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the champion Branded hydra!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c0f96b646ef6227f",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The supply routes are safe. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "66f138674a6cef27",
+                                                             "name":  "Thunderhead Peaks: Thunderhead Keep",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1310
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Thunderhead Peaks: Thunderhead Keep (Thunderhead Peaks, map 1310).\nStarts (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Thunderhead Keep (meta event) 3175199, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8319e65baaa0d8f9",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Thunderhead Keep soon! Join the squad, waypoint History's End [&BLsLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "399c9870dabd5c10",
+                                                                                  "name":  "Clear",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Clear the Branded from the keep, then repair the defenses and place mines.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8f32f8a492e8ce95",
+                                                                                  "name":  "Crystal",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill invaders near the charging crystals to fill the resonance crystal. Kill the riftstalkers west and east.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "245f37bfac48248c",
+                                                                                  "name":  "Wrathbringer",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the Wrathbringer before the Brandstorm arrives (20 minutes)!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "57068fd5c6d7fed8",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Back to the Forge! Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "5bc273a5f99ba5af",
+                                                             "name":  "Thunderhead Peaks: The Oil Floes",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1310
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Thunderhead Peaks: The Oil Floes (Thunderhead Peaks, map 1310).\nStarts (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: The Oil Floes 3066913, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9b8a8bd9eded8c8a",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "The Oil Floes soon in Thunderhead Peaks! Join the squad, waypoint Revolution's Heart [&BKYLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a5dce9b5f1f8a47e",
+                                                                                  "name":  "Drills",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Protect Miner Mikhail and the oil drills.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "15a728c627963f2e",
+                                                                                  "name":  "Spills",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Clean the three oil spills with the reclamation pumps.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "19ffe6e909d2bef3",
+                                                                                  "name":  "Sulypix",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill Sulypix before it drains the reclaimed oil (15 minutes).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "62db325964f1aa9e",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The drills are running. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "0ab2a5c158f17ebc",
+                                                             "name":  "Dragonfall: Break the Crystal Dragon",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1317
+                                                                         ],
+                                                             "chain_note":  "Living World Season 4 pack: Dragonfall: Break the Crystal Dragon (Dragonfall, map 1317).\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, event timer data 3217039.\nBuilt 2026-12-23 04:11 UTC with tools/meta_pack (facts read 2026-12-23 04:06 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "56427562fdab87ec",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Dragonfall meta! Join the squad, waypoint Pact Command [&BN4LAAA=] Three camps must all reach tier 4."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ef1b34551cb80aa2",
+                                                                                  "name":  "Camps",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Escort out to a camp: Mist Wardens (southeast), Olmakhan (southwest, Underworld) or Crystal Bloom (northwest, Burning Forest).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ff26d0cd907ba4b7",
+                                                                                  "name":  "Influence",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Raise camp influence: do nearby events and revive fallen allies. Higher tiers bring collect and field test events.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "96b849c68e652952",
+                                                                                  "name":  "Ley lines",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "All camps tier 4: protect the ley reflector engineers in all three areas and build the Brandstorm disruptors.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "48c55cda6266b897",
+                                                                                  "name":  "Kralkatorrik",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The storm falls: engage Kralkatorrik!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "273ab0b44721e413",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Well fought. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

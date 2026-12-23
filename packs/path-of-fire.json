@@ -1,0 +1,483 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "780031b38c9aa212",
+                                        "name":  "Path of Fire",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "e4e3743adb540cbf",
+                                                             "name":  "Crystal Oasis: Casino Blitz",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1210
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: Crystal Oasis: Casino Blitz (Crystal Oasis, map 1210).\nStarts (UTC): 00:05 02:05 04:05 06:05 08:05 10:05 12:05 14:05 16:05 18:05 20:05 22:05\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Casino Blitz 3066785, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8dfb20b097f85ae1",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Casino Blitz soon around Amnoon! Join the squad, waypoint Amnoon [&BLsKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "954af54455397fa3",
+                                                                                  "name":  "Coins",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Three rounds, 20 minutes: collect as many casino coins as you can, and beat the troublemakers to win back stolen coins.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "b80889b76d681a66",
+                                                                                  "name":  "Pinata",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Stop the choya pinata before it gets away! It drops by Amnoon.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c5cced12b92e96ab",
+                                                                                  "name":  "Cashier",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Trade your coins with a reward cashier in the Grand Sahil Casino.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "48dd7d6ff3a84865",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Good game. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "1387133daf2d7d0b",
+                                                             "name":  "Desert Highlands: Buried Treasure",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1211
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: Desert Highlands: Buried Treasure (Desert Highlands, map 1211).\nStarts (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: The Search for Buried Treasure 3066800, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "93ea75d66b43a28b",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Buried treasure soon in the Desert Highlands! Join the squad, waypoint Makali Outpost [&BGsKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8b00df123c1785c5",
+                                                                                  "name":  "Dig",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Do the events for Treasure Hunting Kits, then use the kits to find chests. 20 minutes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "03622be43f0ba40b",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Treasure found. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "49c55137bb39b966",
+                                                             "name":  "Elon Riverlands: Path to Ascension",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1228
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: Elon Riverlands: Path to Ascension (Elon Riverlands, map 1228).\nAugury Rock (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nDoppelganger (UTC): 01:55 03:55 05:55 07:55 09:55 11:55 13:55 15:55 17:55 19:55 21:55 23:55\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: The Path to Ascension 3066838, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "4b2073d934d8ff80",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Path to Ascension soon in Elon Riverlands! Join the squad, waypoint Augury's Shadow [&BFMKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5683010db8173537",
+                                                                                  "name":  "Kaidenna",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Help Kaidenna get Forgotten magic, hold Second Camp against the Branded and bring the magic to the Augury teleporter.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "63e5953f137ddf88",
+                                                                                  "name":  "Josso",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill Branded Josso Essher in the Ascension Chamber to open Augury Rock.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "495aef08bf90820b",
+                                                                                  "name":  "Wild magic",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Disperse the wild magic that escapes from Augury Rock.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "3ebd7e3b02f9ae57",
+                                                                                  "name":  "Doppelganger",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Shift beyond reality to fight the crazed doppelganger.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "44f11b5a227d6042",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Augury Rock is quiet again. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "c253e9e04219f0d2",
+                                                             "name":  "The Desolation: Maws of Torment",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1226
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: The Desolation: Maws of Torment (The Desolation, map 1226).\nStarts (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Maws of Torment 3227783, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "73aeabd8edb7aaf3",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Maws of Torment soon! Join the squad, waypoint The Darklands [&BKMKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5959e5f678b02a12",
+                                                                                  "name":  "Weaken",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Weaken the West, North and East Maw defenses.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d5823c4d1a23b3b1",
+                                                                                  "name":  "Demolitionists",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Escort all three at once: Sola to the west portal, Afia to the north, Folke to the east. Split into three groups.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "20b679d68e243042",
+                                                                                  "name":  "Demolisher",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the Legendary Forged Demolisher outside Torment's Watch!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "27a45363902053fc",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The portals are closed. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "f0ad40d37c676241",
+                                                             "name":  "The Desolation: Junundu Rising",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1226
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: The Desolation: Junundu Rising (The Desolation, map 1226).\nStarts (UTC): 00:30 01:30 02:30 03:30 04:30 05:30 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 17:30 18:30 19:30 20:30 21:30 22:30 23:30\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Junundu Rising 3221805, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "199974d3d17cd2b1",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Junundu Rising soon! Join the squad, waypoint Lair of the Forgotten [&BMEKAAA=] then hear the ghosts' plan at Wayward Watch."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ea72f78aa004c309",
+                                                                                  "name":  "Crystals",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Collect sulfur crystals for the junundu lures of Chessa, Kane and Larano.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "cfdb57db2dac21e5",
+                                                                                  "name":  "Wurms",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Ride the junundu to destroy the Awakened trebuchets and Forged cannons. Protect the last wurm.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "55344a7b09044b16",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Wayward Watch is safe. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "537a4486628c85a8",
+                                                             "name":  "Domain of Vabbi: Forged with Fire",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1248
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: Domain of Vabbi: Forged with Fire (Domain of Vabbi, map 1248).\nStarts (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Forged with Fire 3119657, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "edab6536ea68842d",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Forged with Fire soon in the Foundry! Join the squad, waypoint Vehjin Palace [&BO0KAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "40638999d18f6015",
+                                                                                  "name":  "Cannonades",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the Priests of Balthazar powering the cannonades, then destroy the cannonades.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "4c6f0a91c58e0ec6",
+                                                                                  "name":  "Commander",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the champion Forged Commander.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "995fd95f77e4e98c",
+                                                                                  "name":  "Hounds",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill the legendary hounds Temar and Tegon!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e735535e0139f54a",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The Foundry is ours for now. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "bd403d951feea270",
+                                                             "name":  "Domain of Vabbi: Serpents' Ire",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1248
+                                                                         ],
+                                                             "chain_note":  "Path of Fire pack: Domain of Vabbi: Serpents' Ire (Domain of Vabbi, map 1248).\nStarts (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFacts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.\nWiki revisions: Serpents' Ire 3187821, event timer data 3217039.\nBuilt 2026-12-23 04:10 UTC with tools/meta_pack (facts read 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "eaea5f7649764099",
+                                                                                  "name":  "Formup",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Serpents' Ire soon in the Brand! Join the squad, waypoint Market Ruins [&BHQKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "7f4eb6c2a927be21",
+                                                                                  "name":  "Zealots",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Kill veteran and higher Branded to lure out the five zealots (30 minutes). Then beat them all at the Grand Court of Sebelkeh. CC matters.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c1fd113a2eb33458",
+                                                                                  "name":  "Bosses",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Ysshi Hessani first (they revive Pek Rakt Grag). Swap melee/ranged when they resist it; kill the sparks when they're invulnerable.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "7bbe937f3ba22656",
+                                                                                  "name":  "Thanks",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "The Brand is quiet. Thanks, everyone!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

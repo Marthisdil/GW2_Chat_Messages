@@ -1,0 +1,847 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-23 03:51 UTC",
+    "source":  "packs/src/janthir-wilds.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "ls",
+                     "map_id":  1550,
+                     "name":  "Lowland Shore",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Sleuth Brawlfields",
+                                       "title":  "Sleuth Brawlfields",
+                                       "revid":  2906827,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Walkthrough",
+                                                        "Cheer skills",
+                                                        "Dialogue",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat Springhearted in a sparring match",
+                                                      "Compete with kodan cubs in a spear contest",
+                                                      "Defeat Azure Windfall in a sparring match",
+                                                      "Help the kodan cubs defeat the training illusions",
+                                                      "Defeat Silent Loch in a sparring match",
+                                                      "Prove your mettle to Barbed Vale"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Harvest Den Waypoint",
+                                           "id":  3758,
+                                           "chat_link":  "[&BK4OAAA=]",
+                                           "coord":  [
+                                                         42924.4,
+                                                         22729.7
+                                                     ],
+                                           "wiki_page":  "Harvest Den",
+                                           "wiki_revid":  3169445
+                                       },
+                                       {
+                                           "name":  "Hot Springs Waypoint",
+                                           "id":  3785,
+                                           "chat_link":  "[&BMkOAAA=]",
+                                           "coord":  [
+                                                         41475.2,
+                                                         23594.3
+                                                     ],
+                                           "wiki_page":  "Cragged Upland",
+                                           "wiki_revid":  3007476
+                                       },
+                                       {
+                                           "name":  "Harvest Shore Waypoint",
+                                           "id":  3807,
+                                           "chat_link":  "[&BN8OAAA=]",
+                                           "coord":  [
+                                                         43186.1,
+                                                         21873.1
+                                                     ],
+                                           "wiki_page":  "Harvest Shore",
+                                           "wiki_revid":  3005962
+                                       },
+                                       {
+                                           "name":  "Journeykin Outpost Waypoint",
+                                           "id":  3835,
+                                           "chat_link":  "[&BPsOAAA=]",
+                                           "coord":  [
+                                                         40859.9,
+                                                         22900.7
+                                                     ],
+                                           "wiki_page":  "Coursing Upland",
+                                           "wiki_revid":  3187357
+                                       },
+                                       {
+                                           "name":  "Astral Ward Moon Camp Waypoint",
+                                           "id":  3879,
+                                           "chat_link":  "[&BCcPAAA=]",
+                                           "coord":  [
+                                                         42951.9,
+                                                         23723.2
+                                                     ],
+                                           "wiki_page":  "Moon Camp Covert",
+                                           "wiki_revid":  3068895
+                                       },
+                                       {
+                                           "name":  "Autumn's Vale Waypoint",
+                                           "id":  3886,
+                                           "chat_link":  "[&BC4PAAA=]",
+                                           "coord":  [
+                                                         41864.4,
+                                                         22647.7
+                                                     ],
+                                           "wiki_page":  "Autumn's Vale",
+                                           "wiki_revid":  3050557
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2022,
+                                         "name":  "Bjorn Thicket",
+                                         "coord":  [
+                                                       43305.4,
+                                                       23323.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2024,
+                                         "name":  "Tideland Outlet",
+                                         "coord":  [
+                                                       41792.5,
+                                                       22137.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2028,
+                                         "name":  "Haar Mire",
+                                         "coord":  [
+                                                       40978.4,
+                                                       22514.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2029,
+                                         "name":  "Exorheic Falls",
+                                         "coord":  [
+                                                       42031,
+                                                       23252.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2030,
+                                         "name":  "Lupine Fields",
+                                         "coord":  [
+                                                       43439.2,
+                                                       22557.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2032,
+                                         "name":  "Cragged Upland",
+                                         "coord":  [
+                                                       41813.2,
+                                                       23468.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2038,
+                                         "name":  "Moon Camp Covert",
+                                         "coord":  [
+                                                       42799.6,
+                                                       23460.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2040,
+                                         "name":  "Coursing Upland",
+                                         "coord":  [
+                                                       40823.3,
+                                                       23249.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2042,
+                                         "name":  "Autumn's Vale",
+                                         "coord":  [
+                                                       41606,
+                                                       22485.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2046,
+                                         "name":  "Harvest Den",
+                                         "coord":  [
+                                                       42783.1,
+                                                       22699.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2049,
+                                         "name":  "Harvest Shore",
+                                         "coord":  [
+                                                       42923.3,
+                                                       22076.7
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "js",
+                     "map_id":  1554,
+                     "name":  "Janthir Syntri",
+                     "timer":  "jw-js",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  95,
+                                          "starts_utc":  [
+                                                             "00:55",
+                                                             "02:55",
+                                                             "04:55",
+                                                             "06:55",
+                                                             "08:55",
+                                                             "10:55",
+                                                             "12:55",
+                                                             "14:55",
+                                                             "16:55",
+                                                             "18:55",
+                                                             "20:55",
+                                                             "22:55"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "jw-js"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Of Mists and Monsters",
+                                          "wiki_link":  null,
+                                          "duration_min":  25,
+                                          "starts_utc":  [
+                                                             "00:30",
+                                                             "02:30",
+                                                             "04:30",
+                                                             "06:30",
+                                                             "08:30",
+                                                             "10:30",
+                                                             "12:30",
+                                                             "14:30",
+                                                             "16:30",
+                                                             "18:30",
+                                                             "20:30",
+                                                             "22:30"
+                                                         ],
+                                          "chatlink":  "[&BCoPAAA=]",
+                                          "timer":  "jw-js",
+                                          "chatlink_waypoint":  "Stricken Plains Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Of Mists and Monsters",
+                                       "title":  "Of Mists and Monsters",
+                                       "revid":  3210976,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "Concise version",
+                                                        "Detailed version",
+                                                        "Core of the meta event",
+                                                        "South side (Greer)",
+                                                        "North Side (Decima)",
+                                                        "Failed",
+                                                        "Dialogue",
+                                                        "Gallery",
+                                                        "Notes",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Stop Decima from draining the bloodstone",
+                                                      "Stop Greer from draining the bloodstone",
+                                                      "Defend the captive kodan sacrifice",
+                                                      "Defend the kodan base from the Mistburned creatures",
+                                                      "Kill the giant crab terrorizing the shore"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Forager's Hunt Waypoint",
+                                           "id":  3767,
+                                           "chat_link":  "[&BLcOAAA=]",
+                                           "coord":  [
+                                                         40824.6,
+                                                         16638.4
+                                                     ],
+                                           "wiki_page":  "Old Hutment Site",
+                                           "wiki_revid":  3187294
+                                       },
+                                       {
+                                           "name":  "Festering Basin Waypoint",
+                                           "id":  3768,
+                                           "chat_link":  "[&BLgOAAA=]",
+                                           "coord":  [
+                                                         39306.1,
+                                                         16382.6
+                                                     ],
+                                           "wiki_page":  "Festering Basin",
+                                           "wiki_revid":  3082943
+                                       },
+                                       {
+                                           "name":  "Stricken Plains Waypoint",
+                                           "id":  3882,
+                                           "chat_link":  "[&BCoPAAA=]",
+                                           "coord":  [
+                                                         40127.6,
+                                                         14659.2
+                                                     ],
+                                           "wiki_page":  "Stricken Plains",
+                                           "wiki_revid":  3082968
+                                       },
+                                       {
+                                           "name":  "Sanguine Crater Waypoint",
+                                           "id":  3884,
+                                           "chat_link":  "[&BCwPAAA=]",
+                                           "coord":  [
+                                                         39237.2,
+                                                         15524.6
+                                                     ],
+                                           "wiki_page":  "Dead Lab",
+                                           "wiki_revid":  3082982
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2020,
+                                         "name":  "Sulfurous Springs",
+                                         "coord":  [
+                                                       39099.1,
+                                                       14942.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2021,
+                                         "name":  "Echoing Hills",
+                                         "coord":  [
+                                                       40428.1,
+                                                       15755.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2023,
+                                         "name":  "River's Maw",
+                                         "coord":  [
+                                                       40399.5,
+                                                       16607.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2025,
+                                         "name":  "Festering Basin",
+                                         "coord":  [
+                                                       39361,
+                                                       16562.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2027,
+                                         "name":  "Stricken Plains",
+                                         "coord":  [
+                                                       40529.8,
+                                                       15013.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2033,
+                                         "name":  "Tumultuous Sea",
+                                         "coord":  [
+                                                       40985.5,
+                                                       15313.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2034,
+                                         "name":  "Blood Hill",
+                                         "coord":  [
+                                                       39659.5,
+                                                       15947.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2035,
+                                         "name":  "Old Hutment Site",
+                                         "coord":  [
+                                                       41028,
+                                                       16453
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2037,
+                                         "name":  "Dead Lab",
+                                         "coord":  [
+                                                       39594.5,
+                                                       15621
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2039,
+                                         "name":  "Storm's Border",
+                                         "coord":  [
+                                                       40799.3,
+                                                       16050.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2041,
+                                         "name":  "Moldering Greenwood",
+                                         "coord":  [
+                                                       38787.2,
+                                                       16215.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2043,
+                                         "name":  "Sanguine Crater",
+                                         "coord":  [
+                                                       39533.3,
+                                                       15878.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2044,
+                                         "name":  "Landfall",
+                                         "coord":  [
+                                                       40876.9,
+                                                       14990.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2048,
+                                         "name":  "Slithering Outskirts",
+                                         "coord":  [
+                                                       40064.4,
+                                                       16432.3
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "mb",
+                     "map_id":  1575,
+                     "name":  "Mistburned Barrens",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Survey: Into the Valley of Agony",
+                                       "title":  "Survey: Into the Valley of Agony",
+                                       "revid":  2947880,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Collect coalesced Mists energy from defeated enemies and throw it into the jade construct before it deactivates",
+                                                      "Escort the jade construct through the Valley of Agony by throwing coalesced Mists energy into it",
+                                                      "Overload the jade construct by throwing overcharged coalesced Mists energy into it while it's at full health",
+                                                      "Keep the jade construct alive by throwing coalesced Mists energy into it as it fights the titanspawn",
+                                                      "Defeat Yagon and the captured jade construct"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Survey: Wraith's Pass",
+                                       "title":  "Survey: Wraith's Pass",
+                                       "revid":  3037218,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Craft bows for the survey",
+                                                      "Find and defeat the source of the Mists runoff scent",
+                                                      "Weaken and tranquilize Mistburned creatures for allies to research",
+                                                      "Program the golems and bring them to the ruins entrance",
+                                                      "Keep the areas clear while the golems gather samples",
+                                                      "Collect lightning to keep the asura turrets charged",
+                                                      "Escort the Kodan Wildstalker"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Survey: The Blood Phenom's Corridor",
+                                       "title":  "Survey: The Blood Phenom's Corridor",
+                                       "revid":  2950408,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Escort Priory Scholar Ciana to the southern ruins",
+                                                      "Have your warclaw sniff around to reveal bloodstone samples. Return the samples to Priory Scholar Ciana",
+                                                      "Protect Ciana while she investigates the construct",
+                                                      "Stop Manikaz from completing his ritual",
+                                                      "Grab a rifle from the pack dolyak and prevent the bees from destroying the scanners",
+                                                      "Help the southern survey team put the ghosts to rest"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Alliance Staging Ground",
+                                           "id":  3920,
+                                           "chat_link":  "[&BFAPAAA=]",
+                                           "coord":  [
+                                                         34312.3,
+                                                         11578
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2062,
+                                         "name":  "Seer's March",
+                                         "coord":  [
+                                                       35237,
+                                                       11034.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2063,
+                                         "name":  "Hidden Sacrarium",
+                                         "coord":  [
+                                                       34575.4,
+                                                       10727.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2064,
+                                         "name":  "The Laboratory",
+                                         "coord":  [
+                                                       35387,
+                                                       12222.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2066,
+                                         "name":  "Garden of the Unseen",
+                                         "coord":  [
+                                                       35472.7,
+                                                       12554.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2067,
+                                         "name":  "South Barrens",
+                                         "coord":  [
+                                                       34557.9,
+                                                       12152.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2068,
+                                         "name":  "Alliance Staging Ground",
+                                         "coord":  [
+                                                       34430.4,
+                                                       11655.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2069,
+                                         "name":  "Valley of Agony",
+                                         "coord":  [
+                                                       34617.6,
+                                                       11110.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2070,
+                                         "name":  "The Golden Lake",
+                                         "coord":  [
+                                                       34590.9,
+                                                       12572.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2071,
+                                         "name":  "Presenting Grounds",
+                                         "coord":  [
+                                                       34992.8,
+                                                       12130.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2073,
+                                         "name":  "Whispering Caverns",
+                                         "coord":  [
+                                                       35033.7,
+                                                       12524.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2074,
+                                         "name":  "Nexus of Moonlight",
+                                         "coord":  [
+                                                       34799.6,
+                                                       11469.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2075,
+                                         "name":  "Grand Athenaeum",
+                                         "coord":  [
+                                                       35372.3,
+                                                       11583.6
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "bn",
+                     "map_id":  1574,
+                     "name":  "Bava Nisos",
+                     "timer":  "jw-bn",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  95,
+                                          "starts_utc":  [
+                                                             "01:45",
+                                                             "03:45",
+                                                             "05:45",
+                                                             "07:45",
+                                                             "09:45",
+                                                             "11:45",
+                                                             "13:45",
+                                                             "15:45",
+                                                             "17:45",
+                                                             "19:45",
+                                                             "21:45",
+                                                             "23:45"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "jw-bn"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "A Titanic Voyage",
+                                          "wiki_link":  null,
+                                          "duration_min":  25,
+                                          "starts_utc":  [
+                                                             "01:20",
+                                                             "03:20",
+                                                             "05:20",
+                                                             "07:20",
+                                                             "09:20",
+                                                             "11:20",
+                                                             "13:20",
+                                                             "15:20",
+                                                             "17:20",
+                                                             "19:20",
+                                                             "21:20",
+                                                             "23:20"
+                                                         ],
+                                          "chatlink":  "[&BGEPAAA=]",
+                                          "timer":  "jw-bn",
+                                          "chatlink_waypoint":  "Mantle's Arrival Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "A Titanic Voyage",
+                                       "title":  "A Titanic Voyage",
+                                       "revid":  3158862,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Rewards",
+                                                        "Map Meta-Event Completed!",
+                                                        "Participation",
+                                                        "Dialogue",
+                                                        "On success",
+                                                        "On failure",
+                                                        "Related achievements",
+                                                        "Notes",
+                                                        "Trivia"
+                                                    ],
+                                       "events":  [
+                                                      "Power Livia's spell with titanspawn energy",
+                                                      "Defeat Lextalion the Merciless",
+                                                      "Destroy the membrane using siege damage from your turtle or skyscale or by pulling down debris with your warclaw chain!",
+                                                      "Assault the North Lung",
+                                                      "Assault the titanic heart",
+                                                      "Assault the South Lung"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Mantle's Arrival Waypoint",
+                                           "id":  3937,
+                                           "chat_link":  "[&BGEPAAA=]",
+                                           "coord":  [
+                                                         36051.3,
+                                                         11654.2
+                                                     ],
+                                           "wiki_page":  "Mantle's Arrival",
+                                           "wiki_revid":  3167823
+                                       },
+                                       {
+                                           "name":  "Hidden Nodule Waypoint",
+                                           "id":  3949,
+                                           "chat_link":  "[&BG0PAAA=]",
+                                           "coord":  [
+                                                         37988.2,
+                                                         12288.6
+                                                     ],
+                                           "wiki_page":  "Southern Bronchial Well",
+                                           "wiki_revid":  3007440
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2072,
+                                         "name":  "Mantle's Arrival",
+                                         "coord":  [
+                                                       36083.2,
+                                                       11620.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2076,
+                                         "name":  "Titan's Vestibule",
+                                         "coord":  [
+                                                       36585.4,
+                                                       11615
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2077,
+                                         "name":  "Southern Hollow",
+                                         "coord":  [
+                                                       36696,
+                                                       12142.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2078,
+                                         "name":  "Southern Bronchial Well",
+                                         "coord":  [
+                                                       37567.6,
+                                                       12377.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2079,
+                                         "name":  "Northern Hollow",
+                                         "coord":  [
+                                                       36690.8,
+                                                       11035
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2080,
+                                         "name":  "Pericardial Nexus",
+                                         "coord":  [
+                                                       37777.4,
+                                                       11592.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2081,
+                                         "name":  "Hidden Nodule",
+                                         "coord":  [
+                                                       37982.5,
+                                                       12511.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2083,
+                                         "name":  "Northern Bronchial Well",
+                                         "coord":  [
+                                                       37407.3,
+                                                       10794.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2084,
+                                         "name":  "Central Gullet",
+                                         "coord":  [
+                                                       37139.9,
+                                                       11611.9
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+                     "Wiki page 'Landfall' (for the area 'Landfall') isn't marked as within Janthir Syntri: its waypoints aren't used",
+                     "Waypoint 'Alliance Staging Ground' (3920) isn't on any of Mistburned Barrens's wiki area pages"
+                 ]
+}
