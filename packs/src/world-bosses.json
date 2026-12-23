@@ -1,0 +1,973 @@
+{
+  "pack": "world-bosses",
+  "folder": "World bosses",
+  "maps": [
+    {
+      "key": "qd",
+      "map_id": 15,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            8
+          ]
+        }
+      ],
+      "pages": [
+        "Shadow Behemoth",
+        "Defeat the shadow behemoth"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "mp",
+      "map_id": 35,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            4
+          ]
+        }
+      ],
+      "pages": [
+        "Fire Elemental",
+        "Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "cf",
+      "map_id": 34,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            6
+          ]
+        }
+      ],
+      "pages": [
+        "Great Jungle Wurm",
+        "Defeat the great jungle wurm"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "wf",
+      "map_id": 28,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            2
+          ]
+        }
+      ],
+      "pages": [
+        "Champion Svanir Shaman Chief",
+        "Kill the Svanir shaman chief to break his control over the ice elemental"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "hh",
+      "map_id": 17,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            7
+          ]
+        }
+      ],
+      "pages": [
+        "Modniir Ulgoth",
+        "Defeat Ulgoth the Modniir and his minions"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bc",
+      "map_id": 73,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            1
+          ]
+        },
+        {
+          "timer": "core-hwb",
+          "segments": [
+            1
+          ]
+        }
+      ],
+      "pages": [
+        "Admiral Taidha Covington",
+        "Kill Admiral Taidha Covington",
+        "Triple Trouble",
+        "Defeat the amber head of the great jungle wurm",
+        "Defeat the cobalt head of the great jungle wurm",
+        "Defeat the crimson head of the great jungle wurm"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bs",
+      "map_id": 20,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            5
+          ]
+        }
+      ],
+      "pages": [
+        "The Shatterer",
+        "Slay the Shatterer"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "mm",
+      "map_id": 39,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            3,
+            10
+          ]
+        }
+      ],
+      "pages": [
+        "Megadestroyer",
+        "Kill the megadestroyer before it blows everyone up",
+        "Inquest Golem Mark II",
+        "Defeat the Inquest's golem Mark II"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "fs",
+      "map_id": 30,
+      "timers": [
+        {
+          "timer": "core-wb",
+          "segments": [
+            9
+          ]
+        }
+      ],
+      "pages": [
+        "Claw of Jormag",
+        "Defeat the Claw of Jormag"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sf",
+      "map_id": 53,
+      "timers": [
+        {
+          "timer": "core-hwb",
+          "segments": [
+            3
+          ]
+        }
+      ],
+      "pages": [
+        "Tequatl the Sunless",
+        "Defeat Tequatl the Sunless"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sc",
+      "map_id": 873,
+      "timers": [
+        {
+          "timer": "core-hwb",
+          "segments": [
+            2
+          ]
+        }
+      ],
+      "pages": [
+        "Legendary Karka Queen",
+        "Defeat the Karka Queen threatening the settlements"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "qd",
+      "name": "Queensdale: Shadow Behemoth",
+      "pages": [
+        "Shadow Behemoth",
+        "Defeat the shadow behemoth"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 8,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Shadow Behemoth soon in Queensdale! Join the squad at Godslost Swamp, waypoint Swamplost Haven <<wp:Swamplost Haven Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portals",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "It can't be hit while its Underworld portals are up: destroy them all. They come at the start and again at 75, 50 and 25% health, more each time."
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Burn it down! Ranged weapons help when it rears up. Step out of the poison fields and the purple mist at its base."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Shadow Behemoth is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mp",
+      "name": "Metrica Province: Fire Elemental",
+      "pages": [
+        "Fire Elemental",
+        "Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 4,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Fire Elemental soon in Metrica Province! Join the squad at the Thaumanova Reactor, waypoint Muridian <<wp:Muridian Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Keep moving: meteors knock you down. Jump the fire shockwaves, and stay outside the yellow circle at its base."
+            }
+          ]
+        },
+        {
+          "name": "Embers",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the embers as they spawn so they don't pile up. Revive downed players, but don't walk into the flames for the dead."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fire Elemental is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cf",
+      "name": "Caledon Forest: Great Jungle Wurm",
+      "pages": [
+        "Great Jungle Wurm",
+        "Defeat the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 6,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Great Jungle Wurm soon in Caledon Forest! Join the squad at Wychmire Swamp, waypoint Twilight Arbor <<wp:Twilight Arbor Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Husks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop the Ritual Husks: the wurm eats them to heal. Kill husks from north, south, east and west before they reach it."
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Attack the wurm. Watch for its bite knockback, its poison clouds and the fear when it rears up and roars."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Great Jungle Wurm is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "wf",
+      "name": "Wayfarer Foothills: Svanir Shaman Chief",
+      "pages": [
+        "Champion Svanir Shaman Chief",
+        "Kill the Svanir shaman chief to break his control over the ice elemental"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 2,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Svanir Shaman Chief soon in Wayfarer Foothills! Join the squad, waypoint Krennak's Homestead <<wp:Krennak's Homestead Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dodge the frost jet and falling ice spikes, and stay out of the ice storms. He charges around, so move with him."
+            }
+          ]
+        },
+        {
+          "name": "Goliath",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Below 50% he turns into an icebrood goliath with hard melee hits: dodge or block, and be careful reviving near the storms."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Shaman Chief is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "hh",
+      "name": "Harathi Hinterlands: Modniir Ulgoth",
+      "pages": [
+        "Modniir Ulgoth",
+        "Defeat Ulgoth the Modniir and his minions"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 7,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Modniir Ulgoth soon in Harathi Hinterlands! Join the squad, waypoint Junction Camp <<wp:Junction Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Beasts and hands",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the three war beasts and the two Earth Elemental Hands: each set takes 25% of his health, and he can't be hurt until the Hands are gone."
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Spread out and stay out of the fire fields; the burning stacks fast. Avoid the winds that knock you down, and blind or interrupt him."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ulgoth is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Bloodtide Coast: Taidha Covington",
+      "pages": [
+        "Admiral Taidha Covington",
+        "Kill Admiral Taidha Covington"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Admiral Taidha Covington soon in Bloodtide Coast! Join the squad at Laughing Gull Island <<wp:Laughing Gull Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the pirates and turrets around her. Watch for her cannon knockdown, and don't stand in her black powder."
+            }
+          ]
+        },
+        {
+          "name": "Reel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "When she reels players in, she reflects projectiles: hold your ranged shots until it's over."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Taidha is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bs",
+      "name": "Blazeridge Steppes: The Shatterer",
+      "pages": [
+        "The Shatterer",
+        "Slay the Shatterer"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 5,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Shatterer soon in Blazeridge Steppes! Join the squad at Lowland Burns <<wp:Lowland Burns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Turrets",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Turrets and mortars are free to use: bomb and heal from them. With gliding, the launch pads let you drop bombs from above."
+            }
+          ]
+        },
+        {
+          "name": "Breakbar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "When the breakbar turns teal, break it fast or the dragon flies up and rains fire and lightning."
+            }
+          ]
+        },
+        {
+          "name": "Crystals",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "From 50% health he calls 5 crystals that heal him: break their bars and destroy all five. He can't be hurt until they are gone."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Shatterer is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mount Maelstrom: Megadestroyer",
+      "pages": [
+        "Megadestroyer",
+        "Kill the megadestroyer before it blows everyone up"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 3,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Megadestroyer soon in Mount Maelstrom! Join the squad, waypoint Maelstrom's <<wp:Maelstrom's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dodge the lava rocks when it jumps, they're slow. There are 15 minutes before it blows up, so keep hitting."
+            }
+          ]
+        },
+        {
+          "name": "Lava adds",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "At 75% it hides in the lava: kill the 3 veteran Destroyer Crabs. At 50% it hides again: kill the 3 veteran Destroyer Harpies."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Megadestroyer is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mount Maelstrom: Golem Mark II",
+      "pages": [
+        "Inquest Golem Mark II",
+        "Defeat the Inquest's golem Mark II"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 10,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Inquest Golem Mark II soon in Mount Maelstrom! Join the squad, waypoint Old Sledge Site <<wp:Old Sledge Site Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Watch the platform: the electric patches kill fast. Move out of them, or use a block if you're caught."
+            }
+          ]
+        },
+        {
+          "name": "Bites",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "It bites left, right and middle, launching you: don't bunch up in front. Step out of the way after a bite."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The golem is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Frostgorge Sound: Claw of Jormag",
+      "pages": [
+        "Claw of Jormag",
+        "Defeat the Claw of Jormag"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 9,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Claw of Jormag soon in Frostgorge Sound! Join the squad, waypoint Earthshake <<wp:Earthshake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Phase 1: ice wall",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the ice wall, then hit the dragon during the short stun. Stay back from the frozen ground; use long range weapons or the Pact bazooka."
+            }
+          ]
+        },
+        {
+          "name": "Phase 2: golems",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Below 50% it crashes down. Protect the Pact Bomb Golems so they stun the Claw, then hit it hard while it's stunned."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Claw of Jormag is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Bloodtide Coast: Triple Trouble",
+      "pages": [
+        "Triple Trouble",
+        "Defeat the amber head of the great jungle wurm",
+        "Defeat the cobalt head of the great jungle wurm",
+        "Defeat the crimson head of the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Triple Trouble (three wurms) soon in Bloodtide Coast! Join the squad at Firthside Vigil <<wp:Firthside Vigil Waypoint>> It needs a big, organised group."
+            }
+          ]
+        },
+        {
+          "name": "Escort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort the Crusaders to your wurm: Yipp to Crimson, Zepp to Amber, Xutt to Cobalt. Kill eggs on the way, before they hatch."
+            }
+          ]
+        },
+        {
+          "name": "Crimson",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Crimson: run through the red, yellow and blue clouds, stand on the matching extractor to fill all three, then burn the wurm."
+            }
+          ]
+        },
+        {
+          "name": "Amber",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Amber: kill the abomination, stand in the white circle, run to the wurm to be eaten, then harpoon the Pyloric Valve inside."
+            }
+          ]
+        },
+        {
+          "name": "Cobalt",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cobalt: bring 20 powder kegs from the marked keg spot to the wurm. Don't place them early, they despawn."
+            }
+          ]
+        },
+        {
+          "name": "Sync",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Behead all three heads within the same minute. Wait for the call before your last mechanic!"
+            }
+          ]
+        },
+        {
+          "name": "Heads",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Heads are up: kill your head within 2 minutes, then take the portal to Firthside Vigil for your chest."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "All three wurms are down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Sparkfly Fen: Tequatl the Sunless",
+      "pages": [
+        "Tequatl the Sunless",
+        "Defeat Tequatl the Sunless"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 3,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Tequatl the Sunless soon in Sparkfly Fen! Join the squad, waypoint Splintered Coast <<wp:Splintered Coast Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stack at a front leg and jump the stomp waves. Kill the risen that rush the hylek turrets; turret players remove Hardened Scales."
+            }
+          ]
+        },
+        {
+          "name": "Bone wall",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bone wall up: destroy it before you can hurt Tequatl again."
+            }
+          ]
+        },
+        {
+          "name": "Defense",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "He's in the air! Split up for the Megalaser and the East, West and North batteries, and hold them 2 minutes. Use the launch pads."
+            }
+          ]
+        },
+        {
+          "name": "Burn",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Laser fired: he's stunned and takes much more damage, all in now!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tequatl is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sc",
+      "name": "Southsun Cove: Karka Queen",
+      "pages": [
+        "Legendary Karka Queen",
+        "Defeat the Karka Queen threatening the settlements"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 2,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Karka Queen soon in Southsun Cove! Join the squad, waypoint Pearl Islet <<wp:Pearl Islet Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Settlements",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Clear the four settlements first: the Queen only appears once the Lionguard holds them all."
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pick up Karka Eggs and throw them at her to strip her armor, then attack. Step out of her stomp and rolling charge."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Karka Queen is down! Grab your chest. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
