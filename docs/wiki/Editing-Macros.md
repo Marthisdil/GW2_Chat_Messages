@@ -256,6 +256,21 @@ in a shared chat, so the window doesn't offer them. ☮ and ☯ are there. It al
 has characters I tested in the game's chat, so some letters your PC can type (such as č or ő)
 aren't in it. You can still type or paste those into a message yourself.
 
+**The fonts it uses:** the window and the **In chat:** line draw these characters with a small font
+built into the addon. I made it from two open source fonts, with thanks to their authors:
+
+- [JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https://github.com/cormullion)
+  (Copyright (c) 2020 - 2023, cormullion, with Reserved Font Name JuliaMono), for almost all of the
+  characters;
+- [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p) by the M+ Project Authors
+  (Copyright 2016 The M+ Project Authors), for the Chinese, Japanese and Korean punctuation.
+
+Both are under the [SIL Open Font License 1.1](https://openfontlicense.org), and so is the font made
+from them, called "Chat Symbols". The full licences:
+[JuliaMono](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/resources/fonts/LICENSE-JuliaMono.txt),
+[M PLUS 1p](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/resources/fonts/LICENSE-MPLUS1p.txt).
+It only changes how the characters look in the addon: in chat, everyone sees the game's own font.
+
 ### Other ways to put them into a macro
 
 - **Alt codes:** click into the line's text, hold **Alt**, type the four digits on the number pad
