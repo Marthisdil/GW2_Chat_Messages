@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-3.0-only
-# Reads the facts for a meta chain pack (docs/todo.md, section 4, item n) from the Guild Wars 2
+# Reads the facts for a meta chain pack (docs/todo.md, item 1f) from the Guild Wars 2
 # Wiki's api.php and the GW2 API, and writes them as one JSON facts file for Build-MetaPack.ps1.
 # Kept and extended in place for future packs; never rewritten from scratch (owner, 2026-12-19).
 #
@@ -7,7 +7,9 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Get-MetaFacts.ps1 -Source packs/src/heart-of-thorns.json -Out packs/heart-of-thorns.facts.json
 #
 # What it does (README.md next to this file has more):
-# - the schedule from the wiki's Widget:Event_timer/data.json (minutes from 00:00 UTC);
+# - the schedule from the wiki's Widget:Event_timer/data.json (minutes from 00:00 UTC): a map's
+#   "timer" (the whole entry) or its "timers" (a list of { timer, segments }: only those segments,
+#   for the world bosses, which share one entry across many maps);
 # - each meta page's revision id and event names; each listed NPC's location;
 # - every waypoint of each map from the GW2 API (name, id, chat_link, position), its chat code
 #   computed from the id, and the wiki sub-area page that lists it with the same id;
@@ -95,7 +97,9 @@ function Get-Schedule($Event) {
     $steps = @($Event.sequences.partial) + @()
     $pattern = @($Event.sequences.pattern)
     $patLen = 0; foreach ($s in $pattern) { $patLen += [int]$s.d }
-    if ($patLen -le 0) { throw "Empty pattern" }
+    $partLen = 0; foreach ($s in $steps) { $partLen += [int]$s.d }
+    # An empty pattern is fine when "partial" alone covers the day (the hard world bosses).
+    if ($patLen -le 0 -and $partLen -lt 1440) { throw "Empty pattern, and the partial part covers only $partLen minutes" }
     $t = 0; $timeline = New-Object System.Collections.Generic.List[object]
     foreach ($s in $steps) { $timeline.Add(@{ r = [int]$s.r; start = $t; d = [int]$s.d }); $t += [int]$s.d }
     while ($t -lt 1440) { foreach ($s in $pattern) { $timeline.Add(@{ r = [int]$s.r; start = $t; d = [int]$s.d }); $t += [int]$s.d } }
@@ -109,12 +113,12 @@ function Get-Schedule($Event) {
         $starts = @($timeline | Where-Object {
             $_.r -eq $r -and $_.start -lt 1440 -and -not ($_.start -eq 0 -and
                 ($seg.name -eq "(continued)" -or ($acrossMidnight -and $acrossMidnight.r -eq $r))) })
-        $durations = @($pattern | Where-Object { [int]$_.r -eq $r } | ForEach-Object { [int]$_.d })
+        $durations = @(@($pattern) + @($steps) | Where-Object { $_ -and [int]$_.r -eq $r } | ForEach-Object { [int]$_.d })
         $hasLink = $seg.PSObject.Properties.Name -contains "chatlink"
         $segments += [pscustomobject]@{
             segment       = $r
             name          = [string]$seg.name
-            wiki_link     = [string]$seg.link
+            wiki_link     = $(if ($seg.PSObject.Properties.Name -contains "link") { [string]$seg.link } else { $null })
             duration_min  = $(if ($durations.Count) { $durations[0] } else { $null })
             starts_utc    = @($starts | ForEach-Object { Format-Minute $_.start })
             chatlink      = $(if ($hasLink) { [string]$seg.chatlink } else { $null })
@@ -138,7 +142,16 @@ $allCodes = New-Object "System.Collections.Generic.Dictionary[string,string]" # 
 foreach ($m in $src.maps) {
     Write-Host "Map $($m.map_id) ($($m.key))..."
     $info = Get-Json "$Gw2Api/maps/$($m.map_id)"
-    $floor = Get-Json "$Gw2Api/continents/$($info.continent_id)/floors/$($info.default_floor)/regions/$($info.region_id)/maps/$($m.map_id)"
+    $floorBase = "$Gw2Api/continents/$($info.continent_id)/floors/$($info.default_floor)/regions"
+    try { $floor = Get-Json "$floorBase/$($info.region_id)/maps/$($m.map_id)" }
+    catch {
+        # The API's region_id is sometimes wrong (Mount Maelstrom): find the region that has the map.
+        $region = $null
+        foreach ($rid in @(Get-Json $floorBase)) { if (@(Get-Json "$floorBase/$rid/maps") -contains [int]$m.map_id) { $region = $rid; break } }
+        if ($null -eq $region) { throw "Map $($m.map_id) isn't in any region of floor $($info.default_floor)" }
+        Warn "Map $($info.name): the GW2 API says region $($info.region_id), the floor data has it in $region"
+        $floor = Get-Json "$floorBase/$region/maps/$($m.map_id)"
+    }
     if ([string]$floor.name -ne [string]$info.name) { Fail "Map $($m.map_id): the floor data's name '$($floor.name)' isn't '$($info.name)'" }
 
     $sectors = @()
@@ -179,9 +192,22 @@ foreach ($m in $src.maps) {
     foreach ($w in $waypoints) { if (-not $w.wiki_page) { Warn "Waypoint '$($w.name)' ($($w.id)) isn't on any of $($info.name)'s wiki area pages" } }
 
     # The schedule and its chat links.
-    $ev = $timer.events.PSObject.Properties[[string]$m.timer]
-    if (-not $ev) { throw "No event timer entry '$($m.timer)'" }
-    $schedule = Get-Schedule $ev.Value
+    $uses = @()
+    if ($m.PSObject.Properties.Name -contains "timers") {
+        foreach ($u in $m.timers) { $uses += @{ timer = [string]$u.timer; segments = @($u.segments | ForEach-Object { [int]$_ }) } }
+    } else { $uses += @{ timer = [string]$m.timer; segments = $null } }
+    $schedule = @()
+    foreach ($u in $uses) {
+        $ev = $timer.events.PSObject.Properties[$u.timer]
+        if (-not $ev) { throw "No event timer entry '$($u.timer)'" }
+        $all = @(Get-Schedule $ev.Value)
+        if ($u.segments) {
+            foreach ($r in $u.segments) { if (-not ($all | Where-Object { $_.segment -eq $r })) { Fail "Timer '$($u.timer)' has no segment $r" } }
+            $all = @($all | Where-Object { $u.segments -contains $_.segment })
+        }
+        foreach ($seg in $all) { $seg | Add-Member timer $u.timer }
+        $schedule += $all
+    }
     foreach ($seg in $schedule) {
         if ($seg.chatlink) {
             $w = $waypoints | Where-Object { $_.chat_link -ceq $seg.chatlink }
@@ -239,14 +265,16 @@ foreach ($m in $src.maps) {
     }
 
     $maps += [pscustomobject]@{
-        key = [string]$m.key; map_id = [int]$m.map_id; name = [string]$info.name; timer = [string]$m.timer
+        key = [string]$m.key; map_id = [int]$m.map_id; name = [string]$info.name; timer = @($uses | ForEach-Object { $_.timer }) -join ", "
         schedule = $schedule; pages = $pages; npcs = $npcs; near = $near
         waypoints = @($waypoints | Sort-Object id); sectors = @($sectors | Sort-Object id)
     }
 }
 
-# The codes already built into the addon (src/Examples.cpp) must be among the waypoints read.
-$examples = [IO.File]::ReadAllText((Join-Path $root "src/Examples.cpp"))
+# The codes already built into the addon (src/Examples.cpp, Auric Basin's) must be among the
+# waypoints read, when that map is one of them.
+$examples = ""
+if ($src.maps | Where-Object { [int]$_.map_id -eq 1043 }) { $examples = [IO.File]::ReadAllText((Join-Path $root "src/Examples.cpp")) }
 foreach ($mm in [Regex]::Matches($examples, '\[&[A-Za-z0-9+/=]+\]')) {
     $c = $mm.Value
     if ((Get-CodeId $c) -lt 0) { continue }

@@ -129,7 +129,7 @@ current build.
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asks for a **Copy** button for each command with the full command to paste into a PowerShell window, placed under the step it belongs to instead of all at the bottom, and the same for every other check with local commands to copy (a request for the main session, see the report). | Can wait |
-| 44 | AS. Meta chain packs (pilot: Heart of Thorns) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` from the branch or `main`, Advanced options off. AS2: one of the four Heart of Thorns maps at its meta time (the start times are in the **Formup** notes) and a squad (as commander, or a friend who checks what arrives). All new (2026-12-19). | Done: AS1 and AS2 passed (`8f37fc8`, 2026-12-19: the report had no notes on the meta or the waypoints). | Done |
+| 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` and `packs/world-bosses.json` from the branch or `main`, Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 and AS4 not run yet. | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -1199,9 +1199,29 @@ Delete the five files afterwards:
 `Set-Location -LiteralPath <addon>\imports ; Remove-Item broken.json, braces.txt, spaces.txt, long.json, far.json`.
 Also pass if each **Copy** button's command, pasted into PowerShell, makes its file.
 
-### AS. Meta chain packs (pilot: Heart of Thorns)
+### AS. Meta chain packs (Heart of Thorns, world bosses)
 
-*AS1 and AS2 are done (see [Done](#done-passed-checks)).*
+*AS2 is done (see [Done](#done-passed-checks)).* The chain packs in `packs/` are made from the GW2
+wiki's facts (`docs/todo.md`, item 1f). They aren't built into the addon: they're files you import.
+Advanced options off (nothing in them needs the box).
+
+**AS1. Import the Heart of Thorns pack.** *(re-test, 2026-12-22: the note is now the chain's, not the
+Formup step's)* Copy `packs/heart-of-thorns.json` into `<addon>\imports\` and open the Import
+window: the preview lists it under a **Chains** heading as the folder **Heart of Thorns** with four
+chains and 25 macros, all new, with no warnings or flags. Import it: the folder is at the top of
+**Chains**, and each chain's steps are in order, the first one called **Formup**. Select a chain:
+its **Note** has the pack and map, the UTC start times, the wiki credit, the wiki revisions and the
+build time, all readable and not cut. A step's note has only the "Imported ... from" line.
+
+**AS3. Import the world boss pack.** The same with `packs/world-bosses.json`: the folder **World
+bosses** with 13 chains and 59 macros, all new, no warnings. Each chain's note is readable and not
+cut (look at **Bloodtide Coast: Triple Trouble**, the longest). Away from a chain's map, its
+window is dimmed.
+
+**AS4. Run one world boss with its chain.** Pick a boss that starts soon, show its chain's window on
+its map and step through it. Check that the waypoint link in **Formup** is the one you'd use (the
+links are the wiki's event timer's), that no step is wrong for the fight, and that no step comes at
+the wrong time.
 
 ### U. Duplicate, notes, and the map list after a game update
 
@@ -1579,6 +1599,7 @@ P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach 
 R7
 Y5  Y7  Y10
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
+AS1  AS3  AS4 (which boss, any wrong step or waypoint?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
@@ -1882,7 +1903,6 @@ under their old names, and start again: your own library, no examples added.
 | AO4 | Passed | `8f37fc8` | Picking one. |
 | AO6 | Passed | `8f37fc8` | Advanced options on. |
 | Z5 | Passed | `8f37fc8` | From a failed send (marked ok in the report; it was skipped with `05e35d1` for lack of a linked macro). |
-| AS1 | Passed | `8f37fc8` | Import the pack: the Heart of Thorns folder with four chains and 25 macros. |
 | AS2 | Passed | `8f37fc8` | Run one meta with the chain: ok, no notes on the meta, a wrong step or the matched waypoints (report left that blank). |
 
 **A4. The line editor.** On `Two`:

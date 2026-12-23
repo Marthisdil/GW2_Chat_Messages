@@ -1,7 +1,6 @@
 # Meta chain packs: the scripts
 
-These two scripts make the importable chain packs for GW2 meta events (`docs/todo.md`, section 4,
-item n). **Keep them and extend them in place for new packs. Never rewrite them from scratch**
+These two scripts make the importable chain packs for GW2 meta events (`docs/todo.md`, item 1f). **Keep them and extend them in place for new packs. Never rewrite them from scratch**
 (owner, 2026-12-19).
 
 | File | What it is |
@@ -33,7 +32,8 @@ Rebuild the pack after any message or fact change: the note's build time and rev
 ## Where the facts come from
 
 - **The schedule:** the wiki's `Widget:Event_timer/data.json` (the data behind its event timers).
-  Each map's `partial` runs from 00:00 UTC, then `pattern` repeats. A phase still running at
+  Each map's `partial` runs from 00:00 UTC, then `pattern` repeats (the
+  hard world bosses have only a `partial` covering the whole day). A phase still running at
   midnight isn't counted as a start at 00:00.
 - **Meta pages** (`maps[].pages`): revision id, headings, `{{event|...}}` names and every
   `{{waypoint|...}}` the page names (by name or id), resolved on that map.
@@ -50,6 +50,10 @@ between requests. Everything read is untrusted data: response sizes are capped a
 evaluated.
 
 ## Writing a chain
+
+A map in `maps` names its event timer entry with `timer`, or, where one entry is shared by many
+maps (the world bosses), with `timers`: a list of `{ "timer", "segments" }` that takes only those
+segments. A chain's `schedule` entry then names the `timer` too.
 
 In `packs/src/<pack>.json`, a chain has `map` (a `maps[].key`), `name`, `pages` (the wiki
 pages its facts come from, listed in its note), `schedule` (segments of the event timer data to
@@ -69,14 +73,15 @@ FDL 1.3, and names and game content are ArenaNet's.
 - channels (owner, 2026-12-19): map chat for the first step (the formup), squad chat without
   broadcast for every other step;
 - names are plain ASCII, at most 100 bytes, and unique among their siblings;
-- the note (on the first step, until chains get a note of their own) has at most 9 lines and
-  800 bytes. That leaves room for the "Imported ... from" line the import adds on top.
+- the note (the chain's own, `chain_note`) has at most 10 lines and 1000 bytes, the addon's
+  limits. The import adds its "Imported ... from" line to the macros, not to a chain's note.
 
 `Get-MetaFacts.ps1` stops, writing nothing, on any mismatch:
 - a computed chat code that isn't the API's `chat_link`;
 - a wiki waypoint id that isn't the API's;
 - a schedule chat link that isn't a waypoint of its map;
-- a chat code in `src/Examples.cpp` that isn't one of the waypoints read.
+- a chat code in `src/Examples.cpp` that isn't one of the waypoints read (only checked when
+  Auric Basin is one of the maps).
 
 It warns, and goes on, about things to look at (an area page for another map, a waypoint the wiki
 spells differently).

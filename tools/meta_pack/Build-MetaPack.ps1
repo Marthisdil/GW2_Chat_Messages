@@ -20,8 +20,8 @@ Set-StrictMode -Version 2.0
 $ToolVersion  = "1.0"
 $MaxChatUnits = 199   # src/ChatLine.h: the game's limit, in UTF-16 units
 $MaxNameBytes = 100   # MacroTree::kMaxNameLength
-$MaxNoteBytes = 800   # MacroTree::kMaxNoteLength is 1000; the import adds a line of up to 200
-$MaxNoteLines = 9     # MacroTree::kMaxNoteLines is 10; the import adds one
+$MaxNoteBytes = 1000  # MacroTree::kMaxNoteLength (the import adds its source line to macros, not chains)
+$MaxNoteLines = 10    # MacroTree::kMaxNoteLines
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 $script:problems = New-Object System.Collections.Generic.List[string]
@@ -84,6 +84,8 @@ foreach ($c in $src.chains) {
     $noteLines.Add("$($src.folder) pack: $($c.name) ($($map.name), map $($map.map_id)).")
     foreach ($s in $c.schedule) {
         $seg = @($map.schedule | Where-Object { $_.segment -eq [int]$s.segment })
+        # A map read from two timers (the world bosses) needs the entry to say which.
+        if ($s.PSObject.Properties.Name -contains "timer") { $seg = @($seg | Where-Object { $_.timer -eq $s.timer }) }
         if ($seg.Count -ne 1 -or $seg[0].starts_utc.Count -eq 0) { Fail "Chain '$($c.name)': no schedule segment $($s.segment)"; continue }
         $noteLines.Add("$($s.label) (UTC): " + ($seg[0].starts_utc -join " "))
     }
@@ -125,13 +127,12 @@ foreach ($c in $src.chains) {
         }
         if ($lines.Count -eq 0) { Fail "$where has no lines" }
         $macro = [ordered]@{ type = "macro"; id = (New-Id "$chainPath/step:$($st.name)"); name = $st.name; lines = $lines }
-        if ($i -eq 0) { $macro["note"] = $note }
         $macros += $macro
         $i++
     }
     if ($macros.Count -lt 2) { Fail "Chain '$($c.name)' has fewer than 2 steps" }
     $chains += [ordered]@{ type = "chain"; id = (New-Id $chainPath); name = $c.name; expanded = $false
-                           map_ids = @([int]$map.map_id); children = $macros }
+                           map_ids = @([int]$map.map_id); chain_note = $note; children = $macros }
 }
 
 $folder = [ordered]@{ type = "folder"; id = (New-Id $folderPath); name = $src.folder; expanded = $true; children = $chains }

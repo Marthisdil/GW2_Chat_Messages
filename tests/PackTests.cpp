@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-// The meta chain packs in packs/ (docs/todo.md, section 4, item n; built by tools/meta_pack/):
+// The meta chain packs in packs/ (docs/todo.md, item 1f; built by tools/meta_pack/):
 // each one is read by the addon's own import (Exchange::FromPath), previewed (BuildPlan) and
 // applied into an empty library, and every line goes through SendPlan::Build as a send would.
 // A pack must be a format 2 export with one folder of chains at the top of Chains and nothing in
@@ -43,12 +43,13 @@ namespace
         for (const auto& chain : folder.Children)
         {
             CHECK(chain->IsChain() && chain->MapIds.size() == 1 && chain->Children.size() >= 2);
+            CHECK(!chain->Note.empty()); // the note is the chain's own
             for (size_t i = 0; i < chain->Children.size(); i++)
             {
                 const Node& m = *chain->Children[i];
                 macros++;
                 CHECK(m.IsMacro() && !m.Lines.empty() && m.Hotkey.Empty() && !m.RandomLine);
-                CHECK(i == 0 ? !m.Note.empty() : m.Note.empty()); // the note is on the formup
+                CHECK(m.Note.empty());
                 for (const Line& l : m.Lines)
                 {
                     CHECK(l.Channel == (i == 0 ? EChannel::Map : EChannel::Squad));
@@ -76,6 +77,12 @@ namespace
         CHECK(Exchange::Apply(mine, mine.Root(), plan, o) > 0);
         CHECK(mine.Chains().Children.size() == 1 && mine.Chains().Children[0]->Name == folder.Name);
         CHECK(mine.Root().Children.empty() && mine.Format() == kFormatWithChains);
+        // The chains' notes arrive as written (only macros get the "Imported ... from" line).
+        if (mine.Chains().Children.size() != 1) return;
+        const Node& added = *mine.Chains().Children[0];
+        CHECK(added.Children.size() == folder.Children.size());
+        for (size_t i = 0; i < added.Children.size() && i < folder.Children.size(); i++)
+            CHECK(added.Children[i]->Note == folder.Children[i]->Note);
     }
 }
 
