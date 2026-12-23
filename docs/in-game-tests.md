@@ -129,7 +129,7 @@ current build.
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asks for a **Copy** button for each command with the full command to paste into a PowerShell window, placed under the step it belongs to instead of all at the bottom, and the same for every other check with local commands to copy (a request for the main session, see the report). J14 and J15 (share codes, new 2026-12-22) not run yet. | Can wait |
-| 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` and `packs/world-bosses.json` from the branch or `main`, Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 and AS4 not run yet. | Can wait |
+| 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` and `packs/world-bosses.json` from the branch or `main`, Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22); AS5 and AS6 (the other ten packs) new (2026-12-23). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 to AS6 not run yet. | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -1241,6 +1241,27 @@ its map and step through it. Check that the waypoint link in **Formup** is the o
 links are the wiki's event timer's), that no step is wrong for the fight, and that no step comes at
 the wrong time.
 
+**AS5. Import the other packs.** Copy these into `<addon>\imports\` and import each: the preview
+shows one folder of chains, all new, with no warnings, and the counts match.
+
+| File | Folder | Chains | Macros |
+|---|---|---|---|
+| `core-tyria.json` | Core Tyria | 44 | 173 |
+| `living-world-season-2.json` | Living World Season 2 | 2 | 11 |
+| `living-world-season-3.json` | Living World Season 3 | 7 | 30 |
+| `path-of-fire.json` | Path of Fire | 7 | 32 |
+| `living-world-season-4.json` | Living World Season 4 | 10 | 50 |
+| `icebrood-saga.json` | The Icebrood Saga | 8 | 41 |
+| `end-of-dragons.json` | End of Dragons | 7 | 37 |
+| `secrets-of-the-obscure.json` | Secrets of the Obscure | 5 | 26 |
+| `janthir-wilds.json` | Janthir Wilds | 6 | 30 |
+| `visions-of-eternity.json` | Visions of Eternity | 4 | 21 |
+
+**AS6. Run one meta per pack.** For each pack in AS5 that you want to hand out, run one of its
+chains at its meta as in AS4: the **Formup** waypoint is the one you'd use (many are picked from the
+waypoint's name, not named by the wiki: the pack PR lists them), no step is wrong for the fight, and
+the steps come in the right order. Note the pack and chain for each.
+
 ### U. Duplicate, notes, and the map list after a game update
 
 Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on. U4 to U6
@@ -1617,7 +1638,7 @@ P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach 
 R7
 Y5  Y7  Y10
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
-AS1  AS3  AS4 (which boss, any wrong step or waypoint?):
+AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9  J14  J15 (did a cut-off code ever list anything?):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3

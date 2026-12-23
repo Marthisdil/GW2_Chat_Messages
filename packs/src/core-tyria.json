@@ -1,0 +1,2273 @@
+{
+  "pack": "core-tyria",
+  "folder": "Core Tyria",
+  "maps": [
+    {
+      "key": "br",
+      "map_id": 20,
+      "pages": [
+        "Kralkatorrik's Legacy",
+        "The Ogre Assault",
+        "The Steeleye Span"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "dp",
+      "map_id": 32,
+      "pages": [
+        "A Celebration of Meat",
+        "Flame Legion Battles",
+        "The Dredge Assault"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "fr",
+      "map_id": 21,
+      "pages": [
+        "Ogre Wars"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "fh",
+      "map_id": 22,
+      "pages": [
+        "Assault on Atrox: Uniting the Grawl",
+        "The Battle for Buloh Crossing",
+        "The Battle for the Flame Citadel and Senecus Castrum",
+        "The Pact Campaign Against the Flame Legion"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "im",
+      "map_id": 25,
+      "pages": [
+        "Devouring the Brand"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "pa",
+      "map_id": 19,
+      "pages": [
+        "Battle in the Vault",
+        "The Battle for Ascalon City"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "gf",
+      "map_id": 24,
+      "pages": [
+        "Assault on Ascalon Settlement"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "hh",
+      "map_id": 17,
+      "pages": [
+        "Assault on Thunder Rock",
+        "Seraph Assault on Centaur Camps"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "kh",
+      "map_id": 23,
+      "pages": [
+        "The Battle for Northeast Kessex Hills",
+        "The Battle of Fort Salma"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "qd",
+      "map_id": 15,
+      "pages": [
+        "Secrets in the Swamp",
+        "The Battle for Beetletun"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sc",
+      "map_id": 873,
+      "pages": [
+        "Island Control"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bc",
+      "map_id": 73,
+      "pages": [
+        "The Campaign Against Taidha Covington"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bw",
+      "map_id": 54,
+      "pages": [
+        "Skrittsburgh Center (meta event)"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "cf",
+      "map_id": 34,
+      "pages": [
+        "Champion of the Sun",
+        "The Battle for Wychmire Swamp"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "mp",
+      "map_id": 35,
+      "pages": [
+        "Power Overwhelming (meta event)",
+        "Thaumanova Reactor Fallout"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "mm",
+      "map_id": 39,
+      "pages": [
+        "The Battle for Mount Maelstrom",
+        "Toil for the Coil"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sf",
+      "map_id": 53,
+      "pages": [
+        "Assault on Fort Cadence",
+        "Danger at Fabled Djannor",
+        "Protecting the Zintl Holy Grounds"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "cs",
+      "map_id": 62,
+      "pages": [
+        "Gates of Arah",
+        "Pact Operation Southern Advancement",
+        "Temple of Grenth",
+        "Temple of Melandru"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "ml",
+      "map_id": 65,
+      "pages": [
+        "Bashing Bauxite Alchemicals",
+        "Cathedral of Eternal Radiance (meta event)",
+        "Cathedral of Zephyrs (meta event)",
+        "Pact troops, move out!",
+        "The Path to Arah",
+        "The Road to Ruin"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sd",
+      "map_id": 51,
+      "pages": [
+        "Central Invasion of Orr",
+        "Northern Invasion of Orr",
+        "Southern Invasion of Orr",
+        "Temple of Balthazar"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "dc",
+      "map_id": 26,
+      "pages": [
+        "In Pursuit of Knowledge"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "fs",
+      "map_id": 30,
+      "pages": [
+        "Breaking the Ice",
+        "Abetting a Revolution",
+        "Breaking the Claw of Jormag"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "lp",
+      "map_id": 27,
+      "pages": [
+        "An Unlikely Pirate",
+        "Steam Insurgence"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sn",
+      "map_id": 31,
+      "pages": [
+        "The Kodan Claw"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "tf",
+      "map_id": 29,
+      "pages": [
+        "Nonmoa Lake (meta event)"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "wf",
+      "map_id": 28,
+      "pages": [
+        "Assault on Svanir's Dome",
+        "The Frozen Maw"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "br",
+      "name": "Blazeridge: The Ogre Assault",
+      "pages": [
+        "The Ogre Assault"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Ogre Assault meta: join the squad and meet near Splintercrest Fort <<wp:Splintercrest Fort Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Forts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend or retake Splintercrest Fort, then defend Foewatch Encampment."
+            }
+          ]
+        },
+        {
+          "name": "Sootpan Kraal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Help Fynn and Kor assault Sootpan Kraal and lure out the ogre beastmaster."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "br",
+      "name": "Blazeridge: The Steeleye Span",
+      "pages": [
+        "The Steeleye Span"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Steeleye Span meta: join the squad and meet near Steeleye Span <<wp:Steeleye Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Walls",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend the north and south walls of Steeleye Span."
+            }
+          ]
+        },
+        {
+          "name": "Tribune",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protect Tribune Steelgrip; if the Span falls, retake it."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dp",
+      "name": "Diessa: A Celebration of Meat",
+      "pages": [
+        "A Celebration of Meat"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "A Celebration of Meat meta: join the squad and meet near Butcher's Block <<wp:Butcher's Block Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Festival",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Help at Meatoberfest: cattle, wurm eggs, the plains wurm and the fireworks launchers."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dp",
+      "name": "Diessa: Flame Legion Battles",
+      "pages": [
+        "Flame Legion Battles"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Flame Legion Battles meta: join the squad and meet near Incendio Templum <<wp:Incendio Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Capture",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Take back Bloodsaw Mill and the other points, then Incendio Templum."
+            }
+          ]
+        },
+        {
+          "name": "Effigies",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Take down the effigies and hold the temple: it opens the way into Font of Rhand."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dp",
+      "name": "Diessa: The Dredge Assault",
+      "pages": [
+        "The Dredge Assault"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Dredge Assault meta: join the squad and meet near Bloodcliff Quarry <<wp:Bloodcliff Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Quarry",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drive the dredge from Bloodcliff Quarry and stop them stealing equipment."
+            }
+          ]
+        },
+        {
+          "name": "Barricade",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop or destroy the barricade at the Burrows of Moledavia and get the equipment back."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fr",
+      "name": "Fields of Ruin: Ogre Wars",
+      "pages": [
+        "Ogre Wars"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ogre Wars meta: join the squad and meet near the Bloodgorge Watch front <<wp:Fangfury Watch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Watches",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Capture Bloodgorge Watch and Sapper's Delve from the ogres."
+            }
+          ]
+        },
+        {
+          "name": "Kraal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Speak to Maybri Shadowstalker in Bloodgorge Watch to assault Foulbear Kraal."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Fireheart Rise: Assault on Atrox",
+      "pages": [
+        "Assault on Atrox: Uniting the Grawl"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Assault on Atrox meta: join the squad and meet near the Atrox Castrum front <<wp:Apostate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Grawl",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Recruit the three grawl tribes (harpies, God's Skull, Scaldmaw)."
+            }
+          ]
+        },
+        {
+          "name": "Atrox",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the centurion and take Atrox Castrum, keeping Swordshatter and Bloodsword alive."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Fireheart Rise: Buloh Crossing",
+      "pages": [
+        "The Battle for Buloh Crossing"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Buloh Crossing meta: join the squad and meet near Vidius Castrum <<wp:Vidius Castrum Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Siege",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protect the engineers laying siege, and get the Flame Legion off the cannons."
+            }
+          ]
+        },
+        {
+          "name": "Tribune",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the Flame Legion tribune at Vidius Castrum."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Fireheart Rise: Citadel of Flame",
+      "pages": [
+        "The Battle for the Flame Citadel and Senecus Castrum"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Citadel of Flame meta: join the squad and meet near Senecus Castrum <<wp:Senecus Castrum Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Castrum",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop the supply cart, then help Sancia Blastfire's sabotage and take Senecus Castrum."
+            }
+          ]
+        },
+        {
+          "name": "Gates",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hold the braziers out and escort Razen the Raider to the Gates of Flame."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Fireheart Rise: Pact Campaign",
+      "pages": [
+        "The Pact Campaign Against the Flame Legion"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Pact Campaign meta: join the squad and meet near Snow Ridge Camp <<wp:Snow Ridge Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Cores",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Collect ice cores, then guard the Pact's elementals as they hit the towers."
+            }
+          ]
+        },
+        {
+          "name": "Vorgas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the Vorgas Garrison gate and push in."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "im",
+      "name": "Iron Marches: Devouring the Brand",
+      "pages": [
+        "Devouring the Brand"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Devouring the Brand meta: join the squad and meet near Brandwatch Encampment <<wp:Brandwatch Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Ally",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protect Sentinel Whiptail while they tame a siege devourer."
+            }
+          ]
+        },
+        {
+          "name": "March",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Clear a path across Lake Desolann, free Sentinels from crystals and destroy devourer nests."
+            }
+          ]
+        },
+        {
+          "name": "Queen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the Branded devourer queen!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "pa",
+      "name": "Ashford: Battle in the Vault",
+      "pages": [
+        "Battle in the Vault"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Battle in the Vault meta: join the squad and meet near the Old Duke's Estate (Barradin's Vaults) <<wp:Langmar Estate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vaults",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defeat Ivor Trueshot, Pitney and Farrah Cappo, then Horace."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "pa",
+      "name": "Ashford: Battle for Ascalon City",
+      "pages": [
+        "The Battle for Ascalon City"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Battle for Ascalon City meta: join the squad and meet near Ascalon City <<wp:Ascalon City Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Statues",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the two ghostly trebuchets and the soldier and scholar statues."
+            }
+          ]
+        },
+        {
+          "name": "Lormar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill Siegemaster Lormar!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gf",
+      "name": "Gendarran: Ascalon Settlement",
+      "pages": [
+        "Assault on Ascalon Settlement"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ascalon Settlement meta: join the squad and meet near Ascalon Settlement <<wp:Ascalon Settlement Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Hold",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend Nebo Terrace against the centaurs, escort the weapons shipment and free prisoners."
+            }
+          ]
+        },
+        {
+          "name": "Allies",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Events against rock dogs and Tamini moguls weaken the attacks."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "hh",
+      "name": "Harathi: Thunder Rock",
+      "pages": [
+        "Assault on Thunder Rock"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Thunder Rock meta: join the squad and meet near Grey Gritta's Post <<wp:Grey Gritta's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Sabotage",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Plant explosives in Barricade Camp and destroy supplies at Recovery Camp."
+            }
+          ]
+        },
+        {
+          "name": "Overlord",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Assault Overwatch Camp, destroy the trebuchets and kill the Modniir overlord."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "kh",
+      "name": "Kessex: Northeast Kessex Hills",
+      "pages": [
+        "The Battle for Northeast Kessex Hills"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Northeast Kessex Hills meta: join the squad and meet near the earthworks <<wp:Earthworks Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Earthworks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hold the earthworks, stop the loggers and capture all three sections."
+            }
+          ]
+        },
+        {
+          "name": "Cavernhold",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Seize and hold Cavernhold Camp."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "kh",
+      "name": "Kessex: Battle of Fort Salma",
+      "pages": [
+        "The Battle of Fort Salma"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Battle of Fort Salma meta: join the squad and meet near Fort Salma <<wp:Fort Salma Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Siege",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Break the centaur siege on Fort Salma."
+            }
+          ]
+        },
+        {
+          "name": "Camps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Take Greyhoof and Wallwatcher camps."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "qd",
+      "name": "Queensdale: Battle for Beetletun",
+      "pages": [
+        "The Battle for Beetletun"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Battle for Beetletun meta: join the squad and meet near Beetletun <<wp:Beetletun Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Farmers",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop centaurs capturing farmers, rescue captives and destroy Holdland Camp's weapon caches."
+            }
+          ]
+        },
+        {
+          "name": "Retake",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Retake Tunwatch Redoubt and the farm, and bring sprinkler parts to Clarence."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bw",
+      "name": "Brisban: Skrittsburgh Center",
+      "pages": [
+        "Skrittsburgh Center (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Skrittsburgh Center meta: join the squad and meet near the Skritt tunnels <<wp:Hillstead Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "King",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protect the skritt king: bandits, Inquest spies, the destroyer crab and the Nightmare Court."
+            }
+          ]
+        },
+        {
+          "name": "Gates",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "If the king dies: secure East End, Hillstead and the tunnels."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cf",
+      "name": "Caledon: Champion of the Sun",
+      "pages": [
+        "Champion of the Sun"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Champion of the Sun meta: join the squad and meet near the four beasts <<wp:Hamlet of Annwen Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Beasts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beat Meztli (crabs), Xiuhcoatl (drakes), Pisti (moas) and Michin (jellyfish) in any order."
+            }
+          ]
+        },
+        {
+          "name": "Xolotl",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defeat Xolotl!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mp",
+      "name": "Metrica: Power Overwhelming",
+      "pages": [
+        "Power Overwhelming (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Power Overwhelming meta: join the squad and meet near the power station <<wp:Muridian Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Golems",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drive off the Inquest, recover the stolen golems and kill the air elemental."
+            }
+          ]
+        },
+        {
+          "name": "Bomber",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Intercept the saboteurs before they reach the power station."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Maelstrom: Toil for the Coil",
+      "pages": [
+        "Toil for the Coil"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Toil for the Coil meta: join the squad and meet near Gallant's Folly and the Infinite Coil <<wp:Gauntlet Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Trolls",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the cave trolls attacking Gallant's Folly."
+            }
+          ]
+        },
+        {
+          "name": "Coil",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Break into Infinity Coil and capture the Zhaitan and destroyer labs."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Sparkfly Fen: Fort Cadence",
+      "pages": [
+        "Assault on Fort Cadence"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Fort Cadence meta: join the squad and meet near Fort Cadence <<wp:Fort Cadence Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Beach",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sink the Ash Horizon and retake the beach camp."
+            }
+          ]
+        },
+        {
+          "name": "Fort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend the southern entrance, the northern ruins and the center."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Sparkfly Fen: Fabled Djannor",
+      "pages": [
+        "Danger at Fabled Djannor"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Fabled Djannor meta: join the squad and meet near Fabled Djannor <<wp:Splintered Coast Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Defend",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Guard the United Arcanist supply and Chokevine Gorge, and escort the quaggans."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Sparkfly Fen: Zintl Holy Grounds",
+      "pages": [
+        "Protecting the Zintl Holy Grounds"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Zintl Holy Grounds meta: join the squad and meet near the Zintl Holy Grounds <<wp:Zintl Holy Grounds Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Outposts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend or retake Swampwatch, Shorewatch and the southern beach."
+            }
+          ]
+        },
+        {
+          "name": "Holy Grounds",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hold the gates and keep the holy grounds safe."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Cursed Shore: Gates of Arah",
+      "pages": [
+        "Gates of Arah"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Gates of Arah meta: join the squad and meet near Meddler's Summit <<wp:Meddler's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "March",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Warmaster Chan to Shank Anchorage and secure the staging area."
+            }
+          ]
+        },
+        {
+          "name": "Prepare",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Collect scrap for Dexa, signal for reinforcements and escort Scholar Didi."
+            }
+          ]
+        },
+        {
+          "name": "Defend",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Take the Gates of Arah and keep holding them against the Risen."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Cursed Shore: Southern Advancement",
+      "pages": [
+        "Pact Operation Southern Advancement"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Southern Advancement meta: join the squad and meet near Penitent Camp <<wp:Penitent Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Camps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Almonia, rebuild and hold Penitent Camp and clear the tunnel."
+            }
+          ]
+        },
+        {
+          "name": "Shelter",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Secure and defend Shelter's Gate, then push to Jofast's Camp and Meddler's Summit."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Cursed Shore: Temple of Grenth",
+      "pages": [
+        "Temple of Grenth"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Temple of Grenth meta: join the squad and meet near the march on the Temple of Grenth <<wp:Verdance Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "March",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort the strike team to Death's Gaze Torch and protect Tactician Footi's cannon."
+            }
+          ]
+        },
+        {
+          "name": "Temple",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Keeper Jonez Deadrun to the temple and take it."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Cursed Shore: Temple of Melandru",
+      "pages": [
+        "Temple of Melandru"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Temple of Melandru meta: join the squad and meet near Gavbeorn's Landing <<wp:Gavbeorn's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Landing",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reclaim and hold Gavbeorn's Landing."
+            }
+          ]
+        },
+        {
+          "name": "Beacons",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Magister Izzmek and light the ship beacons."
+            }
+          ]
+        },
+        {
+          "name": "Temple",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the Priest of Melandru, then guard the interrupter while it cleanses the temple."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchor: Bauxite Alchemicals",
+      "pages": [
+        "Bashing Bauxite Alchemicals"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bauxite Alchemicals meta: join the squad and meet near the Whispers crash site <<wp:Waste Hollows Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Entry",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Speak to Senior Agent Bodd, escort the strike team and protect Technical Agent Frazz at the door."
+            }
+          ]
+        },
+        {
+          "name": "Golem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the Mark V golem, then escape through the Inquest gate before the self destruct."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchor: Cathedral of Eternal Radiance",
+      "pages": [
+        "Cathedral of Eternal Radiance (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cathedral of Eternal Radiance meta: join the squad and meet near the Cathedral of Lyssa <<wp:Lyssa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Seals",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Capture and deactivate the three seals of Lyssa: split up."
+            }
+          ]
+        },
+        {
+          "name": "Priestess",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the corrupted High Priestess of Lyssa, then hold the cathedral."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchor: Cathedral of Zephyrs",
+      "pages": [
+        "Cathedral of Zephyrs (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cathedral of Zephyrs meta: join the squad and meet near the Altar of Tempests <<wp:Tempest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vermoth",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Historian Vermoth to the altar and break the seal on the statue of Dwayna."
+            }
+          ]
+        },
+        {
+          "name": "Malchor",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort Malchor to break the statue's protection, then hold the cathedral."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchor: Pact Troops, Move Out",
+      "pages": [
+        "Pact troops, move out!"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Pact Troops, Move Out meta: join the squad and meet near Eastern Colonnade <<wp:Colonnade Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Camps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort troops to the Eastern Colonnade and Hope Falls, and defend both camps."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchor: The Path to Arah",
+      "pages": [
+        "The Path to Arah"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Path to Arah meta: join the squad and meet near the Karst Plains <<wp:Doric's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Path",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rebuild the trebuchets, escort troops to Follower's Bridge and break the siege at Bayt Ibadah."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchor: The Road to Ruin",
+      "pages": [
+        "The Road to Ruin"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Road to Ruin meta: join the squad and meet near the Village of Wren <<wp:Wren Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Road",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort troops to the Wren encampment and Follower's Bridge; clear the Pact staging area."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sd",
+      "name": "Straits: Temple of Balthazar",
+      "pages": [
+        "Central Invasion of Orr",
+        "Northern Invasion of Orr",
+        "Southern Invasion of Orr",
+        "Temple of Balthazar"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Temple of Balthazar meta: join the squad and meet near Fort Trinity <<wp:Fort Trinity Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Invasions",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Three invasion paths: North (Stentor Cannonade), Central (megalasers), South (Thunderhead Battery). Split up!"
+            }
+          ]
+        },
+        {
+          "name": "Rally",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort each path's squad to the rally point at Triumph Plaza. More paths there make it easier."
+            }
+          ]
+        },
+        {
+          "name": "Altar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Take the Altar of Betrayal ring, then kill the Priest of Balthazar. Use AoE on the adds and stay out of red circles."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dc",
+      "name": "Dredgehaunt: In Pursuit of Knowledge",
+      "pages": [
+        "In Pursuit of Knowledge"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "In Pursuit of Knowledge meta: join the squad and meet near the center camps <<wp:Kenning Testing Ground Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Camps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hold Fridgardr Lodge and Firebase Molek against the dredge."
+            }
+          ]
+        },
+        {
+          "name": "Siege",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Break the dredge siege of Mantelet Refuge."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Frostgorge: Breaking the Ice",
+      "pages": [
+        "Breaking the Ice"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Breaking the Ice meta: join the squad and meet near Coiled Watch <<wp:Watchful Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Watch",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drive the Sons of Svanir from Coiled Watch and hold it."
+            }
+          ]
+        },
+        {
+          "name": "Barrowstead",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort the explosives to Barrowstead and nullify the totem's power."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Frostgorge: Abetting a Revolution",
+      "pages": [
+        "Abetting a Revolution"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Abetting a Revolution meta: join the squad and meet near Bore Lynch <<wp:Earthshake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Generals",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Four dredge generals at once (artillery, resonator, disaggregation, excavation): split up!"
+            }
+          ]
+        },
+        {
+          "name": "Commissar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the commissar who comes to the surface, and defend the rebels' carriers."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lp",
+      "name": "Lornar's Pass: An Unlikely Pirate",
+      "pages": [
+        "An Unlikely Pirate"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "An Unlikely Pirate meta: join the squad and meet near Jetsam Isle <<wp:False Lake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Crewmasters",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the four crewmasters at once: Chanterlay, Dreggs, Drothan and Plagueshot."
+            }
+          ]
+        },
+        {
+          "name": "Jetsam",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill Captain Jetsam!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lp",
+      "name": "Lornar's Pass: Steam Insurgence",
+      "pages": [
+        "Steam Insurgence"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Steam Insurgence meta: join the squad and meet near Afgar's Steading <<wp:Afgar's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portals",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the steam portals and stop the fabricators building the outpost."
+            }
+          ]
+        },
+        {
+          "name": "Defend",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rescue the Priory researchers, stop the command squad and hold Afgar's Steading."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sn",
+      "name": "Snowden: The Kodan Claw",
+      "pages": [
+        "The Kodan Claw"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The Kodan Claw meta: join the squad and meet near the Song of Final Exile <<wp:Exile Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Envoy",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort the quaggan emissary to the kodan camp."
+            }
+          ]
+        },
+        {
+          "name": "Claw",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protect Ice Raking from the largos assassin; if the Claw falls, help the tournament."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tf",
+      "name": "Timberline: Nonmoa Lake",
+      "pages": [
+        "Nonmoa Lake (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Nonmoa Lake meta: join the squad and meet near Nonmoa Lake <<wp:Nonmoa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lake",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend Chief Eztlitl and the quaggans, kill the krait witch and the giant shark."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "wf",
+      "name": "Wayfarer: Assault on Svanir's Dome",
+      "pages": [
+        "Assault on Svanir's Dome"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Assault on Svanir's Dome meta: join the squad and meet near Svanir's Dome <<wp:Dawnrise Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Towers",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Capture the east and west towers."
+            }
+          ]
+        },
+        {
+          "name": "Dome",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Take the center of the dome, then kill the leader of the Sons of Svanir."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

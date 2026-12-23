@@ -1,0 +1,1681 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-23 04:06 UTC",
+    "source":  "packs/src/living-world-season-4.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "di",
+                     "map_id":  1263,
+                     "name":  "Domain of Istan",
+                     "timer":  "lws4-di",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  90,
+                                          "starts_utc":  [
+                                                             "00:15",
+                                                             "02:15",
+                                                             "04:15",
+                                                             "06:15",
+                                                             "08:15",
+                                                             "10:15",
+                                                             "12:15",
+                                                             "14:15",
+                                                             "16:15",
+                                                             "18:15",
+                                                             "20:15",
+                                                             "22:15"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "lws4-di"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Palawadan",
+                                          "wiki_link":  "Palawadan, Jewel of Istan (meta event)",
+                                          "duration_min":  30,
+                                          "starts_utc":  [
+                                                             "01:45",
+                                                             "03:45",
+                                                             "05:45",
+                                                             "07:45",
+                                                             "09:45",
+                                                             "11:45",
+                                                             "13:45",
+                                                             "15:45",
+                                                             "17:45",
+                                                             "19:45",
+                                                             "21:45",
+                                                             "23:45"
+                                                         ],
+                                          "chatlink":  "[&BAkLAAA=]",
+                                          "timer":  "lws4-di",
+                                          "chatlink_waypoint":  "Chalon Docks Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Palawadan, Jewel of Istan (meta event)",
+                                       "title":  "Palawadan, Jewel of Istan (meta event)",
+                                       "revid":  3087509,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat Joko's champions to open the path into Palawadan",
+                                                      "Clear the Northern Awakened Forces",
+                                                      "Clear the Southern Awakened Forces",
+                                                      "Kill the Loyalist Leaders",
+                                                      "Tear down the statue of Palawa Joko",
+                                                      "Destroy the ships carrying corsair reinforcements",
+                                                      "Defeat Awakened Archon Iberu"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Sunspear Uprising",
+                                       "title":  "Sunspear Uprising",
+                                       "revid":  3052698,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Related achievements",
+                                                        "Notes",
+                                                        "References"
+                                                    ],
+                                       "events":  [
+                                                      "Intercept the corpse caravan departing from Champion's Dawn",
+                                                      "Intercept the corpse caravan departing from Heretic's Arena",
+                                                      "Intercept the corpse caravan departing from the Astralarium",
+                                                      "Break through the main gate of the Mordant Crescent Great Hall",
+                                                      "Clear the Awakened forces from the courtyard",
+                                                      "Defeat the Mordant Crescent Captain",
+                                                      "Destroy the mesmerizing fountains of Joko",
+                                                      "Defeat Warden Amala"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Astralarium Waypoint",
+                                           "id":  2810,
+                                           "chat_link":  "[&BPoKAAA=]",
+                                           "coord":  [
+                                                         55830.2,
+                                                         60838.7
+                                                     ],
+                                           "wiki_page":  "The Astralarium",
+                                           "wiki_revid":  3050735
+                                       },
+                                       {
+                                           "name":  "Chalon Docks Waypoint",
+                                           "id":  2825,
+                                           "chat_link":  "[&BAkLAAA=]",
+                                           "coord":  [
+                                                         57792.9,
+                                                         61028.3
+                                                     ],
+                                           "wiki_page":  "Chalon Docks",
+                                           "wiki_revid":  3187054
+                                       },
+                                       {
+                                           "name":  "Champion's Dawn Waypoint",
+                                           "id":  2842,
+                                           "chat_link":  "[&BBoLAAA=]",
+                                           "coord":  [
+                                                         56265.3,
+                                                         62042.9
+                                                     ],
+                                           "wiki_page":  "Champion's Dawn",
+                                           "wiki_revid":  3050580
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1598,
+                                         "name":  "Churrhir Cliffs",
+                                         "coord":  [
+                                                       57206.2,
+                                                       62296.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1602,
+                                         "name":  "Zehlon Breach",
+                                         "coord":  [
+                                                       55987.2,
+                                                       61792.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1604,
+                                         "name":  "The Astralarium",
+                                         "coord":  [
+                                                       56015.7,
+                                                       60830.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1605,
+                                         "name":  "Corsair Flotilla",
+                                         "coord":  [
+                                                       56451.7,
+                                                       60569.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1606,
+                                         "name":  "Chalon Docks",
+                                         "coord":  [
+                                                       57869.2,
+                                                       61062.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1609,
+                                         "name":  "Mordant Crescent<br>Great Hall",
+                                         "coord":  [
+                                                       57041.2,
+                                                       61332.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1610,
+                                         "name":  "Heretic's Arena",
+                                         "coord":  [
+                                                       58240.1,
+                                                       61410.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1614,
+                                         "name":  "Champion's Dawn",
+                                         "coord":  [
+                                                       56394.7,
+                                                       62511.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1615,
+                                         "name":  "Modri Caverns",
+                                         "coord":  [
+                                                       57462.9,
+                                                       60832.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1616,
+                                         "name":  "Palawadan, Jewel of Istan",
+                                         "coord":  [
+                                                       57825.9,
+                                                       61851.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1618,
+                                         "name":  "Issnur Bay",
+                                         "coord":  [
+                                                       56753.7,
+                                                       62474.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1619,
+                                         "name":  "Sea of Istan",
+                                         "coord":  [
+                                                       58251.8,
+                                                       61308.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1623,
+                                         "name":  "Plains of Jarin",
+                                         "coord":  [
+                                                       57005.3,
+                                                       61354.4
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "si",
+                     "map_id":  1271,
+                     "name":  "Sandswept Isles",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Gathering Storms",
+                                       "title":  "Gathering Storms",
+                                       "revid":  3036147,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Dialogue",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat the rampaging elementals!",
+                                                      "Destroy the stormcaller echoes",
+                                                      "Help Elder Rhona track down the source of the storm",
+                                                      "Defeat Zohaqan"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The Specimen Chamber",
+                                       "title":  "The Specimen Chamber",
+                                       "revid":  3003001,
+                                       "headings":  [
+                                                        "Walkthrough",
+                                                        "Dynamic events",
+                                                        "Getting There",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Hold out until the laser array runs out of emergency power",
+                                                      "Defeat the Simulacrum of Beyn, Scion of Thorns",
+                                                      "Defeat the Simulacrum of Destroyer Crematus",
+                                                      "Defeat the Simulacrum of Jord Ironfrost",
+                                                      "Defeat the Simulacrum of Subject Beta",
+                                                      "Defeat the Simulacrum of Tlati, the Unchained",
+                                                      "Defeat the Simulacrum of Varkesh, the Branded",
+                                                      "Defeat the dragon minion simulacrum"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Anniogel Encampment Waypoint",
+                                           "id":  2853,
+                                           "chat_link":  "[&BCULAAA=]",
+                                           "coord":  [
+                                                         54424.7,
+                                                         57340
+                                                     ],
+                                           "wiki_page":  "Reserve Generator Site",
+                                           "wiki_revid":  2713678
+                                       },
+                                       {
+                                           "name":  "Atholma Waypoint",
+                                           "id":  2883,
+                                           "chat_link":  "[&BEMLAAA=]",
+                                           "coord":  [
+                                                         53327,
+                                                         56442.8
+                                                     ],
+                                           "wiki_page":  "Atholma",
+                                           "wiki_revid":  3005401
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1624,
+                                         "name":  "Rata Primus",
+                                         "coord":  [
+                                                       53687.6,
+                                                       57882.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1625,
+                                         "name":  "Eastern Complex",
+                                         "coord":  [
+                                                       54076.1,
+                                                       57901.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1626,
+                                         "name":  "Atholma",
+                                         "coord":  [
+                                                       52950.2,
+                                                       56490
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1627,
+                                         "name":  "The Hunting Grounds",
+                                         "coord":  [
+                                                       53711.6,
+                                                       55985.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1628,
+                                         "name":  "Northern Complex Coves",
+                                         "coord":  [
+                                                       53375,
+                                                       57213.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1629,
+                                         "name":  "Reserve Generator Site",
+                                         "coord":  [
+                                                       54513.6,
+                                                       57631.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1630,
+                                         "name":  "Damos Isle",
+                                         "coord":  [
+                                                       53336.2,
+                                                       58559.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1631,
+                                         "name":  "Calon Islet",
+                                         "coord":  [
+                                                       54311.3,
+                                                       56928.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1632,
+                                         "name":  "Invariant Enclave",
+                                         "coord":  [
+                                                       54469.6,
+                                                       58872.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1635,
+                                         "name":  "Griffonstone Buttresses",
+                                         "coord":  [
+                                                       52664.9,
+                                                       57700.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1636,
+                                         "name":  "Sargol Sea",
+                                         "coord":  [
+                                                       53949,
+                                                       58779.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1637,
+                                         "name":  "Strait of Panube",
+                                         "coord":  [
+                                                       53556.6,
+                                                       56927.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1638,
+                                         "name":  "Chukara Sea",
+                                         "coord":  [
+                                                       52492.4,
+                                                       57281.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1639,
+                                         "name":  "Western Complex",
+                                         "coord":  [
+                                                       53209.8,
+                                                       57731.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1640,
+                                         "name":  "The Ruined Paths",
+                                         "coord":  [
+                                                       53984.1,
+                                                       56536.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1643,
+                                         "name":  "Tyrulu Sea",
+                                         "coord":  [
+                                                       54700.8,
+                                                       56929.9
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "dk",
+                     "map_id":  1288,
+                     "name":  "Domain of Kourna",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Containing the Scarab Plague",
+                                       "title":  "Containing the Scarab Plague",
+                                       "revid":  3070116,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Collect spare parts from Awakened and Inquest to contribute to the assault",
+                                                      "Destroy the north control pylon",
+                                                      "Destroy the southeast control pylon",
+                                                      "Destroy the southwest control pylon",
+                                                      "Disable the Awakened Inquest cannon before it can fire",
+                                                      "Secure the western Awakened Inquest cannon",
+                                                      "Secure the northern Awakened Inquest cannon",
+                                                      "Secure the eastern Awakened Inquest cannon",
+                                                      "Help your allies secure key positions in the Awakened Inquest facility",
+                                                      "End the plague experiments"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Apizmic Grounds Waypoint",
+                                           "id":  2896,
+                                           "chat_link":  "[&BFALAAA=]",
+                                           "coord":  [
+                                                         66016.1,
+                                                         61284.5
+                                                     ],
+                                           "wiki_page":  "Bitterfly Bayou",
+                                           "wiki_revid":  3050842
+                                       },
+                                       {
+                                           "name":  "Allied Encampment Waypoint",
+                                           "id":  2903,
+                                           "chat_link":  "[&BFcLAAA=]",
+                                           "coord":  [
+                                                         64765.1,
+                                                         61579.3
+                                                     ],
+                                           "wiki_page":  "Allied Encampment",
+                                           "wiki_revid":  3160908
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1644,
+                                         "name":  "Front Line",
+                                         "coord":  [
+                                                       65134.7,
+                                                       62066.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1646,
+                                         "name":  "Bay of Gandara",
+                                         "coord":  [
+                                                       65108.3,
+                                                       63327.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1647,
+                                         "name":  "Allied Encampment",
+                                         "coord":  [
+                                                       64716.1,
+                                                       61683.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1648,
+                                         "name":  "Western Front",
+                                         "coord":  [
+                                                       64217.9,
+                                                       62215.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1650,
+                                         "name":  "Eastern Front",
+                                         "coord":  [
+                                                       66009.3,
+                                                       62501.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1651,
+                                         "name":  "Arkjok Farmlands",
+                                         "coord":  [
+                                                       64568.3,
+                                                       60729.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1652,
+                                         "name":  "Yohlon Bluffs",
+                                         "coord":  [
+                                                       65090.4,
+                                                       59976.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1653,
+                                         "name":  "Dabiji Hollows",
+                                         "coord":  [
+                                                       65404.6,
+                                                       61362.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1654,
+                                         "name":  "Veldrunner Drifts",
+                                         "coord":  [
+                                                       66675.2,
+                                                       60647.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1655,
+                                         "name":  "Kodonur Crossing",
+                                         "coord":  [
+                                                       66497.1,
+                                                       59984
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1656,
+                                         "name":  "Corsair Landing",
+                                         "coord":  [
+                                                       63917.4,
+                                                       62743.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1658,
+                                         "name":  "Elon Basin",
+                                         "coord":  [
+                                                       65368.7,
+                                                       60595.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1659,
+                                         "name":  "Gandara, the Moon Fortress",
+                                         "coord":  [
+                                                       64908.7,
+                                                       63100.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1660,
+                                         "name":  "Ntouka Pond",
+                                         "coord":  [
+                                                       63880.8,
+                                                       60603.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1661,
+                                         "name":  "Bitterfly Bayou",
+                                         "coord":  [
+                                                       66386.1,
+                                                       61553
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "jb",
+                     "map_id":  1301,
+                     "name":  "Jahai Bluffs",
+                     "timer":  "lws4-jb",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  90,
+                                          "starts_utc":  [
+                                                             "01:30",
+                                                             "03:30",
+                                                             "05:30",
+                                                             "07:30",
+                                                             "09:30",
+                                                             "11:30",
+                                                             "13:30",
+                                                             "15:30",
+                                                             "17:30",
+                                                             "19:30",
+                                                             "21:30",
+                                                             "23:30"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "lws4-jb"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Escorts",
+                                          "wiki_link":  "Dangerous Prey",
+                                          "duration_min":  15,
+                                          "starts_utc":  [
+                                                             "01:00",
+                                                             "03:00",
+                                                             "05:00",
+                                                             "07:00",
+                                                             "09:00",
+                                                             "11:00",
+                                                             "13:00",
+                                                             "15:00",
+                                                             "17:00",
+                                                             "19:00",
+                                                             "21:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  "[&BIMLAAA=]",
+                                          "timer":  "lws4-jb",
+                                          "chatlink_waypoint":  "Soul's Vendetta Waypoint"
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "Death-Branded Shatterer",
+                                          "wiki_link":  "Destroy the Death-Branded Shatterer",
+                                          "duration_min":  15,
+                                          "starts_utc":  [
+                                                             "01:15",
+                                                             "03:15",
+                                                             "05:15",
+                                                             "07:15",
+                                                             "09:15",
+                                                             "11:15",
+                                                             "13:15",
+                                                             "15:15",
+                                                             "17:15",
+                                                             "19:15",
+                                                             "21:15",
+                                                             "23:15"
+                                                         ],
+                                          "chatlink":  "[&BJMLAAA=]",
+                                          "timer":  "lws4-jb",
+                                          "chatlink_waypoint":  "Venta Pass Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Dangerous Prey",
+                                       "title":  "Dangerous Prey",
+                                       "revid":  3203295,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Find food in the garrison for hungry Awakened before they eat the wurms",
+                                                      "Protect the junundu from the invading Branded",
+                                                      "Escort the DERVs to the Shatterer Trenches",
+                                                      "Destroy the Death-Branded Shatterer"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Hunt the Hunter",
+                                       "title":  "Hunt the Hunter",
+                                       "revid":  2712610,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Collect and deliver lost supplies to Second Spear Koja",
+                                                      "Collect and deliver lost supplies to Second Spear Nimani",
+                                                      "Gather dolyak meat to use as bait for the Branded hydra",
+                                                      "Defeat the champion Branded hydra terrorizing supply routes"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Yatendi Village Waypoint",
+                                           "id":  2942,
+                                           "chat_link":  "[&BH4LAAA=]",
+                                           "coord":  [
+                                                         66572.2,
+                                                         58608.9
+                                                     ],
+                                           "wiki_page":  "Yatendi Village",
+                                           "wiki_revid":  3007006
+                                       },
+                                       {
+                                           "name":  "Soul's Vendetta Waypoint",
+                                           "id":  2947,
+                                           "chat_link":  "[&BIMLAAA=]",
+                                           "coord":  [
+                                                         64761.5,
+                                                         59142.4
+                                                     ],
+                                           "wiki_page":  "Pact Vanguard",
+                                           "wiki_revid":  2894718
+                                       },
+                                       {
+                                           "name":  "Venta Pass Waypoint",
+                                           "id":  2963,
+                                           "chat_link":  "[&BJMLAAA=]",
+                                           "coord":  [
+                                                         63986.3,
+                                                         57861
+                                                     ],
+                                           "wiki_page":  "Venta Pass",
+                                           "wiki_revid":  2996887
+                                       },
+                                       {
+                                           "name":  "Reclaimed Chantry Waypoint",
+                                           "id":  2969,
+                                           "chat_link":  "[&BJkLAAA=]",
+                                           "coord":  [
+                                                         66277.1,
+                                                         56515.4
+                                                     ],
+                                           "wiki_page":  "Reclaimed Chantry",
+                                           "wiki_revid":  3006978
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1664,
+                                         "name":  "???",
+                                         "coord":  [
+                                                       65536.9,
+                                                       57501.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1665,
+                                         "name":  "Argon Garrison",
+                                         "coord":  [
+                                                       65312.8,
+                                                       58785.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1666,
+                                         "name":  "Venta Pass",
+                                         "coord":  [
+                                                       64498.7,
+                                                       57764.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1667,
+                                         "name":  "Wurmhaven",
+                                         "coord":  [
+                                                       65666.7,
+                                                       59255.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1668,
+                                         "name":  "Sun's Refuge",
+                                         "coord":  [
+                                                       63923.8,
+                                                       58990.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1671,
+                                         "name":  "Displaced Towers",
+                                         "coord":  [
+                                                       65639.2,
+                                                       57807.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1672,
+                                         "name":  "Rilohn River",
+                                         "coord":  [
+                                                       67085.7,
+                                                       56872.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1673,
+                                         "name":  "Pact Vanguard",
+                                         "coord":  [
+                                                       64689.6,
+                                                       59159.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1674,
+                                         "name":  "Old Command Post",
+                                         "coord":  [
+                                                       64107,
+                                                       58293.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1675,
+                                         "name":  "Jungle Anomaly",
+                                         "coord":  [
+                                                       65243.8,
+                                                       57076.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1676,
+                                         "name":  "Ruined Procession",
+                                         "coord":  [
+                                                       63738,
+                                                       57097.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1677,
+                                         "name":  "Crescent's Prosperity",
+                                         "coord":  [
+                                                       65813,
+                                                       57135.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1678,
+                                         "name":  "Prosperity's Approach",
+                                         "coord":  [
+                                                       65870.6,
+                                                       57938.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1682,
+                                         "name":  "Fortress of Jahai",
+                                         "coord":  [
+                                                       66634.6,
+                                                       57809.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1683,
+                                         "name":  "Kodonur Temple",
+                                         "coord":  [
+                                                       66436.2,
+                                                       59270.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1684,
+                                         "name":  "Jahai Keep",
+                                         "coord":  [
+                                                       67003.7,
+                                                       57920.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1685,
+                                         "name":  "Central Brand Scar",
+                                         "coord":  [
+                                                       65013.6,
+                                                       58208.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1687,
+                                         "name":  "Eastern Brand Scar",
+                                         "coord":  [
+                                                       66143.4,
+                                                       58663.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1688,
+                                         "name":  "Reclaimed Chantry",
+                                         "coord":  [
+                                                       66498.8,
+                                                       56660.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1689,
+                                         "name":  "Yatendi Village",
+                                         "coord":  [
+                                                       66590.8,
+                                                       58512.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1690,
+                                         "name":  "Almorra's Stand",
+                                         "coord":  [
+                                                       64494.3,
+                                                       56785.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1691,
+                                         "name":  "Shattered Cliffs",
+                                         "coord":  [
+                                                       67027.4,
+                                                       58762.7
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "tp",
+                     "map_id":  1310,
+                     "name":  "Thunderhead Peaks",
+                     "timer":  "lws4-tp",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  45,
+                                          "starts_utc":  [
+                                                             "00:05",
+                                                             "01:00",
+                                                             "02:05",
+                                                             "03:00",
+                                                             "04:05",
+                                                             "05:00",
+                                                             "06:05",
+                                                             "07:00",
+                                                             "08:05",
+                                                             "09:00",
+                                                             "10:05",
+                                                             "11:00",
+                                                             "12:05",
+                                                             "13:00",
+                                                             "14:05",
+                                                             "15:00",
+                                                             "16:05",
+                                                             "17:00",
+                                                             "18:05",
+                                                             "19:00",
+                                                             "20:05",
+                                                             "21:00",
+                                                             "22:05",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "lws4-tp"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Thunderhead Keep",
+                                          "wiki_link":  "Thunderhead Keep (meta event)",
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "01:45",
+                                                             "03:45",
+                                                             "05:45",
+                                                             "07:45",
+                                                             "09:45",
+                                                             "11:45",
+                                                             "13:45",
+                                                             "15:45",
+                                                             "17:45",
+                                                             "19:45",
+                                                             "21:45",
+                                                             "23:45"
+                                                         ],
+                                          "chatlink":  "[&BLsLAAA=]",
+                                          "timer":  "lws4-tp",
+                                          "chatlink_waypoint":  "History's End Waypoint"
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "The Oil Floes",
+                                          "wiki_link":  null,
+                                          "duration_min":  15,
+                                          "starts_utc":  [
+                                                             "00:45",
+                                                             "02:45",
+                                                             "04:45",
+                                                             "06:45",
+                                                             "08:45",
+                                                             "10:45",
+                                                             "12:45",
+                                                             "14:45",
+                                                             "16:45",
+                                                             "18:45",
+                                                             "20:45",
+                                                             "22:45"
+                                                         ],
+                                          "chatlink":  "[&BKYLAAA=]",
+                                          "timer":  "lws4-tp",
+                                          "chatlink_waypoint":  "Revolution's Heart Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Thunderhead Keep (meta event)",
+                                       "title":  "Thunderhead Keep (meta event)",
+                                       "revid":  3175199,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Dialogue",
+                                                        "Event schedule",
+                                                        "Notes",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Clear the Branded from the keep",
+                                                      "Repair defenses and place mines!",
+                                                      "Repel invading Branded, and kill them near the charging crystals to fill the resonance crystal",
+                                                      "Defeat the Riftstalker (west)",
+                                                      "Defeat the Riftstalker (east)",
+                                                      "Defeat the Wrathbringer"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The Oil Floes",
+                                       "title":  "The Oil Floes",
+                                       "revid":  3066913,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Notes",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Help Miner Mikhail restore and defend the oil drills",
+                                                      "Use oil reclamation pumps to clean up the spills!",
+                                                      "Defeat Sulypix before it drains your reclaimed oil"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Revolution's Heart Waypoint",
+                                           "id":  2982,
+                                           "chat_link":  "[&BKYLAAA=]",
+                                           "coord":  [
+                                                         56733,
+                                                         37407.9
+                                                     ],
+                                           "wiki_page":  "Dredgeways",
+                                           "wiki_revid":  3028797
+                                       },
+                                       {
+                                           "name":  "Observation Deck Waypoint",
+                                           "id":  3001,
+                                           "chat_link":  "[&BLkLAAA=]",
+                                           "coord":  [
+                                                         56677.9,
+                                                         35196.4
+                                                     ],
+                                           "wiki_page":  "The Forge",
+                                           "wiki_revid":  3138634
+                                       },
+                                       {
+                                           "name":  "Moorage Waypoint",
+                                           "id":  3002,
+                                           "chat_link":  "[&BLoLAAA=]",
+                                           "coord":  [
+                                                         58149.9,
+                                                         36959.7
+                                                     ],
+                                           "wiki_page":  "Symphony's Haven",
+                                           "wiki_revid":  3112663
+                                       },
+                                       {
+                                           "name":  "History's End Waypoint",
+                                           "id":  3003,
+                                           "chat_link":  "[&BLsLAAA=]",
+                                           "coord":  [
+                                                         58328.5,
+                                                         35778.5
+                                                     ],
+                                           "wiki_page":  "Deldrimor Ruins",
+                                           "wiki_revid":  3112308
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1696,
+                                         "name":  "The Howling Cliffs",
+                                         "coord":  [
+                                                       56238.6,
+                                                       37188.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1698,
+                                         "name":  "Deldrimor Ruins",
+                                         "coord":  [
+                                                       58090.1,
+                                                       36093.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1699,
+                                         "name":  "Ice Floe",
+                                         "coord":  [
+                                                       57331.6,
+                                                       38151.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1701,
+                                         "name":  "The Weeping Crest",
+                                         "coord":  [
+                                                       57322.4,
+                                                       36176.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1702,
+                                         "name":  "The Auditorium",
+                                         "coord":  [
+                                                       56575.7,
+                                                       35886.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1703,
+                                         "name":  "Thunderhead Keep",
+                                         "coord":  [
+                                                       58661.2,
+                                                       35366.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1704,
+                                         "name":  "Hundar Pike",
+                                         "coord":  [
+                                                       57526.4,
+                                                       36881.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1705,
+                                         "name":  "Symphony's Haven",
+                                         "coord":  [
+                                                       58177,
+                                                       37333.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1706,
+                                         "name":  "Dredgeways",
+                                         "coord":  [
+                                                       57151.8,
+                                                       37518.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1707,
+                                         "name":  "The Grotto",
+                                         "coord":  [
+                                                       57700,
+                                                       35279.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1708,
+                                         "name":  "Dwarven Catacombs",
+                                         "coord":  [
+                                                       58848.7,
+                                                       36320.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1711,
+                                         "name":  "The Forge",
+                                         "coord":  [
+                                                       56490.7,
+                                                       35094.7
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "df",
+                     "map_id":  1317,
+                     "name":  "Dragonfall",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "The Battle of Dragonfall",
+                                       "title":  "The Battle of Dragonfall",
+                                       "revid":  3179690,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Walkthrough",
+                                                        "Meta events",
+                                                        "[[Mist Warden Camp Operations]]",
+                                                        "[[Olmakhan Camp Operations]]",
+                                                        "[[Crystal Bloom Camp Operations]]",
+                                                        "Miscellaneous Camp events",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Help Logan and Rytlock establish a camp to the southeast",
+                                                      "Assist the Mist Wardens in disrupting local Brandstorms",
+                                                      "Defend the Pact as they escort the DERV to the Mist Wardens",
+                                                      "Defeat the champion elemental",
+                                                      "Escort Melandru's Tears to the Olmakhan camp",
+                                                      "Collect Melandru's Tears throughout Melandru's Lost Domain",
+                                                      "Clear a landing zone for the Pact",
+                                                      "Test the ley reflectors",
+                                                      "Help Rox and Boticca establish a camp to the southwest",
+                                                      "Assist the Olmakhan in disrupting local Brandstorms",
+                                                      "Defend the Olmakhan as they escort the effigy",
+                                                      "Defeat the Arbiter of the Dead",
+                                                      "Escort Soul Binders to the Crystal Bloom camp",
+                                                      "Collect Soul Binders throughout the Underworld",
+                                                      "Use Soul Binders to catch and kill fast-moving Branded enemies",
+                                                      "Mount up to test Soul Binders on floating Branded debris",
+                                                      "Help Zaeim and Caithe establish a camp to the northwest",
+                                                      "Assist the Crystal Bloom in disrupting local Brandstorms",
+                                                      "Defend the Crystal Bloom as they escort the abomination to their camp",
+                                                      "Defeat the champion abyssal",
+                                                      "Escort Eternal Embers to the Olmakhan camp",
+                                                      "Collect Eternal Embers",
+                                                      "Use Eternal Embers to destroy the Crystal Assemblers",
+                                                      "Use Eternal Embers to destroy Branded turrets",
+                                                      "Cull nearby enemies",
+                                                      "Defend the patrol!",
+                                                      "Rescue the downed charr pilot",
+                                                      "Stop the Branded Mender from collecting magic for Kralkatorrik",
+                                                      "Defeat the Branded storm elemental and cull the Branded from the area",
+                                                      "Defend the bridge",
+                                                      "Find salvaged parts to repair the bridge"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Olmakhan Camp Operations",
+                                       "title":  "Olmakhan Camp Operations",
+                                       "revid":  3179694,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Camp Influence",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Help Rox and Boticca establish a camp to the southwest",
+                                                      "Assist the Olmakhan in disrupting local Brandstorms",
+                                                      "Collect Soul Binders throughout the Underworld",
+                                                      "Use Soul Binders to catch and kill fast-moving Branded enemies",
+                                                      "Mount up to test Soul Binders on floating Branded debris",
+                                                      "Defend the Olmakhan as they escort the effigy",
+                                                      "Defeat the Arbiter of the Dead",
+                                                      "Cull nearby enemies",
+                                                      "Defend the patrol!",
+                                                      "Rescue the downed charr pilot",
+                                                      "Stop the Branded Mender from collecting magic for Kralkatorrik",
+                                                      "Defeat the Branded storm elemental and cull the Branded from the area",
+                                                      "Escort Eternal Embers to the Olmakhan camp",
+                                                      "Escort Melandru's Tears to the Olmakhan camp"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Crystal Bloom Camp Operations",
+                                       "title":  "Crystal Bloom Camp Operations",
+                                       "revid":  3179695,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Camp Influence",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Help Zaeim and Caithe establish a camp to the northwest",
+                                                      "Assist the Crystal Bloom in disrupting local Brandstorms",
+                                                      "Collect Eternal Embers",
+                                                      "Use Eternal Embers to destroy the Crystal Assemblers",
+                                                      "Use Eternal Embers to destroy Branded turrets",
+                                                      "Defend the Crystal Bloom as they escort the abomination to their camp",
+                                                      "Defeat the champion abyssal",
+                                                      "Cull nearby enemies",
+                                                      "Defend the patrol!",
+                                                      "Rescue the downed charr pilot",
+                                                      "Stop the Branded Mender from collecting magic for Kralkatorrik",
+                                                      "Defeat the Branded storm elemental and cull the Branded from the area",
+                                                      "Escort Soul Binders to the Crystal Bloom camp"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Mist Warden Camp Operations",
+                                       "title":  "Mist Warden Camp Operations",
+                                       "revid":  3179693,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Camp Influence",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Assist the Mist Wardens in disrupting local Brandstorms",
+                                                      "Collect Melandru's Tears throughout Melandru's Lost Domain",
+                                                      "Clear a landing zone for the Pact",
+                                                      "Defend the Pact as they escort the DERV to the Mist Wardens",
+                                                      "Defeat the champion elemental",
+                                                      "Cull nearby enemies",
+                                                      "Defend the patrol!",
+                                                      "Rescue the downed charr pilot",
+                                                      "Stop the Branded Mender from collecting magic for Kralkatorrik",
+                                                      "Defeat the Branded storm elemental and cull the Branded from the area"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Break the Crystal Dragon",
+                                       "title":  "Break the Crystal Dragon",
+                                       "revid":  3179688,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Protect the engineers while they install ley reflectors in the Burning Forest",
+                                                      "Protect the engineers while they install ley reflectors in Melandru's Lost Domain",
+                                                      "Protect the engineers while they install ley reflectors in the Underworld",
+                                                      "Defend allies as they construct a Brandstorm disruptor",
+                                                      "Defend your allies as they construct a Brandstorm disruptor",
+                                                      "Engage Kralkatorrik"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "The Underworld Waypoint",
+                                           "id":  3025,
+                                           "chat_link":  "[&BNELAAA=]",
+                                           "coord":  [
+                                                         44863.7,
+                                                         50382
+                                                     ],
+                                           "wiki_page":  "Olmakhan Camp",
+                                           "wiki_revid":  2810401
+                                       },
+                                       {
+                                           "name":  "Melandru's Lost Domain Waypoint",
+                                           "id":  3026,
+                                           "chat_link":  "[&BNILAAA=]",
+                                           "coord":  [
+                                                         46579,
+                                                         50768.9
+                                                     ],
+                                           "wiki_page":  "Mist Warden Camp",
+                                           "wiki_revid":  2895790
+                                       },
+                                       {
+                                           "name":  "Pact Command Waypoint",
+                                           "id":  3038,
+                                           "chat_link":  "[&BN4LAAA=]",
+                                           "coord":  [
+                                                         46814,
+                                                         48720
+                                                     ],
+                                           "wiki_page":  "Pact Command",
+                                           "wiki_revid":  2875040
+                                       },
+                                       {
+                                           "name":  "Burning Forest Waypoint",
+                                           "id":  3046,
+                                           "chat_link":  "[&BOYLAAA=]",
+                                           "coord":  [
+                                                         44341.9,
+                                                         48961.8
+                                                     ],
+                                           "wiki_page":  "Crystal Bloom Camp",
+                                           "wiki_revid":  2674309
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1715,
+                                         "name":  "Mist Warden Camp",
+                                         "coord":  [
+                                                       46687.5,
+                                                       50864.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1716,
+                                         "name":  "Umbral Battlegrounds",
+                                         "coord":  [
+                                                       45510.3,
+                                                       48795.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1718,
+                                         "name":  "Olmakhan Camp",
+                                         "coord":  [
+                                                       44928.4,
+                                                       50424
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1719,
+                                         "name":  "Dragon's Causeway",
+                                         "coord":  [
+                                                       46061,
+                                                       48909.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1723,
+                                         "name":  "Crystal Bloom Camp",
+                                         "coord":  [
+                                                       44256.8,
+                                                       49041.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1725,
+                                         "name":  "Pact Command",
+                                         "coord":  [
+                                                       46849.1,
+                                                       48825.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1726,
+                                         "name":  "Virulent Wastes",
+                                         "coord":  [
+                                                       44893.9,
+                                                       49174.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1727,
+                                         "name":  "Crystal Wing",
+                                         "coord":  [
+                                                       47276.5,
+                                                       49866.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1728,
+                                         "name":  "Scorched Cliffs",
+                                         "coord":  [
+                                                       44732.1,
+                                                       48674.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1729,
+                                         "name":  "Mosswood",
+                                         "coord":  [
+                                                       46344.2,
+                                                       50596.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1730,
+                                         "name":  "Sky's Reach",
+                                         "coord":  [
+                                                       45253.9,
+                                                       50720.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1731,
+                                         "name":  "Melandru's Chalice",
+                                         "coord":  [
+                                                       47067.1,
+                                                       50601
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1732,
+                                         "name":  "Gnarlgrove",
+                                         "coord":  [
+                                                       46345.8,
+                                                       49574
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1733,
+                                         "name":  "Grenth's Teeth",
+                                         "coord":  [
+                                                       44601,
+                                                       50834.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1734,
+                                         "name":  "Wing's Shadow",
+                                         "coord":  [
+                                                       44942.6,
+                                                       49937.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1735,
+                                         "name":  "Necrotic Coast",
+                                         "coord":  [
+                                                       44358,
+                                                       50209.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1736,
+                                         "name":  "The Skein",
+                                         "coord":  [
+                                                       46949.2,
+                                                       49461.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1737,
+                                         "name":  "Dragon's Snare",
+                                         "coord":  [
+                                                       45594.4,
+                                                       49873.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1738,
+                                         "name":  "Ember Gate",
+                                         "coord":  [
+                                                       44271.9,
+                                                       49537.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1740,
+                                         "name":  "Howling Gate",
+                                         "coord":  [
+                                                       45808.4,
+                                                       50625.6
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+                     "No wiki page for the area 'Mordant Crescent<br>Great Hall'",
+                     "Map Sandswept Isles: the GW2 API says region 12 on floor 1, the floor data has it in region 12 of floor 49",
+                     "Map Domain of Kourna: the GW2 API says region 12 on floor 1, the floor data has it in region 12 of floor 49",
+                     "Map Jahai Bluffs: the GW2 API says region 12 on floor 1, the floor data has it in region 12 of floor 49",
+                     "No wiki page for the area '???'",
+                     "Map Dragonfall: the GW2 API says region 12 on floor 1, the floor data has it in region 12 of floor 49"
+                 ]
+}

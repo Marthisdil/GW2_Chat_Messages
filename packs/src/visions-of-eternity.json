@@ -1,0 +1,299 @@
+{
+  "pack": "visions-of-eternity",
+  "folder": "Visions of Eternity",
+  "maps": [
+    {
+      "key": "ss",
+      "map_id": 1595,
+      "timer": "voe-ss",
+      "pages": [
+        "Hammerhart Rumble!"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sw",
+      "map_id": 1593,
+      "timer": "voe-sw",
+      "pages": [
+        "Secrets of the Weald",
+        "The Basilica Vaults"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "eg",
+      "map_id": 1622,
+      "timer": "voe-eg",
+      "pages": [
+        "Shackles of the Ancients",
+        "The Temple of Abnegation"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "lh",
+      "map_id": 1633,
+      "timer": "voe-lh",
+      "pages": [
+        "Depths of Cruelty"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "ss",
+      "name": "Shipwreck Strand: Hammerhart Rumble",
+      "pages": [
+        "Hammerhart Rumble!"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Hammerhart Rumble soon at Twisting Hollows! Join the squad at Pub Canach <<wp:Pub Canach Waypoint>> The \"Found\" teleporter in the pub storage area gets you there fast."
+            }
+          ]
+        },
+        {
+          "name": "Polarity",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jessica and Jimmy share one health bar. Check your magnetic charge (plus or minus) and take the matching teleporter: the wrong charge does no damage."
+            }
+          ]
+        },
+        {
+          "name": "Swaps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Your charge changes every 25%: swap arenas, and break the defiance bars on the two conduit domes in the middle."
+            }
+          ]
+        },
+        {
+          "name": "Last stand",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "At 25% both bosses come back to the middle arena. Watch the timer: when it runs out, jump into the water before the machine explodes."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Hammerharts are down! Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Starlit Weald: Secrets of the Weald",
+      "pages": [
+        "Secrets of the Weald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Secrets of the Weald soon at the Cloister of Stars! Join the squad at Priory Expedition <<wp:Priory Expedition Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Excavators",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split to the north, east and south excavators. Stand in the rotating blue field to hurt them. Break the defiance bar at 50%, kill the golems at 75% and 25%."
+            }
+          ]
+        },
+        {
+          "name": "Excavator timing",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "All three excavators must die within 30 seconds of the first one, or they repair. Hold at low health and finish together."
+            }
+          ]
+        },
+        {
+          "name": "Seneschal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllian: if you become a bunny, jump to collect the floating orbs, then break her defiance bar."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Secrets of the Weald done! Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "eg",
+      "name": "Eternity's Garden: Shackles of the Ancients",
+      "pages": [
+        "Shackles of the Ancients"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Shackles of the Ancients soon in Eternity's Garden! Join the squad, we gather at Pilgrim's Rest <<wp:Pilgrim's Rest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "The Forge",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split to the western, northern and eastern chambers: capture and hold all three, then kill the Inquest champions."
+            }
+          ]
+        },
+        {
+          "name": "Repairs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Repair the western, southern and eastern conduits, then gather in the middle of the forge and destroy the All Seer's chains."
+            }
+          ]
+        },
+        {
+          "name": "The All Seer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Release souls from the feretories and kill the enhanced creatures to sever the six chains."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The All Seer is subdued. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lh",
+      "name": "Leyspring Hollows: Depths of Cruelty",
+      "pages": [
+        "Depths of Cruelty"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Depths of Cruelty soon in Leyspring Hollows! Join the squad at the Hall of Assemblage <<wp:Hall of Assemblage Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Rifts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split in 3: Doyen's Adytum <<wp:Doyen's Adytum Waypoint>>, Auguratorium and Ley Distributary. Capture the three zones at your site."
+            }
+          ]
+        },
+        {
+          "name": "Golem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hold your rift while the others fight the golem in the Navarium Core. It kicks the arena out at 75% and 50%: rotate in. Everyone joins at 25%."
+            }
+          ]
+        },
+        {
+          "name": "Experiments",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split in 2 for the middle platforms: Project 5388 and Subject Gamma. Then rescue the captives."
+            }
+          ]
+        },
+        {
+          "name": "Kuda",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Head to the upper platform for Kuda and her creation!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kuda is beaten! The map closes soon: loot and leave. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

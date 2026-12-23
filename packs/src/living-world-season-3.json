@@ -1,0 +1,409 @@
+{
+  "pack": "living-world-season-3",
+  "folder": "Living World Season 3",
+  "maps": [
+    {
+      "key": "bf",
+      "map_id": 1165,
+      "pages": [
+        "Bloodstone Maw (meta event)",
+        "Fragmented Wastes (meta event)",
+        "The spirits mostly come out at night. Mostly..."
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bt",
+      "map_id": 1178,
+      "pages": [
+        "Beacons of Koda"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "ld",
+      "map_id": 1185,
+      "timer": "lws3-ld",
+      "pages": [
+        "Lake Doric White Mantle Control"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "sl",
+      "map_id": 1203,
+      "pages": [
+        "Orrian Shrine Power Grid"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "dr",
+      "map_id": 1195,
+      "pages": [
+        "Cull the destroyers"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "bf",
+      "name": "Bloodstone Fen: Bloodstone Maw",
+      "pages": [
+        "Bloodstone Maw (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bloodstone Maw in Bloodstone Fen! Join the squad, waypoint Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Constructs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the jade constructs before they drain the bloodstone (four locations)."
+            }
+          ]
+        },
+        {
+          "name": "Guardian",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Disperse the Unbound Guardian at the bottom of the maw. If all jade bosses fall, a legendary one appears in the Cavern of Unseen Lights."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Done. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Bloodstone Fen: Fragmented Wastes",
+      "pages": [
+        "Fragmented Wastes (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Fragmented Wastes rifts in Bloodstone Fen! Join the squad, waypoint Ground Zero <<wp:Ground Zero Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Rifts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Close all eight rifts: kill the beasts that come out of the blazing, frigid and rumbling rifts."
+            }
+          ]
+        },
+        {
+          "name": "Elemental",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "All rifts closed: kill the enormous bloodstone elemental at Bloodstone's Shell!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Bloodstone Fen: Spirits of the Canyons",
+      "pages": [
+        "The spirits mostly come out at night. Mostly..."
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Haunted Canyons spirits in Bloodstone Fen (night meta): join the squad! Waypoint Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Exorcise",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "At night: exorcise the angered spirits in the canyons."
+            }
+          ]
+        },
+        {
+          "name": "Spirits",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beat the angry spirits in turn: Ehrin, Nyle, Josa and Lloyd, then escort Alari Doubleblade."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The canyons are quiet. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bt",
+      "name": "Bitterfrost: Beacons of Koda",
+      "pages": [
+        "Beacons of Koda"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Beacons of Koda in Bitterfrost Frontier! Join the squad, waypoint Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Light",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Light the nine braziers of Koda before the storm arrives, and keep them lit."
+            }
+          ]
+        },
+        {
+          "name": "Blizzard",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jormag's blizzard: split up, keep defending and relighting the braziers."
+            }
+          ]
+        },
+        {
+          "name": "Champions",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill Jormag's nine champions and keep the braziers lit!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Koda's Flame burns bright: use it to find treasures in the ice. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ld",
+      "name": "Lake Doric: White Mantle Control",
+      "pages": [
+        "Lake Doric White Mantle Control"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Saidra"
+        },
+        {
+          "segment": 2,
+          "label": "Loamhurst"
+        },
+        {
+          "segment": 3,
+          "label": "Noran"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Lake Doric settlement fights: join the squad! The target is announced 5 minutes before it starts. Doric's Landing <<wp:Doric's Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Settlements",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saidra's Haven <<wp:Doric's Landing Waypoint>> New Loamhurst <<wp:Lakeside Bazaar Waypoint>> Noran's Homestead <<wp:Red Leaf Retreat Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fight",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend or retake the announced settlement. Everyone to it!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Well fought. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sl",
+      "name": "Siren's Landing: Shrine Power Grid",
+      "pages": [
+        "Orrian Shrine Power Grid"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Orrian Shrine Power Grid in Siren's Landing! Join the squad, waypoint Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Power",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split into four: power the northeast, northwest, southeast and southwest shrines."
+            }
+          ]
+        },
+        {
+          "name": "Defend",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend the four shrines and keep the grid powered."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The grid is restored. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dr",
+      "name": "Draconis Mons: Cull the Destroyers",
+      "pages": [
+        "Cull the destroyers"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cull the destroyers in Draconis Mons! Join the squad, waypoint Mariner Landing <<wp:Mariner Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Amassing",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thin out the amassing destroyers (seven groups)."
+            }
+          ]
+        },
+        {
+          "name": "Burrows",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the burrow clusters and the champions guarding them (four)."
+            }
+          ]
+        },
+        {
+          "name": "Lieutenants",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill both destroyer lieutenants in the Boiling Sea, west and east."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The destroyers are culled. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
