@@ -1476,7 +1476,7 @@ triage stands as first written.
 - **Finding:** both open the clipboard (up to 200 ms of tries) and empty it without comparing the sequence number
   with the one that was read. What another program put there in between is lost, and the older text
   is put back.
-- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything.
   Proposed: pass the expected number in, checked with the clipboard open, as `Clear` does.
 - **Status:** Open.
 
@@ -1487,7 +1487,7 @@ triage stands as first written.
 - **Severity:** Info (microseconds). **Where:** `src/Clipboard.cpp`, `Write`.
 - **Finding:** the number that marks our own text is read after `CloseClipboard`. A program writing right then
   would have its contents taken for ours, and pasted.
-- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything.
   Proposed: also check that we still own the clipboard before the press.
 - **Status:** Open.
 
@@ -1498,7 +1498,7 @@ triage stands as first written.
 - **Severity:** Low (HTML without plain text is rare). **Where:** `src/PasteRules.cpp`, `Check`.
 - **Finding:** "HTML Format" and "DataObject" count as describing the text beside them. With no text beside them
   the clipboard counts as empty, and is emptied by the paste.
-- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything.
   Proposed: refuse HTML without plain text.
 - **Status:** Open.
 
@@ -1508,7 +1508,7 @@ triage stands as first written.
   (clearing the clipboard, todo 1g). By reading the code.
 - **Severity:** Info (the key is let go at once, and nothing is sent). **Where:** `src/Sender.cpp`, `PasteText`.
 - **Finding:** the same order of checks as SEC-077, at the press.
-- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything.
   Proposed: check the stop flag before the press too.
 - **Status:** Open.
 
@@ -1519,7 +1519,7 @@ triage stands as first written.
 - **Severity:** Info (a log entry, not security). **Where:** `src/Ui.cpp`, `SendMacro`.
 - **Finding:** `SendMacro` takes in an ended send first, but one ending right after that, before `Sender::Start`,
   has its status overwritten. The "Clipboard cleared" note would be lost with it.
-- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything. 
+- **Decision:** not decided. It was there before the PR and acts with the setting off too, where PR #290 was not to change anything.
   Proposed: keep the last ended result apart from the current status.
 - **Status:** Open.
 
