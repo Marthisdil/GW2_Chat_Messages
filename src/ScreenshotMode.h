@@ -124,7 +124,7 @@ namespace ScreenshotMode
 
     struct WindowSetup
     {
-        const char* Name;
+        const char* Name = nullptr;
         Box         At;           // at the default text size
         bool        Open = false; // the library and settings windows only; the others open by hand
     };
@@ -145,7 +145,7 @@ namespace ScreenshotMode
     bool ByHandGroup(const std::string& aTitle);
 
     // A group's library, made new each time, and the settings that go with it.
-    struct Demo
+    struct Demo // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC set move allocates)
     {
         MacroTree::Tree Library;
         uint64_t        Selected = 0; // the macro or folder shown in the editor (0: none)
