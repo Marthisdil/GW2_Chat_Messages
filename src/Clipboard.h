@@ -30,8 +30,6 @@ namespace Clipboard
     // Whether Saved can be put back whole: Opened, and Empty or readable Text that isn't too big.
     bool CanKeep(const Saved& aSaved);
 
-    uint32_t Sequence(); // GetClipboardSequenceNumber
-
     // The clipboard's owner while our text is on it: a message-only window of our own on the
     // calling thread, so the game's window never owns our text. Another program that empties the
     // clipboard sends it a message and waits for the answer, so the thread calls Pump() while it

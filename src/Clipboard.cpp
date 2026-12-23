@@ -87,8 +87,6 @@ namespace Clipboard
         return aSaved.Kind == PasteRules::EClip::Text && !aSaved.TooBig && !aSaved.Unreadable;
     }
 
-    uint32_t Sequence() { return GetClipboardSequenceNumber(); }
-
     Owner::Owner()
         : m_Hwnd(CreateWindowExW(0, L"STATIC", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, nullptr, nullptr))
     {
