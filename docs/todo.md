@@ -1548,7 +1548,7 @@ player submits it: a web service of our own, or a token in the DLL, were decided
 Found on the way: GitHub can't pre-fill a dropdown, and its sign-in page has the tightest limit.
 In-game checks AI3 to AI7 and N4; screenshots #102 and #103. Advanced options: no.
 
-### v) ~~Special character picker, with the paste list~~ (added 2026-11-20, owner; decided 2026-12-12 and 2026-12-23, owner; built 2026-12-23, [PR #PRNUM](https://github.com/Marthisdil/GW2_Chat_Messages/pull/PRNUM); was 3i, and part 2 of 3a)
+### v) ~~Special character picker, with the paste list~~ (added 2026-11-20, owner; decided 2026-12-12 and 2026-12-23, owner; built 2026-12-23, [PR #312](https://github.com/Marthisdil/GW2_Chat_Messages/pull/312); was 3i, and part 2 of 3a)
 
 Details: `docs/design.md`, "Special character picker"; what's in it and what's left out:
 `docs/reference/gw2-chat-characters.md`. Names are English only for now (section 4, "Brainstorm:
