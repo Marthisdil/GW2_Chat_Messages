@@ -437,17 +437,17 @@ namespace
         {
             if (std::string why = PasteNotReady(owner); !why.empty()) return why;
             if (s_Stop) return TR("Stopped."); // the addon unloads: nothing is sent, so nothing is lost
-            const Clipboard::ECleared cleared = Clipboard::Clear(owner.Hwnd(), saved.Seq);
-            if (cleared == Clipboard::ECleared::Failed)
+            const Clipboard::EResult cleared = Clipboard::Clear(owner.Hwnd(), saved.Seq);
+            if (cleared == Clipboard::EResult::Failed)
                 return TR("it's pasted into chat, and your clipboard couldn't be cleared (another program is using it). Try again in a moment.");
-            if (cleared == Clipboard::ECleared::Done)
+            if (cleared == Clipboard::EResult::Done)
             {
                 s_Cleared = saved.Lost;
                 LogF(LOGL_INFO, "Paste: the clipboard was cleared (%s), as the player's setting says.",
                      saved.Lost == PasteRules::ELost::Picture ? "a picture" : saved.Lost == PasteRules::ELost::File ? "a file" : "not text");
                 saved = Clipboard::Read();
             }
-            if (cleared == Clipboard::ECleared::Changed || saved.Kind == PasteRules::EClip::Other)
+            if (cleared == Clipboard::EResult::Changed || saved.Kind == PasteRules::EClip::Other)
                 return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
             if (std::string why = ClipboardRefusal(saved); !why.empty()) return why;
         }
@@ -463,9 +463,11 @@ namespace
             void Run()
             {
                 if (Ours == 0) return;
-                uint32_t seq = 0;
-                if (Clipboard::Sequence() != Ours) LogF(LOGL_INFO, "Paste: the clipboard was changed by something else, so it was left as it is.");
-                else if (!Clipboard::PutBack(Owner.Hwnd(), Saved, seq))
+                // Compared again inside PutBack, with the clipboard open: opening it can take a while.
+                Clipboard::EResult r = Clipboard::EResult::Changed;
+                if (Clipboard::Sequence() == Ours) r = Clipboard::PutBack(Owner.Hwnd(), Saved, Ours);
+                if (r == Clipboard::EResult::Changed) LogF(LOGL_INFO, "Paste: the clipboard was changed by something else, so it was left as it is.");
+                else if (r == Clipboard::EResult::Failed)
                 {
                     Failed = true;
                     LogF(LOGL_WARNING, "Paste: the clipboard's previous contents could not be put back.");
@@ -474,8 +476,11 @@ namespace
             }
         } back{owner, saved};
 
-        if (!Clipboard::Write(owner.Hwnd(), Clipboard::FromUtf8(aUtf8), back.Ours))
-            return TR("the line couldn't be put on the clipboard to paste it.");
+        // Only over what was read above: something copied since then is never lost.
+        const Clipboard::EResult written = Clipboard::Write(owner.Hwnd(), Clipboard::FromUtf8(aUtf8), saved.Seq, back.Ours);
+        if (written == Clipboard::EResult::Changed)
+            return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
+        if (written != Clipboard::EResult::Done) return TR("the line couldn't be put on the clipboard to paste it.");
 
         // Right before the press: nothing held down, only into our chat box, and only our text.
         if (std::string why = PasteNotReady(owner); !why.empty()) return why;

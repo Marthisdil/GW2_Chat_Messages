@@ -36,6 +36,7 @@ void RunButtonPickerTests();
 void RunRandomLineTests();
 void RunCodePageTests();
 void RunPasteRulesTests();
+void RunClipboardTests();
 void RunCharLabTests();
 void RunCursorSizeTests();
 void RunChatWaitTests();
@@ -91,6 +92,7 @@ int main()
     RunRandomLineTests();
     RunCodePageTests();
     RunPasteRulesTests();
+    RunClipboardTests();
     RunCharLabTests();
     RunCursorSizeTests();
     RunChatWaitTests();
