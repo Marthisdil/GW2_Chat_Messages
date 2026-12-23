@@ -42,7 +42,7 @@ namespace MacroTree
     constexpr size_t kMaxExtraValues   = 256;
     constexpr size_t kMaxChannelKeyLen = 32; // an unknown channel's name, as kept
     constexpr size_t kMaxLines = 50; // lines in one macro
-    constexpr size_t kMaxNoteLength = 1000; // bytes of UTF-8 in a macro's note (never sent)
+    constexpr size_t kMaxNoteLength = 1000; // bytes of UTF-8 in a macro's or chain's note (never sent)
     constexpr size_t kMaxNoteLines  = 10;   // lines in a note; later line breaks become spaces
     constexpr size_t kMaxPinned     = 10;   // pinned favourites, at most (the same as QuickLists::kMaxFavourites)
     constexpr size_t kMaxColourKeyLen = 24; // a folder colour's key, as kept (FolderColours.h)
@@ -124,7 +124,8 @@ namespace MacroTree
         std::string       LinkFile;
         Hotkey::Combo     Hotkey;   // empty = none
         int               CooldownSec = 0; // hotkey cooldown, 0 = off, at most Cooldown::kMaxSec
-        std::string       Note;     // what it's for, shown in the editor and the quick menu; never sent
+        std::string       Note;     // what it's for, shown in the editor and the quick menu; never sent.
+                                    // A chain can have one too (saved as "chain_note"); a folder can't.
         // "Send one line at random": each send picks one line with text (src/RandomLine.*), saved
         // as "random_line": true (left out when off).
         bool              RandomLine = false;
@@ -147,9 +148,12 @@ namespace MacroTree
     bool InChains(const Node& aNode);
     // The chain a macro is in, or nullptr (a macro in the library, or not a macro).
     const Node* ChainOf(const Node& aNode);
-    // What a macro loses on going into a chain: its hotkey, cooldown and favourite mark (the caller
-    // unpins it: Tree::Move and the copies do).
+    // What a macro loses on going into a chain: its hotkey, cooldown, favourite mark (the caller
+    // unpins it: Tree::Move and the copies do) and "Send one line at random" (a step sends every line).
     void StripForChain(Node& aMacro);
+    // Whether a send of this macro picks one line at random: never for a chain's step, even if
+    // its RandomLine was left on somehow.
+    bool SendsRandomLine(const Node& aMacro);
 
     // Result of an edit. On failure, Error says why in words the user can read.
     struct Result
@@ -289,7 +293,7 @@ namespace MacroTree
         Result Delete(Node& aNode);
         // Move aNode before/after aTarget (in aTarget's folder) or into aTarget (a folder, appended).
         // A macro can move between the library and a chain (going into a chain it loses its
-        // hotkey, cooldown and favourite mark, and coming out gets none back); folders and chains
+        // hotkey, cooldown, favourite mark and random line, and coming out gets none back); folders and chains
         // stay in their own tree, a chain holds only macros and a macro in the Chains tree is
         // always in a chain.
         Result Move(Node& aNode, Node& aTarget, EDrop aDrop);

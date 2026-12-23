@@ -34,6 +34,7 @@
             "type": "chain",
             "id": "0000000000000110",
             "name": "Meta formups",
+            "chain_note": "Starts at 01:00 UTC\nUpdated 2026-12-22",
             "expanded": true,
             "map_ids": [1452],
             "children": [

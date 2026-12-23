@@ -43,7 +43,8 @@ The **Note** section is a box for what the macro is for, or when to use it ("Bef
 needs a commander tag"). It's never typed into chat. You see it in grey above the lines when you
 hover over the macro in the [quick menu](Sending-Macros#quick-menu), and the library's
 [search](The-Macro-Library#search) finds it. A note can have up to 10 lines and 1000 bytes
-(about 1000 letters, fewer with accents); it's exported and imported with the macro.
+(about 1000 letters, fewer with accents); it's exported and imported with the macro. A
+[chain](Chained-Macros#a-chains-note) can have a note too.
 
 <!-- screenshot: editor-note.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a macro's editor with a note.*
@@ -81,6 +82,9 @@ has 5 lines: each send picks one of the 5.
   [Import and export](Import-and-Export)).
 
 The starter library has one to try: Examples > Basics > **Welcome (random)**.
+
+A macro in a [chain](Chained-Macros) doesn't have this box: a chain's step always sends all its
+lines.
 
 <!-- screenshot: random-line.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the editor with Send one line at random ticked, and the tag in the library.*

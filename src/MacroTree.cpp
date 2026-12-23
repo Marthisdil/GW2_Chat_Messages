@@ -122,7 +122,7 @@ namespace MacroTree
         constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned", "chains"};
         constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
-                                             "random_line"};
+                                             "random_line", "chain_note"};
         constexpr const char* kLineKeys[] = {"channel", "message", "whisper_to", "squad_broadcast"};
         constexpr const char* kRootKeys[] = {"children"}; // the "root" object itself
         constexpr const char* kChainsKeys[] = {"children", "trash"}; // the "chains" object itself
@@ -184,6 +184,10 @@ namespace MacroTree
             if (!n.MapIds.empty()) j["map_ids"] = n.MapIds;
             if (n.IsFolder())
             {
+                // Not "note": the versions with chains but without this (up to 2026.12.17.1920) know that
+                // name as a macro's, so they'd drop it from a chain and save without it. One they
+                // don't know is kept (Extra).
+                if (n.IsChain() && !n.Note.empty()) j["chain_note"] = n.Note;
                 j["expanded"] = n.Expanded;
                 json children = json::array();
                 for (const auto& c : n.Children) children.push_back(NodeJson(*c));
@@ -339,6 +343,15 @@ namespace MacroTree
                     // Not value(): it throws on a wrongly typed key. Missing or not a bool = open.
                     auto ex = jc.find("expanded");
                     node->Expanded = ex == jc.end() || !ex->is_boolean() || ex->get<bool>();
+                    if (chain)
+                    {
+                        // Maybe someone else's: never sent, but drawn, so it's cleaned and capped.
+                        bool cut = false;
+                        node->Note = Tree::CleanNote(StringField(jc, "chain_note"), &cut);
+                        if (cut)
+                            Warn(Localization::Fmt(TR("Chain \"%s\": its note was longer than %zu bytes and was shortened."),
+                                                   node->Name.c_str(), kMaxNoteLength));
+                    }
                     ParseChildren(jc, *node, aLevel + 1);
                 }
                 else
@@ -365,7 +378,8 @@ namespace MacroTree
                 if (InChainsTree)
                 {
                     // Nothing in the Chains tree is a favourite, and a chain's macro has no hotkey
-                    // or cooldown (only a hand-edited file has them).
+                    // or cooldown (only a hand-edited file has them) and sends every line (a file
+                    // from before 2026-12-22 can say "random_line").
                     node->Favourite = false;
                     if (node->IsMacro() && !node->Hotkey.Empty() && !WarnedChainHotkey)
                     {
@@ -698,7 +712,10 @@ namespace MacroTree
         aMacro.Hotkey      = Hotkey::Combo();
         aMacro.CooldownSec = 0;
         aMacro.Favourite   = false;
+        aMacro.RandomLine  = false;
     }
+
+    bool SendsRandomLine(const Node& aMacro) { return aMacro.RandomLine && !InChains(aMacro); }
 
     int Tree::FolderLevel(const Node& aNode)
     {
@@ -1022,10 +1039,10 @@ namespace MacroTree
         copy->MapIds     = aMacro.MapIds;
         copy->Lines      = aMacro.Lines;
         copy->Note       = aMacro.Note;
-        copy->RandomLine = aMacro.RandomLine;
         copy->Colour     = aMacro.Colour; // a newer version's, kept
         copy->Extra      = aMacro.Extra;
-        // Left out: Hotkey and CooldownSec (chains have none), Favourite, LinkFile (one file, one macro).
+        // Left out, as StripForChain: Hotkey, CooldownSec, Favourite and RandomLine. And LinkFile
+        // (one file, one macro).
         return copy;
     }
 
@@ -1240,8 +1257,8 @@ namespace MacroTree
             if (aDrop == EDrop::After) at++;
         }
         moving->Parent = dest;
-        // Into a chain: no hotkey, cooldown or favourite mark (the UI asks first). Coming out, none
-        // comes back.
+        // Into a chain: no hotkey, cooldown, favourite mark or random line (the UI asks first).
+        // Coming out, none comes back.
         if (dest->IsChain() && moving->IsMacro())
         {
             StripForChain(*moving);

@@ -16,6 +16,7 @@ on.
 **On this page:** [How it works](#how-it-works-in-one-minute) -
 [The Chains node](#the-chains-node) - [Making chains](#making-chains-and-folders) -
 [Putting macros in a chain](#putting-macros-in-a-chain) - [The order](#the-order) -
+[A chain's note](#a-chains-note) -
 [What a chain's macro can do](#what-a-chains-macro-can-do) -
 [The current step](#the-current-step) - [The chain window](#the-chain-window-on-the-screen) -
 [Keys for Prev and Next](#keys-for-prev-and-next) -
@@ -93,8 +94,8 @@ folders is level 6.
   of the chain and the original stays where it is. If the chain already has a macro with that
   name, the copy is named "Name (2)".
 - Right-click a library folder > **Make a chain from this folder**: a new chain at the top of
-  Chains with a copy of every macro in the folder and in its sub-folders, in order. The folder
-  isn't changed.
+  Chains with a copy of every macro in the folder and in its sub-folders, in order. The copies lose
+  the same things as below. The folder isn't changed.
 
 <!-- screenshot: move-to-chain.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the Move to chain... window.*
@@ -107,12 +108,14 @@ up what could send it out of order:
 - its hotkey,
 - its cooldown,
 - its favourite mark and pin,
-- its on-screen button (it's hidden).
+- its on-screen button (it's hidden),
+- **Send one line at random**: in a chain, all its lines are sent.
 
 If the macro has any of these, a pop-up asks **Move it into the chain?** and lists what goes. The
 **Move to chain...** window shows the same lines above its **Move** button. Moving the macro out
 to the library later doesn't bring them back. A macro with none of them goes in without a
-question. **Copy to chain...** leaves the original untouched, so it asks nothing.
+question. **Copy to chain...** leaves the original untouched, so it asks nothing (its
+window says so when the copy won't send one line at random).
 
 <!-- screenshot: chain-move-popup.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the "Move it into the chain?" pop-up listing what the macro loses.*
@@ -124,12 +127,25 @@ inside the chain, or with **Move up** / **Move down** in its right-click menu: t
 chain's ends. This works whether or not **Arrange the library by hand** is ticked: the library's
 A-Z order never touches a chain's macros. A chain's details show its macros in a numbered list.
 
+## A chain's note
+
+A chain's details have a **Note** section, like a [macro's](Editing-Macros#note): what the chain is
+for, when the meta starts, who it's for. Type in its box (click the section's header to
+fold it away). It's never typed into chat. You see it in grey when you hover the chain's title or main button in
+[its window](#the-chain-window-on-the-screen), or its row in the [quick menu](#the-quick-menu),
+and the library's search finds it ("(found in its note)"). It can have up to 10 lines and 1000
+bytes, and it's exported and imported with the chain. Folders of chains have no note.
+
+<!-- screenshot: chain-note.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a chain's details with its Note section open and a two-line note.*
+
 ## What a chain's macro can do
 
 A macro in a chain has the ordinary [editor](Editing-Macros#the-editor): lines and channels,
 filters, a note, and Raw text and a text file link when Advanced options are on. It has **no
 hotkey, no cooldown, no favourite and no on-screen button**, so it can never be sent out of
-order. **Send now** and **Preview** work in the library as usual (see
+order. It has no **Send one line at random** either: a step always sends all its lines. **Send
+now** and **Preview** work in the library as usual (see
 [Sending macros](Sending-Macros)) and **never move the chain**.
 
 <!-- screenshot: chain-macro-editor.png (docs/screenshots.md) -->
@@ -204,7 +220,7 @@ mouse expects them.
 | Part | Click | Mouse over |
 |---|---|---|
 | **Title row**: the chain's name, cut to fit, a little space, and the step, like "2/6" | **Drag** it to move the window, like the grip (only while the window is unlocked). A click alone does nothing. | The current step's tooltip (below), with "The chain's name and its step. Right-click for Start over." While two or more chain windows are shown, the one the [Prev and Next keys](#keys-for-prev-and-next) move has its name underlined in light blue, and its tooltip says "The Prev and Next keybinds move this chain." |
-| **Main button** (the whole width, its name centred): the current step's macro, with a thin bar in its first line's channel colour (a chain with no macros shows "No macros yet") | **Sends the current step's macro**, with every check a normal send has (see below). **It never moves the chain**: to send the next step, click **Next** first. | "Chain: *name*", "Step 2 of 6: *macro name*", the reason it can't send (if any), the macro's note (grey) and every line with its channel (a random-line macro: "One of these, at random:"), then the chain's titles and "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left or its title to move it. Right-click for more." |
+| **Main button** (the whole width, its name centred): the current step's macro, with a thin bar in its first line's channel colour (a chain with no macros shows "No macros yet") | **Sends the current step's macro**, with every check a normal send has (see below). **It never moves the chain**: to send the next step, click **Next** first. | "Chain: *name*", the [chain's note](#a-chains-note) (grey, if it has one), "Step 2 of 6: *macro name*", the reason it can't send (if any), the macro's note (grey) and every line with its channel, then the chain's titles and "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left or its title to move it. Right-click for more." |
 | **< Prev** (bottom left) | Goes back one step. Nothing is sent. | The macro it would go back to, with its lines (and a note if that macro isn't set for this map or can't be sent), the titles, and "Click to go back to this step. Nothing is sent." |
 | **Next >** (bottom right) | Moves on one step. Nothing is sent. | The macro it would move to, with its lines, the titles, and "Click to move on to this step. Nothing is sent." |
 | **Start over** (only on the **last** step of a chain of two or more, between Prev and Next) | Goes back to step 1. Nothing is sent. | Step 1's macro and lines, and "Click to go back to the first step. Nothing is sent." |
@@ -322,7 +338,7 @@ same way) and the chains.
 - **A click sends the current step** and closes the menu, as after any send. It never moves the
   chain. If the current step isn't set for this map (while other steps are), or it can't be sent,
   the row is faded and does nothing.
-- **Hover** it for the chain's tooltip (the step, the macro's lines, the numbered titles with
+- **Hover** it for the chain's tooltip (the chain's note, the step, the macro's lines, the numbered titles with
   "(you are here)") and "Click to send this step. It doesn't move the chain: use its on-screen
   window's Next."
 - There's no **Prev** or **Next** in the menu: they're on the chain's window. A chain can't be a
@@ -469,8 +485,8 @@ A chain whose macros are **all** inactive where you are is left out of the quick
 
 ## Search, the send log and Recently sent
 
-- The library's [search box](The-Macro-Library#search) finds the macros in chains too; they show
-  under Chains.
+- The library's [search box](The-Macro-Library#search) finds chains (by name or
+  [note](#a-chains-note)) and the macros in them too; they show under Chains.
 - The quick menu's search finds chains by name (see [The quick menu](#the-quick-menu)).
 - Favourites and pinning aren't offered for chains or their macros.
 - The quick menu's **Recently sent** shows a macro sent from a chain as `Chain name: macro`; a
@@ -492,7 +508,7 @@ A chain whose macros are **all** inactive where you are is left out of the quick
 Exports carry chains and folders of chains: the **Export** window lists a **Chains** heading. The
 import preview lists them under a **Chains** heading too. Imported chains always go to the top of
 Chains and are never merged into one you have: a taken name gets " (2)". A macro imported into a
-chain loses its hotkey. Importing a whole library puts its chains in a folder of the same name
+chain loses its hotkey. A chain's [note](#a-chains-note) comes along as it is. Importing a whole library puts its chains in a folder of the same name
 under Chains. Blish HUD and Chat Shorts imports make no chains. The step and the on-screen window
 are yours: they aren't exported. See [Import and export](Import-and-Export).
 

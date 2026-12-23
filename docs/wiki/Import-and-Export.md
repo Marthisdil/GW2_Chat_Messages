@@ -122,6 +122,7 @@ Pick it in one of these ways:
   file, a text file, the clipboard, someone's library or Blish HUD), not a file name. If the note
   already starts with such a line from an earlier import, that line is replaced, so importing
   your own export again doesn't stack them up. Untick it to import notes as they are.
+  A [chain's own note](Chained-Macros#a-chains-note) never gets the line; its macros' notes do.
 
 ### 3. Check the preview
 

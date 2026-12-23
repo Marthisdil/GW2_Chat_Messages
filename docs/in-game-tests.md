@@ -116,8 +116,8 @@ current build.
 | 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
-| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. All new (2026-12-16). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
-| 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note and a random-line macro. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
+| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
+| 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -548,8 +548,8 @@ and the chain's details number them in the new order. **Move up** on the first m
 down** on the last are greyed (a macro never leaves its chain that way). A chain's right-click
 menu has no **Sort contents A-Z** and no **Favourite**; with **Arrange the library by hand** ticked, the toolbar's **Sort A-Z** (after its **Confirm**) sorts the
 library and the folders of chains, never inside `Meta`. Select `Step 1`: the editor has the
-lines, filters and note, a grey line "In a chain: no hotkey...", and no **Hotkey and favourite**
-section. **Send now** and **Preview** work. Open the quick menu: its macros aren't listed
+lines, filters and note, a grey line "In a chain: no hotkey...", no **Hotkey and favourite**
+section and no **Send one line at random** box. **Send now** and **Preview** work. Open the quick menu: its macros aren't listed
 in the folders or found by its search (the **Chains** row, AQ12, shows the chain itself), but
 **Recently sent** lists `Meta: Step 1`, and a click sends it.
 
@@ -606,6 +606,33 @@ the game: the library window says the macros are **read-only** (saved by a newer
 macros still send, and an edit isn't saved (`macros.json` unchanged, still with its chains). Put
 this build back: everything is there and editable. Then delete every chain and folder of chains
 and empty them from the trash bin: `macros.json` says `"format": 1` and has no `"chains"`.
+
+**AP15. A chain's note.** *(new, 2026-12-22)* Run it with **Advanced options** off, then on: it's
+the same. Select `Meta`: under **Where it's active** is **Note: none**, open unless you
+folded it before: a grey text says what it's for, with a box about 3 lines tall. Type `Starts at 01:00 UTC`, Enter, `Bring a tag`;
+close the section: its header says "Note: Starts at 01:00 UTC...". Select another chain and come
+back: each keeps its own. Then:
+- tick `Meta`'s **Show a button on the screen** and hover the window's title and its main button:
+  the note is in grey under "Chain: Meta", with a line under it, above "Step 1 of ..."; hover
+  **Next** (and **Prev**, **Start over**): no chain note there;
+- hover `Meta`'s row in the quick menu (**Chains**): the same note at the top;
+- type `bring a tag` in the library's search box: `Meta` shows with "(found in its note)", with its
+  macros under it; the quick menu's search doesn't find it (names only);
+- click the main button: only the step's lines are sent, never the note;
+- export `Meta` and import it: `Meta (2)` has the same note, without an "Imported ..." line, and its
+  macros' notes have that line. **Undo import**;
+- restart the game: the note is still there. A folder of chains has no **Note** section.
+
+**AP16. No random line in a chain.** *(new, 2026-12-22)* In `Test`, make `Greet` with three Say
+lines and **Send one line at random** ticked, nothing else (no hotkey, not a favourite). Drag it
+onto `Meta`: the pop-up says "It no longer sends one line at random: in a chain, all its lines are
+sent." **Cancel**: it's still `[random (3)]` in `Test`. Right-click it > **Copy to chain...** and
+pick `Meta`: a yellow line above **Copy** says the copy doesn't send one line at random; **Copy**:
+the copy in `Meta` has no `random (3)` tag and no **Send one line at random** box, and `Greet` in
+`Test` still has both. **Send now** on the copy, and its step in the chain window: all three lines
+go each time. Now move `Greet` itself into `Meta` (delete the copy first) and back to `Test`: the
+box is there again, unticked. **Make a chain from this folder** on a folder with a random macro: the
+copy sends every line.
 
 ### AQ. Chained macros: sending
 
@@ -672,7 +699,7 @@ and its line, the titles, "Click to move on to this step. Nothing is sent." Hove
 back to this step. Nothing is sent." On `4/4` hover **Next**: "This is the chain's last step:
 Start over goes back to the first." and **Start over**: step 1's macro and "Click to go back to
 the first step. Nothing is sent." Give a macro a note: the tooltip shows it in grey above the
-lines; a macro with **Send one line at random** lists "One of these, at random:". A chain of 25
+lines (the chain's own note is AP15). A chain of 25
 macros: the titles are cut to about 20 around the current one, with "...".
 
 **AQ6. The right-click menu.** Right-click the title row, the main button, **Prev**, **Next**,
@@ -1490,7 +1517,7 @@ G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 AO5
-AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14
+AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7

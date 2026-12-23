@@ -19,7 +19,7 @@ A Nexus addon that sends pre-written chat messages. It is modelled on the Blish 
 
 ```
 Node   = Folder | Macro            (each has a stable id: 64-bit random, hex in JSON)
-Folder = { id, name, children: [Node], expanded, colour? }
+Folder = { id, name, children: [Node], expanded, colour? }   (a chain, a folder-type node: also note?)
 Macro  = { id, title, lines: [Line], gameModes: PvE|WvW|PvP, mapIds: [int], linkFile?, note? }
 Line   = { channel, message, whisperTo?, squadBroadcast? }
 channel ∈ Current, Emote, Say, Map, Party, Squad, Team, Reply, Whisper,
@@ -89,6 +89,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
     and `map_ids` (left out when empty: everywhere), `children` (folders), `lines`,
     `link_file`, `hotkey`, `cooldown_sec` (macros, each only when set);
   - lines: `channel`, `message`, `whisper_to` (whispers), `squad_broadcast` (squad);
+  - a field name is known on every kind of item, so an existing name put on another kind isn't
+    kept by older builds (they drop it): use a new name, as `chain_note` does for a chain's note;
   - trash items: `item`, `from_ids`, `from_names`, `from_index`, `deleted_at` (UTC,
     `"2026-11-21T14:03:00Z"`, shown in local time);
   - `chains` (since 2026-12-16; left out when there are none): `children` (folders of
@@ -149,7 +151,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
   lines (later breaks become spaces) and 1000 bytes (cut on a character boundary; a longer one
   from a file is shortened with a warning), no spaces at the end of a line, no blank lines at
   the end. The editor's box keeps what's typed while it's being edited and shows a warning past
-  1000 bytes. Folders have no note. Not behind Advanced options: never sent, useful to anyone.
+  1000 bytes. Folders have no note; a chain has (2026-12-22, "Chained macros"). Not behind
+  Advanced options: never sent, useful to anyone.
 
 - Per-line channel dropdown plus message box (the "fancy" editor). It has add, remove and
   reorder buttons.
@@ -1138,7 +1141,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 
 - A **Search (Ctrl+F)** box above the tree, in the tree pane's width, with an **x** button while
   it holds text.
-- **What matches:** a folder by its name; a macro by its name, the text of any line, a whisper
+- **What matches:** a folder by its name; a chain by its name or its note; a macro by its name, the text of any line, a whisper
   recipient, its hotkey's text (`ctrl+f1`), or its note. The whole trimmed query is looked for as one piece
   of text. Case and accents are ignored (`Search::Fold`: Latin-1 letters and œ lose their accents,
   ß is `ss`). The trash bin isn't searched.
@@ -1520,7 +1523,7 @@ while the box is off).
    the top of Chains is level 1, in five folders level 6).
 2. **Moving:** drag a macro onto or into a chain, or right-click it > **Move to chain...** /
    **Copy to chain...**. Going into a chain removes its hotkey and cooldown (and its favourite
-   mark, pin and on-screen button) after a confirmation that says so; coming out gives nothing
+   mark, pin, on-screen button and, since 2026-12-22, **Send one line at random**) after a confirmation that says so; coming out gives nothing
    back. Right-click a library folder > **Make a chain from this folder** makes a *copy* as a new
    chain at the top of Chains; the folder isn't touched.
 3. **Trash:** a deleted chain goes to the bin with its macros, and restoring it brings it back
@@ -1562,23 +1565,23 @@ while the box is off).
   chains but never inside a chain. While the library is sorted A-Z ("Library order"), the Chains
   node's folders and chains are kept in order; a chain's macros never are.
 - **A chain's details:** its macros numbered in order, its colour and filter (game modes and
-  maps, like a folder's), and **New macro inside**. A folder of chains: its level, the chains in
+  maps, like a folder's), its **Note** (below), and **New macro inside**. A folder of chains: its level, the chains in
   it, colour and filter, **New folder inside** and **New chain inside**. No favourite or on-screen
   button box on either.
-- **A chain's macro** has the ordinary editor (lines, random line, filters, note, Raw text and
-  link file with Advanced options on) but **no Hotkey and favourite section and no cooldown row**:
-  a grey line says why. **Send now** and **Preview** work as for any macro and never move
+- **A chain's macro** has the ordinary editor (lines, filters, note, Raw text and link file with
+  Advanced options on) but **no Hotkey and favourite section, no cooldown row and no Send one line
+  at random box**: a grey line says why. **Send now** and **Preview** work as for any macro and never move
   the chain. **Duplicate** puts the copy right below it in the chain.
 - **Moving across:** a library macro dragged onto a chain (or before/after a chain's macro), or
   moved with **Move to chain...** (the Move to window listing only the Chains tree), loses its
-  hotkey, cooldown, favourite mark, pin and on-screen button (the button's entry is hidden, never
-  removed). When it has any of those, a drag asks first: "Move it into the chain?" lists what goes
+  hotkey, cooldown, favourite mark, pin, on-screen button (the button's entry is hidden, never
+  removed) and **Send one line at random**. When it has any of those, a drag asks first: "Move it into the chain?" lists what goes
   and says moving it out later doesn't bring it back, and points at **Copy to chain...**; the Move
   to window shows the same lines above its **Move** button, which is the confirmation. A chain's
   macro can be dragged or moved back into the library (it comes as it is). **Copy to chain...**
   (library macros and chain macros) puts a copy at the end of the picked chain: a new id, the
-  lines, filter, note, random-line choice, colour and unknown fields; no hotkey, cooldown,
-  favourite or link file; a taken name gets " (2)" and the info line says so. Folders never cross:
+  lines, filter, note, colour and unknown fields; no hotkey, cooldown, favourite, link file or
+  random-line choice (the window says so when the macro has it ticked); a taken name gets " (2)" and the info line says so. Folders never cross:
   a library folder can't be moved into Chains (the error says to use **Make a chain from this
   folder**), and a folder of chains can't be moved into the library. **Move to...** on a chain or
   a folder of chains lists only the Chains tree.
@@ -1587,6 +1590,25 @@ while the box is off).
   macro inside it and its folders, depth first in the library's order (`Tree::MakeChainFromFolder`).
   A sub-folder's filter is folded into the copies' own (`ReachBelow`), so each copy is active
   where it was. The copies are made as by **Copy to chain...**. An empty folder makes an empty chain.
+- **A chain's note** (built 2026-12-22, owner's request of 2026-12-19): the same folding **Note**
+  section as a macro's (`DrawNoteSection`, one shared open/closed setting), under the filter: what
+  the chain is for, its schedule. The same rules (`Tree::CleanNote`: 10 lines, 1000 bytes, never
+  sent). Shown in grey at the top of the chain tooltip, for the current step only (the chain
+  window's title row and main button, the quick menu's row): **Prev**, **Next** and **Start over**
+  show another step and stay short. Found by the library's search and the **New** > **Button**
+  picker's ("(found in its note)" in the tree); the quick menu's search still goes by the chain's
+  name only. Exported with the chain and imported as it is, also when it replaces one: **Note where
+  it came from** adds its line to the macros' notes only, so the chain tooltip doesn't say it twice.
+  Only chains have one, not folders of chains. **Advanced options: no** (owner): never sent, and
+  useful to anyone who writes a chain. Saved as `"chain_note"`, not `"note"`: the builds with chains
+  but without this (up to 2026.12.17.1920) know `"note"` as a macro's field and would drop it from a
+  chain when they save; a name they don't know is kept. **Additive.**
+- **No random line in a chain** (built 2026-12-22, owner's request of 2026-12-19): a chain is sent
+  step by step as written, so a step always sends every line. `StripForChain` clears `RandomLine`
+  on every way in (a move, an import, a file being read) and `ChainCopy` doesn't take it along; as
+  a second guard `SendMacro` asks `SendsRandomLine`, which is never true in Chains. A step that had
+  it from before now sends all its lines (said in the changelog). No new field: **additive**.
+  Advanced options: doesn't apply (it only takes an option away).
 - **Delete** a chain (to the bin, or for good with the bin off, which says its macros go too).
   The bin shows a chain as "Name (chain, N inside)" and a chain's macro as "Name  (from a chain)".
 - **Import into this folder...** isn't offered on Chains items, and the import's target list only
@@ -1604,14 +1626,16 @@ while the box is off).
 - **`macros.json`:** a top-level `"chains"` object, `{"children": [...], "trash": [...]}`, written
   only while there's a chain, a folder of chains or a chain item in the bin. A chain is
   `"type": "chain"` with a folder's fields (`id`, `name`, `colour`, `expanded`, `game_modes`,
-  `map_ids`, `children`); its macros are ordinary macros without `hotkey`, `cooldown_sec` and
-  `favourite`. A chain item in the bin is saved in `"chains"."trash"` (same fields as `"trash"`),
+  `map_ids`, `children`) and `chain_note` (since 2026-12-22, only when there is one); its macros are
+  ordinary macros without `hotkey`, `cooldown_sec`, `favourite` and `random_line`. A chain item in the bin is saved in `"chains"."trash"` (same fields as `"trash"`),
   so an older build never meets `"type": "chain"` in its own bin; both lists are merged newest
   first when read. **Format 2** (owner, 2026-12-16, below): the file is written as
   `"format": 2` while it has chains, else as format 1. Sample: `tests/samples/macros_format2.json`.
 - **Reading it (untrusted input):** a `"chain"` outside `"chains"`, a chain inside a chain, a
   folder inside a chain and a macro in Chains that isn't in a chain are skipped with a warning; a
-  macro in a chain loses a hotkey, cooldown or favourite it carries (one warning); duplicate
+  macro in a chain loses a hotkey, cooldown or favourite it carries (one warning) and, without a
+  warning, a `random_line` (builds before 2026-12-22 wrote it); a chain's note is cleaned and cut like a
+  macro's; duplicate
   names get " (2)" as in the library; ids are made unique across both trees and the bin. The
   usual limits apply (names, lines, depth, the `Extra` limits on unknown fields).
 - **An older build** (2026.12.13.2018 and before) keeps `"chains"` as an unknown top-level field
@@ -1761,9 +1785,8 @@ changed.
   log). It **never moves the chain**: to send the next step, click Next first. **Dimmed** (does
   nothing) when the current macro isn't set for this map or game mode (the chain's filter adds to
   the macro's), **greyed** when Advanced options block it, faded while a macro is sending. An empty
-  chain shows "No macros yet". Its tooltip: "Chain: <name>", "Step 2 of 6: <macro name>", the reason
-  when it can't send, the macro's note (grey) and every line with its channel (up to 30; a
-  random-line macro "One of these, at random:"), then the chain's titles (up to 20 around the
+  chain shows "No macros yet". Its tooltip: "Chain: <name>", the chain's note (grey), "Step 2 of 6: <macro name>", the reason
+  when it can't send, the macro's note (grey) and every line with its channel (up to 30), then the chain's titles (up to 20 around the
   current one, "..." when there are more) numbered, the current one marked "(you are here)", then
   "Click to send this step. It stays on this step: Next moves on." and "Drag the grip on its left
   to move it. Right-click for more." (locked: "Right-click for more.").
@@ -1794,7 +1817,7 @@ none and the **Chains** row). A chain's row reads "Meta formups: 2/4 Formup: Tan
 name: counter, current macro) in the current macro's first channel colour. **A click sends the
 current step** (never moving the chain) and the window closes as after any send. When the current
 step isn't set for this map (other steps are) or is blocked, the row is faded and does nothing.
-No pin menu (chains are never favourites). Hover: the chain tooltip (step, the macro's lines, the
+No pin menu (chains are never favourites). Hover: the chain tooltip (the chain's note, step, the macro's lines, the
 titles with "(you are here)") and "Click to send this step. It doesn't move the chain: use its
 on-screen window's Next." Prev and Next aren't in the menu.
 - **Search:** finds chains by **name only** (case and accents ignored), active here; they're listed
@@ -1881,6 +1904,8 @@ for greetings, thank-yous and the like with some variety.
   two lines have text (no error: one line is simply sent each time). The lines themselves are the
   choices; each keeps its own channel. Not behind Advanced options (one press still sends one
   message, as any macro does, and it's useful to every player).
+- **Not in chains** (2026-12-22): a chain's step always sends every line ("Chained macros", "No
+  random line in a chain").
 - **Every way of sending:** a hotkey, Send now, the quick menu and a favourite all go through
   `SendMacro`, which picks there, once. A macro held by "Wait until I've finished typing in chat"
   picks when it's really sent. The cooldown and the 1-second guard work as for any macro.
@@ -2337,7 +2362,7 @@ matching the time alone would have deleted it). A line in another language is ke
 one. The note is then cleaned as always (10 lines, 1,000 bytes): past the size limit its end is
 cut, and a note already at 10 lines gets its last two lines joined; either way the preview marks
 the macro **NOTE SHORTENED** with a count above it. Folders have no
-note. Not behind Advanced options: it's harmless (never sent, the line can be deleted), useful to
+note, and a chain's own note is imported as it is (its macros say where they came from). Not behind Advanced options: it's harmless (never sent, the line can be deleted), useful to
 every player, and can be unticked for your own backups. No saved-file change: it only writes the
 existing note field. Since 2026-11-23 the addon creates `imports\` and
 `exports\` when it loads (`Ui::Init`), the toolbar has **Exports folder** (in its **Import and
