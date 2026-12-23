@@ -58,6 +58,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   start sorted.
 
 ### Fixed
+- **Help texts that were out of date.** The help for **Wait until I've finished typing in chat**,
+  the **Send log**'s first line, the cooldown and **Where it's active** texts and **Only active**
+  now mention on-screen buttons; both search boxes say they also look in notes; the map list's
+  help says it's fetched again after a game update; and nothing calls **Raw text** a tab any more.
 - **The quick menu window closes when it should.** With **Keep the quick menu open until I send
   a macro** unticked, a click on the game world now closes it (before, only a click on another
   window did). **Escape** closes it again after you've clicked in it; a click elsewhere (the game,
