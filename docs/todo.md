@@ -229,35 +229,6 @@ GitHub takes the place of a **Send** button in the addon.)
 **Advanced option?** **No** (owner, 2026-12-23): it only opens a page the player submits
 themselves.
 
-### f) Addon text bugs found by the wiki audit, A1-A5 (added 2026-12-23, owner)
-
-In-app help texts that no longer match what the addon does. Found while checking the wiki against
-the code at `f94629b` (noted as A1-A5 in the untracked `docs/wiki-audit-handoff.md`; line numbers
-are from that commit). The wiki itself was fixed in #302.
-
-- **A1** (`src/Ui.cpp:10395`): the help for **Wait until I've finished typing in chat** names Send
-  now and the quick menu, but on-screen buttons wait too.
-- **A2** (`src/Ui.cpp:1238`): the Send log window's first line leaves out on-screen buttons.
-- **A3** (`src/Ui.cpp:8752` and `:6177`): the tooltips of both search boxes don't mention notes.
-- **A4** (`src/Ui.cpp:10499`): the map list's help leaves out the refresh after a game update.
-- **A5** (`src/Ui.cpp:4541`, `:10458`, and the text file link's help): texts name a "Lines tab" or
-  "Raw text tab". They aren't tabs any more: it's **Edit the lines as:** in the **Advanced**
-  section.
-
-**Decided (owner, 2026-12-23):** agreed to build.
-
-**Findings (2026-12-23):**
-- All five were re-checked on `f69eb3d` and are still wrong.
-- **A2:** check whether chain windows need naming too (their sends are logged as on-screen button
-  sends).
-- **A5:** also check the text file link's help (`src/Ui.cpp:4899`, "like the Raw text tab") for
-  the same wrong "tab" wording.
-
-Fixing them changes `T("...")` texts, so it needs `tools\localization.ps1 -Write` and new German,
-French and Spanish texts.
-
-**Advanced option?** **No:** text fixes, not a feature.
-
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
@@ -1674,6 +1645,14 @@ the wiki's `Share-Codes` page. Works for a macro, a folder and a chain. Decided 
 code only, without a link and so without any network; no compression in this version; notes and
 hotkeys stay out; **Paste from clipboard** reads a code, so there's no second paste button.
 In-game J14 and J15; screenshots #101 and #13 (retake). Advanced options: no.
+
+### s) ~~Addon text bugs found by the wiki audit, A1-A5~~ (added 2026-12-23, owner; built 2026-12-23, [PR #307](https://github.com/Marthisdil/GW2_Chat_Messages/pull/307))
+
+Details: texts only, so no `docs/design.md` section. Help texts now name on-screen buttons
+(waiting for chat, the Send log, and the same omission in the cooldown, filter and **Only
+active** texts), notes (both search boxes), the map list's refresh after a game update, and no
+"Lines tab" or "Raw text tab". The Send log doesn't name chain windows: their sends are logged as
+on-screen button sends. In-game check AC6. Advanced options: no.
 
 ## 8. Removed
 

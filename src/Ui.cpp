@@ -1235,8 +1235,8 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextDisabled("%s", T("Your last sends since the game started, newest first: Send now, the quick menu and "
-                                    "hotkeys. It's kept until the game closes, and what your lines say is never kept."));
+        ImGui::TextDisabled("%s", T("Your last sends since the game started, newest first: Send now, the quick menu, "
+                                    "hotkeys and on-screen buttons. It's kept until the game closes, and what your lines say is never kept."));
         const auto& entries = s_SendLog.Entries();
         UiFont::Row row;
         if (ImGui::Button(T("Copy to clipboard##sendlog")))
@@ -2015,7 +2015,8 @@ namespace
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Seconds the hotkey waits before it sends this macro again (0 = off, at most 600).\n"
                               "Presses during the cooldown are ignored; the first one shows an alert.\n"
-                              "Send now and the quick menu always send, but they start the cooldown too.\n"
+                              "Send now, the quick menu and on-screen buttons don't wait for it,\n"
+                              "but they start the cooldown too.\n"
                               "Even with 0, a hotkey ignores presses for 1 second after its macro was sent."));
         row.Next(UiFont::TextWidth(T("seconds")));
         ImGui::TextDisabled(T("seconds"));
@@ -2179,8 +2180,8 @@ namespace
             ImGui::TextWrapped(T("A folder's filter limits everything inside it, sub-folders too: a macro is active "
                                "only where its own filter and every folder above it allow."));
         else
-            ImGui::TextWrapped(T("Hotkeys and the quick menu only use a macro where it's active. "
-                               "Send now here in the library always works."));
+            ImGui::TextWrapped(T("Hotkeys, on-screen buttons and the quick menu only use a macro where it's active (a "
+                               "favourite is faded elsewhere, but still sends). Send now here in the library always works."));
         const std::string limits = FolderLimits(aNode);
         if (!limits.empty()) ImGui::TextWrapped(T("Also limited by the folders above it: %s"), limits.c_str());
         if (NeverActive(aNode))
@@ -4542,7 +4543,7 @@ namespace
         if (MacroTree::HasUnknownChannel(aMacro))
         {
             ImGui::TextColored(kErrorColor, T("A line's channel is from a newer version of the addon, which raw text can't show. "
-                                              "Edit this macro on the Lines tab."));
+                                              "To edit this macro, pick Lines under Edit the lines as, in the Advanced section."));
             return;
         }
         if (s_RawForId != aMacro.Id)
@@ -4896,8 +4897,8 @@ namespace
 
         if (aMacro.LinkFile.empty())
         {
-            ImGui::TextWrapped(T("Keep this macro in step with a .txt file, one chat line per row (like the Raw text "
-                               "tab). Edit the file in Notepad and the macro follows; edit the macro here and the "
+            ImGui::TextWrapped(T("Keep this macro in step with a .txt file, one chat line per row (as Raw text shows "
+                               "them). Edit the file in Notepad and the macro follows; edit the macro here and the "
                                "file follows."));
             ImGui::TextDisabled(T("A name alone goes in <GW2>\\addons\\GW2_Chat_Messages\\links\\. A file that already "
                                 "has lines replaces the macro's lines; otherwise it's created from them."));
@@ -6177,7 +6178,7 @@ namespace
             // mustn't take them and move out of the box.
             if (boxActive) GImGui->ActiveIdUsingNavDirMask |= (1u << ImGuiDir_Up) | (1u << ImGuiDir_Down);
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip(T("Finds the macros active here by name, line text, recipient or hotkey.\n"
+                ImGui::SetTooltip(T("Finds the macros active here by name, line text, recipient, hotkey or note.\n"
                                   "Up and down pick one, Enter sends it.\n"
                                   "Chains are found by name: click one to send its current step (Enter never sends a chain)."));
             const std::string query = aSearch.Buf;
@@ -8753,7 +8754,8 @@ namespace
         if (ImGui::IsItemDeactivated() && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false)) s_SearchBuf[0] = '\0';
         if (ImGui::IsItemHovered())
             ImGui::SetTooltip(T("Finds folders and macros by name, by the text of their lines, a whisper's\n"
-                              "recipient, or their hotkey (e.g. ctrl+f1). Case and accents don't matter.\n"
+                              "recipient, their hotkey (e.g. ctrl+f1) or their note.\n"
+                              "Case and accents don't matter.\n"
                               "While searching, dragging and Move up/down are off."));
         if (hasText)
         {
@@ -8812,8 +8814,9 @@ namespace
             UpdateSearch(); // this frame's tree already uses the new choice
         }
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Shows only the macros your hotkeys and the quick menu would use where you are now\n"
-                              "(see \"Where it's active\" in the editor). It follows you as you change maps.\n"
+            ImGui::SetTooltip(T("Shows only the macros your hotkeys, the quick menu and on-screen buttons\n"
+                              "would use where you are now (see \"Where it's active\" in the editor).\n"
+                              "It follows you as you change maps.\n"
                               "While it's on, dragging and Move up/down are off."));
         if (s_Tree.Root().Children.empty() || !s_Search.Active) return;
         const std::string text = Search::Trim(s_SearchBuf);
@@ -10394,7 +10397,8 @@ namespace
             if (!Storage::SaveSetting(ChatWait::kSetting, s_WaitForChat))
                 LogF(LOGL_WARNING, "The wait for chat setting couldn't be saved.");
         }
-        HelpMarker(T("On: a macro you send with Send now or the quick menu while the game's chat box is open waits "
+        HelpMarker(T("On: a macro you send with Send now, the quick menu or an on-screen button while the game's chat "
+                     "box is open waits "
                      "instead, and goes out once you've closed chat and the delay below has passed. A small box shows "
                      "it, with Cancel. It isn't sent if you change map, or if chat stays open for 60 seconds. Hotkeys "
                      "never wait: while you type, their keys are letters. Off: such a macro isn't sent, and you're "
@@ -10458,8 +10462,8 @@ namespace
             ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
             ImGui::SetTooltip(T("Opens the wiki page about advanced options:\n%s"), kAdvancedHelpUrl);
         }
-        ImGui::TextWrapped(T("Shows extra features most players never need: text file links, hotkey cooldowns, the Raw "
-                           "text tab, importing a whole library, Keep hotkeys on import, Refresh map list and "
+        ImGui::TextWrapped(T("Shows extra features most players never need: text file links, hotkey cooldowns, editing "
+                           "lines as Raw text, importing a whole library, Keep hotkeys on import, Refresh map list and "
                            "clearing the clipboard for a pasted line. Off: they're hidden and don't work, but "
                            "nothing you set is deleted."));
         if (!s_AdvancedOn)
@@ -10501,7 +10505,8 @@ namespace
             ImGui::Text(T("Map list: %zu maps, from %s."), st.Listed, when);
         }
         HelpMarker(T("Map names for the filters' map search and {map}, in your language where the GW2 API has "
-                     "it. It's fetched on the first run, once a week, and when you change the language."));
+                     "it. It's fetched on the first run, once a week, after a game update, and when you change "
+                     "the language."));
         if (!st.LastError.empty()) ImGui::TextColored(kWarnColor, T("The last refresh failed: %s"), st.LastError.c_str());
     }
 
