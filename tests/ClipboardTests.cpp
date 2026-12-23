@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Standalone tests for src/Clipboard.cpp on a real Windows clipboard, but never the one of the
 // person running them: a window station of our own has its own clipboard. If the tests can't get
-// one, they're skipped (and say so) rather than touch the real one.
+// one, they're skipped (and say so) rather than touch the real one. They're skipped on a locked PC
+// too: Windows then refuses every OpenClipboard, on any window station.
 
 #include <windows.h>
 
@@ -161,6 +162,13 @@ void RunClipboardTests()
             other = CreateWindowExW(0, L"STATIC", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, nullptr, nullptr);
         CHECK(other != nullptr);
         if (!other) return;
+        if (!OpenClipboard(other) && GetLastError() == ERROR_ACCESS_DENIED)
+        {
+            std::printf("Clipboard tests SKIPPED: Windows refuses the clipboard (is the PC locked?).\n");
+            DestroyWindow(other);
+            return;
+        }
+        CloseClipboard();
         TestRoundTrip(other);
         TestNewerCopyKept(other);
         TestHolds(other);
