@@ -65,6 +65,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **An on-screen folder button's window** now closes on a click on the game world too.
 - **Restore tab:** "Safety copy" in the **Type** column fits on one line again once the window is
   wide enough, at every text size (with some sizes it always wrapped).
+- **Pasted lines are more careful with your clipboard.** Something copied in the instant before or
+  after the paste is no longer overwritten. A clipboard that holds only web formatting (HTML with
+  no plain text, rare) is refused like a picture; before, the paste emptied it. Updating or
+  unloading the addon just as a line is about to be pasted no longer loses what you had copied.
 
 ## [2026.12.17.1920] - 2026-12-17 (Rel)
 

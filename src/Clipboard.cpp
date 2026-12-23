@@ -59,6 +59,7 @@ namespace Clipboard
             s.Unreadable = true;
             return s;
         }
+        s.Seq = GetClipboardSequenceNumber(); // again: a program that makes its text only when it's read may move it
         const SIZE_T bytes = GlobalSize(h);
         const auto* p = static_cast<const char16_t*>(GlobalLock(h));
         if (!p)
@@ -86,14 +87,18 @@ namespace Clipboard
         return aSaved.Kind == PasteRules::EClip::Text && !aSaved.TooBig && !aSaved.Unreadable;
     }
 
-    uint32_t Sequence() { return GetClipboardSequenceNumber(); }
-
     Owner::Owner()
         : m_Hwnd(CreateWindowExW(0, L"STATIC", L"", 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, nullptr, nullptr))
     {
     }
 
     Owner::~Owner() { Destroy(); }
+
+    bool Owner::Holds(uint32_t aSeq) const
+    {
+        // In this order: a write after the first check moves the number, which the next caller sees.
+        return m_Hwnd && GetClipboardSequenceNumber() == aSeq && GetClipboardOwner() == static_cast<HWND>(m_Hwnd);
+    }
 
     void Owner::Pump()
     {
@@ -109,9 +114,9 @@ namespace Clipboard
         m_Hwnd = nullptr;
     }
 
-    bool Write(void* aOwner, const std::u16string& aText, uint32_t& aSeq)
+    EResult Write(void* aOwner, const std::u16string& aText, uint32_t aExpected, uint32_t& aSeq)
     {
-        if (!aOwner || !OpenClip(static_cast<HWND>(aOwner))) return false;
+        if (!aOwner || !OpenClip(static_cast<HWND>(aOwner))) return EResult::Failed;
         bool emptied = false;
         struct SeqAfter
         {
@@ -124,15 +129,16 @@ namespace Clipboard
         } seqAfter{emptied, aSeq};
         {
             Closer closer;
-            if (!EmptyClipboard()) return false;
+            if (GetClipboardSequenceNumber() != aExpected) return EResult::Changed;
+            if (!EmptyClipboard()) return EResult::Failed;
             emptied = true; // NOLINT(clang-analyzer-deadcode.DeadStores): read by seqAfter's destructor
             HGLOBAL g = GlobalAlloc(GMEM_MOVEABLE, (aText.size() + 1) * sizeof(char16_t));
-            if (!g) return false;
+            if (!g) return EResult::Failed;
             auto* p = static_cast<char16_t*>(GlobalLock(g));
             if (!p)
             {
                 GlobalFree(g);
-                return false;
+                return EResult::Failed;
             }
             if (!aText.empty()) std::memcpy(p, aText.data(), aText.size() * sizeof(char16_t));
             p[aText.size()] = 0;
@@ -140,7 +146,7 @@ namespace Clipboard
             if (!SetClipboardData(CF_UNICODETEXT, g))
             {
                 GlobalFree(g);
-                return false;
+                return EResult::Failed;
             }
             const char* const kMarks[] = {PasteRules::kExcludeFromMonitors, PasteRules::kNoHistory, PasteRules::kNoCloud};
             for (const char* name : kMarks)
@@ -157,29 +163,23 @@ namespace Clipboard
                 GlobalFree(d);
             }
         }
-        return true;
+        return EResult::Done;
     }
 
-    bool PutBack(void* aOwner, const Saved& aSaved, uint32_t& aSeq)
+    EResult PutBack(void* aOwner, const Saved& aSaved, uint32_t aExpected)
     {
-        if (!CanKeep(aSaved)) return false;
-        if (aSaved.Kind == PasteRules::EClip::Text) return Write(aOwner, aSaved.Text, aSeq);
-        if (!aOwner || !OpenClip(static_cast<HWND>(aOwner))) return false;
-        bool ok = false;
-        {
-            Closer closer;
-            ok = EmptyClipboard() != FALSE;
-        }
-        aSeq = GetClipboardSequenceNumber();
-        return ok;
+        if (!CanKeep(aSaved)) return EResult::Failed;
+        if (aSaved.Kind != PasteRules::EClip::Text) return Clear(aOwner, aExpected); // it was empty
+        uint32_t seq = 0; // nothing of ours to guard any more
+        return Write(aOwner, aSaved.Text, aExpected, seq);
     }
 
-    ECleared Clear(void* aOwner, uint32_t aSeq)
+    EResult Clear(void* aOwner, uint32_t aExpected)
     {
-        if (!aOwner || !OpenClip(static_cast<HWND>(aOwner))) return ECleared::Failed;
+        if (!aOwner || !OpenClip(static_cast<HWND>(aOwner))) return EResult::Failed;
         Closer closer;
-        if (GetClipboardSequenceNumber() != aSeq) return ECleared::Changed;
-        return EmptyClipboard() ? ECleared::Done : ECleared::Failed;
+        if (GetClipboardSequenceNumber() != aExpected) return EResult::Changed;
+        return EmptyClipboard() ? EResult::Done : EResult::Failed;
     }
 
     std::u16string FromUtf8(const std::string& aUtf8)

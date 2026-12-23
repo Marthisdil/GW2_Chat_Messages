@@ -167,6 +167,9 @@ namespace
 
     void AddonUnload()
     {
+        // Before the render callback goes: a paste needs a drawn frame after its Ctrl+V to put the
+        // player's clipboard back, so none may start once frames stop (SEC-082).
+        Sender::Stop();
         g_Api->GUI_DeregisterCloseOnEscape(Ui::kMainWindowName);
         g_Api->GUI_Deregister(AddonOptions);
         g_Api->GUI_Deregister(AddonRender);

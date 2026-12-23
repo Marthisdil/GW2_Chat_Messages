@@ -126,6 +126,13 @@ static void TestClipboardCheck()
                              {0xC022, PasteRules::kNoCloud}}, others) == EClip::Text);
     // Marks only, no text: nothing to lose.
     CHECK(PasteRules::Check({{0xC021, PasteRules::kNoHistory}}, others) == EClip::Empty);
+    CHECK(PasteRules::Check({{0xC001, "DataObject"}, {0xC002, "Ole Private Data"}}, others) == EClip::Empty);
+    // SEC-081: HTML with no plain text beside it is text that can't be put back. Refused, and the
+    // "clear it for me" setting never clears it.
+    CHECK(PasteRules::Check({{0xC010, "HTML Format"}}, others) == EClip::Other && others == "HTML Format");
+    CHECK(PasteRules::Check({{0xC001, "DataObject"}, {0xC010, "HTML Format"}, {0xC021, PasteRules::kNoHistory}}, others) == EClip::Other);
+    CHECK(PasteRules::Clearable({{0xC010, "HTML Format"}}) == PasteRules::ELost::None);
+    CHECK(PasteRules::Clearable({{0xC001, "DataObject"}, {0xC010, "HTML Format"}}) == PasteRules::ELost::None);
     // A picture, a file or rich text would be lost: refused, and named.
     CHECK(PasteRules::Check({{2, ""}}, others) == EClip::Other && others == "CF 2");         // CF_BITMAP
     CHECK(PasteRules::Check({{15, ""}, {13, ""}}, others) == EClip::Other && others == "CF 15"); // CF_HDROP

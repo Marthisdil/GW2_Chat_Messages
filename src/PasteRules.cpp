@@ -128,8 +128,9 @@ namespace PasteRules
         // Standard formats (no windows.h here).
         constexpr unsigned kCfText = 1, kCfOemText = 7, kCfUnicodeText = 13, kCfLocale = 16;
         static const char* const kDescribing[] = {kExcludeFromMonitors, kNoHistory, kNoCloud, "DataObject",
-                                                  "Ole Private Data", "EnterpriseDataProtectionId", "HTML Format"};
-        bool text = false;
+                                                  "Ole Private Data", "EnterpriseDataProtectionId"};
+        constexpr const char* kHtml = "HTML Format"; // describes the plain text beside it, if there is any
+        bool text = false, html = false;
         for (const Format& f : aFormats)
         {
             if (f.Id == kCfText || f.Id == kCfOemText || f.Id == kCfUnicodeText)
@@ -138,6 +139,11 @@ namespace PasteRules
                 continue;
             }
             if (f.Id == kCfLocale) continue;
+            if (f.Name == kHtml)
+            {
+                html = true;
+                continue;
+            }
             bool describes = false;
             if (!f.Name.empty())
                 for (const char* n : kDescribing)
@@ -146,6 +152,8 @@ namespace PasteRules
             if (!aOthers.empty()) aOthers += ", ";
             aOthers += f.Name.empty() ? "CF " + std::to_string(f.Id) : f.Name;
         }
+        // SEC-081: HTML with no plain text beside it is copied text of its own, which can't be put back.
+        if (html && !text) aOthers += (aOthers.empty() ? "" : ", ") + std::string(kHtml);
         if (!aOthers.empty()) return EClip::Other;
         if (text) return EClip::Text;
         // Only marks (or nothing): no text to put back, but nothing else to lose either.

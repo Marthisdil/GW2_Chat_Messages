@@ -38,6 +38,7 @@ namespace Sender
     };
 
     void Init();     // in AddonLoad, after g_Api is set
+    void Stop();     // first thing in AddonUnload, while frames are still drawn: nothing more is pressed or sent
     void Shutdown(); // in AddonUnload: stops and joins the thread, removes the WndProc hook
 
     // Whether Ctrl+V is free in the player's key files (KeyFiles), checked on the sender thread

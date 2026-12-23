@@ -23,14 +23,12 @@ namespace Clipboard
         bool              TooBig = false; // Kind Text: over PasteRules::kMaxSavedUnits, not kept
         bool              Unreadable = false; // Kind Text: its text couldn't be read
         std::u16string    Text;           // Kind Text: the text
-        uint32_t          Seq = 0;        // GetClipboardSequenceNumber when it was read
+        uint32_t          Seq = 0;        // GetClipboardSequenceNumber once it was read
     };
     // Reads the clipboard, changing nothing.
     Saved Read();
     // Whether Saved can be put back whole: Opened, and Empty or readable Text that isn't too big.
     bool CanKeep(const Saved& aSaved);
-
-    uint32_t Sequence(); // GetClipboardSequenceNumber
 
     // The clipboard's owner while our text is on it: a message-only window of our own on the
     // calling thread, so the game's window never owns our text. Another program that empties the
@@ -44,6 +42,10 @@ namespace Clipboard
         Owner(const Owner&) = delete;
         Owner& operator=(const Owner&) = delete;
         void* Hwnd() const { return m_Hwnd; }
+        // Whether our text is still what's on the clipboard: aSeq is Write's, and we own it. The
+        // number alone isn't enough (SEC-080): Write can only read it after closing the clipboard
+        // (closing moves it), and a program writing right then would have its number taken for ours.
+        bool  Holds(uint32_t aSeq) const;
         void  Pump();    // handles the window's waiting messages
         void  Destroy();
 
@@ -51,18 +53,21 @@ namespace Clipboard
         void* m_Hwnd = nullptr;
     };
 
+    // Everything below empties the clipboard, so each takes the sequence number of what the caller
+    // knows is on it (aExpected) and compares it once the clipboard is open, when no other program
+    // can write any more. Changed: something newer is on it and was left alone (SEC-079).
+    enum class EResult { Done, Changed, Failed };
+
     // Puts aText on the clipboard, owned by aOwner, with PasteRules' marks. Once the clipboard was
     // emptied, aSeq gets the sequence number after the write, even when the write failed, so the
-    // player's text is still put back.
-    bool Write(void* aOwner, const std::u16string& aText, uint32_t& aSeq);
-    // Puts aSaved back (CanKeep must be true): its text with the same marks, or an empty clipboard.
-    bool PutBack(void* aOwner, const Saved& aSaved, uint32_t& aSeq);
-
-    // Empties the clipboard, only while it still holds what Read saw (aSeq, Saved::Seq), checked
-    // with the clipboard open so nothing newer can be lost. Only for the player's setting
-    // (PasteRules::Decide's Clear): what was on it is gone for good.
-    enum class ECleared { Done, Changed, Failed };
-    ECleared Clear(void* aOwner, uint32_t aSeq);
+    // player's text is still put back; until then aSeq isn't touched.
+    EResult Write(void* aOwner, const std::u16string& aText, uint32_t aExpected, uint32_t& aSeq);
+    // Puts aSaved back over our own text (aExpected: Write's aSeq; CanKeep must be true): its text
+    // with the same marks, or an empty clipboard.
+    EResult PutBack(void* aOwner, const Saved& aSaved, uint32_t aExpected);
+    // Empties the clipboard. For the player's setting (PasteRules::Decide's Clear; aExpected:
+    // Saved::Seq) what was on it is gone for good.
+    EResult Clear(void* aOwner, uint32_t aExpected);
 
     // UTF-8 to UTF-16 (CF_UNICODETEXT). A broken sequence becomes U+FFFD.
     std::u16string FromUtf8(const std::string& aUtf8);

@@ -1353,12 +1353,15 @@ namespace
         const bool held = aWaitedSec >= 0.0;
         // A send that ended since this frame's poll is taken in first, so a new start can't
         // overwrite its status unseen (its log entry would stay "Sending", its cooldown unended).
+        // Busy is read before that poll (SEC-083): idle here means the last send's result is already
+        // out, so the poll takes it in; one that ends after this line still counts as busy.
+        const bool busy = Sender::IsBusy();
         PollSender();
         const bool alert = aFrom != ESendFrom::Window || held; // a held macro: the library may be closed by now
         // One macro at a time; extra presses (and clicks on an on-screen button) are ignored.
         // A held macro (from a button) was checked when it was clicked: it isn't ignored now.
         const bool ignoreWhenBusy = !held && (aFrom == ESendFrom::Hotkey || aFrom == ESendFrom::Button);
-        if (ignoreWhenBusy && Sender::IsBusy())
+        if (ignoreWhenBusy && busy)
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
             return false;
