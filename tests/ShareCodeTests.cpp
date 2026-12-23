@@ -141,11 +141,13 @@ namespace
 
         // What's in it: no ids, hotkey, note, link file or favourite, and nothing at its default.
         const json j = PayloadOf(Exchange::ShareCodeText(*m, t.Format()));
-        CHECK(j == json::parse(R"({"format":1,"root":{"children":[{"type":"macro","name":"Ready check",
+        // Outside CHECK: CI's compiler (v143) can't read a raw string over several lines in a macro.
+        const json want = json::parse(R"({"format":1,"root":{"children":[{"type":"macro","name":"Ready check",
             "cooldown_sec":30,"game_modes":["pve"],"map_ids":[1062],"random_line":true,"lines":[
             {"channel":"squad","message":"\u2605 {map} \"go\""},{"channel":"say","message":"\u2605 {map} \"go\""},
             {"channel":"whisper","message":"\u2605 {map} \"go\"","whisper_to":"Some Name.1234"},
-            {"channel":"squad","message":"\u2605 {map} \"go\"","squad_broadcast":true}]}]}})"));
+            {"channel":"squad","message":"\u2605 {map} \"go\"","squad_broadcast":true}]}]}})");
+        CHECK(j == want);
         CHECK(t.ToJson() == before); // the library isn't changed
 
         // Pasted: the folder with its macro, without hotkey, note or link.
