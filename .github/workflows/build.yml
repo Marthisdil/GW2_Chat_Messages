@@ -4,7 +4,7 @@ name: Build
 # by hand ("Run workflow") for a branch without a pull request. Skipped when a pull request only
 # changes docs that aren't built into the DLL or read by the tests: the paths below, in order
 # (a later line wins). Built in or tested: CHANGELOG.md (What's new), docs/in-game-tests.md and
-# docs/screenshots.md (the local test checklists, read by tests/ChecklistTests.cpp). Nothing
+# docs/screenshots.md (the test checklists' lists, read by tests/ChecklistTests.cpp). Nothing
 # requires this check on main, so a skipped run never blocks a merge.
 on:
   pull_request:

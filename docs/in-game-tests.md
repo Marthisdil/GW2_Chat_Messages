@@ -108,7 +108,7 @@ current build.
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 12 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X9 to re-test (2026-12-22: open windows stay when Advanced options go off). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Can wait |
+| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X15 to run (new, 2026-12-22: the lists come from a folder); X9 to re-test after it (2026-12-22: open windows stay when Advanced options go off). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Can wait |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
@@ -327,13 +327,36 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 ### X. Frame recorder and test checklists
 
 Every X check but X9 passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-checks). X9 is
-due again (2026-12-22).
+due again (2026-12-22), and X15 is new: run X15 first, the windows are empty until it's done.
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
 first release (a Rel version), re-check X1 on a local build. Turn **Advanced options** on (options page,
 Advanced tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
+
+**X15. The lists come from a folder.** *(new, 2026-12-22)* With this build loaded for the first
+time, open **In-game tests** (options page, Advanced tab):
+- it has no list, asks for the folder and shows only **Choose folder...**. Click it: Windows' own
+  folder window opens in front of the game, which keeps running behind it (no freeze). Click the
+  game: it takes keys and clicks as normal, no key is stuck, and the button now says **Show the
+  folder window**, which brings that window back in front. Cancel it: nothing changes;
+- click **Choose folder...** again and pick the repository's `docs` folder: the window shows the
+  folder, `in-game-tests.md` with when it last changed (UTC), and the sessions. Marks you made
+  with an older build are still there. **Screenshots needed** has its list too;
+- change the text of a check that you marked, in `docs\in-game-tests.md`, save, and click
+  **Reload**: the new text shows without a new DLL, and the check says its text changed. Undo
+  the change and close and open the window: the old text is back, with its mark;
+- **Copy report** and paste it: under the Build line, a `List: in-game-tests.md, last changed ...`
+  line has the same date as the window;
+- choose a folder without the two files: a red line says `in-game-tests.md` isn't in this folder,
+  and the list read before stays. Choose `docs` again: the red line goes;
+- restart the game and open the window: the folder is remembered. Click **Choose folder...**, leave
+  Windows' window open and unload the addon in Nexus: that window closes and the game goes on as
+  normal. Load the addon again: both windows still open and work.
+
+If you play with the game in true full screen, say what happens when the folder window opens.
+Under Wine or Proton, say whether it opens at all.
 
 **X9. The Screenshots needed window.** *(re-test, 2026-12-22: open windows stay when Advanced options go off)* Open **Screenshots needed** (from
 the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
@@ -1544,7 +1567,7 @@ the page itself doesn't scroll (or only a little, when Nexus' window is very sho
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
 AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15
-X9
+X15 (any stuck key or freeze around the folder window?):  X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -2236,14 +2259,14 @@ both marks.
 **X8. The In-game tests window.** *(passed after a re-test, `53ef2ff`)* With Advanced options off, the options
 page shows no checklist buttons and the Quick Access right-click menu has no **In-game tests**
 or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (from either):
-- it lists this file's sessions as it was when the DLL was built, tier by tier, each header
+- it lists this file's sessions (from the chosen folder since 2026-12-22: X15), tier by tier, each header
   with its letter, title, priority and "n of m marked", and inside it what the session needs;
 - mark one check **Pass**, one **Fail** with a note, one **Skip**: the counts change ("... of
   them passed"); *(changed, 2026-12-02)* the passed one disappears straight away, and a session
   whose checks all passed is left out; tick **Show passed checks**: they're back, with their
   Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
 - *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
-  `docs\in-game-tests.md` and rebuild: that check shows a yellow **Re-test** tag (its tooltip
+  `docs\in-game-tests.md` and click **Reload**: that check shows a yellow **Re-test** tag (its tooltip
   says it passed before); without the label no tag shows;
 - **Copy report** and paste it into a text file: the report template, the Build line with this
   build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
@@ -2256,7 +2279,7 @@ or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (f
   and that `checklist_report.txt` keeps a copy; mark a check: the report file's first line says
   it only has the marks made since the game started, and `checklist.json` is unchanged (take the
   `{` out again afterwards);
-- change a marked check's text in `docs\in-game-tests.md`, rebuild and load the new DLL: that
+- change a marked check's text in `docs\in-game-tests.md` and click **Reload**: that
   check says its text changed and shows " changed" in the report; the others keep their marks.
 - *(new, 2026-12-05)* make the window narrow (drag its edge in) and then wide: the text of a
   session's intro and of each check fills the line and wraps only at the window's edge (no short

@@ -10,11 +10,16 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
+#include <filesystem>
+#include <fstream>
 #include <set>
+#include <system_error>
 
 #include <nlohmann/json.hpp>
 
 #include "Localization.h"
+#include "PathText.h"
 
 namespace Checklist
 {
@@ -237,6 +242,7 @@ namespace Checklist
             const size_t b = squeezed.find_last_not_of(' ');
             if (a == std::string::npos) continue;
             squeezed = squeezed.substr(a, b - a + 1);
+            if (squeezed.size() > kMaxCommand) continue; // the window couldn't show all of what Copy copies
             const bool isPs = squeezed.compare(0, 11, "powershell ") == 0;
             const size_t ps1 = squeezed.find(".ps1");
             const bool isScript = ps1 != std::string::npos && (ps1 + 4 == squeezed.size() || squeezed[ps1 + 4] == ' ') &&
@@ -543,6 +549,133 @@ namespace Checklist
         return out;
     }
 
+    bool ValidFolder(const std::string& aFolder)
+    {
+        if (aFolder.size() < 3 || aFolder.size() > kMaxFolder) return false;
+        for (const char c : aFolder)
+            if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) return false;
+        const auto slash = [](char c) { return c == '\\' || c == '/'; };
+        if (std::isalpha(static_cast<unsigned char>(aFolder[0])) && aFolder[1] == ':' && slash(aFolder[2])) return true;
+        return slash(aFolder[0]) && slash(aFolder[1]) && !slash(aFolder[2]) && aFolder[2] != '.' && aFolder[2] != '?';
+    }
+
+    std::string FolderFromSettings(const nlohmann::json& aSettings)
+    {
+        if (!aSettings.is_object()) return std::string();
+        const std::string folder = StringField(aSettings, kFolderSetting);
+        return ValidFolder(folder) ? folder : std::string();
+    }
+
+    namespace
+    {
+        // The list's text without other control characters: a check's command goes on the clipboard
+        // and from there into PowerShell. False for a zero byte: not a text file (or UTF-16).
+        bool CleanList(const std::string& aText, std::string& aOut)
+        {
+            aOut = aText;
+            for (char& c : aOut)
+            {
+                if (c == '\0') return false;
+                if ((static_cast<unsigned char>(c) < 0x20 && c != '\n' && c != '\r' && c != '\t') || c == 0x7f) c = ' ';
+            }
+            return true;
+        }
+
+        bool HasHeading(const std::string& aText, const char* aHeading)
+        {
+            return StartsWith(aText, aHeading) || aText.find(std::string("\n") + aHeading) != std::string::npos;
+        }
+
+        std::string DateOf(const std::filesystem::path& aFile)
+        {
+            std::error_code ec;
+            const auto changed = std::filesystem::last_write_time(aFile, ec);
+            if (ec) return "?";
+            // MSVC's file clock counts like Windows: 100 ns steps since 1601.
+            static_assert(std::filesystem::file_time_type::period::den / std::filesystem::file_time_type::period::num == 10000000,
+                          "file times aren't in 100 ns steps");
+            const std::time_t t = static_cast<std::time_t>(changed.time_since_epoch().count() / 10000000 - 11644473600LL);
+            std::tm utc{};
+            char buf[32];
+            if (gmtime_s(&utc, &t) != 0 || std::strftime(buf, sizeof(buf), "%Y-%m-%d %H:%M UTC", &utc) == 0) return "?";
+            return buf;
+        }
+
+        // At most kMaxListFile bytes are kept, whatever the file does while it's read.
+        EFile ReadText(const std::filesystem::path& aFile, std::string& aText)
+        {
+            std::error_code ec;
+            const std::filesystem::file_status st = std::filesystem::status(aFile, ec);
+            if (st.type() == std::filesystem::file_type::not_found) return EFile::Missing;
+            if (st.type() != std::filesystem::file_type::regular) return EFile::Unreadable;
+            std::ifstream in(aFile, std::ios::binary);
+            if (!in) return EFile::Unreadable;
+            aText.resize(kMaxListFile + 1);
+            in.read(aText.data(), static_cast<std::streamsize>(aText.size()));
+            if (in.bad()) return EFile::Unreadable;
+            aText.resize(static_cast<size_t>(in.gcount()));
+            return aText.size() > kMaxListFile ? EFile::TooBig : EFile::Ok;
+        }
+
+        template <class List>
+        void ReadList(const std::filesystem::path& aFile, EFile (*aTake)(const std::string&, List&), ListFile& aInfo, List& aOut)
+        {
+            std::string text;
+            aInfo.State = ReadText(aFile, text);
+            if (aInfo.State == EFile::Ok) aInfo.State = aTake(text, aOut);
+            if (aInfo.State != EFile::Ok) return;
+            aInfo.Shown = true;
+            aInfo.Date  = DateOf(aFile);
+        }
+    }
+
+    EFile TakeTests(const std::string& aText, Tests& aOut)
+    {
+        std::string text;
+        if (!CleanList(aText, text)) return EFile::NotAList;
+        Tests t = ParseTests(text);
+        if (t.Sessions.empty() || t.Template.empty() || !HasHeading(text, "## Done")) return EFile::NotAList;
+        aOut = std::move(t);
+        return EFile::Ok;
+    }
+
+    EFile TakeShots(const std::string& aText, std::vector<ShotGroup>& aOut)
+    {
+        std::string text;
+        if (!CleanList(aText, text)) return EFile::NotAList;
+        // No picture left to take is fine: then there are no groups.
+        if (!HasHeading(text, "## The list") || !HasHeading(text, "## Done")) return EFile::NotAList;
+        aOut = ParseShots(text);
+        return EFile::Ok;
+    }
+
+    Lists ReadLists(const std::string& aFolder)
+    {
+        Lists l;
+        l.TestsFile.State = l.ShotsFile.State = EFile::Unreadable;
+        if (!ValidFolder(aFolder)) return l;
+        const std::filesystem::path folder = PathText::FromUtf8(aFolder);
+        ReadList(folder / kTestsFile, TakeTests, l.TestsFile, l.TestList);
+        ReadList(folder / kShotsFile, TakeShots, l.ShotsFile, l.Shots);
+        return l;
+    }
+
+    void Use(Lists& aCurrent, Lists&& aNew)
+    {
+        if (aNew.TestsFile.Shown)
+        {
+            aCurrent.TestList  = std::move(aNew.TestList);
+            aCurrent.TestsFile = aNew.TestsFile;
+        }
+        else aCurrent.TestsFile.State = aNew.TestsFile.State;
+        if (aNew.ShotsFile.Shown)
+        {
+            aCurrent.Shots     = std::move(aNew.Shots);
+            aCurrent.ShotsFile = aNew.ShotsFile;
+        }
+        else aCurrent.ShotsFile.State = aNew.ShotsFile.State;
+    }
+
     bool ParseResults(const std::string& aJson, Results& aOut, std::string& aError)
     {
         aOut = {};
@@ -631,7 +764,8 @@ namespace Checklist
     }
 
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
-                       const std::string& aNexus, const std::string& aLanguages, const std::string& aSystem)
+                       const std::string& aNexus, const std::string& aLanguages, const std::string& aSystem,
+                       const std::string& aListDate)
     {
         std::map<std::string, const Check*> byId;
         for (const Session& s : aTests.Sessions)
@@ -664,7 +798,8 @@ namespace Checklist
                 else if (m->second.Result == EResult::Skip) filled += " skip";
                 if (!m->second.Note.empty()) notes.push_back(id + ": " + m->second.Note);
             }
-            if (StartsWith(filled, "Build:"))
+            const bool buildLine = StartsWith(filled, "Build:");
+            if (buildLine)
             {
                 const auto fill = [&filled](const std::string& aPlaceholder, const std::string& aValue) {
                     const size_t p = filled.find(aPlaceholder);
@@ -677,13 +812,16 @@ namespace Checklist
             }
             for (const std::string& n : notes) filled += "  [" + n + "]";
             out += filled + "\r\n";
+            if (buildLine && !aListDate.empty()) out += std::string("List: ") + kTestsFile + ", last changed " + aListDate + "\r\n";
         }
         return out;
     }
 
-    std::string ShotsReport(const std::vector<ShotGroup>& aGroups, const Results& aResults, const std::string& aBuild)
+    std::string ShotsReport(const std::vector<ShotGroup>& aGroups, const Results& aResults, const std::string& aBuild,
+                            const std::string& aListDate)
     {
-        std::string out = "Screenshots taken (build " + aBuild + "):\r\n";
+        std::string out = "Screenshots taken (build " + aBuild +
+                          (aListDate.empty() ? std::string() : std::string("; ") + kShotsFile + ", last changed " + aListDate) + "):\r\n";
         size_t n = 0;
         for (const ShotGroup& g : aGroups)
             for (const Shot& s : g.Shots)
@@ -697,13 +835,19 @@ namespace Checklist
         return out;
     }
 
-    std::string ReportFile(const Tests& aTests, const std::vector<ShotGroup>& aGroups, const Results& aResults,
+    std::string ReportFile(const Lists& aLists, const Results& aResults,
                            const std::string& aBuild, const std::string& aWritten,
                            const std::string& aNexus, const std::string& aLanguages, const std::string& aSystem)
     {
         // English, like the report it wraps: it's pasted into a message, not shown in game.
+        const auto notRead = [](const char* aFile) {
+            return std::string(aFile) + " wasn't read, so its marks aren't here (they're in checklist.json).\r\n";
+        };
         return "In-game test marks, written " + aWritten + " (a copy: the addon reads checklist.json).\r\n\r\n" +
-               Report(aTests, aResults, aBuild, aNexus, aLanguages, aSystem) + "\r\n" + ShotsReport(aGroups, aResults, aBuild);
+               (aLists.TestsFile.Shown ? Report(aLists.TestList, aResults, aBuild, aNexus, aLanguages, aSystem, aLists.TestsFile.Date)
+                                       : notRead(kTestsFile)) +
+               "\r\n" +
+               (aLists.ShotsFile.Shown ? ShotsReport(aLists.Shots, aResults, aBuild, aLists.ShotsFile.Date) : notRead(kShotsFile));
     }
 }
 

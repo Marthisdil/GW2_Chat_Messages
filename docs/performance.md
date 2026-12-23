@@ -149,6 +149,8 @@ rules, tested by `tests/PerfTests.cpp`; `src/PerfRecorder.*`, the timing and the
 
 The In-game tests and Screenshots needed windows (`docs/design.md`, "Test checklists") use the
 same local-only define as the recorder, so no published release has them. While both windows
-are closed the only per-frame cost is one compare (`ChecklistStep`, for a waiting save). The
-lists come from the DLL's resources, parsed once; the marks are read and written on the writer
-thread.
+are closed the only per-frame cost is a few compares (`ChecklistStep`: a waiting save, a list on
+its way, the folder dialog; while that dialog is open, also one look at whether its thread has
+ended, without waiting). The lists are read from the chosen folder and parsed on the writer
+thread, when a window opens, on **Reload** and after a folder was chosen; the marks are read and
+written there too. The folder dialog runs on its own thread (`src/FolderDialog.*`).

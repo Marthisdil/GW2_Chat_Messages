@@ -84,7 +84,8 @@ switching between your build and a release keeps them. It's still worth making a
 - **Test-only tools.** A build made on your own PC (not on GitHub's build servers) also includes
   the frame recorder, the in-game test checklists and the character lab. They're how I test the
   addon, they're in English only and they're hidden unless you tick
-  [Advanced options](Advanced-Options). Published releases never have them. To leave them out of
+  [Advanced options](Advanced-Options). The checklists read their lists from a folder you choose
+  in their window: the `docs` folder of your clone. Published releases never have them. To leave them out of
   your build too, add `/p:ChatMsgNoPerfRecorder=true` to the `msbuild` command.
 - **Updates.** Nexus can offer a release as an update and replace your DLL with it. If you want to
   keep your own build, don't accept the update (and turn off the update check for the addon in

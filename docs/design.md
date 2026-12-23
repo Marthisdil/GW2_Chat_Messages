@@ -2304,11 +2304,33 @@ Owner, 2026-12-02 (todo 3.1). Two windows for working through `docs/in-game-test
 by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
 
 - **Only in builds made on the owner's PC,** like the frame recorder: the same
-  `CHATMSG_PERF_RECORDER` define (also passed to the resource compiler), so no published release
-  has them. `tools\check_no_recorder.ps1` also looks for `Checklist::kMarker` and the resource
-  types `TESTLIST` and `SHOTLIST` in every DLL CI builds.
-- **The lists are the docs as they were at build time:** the `.rc` builds both files in (types
-  `TESTLIST` and `SHOTLIST`), parsed once when a window first opens. Tests: the sessions under
+  `CHATMSG_PERF_RECORDER` define, so no published release has them. `tools\check_no_recorder.ps1`
+  also looks for `Checklist::kMarker` and `FolderDialog::kMarker` in every DLL CI builds.
+- **The lists come from a folder** (owner, 2026-12-21; built 2026-12-22; todo 1k), so a changed
+  list needs no new DLL: `in-game-tests.md` and `screenshots.md`, by those names, in one folder.
+  It can be the repository's `docs` folder or any other. **No copy is built in**: until a folder
+  is chosen the windows only ask for one.
+  - **Choosing it:** **Choose folder...** in either window opens Windows' own folder dialog
+    (`src/FolderDialog.*`), on a thread of its own and with no owner window, so the game is never
+    disabled or tied to the dialog's input: to the game it's another window in front. While
+    it's open the button is **Show the folder window** (it may be behind the game). It doesn't
+    change the game's current folder. Unloading the addon closes it; if it doesn't close in 5
+    seconds, the DLL stays loaded until the game closes, since its thread runs our code. Windows
+    loads other programs' Explorer extensions into the game for it: fine for a local test tool,
+    one more reason players' features don't use it ("Import / export").
+  - **Saved** as `"checklist_folder"` in `settings.json` (additive; local builds only write it).
+    Only a full path on a drive or network share counts (`Checklist::ValidFolder`).
+  - **Read** on the writer thread, parsing included (`Checklist::ReadLists`): each time a window
+    opens, on **Reload**, and after a folder was chosen. Files aren't watched. The window shows the
+    folder and when the file last changed (UTC).
+  - **A file that's missing, over 1 MB, unreadable or not a whole list** (no sessions, template or
+    Done section: half saved, say) is named in red with the reason. The list read before, if
+    there is one, stays in use. The two files are judged apart.
+  - **The list can be newer than the DLL** and name things the build doesn't have, so the reports
+    say which list was used: a "List: in-game-tests.md, last changed ..." line under "Build:".
+  - **Marks carry over:** they're kept by id with a hash of the text, however it was read. A check
+    moved back as *(re-test)* has a new text, so an old Pass shows as changed and not as passed.
+- **What's read from them.** Tests: the sessions under
   the "Priority" headings up to "Report template", each check's id, title and text, a session's
   "needs" from the Progress table, and the template. Screenshots: the rows not yet "Captured",
   plus the retakes with their reason, in their groups. The unit tests parse the real files, so
@@ -2331,7 +2353,7 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
 - **Saved in `<addon>\checklist.json`** (`"format"` 1, local builds only, never in a release):
   per check id its result, note, the build stamp it was marked with and a hash of the check's
   text; per picture file name the same for its row. A mark whose hash no longer matches the
-  built-in text shows as changed (check it again); marks for ids that are gone are kept. Read and
+  list's text shows as changed (check it again); marks for ids that are gone are kept. Read and
   written on the writer thread (`Storage::ReadAddonFile`, `Storage::Post` with a key), never on
   the render thread; a change is saved a second later, and on unload. A file that can't be read
   is never overwritten: the window says so and nothing is saved until it's fixed or deleted.
@@ -2340,12 +2362,14 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   a blank line and the pictures taken. A copy to read or paste after a crash, never read back
   (`Checklist::ReportFile`). Built on the render thread once per save (a second after a mark),
   not per frame. Also written while checklist.json couldn't be read (which is then never
-  written): its first line says it only has the marks made since the game started.
+  written): its first line says it only has the marks made since the game started. A list that
+  wasn't read gets a line saying so in place of its part.
 
 ## Import / export
 
 *(Built in phase 7 part 1; `src/Exchange.*`, unit tested in `tests/ExchangeTests.cpp`.
-Decisions 2026-11-20: no Windows file dialog (a modal dialog over the game is risky); exports
+Decisions 2026-11-20: no Windows file dialog (a modal dialog over the game is risky; the test
+checklists' folder dialog, local builds only, is the one exception); exports
 go to `<addon>\exports\` (never overwritten: `Name (2).json`), and the Import window lists
 `<addon>\imports\`, takes a typed path, or pastes from the clipboard. Undo is an in-memory
 copy of the library from just before the import, kept until dismissed, the next import, or

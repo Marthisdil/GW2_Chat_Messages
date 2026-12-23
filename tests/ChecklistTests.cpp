@@ -3,13 +3,18 @@
 // read the real docs/in-game-tests.md and docs/screenshots.md, so a change to their format that
 // the checklists can't read fails here.
 
+#include <filesystem>
 #include <fstream>
 #include <iterator>
 #include <set>
 #include <string>
+#include <system_error>
+
+#include <nlohmann/json.hpp>
 
 #include "Checklist.h"
 #include "HostInfo.h"
+#include "PathText.h"
 #include "TestCheck.h"
 
 using namespace Checklist;
@@ -204,9 +209,21 @@ namespace
         const Tests t = ParseTests(kTests);
         Results both = r;
         both.Checks["A1"] = {EResult::Pass, "", "abc", t.Sessions[0].Checks[0].Hash};
-        const std::string file = ReportFile(t, g, both, "abc", "2026-12-02 19:30 UTC", "0.15.2.0", "de, addon de", "Windows 10.0.26100");
+        Lists l;
+        l.TestList = t;
+        l.Shots    = g;
+        l.TestsFile = {EFile::Ok, true, "2026-12-02 18:00 UTC"};
+        l.ShotsFile = {EFile::Ok, true, "2026-12-01 09:30 UTC"};
+        const std::string file = ReportFile(l, both, "abc", "2026-12-02 19:30 UTC", "0.15.2.0", "de, addon de", "Windows 10.0.26100");
         CHECK(file == "In-game test marks, written 2026-12-02 19:30 UTC (a copy: the addon reads checklist.json).\r\n\r\n" +
-                          Report(t, both, "abc", "0.15.2.0", "de, addon de", "Windows 10.0.26100") + "\r\n" + ShotsReport(g, both, "abc"));
+                          Report(t, both, "abc", "0.15.2.0", "de, addon de", "Windows 10.0.26100", "2026-12-02 18:00 UTC") + "\r\n" +
+                          ShotsReport(g, both, "abc", "2026-12-01 09:30 UTC"));
+        // Which list the marks were made against: its own line after the Build line.
+        CHECK(file.find("Game language:\r\nList: in-game-tests.md, last changed 2026-12-02 18:00 UTC\r\n") != std::string::npos);
+        CHECK(file.find("Screenshots taken (build abc; screenshots.md, last changed 2026-12-01 09:30 UTC):\r\n") != std::string::npos);
+        l.TestsFile = {}; // a list that wasn't read says so: no empty report that looks like no marks
+        const std::string half = ReportFile(l, both, "abc", "x");
+        CHECK(half.find("in-game-tests.md wasn't read") != std::string::npos && half.find("- #46 whats-new.png") != std::string::npos);
         CHECK(file.find("A1 ok") != std::string::npos && file.find("- #46 whats-new.png") != std::string::npos);
     }
 
@@ -286,7 +303,8 @@ namespace
     {
         const std::string md = ReadFile("docs/in-game-tests.md");
         CHECK(!md.empty());
-        const Tests t = ParseTests(md);
+        Tests t;
+        CHECK(TakeTests(md, t) == EFile::Ok);
         CHECK(t.Sessions.size() >= 10);
         CHECK(!t.Template.empty());
         std::set<std::string> ids, inTemplate;
@@ -327,7 +345,8 @@ namespace
         for (const std::string& id : ids)
             if (!inTemplate.count(id)) { std::printf("  %s isn't in the report template\n", id.c_str()); CHECK(false); }
 
-        const std::vector<ShotGroup> g = ParseShots(ReadFile("docs/screenshots.md"));
+        std::vector<ShotGroup> g;
+        CHECK(TakeShots(ReadFile("docs/screenshots.md"), g) == EFile::Ok);
         CHECK(!g.empty());
         std::set<std::string> files;
         for (const ShotGroup& grp : g)
@@ -336,6 +355,92 @@ namespace
                 CHECK(s.Number > 0 && s.File.size() > 4 && s.File.compare(s.File.size() - 4, 4, ".png") == 0);
                 CHECK(!s.What.empty() && files.insert(s.File).second);
             }
+    }
+
+    void TestLongCommand()
+    {
+        const std::string call = "powershell -File ";
+        CHECK(Commands("`" + call + std::string(kMaxCommand - call.size(), 'x') + "`").size() == 1);
+        CHECK(Commands("`" + call + std::string(kMaxCommand - call.size() + 1, 'x') + "`").empty());
+    }
+
+    void TestFolderSetting()
+    {
+        CHECK(ValidFolder("C:\\Repo\\docs") && ValidFolder("d:/x") && ValidFolder("C:\\") && ValidFolder("\\\\server\\share"));
+        CHECK(!ValidFolder("") && !ValidFolder("docs") && !ValidFolder("C:docs") && !ValidFolder("..\\docs") && !ValidFolder("\\docs"));
+        CHECK(!ValidFolder("\\\\.\\pipe\\x") && !ValidFolder("\\\\?\\C:\\x") && !ValidFolder("//./pipe") && !ValidFolder("\\\\\\x"));
+        CHECK(!ValidFolder("C:\\a\nb") && !ValidFolder("C:\\" + std::string(kMaxFolder, 'x')));
+        CHECK(FolderFromSettings(nlohmann::json{{"checklist_folder", "C:\\docs"}}) == "C:\\docs");
+        CHECK(FolderFromSettings(nlohmann::json{{"checklist_folder", "docs"}}).empty());
+        CHECK(FolderFromSettings(nlohmann::json{{"checklist_folder", 5}}).empty());
+        CHECK(FolderFromSettings(nlohmann::json::object()).empty() && FolderFromSettings(nlohmann::json::array()).empty());
+    }
+
+    // Each file on its own: gone, too big, not a list, half written, fine; and what's shown then.
+    void TestReadLists()
+    {
+        namespace fs = std::filesystem;
+        std::error_code ec;
+        const fs::path dir = fs::absolute(fs::path("build") / "tests" / L"lists \u00e4 \u2605", ec);
+        fs::remove_all(dir, ec);
+        const std::string folder = PathText::Utf8(dir);
+        const auto write = [&](const char* aName, const std::string& aText) {
+            std::ofstream(dir / aName, std::ios::binary) << aText;
+        };
+        Lists l = ReadLists(folder); // no such folder
+        CHECK(l.TestsFile.State == EFile::Missing && l.ShotsFile.State == EFile::Missing && !l.TestsFile.Shown);
+        CHECK(ReadLists("docs").TestsFile.State == EFile::Unreadable); // not a full path
+
+        fs::create_directories(dir, ec);
+        const std::string tests = kTests;
+        write(kTestsFile, "\xEF\xBB\xBF" + tests); // with a byte order mark, as Notepad can save it
+        l = ReadLists(folder);
+        CHECK(l.TestsFile.State == EFile::Ok && l.TestsFile.Shown && l.TestList.Sessions.size() == 2);
+        CHECK(l.TestsFile.Date.size() == 20 && l.TestsFile.Date.rfind("20", 0) == 0 && l.TestsFile.Date.substr(16) == " UTC");
+        CHECK(l.ShotsFile.State == EFile::Missing && !l.ShotsFile.Shown);
+        // The same hashes as the text parsed directly: marks carry over from the built-in lists.
+        CHECK(l.TestList.Sessions[0].Checks[0].Hash == ParseTests(kTests).Sessions[0].Checks[0].Hash);
+
+        write(kShotsFile, kShots);
+        Lists both = ReadLists(folder);
+        CHECK(both.ShotsFile.State == EFile::Ok && both.Shots.size() == 1);
+        Lists shown;
+        Use(shown, std::move(both));
+        CHECK(shown.TestsFile.Shown && shown.ShotsFile.Shown && shown.Shots.size() == 1);
+
+        // A read that fails keeps the list shown before, and says why.
+        write(kTestsFile, tests + std::string(kMaxListFile, 'x'));
+        fs::remove(dir / kShotsFile, ec);
+        fs::create_directory(dir / kShotsFile, ec); // a folder with the file's name
+        l = ReadLists(folder);
+        CHECK(l.TestsFile.State == EFile::TooBig && l.ShotsFile.State == EFile::Unreadable);
+        const std::string date = shown.TestsFile.Date;
+        Use(shown, std::move(l));
+        CHECK(shown.TestsFile.State == EFile::TooBig && shown.TestsFile.Shown && shown.TestsFile.Date == date);
+        CHECK(shown.TestList.Sessions.size() == 2 && shown.Shots.size() == 1 && shown.ShotsFile.State == EFile::Unreadable);
+        // At the limit it's still read.
+        write(kTestsFile, tests + std::string(kMaxListFile - tests.size(), 'x'));
+        CHECK(ReadLists(folder).TestsFile.State == EFile::Ok);
+        fs::remove_all(dir, ec);
+    }
+
+    void TestTakeLists()
+    {
+        const std::string tests = kTests;
+        Tests t;
+        CHECK(TakeTests(tests, t) == EFile::Ok && t.Sessions.size() == 2);
+        CHECK(TakeTests("", t) == EFile::NotAList && TakeTests("# Something else\n", t) == EFile::NotAList);
+        CHECK(TakeTests(std::string(kTests).substr(0, std::string(kTests).find("## Done")), t) == EFile::NotAList); // only half written
+        CHECK(TakeTests(std::string("a\0b", 3) + tests, t) == EFile::NotAList);
+        CHECK(t.Sessions.size() == 2); // untouched by the failures
+        std::vector<ShotGroup> g;
+        CHECK(TakeShots(kShots, g) == EFile::Ok && g.size() == 1);
+        CHECK(TakeShots(tests, g) == EFile::NotAList && g.size() == 1);
+        CHECK(TakeShots("## The list\n\n## Done\n", g) == EFile::Ok && g.empty()); // nothing left to take
+        // Control characters never reach a command that's copied into PowerShell.
+        CHECK(TakeTests("## Priority 1: x\n\n### A. S\n\n**A1. T.** Run `tools\\x.ps1 \x1b[2J\x03 -Key F1`.\n\n"
+                        "## Report template\n\n```\nA1\n```\n\n## Done\n", t) == EFile::Ok);
+        CHECK(t.Sessions[0].Checks[0].Commands.size() == 1 && t.Sessions[0].Checks[0].Commands[0] == "tools\\x.ps1 [2J -Key F1");
     }
 
     void TestCommands()
@@ -395,4 +500,8 @@ void RunChecklistTests()
     TestReflow();
     TestRealFiles();
     TestCommands();
+    TestLongCommand();
+    TestFolderSetting();
+    TestTakeLists();
+    TestReadLists();
 }

@@ -80,6 +80,7 @@
 #include "PerfRecorder.h"
 #include "PerfSample.h"
 #include "Checklist.h"
+#include "FolderDialog.h"
 #ifdef CHATMSG_CHAR_LAB
 #include "CharLabUi.h"
 #endif
@@ -9735,7 +9736,7 @@ namespace
     }
 
     // --- The test checklists (docs/design.md, "Test checklists") ------------------------------------
-    // docs/in-game-tests.md and docs/screenshots.md as they were when this DLL was built, with a
+    // in-game-tests.md and screenshots.md from a folder the owner chooses (none is built in), with a
     // pass / fail / skip and a note per check and "taken" per picture, saved in checklist.json.
     // Only in builds made on the owner's PC (CHATMSG_PERF_RECORDER), and opened only with Advanced
     // options on, like the frame recorder; an open window stays when they're turned off, for the
@@ -9747,10 +9748,8 @@ namespace
     UiFont::WindowFit s_TestsFit;
     UiFont::WindowFit s_ShotsFit;
 
-    bool                              s_ChkParsed = false; // the two lists are read (once, on first open)
-    Checklist::Tests                  s_ChkTests;
-    std::vector<Checklist::ShotGroup> s_ChkShots;
-    Checklist::Results                s_ChkResults;
+    Checklist::Lists   s_ChkLists;
+    Checklist::Results s_ChkResults;
     size_t s_ChkTotal = 0, s_ChkMarked = 0, s_ChkPassed = 0, s_ShotTotal = 0, s_ShotTaken = 0; // counted when a mark changes
 
     // checklist.json is read on the writer thread; the job leaves its result here.
@@ -9774,29 +9773,29 @@ namespace
     double s_ChkCopiedUntil   = 0.0;
     double s_ShotsCopiedUntil = 0.0;
 
-    std::string ReadListResource(int aId, const wchar_t* aType)
-    {
-        HMODULE module = nullptr;
-        GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                           reinterpret_cast<LPCWSTR>(&ReadListResource), &module);
-        HRSRC res = module ? FindResourceW(module, MAKEINTRESOURCEW(aId), aType) : nullptr;
-        HGLOBAL data = res ? LoadResource(module, res) : nullptr;
-        const void* bytes = data ? LockResource(data) : nullptr;
-        if (!bytes) return std::string();
-        return std::string(static_cast<const char*>(bytes), SizeofResource(module, res));
-    }
+    // The two lists are read and parsed on the writer thread, when a window opens, on Reload and
+    // after a folder was chosen; the newest read's job leaves them here.
+    bool        s_ChkFolderKnown = false; // the setting was looked up (once, on first open)
+    std::string s_ChkFolder;              // where the lists are ("" until one is chosen)
+    std::string s_ChkFolderError;         // the folder dialog failed
+    bool        s_ListsWanted = false;    // read them (again)
+    uint64_t    s_ListsAsked  = 0;        // the newest read asked for
+    uint64_t    s_ListsUsed   = 0;        // the one whose lists are in use: the same when nothing's on its way
+    std::mutex  s_ListsMutex;             // held only to hand the lists over, never during file work
+    uint64_t    s_ListsDone = 0;          // the read s_ListsRead is from
+    Checklist::Lists s_ListsRead;
 
     void CountChecklist()
     {
         s_ChkTotal = s_ChkMarked = s_ChkPassed = s_ShotTotal = s_ShotTaken = 0;
-        for (const Checklist::Session& se : s_ChkTests.Sessions)
+        for (const Checklist::Session& se : s_ChkLists.TestList.Sessions)
             for (const Checklist::Check& c : se.Checks)
             {
                 s_ChkTotal++;
                 if (Checklist::Done(s_ChkResults, c)) s_ChkMarked++;
                 if (Checklist::Passed(s_ChkResults, c)) s_ChkPassed++;
             }
-        for (const Checklist::ShotGroup& g : s_ChkShots)
+        for (const Checklist::ShotGroup& g : s_ChkLists.Shots)
             for (const Checklist::Shot& sh : g.Shots)
             {
                 s_ShotTotal++;
@@ -9805,17 +9804,37 @@ namespace
             }
     }
 
-    // On first open: the lists (from the DLL: no disk) and the marks (from the writer thread).
+    void ReadChecklists()
+    {
+        const uint64_t seq = ++s_ListsAsked;
+        Storage::Post([seq, folder = s_ChkFolder] {
+            Checklist::Lists l;
+            try { l = Checklist::ReadLists(folder); }
+            catch (const std::exception&) // out of memory, say: still an answer, so "Reading" ends
+            {
+                l = {};
+                l.TestsFile.State = l.ShotsFile.State = Checklist::EFile::Unreadable;
+            }
+            std::lock_guard<std::mutex> lock(s_ListsMutex);
+            s_ListsDone = seq;
+            s_ListsRead = std::move(l);
+        }, "checklists");
+    }
+
+    // While a window is open: the lists, when they're wanted, and on first open the marks (both
+    // from the writer thread).
     void EnsureChecklists()
     {
-        if (!s_ChkParsed)
+        if (!s_ChkFolderKnown)
         {
-            s_ChkParsed = true;
-            s_ChkTests  = Checklist::ParseTests(ReadListResource(IDR_TESTLIST, L"TESTLIST"));
-            s_ChkShots  = Checklist::ParseShots(ReadListResource(IDR_SHOTLIST, L"SHOTLIST"));
-            LogF(LOGL_INFO, "Test checklists: in this build (%s), %zu sessions, %zu picture groups.", Checklist::kMarker,
-                 s_ChkTests.Sessions.size(), s_ChkShots.size());
-            CountChecklist();
+            s_ChkFolderKnown = true;
+            s_ChkFolder      = Checklist::FolderFromSettings(Storage::LoadSettings());
+            LogF(LOGL_INFO, "Test checklists: in this build (%s; %s).", Checklist::kMarker, FolderDialog::kMarker);
+        }
+        if (s_ListsWanted)
+        {
+            s_ListsWanted = false;
+            if (!s_ChkFolder.empty()) ReadChecklists();
         }
         if (s_ChkLoad != EChkLoad::NotLoaded) return;
         s_ChkLoad = EChkLoad::Loading;
@@ -9843,10 +9862,12 @@ namespace
         s_ChkLoad    = EChkLoad::Ready;
     }
 
-    // A window opened from a button or the Quick Access menu; a file that failed to load is read
-    // again (the window told the player to fix or delete it).
+    // A window opened from a button or the Quick Access menu: the lists are read again (they may
+    // have changed), and so is a checklist.json that failed to load (the window told the player to
+    // fix or delete it).
     void OpenChecklistWindow(bool& aOpen)
     {
+        if (!aOpen) s_ListsWanted = true;
         aOpen = true;
         if (s_ChkLoad == EChkLoad::Failed) s_ChkLoad = EChkLoad::NotLoaded;
     }
@@ -9867,7 +9888,7 @@ namespace
         gmtime_s(&utc, &now);
         char when[32];
         std::strftime(when, sizeof(when), "%Y-%m-%d %H:%M:%S UTC", &utc);
-        std::string report = Checklist::ReportFile(s_ChkTests, s_ChkShots, s_ChkResults, BuildStamp::Text(), when,
+        std::string report = Checklist::ReportFile(s_ChkLists, s_ChkResults, BuildStamp::Text(), when,
                                                    HostInfo::NexusVersion(), ReportLanguages(), HostInfo::System());
         if (!json)
             report = "checklist.json wasn't read, so this has only the marks made since the game started, "
@@ -9888,9 +9909,58 @@ namespace
         s_ChkSaveAt = ImGui::GetTime() + 1.0;
     }
 
-    // Once a frame (one compare while nothing's going on): the marks coming in, and saving.
+    // The lists just read, in use from the next frame.
+    void TakeReadLists()
+    {
+        Checklist::Lists l;
+        {
+            std::lock_guard<std::mutex> lock(s_ListsMutex);
+            if (s_ListsDone != s_ListsAsked) return; // not there yet, or an older read's
+            l = std::move(s_ListsRead);
+            s_ListsRead = {};
+        }
+        s_ListsUsed = s_ListsAsked;
+        Checklist::Use(s_ChkLists, std::move(l));
+        const auto log = [](const char* aFile, const Checklist::ListFile& aInfo) {
+            if (aInfo.State == Checklist::EFile::Ok)
+                LogF(LOGL_INFO, "Test checklists: %s read (last changed %s).", aFile, aInfo.Date.c_str());
+            else LogF(LOGL_WARNING, "Test checklists: %s wasn't read (reason %d).", aFile, static_cast<int>(aInfo.State));
+        };
+        log(Checklist::kTestsFile, s_ChkLists.TestsFile);
+        log(Checklist::kShotsFile, s_ChkLists.ShotsFile);
+        CountChecklist();
+    }
+
+    // The folder dialog has ended: a folder picked is saved and its lists are read.
+    void TakePickedFolder()
+    {
+        std::string folder, error;
+        switch (FolderDialog::Take(folder, error))
+        {
+        case FolderDialog::EResult::Picked:
+            if (!Checklist::ValidFolder(folder))
+            {
+                s_ChkFolderError = T("That folder can't be used: choose one on a drive or a network share.");
+                break;
+            }
+            s_ChkFolder = folder;
+            if (!Storage::SaveSetting(Checklist::kFolderSetting, folder))
+                LogF(LOGL_WARNING, "Test checklists: the folder couldn't be saved.");
+            ReadChecklists();
+            break;
+        case FolderDialog::EResult::Failed:
+            s_ChkFolderError = Fmt(T("Windows' folder window couldn't be opened (%s)."), error.c_str());
+            break;
+        default: break; // still open, or closed without a choice: nothing changes
+        }
+    }
+
+    // Once a frame (a few compares while nothing's going on): the lists, a chosen folder and the
+    // marks coming in, and saving.
     void ChecklistStep()
     {
+        if (FolderDialog::IsOpen()) TakePickedFolder();
+        if (s_ListsUsed != s_ListsAsked) TakeReadLists();
         if (s_ChkLoad == EChkLoad::Loading)
         {
             ChkLoaded r;
@@ -9936,15 +10006,64 @@ namespace
         }
     }
 
-    // The windows' top: where the list comes from, the marks' state, and a line of buttons.
-    void DrawChecklistTop(const char* aSource)
+    // Why aFile's last read failed, as a sentence.
+    std::string ListProblem(const char* aFile, Checklist::EFile aState)
     {
-        ImGui::TextDisabled(T("%s as it was when this DLL was built (build %s)."), aSource, BuildStamp::Text());
+        switch (aState)
+        {
+        case Checklist::EFile::Missing:  return Fmt(T("%s isn't in this folder."), aFile);
+        case Checklist::EFile::TooBig:   return Fmt(T("%s is bigger than 1 MB, so it wasn't read."), aFile);
+        case Checklist::EFile::NotAList: return Fmt(T("%s isn't a list this build can read (or it's only half saved)."), aFile);
+        default:                         return Fmt(T("%s couldn't be read."), aFile);
+        }
+    }
+
+    // The windows' top: the folder and its buttons, which list is shown, and the marks' state.
+    // False: there's no list to show yet.
+    bool DrawChecklistTop(const char* aFile, const Checklist::ListFile& aInfo)
+    {
+        const bool reading = s_ListsUsed != s_ListsAsked;
+        if (s_ChkFolder.empty())
+            ImGui::TextUnformatted(T("Choose the folder with in-game-tests.md and screenshots.md: the docs folder of "
+                                     "the repository, or any other folder that has them."));
+        else ImGui::TextDisabled(T("Folder: %s"), s_ChkFolder.c_str());
+        UiFont::Row row;
+        if (FolderDialog::IsOpen())
+        {
+            if (ImGui::Button(T("Show the folder window"))) FolderDialog::ToFront();
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Windows' folder window is open, perhaps behind the game."));
+        }
+        else if (ImGui::Button(T("Choose folder...")))
+        {
+            s_ChkFolderError.clear();
+            if (!FolderDialog::Open(T("Choose the folder with in-game-tests.md and screenshots.md"), s_ChkFolder))
+                s_ChkFolderError = T("Windows' folder window couldn't be opened.");
+        }
+        if (!s_ChkFolder.empty())
+        {
+            row.Next(UiFont::ButtonWidth(T("Reload")));
+            if (ImGui::Button(T("Reload")) && !reading) s_ListsWanted = true;
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Reads both lists again. They're also read each time you open one of these windows."));
+        }
+        if (!s_ChkFolderError.empty()) ImGui::TextColored(kErrorColor, "%s", s_ChkFolderError.c_str());
+        if (aInfo.State != Checklist::EFile::NotRead && aInfo.State != Checklist::EFile::Ok)
+        {
+            ImGui::TextColored(kErrorColor, "%s", ListProblem(aFile, aInfo.State).c_str());
+            if (aInfo.Shown) ImGui::TextColored(kErrorColor, "%s", T("The list below is the one read before."));
+        }
+        if (!aInfo.Shown)
+        {
+            if (reading) ImGui::TextDisabled("%s", T("Reading the lists..."));
+            return false;
+        }
+        ImGui::TextDisabled(T("%s, last changed %s."), aFile, aInfo.Date.c_str());
         if (s_ChkLoad == EChkLoad::Loading) ImGui::TextDisabled(T("Loading your marks..."));
         else if (s_ChkLoad == EChkLoad::Failed)
             ImGui::TextColored(kErrorColor, T("checklist.json in the addon folder wasn't read (%s). Your marks aren't saved "
                                               "there until you fix or delete it; checklist_report.txt keeps a copy "
                                               "of the ones you make now."), s_ChkLoadError.c_str());
+        return true;
     }
 
     // A collapsing header's text, cut with "..." to fit the window (the header doesn't wrap).
@@ -10058,13 +10177,18 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
-        DrawChecklistTop("docs\\in-game-tests.md");
+        if (!DrawChecklistTop(Checklist::kTestsFile, s_ChkLists.TestsFile))
+        {
+            ImGui::PopTextWrapPos();
+            ImGui::End();
+            return;
+        }
         ImGui::Text(T("%zu of %zu checks marked, %zu of them passed."), s_ChkMarked, s_ChkTotal, s_ChkPassed);
         UiFont::Row row;
         if (ImGui::Button(T("Copy report")))
         {
-            ImGui::SetClipboardText(Checklist::Report(s_ChkTests, s_ChkResults, BuildStamp::Text(), HostInfo::NexusVersion(),
-                                                     ReportLanguages(), HostInfo::System()).c_str());
+            ImGui::SetClipboardText(Checklist::Report(s_ChkLists.TestList, s_ChkResults, BuildStamp::Text(), HostInfo::NexusVersion(),
+                                                     ReportLanguages(), HostInfo::System(), s_ChkLists.TestsFile.Date).c_str());
             s_ChkCopiedUntil = ImGui::GetTime() + 3.0;
         }
         if (ImGui::IsItemHovered())
@@ -10083,7 +10207,7 @@ namespace
             ImGui::SameLine();
             ImGui::TextDisabled(T("Copied."));
         }
-        for (const Checklist::Session& se : s_ChkTests.Sessions)
+        for (const Checklist::Session& se : s_ChkLists.TestList.Sessions)
         {
             if (se.Checks.empty()) continue; // everything in it is done
             size_t marked = 0, passed = 0;
@@ -10129,12 +10253,18 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
-        DrawChecklistTop("docs\\screenshots.md");
+        if (!DrawChecklistTop(Checklist::kShotsFile, s_ChkLists.ShotsFile))
+        {
+            ImGui::PopTextWrapPos();
+            ImGui::End();
+            return;
+        }
         ImGui::Text(T("%zu of %zu pictures ticked as taken."), s_ShotTaken, s_ShotTotal);
         ImGui::TextDisabled(T("Save each picture in docs\\images\\ under its file name; tools\\update_screenshots.ps1 does the rest."));
         if (ImGui::Button(T("Copy the list of taken pictures")))
         {
-            ImGui::SetClipboardText(Checklist::ShotsReport(s_ChkShots, s_ChkResults, BuildStamp::Text()).c_str());
+            ImGui::SetClipboardText(Checklist::ShotsReport(s_ChkLists.Shots, s_ChkResults, BuildStamp::Text(),
+                                                          s_ChkLists.ShotsFile.Date).c_str());
             s_ShotsCopiedUntil = ImGui::GetTime() + 3.0;
         }
         if (ImGui::GetTime() < s_ShotsCopiedUntil)
@@ -10142,9 +10272,9 @@ namespace
             ImGui::SameLine();
             ImGui::TextDisabled(T("Copied."));
         }
-        for (size_t gi = 0; gi < s_ChkShots.size(); gi++)
+        for (size_t gi = 0; gi < s_ChkLists.Shots.size(); gi++)
         {
-            const Checklist::ShotGroup& g = s_ChkShots[gi];
+            const Checklist::ShotGroup& g = s_ChkLists.Shots[gi];
             bool cut = false;
             const std::string label = FitHeaderText(g.Title, cut) + "###shot_group_" + std::to_string(gi);
             const bool open = ImGui::CollapsingHeader(label.c_str());
@@ -10190,8 +10320,8 @@ namespace
         ImGui::Spacing();
         ImGui::Separator();
         ImGui::TextUnformatted(T("Test checklists (only in builds made on your own PC)"));
-        ImGui::TextWrapped(T("The in-game tests and the screenshots still needed, as the docs were when this DLL was "
-                             "built. Mark each check and tick each picture; your marks are kept in checklist.json in "
+        ImGui::TextWrapped(T("The in-game tests and the screenshots still needed, read from a folder you choose, so a "
+                             "changed list needs no new DLL. Mark each check and tick each picture; your marks are kept in checklist.json in "
                              "the addon folder, with the build they were made with. checklist_report.txt next to it "
                              "has the report as Copy report gives it, updated with each mark, in case the game closes."));
         UiFont::Row row;
@@ -11829,6 +11959,7 @@ void Ui::Shutdown()
     s_CopyForBackup.reset();
     s_Copier.Cancel();
 #ifdef CHATMSG_PERF_RECORDER
+    FolderDialog::Shutdown(); // an open folder window closes
     if (s_ChkDirty && s_ChkLoad == EChkLoad::Loading)
     {
         Storage::Flush(); // the load job (it's ahead in the queue) finishes first

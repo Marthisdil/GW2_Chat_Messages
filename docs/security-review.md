@@ -99,6 +99,16 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    drawn as text. Backups are read (capped at
    32 MB) only under names `Backups::ParseFileName` accepts, and a restore checks the whole file
    before the library changes.
+9. **The test checklists' lists** (`src/Checklist.*`, since 2026-12-22; **local builds only**, never
+   in a release): `in-game-tests.md` and `screenshots.md` in a folder the owner chooses
+   (`"checklist_folder"` in `settings.json`, or `src/FolderDialog.*`), which may be synced or
+   shared. Only read, only those two names, only a folder `ValidFolder` accepts (a full path, no
+   device path). Check the size cap (`kMaxListFile`, kept to while reading, whatever the file
+   does), that only a regular file is opened, that a zero byte refuses the file and other control
+   characters become spaces (`CleanList`), and that texts reach ImGui only as `%s` arguments or
+   unformatted. The one way out of the window is a check's **Copy** button: a PowerShell command
+   from the file goes on the clipboard, only on a click, with the whole command shown next to it,
+   on one line so a paste can't run it by itself. Nothing is ever run from the file.
 
 ## Bug classes that matter here
 
