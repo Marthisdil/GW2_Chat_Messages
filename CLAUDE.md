@@ -431,6 +431,11 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `tests/ExchangeTests.cpp`. Exports go to `<addon>\exports\`; the Import window lists
   `<addon>\imports\`. "A whole library" (`FromLibraryFile`, `WrapInFolder`) imports someone's
   `macros.json` into one new top-level folder.
+- `src/ShareCode.*`: a share code's envelope (`docs/design.md`, "Import / export"): `CHATMSG1:` +
+  strict base64, the version, the size cap (`IsCode`, `Encode`, `Decode`). An untrusted input. The
+  JSON inside is `Exchange`'s (`ShareCodeText`: no hotkeys, notes, link files or ids;
+  `FromShareCode`). A changed encoding raises `kVersion` and updates the wiki's `Share-Codes`. No
+  Nexus or ImGui dependency. Tested by `tests/ShareCodeTests.cpp`.
 - `src/LiteDb.*`: a read-only LiteDB 5 reader (pages, slots, block chains, BSON as JSON), for
   Blish HUD Chat Shorts' `macros.db`; an untrusted input with size caps. `src/ChatShorts.*`: its
   macros as ours (`Build`: channels, filters, hotkeys, `{blish}` -> `{nexus}`, A-Z), read by

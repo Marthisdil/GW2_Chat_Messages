@@ -15,6 +15,7 @@
 #include "LiteDb.h"
 #include "PathText.h"
 #include "Placeholders.h"
+#include "ShareCode.h"
 #include "Version.h"
 
 namespace fs = std::filesystem;
@@ -38,6 +39,30 @@ namespace
     {
         aNode.LinkFile.clear();
         for (auto& c : aNode.Children) ClearLinkFiles(*c);
+    }
+
+    void ClearHotkeys(Node& aNode)
+    {
+        aNode.Hotkey = {};
+        for (auto& c : aNode.Children) ClearHotkeys(*c);
+    }
+
+    // An exported item without what a share code leaves out (ShareCodeText). Recurses like
+    // MacroTree::NodeToJson, which made it from the library's own tree.
+    void SlimForCode(json& aItem)
+    {
+        // The reader gives new ids and opens folders. Hotkeys and notes are the player's own (an
+        // import drops hotkeys unless told otherwise; notes would make most chains' codes too long
+        // for a Discord message).
+        for (const char* key : {"id", "expanded", "hotkey", "note", "chain_note"}) aItem.erase(key);
+        if (auto lines = aItem.find("lines"); lines != aItem.end() && lines->is_array())
+            for (json& l : *lines)
+            {
+                if (auto b = l.find("squad_broadcast"); b != l.end() && *b == false) l.erase(b);
+                if (auto w = l.find("whisper_to"); w != l.end() && *w == "") l.erase(w);
+            }
+        if (auto children = aItem.find("children"); children != aItem.end() && children->is_array())
+            for (json& child : *children) SlimForCode(child);
     }
 
     // Checks what a source gave: something there, and not too much.
@@ -759,6 +784,18 @@ namespace Exchange
         return ExportPickedJson(aTree, aPick).dump(2, ' ', false, json::error_handler_t::replace);
     }
 
+    std::string ShareCodeText(const Node& aNode, int aFormat)
+    {
+        json j = ExportJson({&aNode}, aFormat);
+        j.erase("saved_by");
+        j.erase("kind");
+        for (const char* part : {"root", "chains"})
+            if (auto p = j.find(part); p != j.end())
+                for (json& item : (*p)["children"]) SlimForCode(item);
+        // Compact. Text that isn't UTF-8 is written as U+FFFD instead of throwing.
+        return ShareCode::Encode(j.dump(-1, ' ', false, json::error_handler_t::replace));
+    }
+
     std::string FileNameFor(const std::string& aName, const std::string& aExt)
     {
         std::string s;
@@ -863,8 +900,39 @@ namespace Exchange
         return p;
     }
 
+    Package FromShareCode(const std::string& aText)
+    {
+        Package failed;
+        failed.Source = TR("Share code");
+        failed.Kind   = ESource::ShareCode;
+        std::string text;
+        ShareCode::EProblem problem = ShareCode::Decode(aText, text);
+        // Cut off between two groups of 4 characters, it's still base64, but never whole JSON.
+        if (problem == ShareCode::EProblem::None && !json::accept(text)) problem = ShareCode::EProblem::Damaged;
+        switch (problem)
+        {
+        case ShareCode::EProblem::TooBig:
+            failed.Error = Localization::Fmt(TR("It's too big (over %zu KB)."), static_cast<size_t>(ShareCode::kMaxCodeBytes / 1024));
+            return failed;
+        case ShareCode::EProblem::Newer:
+            failed.Error = TR("It was made by a newer version of the addon. Update the addon to use it.");
+            return failed;
+        case ShareCode::EProblem::Damaged:
+            failed.Error = TR("The code is damaged or only part of it was copied. Copy the whole code, from CHATMSG to its end, and nothing else.");
+            return failed;
+        case ShareCode::EProblem::None:
+            break;
+        }
+        Package p = FromJsonText(text);
+        p.Source = failed.Source;
+        p.Kind   = failed.Kind;
+        ClearHotkeys(p.Items.Root());
+        return p;
+    }
+
     Package FromText(const std::string& aName, const std::string& aText)
     {
+        if (ShareCode::IsCode(aText)) return FromShareCode(aText);
         const size_t first = aText.find_first_not_of(" \t\r\n");
         if (first != std::string::npos && aText[first] == '{') return FromJsonText(aText);
         return FromRawText(aName, aText);
@@ -1182,6 +1250,7 @@ namespace Exchange
                 {"Imported %s from the clipboard.",           TR("Imported %s from the clipboard.")},
                 {"Imported %s from someone's library.",       TR("Imported %s from someone's library.")},
                 {"Imported %s from Blish HUD (Chat Shorts).", TR("Imported %s from Blish HUD (Chat Shorts).")},
+                {"Imported %s from a share code.",            TR("Imported %s from a share code.")},
             };
         }
 

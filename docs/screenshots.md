@@ -44,7 +44,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 100).
+  next one (the last given is 101).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -169,6 +169,8 @@ Something to export, and the import setup of in-game check J10. `import-window.p
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 13 | `export-menu.png` | Right-click a macro > **Export** submenu open, with **Copy share code** at the top. | Import and export | Captured (2026-11-30), retake |
+| 101 | `share-code.png` | Right after right-clicking a macro with a short line or two > **Export** > **Copy share code**: the library with the message under the toolbar ("Copied a share code for ... (N characters)..."). | Share codes | Needed |
 | 36 | `export-window.png` | The **Export** window: the library as a tree with tick boxes, one folder ticked with a sub-folder showing **[some]**, a macro outside it ticked, the "N folder(s) and M macro(s) ticked" line, a file name typed, and the **Save as a .json file** / **Copy to the clipboard** buttons. | Import and export | Needed |
 | 14 | `import-window.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with something loaded: the target folder, the options, **Note where it came from** (ticked), **Select all / Deselect all**, and the preview with its checkboxes (one item unticked), at least one **NAME TAKEN** item and its choice box, a macro marked **REMOVED PLACEHOLDER**, and (with **Keep hotkeys** ticked) one marked **YOUR HOTKEY** with its notice above the preview. In-game check J10 sets this up (use **Keep both (rename)**). | Import and export | Needed |
 | 47 | `import-blish.png` | With **Advanced options** off: the Import window with **From Blish HUD** chosen and a Chat Shorts `macros.db` loaded (**Load from Blish HUD**): the three-way choice (**Macros**, **From Blish HUD**, no **A whole library**), the **Load from Blish HUD** button, step 2's folder name (`Imported`), and the preview with the new folder holding the macros A to Z. | Import and export | Needed |
@@ -233,6 +235,7 @@ its row in the list moves to Done.
 | `search.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |
 | `trash-bin.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. | 2026-12-01 |
 | `text-size.png` | The Text size dropdown left the toolbar (2026-11-30): retake with the Settings window's **Text size** dropdown (gear > Look and language tab) open in front of the library at the biggest size, as its row says. The toolbar also has one **New** button now (2026-12-16). | 2026-11-30 |
+| `export-menu.png` | The submenu has a new first entry, **Copy share code** (2026-12-22). Retake the same menu. | 2026-12-22 |
 
 ## Done
 
@@ -242,7 +245,6 @@ its row goes back to **Needed** in the list above.
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 4 | `nexus-quick-access.png` | The Nexus Quick Access bar with the chat bubble icon (the quick bubble, since 2026-11-25), mouse over it so the tooltip shows. A small crop is fine. | Installation | Captured (2026-11-25) |
-| 13 | `export-menu.png` | Right-click a macro > **Export** submenu open. | Import and export | Captured (2026-11-30) |
 | 38 | `new-folder-modes.png` | The **New folder** name box with a name typed and **Active in:** PvE / WvW / PvP below it (WvW only ticked), and the "Maps: in the folder's details" line. | The macro library | Captured (2026-11-30) |
 | 32 | `examples-replace.png` | The "Replace the examples?" prompt in the library after **Add the example macros** on the options page, with the trash bin on: the folder's current name, the yellow count of folders and macros that go to the trash bin, "can't be merged", and **Replace** / **Cancel**. | The macro library | Captured (2026-11-30) |
 | 94 | `quick-start-macro.png` | With **Advanced options** off: a new macro in the editor (made with **New** > **Macro**, name `Hello guild`) with one line typed ("Hello everyone!"), its channel dropdown open on the line, and **Send now** and **Preview** in the header. Crop to the editor. (Added 2026-12-17, for the Quick start guide.) | Quick start guide | Captured (2026-12-22) |

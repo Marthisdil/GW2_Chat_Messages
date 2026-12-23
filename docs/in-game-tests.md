@@ -128,7 +128,7 @@ current build.
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
-| 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asks for a **Copy** button for each command with the full command to paste into a PowerShell window, placed under the step it belongs to instead of all at the bottom, and the same for every other check with local commands to copy (a request for the main session, see the report). | Can wait |
+| 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asks for a **Copy** button for each command with the full command to paste into a PowerShell window, placed under the step it belongs to instead of all at the bottom, and the same for every other check with local commands to copy (a request for the main session, see the report). J14 and J15 (share codes, new 2026-12-22) not run yet. | Can wait |
 | 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` and `packs/world-bosses.json` from the branch or `main`, Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 and AS4 not run yet. | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
@@ -1199,6 +1199,24 @@ Delete the five files afterwards:
 `Set-Location -LiteralPath <addon>\imports ; Remove-Item broken.json, braces.txt, spaces.txt, long.json, far.json`.
 Also pass if each **Copy** button's command, pasted into PowerShell, makes its file.
 
+**J14. Copy a share code.** *(new, 2026-12-22)* Give `Say` the hotkey Ctrl+F1 and a note. Right-click it >
+**Export** > **Copy share code** (hover it first: the tooltip is readable). The message under the
+toolbar gives the number of characters and says notes aren't in it, and stays long enough to read.
+Paste into Discord or Notepad: one line starting with `CHATMSG1:`. Do the same with the `Test` folder
+and with a chain (the example chain under **Chains** will do). For something long (over 2,000 characters: the
+whole **Examples** folder, or a folder with many macros), the message says it's too long for one
+Discord message and to send a file, and the code is still copied.
+
+**J15. Paste a share code.** *(new, 2026-12-22)* Copy `Say`'s code out of Discord or Notepad, open the Import window
+and click **Paste from clipboard**: the preview shows `Say` (**NAME TAKEN**). Import it: the copy has
+the same lines and filters, no hotkey, and a note with only "Imported ... from a share code."
+Paste the folder's and the chain's codes too: the folder comes with everything inside, the chain
+goes under **Chains**. Then paste a code with its last 10 characters missing, and one with a word
+after it: both say the code is damaged or only partly copied, and nothing is listed. Change
+`CHATMSG1` to `CHATMSG2`: it says a newer version made it. With **Advanced options** on and **A whole
+library** chosen, paste a good code: the window switches to **Macros** and shows it. Delete what you
+imported.
+
 ### AS. Meta chain packs (Heart of Thorns, world bosses)
 
 *AS2 is done (see [Done](#done-passed-checks)).* The chain packs in `packs/` are made from the GW2
@@ -1601,7 +1619,7 @@ Y5  Y7  Y10
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
-J9
+J9  J14  J15 (did a cut-off code ever list anything?):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
 K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3

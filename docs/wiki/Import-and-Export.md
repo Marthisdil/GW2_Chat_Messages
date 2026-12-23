@@ -24,7 +24,9 @@ The library's toolbar has an **Import and export** menu with **Import...**, **Ex
   `Chat Messages library.json`.
 - **Export some...** (in the **Import and export** menu) opens the **Export** window, to pick several
   folders and macros for one file. See [Export a selection](#export-a-selection) below.
-- **Right-click a folder or macro > Export** for just that item:
+- **Right-click a folder, chain or macro > Export** for just that item:
+  - **Copy share code**: the item as one line of text to paste into Discord. See
+    [Share codes](Share-Codes).
   - **Save as a .json file**: the folder with everything inside it, or the macro, with its lines,
     filters and hotkey.
   - **Save as a .txt file** (macros only): the lines as raw text, one per row, like
@@ -87,8 +89,8 @@ Pick it in one of these ways:
 - Put it in `<GW2>\addons\GW2_Chat_Messages\imports\` and click it in the list. **Open imports
   folder** opens that folder in Windows Explorer; **Refresh** updates the list.
 - Type or paste a full path (Windows' "Copy as path" works, quotes and all) and click **Load**.
-- **Paste from clipboard**: an export someone copied for you, or raw text lines, which become
-  one macro called "Pasted macro".
+- **Paste from clipboard**: a [share code](Share-Codes), an export someone copied for you, or raw
+  text lines, which become one macro called "Pasted macro".
 
 ### 2. Choose where it goes
 
@@ -119,7 +121,7 @@ Pick it in one of these ways:
 - **Note where it came from** (ticked at first, for every import): puts a line at the top of
   each imported macro's [note](Editing-Macros#note), like `Imported 2026-12-05 23:41 UTC from Blish HUD (Chat
   Shorts).` The time is in UTC, and the source is the kind of thing it came from (an export
-  file, a text file, the clipboard, someone's library or Blish HUD), not a file name. If the note
+  file, a text file, the clipboard, a share code, someone's library or Blish HUD), not a file name. If the note
   already starts with such a line from an earlier import, that line is replaced, so importing
   your own export again doesn't stack them up. Untick it to import notes as they are.
   A [chain's own note](Chained-Macros#a-chains-note) never gets the line; its macros' notes do.
@@ -240,7 +242,8 @@ Every save also keeps the previous version as `macros.json.bak` (see
 
 ## Limits
 
-- A .json file can be up to 4 MB, a .txt file up to 256 KB.
+- A .json file can be up to 4 MB, a .txt file up to 256 KB, a [share code](Share-Codes) up to
+  256 KB.
 - A folder import reads at most 2000 .txt files, and at most 16 MB of text in all.
 - The Import window lists at most 200 warnings for one file; it counts the rest.
 - One import can hold up to 5000 folders and macros.

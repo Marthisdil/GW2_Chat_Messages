@@ -12,6 +12,7 @@
 - [Filters](Filters)
 - [Placeholders](Placeholders)
 - [Import and export](Import-and-Export)
+- [Share codes](Share-Codes)
 - [Languages](Languages)
 - [Files and data](Files-and-Data)
 - [Backups and restore](Backups-and-Restore)

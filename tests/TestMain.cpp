@@ -54,6 +54,7 @@ void RunPerfSampleTests();
 void RunTextQueueTests();
 void RunPackTests();
 void RunSchemaTests();
+void RunShareCodeTests();
 
 int main()
 {
@@ -108,6 +109,7 @@ int main()
     RunTextQueueTests();
     RunPackTests();
     RunSchemaTests();
+    RunShareCodeTests();
     std::printf("%d checks, %d failures\n", g_TestChecks, g_TestFailures);
     return g_TestFailures == 0 ? 0 : 1;
 }

@@ -48,6 +48,11 @@ namespace Exchange
     std::string    ExportText(const Node& aMacro);
     // A safe Windows file name from a folder or macro name, with the extension (".json", ".txt").
     std::string    FileNameFor(const std::string& aName, const std::string& aExt);
+    // A folder, chain or macro as a share code (ShareCode.h, docs/design.md, "Share codes"): the
+    // export's JSON on one line, without what the reader fills in by itself (ids, saved_by, kind,
+    // expanded, fields at their default), hotkeys and notes. Empty if the code would be over
+    // ShareCode::kMaxCodeBytes, which couldn't be pasted back.
+    std::string    ShareCodeText(const Node& aNode, int aFormat = MacroTree::kFormatVersion);
 
     // --- Exporting a selection (the Export window's checkboxes) ---
     // The ticked folders and macros, by id (the library can change while the window is open; ids
@@ -83,6 +88,7 @@ namespace Exchange
         Clipboard, // pasted text
         Library,   // someone's whole library (macros.json)
         BlishHud,  // Blish HUD Chat Shorts (macros.db)
+        ShareCode, // a pasted share code
     };
 
     struct Package // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC set move allocates)
@@ -102,7 +108,10 @@ namespace Exchange
     Package FromJsonText(const std::string& aText);
     // Raw text (one row per chat line) as one macro called aName.
     Package FromRawText(const std::string& aName, const std::string& aText);
-    // Pasted text: JSON if it looks like JSON, otherwise raw text.
+    // A share code (ShareCode::IsCode). Untrusted like any import, and read by the same code once
+    // it's decoded; a hotkey in one is dropped (this addon never writes one).
+    Package FromShareCode(const std::string& aText);
+    // Pasted text: a share code, JSON if it looks like JSON, otherwise raw text.
     Package FromText(const std::string& aName, const std::string& aText);
     // A .json or .txt file, or a folder of .txt files (sub-folders become folders).
     Package FromPath(const std::filesystem::path& aPath);

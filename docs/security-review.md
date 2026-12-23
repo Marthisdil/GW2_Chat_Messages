@@ -25,6 +25,12 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    folders), names (`kMaxNameLength`), line counts (`kMaxLines`), and the size limits in
    `Exchange.h` (`kMaxJsonBytes`, `kMaxTextBytes`, `kMaxFolderFiles`, `kMaxImportItems`). Link
    file paths and the trash bin must never come in through an import.
+   - **Share codes** (since 2026-12-22, `src/ShareCode.*`, `Exchange::FromShareCode`): pasted text
+     starting with `CHATMSG` and a digit. Check the size cap before decoding (`kMaxCodeBytes`), the
+     version number's parsing, the strict base64 (alphabet, padding, unused bits), that nothing is
+     imported from a code refused half-way, that the JSON inside goes through the same checks as an
+     export file, and that a hotkey or link file in it is always dropped. Nothing in a code is ever
+     unpacked (no compression) or fetched.
    - **Blish HUD's Chat Shorts `macros.db`** (since 2026-11-28): a binary LiteDB 5 file, read by
      our own parser in `src/LiteDb.*` (pages, slot tables, block chains, BSON), then mapped by
      `src/ChatShorts.*`. Check every offset and length against the page and the file, block
