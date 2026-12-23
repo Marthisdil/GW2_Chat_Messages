@@ -44,6 +44,10 @@ namespace Clipboard
         Owner(const Owner&) = delete;
         Owner& operator=(const Owner&) = delete;
         void* Hwnd() const { return m_Hwnd; }
+        // Whether our text is still what's on the clipboard: aSeq is Write's, and we own it. The
+        // number alone isn't enough (SEC-080): Write can only read it after closing the clipboard
+        // (closing moves it), and a program writing right then would have its number taken for ours.
+        bool  Holds(uint32_t aSeq) const;
         void  Pump();    // handles the window's waiting messages
         void  Destroy();
 

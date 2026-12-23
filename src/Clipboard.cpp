@@ -96,6 +96,12 @@ namespace Clipboard
 
     Owner::~Owner() { Destroy(); }
 
+    bool Owner::Holds(uint32_t aSeq) const
+    {
+        // In this order: a write after the first check moves the number, which the next caller sees.
+        return m_Hwnd && GetClipboardSequenceNumber() == aSeq && GetClipboardOwner() == static_cast<HWND>(m_Hwnd);
+    }
+
     void Owner::Pump()
     {
         if (!m_Hwnd) return;

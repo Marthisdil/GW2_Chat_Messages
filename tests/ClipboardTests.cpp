@@ -51,13 +51,13 @@ namespace
             const Clipboard::Saved saved = Clipboard::Read();
             CHECK(Clipboard::CanKeep(saved));
             CHECK(saved.Kind == (mine.empty() ? EClip::Empty : EClip::Text) && saved.Text == mine);
-            CHECK(saved.Seq == Clipboard::Sequence()); // reading changes nothing
+            CHECK(saved.Seq == GetClipboardSequenceNumber()); // reading changes nothing
             Clipboard::Owner owner;
             uint32_t ours = 0;
             CHECK(Clipboard::Write(owner.Hwnd(), u"\u2605 line", saved.Seq, ours) == EResult::Done);
-            CHECK(ours != 0 && ours == Clipboard::Sequence());
+            CHECK(ours != 0 && ours == GetClipboardSequenceNumber());
             CHECK(Clipboard::Read().Text == u"\u2605 line");
-            CHECK(ours == Clipboard::Sequence());
+            CHECK(owner.Holds(ours)); // the game reading it changes nothing
             CHECK(Clipboard::PutBack(owner.Hwnd(), saved, ours) == EResult::Done);
             const Clipboard::Saved after = Clipboard::Read();
             CHECK(after.Kind == saved.Kind && after.Text == mine);
@@ -89,11 +89,28 @@ namespace
         }
     }
 
+    // SEC-080: a program that wrote right after our write closed the clipboard, before its number
+    // was read: the number is that program's, so only the owner tells them apart.
+    void TestHolds(HWND aOther)
+    {
+        Clipboard::Owner owner;
+        uint32_t ours = 0;
+        CHECK(Clipboard::Write(owner.Hwnd(), u"line", GetClipboardSequenceNumber(), ours) == EResult::Done);
+        CHECK(owner.Holds(ours));
+        OtherCopies(aOther, u"theirs");
+        CHECK(!owner.Holds(ours));
+        CHECK(!owner.Holds(GetClipboardSequenceNumber()));
+        OtherCopies(nullptr, u"theirs"); // a program without a window: the clipboard has no owner
+        CHECK(!owner.Holds(GetClipboardSequenceNumber()));
+        owner.Destroy();
+        CHECK(!owner.Holds(GetClipboardSequenceNumber())); // no window of ours is not "no owner"
+    }
+
     void TestClear(HWND aOther)
     {
         Clipboard::Owner owner;
         OtherCopies(aOther, u"gone");
-        CHECK(Clipboard::Clear(owner.Hwnd(), Clipboard::Sequence()) == EResult::Done);
+        CHECK(Clipboard::Clear(owner.Hwnd(), GetClipboardSequenceNumber()) == EResult::Done);
         CHECK(Clipboard::Read().Kind == EClip::Empty);
     }
 
@@ -127,6 +144,7 @@ void RunClipboardTests()
         if (!other) return;
         TestRoundTrip(other);
         TestNewerCopyKept(other);
+        TestHolds(other);
         TestClear(other);
         DestroyWindow(other);
     }).join();

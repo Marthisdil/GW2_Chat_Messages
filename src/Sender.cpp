@@ -465,7 +465,7 @@ namespace
                 if (Ours == 0) return;
                 // Compared again inside PutBack, with the clipboard open: opening it can take a while.
                 Clipboard::EResult r = Clipboard::EResult::Changed;
-                if (Clipboard::Sequence() == Ours) r = Clipboard::PutBack(Owner.Hwnd(), Saved, Ours);
+                if (Owner.Holds(Ours)) r = Clipboard::PutBack(Owner.Hwnd(), Saved, Ours);
                 if (r == Clipboard::EResult::Changed) LogF(LOGL_INFO, "Paste: the clipboard was changed by something else, so it was left as it is.");
                 else if (r == Clipboard::EResult::Failed)
                 {
@@ -484,7 +484,7 @@ namespace
 
         // Right before the press: nothing held down, only into our chat box, and only our text.
         if (std::string why = PasteNotReady(owner); !why.empty()) return why;
-        if (Clipboard::Sequence() != back.Ours) return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
+        if (!owner.Holds(back.Ours)) return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
 
         KeysUp keys;
         const std::vector<PasteRules::KeyEvent> press   = PasteRules::PressEvents();
@@ -535,7 +535,7 @@ namespace
         if (s_Stop) return TR("Stopped.");
         if (hold == PasteRules::EHold::TooLong)
             return TR("the game didn't draw its frames while Ctrl+V was held, so the paste may not have worked. Nothing was sent.");
-        if (Clipboard::Sequence() != back.Ours)
+        if (!owner.Holds(back.Ours))
         {
             back.Ours = 0; // not ours any more: leave it
             return TR("another program changed the clipboard during the paste, so the line wasn't sent (it might not be what was pasted).");
