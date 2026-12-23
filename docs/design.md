@@ -100,6 +100,17 @@ reading a newer one (someone going back a version, or importing a friend's expor
   while there are chains (else the file stays format 1), so an older build, which could drop
   `chains` and save over it, opens it read-only instead (see "Chained macros", "An older
   build"). No upgrade step; sample `tests/samples/macros_format2.json`.
+- **JSON Schema** (2026-12-22): `docs/macros.schema.json` (draft-07) describes formats 1 and 2,
+  libraries and exports, for other tools and for checking files made by hand. It describes what the
+  addon writes, so it's stricter than the reader, which repairs what it can; unknown fields are
+  allowed everywhere, and an unknown channel too. A file above format 2 fails: a breaking format
+  needs a new schema. **A new field, channel, colour or limit goes into the schema in the same
+  PR**: `tests/SchemaTests.cpp` compares it with the code (`MacroTree::SavedFields`) and writes a
+  library with every field set to `build/tests/schema/`. Then `tools/check_schema.ps1` (run last
+  by `run_tests.ps1`) validates that, `tests/samples/` and `packs/` with `check-jsonschema`, and
+  checks that every file in `tests/samples/schema/bad/` is refused at the place its
+  `must_fail_at` names. Without `check-jsonschema` it says SKIPPED; the Build workflow installs it
+  and requires it.
 - **Maps visited** are the player's own, so they're in `settings.json` (`visited_maps`), not in
   `maps.json`, which is only a cache that may be thrown away.
 - Advanced options: no. This is invisible plumbing, the same with the box off and on.

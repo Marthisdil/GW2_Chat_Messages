@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "folder",
+        "id": "0000000000000030",
+        "name": "Raids",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000011",
+            "name": "Hello",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "hi",
+                "delay_ms": 250
+              },
+              {
+                "channel": "guild_hall",
+                "message": "A newer channel",
+                "whisper_to": "X",
+                "squad_broadcast": true
+              }
+            ],
+            "pinned_at": 5
+          }
+        ],
+        "icon": "sword",
+        "colour": "mauve_2"
+      }
+    ],
+    "future_root": true
+  },
+  "$schema": "https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/macros.schema.json",
+  "saved_by": "2099.01.01.0000",
+  "future_top": {
+    "a": [
+      1,
+      2
+    ]
+  }
+}

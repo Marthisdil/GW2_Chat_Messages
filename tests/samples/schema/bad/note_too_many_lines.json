@@ -1,0 +1,21 @@
+{
+  "must_fail_at": "$.root.children[0].note",
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ],
+        "note": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "must_fail_at": "$.root.children",
+  "format": 1,
+  "root": {
+    "children": {}
+  }
+}

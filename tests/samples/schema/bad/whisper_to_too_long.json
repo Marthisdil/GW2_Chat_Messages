@@ -1,0 +1,21 @@
+{
+  "must_fail_at": "$.root.children[0].lines[0].whisper_to",
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "whisper",
+            "message": "Hello!",
+            "whisper_to": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        ]
+      }
+    ]
+  }
+}

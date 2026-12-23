@@ -1,0 +1,19 @@
+{
+  "must_fail_at": "$",
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ]
+      }
+    ]
+  }
+}

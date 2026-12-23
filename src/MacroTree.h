@@ -208,6 +208,12 @@ namespace MacroTree
     const char* ChannelLabel(EChannel aChannel); // display name, e.g. "Say", "Guild 3"
     EChannel    ChannelFromKey(const std::string& aKey); // unknown keys -> Current
 
+    // The field names this build reads and writes in each object of macros.json and exports (any
+    // other is a newer version's: Extra). tests/SchemaTests.cpp checks docs/macros.schema.json
+    // against them. Item: a folder, chain or macro.
+    enum class ESavedObject : uint8_t { File, Root, Chains, Item, Line, TrashItem };
+    std::vector<std::string> SavedFields(ESavedObject aObject);
+
     // One folder (with everything inside) or macro, in the macros.json format. Used by export.
     nlohmann::json NodeToJson(const Node& aNode);
 

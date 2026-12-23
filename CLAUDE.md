@@ -202,6 +202,10 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   `kFormatVersion`, fields from a newer version kept (`Extra`, size-limited), an unknown channel
   kept and never sent (`Line::UnknownChannel`), a newer file read-only (`FromNewerVersion`),
   tested by `tests/FormatTests.cpp` with a sample file per format in `tests/samples/`.
+  `docs/macros.schema.json` is the format's JSON Schema: a new field, channel, folder colour or
+  limit goes into it in the same PR (`tests/SchemaTests.cpp` fails otherwise, through
+  `SavedFields`); `tools\check_schema.ps1`, run last by `run_tests.ps1`, validates the samples and
+  `packs/` with `check-jsonschema` (says SKIPPED without it; CI requires it).
   Chains (`docs/design.md`, "Chained macros"): a chain is a folder-type node with `Node::Chain`,
   only in the second tree `Tree::Chains()` (top node id `kChainsNodeId`, saved as the top-level
   `"chains"`); `InChains`, `ChainOf`, `StripForChain`, `AddChain`, `CopyToChain`,
