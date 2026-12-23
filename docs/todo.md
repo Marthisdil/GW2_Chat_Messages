@@ -1559,7 +1559,7 @@ Details: `docs/design.md`, "Test checklists". In-game X9. Local builds only.
 
 Details: `docs/design.md`, "Test checklists". In-game X15. Local builds only.
 
-### p) ~~Review the in-game tests and screenshots lists for places that moved~~ (added 2026-12-20, owner; done 2026-12-22, PR #JNUM)
+### p) ~~Review the in-game tests and screenshots lists for places that moved~~ (added 2026-12-20, owner; done 2026-12-22, [PR #293](https://github.com/Marthisdil/GW2_Chat_Messages/pull/293))
 
 Both lists, the wiki and the README reviewed; `tools\check_doc_places.ps1` is the kept checker
 (`docs/design.md`, "Test checklists", **Stale places**). Advanced options: n/a (documentation and
