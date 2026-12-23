@@ -332,6 +332,9 @@ reading a newer one (someone going back a version, or importing a friend's expor
     - the Raw text tab: hidden; the editor is always on Lines;
     - Import's **A whole library**: hidden, macros only;
     - Import's **Keep hotkeys**: hidden and forced off;
+    - **Clear a picture or file from my clipboard to send a pasted line** (2026-12-22): hidden and
+      not used, its value kept; the refusal says how to turn it on ("Pasting characters the code
+      page lacks");
     - **Refresh map list**: hidden (the automatic refreshes go on), and the map picker's hint no
       longer points at it;
     - the **frame recorder** (2026-11-28), only in builds made on the owner's PC: hidden, and a
@@ -349,7 +352,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
     box, its [?], the description and the counts, then a note of the other places that show
     advanced options, and, with the box on, the local builds' tools (recorder, checklists,
     character lab). It's shown with the box off too, so the box can be found. A settings tab
-    with advanced options of its own (today: Library, **Refresh map list**) has one **Advanced**
+    with advanced options of its own (General, clearing the clipboard; Library, **Refresh map list**) has one **Advanced**
     heading at its bottom, only while the box is on (`AdvancedHeading`). The note comes from
     `Advanced::Places()`: the tab sections, the macro editor's Advanced section and the Import
     window. A new place gets an `Advanced::EPlace` and a row there; a test checks that every place
@@ -2175,6 +2178,8 @@ channel summary, unit tested in `tests/SendLogTests.cpp`), the window and the en
   be copied into a bug report) and the result with its detail:
   - **Sent** (green) with the sender's message ("Sent 2 lines.");
   - **Failed** (red): the sender stopped, with its reason ("Line 2: chat didn't open. ...");
+    either ends with "Clipboard cleared (a picture)." when a pasted line did that (an advanced
+    option, "Pasting characters the code page lacks");
   - **Refused** (yellow): it never started (the game wasn't ready, a text box was open, an
     advanced option is off), with the reason;
   - **Ignored** (grey): a hotkey press that started nothing: another macro was still sending,
@@ -2582,7 +2587,8 @@ Rules this addon follows:
   code page the likely fix).
 - **Pasting characters the code page lacks (owner, 2026-12-12; `docs/todo.md`, section 7, "Special
   characters the code page lacks", step 4's B and step 5).** No setting, and not behind Advanced
-  options: it only acts on lines that can't be sent otherwise.
+  options: it only acts on lines that can't be sent otherwise. (The one setting it has, clearing a
+  picture or a file off the clipboard, is behind Advanced options: see below.)
   - **Which lines:** a message with characters `CodePage::Missing` flags, every one of them on
     `PasteRules::Allowed` (the 1,132 characters of `docs/reference/gw2-chat-characters.md`,
     "Pasted, every character": shown at the largest chat font size in session AG, none blank at
@@ -2613,7 +2619,8 @@ Rules this addon follows:
     again before each paste. Refused when it holds anything that isn't text
     (`PasteRules::Check`: text formats, the history and cloud marks, and what Windows 11 Notepad
     and Chromium add: "DataObject", "Ole Private Data", "EnterpriseDataProtectionId", "HTML
-    Format"; only the plain text is put back) or text over 4 M units. Our text goes on owned by a
+    Format"; only the plain text is put back) or text over 4 M units (one exception, the
+    setting below). Our text goes on owned by a
     message-only window of ours, with `ExcludeClipboardContentFromMonitorProcessing`,
     `CanIncludeInClipboardHistory` = 0 and `CanUploadToCloudClipboard` = 0; the thread handles
     that window's messages while it waits. The sequence number is checked right before the
@@ -2635,6 +2642,31 @@ Rules this addon follows:
     and sizes, and parses a file again only when one changed. The game writes its keys only on **Save Bindings**, so a
     key changed without saving can't be seen. It logs once when Nexus' `InputBinds.json` can't be
     read (an addon key on Ctrl+V can't be ruled out then).
+  - **Clearing a picture or a file** (owner, 2026-12-20; built 2026-12-22; todo 1g): the setting
+    **Clear a picture or file from my clipboard to send a pasted line**, `settings.json`
+    `"clear_clipboard"`, off by default, in the **General** tab's **Advanced** section. **Behind
+    Advanced options:** rare, surprising (a send empties the clipboard) and it destroys the
+    player's copy. With the box off it's hidden and does nothing, and its value is kept
+    (`Advanced::ClearClipboard`). The value counts as it is when the send starts
+    (`Sender::Start`'s `aClear`), for every way of sending; there's no question asked.
+    - **What it clears:** only a clipboard with no text format on it (`PasteRules::Clearable`,
+      `Decide`): a picture, copied files, anything else. Text with more beside it (Excel cells,
+      text from Word) is still refused, setting or not, and the error says so.
+    - **When:** right before the paste, with chat open (`PasteText`), not at the check before the
+      macro starts, and only once the press' own checks passed (no key held, the game in front, our
+      chat box focused; made again before the press): a send that fails before that (chat didn't
+      open, Ctrl+V taken, a key held) loses nothing.
+      One that fails after it has still lost it.
+    - **How:** `Clipboard::Clear` compares the sequence number with the one from the check while it
+      has the clipboard open, so something copied in between is never lost: then nothing is
+      pasted. The clipboard is read again after it, and the paste goes on as for an empty one
+      (put back as empty). Later pasted lines of the macro find it empty.
+    - **Told:** the send's entry in the send log ends with "Clipboard cleared (a picture)."
+      ("a file", "something that isn't text"), sent or failed (`Sender::Status::Cleared`), and the
+      Nexus log has one line: the kind, never the contents or the formats' names. With the setting
+      off, the refusal names it and says where it is (and to turn on Advanced options first).
+    - **Saved files:** additive. **Render-thread budget:** no change (the checkbox only while the
+      settings are open).
   - **The Ctrl+V** (`Sender.cpp`, `PasteText`, sender thread): `SendInput` with left Ctrl down,
     V down, V up, each tagged `PasteRules::kInputTag` in `dwExtraInfo` (`Hotkeys.cpp` ignores
     tagged messages), then left Ctrl up. Right before: no key or mouse button physically down
@@ -2651,7 +2683,8 @@ Rules this addon follows:
     one key state); the hold is a few frames.
   - **Compared with Chat Shorts** (`docs/todo.md`): only these lines, only the message, chat
     opened with the game bind, no Shift released, the game in front checked, keys checked up,
-    Ctrl never left down, no image or file lost, no history entry, the clipboard checked before
+    Ctrl never left down, no image or file lost (unless the player ticked the setting above), no
+    history entry, the clipboard checked before
     and after.
 - **Open chat through Nexus game binds** (`GameBinds_Press/Release` with `GB_UiChatFocus` /
   `GB_UiSquadBroadcastChatFocus`), using the user's real game keys. If a bind is not set, show an

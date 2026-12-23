@@ -152,6 +152,30 @@ namespace PasteRules
         return EClip::Empty;
     }
 
+    ELost Clearable(const std::vector<Format>& aFormats)
+    {
+        std::string others;
+        if (Check(aFormats, others) != EClip::Other) return ELost::None;
+        // Standard formats (no windows.h here).
+        constexpr unsigned kText[]     = {1, 7, 13};           // CF_TEXT, CF_OEMTEXT, CF_UNICODETEXT
+        constexpr unsigned kPictures[] = {2, 3, 6, 8, 14, 17}; // CF_BITMAP, METAFILEPICT, TIFF, DIB, ENHMETAFILE, DIBV5
+        constexpr unsigned kHdrop      = 15;                   // CF_HDROP: files copied in Explorer
+        bool picture = false, file = false;
+        for (const Format& f : aFormats)
+        {
+            if (std::find(std::begin(kText), std::end(kText), f.Id) != std::end(kText)) return ELost::None;
+            if (f.Id == kHdrop) file = true;
+            if (std::find(std::begin(kPictures), std::end(kPictures), f.Id) != std::end(kPictures) || f.Name == "PNG") picture = true;
+        }
+        return file ? ELost::File : picture ? ELost::Picture : ELost::Else;
+    }
+
+    EUse Decide(EClip aHeld, ELost aLost, EClear aSetting)
+    {
+        if (aHeld != EClip::Other) return EUse::Use;
+        return aSetting == EClear::On && aLost != ELost::None ? EUse::Clear : EUse::Refuse;
+    }
+
     namespace
     {
         constexpr uint16_t kVkLCtrl = 0xA2; // VK_LCONTROL (no windows.h here)

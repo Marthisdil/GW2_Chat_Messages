@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Send a pasted line with a picture on your clipboard** (an advanced option, off by default). A
+  line with characters like ★ is pasted, and that isn't possible while your clipboard holds a
+  picture or a file. Tick **Clear a picture or file from my clipboard to send a pasted line**
+  (Settings > **General**, under **Advanced** at the bottom) and the addon clears it right before
+  the paste, without asking: **what was on the clipboard is lost and can't be brought back.** Text
+  is always put back as before, and a clipboard with text and more on it (Excel cells) is never
+  cleared. The send log says when it happened. With it off, nothing changes, and the error now
+  says where to find it.
 - **One click to the Advanced options box.** Where a macro linked to a text file can't be sent
   because **Advanced options** is off (the error window, the macro's editor and **Check my
   setup**), an **Open the Advanced tab** button opens the settings at the box.

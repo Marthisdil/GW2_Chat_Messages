@@ -15,6 +15,7 @@
 
 #include <random>
 
+#include "Advanced.h"
 #include "Clipboard.h"
 #include "CodePage.h"
 #include "GameBinds.h"
@@ -202,12 +203,18 @@ namespace
     std::condition_variable s_JobCv;
     std::optional<std::vector<MacroTree::Line>> s_Job; // the macro's lines, placeholders not filled in yet
     uint64_t                s_JobMacro = 0;
+    PasteRules::EClear      s_JobClear = PasteRules::EClear::AdvancedOff; // Start's aClear (s_JobMutex)
 #ifdef CHATMSG_CHAR_LAB
     std::function<void()>   s_LabJob; // a character lab try (Sender::StartLab), instead of a macro
     bool HasLabJob() { return static_cast<bool>(s_LabJob); }
 #else
     constexpr bool HasLabJob() { return false; }
 #endif
+
+    // The running macro's: the setting it started with, and what it cleared. Used by the sender
+    // thread only while s_Busy; Start resets s_Cleared after it took s_Busy, before the job is posted.
+    PasteRules::EClear s_Clear   = PasteRules::EClear::AdvancedOff;
+    PasteRules::ELost  s_Cleared = PasteRules::ELost::None;
 
     std::mutex      s_StatusMutex;
     Sender::Status  s_Status;
@@ -221,6 +228,7 @@ namespace
         s_Status.Lines   = aLines;
         s_Status.Message = aMsg;
         s_Status.MacroId = aMacro;
+        s_Status.Cleared = s_Cleared;
         if (aState == Sender::EState::Done || aState == Sender::EState::Failed) s_StatusSeq = ++s_Status.Seq;
     }
 
@@ -331,13 +339,30 @@ namespace
         }
     }
 
-    // Why the player's clipboard can't be used for a paste, or "" when it can (it's put back whole).
+    // Why the player's clipboard can't be used for a paste, or "" when it can: it's put back whole,
+    // or it's cleared right before the paste because the player's setting says so (PasteRules::Decide).
     std::string ClipboardRefusal(const Clipboard::Saved& aSaved)
     {
         if (!aSaved.Opened) return TR("it's pasted into chat, and the clipboard couldn't be opened (another program is using it). Try again in a moment.");
-        if (aSaved.Kind == PasteRules::EClip::Other)
-            return TR("it's pasted into chat, and your clipboard holds something that isn't plain text (a picture or a file, for example), "
-                      "which the paste would lose. Copy some text instead, or clear the clipboard, then send it again.");
+        const PasteRules::EUse use = PasteRules::Decide(aSaved.Kind, aSaved.Lost, s_Clear);
+        if (use == PasteRules::EUse::Clear) return {};
+        if (use == PasteRules::EUse::Refuse)
+        {
+            std::string why = TR("it's pasted into chat, and your clipboard holds something that isn't plain text (a picture or a file, for example), "
+                                 "which the paste would lose. Copy some text instead, or clear the clipboard, then send it again.");
+            const char* label = Localization::Translate(Advanced::ClearLabel());
+            if (aSaved.Lost == PasteRules::ELost::None) // text with more: the setting never clears it
+            {
+                if (s_Clear == PasteRules::EClear::On)
+                    why += " " + std::string(TR("It wasn't cleared for you because there's text on it too."));
+            }
+            else if (s_Clear == PasteRules::EClear::Off)
+                why += " " + Localization::Fmt(TR("The addon can clear it for you: tick \"%s\" at the bottom of the settings' General tab."), label);
+            else
+                why += " " + Localization::Fmt(TR("The addon can clear it for you: turn on Advanced options in the settings' Advanced tab, "
+                                                  "then tick \"%s\" at the bottom of the General tab."), label);
+            return why;
+        }
         if (aSaved.TooBig) return TR("it's pasted into chat, and the text on your clipboard is too big to keep. Copy something shorter, then send it again.");
         if (aSaved.Unreadable) return TR("it's pasted into chat, and the text on your clipboard couldn't be read, so it couldn't be put back.");
         return {};
@@ -382,15 +407,49 @@ namespace
         return TR("it's pasted into chat with Ctrl+V, and your key files are still being read. Try again in a moment.");
     }
 
+    // Waits until no key or mouse button is held (a hotkey's keys or a click are waited for, never
+    // let go of), then checks that the paste would go into our chat box. "" when it may.
+    std::string PasteNotReady(Clipboard::Owner& aOwner)
+    {
+        if (!WaitPumping(aOwner, [] { return !AnyKeyHeld(); }, PasteRules::kKeysUpWaitMs))
+            return s_Stop ? std::string(TR("Stopped."))
+                          : std::string(TR("a key or mouse button was still held down 2 seconds later, so nothing was pasted. Let go of every key, then send it again."));
+        if (!InGameplay() || !GameFocused() || !GameInFront()) return TR("the game window wasn't in front when the line was to be pasted.");
+        if (!TextboxFocused()) return TR("chat closed before pasting.");
+        return {};
+    }
+
     // Pastes aUtf8 into our focused chat box. "" when it's in the box and the player's clipboard
     // is back, else why not (the caller closes chat). The clipboard goes back right after the
     // paste, before Enter: in-game session AH (E3) showed the game reads it during the Ctrl+V.
     std::string PasteText(const std::string& aUtf8)
     {
-        const Clipboard::Saved saved = Clipboard::Read();
+        Clipboard::Saved saved = Clipboard::Read();
         if (std::string why = ClipboardRefusal(saved); !why.empty()) return why;
         Clipboard::Owner owner;
         if (!owner.Hwnd()) return TR("it's pasted into chat, and the clipboard couldn't be used.");
+
+        // The player's setting: a picture or a file is cleared, only here, with every check of the
+        // press passed first (and made again below), so a send that fails earlier loses nothing. Then it's read
+        // again and goes on as an empty clipboard (put back as empty). Anything else on it by now
+        // is newer: never cleared too, and text is kept as always.
+        if (PasteRules::Decide(saved.Kind, saved.Lost, s_Clear) == PasteRules::EUse::Clear)
+        {
+            if (std::string why = PasteNotReady(owner); !why.empty()) return why;
+            const Clipboard::ECleared cleared = Clipboard::Clear(owner.Hwnd(), saved.Seq);
+            if (cleared == Clipboard::ECleared::Failed)
+                return TR("it's pasted into chat, and your clipboard couldn't be cleared (another program is using it). Try again in a moment.");
+            if (cleared == Clipboard::ECleared::Done)
+            {
+                s_Cleared = saved.Lost;
+                LogF(LOGL_INFO, "Paste: the clipboard was cleared (%s), as the player's setting says.",
+                     saved.Lost == PasteRules::ELost::Picture ? "a picture" : saved.Lost == PasteRules::ELost::File ? "a file" : "not text");
+                saved = Clipboard::Read();
+            }
+            if (cleared == Clipboard::ECleared::Changed || saved.Kind == PasteRules::EClip::Other)
+                return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
+            if (std::string why = ClipboardRefusal(saved); !why.empty()) return why;
+        }
 
         // From our write on: the player's clipboard goes back on every way out, if it's still ours.
         struct PutBack
@@ -417,13 +476,8 @@ namespace
         if (!Clipboard::Write(owner.Hwnd(), Clipboard::FromUtf8(aUtf8), back.Ours))
             return TR("the line couldn't be put on the clipboard to paste it.");
 
-        // Nothing held down: a hotkey's keys or a click are waited for, never let go of.
-        if (!WaitPumping(owner, [] { return !AnyKeyHeld(); }, PasteRules::kKeysUpWaitMs))
-            return s_Stop ? std::string(TR("Stopped."))
-                          : std::string(TR("a key or mouse button was still held down 2 seconds later, so nothing was pasted. Let go of every key, then send it again."));
-        // Right before the press: only into our chat box, and only our text.
-        if (!InGameplay() || !GameFocused() || !GameInFront()) return TR("the game window wasn't in front when the line was to be pasted.");
-        if (!TextboxFocused()) return TR("chat closed before pasting.");
+        // Right before the press: nothing held down, only into our chat box, and only our text.
+        if (std::string why = PasteNotReady(owner); !why.empty()) return why;
         if (Clipboard::Sequence() != back.Ours) return TR("another program changed the clipboard just before the paste, so nothing was pasted.");
 
         KeysUp keys;
@@ -491,7 +545,8 @@ namespace
         // Ctrl+V in the key files: read once, before anything is sent, only for a pasted line.
         const Sender::CtrlV ctrlV = aPlan.LinesPasted > 0 ? CtrlVNow() : Sender::CtrlV{};
         // Before anything is sent: a macro with a pasted line needs Ctrl+V free and a clipboard
-        // that can be put back (checked again before each paste).
+        // that can be put back, or that the player's setting lets the paste clear (checked again
+        // before each paste; cleared only there).
         if (aPlan.LinesPasted > 0)
         {
             size_t first = 0;
@@ -704,6 +759,7 @@ namespace
                     lines = std::move(*s_Job);
                     s_Job.reset();
                     macro = s_JobMacro;
+                    s_Clear = s_JobClear;
                 }
             }
 
@@ -800,13 +856,14 @@ void Sender::Shutdown()
     s_Nexus = nullptr;
 }
 
-bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError)
+bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, PasteRules::EClear aClear, std::string& aError)
 {
     if (s_Busy.exchange(true))
     {
         aError = TR("Already sending a macro.");
         return false;
     }
+    s_Cleared = PasteRules::ELost::None;
     // Placeholders and the plan are prepared on the worker (they may need the network); every
     // step there checks the game again, so this is only the quick "can we start at all" test.
     const std::string why = NotReadyReason();
@@ -822,6 +879,7 @@ bool Sender::Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines
         std::lock_guard<std::mutex> lock(s_JobMutex);
         s_Job = aLines;
         s_JobMacro = aMacroId;
+        s_JobClear = aClear;
     }
     s_JobCv.notify_one();
     return true;

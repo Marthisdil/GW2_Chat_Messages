@@ -267,7 +267,8 @@ What happens when it's sent:
 A pasted line can't be sent when:
 
 - your **clipboard holds a picture, a file** or anything that isn't plain text (it would be
-  lost): copy some text, or clear the clipboard, and send again;
+  lost): copy some text, or clear the clipboard, and send again, or let the addon
+  [clear it for you](Advanced-Options#clearing-the-clipboard) (an advanced option);
 - **Ctrl+V is one of your keys** in the game or in Nexus: give that action another key. The
   addon reads your game keys from the file the game writes when you click **Save Bindings**
   (Options > Control Options), again at every send, so save them after changing a key (see

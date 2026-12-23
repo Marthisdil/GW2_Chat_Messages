@@ -135,6 +135,44 @@ static void TestClipboardCheck()
     CHECK(PasteRules::Check({{13, ""}, {0xC040, ""}}, others) == EClip::Other);
 }
 
+static void TestClearing()
+{
+    using PasteRules::Clearable;
+    using PasteRules::Decide;
+    using PasteRules::EClear;
+    using PasteRules::ELost;
+    using PasteRules::EUse;
+    // Without any text: a picture, files, or something else.
+    CHECK(Clearable({{2, ""}, {8, ""}, {17, ""}}) == ELost::Picture);
+    CHECK(Clearable({{0xC031, "PNG"}}) == ELost::Picture);
+    CHECK(Clearable({{0xC010, "HTML Format"}, {8, ""}}) == ELost::Picture); // a browser's Copy image
+    CHECK(Clearable({{0xC050, "Shell IDList Array"}, {15, ""}, {0xC051, "FileNameW"}}) == ELost::File);
+    CHECK(Clearable({{8, ""}, {15, ""}}) == ELost::File);
+    CHECK(Clearable({{12, ""}}) == ELost::Else); // CF_WAVE
+    CHECK(Clearable({{0xC040, ""}}) == ELost::Else);
+    // Any text format, in any place: never clearable (Excel cells, Word text).
+    for (unsigned text : {1u, 7u, 13u})
+    {
+        CHECK(Clearable({{text, ""}, {2, ""}}) == ELost::None);
+        CHECK(Clearable({{2, ""}, {15, ""}, {text, ""}}) == ELost::None);
+    }
+    CHECK(Clearable({{13, ""}, {0xC030, "Rich Text Format"}}) == ELost::None);
+    // Nothing on it, only marks, or plain text: nothing to clear.
+    CHECK(Clearable({}) == ELost::None);
+    CHECK(Clearable({{0xC021, PasteRules::kNoHistory}}) == ELost::None);
+    CHECK(Clearable({{13, ""}, {16, ""}}) == ELost::None);
+
+    // Cleared only with the setting on, and only what holds no text.
+    for (EClear s : {EClear::AdvancedOff, EClear::Off, EClear::On})
+    {
+        CHECK(Decide(EClip::Empty, ELost::None, s) == EUse::Use);
+        CHECK(Decide(EClip::Text, ELost::None, s) == EUse::Use);
+        CHECK(Decide(EClip::Other, ELost::None, s) == EUse::Refuse);
+        for (ELost lost : {ELost::Picture, ELost::File, ELost::Else})
+            CHECK(Decide(EClip::Other, lost, s) == (s == EClear::On ? EUse::Clear : EUse::Refuse));
+    }
+}
+
 static void TestKeys()
 {
     using PasteRules::KeyEvent;
@@ -302,6 +340,7 @@ void RunPasteRulesTests()
     TestAllowList();
     TestStartsCommand();
     TestClipboardCheck();
+    TestClearing();
     TestKeys();
     TestHold();
     TestSendPlanPastes();

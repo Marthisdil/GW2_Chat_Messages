@@ -74,6 +74,23 @@ static void TestFromSettings()
     CHECK(!Advanced::FromSettings({{Advanced::kSetting, 1}}));
 }
 
+static void TestClearClipboard()
+{
+    using PasteRules::EClear;
+    // Off unless saved as true, under its own key.
+    CHECK(!Advanced::ClearFromSettings(nlohmann::json::object()));
+    CHECK(!Advanced::ClearFromSettings(nlohmann::json()));
+    CHECK(!Advanced::ClearFromSettings({{Advanced::kSetting, true}}));
+    CHECK(Advanced::ClearFromSettings({{Advanced::kClearSetting, true}}));
+    CHECK(!Advanced::ClearFromSettings({{Advanced::kClearSetting, false}}));
+    CHECK(!Advanced::ClearFromSettings({{Advanced::kClearSetting, 1}}));
+    // It only works with Advanced options on, whatever was ticked before.
+    CHECK(Advanced::ClearClipboard(true, true) == EClear::On);
+    CHECK(Advanced::ClearClipboard(false, true) == EClear::Off);
+    CHECK(Advanced::ClearClipboard(true, false) == EClear::AdvancedOff);
+    CHECK(Advanced::ClearClipboard(false, false) == EClear::AdvancedOff);
+}
+
 static void TestPlaces()
 {
     // Every place that shows advanced options is in the Advanced tab's note, once, with a text.
@@ -90,4 +107,5 @@ void RunAdvancedTests()
     TestBlockedAndCooldown();
     TestCount();
     TestFromSettings();
+    TestClearClipboard();
 }

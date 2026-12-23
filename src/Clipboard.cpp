@@ -51,6 +51,7 @@ namespace Clipboard
             formats.push_back(std::move(fmt));
         }
         s.Kind = PasteRules::Check(formats, s.Others);
+        s.Lost = PasteRules::Clearable(formats);
         if (s.Kind != PasteRules::EClip::Text) return s;
         HANDLE h = GetClipboardData(CF_UNICODETEXT);
         if (!h)
@@ -171,6 +172,14 @@ namespace Clipboard
         }
         aSeq = GetClipboardSequenceNumber();
         return ok;
+    }
+
+    ECleared Clear(void* aOwner, uint32_t aSeq)
+    {
+        if (!aOwner || !OpenClip(static_cast<HWND>(aOwner))) return ECleared::Failed;
+        Closer closer;
+        if (GetClipboardSequenceNumber() != aSeq) return ECleared::Changed;
+        return EmptyClipboard() ? ECleared::Done : ECleared::Failed;
     }
 
     std::u16string FromUtf8(const std::string& aUtf8)

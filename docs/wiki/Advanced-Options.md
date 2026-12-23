@@ -51,6 +51,7 @@ changes a macro while you play, for example). Keeping them behind one box means:
 | Import **A whole library**: someone else's `macros.json` into a folder of its own | Hidden: the Import window offers **Macros** and **From Blish HUD** only. | [Import and export](Import-and-Export#importing-a-whole-library) |
 | Import **Keep hotkeys** | Hidden and off: imported macros come without hotkeys. | [Import and export](Import-and-Export#2-choose-where-it-goes) |
 | **Refresh map list** button (settings, **Library** tab, under **Advanced** at the bottom) | Hidden. The map list still refreshes by itself (first run, weekly, on a language change). | [Filters](Filters#the-map-list) |
+| **Clear a picture or file from my clipboard to send a pasted line** (settings, **General** tab, under **Advanced** at the bottom) | Hidden, and nothing is cleared: a pasted line isn't sent while your clipboard holds a picture or a file. | [below](#clearing-the-clipboard) |
 
 Your own language files used to be behind this box too. They now have their own checkbox under
 the Language dropdown, so you can use a language file without the other advanced features (see
@@ -58,6 +59,28 @@ the Language dropdown, so you can use a language file without the other advanced
 
 Features added later that fit here (for example timed or scheduled lines) will be behind the
 checkbox too, and listed here when they're built.
+
+## Clearing the clipboard
+
+A line with characters that can't be typed (★, for example) is [pasted](Editing-Macros#pasted-lines),
+which needs your clipboard for a moment. Text on it is kept and put back. A picture or a file
+can't be, so the addon refuses to send the line while one is there.
+
+If you'd rather have the line sent, tick **Advanced options**, then **Clear a picture or file from
+my clipboard to send a pasted line** at the bottom of the settings' **General** tab. It's off by
+default. While it's ticked:
+
+- the clipboard is cleared right before the paste, without asking, however you start the macro
+  (hotkey, **Send now**, the quick menu, an on-screen button). **What was on it is lost and can't be
+  brought back**, also if the line then can't be sent. A copied file is only taken off the
+  clipboard: the file itself isn't touched;
+- text is always put back, as before. When the clipboard holds text together with something else
+  (cells from Excel, text from Word), it's never cleared and the line is still refused;
+- the [send log](Sending-Macros#send-log) says "Clipboard cleared (a picture)." after that send;
+- lines that are typed never touch the clipboard.
+
+<!-- screenshot: clear-clipboard-setting.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the setting in the General tab's Advanced section.*
 
 ## Text file links
 

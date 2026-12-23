@@ -1131,6 +1131,8 @@ namespace
     // Advanced options (Advanced.h): settings.json "advanced_options". Off hides the features
     // behind it, and a macro that uses one can't be sent; its settings are kept.
     bool s_AdvancedOn = false;
+    // Behind it: a pasted line may clear a clipboard holding a picture or a file (Advanced::ClearClipboard).
+    bool s_ClearClipboard = false; // settings.json "clear_clipboard"
     constexpr const char* kAdvancedHelpUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Advanced-Options";
 
     bool IsBlocked(const Node& aMacro) { return Advanced::Blocked(aMacro, s_AdvancedOn); }
@@ -1453,7 +1455,8 @@ namespace
         // game a moment ago counts (in-game check AJ9). Only file dates are looked at unless one
         // changed, and that on the writer thread.
         if (error.empty()) KeyFiles::Refresh(ImGui::GetTime(), 0.0);
-        if (error.empty() && Sender::Start(aMacro.Id, random ? pickedLines : aMacro.Lines, error))
+        if (error.empty() && Sender::Start(aMacro.Id, random ? pickedLines : aMacro.Lines,
+                                          Advanced::ClearClipboard(s_ClearClipboard, s_AdvancedOn), error))
         {
             s_SendPick = {};
             if (random)
@@ -1479,6 +1482,19 @@ namespace
         return false;
     }
 
+    // The send log's words for what a pasted line cleared off the clipboard, or nullptr.
+    const char* ClearedText(PasteRules::ELost aLost)
+    {
+        switch (aLost)
+        {
+        case PasteRules::ELost::None:    return nullptr;
+        case PasteRules::ELost::Picture: return T("Clipboard cleared (a picture).");
+        case PasteRules::ELost::File:    return T("Clipboard cleared (a file).");
+        case PasteRules::ELost::Else:    return T("Clipboard cleared (something that isn't text).");
+        }
+        return nullptr;
+    }
+
     void PollSender()
     {
         if (Sender::StatusSeq() == s_SendSeenSeq) return; // nothing ended: skip copying the status
@@ -1494,6 +1510,8 @@ namespace
                 detail = Fmt(T("Sent line %zu of %zu (picked at random)."), s_SendPick.Line, s_SendPick.Lines);
             if (s_SendWaitedSec >= 0.0)
                 detail += " " + Fmt(T("(Waited %d s for chat.)"), Cooldown::WholeSeconds(s_SendWaitedSec));
+            // Whether or not it was sent, what was on the clipboard is gone: the log says so.
+            if (const char* cleared = ClearedText(st.Cleared)) detail += std::string(" ") + cleared;
             s_SendWaitedSec = -1.0;
             s_SendLog.Finish(st.MacroId, st.State == Sender::EState::Done ? SendLog::EResult::Sent : SendLog::EResult::Failed,
                              detail);
@@ -10219,6 +10237,24 @@ namespace
         if (!s_WaitForChat) ImGui::PopStyleVar();
     }
 
+    // The General tab's Advanced section: clearing a clipboard the paste can't put back
+    // (docs/design.md, "Pasting characters the code page lacks").
+    void DrawGeneralAdvanced()
+    {
+        if (!AdvancedHeading(Advanced::EPlace::GeneralTab)) return;
+        if (ImGui::Checkbox(Localization::Lookup(Advanced::ClearLabel()), &s_ClearClipboard))
+        {
+            if (!Storage::SaveSetting(Advanced::kClearSetting, s_ClearClipboard))
+                LogF(LOGL_WARNING, "The clear clipboard setting couldn't be saved.");
+        }
+        HelpMarker(T("A line with characters that can't be typed on this PC is pasted into chat, which needs your "
+                     "clipboard for a moment. Text on it is always put back. Off (the default): while it holds a "
+                     "picture, a file or anything else without text, such a line isn't sent. On: the clipboard is "
+                     "cleared right before the paste, without asking, and the send log says so. Lines that are "
+                     "typed never touch the clipboard."));
+        ImGui::TextDisabled("%s", T("What's on the clipboard then is lost and can't be brought back."));
+    }
+
     // The Advanced tab. "Advanced options": one box for the features most players never need
     // (Advanced.h). [?] opens the wiki page that explains it. Then where those features show
     // (Advanced::Places), and the local builds' tools.
@@ -10238,8 +10274,9 @@ namespace
             ImGui::SetTooltip(T("Opens the wiki page about advanced options:\n%s"), kAdvancedHelpUrl);
         }
         ImGui::TextWrapped(T("Shows extra features most players never need: text file links, hotkey cooldowns, the Raw "
-                           "text tab, importing a whole library, Keep hotkeys on import and Refresh map list. Off: "
-                           "they're hidden and don't work, but nothing you set is deleted."));
+                           "text tab, importing a whole library, Keep hotkeys on import, Refresh map list and "
+                           "clearing the clipboard for a pasted line. Off: they're hidden and don't work, but "
+                           "nothing you set is deleted."));
         if (!s_AdvancedOn)
         {
             const Advanced::InUse in = Advanced::Count(s_Tree);
@@ -11389,6 +11426,7 @@ namespace
 
             SettingsHeading(T("Sending macros"));
             DrawChatWaitOption();
+            DrawGeneralAdvanced();
             EndSettingsPage();
             ImGui::EndTabItem();
         }
@@ -11618,6 +11656,7 @@ void Ui::Init()
         const auto backups = settings.find(kBackupsSetting);
         s_Backup = backups != settings.end() ? Backups::FromJson(*backups) : Backups::Settings{};
         s_AdvancedOn = Advanced::FromSettings(settings); // off unless the user turned it on
+        s_ClearClipboard = Advanced::ClearFromSettings(settings); // off by default; kept while Advanced options are off
         s_WaitForChat    = ChatWait::OnFromSettings(settings);    // off by default
         s_WaitForChatSec = ChatWait::DelayFromSettings(settings); // 2-10 s, 2 by default
         s_MenuKeepOpen   = QuickWindow::KeepOpenFromSettings(settings); // on by default

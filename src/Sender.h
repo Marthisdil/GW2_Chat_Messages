@@ -19,6 +19,7 @@
 #endif
 
 #include "MacroTree.h"
+#include "PasteRules.h"
 #include "SendPlan.h"
 
 namespace Sender
@@ -32,6 +33,7 @@ namespace Sender
         size_t      Lines = 0;  // lines to send in this macro
         std::string Message;    // what happened (Done / Failed)
         uint64_t    MacroId = 0;
+        PasteRules::ELost Cleared = PasteRules::ELost::None; // what this macro cleared off the clipboard
         uint64_t    Seq = 0;    // goes up each time a send ends (Done or Failed), so none is missed
     };
 
@@ -50,8 +52,9 @@ namespace Sender
     // Starts sending (returns at once). False with aError set if it can't start.
     // Safe to call from any thread (render thread, keybind threads). A macro that may paste a
     // line needs KeyFiles::Refresh(now, 0) on the render thread right before: the sender waits
-    // for that read and checks Ctrl+V in what it read.
-    bool Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, std::string& aError);
+    // for that read and checks Ctrl+V in what it read. aClear: whether a pasted line may clear a
+    // clipboard that can't be put back (Advanced::ClearClipboard), as it stands now.
+    bool Start(uint64_t aMacroId, const std::vector<MacroTree::Line>& aLines, PasteRules::EClear aClear, std::string& aError);
 
     // Render thread, once per frame: the sender's whisper pauses count drawn frames.
     void FrameRendered();
