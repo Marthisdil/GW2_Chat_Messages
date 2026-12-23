@@ -203,6 +203,13 @@ To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-
 author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
 making it available.
 
+The special character window draws with a small font I made from two open source fonts:
+[JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https://github.com/cormullion),
+for almost all of its characters, and
+[M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p) by the M+ Project Authors, for the
+Chinese, Japanese and Korean punctuation. Thank you for sharing them. Their copyright notices and
+licence are under [License](#license).
+
 ## License
 
 Since version 2026.12.09.1951, GW2 Chat Messages is licensed under the
@@ -212,9 +219,14 @@ both texts. The first release, 2026.12.09.0548, was published under the GPLv3 al
 that licence. The libraries in `vendor/` (Dear ImGui, nlohmann/json, the Nexus and MumbleLink
 headers) keep their own MIT licences.
 
-The special character picker's built-in font is made from glyphs of
-[JuliaMono](https://github.com/cormullion/juliamono) and M PLUS 1p, both under the SIL Open Font
-License 1.1. The font keeps that licence; both texts are in [resources/fonts](resources/fonts).
+The special character window's built-in font ("Chat Symbols", `resources/fonts/symbols.ttf`) isn't
+under the LGPL. It's a modified version of parts of two fonts and stays under their licence, the
+[SIL Open Font License 1.1](https://openfontlicense.org):
+
+- JuliaMono: Copyright (c) 2020 - 2023, cormullion, with Reserved Font Name JuliaMono
+  ([licence](resources/fonts/LICENSE-JuliaMono.txt));
+- M PLUS 1p: Copyright 2016 The M+ Project Authors
+  ([licence](resources/fonts/LICENSE-MPLUS1p.txt)).
 
 ## AI Disclosure
 

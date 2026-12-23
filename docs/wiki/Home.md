@@ -83,3 +83,8 @@ loader this addon runs in, and for the excellent Nexus API documentation
 To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-addon API that its
 author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
 making it available.
+
+The [special character window](Editing-Macros#the-special-character-window) draws with a font made
+from [JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https://github.com/cormullion)
+and [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p) by the M+ Project Authors,
+both under the [SIL Open Font License 1.1](https://openfontlicense.org). Thank you for sharing them.
