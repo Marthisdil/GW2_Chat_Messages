@@ -166,3 +166,8 @@ shows when only GW2's defaults are known.
   language; from Nexus' copy it's Nexus' English name, made readable ("Ui Something").
 - These files are treated as untrusted (anyone can edit them): they're size-limited (1 MB) and
   read by a small reader of the addon's own that only understands this one format.
+
+## Credits
+
+The game's default keys, used when your own can't be read, come from the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/)'s Options
+page (GNU FDL 1.3; facts only, no wiki text copied).

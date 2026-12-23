@@ -203,12 +203,31 @@ To match [Pie UI](https://github.com/PieOrCake/pie_ui)'s theme, I use the cross-
 author, [PieOrCake](https://github.com/PieOrCake), publishes for other addons. Thank you for
 making it available.
 
+The addon's windows are drawn with [Dear ImGui](https://github.com/ocornut/imgui) by Omar Cornut,
+its files are read and written with [JSON for Modern C++](https://github.com/nlohmann/json) by
+Niels Lohmann, and it talks to Nexus and MumbleLink through RaidCore's headers. Thank you to
+their authors. Their copyright notices and licences are in
+[THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+Thank you to the writers of the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/): the game's
+default keys, the steps of the example chain and the facts in the chain packs come from it (GNU
+FDL 1.3; facts only, no wiki text copied). Map names come from ArenaNet's Guild Wars 2 API.
+
 The special character window draws with a small font I made from two open source fonts:
 [JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https://github.com/cormullion),
 for almost all of its characters, and
 [M PLUS 1p](https://github.com/google/fonts/tree/main/ofl/mplus1p) by the M+ Project Authors, for the
 Chinese, Japanese and Korean punctuation. Thank you for sharing them. Their copyright notices and
 licence are under [License](#license).
+
+### Guild Wars 2
+
+This is an unofficial, fan-made addon. It isn't made, approved or endorsed by ArenaNet or NCSOFT.
+
+> © ArenaNet LLC. All rights reserved. NCSOFT, ArenaNet, Guild Wars, Guild Wars 2, GW2, Heart of
+> Thorns, Path of Fire, End of Dragons, Secrets of the Obscure, Janthir Wilds, Visions of Eternity,
+> and all associated logos, designs, and composite marks are trademarks or registered trademarks of
+> NCSOFT Corporation. All other trademarks are the property of their respective owners.
 
 ## License
 

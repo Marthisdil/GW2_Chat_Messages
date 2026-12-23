@@ -527,3 +527,8 @@ edit the library again.
 
 An export with chains in it is in the newer format too: an older version imports its macros
 and folders, with a warning, and leaves the chains out.
+
+## Credits
+
+The example chain's steps and waypoints come from the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/)'s Auric Basin and Battle in
+Tarir pages (GNU FDL 1.3; facts only, no wiki text copied).
