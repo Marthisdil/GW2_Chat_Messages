@@ -43,8 +43,7 @@ More: [The macro library](The-Macro-Library), [the Examples folder](The-Macro-Li
    open in game): open the channel dropdown to pick another, like **Say**, **Party** or **Squad**.
    Click **Add line** for more lines, each with its own channel.
 
-<!-- screenshot: quick-start-macro.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a new macro in the editor with one line typed, its channel dropdown, and Send now and Preview in its header.*
+![A new macro in the editor with one line typed, its channel dropdown, and Send now and Preview in its header](../images/quick-start-macro.png)
 
 More: [Editing macros](Editing-Macros), [Folders and macros](The-Macro-Library#folders-and-macros).
 
@@ -95,8 +94,7 @@ In the same **Hotkey and favourite** section of a macro (or a folder's details):
 
 You can also use **New** > **Button** in the library to pick a macro or folder from a list.
 
-<!-- screenshot: quick-start-favourite-button.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked.*
+![The Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked](../images/quick-start-favourite-button.png)
 
 <!-- screenshot: screen-buttons.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a few on-screen buttons over the game.*
