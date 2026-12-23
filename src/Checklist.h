@@ -4,8 +4,11 @@
 // The in-game test and screenshot checklists (docs/design.md, "Test checklists"): the owner's
 // to-do lists, docs/in-game-tests.md and docs/screenshots.md, read in the game so testing needs
 // no tabbing out. Like the frame recorder, they're only in builds made on the owner's PC
-// (CHATMSG_PERF_RECORDER; the .rc builds the two files in only then), plus the unit tests
+// (CHATMSG_PERF_RECORDER), plus the unit tests
 // (CHATMSG_UNIT_TESTS): no published release has them. English only: they're test tools.
+//
+// The two files are read from a folder the owner chooses (FolderDialog.h), so a changed list
+// needs no new DLL; none is built in. They're an untrusted input (docs/security-review.md).
 //
 // This module reads the two markdown files, keeps the marks (pass / fail / skip and a note per
 // check, "taken" per picture, each with the build it was made with and a hash of the text it
@@ -20,6 +23,8 @@
 #include <map>
 #include <string>
 #include <vector>
+
+#include <nlohmann/json_fwd.hpp>
 
 namespace Checklist
 {
@@ -90,6 +95,47 @@ namespace Checklist
     // group, from "## The list" to "## Retakes", with the Retakes table's notes.
     std::vector<ShotGroup> ParseShots(const std::string& aMarkdown);
 
+    // --- The two files, from the chosen folder ---------------------------------------------------
+
+    constexpr const char* kTestsFile     = "in-game-tests.md";
+    constexpr const char* kShotsFile     = "screenshots.md";
+    constexpr size_t      kMaxListFile   = 1024 * 1024;        // a bigger list isn't read
+    constexpr const char* kFolderSetting = "checklist_folder"; // settings.json: the folder, UTF-8
+    constexpr size_t      kMaxFolder     = 1000;               // bytes in the folder's path
+
+    // A full path on a drive or a network share ("C:\...", "\\server\share"), without control
+    // characters; never a device path ("\\.\", "\\?\").
+    bool ValidFolder(const std::string& aFolder);
+    // The saved folder; "" when there's none or it isn't valid.
+    std::string FolderFromSettings(const nlohmann::json& aSettings);
+
+    enum class EFile { NotRead, Ok, Missing, TooBig, Unreadable, NotAList };
+
+    struct ListFile
+    {
+        EFile       State = EFile::NotRead; // how the last read went
+        bool        Shown = false;          // there's a list to show (perhaps from an earlier read)
+        std::string Date;                   // when that list's file last changed: "2026-12-22 14:16 UTC"
+    };
+
+    struct Lists
+    {
+        ListFile               TestsFile;
+        ListFile               ShotsFile;
+        Tests                  TestList;
+        std::vector<ShotGroup> Shots;
+    };
+
+    // A file's text as its list; NotAList (aOut untouched) if it has a zero byte (UTF-16, a binary
+    // file) or lacks the parts every version has, up to the last one (a file only half written).
+    EFile TakeTests(const std::string& aText, Tests& aOut);
+    EFile TakeShots(const std::string& aText, std::vector<ShotGroup>& aOut);
+
+    // Reads both files in aFolder. Touches the disk: writer jobs only, never the render thread.
+    Lists ReadLists(const std::string& aFolder);
+    // aNew in use. A file that couldn't be read keeps the list shown so far, with aNew's State.
+    void Use(Lists& aCurrent, Lists&& aNew);
+
     // --- The marks -----------------------------------------------------------------------------
 
     enum class EResult { None, Pass, Fail, Skip };
@@ -131,16 +177,19 @@ namespace Checklist
     // The report template filled in: on the "Build:" line, "(stamp from the log)" gets aBuild,
     // "(Nexus version)" aNexus, "(languages)" aLanguages and "(system)" aSystem (each only when given: a report
     // written by hand keeps the placeholder); each check id gets "ok", "FAIL", "skip" or
-    // "changed" after it, and each line ends with its notes.
+    // "changed" after it, and each line ends with its notes. aListDate, when given, adds a line
+    // after "Build:" saying which list the marks were made against (it isn't the DLL's).
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
                        const std::string& aNexus = std::string(), const std::string& aLanguages = std::string(),
-                       const std::string& aSystem = std::string());
+                       const std::string& aSystem = std::string(), const std::string& aListDate = std::string());
     // The pictures ticked as taken, by file name, for a message or a PR.
-    std::string ShotsReport(const std::vector<ShotGroup>& aGroups, const Results& aResults, const std::string& aBuild);
+    std::string ShotsReport(const std::vector<ShotGroup>& aGroups, const Results& aResults, const std::string& aBuild,
+                            const std::string& aListDate = std::string());
     // checklist_report.txt: a line saying when it was written (aWritten, e.g. "2026-12-02 19:30
     // UTC"), then Report, a blank line and ShotsReport. A copy of the marks that can be read or
     // pasted without the game (after a crash, say); checklist.json stays the one that's read back.
-    std::string ReportFile(const Tests& aTests, const std::vector<ShotGroup>& aGroups, const Results& aResults,
+    // A list that isn't shown gets a line saying so instead of its report.
+    std::string ReportFile(const Lists& aLists, const Results& aResults,
                            const std::string& aBuild, const std::string& aWritten,
                            const std::string& aNexus = std::string(), const std::string& aLanguages = std::string(),
                            const std::string& aSystem = std::string());
@@ -157,7 +206,9 @@ namespace Checklist
     // The commands to run in a text, for the windows' Copy buttons: each `...` span that is a
     // PowerShell script call ("powershell ...", or one naming a .ps1 file first) or a PowerShell
     // line on a file in the addon folder (it has "-LiteralPath <addon>"), in order, once each, at
-    // most 8.
+    // most 8. One longer than kMaxCommand is left out: ImGui cuts a line at 3 KB, and a command
+    // must be readable in full before it's copied.
+    constexpr size_t kMaxCommand = 1000;
     std::vector<std::string> Commands(const std::string& aMarkdown);
 
     // A script call (run it in the repository folder: the scripts are tools\...); otherwise a

@@ -65,8 +65,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
       <AdditionalDependencies>winhttp.lib;version.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
-  <!-- The frame recorder (src/PerfRecorder.*), the test checklists (src/Checklist.*, with the
-       two lists built into the .rc) and the character lab (src/CharLab*.*, CHATMSG_CHAR_LAB) are
+  <!-- The frame recorder (src/PerfRecorder.*), the test checklists (src/Checklist.*, with
+       src/FolderDialog.*) and the character lab (src/CharLab*.*, CHATMSG_CHAR_LAB) are
        only in builds made on the owner's PC: never on GitHub Actions, so no published release has
        them (CI checks its DLLs for them). Build with /p:ChatMsgNoPerfRecorder=true to leave them
        out locally too. -->
@@ -74,9 +74,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile>
       <PreprocessorDefinitions>CHATMSG_PERF_RECORDER;CHATMSG_CHAR_LAB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
-    <ResourceCompile>
-      <PreprocessorDefinitions>CHATMSG_PERF_RECORDER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-    </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
     <ClCompile>
@@ -128,6 +125,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\SettingsFile.cpp" />
     <ClCompile Include="src\SendLog.cpp" />
     <ClCompile Include="src\Checklist.cpp" />
+    <ClCompile Include="src\FolderDialog.cpp" />
     <ClCompile Include="src\CharLab.cpp" />
     <ClCompile Include="src\CharLabRun.cpp" />
     <ClCompile Include="src\CharLabUi.cpp" />
@@ -196,6 +194,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\SettingsFile.h" />
     <ClInclude Include="src\SendLog.h" />
     <ClInclude Include="src\Checklist.h" />
+    <ClInclude Include="src\FolderDialog.h" />
     <ClInclude Include="src\CharLab.h" />
     <ClInclude Include="src\CharLabRun.h" />
     <ClInclude Include="src\CharLabUi.h" />

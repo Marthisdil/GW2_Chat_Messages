@@ -260,12 +260,14 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   offered by **Start recording**; lines only to party, squad without broadcast or a made-up
   whisper), compiled only with `CHATMSG_PERF_RECORDER` or `CHATMSG_UNIT_TESTS` (`run_tests.ps1`
   defines it). No Nexus or ImGui dependency. Tested by `tests/PerfSampleTests.cpp`.
-  `src/Checklist.*`: the test checklists' rules (parsing `docs/in-game-tests.md` and
-  `docs/screenshots.md`, built into local DLLs as resource types `TESTLIST`/`SHOTLIST`; the
-  marks in `checklist.json`; the filled-in report, also written to `checklist_report.txt`), compiled like `PerfSample.*`. No Nexus or
+  `src/Checklist.*`: the test checklists' rules (reading and parsing `in-game-tests.md` and
+  `screenshots.md` from the folder the owner chose, `"checklist_folder"`, never built in, so a
+  changed list needs no new DLL; an untrusted input, `docs/security-review.md`; `ReadLists` on the
+  writer thread only; the marks in `checklist.json`; the filled-in report, also written to `checklist_report.txt`), compiled like `PerfSample.*`. No Nexus or
   ImGui dependency. Tested by `tests/ChecklistTests.cpp`, which also parses the real docs: keep
-  their format. `check_no_recorder.ps1` looks for its `kMarker` too (`docs/design.md`, "Test
-  checklists").
+  their format. `src/FolderDialog.*`: Windows' folder dialog for it, on its own thread without an
+  owner window, closed and joined in `Ui::Shutdown`; same define. `check_no_recorder.ps1` looks for
+  both `kMarker`s too (`docs/design.md`, "Test checklists").
 - `src/CharLab.*`: the character lab's rules (`docs/todo.md`, "Special characters the code page
   lacks", steps 2 and 4; in-game sessions AF and AH): the tries E1 to E6, the texts it pastes,
   the clipboard check (`OnlyText`), E6's key events and key-up rule (`Events`, `StillDown`) and
