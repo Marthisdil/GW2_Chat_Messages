@@ -272,6 +272,16 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   their format. `src/FolderDialog.*`: Windows' folder dialog for it, on its own thread without an
   owner window, closed and joined in `Ui::Shutdown`; same define. `check_no_recorder.ps1` looks for
   both `kMarker`s too (`docs/design.md`, "Test checklists").
+- `src/ScreenshotMode.*`: the screenshot mode's rules (`docs/design.md`, "Screenshot mode"), same
+  define, English only: the switch in `<addon>\screenshot_mode.json` (`Decide`, `AfterUnload`), what
+  a demo run may write (`MayWrite`: never the player's own files), the demo library and one set-up
+  per group of `docs/screenshots.md`, found by its whole heading (`Groups`, `Build`: rename or add a
+  group there and `tests/ScreenshotModeTests.cpp` fails until the set-up follows). No Nexus or
+  ImGui dependency. `Storage::Init` picks the folder (`Storage::DemoRun`, `HomeDir`: the real one);
+  a new way to write a file goes through `Storage::WriteText`/`WriteJson`/`AppendText`, which keep
+  the rule. `Ui.cpp`'s `ScreenshotStep` does the set-ups and puts the windows' places back.
+  `check_no_recorder.ps1` looks for its `kMarker`. A new setting shown in a picture goes into
+  `Build`'s settings.
 - `src/CharLab.*`: the character lab's rules (`docs/todo.md`, "Special characters the code page
   lacks", steps 2 and 4; in-game sessions AF and AH): the tries E1 to E6, the texts it pastes,
   the clipboard check (`OnlyText`), E6's key events and key-up rule (`Events`, `StillDown`) and

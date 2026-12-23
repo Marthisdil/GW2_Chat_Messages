@@ -34,6 +34,22 @@ The list is kept up to date with every change, in the order described in
 - Take a whole group in one sitting: its first line says what to set up.
 - PNG, ideally under 1 MB each.
 
+## The screenshot mode (quicker set-ups)
+
+A build made on your own PC can set most groups up for you (`docs/design.md`, "Screenshot mode"):
+
+1. Tick **Advanced options**, open **Screenshots needed** (options page, Advanced tab) and click
+   **Use the demo library**. Then reload the addon in Nexus: it now uses a made-up library and
+   settings in its `demo` folder. Your own library and settings aren't touched.
+2. In that window (it opens by itself), open a group and click **Set up this group**. It puts a
+   fresh demo library in and sets the settings, the **Advanced options** box and the windows. The
+   line under the button says what's left to do by hand. Groups 5 and 10 are all by hand.
+3. When you're done, click **Back to my own library** and reload the addon. Your library, settings
+   and window places are as before.
+
+In the demo library the hotkeys send for real, so be alone or in a squad of your own. With the mode
+on, group 1 needs no fresh addon folder.
+
 ## How this list is ordered (keep it this way)
 
 Owner, 2026-11-27. The pictures are grouped by the part of the addon they show and the setup they

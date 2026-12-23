@@ -66,8 +66,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     </Link>
   </ItemDefinitionGroup>
   <!-- The frame recorder (src/PerfRecorder.*), the test checklists (src/Checklist.*, with
-       src/FolderDialog.*) and the character lab (src/CharLab*.*, CHATMSG_CHAR_LAB) are
-       only in builds made on the owner's PC: never on GitHub Actions, so no published release has
+       src/FolderDialog.*), the screenshot mode (src/ScreenshotMode.*) and the character lab
+       (src/CharLab*.*, CHATMSG_CHAR_LAB) are only in builds made on the owner's PC: never on GitHub Actions, so no published release has
        them (CI checks its DLLs for them). Build with /p:ChatMsgNoPerfRecorder=true to leave them
        out locally too. -->
   <ItemDefinitionGroup Condition="'$(GITHUB_ACTIONS)' != 'true' And '$(ChatMsgNoPerfRecorder)' != 'true'">
@@ -127,6 +127,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\SendLog.cpp" />
     <ClCompile Include="src\Checklist.cpp" />
     <ClCompile Include="src\FolderDialog.cpp" />
+    <ClCompile Include="src\ScreenshotMode.cpp" />
     <ClCompile Include="src\CharLab.cpp" />
     <ClCompile Include="src\CharLabRun.cpp" />
     <ClCompile Include="src\CharLabUi.cpp" />
@@ -197,6 +198,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\SendLog.h" />
     <ClInclude Include="src\Checklist.h" />
     <ClInclude Include="src\FolderDialog.h" />
+    <ClInclude Include="src\ScreenshotMode.h" />
     <ClInclude Include="src\CharLab.h" />
     <ClInclude Include="src\CharLabRun.h" />
     <ClInclude Include="src\CharLabUi.h" />
