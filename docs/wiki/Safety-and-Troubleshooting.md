@@ -5,11 +5,13 @@
 Some chat macro tools can leave game keys stuck, for example Tab no longer targeting. This addon
 is built so that can't happen:
 
-- Keys and text are sent **only to the game window**, never into Windows' keyboard input. Your
-  real keyboard state is never changed.
+- Keys and text are sent **only to the game window**, not into Windows' keyboard input, with one
+  exception: the Ctrl+V for a pasted line (below).
 - Chat is opened with **your own Chat key** from Nexus. The addon never guesses a key.
-- Your Shift, Ctrl, Alt and Tab are **never pressed or released for you**. If you're holding a
-  modifier when a macro starts, it waits briefly and otherwise doesn't send.
+- The addon never presses or releases **your own** Shift, Ctrl, Alt or Tab to get a macro out.
+  If you're holding a modifier when a macro starts, it waits briefly and otherwise doesn't send.
+  (One limit, only while a line is pasted: see the
+  [FAQ](FAQ#how-does-the-addon-send-stars-hearts-and-other-symbols).)
 - Text is typed character by character. Only a line with a symbol your PC can't type (like ★)
   is pasted instead: then the addon presses Ctrl+V (the one key press it makes through Windows),
   only into the chat box it opened, only while you hold no key, and puts your clipboard back
@@ -39,8 +41,8 @@ When the macro is linked to a text file while [Advanced options](Advanced-Option
 window has an **Open the Advanced tab** button instead, which opens the settings at that box.
 
 The window stays in front of the library until you click **OK**, even if you click in the
-library meanwhile. Errors from a hotkey or the quick menu also show a Nexus alert, and their
-window opens without taking focus, so you can keep playing and read it later.
+library meanwhile. Errors from a hotkey, the quick menu or an on-screen button
+also show a Nexus alert, and their window opens without taking focus, so you can keep playing and read it later.
 
 <!-- screenshot: error-window.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the error window.*
@@ -88,7 +90,12 @@ this section and runs the check.
 | Line 2: {txt} isn't available any more ... | The line still uses `{txt}` or `{json}`, which were removed. Edit the line to remove it. See [Placeholders](Placeholders). |
 | Line 2: a placeholder would start a chat command ... | A placeholder's value would have put a `/` where chat reads a command, so nothing was sent. See [Placeholders](Placeholders). |
 | Line 2: it has a control character ... | The line's own text has a tab, line break or another control character (for example from an imported file). Edit the line and send it again. |
-| Line 2: it has characters that can't be typed into chat on this PC: ★ (U+2605) ... | The game only takes typed characters from your Windows code page. Take the named characters out (see [Special characters](Editing-Macros#special-characters)). |
+| Line 2: it has characters that can't be sent into chat on this PC, not even pasted: ☀ (U+2600) ... | The game's chat can't show them. Take the named characters out (see [Special characters](Editing-Macros#special-characters)). |
+| Line 2: the whisper recipient has characters that can't be typed ... | A recipient's name is always typed, never pasted. Check the name. |
+| ... it's pasted into chat, and your clipboard holds something that isn't plain text ... | Copy some text, then send it again. Or let the addon [clear it](Advanced-Options#clearing-the-clipboard) (an advanced option). |
+| ... it's pasted into chat with Ctrl+V, and Ctrl+V is a key here ... | Ctrl+V does something in your game or Nexus keys. Change that key, or take the symbol out of the line. |
+| ... a key or mouse button was still held down 2 seconds later ... | Let go of every key, then send it again. |
+| This macro is linked to a text file, which is an advanced option ... | Turn on [Advanced options](Advanced-Options): **Open the Advanced tab** takes you there. |
 | ... the GW2 API couldn't be reached | `{map}` needs the internet for a map it hasn't seen before. |
 | ... is set on 2 macros | Two active macros share this hotkey. Change one, or set filters that don't overlap. |
 | Your macros couldn't be saved | See the Nexus log. The addon keeps retrying. |
@@ -117,4 +124,4 @@ please report it with your frame rate and where you were (see below).
 
 Open an issue on the project's GitHub page, with what you did, what happened, and the lines from
 the Nexus log that mention Chat Messages. If the error window was shown, click **Copy to
-clipboard** and paste that in too.
+clipboard** and paste that in too. [Reporting a problem](Reporting-a-Problem) has the steps.

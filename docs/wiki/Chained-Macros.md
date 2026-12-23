@@ -43,8 +43,8 @@ light blue **Chains (N)** entry (N is how many chains you have). It can't be ren
 moved or deleted.
 
 - Select it to see what chains are, with **New chain** and **New folder for chains** buttons.
-- Right-click it for **New chain**, **New folder for chains**, **Sort contents A-Z**, and
-  **Expand all inside** / **Collapse all inside**.
+- Right-click it for **New chain**, **New folder for chains**, **Sort contents A-Z** (only
+  with **Arrange the library by hand** ticked), and **Expand all inside** / **Collapse all inside**.
 - The empty space under the tree's right-click menu has **New chain** too.
 
 Inside Chains you can have folders (to group chains, for example one per community or per meta),
@@ -71,6 +71,8 @@ folders is level 6.
   is already at level 6, an error window says so.
 - **New chain** (in the Chains node's menu or buttons, or from the empty space under the tree)
   does the same.
+- **New chain inside** (right-click a folder of chains, or the button in its details) adds one to
+  that folder.
 - **New folder for chains** adds a folder to group chains. Library folders can't be moved into
   Chains, and folders of chains can't be moved into the library.
 - Rename, Move up, Move down, Move to... and Delete work as for folders (see the
@@ -388,7 +390,7 @@ macro's name; type it and confirm. The macro is selected and starts with one emp
 
 - open the line's channel dropdown and pick **Squad**,
 - click the message box and type or paste the text,
-- leave **Broadcast** unticked (a broadcast is for the squad's commander and lieutenants; a
+- leave **Broadcast** unticked (a broadcast only works while you're the squad's commander; a
   normal squad message works for everyone in the squad).
 
 Then select the chain again and click **New macro inside** for the next one. Make these six, in

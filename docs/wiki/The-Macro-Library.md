@@ -5,10 +5,12 @@ bar, from the addon's page in Nexus options ("Open macro library"), or with the 
 Messages library" keybind.
 
 The window has two parts: the **tree** on the left, and the **details** of the selected item on
-the right (laid out as described in [Editing macros](Editing-Macros#the-editor)). A folder's details show its level, what's in it, a **Favourite** box (see
-[Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)), **Where it's
-active** (its [filter](Filters#filters-on-folders), for everything inside it) and buttons for a
-new folder or macro inside it.
+the right (laid out as described in [Editing macros](Editing-Macros#the-editor)). A folder's
+details show its level, what's in it, its **Colour:** row, the **Favourite** (see
+[Favourites and recently sent](Sending-Macros#favourites-and-recently-sent)), **Pin to
+Favourites** and **Show a button on the screen** boxes, **Where it's active** (its
+[filter](Filters#filters-on-folders), for everything inside it) and buttons for a new folder or
+macro inside it.
 
 ![The library window, with the tree and the editor](../images/library-window.png)
 
@@ -16,9 +18,9 @@ new folder or macro inside it.
 
 The first time the addon starts (with no library yet), your library starts with the
 [Examples folder](#the-examples-folder), and the library window opens by itself once you're in
-game, with a welcome in front of it (framed in yellow, like the tour). The welcome asks **Take a short tour of the library
-window?** It stays until you answer it (closing the library leaves it open), and if you close
-the game first, it asks again next time.
+game, with a welcome in front of it (framed in yellow, like the tour). The welcome asks **Take a
+short tour of the library window?** It stays until you answer it (closing the library leaves it
+open), and if you close the game first, it asks again next time.
 
 The tour has eight steps. Each one outlines a part of the window in yellow (the tree, the New
 button, the search box, a macro's **Send now** and **Preview**, its lines and its
@@ -36,26 +38,27 @@ update from an older version and already have macros, you don't get the welcome.
 
 ## The Examples folder
 
-A new library starts with an **Examples** folder that shows what a macro can do. None of them has a hotkey, so nothing is sent until you choose to. Select a macro to see how it's made, try **Preview** or **Send now**, and change or
-delete anything you like. It's an ordinary folder.
+A new library starts with an **Examples** folder that shows what a macro can do. None of them
+has a hotkey, so nothing is sent until you choose to. Select a macro to see how it's made, try
+**Preview** or **Send now**, and change or delete anything you like. It's an ordinary folder.
 
 ```
 Examples
-├── Hello                      Say: "Hello everyone!"
 ├── Basics
 │   ├── Two channels           Say, then Party
-│   ├── Whisper a friend       a whisper to "Friend Name"
 │   ├── Wave                   an emote
-│   └── Welcome (random)       one of three greetings, picked at random
+│   ├── Welcome (random)       one of three greetings, picked at random
+│   └── Whisper a friend       a whisper to "Friend Name"
+├── Filters
+│   ├── In Lion's Arch
+│   │   └── Meet at the bank   map chat, only in Lion's Arch
+│   └── In WvW
+│       └── Stack on tag       squad (broadcast as commander), WvW only
 ├── Placeholders
 │   ├── Roll a die             {random 1 6}
 │   ├── Time check             {time}
 │   └── Where am I             {map}
-└── Filters
-    ├── In WvW
-    │   └── Stack on tag       squad (broadcast as commander), WvW only
-    └── In Lion's Arch
-        └── Meet at the bank   map chat, only in Lion's Arch
+└── Hello                      Say: "Hello everyone!"
 ```
 
 - The examples are in the addon's language at the time, and none has a hotkey.
@@ -75,6 +78,7 @@ Examples
     you added or changed there. The two are never merged.
   - **If you had the examples before** but deleted them, it asks whether to add them again.
   - Otherwise it adds them at once.
+
   Your other macros are never changed.
 
 ![The "Replace the examples?" prompt](../images/examples-replace.png)
@@ -85,7 +89,7 @@ Examples
 
 - Folders can be nested up to **6 levels** deep, for example *Raids › Wing 3 › Escort*. Macros can
   sit in any folder, or at the top level.
-- Names are up to 100 characters. Two items in the same folder can't have the same name.
+- Names are up to 100 characters (fewer with accents or symbols, which take more room). Two items in the same folder can't have the same name.
 - The **New** button at the top (with a small down arrow) opens a menu. **Macro** and **Folder**
   create the item in the folder shown as "New items go into: ..." (the selected folder, or the
   top level).
@@ -192,12 +196,12 @@ Right-click any item in the tree for:
 ![The right-click menu of a folder](../images/tree-context-menu.png)
 
 <!-- screenshot: move-to.png (docs/screenshots.md) -->
-*Screenshot to come: the Move to... window.*
+> 📷 *Screenshot to come: the Move to... window.*
 
 Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
-at the top level**, **Expand all**, **Collapse all** and, with **Arrange the library by hand**
-ticked, **Sort A-Z** (the same as the toolbar's buttons, but new items always go to the top
-level).
+at the top level**, **New chain**, **Expand all**, **Collapse all** and, with **Arrange the
+library by hand** ticked, **Sort A-Z** (the same as the toolbar's buttons, but new items go to
+the top level, and a new chain to the top of Chains).
 
 ## Chains
 
@@ -263,6 +267,9 @@ If you already had a library when this came in, it isn't reshuffled: one that wa
 it, with **Arrange the library by hand** ticked for you and a note at the top of **What's new**.
 New installs start sorted.
 
+<!-- screenshot: sort-az-ask.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Sort A-Z? window.*
+
 <!-- screenshot: settings-library-order.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the settings' Library tab with Arrange the library by hand.*
 
@@ -290,8 +297,11 @@ empty space under the tree to put it at the top level. Dropping it on a macro is
 tooltip says why. The item takes its sorted place. With **Arrange the library by hand** ticked,
 everything above applies.
 
+<!-- screenshot: tree-grab-sorted.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the tooltip on a faded grab handle while the library is sorted A-Z.*
+
 <!-- screenshot: tree-grab-handles.png (docs/screenshots.md) -->
-*Screenshot to come: dragging a macro by its handle, with the drop line and the tooltip.*
+> 📷 *Screenshot to come: dragging a macro by its handle, with the drop line and the tooltip.*
 
 ## Toolbar
 
@@ -325,7 +335,7 @@ the details pane says "Select a folder or macro, or make one with the New button
 
 ## Settings
 
-The addon's settings are on its page in **Nexus > Options > Addons > Chat Messages**, and also in
+The addon's settings are on its page in **Nexus > Options > Chat Messages**, and also in
 a **Chat Messages settings** window of its own, so you don't have to go through Nexus. Open it with:
 
 - **the gear** at the end of the library's toolbar;
@@ -344,7 +354,8 @@ Both show the same settings, in six tabs: a change in one shows in the other at 
   [Language](Languages), and your own language files.
 - **Library:** [**Arrange the library by hand**](#how-the-library-is-ordered) (off by default),
   [channel names after macros](#channel-names), the [trash bin](#trash-bin),
-  **Add the example macros**, the quick menu (**Recently sent**, **Keep the quick menu open until
+  **Add the example macros**, the quick menu (**Recently sent**, the order of your pinned
+  favourites, **Keep the quick menu open until
   I send a macro** (on by default) and **Close the quick menu after this many idle seconds** (0 =
   never): see [Sending macros](Sending-Macros#the-quick-menu-window)), and the map list the
   filters use. With Advanced options ticked, an **Advanced** section at the bottom has **Refresh
@@ -354,7 +365,9 @@ Both show the same settings, in six tabs: a change in one shows in the other at 
 
 The tabs are framed boxes at the top; the selected one is filled and joins the line under them.
 They stay at the top while you scroll: only the tab's contents scroll, and each tab remembers how
-far down you were. The addon's version, its build and the links are at the end of every tab.
+far down you were. The addon's version, its build, and the links to
+this project and to [ArenaNet's macro policy](ArenaNet-Policies) are at the end of every tab,
+under a line.
 Each tab is split into titled sections. Where a setting has a longer explanation, hover the grey
 **(?)** after it: the explanation opens beside or below the mouse cursor, never under it, at any
 interface size and with any mouse contrast setting (this goes for all of the addon's tooltips).
@@ -362,8 +375,6 @@ interface size and with any mouse contrast setting (this goes for all of the add
 <!-- screenshot: tooltip-cursor.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a (?) tooltip beside the big cursor, at a large interface size.*
 
-The addon's version, its build, the links to this project and to
-[ArenaNet's macro policy](ArenaNet-Policies) are at the bottom, under a line.
 The window uses the addon's text size; Nexus' page keeps Nexus' font.
 The window remembers where you put it and how big it was.
 
@@ -416,7 +427,9 @@ Hover over a macro for a moment to see its lines, each with its channel (and its
 above them), the same preview as in the [quick menu](Sending-Macros#quick-menu).
 
 <!-- screenshot: tree-preview.png (docs/screenshots.md) -->
-*Screenshot to come: a macro's lines shown on hover in the library.* A folder whose own filter (or a folder above it) is off here
+> 📷 *Screenshot to come: a macro's lines shown on hover in the library.*
+
+A folder whose own filter (or a folder above it) is off here
 is dimmed too, with everything inside it. A folder with a filter shows it after its name, like
 `Roaming  [WvW, 2 maps]`.
 
@@ -429,4 +442,4 @@ shows them in grey after its name, in line order and each once, for example `[Sq
 shows them after the name too. It's off by default.
 
 <!-- screenshot: channel-tags.png (docs/screenshots.md) -->
-*Screenshot to come: the library with channel names after the macros.*
+> 📷 *Screenshot to come: the library with channel names after the macros.*

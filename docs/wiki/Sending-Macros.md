@@ -84,9 +84,6 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
   it. The addon checks this by asking Windows for the key for an instant (never while you hold
   that key or its Ctrl, Alt or Shift), then letting it go; it never presses anything. Some
   programs take keys in a way Windows can't report: then only the **Set...** hint shows.
-
-<!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the hotkey row with the yellow note saying what the key does in the game.*
 - Hotkeys don't fire while you're typing in chat or in any text box, or outside gameplay
   (loading screens, character select).
 - A hotkey only sends a macro that's **active where you are** (see [Filters](Filters)). So two
@@ -96,6 +93,9 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
   editor warns you about this ("Also set on: ...").
 - If a hotkey send fails, a Nexus alert says why, since the library may be closed, and the
   [error window](Safety-and-Troubleshooting) opens (without taking focus) with the details.
+
+<!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the hotkey row with the yellow note saying what the key does in the game.*
 
 <!-- screenshot: hotkey-set.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a macro's hotkey row.*
@@ -109,10 +109,10 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 In the editor's **Advanced** section at the bottom, **Cooldown:** sets how many seconds the hotkey waits before it sends that
 macro again: 0 (off, the default) up to 600 (10 minutes).
 
-- It counts from when the macro was last sent, **from anywhere**: a hotkey, the quick menu or
-  **Send now**.
-- **Only the hotkey waits.** Send now and the quick menu always send, because you picked the
-  macro on purpose.
+- It counts from when the macro was last sent, **from anywhere**: a hotkey, the quick menu, an
+  on-screen button or **Send now**.
+- **Only the hotkey waits.** Send now, the quick menu and on-screen buttons don't wait for it,
+  because you picked the macro on purpose.
 - The first press during the cooldown shows one Nexus alert, for example `Say: cooldown, wait
   3 s.`; more presses during the same cooldown are ignored without an alert.
 - While it runs, the editor shows how long is left, for example `(12 s left)`.
@@ -126,6 +126,8 @@ macro again: 0 (off, the default) up to 600 (10 minutes).
 > 📷 *Screenshot to come: the Cooldown row with "(12 s left)".*
 
 ## Quick menu
+
+![The quick menu with a macro's line preview](../images/quick-menu.png)
 
 The quick menu shows your library, so you can pick a macro with the mouse.
 
@@ -212,7 +214,7 @@ Above the folders, the quick menu lists:
     Favourites** is greyed out. A pinned item inside a favourite folder is listed on its own too,
     and a pinned one that isn't active where you are is faded like any favourite.
 - **Recently sent:** the macros you sent last, newest first, from anywhere (a hotkey, the quick
-  menu or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
+  menu, an on-screen button or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
   **Clear the list**, in the settings' **Library** tab, under **Quick menu** (**Recently sent in the quick
   menu**). The list is kept when you restart the game.
 
@@ -230,7 +232,8 @@ favourites are your own.
 > 📷 *Screenshot to come: the settings' list of pinned favourites, with a row being dragged.*
 
 **Searching the menu:** type in the box at the top to swap the folders for a flat list of the
-macros active here that match (by name, line text, whisper recipient or hotkey), each with its
+macros active here that match (by name, line text, whisper recipient, hotkey or
+[note](Editing-Macros#note)), each with its
 folders in brackets. Click one, or use the keyboard: the first one you can send is highlighted,
 **up** and **down** move the highlight, and **Enter** sends the highlighted one and closes the menu. In the
 window and in the right-click menu, click the box first to type. The box is
@@ -255,8 +258,6 @@ chain**: use its on-screen window's **Next** for that. Hover a row to see the li
 and the chain's list of steps. Only chains with a step active where you are are listed; when the
 current step isn't set for this map, the row is faded and does nothing. See
 [Chained macros](Chained-Macros#the-quick-menu).
-
-![The quick menu with a macro's line preview](../images/quick-menu.png)
 
 ## On-screen buttons
 
@@ -351,7 +352,8 @@ addon tells you "A text box is open in game". With **Wait until I've finished ty
 ticked (settings, **General** tab, **Sending macros**; off by default), it waits instead and goes
 out once you're done:
 
-- It's for **Send now** and the **quick menu**. **Hotkeys never wait**: while you type, their
+- It's for **Send now**, the **quick menu**, and **on-screen buttons** (chain windows too).
+  **Hotkeys never wait**: while you type, their
   keys are letters going into chat, so they're ignored as before.
 - The wait starts when you **close chat**. The macro goes out after the delay you set next to
   the checkbox, **2 to 10 seconds** (2 by default). If you open chat again, switch to another
@@ -364,8 +366,9 @@ out once you're done:
   **Cancel** and turning the setting off drop it too, without an alert.
 - The game only tells addons that *a* text box of its own is open, not which one: typing in
   another one (the Trading Post's search, for example) counts as chat too.
-- **One at a time:** while one macro waits, starting another is refused ("... is waiting for
-  chat. Cancel it first."), and hotkeys are ignored.
+- **One at a time:** while one macro waits, starting another with **Send now** or the quick menu
+  is refused ("... is waiting for chat. Cancel it first."), and hotkeys and on-screen button
+  clicks are ignored.
 - When it's due, everything is checked again, as for any send: the game in front, in
   gameplay, chat closed. What goes out is the macro as it is then, so an edit you make while it
   waits counts. Send now still ignores the macro's filters, as always.
@@ -392,9 +395,9 @@ Each row has the time, the macro, how you started it (**Send now**, **Hotkey** w
 - **Failed** (red): it stopped part-way, and why (for example "Line 2: chat didn't open").
 - **Refused** (yellow): it never started, and why (a text box was open, the game window wasn't
   focused, an advanced option is off...).
-- **Ignored** (grey): a hotkey press that didn't start anything, because another macro was still
-  being sent or [waiting for chat](#waiting-until-youve-finished-typing), its cooldown wasn't
-  over, or you pressed it again within a second. The same press repeated shows once, as
+- **Ignored** (grey): a hotkey press or an on-screen button click that didn't start anything, because
+  another macro was still being sent or [waiting for chat](#waiting-until-youve-finished-typing),
+  or you did it again within a second; for a hotkey, also because its cooldown wasn't over. The same press repeated shows once, as
   "Ignored x3".
 - **Waiting for chat** (grey): held until you've finished typing; it changes to **Sent**,
   **Failed** or **Not sent** (yellow, with the reason: you cancelled it, changed map, chat was

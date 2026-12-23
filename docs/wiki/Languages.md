@@ -12,8 +12,7 @@ wrote them.
 
 ## Choosing the language
 
-Open **Nexus > Options**, go to the addon's page (the **Look and language** tab), and use the **Language** dropdown (under
-**Text size**):
+Open **Nexus > Options**, go to the addon's page (the **Look and language** tab), and use the **Language** dropdown:
 
 - **Follow Nexus (...)** (the default) uses the language set in Nexus' own options, and switches
   when you change it there. If the addon has no translation for that language, it's shown in

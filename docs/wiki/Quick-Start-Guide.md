@@ -7,7 +7,8 @@ options** box off). Each step ends with a link to the full page if you want more
 ## 1. Install it
 
 1. Install [Nexus](https://raidcore.gg/Nexus) and start the game once.
-2. Download `GW2_Chat_Messages.dll` from the
+2. Install **Chat Messages** from the addon library in Nexus. Or download
+   `GW2_Chat_Messages.dll` from the
    [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it
    into `<GW2>\addons\`.
 3. Start the game. A chat bubble icon appears in the Nexus bar.
@@ -127,7 +128,8 @@ More: [Chained macros](Chained-Macros).
 - The **?** menu in the toolbar links to the wiki, the FAQ and the forms to report a problem or
   suggest a feature.
 - Deleted items go to the **Trash bin** at the bottom of the tree, so you can restore them.
-- The addon makes backups of your library by itself: see [Backups and restore](Backups-and-Restore).
+- The addon keeps a weekly safety copy of your library by itself. For more, turn on backups: see
+  [Backups and restore](Backups-and-Restore).
 - Everything else, such as [filters](Filters), [placeholders](Placeholders) and
   [import and export](Import-and-Export), has its own page: see [Home](Home).
 - Some extras most players never need are behind one checkbox, **Advanced options**: see
