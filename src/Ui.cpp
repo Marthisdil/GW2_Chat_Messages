@@ -12092,6 +12092,8 @@ namespace
         s_LinkPathFor = 0;
         s_Preview     = {};
         s_SearchBuf[0] = '\0';
+        s_ChatWait    = {}; // a held macro is known by its id only, which is another macro's now
+        s_ChatWaitNow = {};
         s_Cooldowns.Clear();
         s_ButtonRefs.clear();
         s_ButtonRefsTree = ~0ull;
