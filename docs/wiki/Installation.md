@@ -8,9 +8,12 @@
 ## Install
 
 1. Install Nexus and start the game once, so it creates `<GW2>\addons\`.
-2. Download `GW2_Chat_Messages.dll` from the
-   [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it into
-   `<GW2>\addons\`.
+2. Get the addon in one of two ways:
+   - install **Chat Messages** from the addon library in Nexus (Nexus names the file
+     `Chat_Messages.dll`), or
+   - download `GW2_Chat_Messages.dll` from the
+     [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy
+     it into `<GW2>\addons\`.
 3. Start the game. Nexus loads the addon, and a chat bubble icon appears in the Nexus bar
    (Quick Access).
 
@@ -21,7 +24,8 @@ as GitHub pre-releases, which Nexus only offers if you opt in to them.
 
 Every release is scanned on [VirusTotal](https://www.virustotal.com) before it's published: the
 release's text on GitHub shows the DLL's SHA-256 and links to the scan report. To check that
-your download is the same file, compare its hash with the one in the release text:
+your download is the same file, compare its hash with the one in the release text (for a library
+install, use `Chat_Messages.dll` in the command):
 
 ```powershell
 Get-FileHash "<GW2>\addons\GW2_Chat_Messages.dll" -Algorithm SHA256
@@ -65,8 +69,9 @@ None has a key by default. Your macro hotkeys are set in the addon itself (see
   regular releases' notes only; a Dev test build (a pre-release) shows them all. Untick **Show what's new after each update**, in the window
   or on the addon's page in Nexus options, to turn it off.
 
-<!-- screenshot: whats-new.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the What's new window after an update.*
 - To remove the addon, uninstall it in Nexus or delete the DLL. Your macros and settings stay in
   `<GW2>\addons\GW2_Chat_Messages\` (they're back if you install it again) until you delete that
   folder: see [Uninstalling](Uninstalling).
+
+<!-- screenshot: whats-new.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the What's new window after an update.*

@@ -34,7 +34,7 @@ Open the [bug report form](https://github.com/Marthisdil/GW2_Chat_Messages/issue
 and leave **Error report** empty, or paste the [send log](Sending-Macros#send-log) there (its
 **Copy to clipboard**) when a hotkey or a send didn't do what you expected. Fill in **Addon
 version** and **Build** by hand instead: they're
-at the top of the addon's settings (the gear at the end of the library's toolbar, or Nexus >
+at the end of every tab of the addon's settings (scroll down; the gear at the end of the library's toolbar, or Nexus >
 Options > Chat Messages), for example "Chat Messages 2026.12.09.1951" and "Build abc1234,
 2026-12-09 07:17 UTC".
 

@@ -67,8 +67,8 @@ fails with a "command line too long" error, move the code to a folder with a sho
 1. Close the game.
 2. Copy `build\Release\GW2_Chat_Messages.dll` into `<GW2>\addons\`.
 3. If you installed the addon from the Nexus library, its file is `Chat_Messages.dll` in the same
-   folder. **Remove it or disable the addon in Nexus first**, otherwise two copies load and fight
-   over the same macros.
+   folder. **Remove it first** (uninstall it in Nexus): Nexus loads only one copy and refuses the
+   second, so your build may not be the one that runs.
 
 Your macros and settings are in a folder of their own (see [Files and data](Files-and-Data)), so
 switching between your build and a release keeps them. It's still worth making a

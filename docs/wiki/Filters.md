@@ -51,6 +51,9 @@ anyway).
   French, Spanish; English otherwise). Without an internet connection, maps just show as
   "Map 15". Map ids are also listed on the [GW2 wiki](https://wiki.guildwars2.com/).
 
+The editor says whether the macro is active where you are now ("Active here" / "Not active
+here").
+
 <!-- screenshot: filter-map-search.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the map search with a few matches, and the "Maps you've been to" list.*
 
@@ -67,9 +70,6 @@ the page says why.
 
 <!-- screenshot: options-map-list.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the map list on the addon's options page.*
-
-The editor says whether the macro is active where you are now ("Active here" / "Not active
-here").
 
 ## Filters on folders
 

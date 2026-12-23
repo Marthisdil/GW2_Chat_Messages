@@ -6,17 +6,19 @@ addon again, everything is back as you left it.
 
 ## Uninstall through Nexus
 
-1. Open Nexus' **Addons** page and find **GW2 Chat Messages**.
+1. Open Nexus' **Addons** page and find **Chat Messages**.
 2. Choose **Uninstall** (in the addon's menu or its details) and confirm.
 
-Nexus deletes `GW2_Chat_Messages.dll` and forgets its own settings for the addon (such as
+Nexus deletes the addon's DLL (`GW2_Chat_Messages.dll`, or `Chat_Messages.dll` if you installed
+it from the Nexus library) and forgets its own settings for the addon (such as
 whether it's enabled). If the addon can't be unloaded while the game runs, Nexus says so and
 finishes removing it the next time you start the game.
 
 ## Uninstall by hand
 
 1. Close the game.
-2. Delete `GW2_Chat_Messages.dll` from `<GW2>\addons\`.
+2. Delete `GW2_Chat_Messages.dll` (or `Chat_Messages.dll`, if you installed it from the Nexus
+   library) from `<GW2>\addons\`.
 
 ## What stays behind
 

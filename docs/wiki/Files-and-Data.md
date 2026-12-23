@@ -7,7 +7,7 @@ when it loads.
 |---|---|
 | `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, your [chains](Chained-Macros) (in a `"chains"` section), and the trash bin. |
 | `macros.json.bak` | The previous version of `macros.json`, kept on every save. |
-| `settings.json` | Addon settings: the text size, the language, whether the trash bin is on, the backup schedule, the quick menu's recently sent macros, the quick menu window's settings (keep it open until a send, the idle seconds, Keep it here and its spot), the on-screen buttons (which macros, folders and chains have one, where, locked or not, and whether they're all shown), which step each [chain](Chained-Macros) is on, the maps you've been to, whether the welcome was shown, which version's "What's new" you saw last (and whether to show it), the **Advanced options** box, whether a pasted line may clear a picture or file from your clipboard, Pie UI's colours, waiting until you've finished typing in chat (and its delay), whether to use your own language files, and which of the macro editor's sections are open. Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |
+| `settings.json` | Addon settings (listed below the table). Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |
 | `settings.json.bak` | The previous version of `settings.json`, kept on every save. |
 | `maps.json` | Map names and regions from the GW2 API (in the addon's language) and the API's full list of map ids for the map search. Safe to delete: it's fetched again. |
 | `exports\` | Files saved by Export. Created when the addon loads; **Import and export** > **Exports folder** in the toolbar opens it. |
@@ -15,6 +15,27 @@ when it loads.
 | `backups\` | Copies of your library, named with the date and time in UTC (see [Backups and restore](Backups-and-Restore)). Created when the addon loads. |
 | `links\` | Text files linked to macros (when you give just a file name; see [Advanced options](Advanced-Options#text-file-links)). |
 | `localization\` | Extra language files (see [Languages](Languages)). |
+| `macros.json.v<N>.bak` | Your library as it was before an update changed the file's format. Kept once. |
+| `macros.json.unreadable-<date>`, `settings.json.unreadable-<date>` | A damaged file the addon put aside (see below). |
+
+`settings.json` keeps:
+
+- the text size, the language and whether to use your own language files;
+- Pie UI's colours, and whether channels show after a macro's name;
+- whether you arrange the library by hand, and the **Only active in ...** box;
+- whether the trash bin is on, and the backup schedule;
+- the quick menu's recently sent macros and how many are listed;
+- the quick menu window's settings (keep it open until a send, the idle seconds, Keep it here
+  and its spot);
+- the on-screen buttons (which macros, folders and chains have one, where, locked or not, and
+  whether they're all shown), and which step each [chain](Chained-Macros) is on;
+- the maps you've been to;
+- whether the welcome was shown, the examples were added and the game keys steps were shown;
+- which version's "What's new" you saw last (and whether to show it);
+- the **Advanced options** box, and whether a pasted line may clear a picture or file from your
+  clipboard;
+- waiting until you've finished typing in chat (and its delay);
+- which of the macro editor's sections are open.
 
 ## Saving
 
@@ -51,9 +72,11 @@ check-jsonschema --schemafile https://raw.githubusercontent.com/Marthisdil/GW2_C
 
 ## If `macros.json` can't be read
 
-The addon never overwrites a file it can't read. It renames it aside (so you can fix or recover
-it) and starts with an empty library. Your `macros.json.bak` may hold the previous version, and
-the **Restore** tab lists your backups (see [Backups and restore](Backups-and-Restore)).
+The addon never overwrites a file it can't read. It renames it aside
+(`macros.json.unreadable-<date>`), loads `macros.json.bak` instead, and tells you in the error
+window; changes from the last save may be missing. If the backup can't be read either, the
+library starts empty: the **Restore** tab lists your backups (see
+[Backups and restore](Backups-and-Restore)).
 
 ## If `settings.json` can't be read
 

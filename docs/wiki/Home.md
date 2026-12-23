@@ -5,6 +5,9 @@ chat macros in folders and types them into chat for you.
 
 > More screenshots for these pages are coming soon.
 
+These pages describe the newest version; a few features may still be on their way in the next
+release.
+
 ![The macro library window](../images/library-window.png)
 
 ## Pages
@@ -60,7 +63,7 @@ New here? Follow the [Quick start guide](Quick-Start-Guide).
 
 ## License
 
-From the next release on, the addon is licensed under the GNU LGPL v3 (LGPL-3.0-only): see
+Since version 2026.12.09.1951, the addon is licensed under the GNU LGPL v3 (LGPL-3.0-only): see
 [COPYING.LESSER](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/COPYING.LESSER) and
 [COPYING](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/COPYING). The first release,
 2026.12.09.0548, keeps the GPLv3 it was published under.

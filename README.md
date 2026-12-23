@@ -14,8 +14,8 @@ chat for you, from a hotkey, a menu or a button.
 ![The macro library window](docs/images/library-window.png)
 
 - **Folders:** keep macros in folders nested up to 6 levels deep (for example
-  expansion › map › event), or at the top level. Drag and drop to rearrange, or sort A–Z.
-  A search box finds macros by name, line text or hotkey. A macro shows its channel by colour,
+  expansion › map › event), or at the top level. The library is sorted A–Z, or arrange it by hand.
+  A search box finds macros by name, line text, hotkey or note. A macro shows its channel by colour,
   and in words too if you like (`[Party + Say]`). Give a folder a colour so *Raids* or *WvW*
   stands out.
 - **Chains:** put macros in order in a chain under **Chains** in the library, for a meta train or
@@ -27,12 +27,12 @@ chat for you, from a hotkey, a menu or a button.
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
   typed the way you would in game (`/s hi`, `/w [Name] hi`). German, French and Spanish chat
   commands work too.
-- **Three ways to send:**
+- **Ways to send:**
   - **Hotkeys:** give any macro a key, with Ctrl, Alt or Shift if you like. Mouse 3, 4 and 5
     work too, with Ctrl, Alt or Shift. The left and right mouse buttons can never be hotkeys,
     not even with Ctrl, Alt or Shift: you click them all the time, and in GW2 Ctrl+click and
     Shift+click already do things (chat links, targeting), so a macro would go off by accident.
-    The editor warns when a key is one of GW2's default keys (like F1 or Ctrl+T).
+    The editor warns when a key is one of your game keys or a Nexus keybind (like F1 or Ctrl+T).
   - **Quick menu:** right-click the chat bubble icon in the Nexus bar for nested menus, or press a
     key you choose to open it as a small window that stays open until you send, opens folders in
     place and can be dragged or kept in one spot. Your favourites and the macros you sent last are at the top.
@@ -51,8 +51,9 @@ chat for you, from a hotkey, a menu or a button.
 - **Placeholders:** `{time}`, `{today}`, `{random 1 6}`, `{map}` and more, filled in when the
   message is sent.
 - **Safe input:** it never interferes with normal game controls. Keys go only to the game window,
-  chat opens with your own Chat key, your Tab, Shift and Ctrl are never pressed or released for
-  you, and a macro won't fire while you're typing.
+  chat opens with your own Chat key, and a macro won't fire while you're typing. A line with a
+  symbol that can't be typed (like ★) is pasted: that's the only time the addon presses Ctrl+V,
+  and never while you hold a key.
 - **Import and export:** share or back up the whole library, a folder or one macro, as `.json`
   or `.txt` files or through the clipboard. Imports show a preview first (new, merged, renamed,
   replaced), and the last import can be undone. A friend's whole library (their `macros.json`)
@@ -82,9 +83,10 @@ chat for you, from a hotkey, a menu or a button.
 
 ## Quick start
 
-1. Install [Nexus](https://raidcore.gg/Nexus), download `GW2_Chat_Messages.dll` from the
-   [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it into `<GW2>\addons\`. Nexus keeps it up
-   to date from then on.
+1. Install [Nexus](https://raidcore.gg/Nexus). Then install **Chat Messages** from the addon
+   library in Nexus, or download `GW2_Chat_Messages.dll` from the
+   [latest release](https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest) and copy it
+   into `<GW2>\addons\`. Nexus keeps it up to date from then on.
 2. In Nexus > Options > Game Keybinds, make sure your **Chat** key is set (and **Squad
    Broadcast** if you're a commander). The addon uses them to open chat.
 3. Left-click the chat bubble icon in the Nexus bar to open the macro library. The **Examples**
@@ -126,8 +128,12 @@ git clone --recurse-submodules https://github.com/Marthisdil/GW2_Chat_Messages.g
 msbuild GW2_Chat_Messages.sln /p:Configuration=Release /p:Platform=x64
 ```
 
-The DLL is written to `build\Release\GW2_Chat_Messages.dll`. Copy it into `<GW2>\addons\`. (The
-full steps for players are under "Building it yourself" below.)
+The DLL is written to `build\Release\GW2_Chat_Messages.dll`. Copy it into `<GW2>\addons\`.
+
+If you'd rather compile the addon than download a release, I wrote a step-by-step guide for
+players: [Building from source](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Building-From-Source).
+It covers what to install, fetching the code and its libraries, building, putting your DLL in
+`<GW2>\addons\` and what's different about a build you made.
 
 For editors that use clangd, each build also writes `build\compile_commands.json` (or run
 `tools\compile_commands.ps1` yourself). It's never committed.
@@ -146,13 +152,6 @@ uncommitted edits) and the build time, also UTC, for example
 `build db84a1e, 2026-11-21 19:20 UTC`. It's in the Nexus log line, under the version on the
 addon's options page, in copied error reports and in the DLL's Properties (Comments), so two
 builds with the same version can be told apart.
-
-## Building it yourself
-
-If you'd rather compile the addon than download a release, I wrote a step-by-step guide for
-players: [Building from source](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Building-From-Source).
-It covers what to install, fetching the code and its libraries, building, putting your DLL in
-`<GW2>\addons\` and what's different about a build you made.
 
 ## Contributing
 
@@ -203,7 +202,7 @@ making it available.
 
 ## License
 
-From the next release on, GW2 Chat Messages is licensed under the
+Since version 2026.12.09.1951, GW2 Chat Messages is licensed under the
 [GNU Lesser General Public License v3](COPYING.LESSER) (LGPL-3.0-only). The LGPL is a set of
 extra permissions on top of the [GNU General Public License v3](COPYING), so the repository has
 both texts. The first release, 2026.12.09.0548, was published under the GPLv3 alone and keeps

@@ -50,7 +50,7 @@ changes a macro while you play, for example). Keeping them behind one box means:
 | **Raw text** (under **Edit the lines as:** in the editor's **Advanced** section): edit a macro's lines as plain text | Hidden: the editor shows the lines only. | [Editing macros](Editing-Macros#raw-text) |
 | Import **A whole library**: someone else's `macros.json` into a folder of its own | Hidden: the Import window offers **Macros** and **From Blish HUD** only. | [Import and export](Import-and-Export#importing-a-whole-library) |
 | Import **Keep hotkeys** | Hidden and off: imported macros come without hotkeys. | [Import and export](Import-and-Export#2-choose-where-it-goes) |
-| **Refresh map list** button (settings, **Library** tab, under **Advanced** at the bottom) | Hidden. The map list still refreshes by itself (first run, weekly, on a language change). | [Filters](Filters#the-map-list) |
+| **Refresh map list** button (settings, **Library** tab, under **Advanced** at the bottom) | Hidden. The map list still refreshes by itself (first run, weekly, on a language change, after a game update). | [Filters](Filters#the-map-list) |
 | **Clear a picture or file from my clipboard to send a pasted line** (settings, **General** tab, under **Advanced** at the bottom) | Hidden, and nothing is cleared: a pasted line isn't sent while your clipboard holds a picture or a file. | [below](#clearing-the-clipboard) |
 
 Your own language files used to be behind this box too. They now have their own checkbox under

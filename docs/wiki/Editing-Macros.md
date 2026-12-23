@@ -196,7 +196,7 @@ removed), and the line can be sent. ★, é and the other characters that can be
 stay as they are. If that would make the message start with `/` (a chat command), nothing is
 replaced: take those characters out yourself. **No** leaves the line as it is (it still won't be sent) and hides the
 question until you change the line's text. How
-pasting works and why it's done this way is in the [FAQ](FAQ#how-does-the-addon-send-stars-hearts-and-other-symbols).
+pasting works and why it's done this way is under [Pasted lines](#pasted-lines).
 
 ### Characters you can use (Western PCs)
 
@@ -253,6 +253,45 @@ section. **Preview** says "(the message is pasted with Ctrl+V, not typed)".
 <!-- screenshot: editor-pasted-line.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a line with ★ and its red "will be pasted" line with the Why? link, and a
 > line with ☀ whose red line asks to replace it with a space.*
+
+**Why paste?** Guild Wars 2 takes characters in two ways:
+
+- **Typed:** each key press reaches the game as one character from your PC's code page, a set
+  of about 200 characters (on Western PCs: letters with accents, € and some punctuation). The
+  game's window still works the old way, so Windows turns every typed character into that set
+  first. ★ or ♥ aren't in it, so they can't be typed: not on your keyboard, and not by an addon.
+- **Pasted:** with Ctrl+V the game reads the whole text from the clipboard itself, in full
+  Unicode, so ★ arrives as it is.
+
+So the addon types every line it can, and pastes only the lines that need it. There's no setting
+to turn pasting on or off.
+
+Pasting means using your clipboard and pressing Ctrl+V through Windows, which this addon avoids
+everywhere else. That's why it's done with care:
+
+- **Your clipboard comes back.** The addon keeps what you had copied, puts the line there for a
+  moment, and puts your text back right after the paste (before the line is sent). If your
+  clipboard holds a picture, a file or anything that isn't plain text, the addon refuses instead
+  of losing it, and tells you. Only if you ticked the advanced option for it does it
+  [clear a picture or a file](Advanced-Options#clearing-the-clipboard) instead. (Text copied from
+  a web page loses its formatting, not its text.)
+- **Nothing in your clipboard history.** The pasted line is marked so Windows' clipboard history
+  (Win+V), the cloud clipboard and clipboard managers that honour the mark skip it.
+- **Never your own text into chat.** If another program changes the clipboard just before or
+  during the paste, the addon stops and sends nothing.
+- **Only Ctrl+V, only into its own chat box.** It presses only Ctrl and V, and only when you're
+  not holding any key or mouse button (it waits up to 2 seconds for a hotkey's keys to be let
+  go), the game is the window in front and the chat box it opened is still open. Ctrl stays down
+  for two of the game's frames (the game reads keys once a frame) and is always let go, also if
+  something goes wrong. If Ctrl+V does something in your game or Nexus keys, the line is refused.
+  Your own Shift, Ctrl and Alt are never pressed or released for you. One limit: if you press
+  and hold the left Ctrl key during those few frames, the addon's Ctrl up lets it go too.
+- **The chat command is still typed.** Only the message is pasted; `/s `, `/p ` or a whisper's
+  name are typed as always, and a pasted message can't start with `/`.
+
+Even pasted, the game doesn't show every character: some (☀, ♫, ⚔, emoji, Greek, Cyrillic)
+show as blanks for everyone, so a line with one of those is still refused, with a red line that
+names them.
 
 What happens when it's sent:
 

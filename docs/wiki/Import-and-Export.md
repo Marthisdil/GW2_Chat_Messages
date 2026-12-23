@@ -58,7 +58,7 @@ starts with the item you had selected (or right-clicked) ticked.
 > 📷 *Screenshot to come: the Export window with some folders and macros ticked.*
 
 [Text file links](Advanced-Options#text-file-links) are never exported or imported, because they're paths on your
-own PC. The [trash bin](The-Macro-Library) isn't exported either: while it holds anything, the
+own PC. The [trash bin](The-Macro-Library#trash-bin) isn't exported either: while it holds anything, the
 export message and the Export menu remind you.
 
 ![The Export submenu](../images/export-menu.png)
@@ -97,7 +97,7 @@ Pick it in one of these ways:
 - **Import into**: the top level or any folder.
 - **When a macro's name is taken**:
   - **Keep both (rename)** (the default): the new one is called `Name (2)` (a very long name is
-    shortened so " (2)" fits in the 100-character limit).
+    shortened so " (2)" fits in the name limit).
   - **Skip**: the existing macro stays, the new one is left out.
   - **Replace**: the existing macro keeps its place, but gets the new lines and filters, and the
     new hotkey if **Keep hotkeys** is ticked (otherwise no hotkey). A new hotkey with no Ctrl, Alt
