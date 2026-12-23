@@ -1,0 +1,457 @@
+{
+  "pack": "path-of-fire",
+  "folder": "Path of Fire",
+  "maps": [
+    {
+      "key": "co",
+      "map_id": 1210,
+      "timer": "pof-co",
+      "pages": [
+        "Casino Blitz"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "dh",
+      "map_id": 1211,
+      "timer": "pof-dh",
+      "pages": [
+        "The Search for Buried Treasure"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "er",
+      "map_id": 1228,
+      "timer": "pof-er",
+      "pages": [
+        "The Path to Ascension"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "td",
+      "map_id": 1226,
+      "timer": "pof-td",
+      "pages": [
+        "Maws of Torment",
+        "Junundu Rising"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "dv",
+      "map_id": 1248,
+      "timer": "pof-dv",
+      "pages": [
+        "Forged with Fire",
+        "Serpents' Ire"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "co",
+      "name": "Crystal Oasis: Casino Blitz",
+      "pages": [
+        "Casino Blitz"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Casino Blitz soon around Amnoon! Join the squad, waypoint Amnoon <<wp:Amnoon Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Coins",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Three rounds, 20 minutes: collect as many casino coins as you can, and beat the troublemakers to win back stolen coins."
+            }
+          ]
+        },
+        {
+          "name": "Pinata",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop the choya pinata before it gets away! It drops by Amnoon."
+            }
+          ]
+        },
+        {
+          "name": "Cashier",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Trade your coins with a reward cashier in the Grand Sahil Casino."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Good game. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dh",
+      "name": "Desert Highlands: Buried Treasure",
+      "pages": [
+        "The Search for Buried Treasure"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Buried treasure soon in the Desert Highlands! Join the squad, waypoint Makali Outpost <<wp:Makali Outpost Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Dig",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Do the events for Treasure Hunting Kits, then use the kits to find chests. 20 minutes."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Treasure found. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "er",
+      "name": "Elon Riverlands: Path to Ascension",
+      "pages": [
+        "The Path to Ascension"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Augury Rock"
+        },
+        {
+          "segment": 2,
+          "label": "Doppelganger"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Path to Ascension soon in Elon Riverlands! Join the squad, waypoint Augury's Shadow <<wp:Augury's Shadow Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kaidenna",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Help Kaidenna get Forgotten magic, hold Second Camp against the Branded and bring the magic to the Augury teleporter."
+            }
+          ]
+        },
+        {
+          "name": "Josso",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill Branded Josso Essher in the Ascension Chamber to open Augury Rock."
+            }
+          ]
+        },
+        {
+          "name": "Wild magic",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Disperse the wild magic that escapes from Augury Rock."
+            }
+          ]
+        },
+        {
+          "name": "Doppelganger",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Shift beyond reality to fight the crazed doppelganger."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Augury Rock is quiet again. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "The Desolation: Maws of Torment",
+      "pages": [
+        "Maws of Torment"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Maws of Torment soon! Join the squad, waypoint The Darklands <<wp:The Darklands Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Weaken",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Weaken the West, North and East Maw defenses."
+            }
+          ]
+        },
+        {
+          "name": "Demolitionists",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort all three at once: Sola to the west portal, Afia to the north, Folke to the east. Split into three groups."
+            }
+          ]
+        },
+        {
+          "name": "Demolisher",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the Legendary Forged Demolisher outside Torment's Watch!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The portals are closed. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "The Desolation: Junundu Rising",
+      "pages": [
+        "Junundu Rising"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Junundu Rising soon! Join the squad, waypoint Lair of the Forgotten <<wp:Lair of the Forgotten Waypoint>> then hear the ghosts' plan at Wayward Watch."
+            }
+          ]
+        },
+        {
+          "name": "Crystals",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Collect sulfur crystals for the junundu lures of Chessa, Kane and Larano."
+            }
+          ]
+        },
+        {
+          "name": "Wurms",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ride the junundu to destroy the Awakened trebuchets and Forged cannons. Protect the last wurm."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Wayward Watch is safe. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Domain of Vabbi: Forged with Fire",
+      "pages": [
+        "Forged with Fire"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Forged with Fire soon in the Foundry! Join the squad, waypoint Vehjin Palace <<wp:Vehjin Palace Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Cannonades",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the Priests of Balthazar powering the cannonades, then destroy the cannonades."
+            }
+          ]
+        },
+        {
+          "name": "Commander",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the champion Forged Commander."
+            }
+          ]
+        },
+        {
+          "name": "Hounds",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the legendary hounds Temar and Tegon!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Foundry is ours for now. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Domain of Vabbi: Serpents' Ire",
+      "pages": [
+        "Serpents' Ire"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Serpents' Ire soon in the Brand! Join the squad, waypoint Market Ruins <<wp:Market Ruins Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Zealots",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill veteran and higher Branded to lure out the five zealots (30 minutes). Then beat them all at the Grand Court of Sebelkeh. CC matters."
+            }
+          ]
+        },
+        {
+          "name": "Bosses",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ysshi Hessani first (they revive Pek Rakt Grag). Swap melee/ranged when they resist it; kill the sparks when they're invulnerable."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Brand is quiet. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "pack": "icebrood-saga",
+  "folder": "The Icebrood Saga",
+  "maps": [
+    {
+      "key": "gv",
+      "map_id": 1330,
+      "timer": "lws5-gv",
+      "pages": [
+        "A Concert for the Ages",
+        "Ceremony of the Sacred Flame",
+        "The Haunting of Doomlore Shrine",
+        "The Ooze Pit Trials"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "bm",
+      "map_id": 1343,
+      "timer": "lws5-bm",
+      "pages": [
+        "Storms of Winter",
+        "Champion of the Ice Dragon"
+      ],
+      "npcs": [],
+      "near": []
+    },
+    {
+      "key": "dz",
+      "map_id": 1371,
+      "pages": [
+        "Battle Cry",
+        "Vloxen Mine (meta event)",
+        "Fort Defiance (meta event)",
+        "Leadfoot Village (meta event)",
+        "Petraj Overlook (meta event)",
+        "Port Cascadia (meta event)",
+        "Lighthouse Point (meta event)",
+        "Alluring Sabotage",
+        "Assault on the Frost Citadel"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: Ceremony of the Sacred Flame",
+      "pages": [
+        "Ceremony of the Sacred Flame"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ceremony of the Sacred Flame soon in Grothmar Valley! Join the squad at the effigy in Flame Legion Camp, waypoint Dalada Forest <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Elemental",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Damage the champion fire elemental so the Flame Legion can siphon its power. A big CC hit at the start (springer dismount) helps."
+            }
+          ]
+        },
+        {
+          "name": "Torches",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Carry the flame: light your torch at the brazier and throw it ahead before it runs out; the next player lights up in the fire."
+            }
+          ]
+        },
+        {
+          "name": "Effigy",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Light the effigy before sunrise!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The effigy burns. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: Haunting of Doomlore Shrine",
+      "pages": [
+        "The Haunting of Doomlore Shrine"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Doomlore Shrine soon in Grothmar Valley! Join the squad, waypoint Dalada Forest <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Escort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escort the shaman to Doomlore Shrine."
+            }
+          ]
+        },
+        {
+          "name": "Summoning",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defend the Flame Legion shaman while he summons Murakai, Doomlore's Bane."
+            }
+          ]
+        },
+        {
+          "name": "Murakai",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill Murakai!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Doomlore Shrine is safe for now. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: Ooze Pit Trials",
+      "pages": [
+        "The Ooze Pit Trials"
+      ],
+      "schedule": [
+        {
+          "segment": 3,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ooze Pit Trials soon! Join the squad, waypoint Wardowns <<wp:Wardowns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Pledge",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pledge to a lane (Ash, Blood or Iron) with its captain or soldier at the lane entrance."
+            }
+          ]
+        },
+        {
+          "name": "Trials",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Finish both trials in your lane: control points and poison wells, filling the vent with oil, or clearing oozes and obstructions."
+            }
+          ]
+        },
+        {
+          "name": "Champion",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kill the grand champion ooze (a different foe appears if a legion failed)."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Trials complete. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar Valley: A Concert for the Ages",
+      "pages": [
+        "A Concert for the Ages"
+      ],
+      "schedule": [
+        {
+          "segment": 4,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Concert for the Ages soon in the Crag, east of Wardowns <<wp:Wardowns Waypoint>> Join the squad and enjoy the show!"
+            }
+          ]
+        },
+        {
+          "name": "Mini events",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Keep the crowd on the show: do the mini events as they pop, and kill the Crazed Fans before they down the band."
+            }
+          ]
+        },
+        {
+          "name": "Finale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stop the haywire concert finale and deal with Pyrotorrick!"
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "What a show! Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Bjora Marches: Champion of the Ice Dragon",
+      "pages": [
+        "Champion of the Ice Dragon"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drakkar soon in Bjora Marches! Join the squad, waypoint Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lair",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Follow Jhavi into Drakkar's lair."
+            }
+          ]
+        },
+        {
+          "name": "Drakkar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fight Drakkar, and kill the champions of Eagle, Ox and Wolverine. Time limit 35 minutes."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The whispers are quiet. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Bjora Marches: Storms of Winter",
+      "pages": [
+        "Storms of Winter"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Jora's Keep"
+        },
+        {
+          "segment": 3,
+          "label": "Shards"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Storms of Winter soon at Jora's Keep! Join the squad, waypoint Jora's Keep <<wp:Jora's Keep Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Prepare",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Build the keep's defenses: bonfires clear frozen stacks and arrow carts hit enemies."
+            }
+          ]
+        },
+        {
+          "name": "Shrines",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Keep the enemies off the Raven shrines so Weibe can charge. Kill what captures, close the portals, ignore the bombers."
+            }
+          ]
+        },
+        {
+          "name": "Shards",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Split north, south and west: destroy the three corrupted shards and all nine Svanir ballistae."
+            }
+          ]
+        },
+        {
+          "name": "Construct",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Slow the icebrood construct marching down the road, pull the chains, and kill the champions."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The blizzard is gone and Raven protects the keep. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Drizzlewood Coast: South (Battle Cry)",
+      "pages": [
+        "Battle Cry",
+        "Vloxen Mine (meta event)",
+        "Fort Defiance (meta event)",
+        "Leadfoot Village (meta event)",
+        "Petraj Overlook (meta event)",
+        "Port Cascadia (meta event)",
+        "Lighthouse Point (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drizzlewood south (Battle Cry)! Join the squad and pick a side, West (Vloxen Mine) or East (Petraj Overlook). Base Camp <<wp:Base Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "West",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "West: Vloxen Mine, then Fort Defiance, then Leadfoot Village. Raise troop morale by doing events, then assault."
+            }
+          ]
+        },
+        {
+          "name": "East",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "East: Petraj Overlook, then Port Cascadia, then Lighthouse Point. Raise troop morale, then assault."
+            }
+          ]
+        },
+        {
+          "name": "Defend",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Held bases get sieged: defend them until the Dominion falls back to Wolf's Crossing."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Both sides meet at the Wolf's Crossing bridge: push across! Thanks, everyone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Drizzlewood Coast: North",
+      "pages": [
+        "Alluring Sabotage",
+        "Assault on the Frost Citadel"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drizzlewood north! Join the squad, waypoint Forward Camp <<wp:Forward Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tribunes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Push over Wolf's Crossing, then lure out and kill the four Dominion tribunes to take their regions."
+            }
+          ]
+        },
+        {
+          "name": "Citadel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Frost Citadel: capture landing sites, build the siege engines, shoot the gate open."
+            }
+          ]
+        },
+        {
+          "name": "Hangar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destroy the Ruinbringer in the hangar, then the machines in the conversion chamber."
+            }
+          ]
+        },
+        {
+          "name": "Escape",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Help your allies escape before the citadel crumbles!"
+            }
+          ]
+        },
+        {
+          "name": "Claw of Jormag",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Claw of Jormag: 20 minutes to drive it from the spire, then finish it in the canyon."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "The Claw is down. Collect your rewards before the storm. Thanks, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,8 @@
 # What it does (README.md next to this file has more):
 # - the schedule from the wiki's Widget:Event_timer/data.json (minutes from 00:00 UTC): a map's
 #   "timer" (the whole entry) or its "timers" (a list of { timer, segments }: only those segments,
-#   for the world bosses, which share one entry across many maps);
+#   for the world bosses, which share one entry across many maps); a map with neither has no
+#   schedule (most zone metas have no fixed times);
 # - each meta page's revision id and event names; each listed NPC's location;
 # - every waypoint of each map from the GW2 API (name, id, chat_link, position), its chat code
 #   computed from the id, and the wiki sub-area page that lists it with the same id;
@@ -145,11 +146,18 @@ foreach ($m in $src.maps) {
     $floorBase = "$Gw2Api/continents/$($info.continent_id)/floors/$($info.default_floor)/regions"
     try { $floor = Get-Json "$floorBase/$($info.region_id)/maps/$($m.map_id)" }
     catch {
-        # The API's region_id is sometimes wrong (Mount Maelstrom): find the region that has the map.
+        # The API's region_id is sometimes wrong (Mount Maelstrom), and its default_floor sometimes
+        # lacks the map (Path of Fire): look through the regions of the default floor, then of the
+        # map's other floors.
         $region = $null
-        foreach ($rid in @(Get-Json $floorBase)) { if (@(Get-Json "$floorBase/$rid/maps") -contains [int]$m.map_id) { $region = $rid; break } }
-        if ($null -eq $region) { throw "Map $($m.map_id) isn't in any region of floor $($info.default_floor)" }
-        Warn "Map $($info.name): the GW2 API says region $($info.region_id), the floor data has it in $region"
+        foreach ($fl in @($info.default_floor) + @($info.floors)) {
+            $floorBase = "$Gw2Api/continents/$($info.continent_id)/floors/$fl/regions"
+            try { $regions = @(Get-Json $floorBase) } catch { continue }
+            foreach ($rid in $regions) { if (@(Get-Json "$floorBase/$rid/maps") -contains [int]$m.map_id) { $region = $rid; break } }
+            if ($null -ne $region) { break }
+        }
+        if ($null -eq $region) { throw "Map $($m.map_id) isn't in any region of its floors" }
+        Warn "Map $($info.name): the GW2 API says region $($info.region_id) on floor $($info.default_floor), the floor data has it in region $region of floor $fl"
         $floor = Get-Json "$floorBase/$region/maps/$($m.map_id)"
     }
     if ([string]$floor.name -ne [string]$info.name) { Fail "Map $($m.map_id): the floor data's name '$($floor.name)' isn't '$($info.name)'" }
@@ -195,7 +203,7 @@ foreach ($m in $src.maps) {
     $uses = @()
     if ($m.PSObject.Properties.Name -contains "timers") {
         foreach ($u in $m.timers) { $uses += @{ timer = [string]$u.timer; segments = @($u.segments | ForEach-Object { [int]$_ }) } }
-    } else { $uses += @{ timer = [string]$m.timer; segments = $null } }
+    } elseif ($m.PSObject.Properties.Name -contains "timer") { $uses += @{ timer = [string]$m.timer; segments = $null } }
     $schedule = @()
     foreach ($u in $uses) {
         $ev = $timer.events.PSObject.Properties[$u.timer]

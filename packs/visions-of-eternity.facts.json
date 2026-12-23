@@ -1,0 +1,905 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-23 03:50 UTC",
+    "source":  "packs/src/visions-of-eternity.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "ss",
+                     "map_id":  1595,
+                     "name":  "Shipwreck Strand",
+                     "timer":  "voe-ss",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  100,
+                                          "starts_utc":  [
+                                                             "01:00",
+                                                             "03:00",
+                                                             "05:00",
+                                                             "07:00",
+                                                             "09:00",
+                                                             "11:00",
+                                                             "13:00",
+                                                             "15:00",
+                                                             "17:00",
+                                                             "19:00",
+                                                             "21:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "voe-ss"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Hammerhart Rumble!",
+                                          "wiki_link":  null,
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "00:40",
+                                                             "02:40",
+                                                             "04:40",
+                                                             "06:40",
+                                                             "08:40",
+                                                             "10:40",
+                                                             "12:40",
+                                                             "14:40",
+                                                             "16:40",
+                                                             "18:40",
+                                                             "20:40",
+                                                             "22:40"
+                                                         ],
+                                          "chatlink":  "[&BJEPAAA=]",
+                                          "timer":  "voe-ss",
+                                          "chatlink_waypoint":  "Pub Canach Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Hammerhart Rumble!",
+                                       "title":  "Hammerhart Rumble!",
+                                       "revid":  3221796,
+                                       "headings":  [
+                                                        "Getting there",
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "Dialogue",
+                                                        "Trivia",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Hammerhart Rumble! (event)"
+                                                  ],
+                                       "waypoints_named":  [
+                                                               {
+                                                                   "written":  "Pub Canach Waypoint",
+                                                                   "name":  "Pub Canach Waypoint",
+                                                                   "chat_link":  "[&BJEPAAA=]"
+                                                               }
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Pub Canach Waypoint",
+                                           "id":  3985,
+                                           "chat_link":  "[&BJEPAAA=]",
+                                           "coord":  [
+                                                         11173,
+                                                         59803.2
+                                                     ],
+                                           "wiki_page":  "Breezy Cay",
+                                           "wiki_revid":  3220799
+                                       },
+                                       {
+                                           "name":  "Dark Leviathan Waypoint",
+                                           "id":  3996,
+                                           "chat_link":  "[&BJwPAAA=]",
+                                           "coord":  [
+                                                         11740,
+                                                         57967.3
+                                                     ],
+                                           "wiki_page":  "Soaring Sands",
+                                           "wiki_revid":  3202468
+                                       },
+                                       {
+                                           "name":  "Hullgarden Pier Waypoint",
+                                           "id":  4044,
+                                           "chat_link":  "[&BMwPAAA=]",
+                                           "coord":  [
+                                                         11661.4,
+                                                         59029.4
+                                                     ],
+                                           "wiki_page":  "Hullgarden",
+                                           "wiki_revid":  3194878
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2088,
+                                         "name":  "Guarded Glades",
+                                         "coord":  [
+                                                       10201.1,
+                                                       58589
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2090,
+                                         "name":  "Hullgarden",
+                                         "coord":  [
+                                                       11195.3,
+                                                       58896.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2093,
+                                         "name":  "Jetsam Point",
+                                         "coord":  [
+                                                       11486.8,
+                                                       59951
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2096,
+                                         "name":  "Riddled Cove",
+                                         "coord":  [
+                                                       10352.4,
+                                                       60144.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2097,
+                                         "name":  "Soaring Sands",
+                                         "coord":  [
+                                                       11546,
+                                                       58115.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2098,
+                                         "name":  "Breezy Cay",
+                                         "coord":  [
+                                                       11263.5,
+                                                       59658.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2100,
+                                         "name":  "Twisting Hollows",
+                                         "coord":  [
+                                                       10279.7,
+                                                       59541.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2102,
+                                         "name":  "Glimmering Arches",
+                                         "coord":  [
+                                                       10658.1,
+                                                       58205.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2107,
+                                         "name":  "Shoalstone",
+                                         "coord":  [
+                                                       9892.89,
+                                                       57738.1
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "sw",
+                     "map_id":  1593,
+                     "name":  "Starlit Weald",
+                     "timer":  "voe-sw",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  85,
+                                          "starts_utc":  [
+                                                             "00:15",
+                                                             "02:15",
+                                                             "04:15",
+                                                             "06:15",
+                                                             "08:15",
+                                                             "10:15",
+                                                             "12:15",
+                                                             "14:15",
+                                                             "16:15",
+                                                             "18:15",
+                                                             "20:15",
+                                                             "22:15"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "voe-sw"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Secrets of the Weald",
+                                          "wiki_link":  null,
+                                          "duration_min":  35,
+                                          "starts_utc":  [
+                                                             "01:40",
+                                                             "03:40",
+                                                             "05:40",
+                                                             "07:40",
+                                                             "09:40",
+                                                             "11:40",
+                                                             "13:40",
+                                                             "15:40",
+                                                             "17:40",
+                                                             "19:40",
+                                                             "21:40",
+                                                             "23:40"
+                                                         ],
+                                          "chatlink":  "[&BJ4PAAA=]",
+                                          "timer":  "voe-sw",
+                                          "chatlink_waypoint":  "Priory Expedition Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Secrets of the Weald",
+                                       "title":  "Secrets of the Weald",
+                                       "revid":  3221797,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "Destroy the Inquest Excavators",
+                                                        "Gwyllian, Seneschal of the Forest",
+                                                        "50% Inquest Phase",
+                                                        "Final Phase and Loot",
+                                                        "Dialogue",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Destroy the northern Inquest excavator",
+                                                      "Destroy the eastern Inquest excavator",
+                                                      "Destroy the southern Inquest excavator",
+                                                      "Subdue Gwyllian, Seneschal of the Forest",
+                                                      "Defeat Biomancer Plezzi",
+                                                      "Defeat Golemancer Graxx",
+                                                      "Defeat Saboteur Dribb"
+                                                  ],
+                                       "waypoints_named":  [
+                                                               {
+                                                                   "written":  "Priory Expedition Waypoint",
+                                                                   "name":  "Priory Expedition Waypoint",
+                                                                   "chat_link":  "[&BJ4PAAA=]"
+                                                               }
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The Basilica Vaults",
+                                       "title":  "The Basilica Vaults",
+                                       "revid":  3157094,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Dialogue",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Help Explorer Dhexx decipher the relics",
+                                                      "Survive the trap room",
+                                                      "Defeat the ancient defenses and gather their power for Isgarren",
+                                                      "Gather the loose magic for Isgarren",
+                                                      "Defeat the champion enchanted weapon"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Hunter's Camp Waypoint",
+                                           "id":  3978,
+                                           "chat_link":  "[&BIoPAAA=]",
+                                           "coord":  [
+                                                         7748.18,
+                                                         58054.1
+                                                     ],
+                                           "wiki_page":  "Untamed Crags",
+                                           "wiki_revid":  3194894
+                                       },
+                                       {
+                                           "name":  "Priory Expedition Waypoint",
+                                           "id":  3998,
+                                           "chat_link":  "[&BJ4PAAA=]",
+                                           "coord":  [
+                                                         7618.46,
+                                                         58835.9
+                                                     ],
+                                           "wiki_page":  "Crumbling Precipice",
+                                           "wiki_revid":  3194895
+                                       },
+                                       {
+                                           "name":  "Foothold Bivouac Waypoint",
+                                           "id":  4032,
+                                           "chat_link":  "[&BMAPAAA=]",
+                                           "coord":  [
+                                                         8698.36,
+                                                         59533.1
+                                                     ],
+                                           "wiki_page":  "Shimmering Basin",
+                                           "wiki_revid":  3194898
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2086,
+                                         "name":  "Skyshroud Canopy",
+                                         "coord":  [
+                                                       7807.02,
+                                                       59409.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2087,
+                                         "name":  "Cloister of Stars",
+                                         "coord":  [
+                                                       6941.07,
+                                                       58674.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2089,
+                                         "name":  "Overgrown Thicket",
+                                         "coord":  [
+                                                       7008.61,
+                                                       59433
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2091,
+                                         "name":  "The Winding Passage",
+                                         "coord":  [
+                                                       9167.76,
+                                                       59363.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2092,
+                                         "name":  "Crumbling Precipice",
+                                         "coord":  [
+                                                       7833.72,
+                                                       58712.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2094,
+                                         "name":  "Untamed Crags",
+                                         "coord":  [
+                                                       7701.1,
+                                                       58244.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2095,
+                                         "name":  "Lost Basilica",
+                                         "coord":  [
+                                                       7057.39,
+                                                       58218.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2099,
+                                         "name":  "Shimmering Basin",
+                                         "coord":  [
+                                                       8634.84,
+                                                       59427.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2103,
+                                         "name":  "Enchanting Grottoes",
+                                         "coord":  [
+                                                       9148.8,
+                                                       58714.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2104,
+                                         "name":  "Tranquil Glen",
+                                         "coord":  [
+                                                       8603.27,
+                                                       58832.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2105,
+                                         "name":  "Command Complex",
+                                         "coord":  [
+                                                       8897.39,
+                                                       58166
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "eg",
+                     "map_id":  1622,
+                     "name":  "Eternity's Garden",
+                     "timer":  "voe-eg",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  95,
+                                          "starts_utc":  [
+                                                             "01:40",
+                                                             "03:40",
+                                                             "05:40",
+                                                             "07:40",
+                                                             "09:40",
+                                                             "11:40",
+                                                             "13:40",
+                                                             "15:40",
+                                                             "17:40",
+                                                             "19:40",
+                                                             "21:40",
+                                                             "23:40"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "voe-eg"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Shackles of the Ancients",
+                                          "wiki_link":  null,
+                                          "duration_min":  25,
+                                          "starts_utc":  [
+                                                             "01:15",
+                                                             "03:15",
+                                                             "05:15",
+                                                             "07:15",
+                                                             "09:15",
+                                                             "11:15",
+                                                             "13:15",
+                                                             "15:15",
+                                                             "17:15",
+                                                             "19:15",
+                                                             "21:15",
+                                                             "23:15"
+                                                         ],
+                                          "chatlink":  "[&BPwPAAA=]",
+                                          "timer":  "voe-eg",
+                                          "chatlink_waypoint":  "Pilgrim's Rest Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Shackles of the Ancients",
+                                       "title":  "Shackles of the Ancients",
+                                       "revid":  3221798,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "The Forge",
+                                                        "The All Seer",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "NPCs",
+                                                        "Allies",
+                                                        "Foes",
+                                                        "Objects",
+                                                        "Dialogue",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Capture and hold the western chamber",
+                                                      "Capture and hold the northern chamber",
+                                                      "Capture and hold the eastern chamber",
+                                                      "Repair the western energy conduits",
+                                                      "Repair the southern energy conduits",
+                                                      "Repair the eastern energy conduits",
+                                                      "Defeat Kela's minions and destroy the All Seer's chains",
+                                                      "Release souls from the feretory",
+                                                      "Defeat the enhanced creature to sever the chain"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The Temple of Abnegation",
+                                       "title":  "The Temple of Abnegation",
+                                       "revid":  3179689,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "Achievements",
+                                                        "Dialogue",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Enter and conquer the first chamber in the Temple of Abnegation",
+                                                      "Enter and conquer the Chamber of Discipline",
+                                                      "Enter and conquer the Chamber of Regret"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Deepwood Outpost Waypoint",
+                                           "id":  4068,
+                                           "chat_link":  "[&BOQPAAA=]",
+                                           "coord":  [
+                                                         3804.34,
+                                                         60931.1
+                                                     ],
+                                           "wiki_page":  "The Deepwood",
+                                           "wiki_revid":  3196498
+                                       },
+                                       {
+                                           "name":  "Sanctum Exterior Waypoint",
+                                           "id":  4080,
+                                           "chat_link":  "[&BPAPAAA=]",
+                                           "coord":  [
+                                                         4867.48,
+                                                         61003.2
+                                                     ],
+                                           "wiki_page":  "Temple of the Blessed Mantle",
+                                           "wiki_revid":  3194890
+                                       },
+                                       {
+                                           "name":  "Temple of Abnegation Waypoint",
+                                           "id":  4090,
+                                           "chat_link":  "[&BPoPAAA=]",
+                                           "coord":  [
+                                                         3722.91,
+                                                         61850.8
+                                                     ],
+                                           "wiki_page":  "Temple of Abnegation",
+                                           "wiki_revid":  3194900
+                                       },
+                                       {
+                                           "name":  "Pilgrim's Rest Waypoint",
+                                           "id":  4092,
+                                           "chat_link":  "[&BPwPAAA=]",
+                                           "coord":  [
+                                                         5162.33,
+                                                         62438.5
+                                                     ],
+                                           "wiki_page":  "Pilgrim's Rest",
+                                           "wiki_revid":  3215261
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2109,
+                                         "name":  "Temple of Abnegation",
+                                         "coord":  [
+                                                       3672.95,
+                                                       61798.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2110,
+                                         "name":  "Sanctum of the Divine",
+                                         "coord":  [
+                                                       5287.11,
+                                                       60626.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2111,
+                                         "name":  "Venomgrove Observatory",
+                                         "coord":  [
+                                                       3582.92,
+                                                       62583.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2112,
+                                         "name":  "Artificer's Islet",
+                                         "coord":  [
+                                                       4356.8,
+                                                       61661.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2113,
+                                         "name":  "The Deepwood",
+                                         "coord":  [
+                                                       3634.34,
+                                                       60701.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2114,
+                                         "name":  "Ley-Drowned Quarry",
+                                         "coord":  [
+                                                       5225.92,
+                                                       61611.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2115,
+                                         "name":  "The Mothmarsh",
+                                         "coord":  [
+                                                       4194.65,
+                                                       62526.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2117,
+                                         "name":  "Pilgrim's Rest",
+                                         "coord":  [
+                                                       4963.42,
+                                                       62371
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2118,
+                                         "name":  "Temple of the Blessed Mantle",
+                                         "coord":  [
+                                                       4354.05,
+                                                       60764.4
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "lh",
+                     "map_id":  1633,
+                     "name":  "Leyspring Hollows",
+                     "timer":  "voe-lh",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  150,
+                                          "starts_utc":  [
+                                                             "02:30",
+                                                             "05:30",
+                                                             "08:30",
+                                                             "11:30",
+                                                             "14:30",
+                                                             "17:30",
+                                                             "20:30",
+                                                             "23:30"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "voe-lh"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Depths of Cruelty",
+                                          "wiki_link":  "Depths of Cruelty",
+                                          "duration_min":  30,
+                                          "starts_utc":  [
+                                                             "02:00",
+                                                             "05:00",
+                                                             "08:00",
+                                                             "11:00",
+                                                             "14:00",
+                                                             "17:00",
+                                                             "20:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  "[&BDYQAAA=]",
+                                          "timer":  "voe-lh",
+                                          "chatlink_waypoint":  "Hall of Assemblage Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Depths of Cruelty",
+                                       "title":  "Depths of Cruelty",
+                                       "revid":  3221795,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "Stage 1",
+                                                        "Stage 2",
+                                                        "Stage 3",
+                                                        "Stage 4",
+                                                        "Rewards",
+                                                        "Stage 1",
+                                                        "Stage 2",
+                                                        "Stage 3",
+                                                        "Stage 4",
+                                                        "Walkthrough",
+                                                        "Stage 1",
+                                                        "Stage 2",
+                                                        "Stage 3",
+                                                        "Stage 4",
+                                                        "NPCs",
+                                                        "Allies",
+                                                        "Foes",
+                                                        "Dialogue",
+                                                        "Stage 1",
+                                                        "Stage 2",
+                                                        "Stage 3",
+                                                        "Eastern platform",
+                                                        "Western platform",
+                                                        "After Project Gamma and Project 5388 are defeated",
+                                                        "Stage 4",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Capture the Doyen's Adytum from the Inquest",
+                                                      "Capture the Auguratorium from the Inquest",
+                                                      "Capture the Ley Distributary from the Inquest",
+                                                      "Destroy the Mark III Golem!",
+                                                      "Defend the rifts in the Doyen's Adytum",
+                                                      "Defend the rifts in the Auguratorium",
+                                                      "Defend the rifts in the Ley Distributary",
+                                                      "Defeat Project 5388",
+                                                      "Defeat Subject Gamma",
+                                                      "Rescue the captives",
+                                                      "Defeat Kuda and her twisted creation"
+                                                  ],
+                                       "waypoints_named":  [
+                                                               {
+                                                                   "written":  "Doyen's Adytum Waypoint",
+                                                                   "name":  "Doyen's Adytum Waypoint",
+                                                                   "chat_link":  "[&BB8QAAA=]"
+                                                               }
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Sealed Vestibule Waypoint",
+                                           "id":  4118,
+                                           "chat_link":  "[&BBYQAAA=]",
+                                           "coord":  [
+                                                         5819.77,
+                                                         59557.2
+                                                     ],
+                                           "wiki_page":  "Sealed Vestibule",
+                                           "wiki_revid":  3219485
+                                       },
+                                       {
+                                           "name":  "Doyen's Adytum Waypoint",
+                                           "id":  4127,
+                                           "chat_link":  "[&BB8QAAA=]",
+                                           "coord":  [
+                                                         3657.78,
+                                                         58080.6
+                                                     ],
+                                           "wiki_page":  "Doyen's Adytum",
+                                           "wiki_revid":  3219488
+                                       },
+                                       {
+                                           "name":  "Hall of Assemblage Waypoint",
+                                           "id":  4150,
+                                           "chat_link":  "[&BDYQAAA=]",
+                                           "coord":  [
+                                                         4953.22,
+                                                         59329.6
+                                                     ],
+                                           "wiki_page":  "Hall of Assemblage",
+                                           "wiki_revid":  3219492
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  2121,
+                                         "name":  "Doyen's Adytum",
+                                         "coord":  [
+                                                       3801.04,
+                                                       58362.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2122,
+                                         "name":  "Navarium Core",
+                                         "coord":  [
+                                                       4662.15,
+                                                       58442.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2125,
+                                         "name":  "Rooted Sanctuary",
+                                         "coord":  [
+                                                       4327.27,
+                                                       57924.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2126,
+                                         "name":  "Ordnance Depot",
+                                         "coord":  [
+                                                       3725.17,
+                                                       59348
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2127,
+                                         "name":  "Hall of Assemblage",
+                                         "coord":  [
+                                                       4775,
+                                                       59378.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2129,
+                                         "name":  "The Auguratorium",
+                                         "coord":  [
+                                                       4290.7,
+                                                       59069.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2132,
+                                         "name":  "Sealed Vestibule",
+                                         "coord":  [
+                                                       5787.09,
+                                                       59320.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2135,
+                                         "name":  "Ley Distributary",
+                                         "coord":  [
+                                                       5373.8,
+                                                       58800.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  2136,
+                                         "name":  "Infested Sluiceways",
+                                         "coord":  [
+                                                       5690.08,
+                                                       58432.7
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+
+                 ]
+}

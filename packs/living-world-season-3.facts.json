@@ -1,0 +1,794 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-23 03:58 UTC",
+    "source":  "packs/src/living-world-season-3.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "bf",
+                     "map_id":  1165,
+                     "name":  "Bloodstone Fen",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Bloodstone Maw (meta event)",
+                                       "title":  "Bloodstone Maw (meta event)",
+                                       "revid":  2912632,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat the jade construct before it drains the bloodstone!",
+                                                      "Defeat the jade constructs before they drain the bloodstone!",
+                                                      "Disperse the Unbound Guardian"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Fragmented Wastes (meta event)",
+                                       "title":  "Fragmented Wastes (meta event)",
+                                       "revid":  2921980,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Notes",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat beasts disgorged from the blazing unstable rift",
+                                                      "Defeat beasts disgorged from the frigid unstable rift",
+                                                      "Defeat beasts disgorged from the rumbling unstable rift",
+                                                      "Defeat the enormous bloodstone elemental!"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The spirits mostly come out at night. Mostly...",
+                                       "title":  "The spirits mostly come out at night. Mostly...",
+                                       "revid":  3066807,
+                                       "headings":  [
+                                                        "Dynamic events (day)",
+                                                        "Dynamic events (night)",
+                                                        "Notes",
+                                                        "Trivia",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat the patrolling justiciar",
+                                                      "Defeat the patrolling crazed agent",
+                                                      "Exorcise the angered spirits stalking the Haunted Canyons",
+                                                      "Defeat the angry spirit of Savant Ehrin",
+                                                      "Defeat the angry spirit of Nyle the Compassionate",
+                                                      "Defeat the angry spirit of Ritualist Josa",
+                                                      "Defeat the angry spirit of Thief Lloyd",
+                                                      "Escort Alari Doubleblade on her quest for vengeance"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Depths of the Maw Waypoint",
+                                           "id":  2367,
+                                           "chat_link":  "[&BD8JAAA=]",
+                                           "coord":  [
+                                                         35511.3,
+                                                         30577.1
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       },
+                                       {
+                                           "name":  "Ground Zero Waypoint",
+                                           "id":  2369,
+                                           "chat_link":  "[&BEEJAAA=]",
+                                           "coord":  [
+                                                         35827.6,
+                                                         30738.4
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       },
+                                       {
+                                           "name":  "Soulkeeper's Airship Waypoint",
+                                           "id":  2379,
+                                           "chat_link":  "[&BEsJAAA=]",
+                                           "coord":  [
+                                                         35212.1,
+                                                         30583.8
+                                                     ],
+                                           "wiki_page":  "Pride of the Pact",
+                                           "wiki_revid":  2615282
+                                       },
+                                       {
+                                           "name":  "Zealot's Overlook Waypoint",
+                                           "id":  2382,
+                                           "chat_link":  "[&BE4JAAA=]",
+                                           "coord":  [
+                                                         35482.2,
+                                                         30692.4
+                                                     ],
+                                           "wiki_page":  "Fragmented Wastes",
+                                           "wiki_revid":  2764543
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1370,
+                                         "name":  "Pride of the Pact",
+                                         "coord":  [
+                                                       35214.3,
+                                                       30582.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1373,
+                                         "name":  "Fragmented Wastes",
+                                         "coord":  [
+                                                       35400.2,
+                                                       30628.3
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "bt",
+                     "map_id":  1178,
+                     "name":  "Bitterfrost Frontier",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Beacons of Koda",
+                                       "title":  "Beacons of Koda",
+                                       "revid":  2395196,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Light the kodan brazier",
+                                                      "Defend the kodan brazier from Jormag's minions",
+                                                      "Defeat Jormag's Champion"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Sorrow's Eclipse Waypoint",
+                                           "id":  2429,
+                                           "chat_link":  "[&BH0JAAA=]",
+                                           "coord":  [
+                                                         54983.6,
+                                                         23969.6
+                                                     ],
+                                           "wiki_page":  "Sorrow's Eclipse Sanctuary",
+                                           "wiki_revid":  2919938
+                                       },
+                                       {
+                                           "name":  "Koda's Welcome Waypoint",
+                                           "id":  2433,
+                                           "chat_link":  "[&BIEJAAA=]",
+                                           "coord":  [
+                                                         54151.6,
+                                                         24385.5
+                                                     ],
+                                           "wiki_page":  "Black Ice Pass",
+                                           "wiki_revid":  2265263
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1409,
+                                         "name":  "Griffon Old Growth",
+                                         "coord":  [
+                                                       54088.9,
+                                                       23455
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1410,
+                                         "name":  "The Svanir Hive",
+                                         "coord":  [
+                                                       53780.3,
+                                                       24215.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1411,
+                                         "name":  "Hailstone Floe",
+                                         "coord":  [
+                                                       55401.4,
+                                                       23885.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1413,
+                                         "name":  "Brakbrak Ice Snarl",
+                                         "coord":  [
+                                                       55208.3,
+                                                       23351.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1414,
+                                         "name":  "Blizzard Basin",
+                                         "coord":  [
+                                                       54585.8,
+                                                       24013.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1415,
+                                         "name":  "Dragon's Teeth Hot Springs",
+                                         "coord":  [
+                                                       56188,
+                                                       24117.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1416,
+                                         "name":  "The Bitter Cold",
+                                         "coord":  [
+                                                       56298.1,
+                                                       23414.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1417,
+                                         "name":  "Black Ice Pass",
+                                         "coord":  [
+                                                       54174.3,
+                                                       24379
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1418,
+                                         "name":  "Wayward Cave",
+                                         "coord":  [
+                                                       54481.9,
+                                                       24313.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1419,
+                                         "name":  "Sorrow's Eclipse Sanctuary",
+                                         "coord":  [
+                                                       55088.2,
+                                                       23962.4
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "ld",
+                     "map_id":  1185,
+                     "name":  "Lake Doric",
+                     "timer":  "lws3-ld",
+                     "schedule":  [
+                                      {
+                                          "segment":  1,
+                                          "name":  "Saidra's Haven",
+                                          "wiki_link":  "White Mantle Control: Saidra's Haven",
+                                          "duration_min":  45,
+                                          "starts_utc":  [
+                                                             "01:00",
+                                                             "03:00",
+                                                             "05:00",
+                                                             "07:00",
+                                                             "09:00",
+                                                             "11:00",
+                                                             "13:00",
+                                                             "15:00",
+                                                             "17:00",
+                                                             "19:00",
+                                                             "21:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  "[&BK0JAAA=]",
+                                          "timer":  "lws3-ld",
+                                          "chatlink_waypoint":  "Doric's Landing Waypoint"
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "New Loamhurst",
+                                          "wiki_link":  "White Mantle Control: New Loamhurst",
+                                          "duration_min":  45,
+                                          "starts_utc":  [
+                                                             "01:45",
+                                                             "03:45",
+                                                             "05:45",
+                                                             "07:45",
+                                                             "09:45",
+                                                             "11:45",
+                                                             "13:45",
+                                                             "15:45",
+                                                             "17:45",
+                                                             "19:45",
+                                                             "21:45",
+                                                             "23:45"
+                                                         ],
+                                          "chatlink":  "[&BLQJAAA=]",
+                                          "timer":  "lws3-ld",
+                                          "chatlink_waypoint":  "Lakeside Bazaar Waypoint"
+                                      },
+                                      {
+                                          "segment":  3,
+                                          "name":  "Noran's Homestead",
+                                          "wiki_link":  "White Mantle Control: Noran's Homestead",
+                                          "duration_min":  30,
+                                          "starts_utc":  [
+                                                             "00:30",
+                                                             "02:30",
+                                                             "04:30",
+                                                             "06:30",
+                                                             "08:30",
+                                                             "10:30",
+                                                             "12:30",
+                                                             "14:30",
+                                                             "16:30",
+                                                             "18:30",
+                                                             "20:30",
+                                                             "22:30"
+                                                         ],
+                                          "chatlink":  "[&BK8JAAA=]",
+                                          "timer":  "lws3-ld",
+                                          "chatlink_waypoint":  "Red Leaf Retreat Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Lake Doric White Mantle Control",
+                                       "title":  "Lake Doric White Mantle Control",
+                                       "revid":  3175913,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Meta events",
+                                                        "Event schedule",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Doric's Landing Waypoint",
+                                           "id":  2477,
+                                           "chat_link":  "[&BK0JAAA=]",
+                                           "coord":  [
+                                                         45004.7,
+                                                         27001.9
+                                                     ],
+                                           "wiki_page":  "Doric's Landing",
+                                           "wiki_revid":  3098142
+                                       },
+                                       {
+                                           "name":  "Red Leaf Retreat Waypoint",
+                                           "id":  2479,
+                                           "chat_link":  "[&BK8JAAA=]",
+                                           "coord":  [
+                                                         45006,
+                                                         25823.3
+                                                     ],
+                                           "wiki_page":  "Harvest Cascades",
+                                           "wiki_revid":  3098074
+                                       },
+                                       {
+                                           "name":  "Lakeside Bazaar Waypoint",
+                                           "id":  2484,
+                                           "chat_link":  "[&BLQJAAA=]",
+                                           "coord":  [
+                                                         46062.5,
+                                                         27237.5
+                                                     ],
+                                           "wiki_page":  "Lakeside Bazaar",
+                                           "wiki_revid":  3153447
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1424,
+                                         "name":  "Mantle's Breach",
+                                         "coord":  [
+                                                       44923.1,
+                                                       26465.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1425,
+                                         "name":  "Saidra's Haven",
+                                         "coord":  [
+                                                       45512.1,
+                                                       26813
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1426,
+                                         "name":  "Watchtower Cliffs",
+                                         "coord":  [
+                                                       45999.5,
+                                                       25849
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1428,
+                                         "name":  "Lakeside Bazaar",
+                                         "coord":  [
+                                                       46072.1,
+                                                       27352
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1429,
+                                         "name":  "Doric's Landing",
+                                         "coord":  [
+                                                       45049.6,
+                                                       27172.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1431,
+                                         "name":  "Harvest Cascades",
+                                         "coord":  [
+                                                       45313.8,
+                                                       25772
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1432,
+                                         "name":  "Eastern Divinity Reservoir",
+                                         "coord":  [
+                                                       44839.2,
+                                                       28048.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1434,
+                                         "name":  "Melandru's Refuge",
+                                         "coord":  [
+                                                       45991.7,
+                                                       27828.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1435,
+                                         "name":  "Doric Lumberyard",
+                                         "coord":  [
+                                                       45433.1,
+                                                       26208
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1437,
+                                         "name":  "Eastern Hunting Grounds",
+                                         "coord":  [
+                                                       46069.4,
+                                                       26875.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1440,
+                                         "name":  "Watcher's Hollow",
+                                         "coord":  [
+                                                       45647.6,
+                                                       25649.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1446,
+                                         "name":  "New Loamhurst",
+                                         "coord":  [
+                                                       45590,
+                                                       27698.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1448,
+                                         "name":  "Fort Evennia",
+                                         "coord":  [
+                                                       45946.8,
+                                                       26422.7
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "sl",
+                     "map_id":  1203,
+                     "name":  "Siren's Landing",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Orrian Shrine Power Grid",
+                                       "title":  "Orrian Shrine Power Grid",
+                                       "revid":  2648853,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Power the northeast shrine",
+                                                      "Power the northwest shrine",
+                                                      "Power the southeast shrine",
+                                                      "Power the southwest shrine",
+                                                      "Defend the northeast shrine",
+                                                      "Defend the northwest shrine",
+                                                      "Defend the southeast shrine",
+                                                      "Defend the southwest shrine"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Camp Reclamation Waypoint",
+                                           "id":  2543,
+                                           "chat_link":  "[&BO8JAAA=]",
+                                           "coord":  [
+                                                         49392.5,
+                                                         42605
+                                                     ],
+                                           "wiki_page":  "Risen Lowlands",
+                                           "wiki_revid":  2623415
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1469,
+                                         "name":  "Risen Lowlands",
+                                         "coord":  [
+                                                       49210.5,
+                                                       42622.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1470,
+                                         "name":  "Bloated Beach",
+                                         "coord":  [
+                                                       49528.1,
+                                                       42380
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1471,
+                                         "name":  "Abaddon's Reliquary",
+                                         "coord":  [
+                                                       47784.7,
+                                                       42069.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1472,
+                                         "name":  "Melandru's Reliquary",
+                                         "coord":  [
+                                                       48442.6,
+                                                       42732.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1473,
+                                         "name":  "Merciless Shore",
+                                         "coord":  [
+                                                       48559.7,
+                                                       42304.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1475,
+                                         "name":  "Grenth's Reliquary",
+                                         "coord":  [
+                                                       47705.2,
+                                                       42669
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1476,
+                                         "name":  "Pilaster Rock",
+                                         "coord":  [
+                                                       49662.9,
+                                                       41967.2
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1477,
+                                         "name":  "Dwayna's Reliquary",
+                                         "coord":  [
+                                                       47242.9,
+                                                       42446
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1481,
+                                         "name":  "Choking Depths",
+                                         "coord":  [
+                                                       49538.7,
+                                                       41885.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1482,
+                                         "name":  "Balthazar's Reliquary",
+                                         "coord":  [
+                                                       47589,
+                                                       41793.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1483,
+                                         "name":  "Lyssa's Reliquary",
+                                         "coord":  [
+                                                       48504.5,
+                                                       41831.7
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "dr",
+                     "map_id":  1195,
+                     "name":  "Draconis Mons",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Cull the destroyers",
+                                       "title":  "Cull the destroyers",
+                                       "revid":  3180962,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Notes",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Thin out the amassing destroyers",
+                                                      "Neutralize the destroyer champion and all destroyer burrows",
+                                                      "Defeat the destroyer champion and the destroyer burrows",
+                                                      "Defeat the destroyer lieutenant (Western Boiling Sea)",
+                                                      "Defeat the destroyer lieutenant (Eastern Boiling Sea)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Mariner Landing Waypoint",
+                                           "id":  2493,
+                                           "chat_link":  "[&BL0JAAA=]",
+                                           "coord":  [
+                                                         36016.2,
+                                                         41919.2
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       },
+                                       {
+                                           "name":  "Heathen's Hold Waypoint",
+                                           "id":  2509,
+                                           "chat_link":  "[&BM0JAAA=]",
+                                           "coord":  [
+                                                         37310,
+                                                         41714.3
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       },
+                                       {
+                                           "name":  "Ancient Hollow Waypoint",
+                                           "id":  2517,
+                                           "chat_link":  "[&BNUJAAA=]",
+                                           "coord":  [
+                                                         36589.4,
+                                                         41018.7
+                                                     ],
+                                           "wiki_page":  "Ancient Hollow",
+                                           "wiki_revid":  2265290
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1452,
+                                         "name":  "Titan's Throat",
+                                         "coord":  [
+                                                       36667.1,
+                                                       41773.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1455,
+                                         "name":  "Ancient Hollow",
+                                         "coord":  [
+                                                       36787.7,
+                                                       41139.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1460,
+                                         "name":  "Savage Rise",
+                                         "coord":  [
+                                                       36859.8,
+                                                       42108.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1465,
+                                         "name":  "Wind Rider Ledge",
+                                         "coord":  [
+                                                       36024.6,
+                                                       41745.5
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+                     "Waypoint 'Depths of the Maw Waypoint' (2367) isn't on any of Bloodstone Fen's wiki area pages",
+                     "Waypoint 'Ground Zero Waypoint' (2369) isn't on any of Bloodstone Fen's wiki area pages",
+                     "Waypoint 'Mariner Landing Waypoint' (2493) isn't on any of Draconis Mons's wiki area pages",
+                     "Waypoint 'Heathen's Hold Waypoint' (2509) isn't on any of Draconis Mons's wiki area pages"
+                 ]
+}

@@ -1,0 +1,1589 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-23 04:10 UTC",
+    "source":  "packs/src/end-of-dragons.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "sp",
+                     "map_id":  1442,
+                     "name":  "Seitung Province",
+                     "timer":  "eod-sp",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  90,
+                                          "starts_utc":  [
+                                                             "00:00",
+                                                             "02:00",
+                                                             "04:00",
+                                                             "06:00",
+                                                             "08:00",
+                                                             "10:00",
+                                                             "12:00",
+                                                             "14:00",
+                                                             "16:00",
+                                                             "18:00",
+                                                             "20:00",
+                                                             "22:00"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "eod-sp"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Aetherblade Assault",
+                                          "wiki_link":  null,
+                                          "duration_min":  30,
+                                          "starts_utc":  [
+                                                             "01:30",
+                                                             "03:30",
+                                                             "05:30",
+                                                             "07:30",
+                                                             "09:30",
+                                                             "11:30",
+                                                             "13:30",
+                                                             "15:30",
+                                                             "17:30",
+                                                             "19:30",
+                                                             "21:30",
+                                                             "23:30"
+                                                         ],
+                                          "chatlink":  "[&BGUNAAA=]",
+                                          "timer":  "eod-sp",
+                                          "chatlink_waypoint":  "Daigo Ward Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Aetherblade Assault",
+                                       "title":  "Aetherblade Assault",
+                                       "revid":  3066905,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "Rewards",
+                                                        "Dialogue",
+                                                        "Before the meta starts",
+                                                        "When the meta starts",
+                                                        "Before defeating Renyak",
+                                                        "Greeting Tai-Young after Renyak's defeat",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat Renyak!",
+                                                      "Stop the looting!",
+                                                      "Destroy the cannons guarding the crash site",
+                                                      "Defeat the Aetherblade leader"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Village Waypoint",
+                                           "id":  3230,
+                                           "chat_link":  "[&BJ4MAAA=]",
+                                           "coord":  [
+                                                         22949.4,
+                                                         102166
+                                                     ],
+                                           "wiki_page":  "Seitung Harbor",
+                                           "wiki_revid":  3097145
+                                       },
+                                       {
+                                           "name":  "Monastery Waypoint",
+                                           "id":  3263,
+                                           "chat_link":  "[&BL8MAAA=]",
+                                           "coord":  [
+                                                         21672.7,
+                                                         102058
+                                                     ],
+                                           "wiki_page":  "Shing Jea Monastery",
+                                           "wiki_revid":  3174873
+                                       },
+                                       {
+                                           "name":  "Haiju Docks Waypoint",
+                                           "id":  3428,
+                                           "chat_link":  "[&BGQNAAA=]",
+                                           "coord":  [
+                                                         23637.6,
+                                                         100727
+                                                     ],
+                                           "wiki_page":  "Haiju Plains",
+                                           "wiki_revid":  3013385
+                                       },
+                                       {
+                                           "name":  "Daigo Ward Waypoint",
+                                           "id":  3429,
+                                           "chat_link":  "[&BGUNAAA=]",
+                                           "coord":  [
+                                                         23191.2,
+                                                         101452
+                                                     ],
+                                           "wiki_page":  "Daigo Ward",
+                                           "wiki_revid":  3026373
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1853,
+                                         "name":  "Eastern Wilds",
+                                         "coord":  [
+                                                       24409.8,
+                                                       102377
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1856,
+                                         "name":  "Haiju Lagoon",
+                                         "coord":  [
+                                                       23988.9,
+                                                       101245
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1861,
+                                         "name":  "Jaya Bluffs",
+                                         "coord":  [
+                                                       21816.6,
+                                                       101215
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1863,
+                                         "name":  "Shinota Shore",
+                                         "coord":  [
+                                                       22484.6,
+                                                       101273
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1864,
+                                         "name":  "Haiju Plains",
+                                         "coord":  [
+                                                       23328.4,
+                                                       101059
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1872,
+                                         "name":  "Zen Daijun",
+                                         "coord":  [
+                                                       23506.5,
+                                                       102219
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1874,
+                                         "name":  "Shing Jea Monastery",
+                                         "coord":  [
+                                                       21799.4,
+                                                       102129
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1877,
+                                         "name":  "Training Grounds",
+                                         "coord":  [
+                                                       21988.3,
+                                                       102594
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1878,
+                                         "name":  "Monastery Bay",
+                                         "coord":  [
+                                                       21581.4,
+                                                       102724
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1897,
+                                         "name":  "Seitung Harbor",
+                                         "coord":  [
+                                                       22812.6,
+                                                       102378
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1898,
+                                         "name":  "Daigo Ward",
+                                         "coord":  [
+                                                       23315.2,
+                                                       101641
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1903,
+                                         "name":  "Crystal Cave",
+                                         "coord":  [
+                                                       22315,
+                                                       102848
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1905,
+                                         "name":  "North Peninsula",
+                                         "coord":  [
+                                                       24604.2,
+                                                       101120
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "nkc",
+                     "map_id":  1438,
+                     "name":  "New Kaineng City",
+                     "timer":  "eod-nkc",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  80,
+                                          "starts_utc":  [
+                                                             "00:40",
+                                                             "02:40",
+                                                             "04:40",
+                                                             "06:40",
+                                                             "08:40",
+                                                             "10:40",
+                                                             "12:40",
+                                                             "14:40",
+                                                             "16:40",
+                                                             "18:40",
+                                                             "20:40",
+                                                             "22:40"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "eod-nkc"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Kaineng Blackout",
+                                          "wiki_link":  null,
+                                          "duration_min":  40,
+                                          "starts_utc":  [
+                                                             "00:00",
+                                                             "02:00",
+                                                             "04:00",
+                                                             "06:00",
+                                                             "08:00",
+                                                             "10:00",
+                                                             "12:00",
+                                                             "14:00",
+                                                             "16:00",
+                                                             "18:00",
+                                                             "20:00",
+                                                             "22:00"
+                                                         ],
+                                          "chatlink":  "[&BBkNAAA=]",
+                                          "timer":  "eod-nkc",
+                                          "chatlink_waypoint":  "Ministry Ward Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Kaineng Blackout",
+                                       "title":  "Kaineng Blackout",
+                                       "revid":  3140144,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "Rewards",
+                                                        "Related achievements",
+                                                        "Dialogue",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Complete events to restore order near the Nahpui Lab",
+                                                      "Defeat the sparks before the battery overloads!",
+                                                      "Catch the battery thief!",
+                                                      "Protect the technicians from the Unchained Risen attackers",
+                                                      "Restrain the haywire vendor mech!",
+                                                      "Defrag the signal fragments and defeat sparks!",
+                                                      "Complete events to restore order in Bori Ward",
+                                                      "Defeat the pair of Jade Brotherhood thieves!",
+                                                      "Complete events to restore order in Baedal Hill",
+                                                      "Catch the runaway custodial mech!",
+                                                      "Complete events to restore order in Lutgardis Plaza",
+                                                      "Protect the technicians from the Jade Brotherhood attackers",
+                                                      "Complete events to restore order in Cobble Ward",
+                                                      "Complete events to restore order in Gwangsan Hill",
+                                                      "Jade Brotherhood Agent",
+                                                      "Complete events to restore order around New Kaineng Municipal Power Plant 01",
+                                                      "Gather the spilled volatile batteries!",
+                                                      "Stop the security mech before it self-destructs!",
+                                                      "Defend the technicians while they redirect the power!",
+                                                      "Prevent Jade Brotherhood from stealing batteries",
+                                                      "Escort Yao to the North Lab breaker box",
+                                                      "Capture the North Lab breaker box",
+                                                      "Hold the North Lab breaker box",
+                                                      "Escort Yao to the Bori Ward breaker box",
+                                                      "Capture the Bori Ward breaker box",
+                                                      "Hold the Bori Ward breaker box",
+                                                      "Escort Yao to the Baedal Hill substation",
+                                                      "Capture the Baedal Hill breaker box",
+                                                      "Defeat the jade-tech mechanisms to purge the corruption",
+                                                      "Escort Mizuki to the Lutgardis Plaza breaker box",
+                                                      "Capture the Lutgardis Plaza breaker box",
+                                                      "Hold the Lutgardis Plaza breaker box",
+                                                      "Escort Mizuki to the Cobble Ward breaker box",
+                                                      "Capture the Cobble Ward breaker box",
+                                                      "Hold the Cobble Ward breaker box",
+                                                      "Escort Mizuki to the Gwangsan Hill substation",
+                                                      "Capture the Gwangsan Hill breaker box",
+                                                      "Purge the corruption from the jade tech",
+                                                      "Destroy the corruption before the system overloads!",
+                                                      "Defend_the_technicians_while_they_redirect_the_power!",
+                                                      "Escort_Yao_to_the_North_Lab_breaker_box",
+                                                      "Escort_Mizuki_to_the_Lutgardis_Plaza_breaker_box"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Promenade Waypoint",
+                                           "id":  3270,
+                                           "chat_link":  "[&BMYMAAA=]",
+                                           "coord":  [
+                                                         25472.8,
+                                                         99591.6
+                                                     ],
+                                           "wiki_page":  "Kaineng Docks",
+                                           "wiki_revid":  3026374
+                                       },
+                                       {
+                                           "name":  "Garden Heights Waypoint",
+                                           "id":  3350,
+                                           "chat_link":  "[&BBYNAAA=]",
+                                           "coord":  [
+                                                         25946,
+                                                         98633
+                                                     ],
+                                           "wiki_page":  "Garden Heights",
+                                           "wiki_revid":  3220664
+                                       },
+                                       {
+                                           "name":  "Ministry Ward Waypoint",
+                                           "id":  3353,
+                                           "chat_link":  "[&BBkNAAA=]",
+                                           "coord":  [
+                                                         26674.2,
+                                                         99438.3
+                                                     ],
+                                           "wiki_page":  "Ministry Ward",
+                                           "wiki_revid":  3169123
+                                       },
+                                       {
+                                           "name":  "Lutgardis Plaza Waypoint",
+                                           "id":  3360,
+                                           "chat_link":  "[&BCANAAA=]",
+                                           "coord":  [
+                                                         27869.7,
+                                                         99381
+                                                     ],
+                                           "wiki_page":  "Lutgardis Plaza",
+                                           "wiki_revid":  3166903
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1851,
+                                         "name":  "North Lab",
+                                         "coord":  [
+                                                       27829,
+                                                       98572.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1857,
+                                         "name":  "Old Kaineng",
+                                         "coord":  [
+                                                       28414.3,
+                                                       98537.6
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1866,
+                                         "name":  "Gwangsan Hill",
+                                         "coord":  [
+                                                       26354.5,
+                                                       99968.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1876,
+                                         "name":  "Baedal Hill",
+                                         "coord":  [
+                                                       26468.1,
+                                                       98687.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1885,
+                                         "name":  "Soojung Heights",
+                                         "coord":  [
+                                                       26139.9,
+                                                       100092
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1886,
+                                         "name":  "Kaineng Docks",
+                                         "coord":  [
+                                                       25522.7,
+                                                       99555.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1890,
+                                         "name":  "Ministry Ward",
+                                         "coord":  [
+                                                       26603.3,
+                                                       99347.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1891,
+                                         "name":  "Power Plant",
+                                         "coord":  [
+                                                       25934.4,
+                                                       99341.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1906,
+                                         "name":  "Bori Ward",
+                                         "coord":  [
+                                                       27019.3,
+                                                       98597.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1907,
+                                         "name":  "Cobble Ward",
+                                         "coord":  [
+                                                       27278.3,
+                                                       100244
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1908,
+                                         "name":  "Naksi Bay",
+                                         "coord":  [
+                                                       25623.2,
+                                                       98442.4
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1915,
+                                         "name":  "Sotdae Landing",
+                                         "coord":  [
+                                                       25665.3,
+                                                       100458
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1916,
+                                         "name":  "Lutgardis Plaza",
+                                         "coord":  [
+                                                       27793.1,
+                                                       99423.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1917,
+                                         "name":  "Garden Heights",
+                                         "coord":  [
+                                                       26112,
+                                                       98728.1
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1924,
+                                         "name":  "Petrified Woods",
+                                         "coord":  [
+                                                       28471,
+                                                       100236
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1927,
+                                         "name":  "Grub Lane",
+                                         "coord":  [
+                                                       28324.9,
+                                                       99439.6
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "ar",
+                     "map_id":  1428,
+                     "name":  "Arborstone",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Club Canach (meta event)",
+                                       "title":  "Club Canach (meta event)",
+                                       "revid":  3031164,
+                                       "headings":  [
+                                                        "Events",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Guess which moa will cross the finish line first!",
+                                                      "Cheer on the racing mini moas!",
+                                                      "Collect as many coins as you can before the time runs out!"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Arborstone Waypoint",
+                                           "id":  3427,
+                                           "chat_link":  "[&BGMNAAA=]",
+                                           "coord":  [
+                                                         29844.8,
+                                                         101425
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       },
+                                       {
+                                           "name":  "Club Canach Waypoint",
+                                           "id":  3450,
+                                           "chat_link":  "[&BHoNAAA=]",
+                                           "coord":  [
+                                                         29851.8,
+                                                         100973
+                                                     ],
+                                           "wiki_page":  null,
+                                           "wiki_revid":  null
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1918,
+                                         "name":  "Zu Heltzer Historical Site",
+                                         "coord":  [
+                                                       29871.7,
+                                                       101484
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1922,
+                                         "name":  "Arborstone",
+                                         "coord":  [
+                                                       29753.3,
+                                                       101304
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "ew",
+                     "map_id":  1452,
+                     "name":  "The Echovald Wilds",
+                     "timer":  "eod-ew",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "",
+                                          "wiki_link":  null,
+                                          "duration_min":  30,
+                                          "starts_utc":  [
+                                                             "00:00",
+                                                             "01:05",
+                                                             "02:00",
+                                                             "03:05",
+                                                             "04:00",
+                                                             "05:05",
+                                                             "06:00",
+                                                             "07:05",
+                                                             "08:00",
+                                                             "09:05",
+                                                             "10:00",
+                                                             "11:05",
+                                                             "12:00",
+                                                             "13:05",
+                                                             "14:00",
+                                                             "15:05",
+                                                             "16:00",
+                                                             "17:05",
+                                                             "18:00",
+                                                             "19:05",
+                                                             "20:00",
+                                                             "21:05",
+                                                             "22:00",
+                                                             "23:05"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "eod-ew"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Gang War",
+                                          "wiki_link":  "The Gang War of Echovald",
+                                          "duration_min":  35,
+                                          "starts_utc":  [
+                                                             "00:30",
+                                                             "02:30",
+                                                             "04:30",
+                                                             "06:30",
+                                                             "08:30",
+                                                             "10:30",
+                                                             "12:30",
+                                                             "14:30",
+                                                             "16:30",
+                                                             "18:30",
+                                                             "20:30",
+                                                             "22:30"
+                                                         ],
+                                          "chatlink":  "[&BMwMAAA=]",
+                                          "timer":  "eod-ew",
+                                          "chatlink_waypoint":  "Kropa Waypoint"
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "Aspenwood",
+                                          "wiki_link":  "Use the siege turtles to destroy the shield generators as you fight through the fort",
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "01:40",
+                                                             "03:40",
+                                                             "05:40",
+                                                             "07:40",
+                                                             "09:40",
+                                                             "11:40",
+                                                             "13:40",
+                                                             "15:40",
+                                                             "17:40",
+                                                             "19:40",
+                                                             "21:40",
+                                                             "23:40"
+                                                         ],
+                                          "chatlink":  "[&BPkMAAA=]",
+                                          "timer":  "eod-ew",
+                                          "chatlink_waypoint":  "Jade Gate Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "The Gang War of Echovald",
+                                       "title":  "The Gang War of Echovald",
+                                       "revid":  3106374,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "Gang war",
+                                                        "Junkyard",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "Avoiding the clap",
+                                                        "Dialogue",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Free Kropa Village from the Jade Brotherhood",
+                                                      "Bring Speaker supplies to Stas",
+                                                      "Defeat the Jade Brotherhood mechs assaulting the village",
+                                                      "Reveal and defeat hidden Jade Brotherhood members",
+                                                      "Destroy spirit prisons and defeat Speaker ritualists",
+                                                      "Locate and defuse Speaker mines",
+                                                      "Prevent both of the gangs from seizing control of the junkyard",
+                                                      "Defeat the Speaker and Jade Brotherhood lieutenants",
+                                                      "Defeat Prototype XJ-1"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Use the siege turtles to destroy the shield generators as you fight through the fort",
+                                       "title":  "Use the siege turtles to destroy the shield generators as you fight through the fort",
+                                       "revid":  3189797,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Rewards",
+                                                        "Event schedule",
+                                                        "NPCs",
+                                                        "Allies",
+                                                        "Foes",
+                                                        "Objects",
+                                                        "Dialogue",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Junkyard Waypoint",
+                                           "id":  3211,
+                                           "chat_link":  "[&BIsMAAA=]",
+                                           "coord":  [
+                                                         30896.1,
+                                                         101005
+                                                     ],
+                                           "wiki_page":  "Brotherhood Woodlands",
+                                           "wiki_revid":  3126751
+                                       },
+                                       {
+                                           "name":  "Mori Village Waypoint",
+                                           "id":  3271,
+                                           "chat_link":  "[&BMcMAAA=]",
+                                           "coord":  [
+                                                         32842,
+                                                         103030
+                                                     ],
+                                           "wiki_page":  "Mori Village",
+                                           "wiki_revid":  3115144
+                                       },
+                                       {
+                                           "name":  "Waypoint zu Heltzer",
+                                           "id":  3274,
+                                           "chat_link":  "[&BMoMAAA=]",
+                                           "coord":  [
+                                                         30020.8,
+                                                         102042
+                                                     ],
+                                           "wiki_page":  "Zu Heltzer Historical Site",
+                                           "wiki_revid":  3106380
+                                       },
+                                       {
+                                           "name":  "Kropa Waypoint",
+                                           "id":  3276,
+                                           "chat_link":  "[&BMwMAAA=]",
+                                           "coord":  [
+                                                         30311.7,
+                                                         102714
+                                                     ],
+                                           "wiki_page":  "Saint's Vale",
+                                           "wiki_revid":  3106392
+                                       },
+                                       {
+                                           "name":  "Qinkai Waypoint",
+                                           "id":  3284,
+                                           "chat_link":  "[&BNQMAAA=]",
+                                           "coord":  [
+                                                         32675.6,
+                                                         101324
+                                                     ],
+                                           "wiki_page":  "Qinkaishi Basin",
+                                           "wiki_revid":  3183875
+                                       },
+                                       {
+                                           "name":  "Jade Gate Waypoint",
+                                           "id":  3321,
+                                           "chat_link":  "[&BPkMAAA=]",
+                                           "coord":  [
+                                                         32767.6,
+                                                         102107
+                                                     ],
+                                           "wiki_page":  "Quarry Forelands",
+                                           "wiki_revid":  3022405
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1858,
+                                         "name":  "Brotherhood Woodlands",
+                                         "coord":  [
+                                                       31526.2,
+                                                       101105
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1868,
+                                         "name":  "Qinkaishi Basin",
+                                         "coord":  [
+                                                       32684.8,
+                                                       101302
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1870,
+                                         "name":  "Xunlai Jade Junkyard",
+                                         "coord":  [
+                                                       31158.4,
+                                                       101979
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1873,
+                                         "name":  "Lake Lutgardis",
+                                         "coord":  [
+                                                       31898.7,
+                                                       103255
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1880,
+                                         "name":  "Ferndale",
+                                         "coord":  [
+                                                       30972.6,
+                                                       103140
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1888,
+                                         "name":  "Saint's Vale",
+                                         "coord":  [
+                                                       29867,
+                                                       102452
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1896,
+                                         "name":  "Quarry Forelands",
+                                         "coord":  [
+                                                       32862.2,
+                                                       102294
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1901,
+                                         "name":  "Aspenwood Gulch",
+                                         "coord":  [
+                                                       32143.9,
+                                                       101604
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1902,
+                                         "name":  "Warden's Folly",
+                                         "coord":  [
+                                                       29802.4,
+                                                       103178
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1910,
+                                         "name":  "Mori Village",
+                                         "coord":  [
+                                                       32844.8,
+                                                       103152
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1918,
+                                         "name":  "Zu Heltzer Historical Site",
+                                         "coord":  [
+                                                       29871.7,
+                                                       101484
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1926,
+                                         "name":  "Melandru's Hope",
+                                         "coord":  [
+                                                       31948.9,
+                                                       102503
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "de",
+                     "map_id":  1422,
+                     "name":  "Dragon's End",
+                     "timer":  "eod-de",
+                     "schedule":  [
+                                      {
+                                          "segment":  1,
+                                          "name":  "Preparations",
+                                          "wiki_link":  null,
+                                          "duration_min":  5,
+                                          "starts_utc":  [
+                                                             "00:00",
+                                                             "00:13",
+                                                             "00:53",
+                                                             "02:00",
+                                                             "02:13",
+                                                             "02:53",
+                                                             "04:00",
+                                                             "04:13",
+                                                             "04:53",
+                                                             "06:00",
+                                                             "06:13",
+                                                             "06:53",
+                                                             "08:00",
+                                                             "08:13",
+                                                             "08:53",
+                                                             "10:00",
+                                                             "10:13",
+                                                             "10:53",
+                                                             "12:00",
+                                                             "12:13",
+                                                             "12:53",
+                                                             "14:00",
+                                                             "14:13",
+                                                             "14:53",
+                                                             "16:00",
+                                                             "16:13",
+                                                             "16:53",
+                                                             "18:00",
+                                                             "18:13",
+                                                             "18:53",
+                                                             "20:00",
+                                                             "20:13",
+                                                             "20:53",
+                                                             "22:00",
+                                                             "22:13",
+                                                             "22:53"
+                                                         ],
+                                          "chatlink":  "[&BKIMAAA=]",
+                                          "timer":  "eod-de",
+                                          "chatlink_waypoint":  "Jade Quarry Waypoint"
+                                      },
+                                      {
+                                          "segment":  2,
+                                          "name":  "Jade Maw",
+                                          "wiki_link":  "Defeat the Void-corrupted Jade Maw",
+                                          "duration_min":  8,
+                                          "starts_utc":  [
+                                                             "00:05",
+                                                             "00:45",
+                                                             "02:05",
+                                                             "02:45",
+                                                             "04:05",
+                                                             "04:45",
+                                                             "06:05",
+                                                             "06:45",
+                                                             "08:05",
+                                                             "08:45",
+                                                             "10:05",
+                                                             "10:45",
+                                                             "12:05",
+                                                             "12:45",
+                                                             "14:05",
+                                                             "14:45",
+                                                             "16:05",
+                                                             "16:45",
+                                                             "18:05",
+                                                             "18:45",
+                                                             "20:05",
+                                                             "20:45",
+                                                             "22:05",
+                                                             "22:45"
+                                                         ],
+                                          "chatlink":  "[&BKIMAAA=]",
+                                          "timer":  "eod-de",
+                                          "chatlink_waypoint":  "Jade Quarry Waypoint"
+                                      },
+                                      {
+                                          "segment":  3,
+                                          "name":  "The Battle for the Jade Sea",
+                                          "wiki_link":  null,
+                                          "duration_min":  60,
+                                          "starts_utc":  [
+                                                             "01:00",
+                                                             "03:00",
+                                                             "05:00",
+                                                             "07:00",
+                                                             "09:00",
+                                                             "11:00",
+                                                             "13:00",
+                                                             "15:00",
+                                                             "17:00",
+                                                             "19:00",
+                                                             "21:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  "[&BKIMAAA=]",
+                                          "timer":  "eod-de",
+                                          "chatlink_waypoint":  "Jade Quarry Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Preparations: North",
+                                       "title":  "Preparations",
+                                       "revid":  3066819,
+                                       "headings":  [
+                                                        "Objectives: North",
+                                                        "Objectives: Central",
+                                                        "Objectives: South",
+                                                        "Related achievements",
+                                                        "Event schedule",
+                                                        "Dialogue",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Help Xunlai Jade prepare their jade shipment",
+                                                      "Stop Void Corrupters from tainting the jade shipment",
+                                                      "Dive for machine parts and return them to the quarry salvager",
+                                                      "Drive naga invaders and looters away from Kaolai Tower",
+                                                      "Defeat the summoned creature before it can escape",
+                                                      "Defend the Speakers outpost",
+                                                      "Defeat the Void champion",
+                                                      "Defeat the Void-corrupted Jade Maw",
+                                                      "Protect the jade mechs while they charge the shield generator",
+                                                      "Defeat the Void attacking Juno Hatchery",
+                                                      "Lead newly hatched turtles to the safety of the hatchery ponds",
+                                                      "Help the petitioners prove themselves to the shrine guardian",
+                                                      "Protect the shrine from the Void assault",
+                                                      "Quell the Branded Void corruption (Preparations)",
+                                                      "Quell the Destroyer Void corruption (Preparations)",
+                                                      "Quell the Icebrood Void corruption (Preparations)",
+                                                      "Quell the Void corruption (Preparations)",
+                                                      "Clear debris and look for survivors",
+                                                      "Defend Sister Sangsa while she provides first aid",
+                                                      "Escort Sangsa to Frozen Sea Monastery",
+                                                      "Defeat the Void creature",
+                                                      "Escort Lau to Emerald Bluff",
+                                                      "Extract jade core samples and deposit them for safekeeping",
+                                                      "Eliminate the enraged kappa",
+                                                      "Quell the Mordrem Void corruption (Preparations)",
+                                                      "Quell the Risen Void corruption (Preparations)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Preparations: Central",
+                                       "title":  "Preparations",
+                                       "revid":  3066819,
+                                       "headings":  [
+                                                        "Objectives: North",
+                                                        "Objectives: Central",
+                                                        "Objectives: South",
+                                                        "Related achievements",
+                                                        "Event schedule",
+                                                        "Dialogue",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Help Xunlai Jade prepare their jade shipment",
+                                                      "Stop Void Corrupters from tainting the jade shipment",
+                                                      "Dive for machine parts and return them to the quarry salvager",
+                                                      "Drive naga invaders and looters away from Kaolai Tower",
+                                                      "Defeat the summoned creature before it can escape",
+                                                      "Defend the Speakers outpost",
+                                                      "Defeat the Void champion",
+                                                      "Defeat the Void-corrupted Jade Maw",
+                                                      "Protect the jade mechs while they charge the shield generator",
+                                                      "Defeat the Void attacking Juno Hatchery",
+                                                      "Lead newly hatched turtles to the safety of the hatchery ponds",
+                                                      "Help the petitioners prove themselves to the shrine guardian",
+                                                      "Protect the shrine from the Void assault",
+                                                      "Quell the Branded Void corruption (Preparations)",
+                                                      "Quell the Destroyer Void corruption (Preparations)",
+                                                      "Quell the Icebrood Void corruption (Preparations)",
+                                                      "Quell the Void corruption (Preparations)",
+                                                      "Clear debris and look for survivors",
+                                                      "Defend Sister Sangsa while she provides first aid",
+                                                      "Escort Sangsa to Frozen Sea Monastery",
+                                                      "Defeat the Void creature",
+                                                      "Escort Lau to Emerald Bluff",
+                                                      "Extract jade core samples and deposit them for safekeeping",
+                                                      "Eliminate the enraged kappa",
+                                                      "Quell the Mordrem Void corruption (Preparations)",
+                                                      "Quell the Risen Void corruption (Preparations)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Preparations: South",
+                                       "title":  "Preparations",
+                                       "revid":  3066819,
+                                       "headings":  [
+                                                        "Objectives: North",
+                                                        "Objectives: Central",
+                                                        "Objectives: South",
+                                                        "Related achievements",
+                                                        "Event schedule",
+                                                        "Dialogue",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Help Xunlai Jade prepare their jade shipment",
+                                                      "Stop Void Corrupters from tainting the jade shipment",
+                                                      "Dive for machine parts and return them to the quarry salvager",
+                                                      "Drive naga invaders and looters away from Kaolai Tower",
+                                                      "Defeat the summoned creature before it can escape",
+                                                      "Defend the Speakers outpost",
+                                                      "Defeat the Void champion",
+                                                      "Defeat the Void-corrupted Jade Maw",
+                                                      "Protect the jade mechs while they charge the shield generator",
+                                                      "Defeat the Void attacking Juno Hatchery",
+                                                      "Lead newly hatched turtles to the safety of the hatchery ponds",
+                                                      "Help the petitioners prove themselves to the shrine guardian",
+                                                      "Protect the shrine from the Void assault",
+                                                      "Quell the Branded Void corruption (Preparations)",
+                                                      "Quell the Destroyer Void corruption (Preparations)",
+                                                      "Quell the Icebrood Void corruption (Preparations)",
+                                                      "Quell the Void corruption (Preparations)",
+                                                      "Clear debris and look for survivors",
+                                                      "Defend Sister Sangsa while she provides first aid",
+                                                      "Escort Sangsa to Frozen Sea Monastery",
+                                                      "Defeat the Void creature",
+                                                      "Escort Lau to Emerald Bluff",
+                                                      "Extract jade core samples and deposit them for safekeeping",
+                                                      "Eliminate the enraged kappa",
+                                                      "Quell the Mordrem Void corruption (Preparations)",
+                                                      "Quell the Risen Void corruption (Preparations)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The Battle for the Jade Sea",
+                                       "title":  "The Battle for the Jade Sea",
+                                       "revid":  3116320,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "Escorting the fire teams",
+                                                        "Breaking the barrier",
+                                                        "Final battle",
+                                                        "Rewards",
+                                                        "Walkthrough",
+                                                        "Overview",
+                                                        "Escorting the fire teams",
+                                                        "Breaking the barrier",
+                                                        "Final battle",
+                                                        "Related achievements",
+                                                        "Event achievements",
+                                                        "After successful completion",
+                                                        "Dialogue",
+                                                        "Notes",
+                                                        "References"
+                                                    ],
+                                       "events":  [
+                                                      "Escort Navan and her troops to the Speakers outpost",
+                                                      "Quell the Void corruption (Navan)",
+                                                      "Defend the hatchery from the Void ambush",
+                                                      "Reclaim the Speakers outpost from the Void",
+                                                      "Escort Caithe's troops to the observatory",
+                                                      "Defeat the Void saltspray dragon to clear the area for Aurene",
+                                                      "Escort Captain Fa and his troops to the Jade Brotherhood outpost",
+                                                      "Quell the Void corruption (Captain Fa)",
+                                                      "Defend the temple from the Void ambush",
+                                                      "Reclaim the Jade Brotherhood outpost from the Void",
+                                                      "Quell the Risen Void corruption (Meta)",
+                                                      "Quell the Icebrood Void corruption (Meta)",
+                                                      "Quell the Mordrem Void corruption (Meta)",
+                                                      "Quell the Destroyer Void corruption (Meta)",
+                                                      "Quell the Branded Void corruption (Meta)",
+                                                      "Use crystallized dragon magic to charge matching prismatic crystals",
+                                                      "Meet Aurene at the top of the Harvest Temple",
+                                                      "Defeat Soo-Won"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Harvest Complex Waypoint",
+                                           "id":  3232,
+                                           "chat_link":  "[&BKAMAAA=]",
+                                           "coord":  [
+                                                         34181,
+                                                         103953
+                                                     ],
+                                           "wiki_page":  "Harvest Complex",
+                                           "wiki_revid":  3106161
+                                       },
+                                       {
+                                           "name":  "Jade Quarry Waypoint",
+                                           "id":  3234,
+                                           "chat_link":  "[&BKIMAAA=]",
+                                           "coord":  [
+                                                         33825.5,
+                                                         102383
+                                                     ],
+                                           "wiki_page":  "Xunlai Jade Quarry",
+                                           "wiki_revid":  3106156
+                                       },
+                                       {
+                                           "name":  "Frozen Sea Waypoint",
+                                           "id":  3313,
+                                           "chat_link":  "[&BPEMAAA=]",
+                                           "coord":  [
+                                                         34126,
+                                                         105319
+                                                     ],
+                                           "wiki_page":  "Southern Bluff",
+                                           "wiki_revid":  3137442
+                                       },
+                                       {
+                                           "name":  "Brotherhood Waypoint",
+                                           "id":  3345,
+                                           "chat_link":  "[&BBENAAA=]",
+                                           "coord":  [
+                                                         33392,
+                                                         104381
+                                                     ],
+                                           "wiki_page":  "Echovald Fringe",
+                                           "wiki_revid":  3090593
+                                       },
+                                       {
+                                           "name":  "Speakers Waypoint",
+                                           "id":  3387,
+                                           "chat_link":  "[&BDsNAAA=]",
+                                           "coord":  [
+                                                         34978.6,
+                                                         104479
+                                                     ],
+                                           "wiki_page":  "Silent Surf",
+                                           "wiki_revid":  2692197
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1849,
+                                         "name":  "Seafarer's Enclave",
+                                         "coord":  [
+                                                       34920.2,
+                                                       103825
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1852,
+                                         "name":  "Harvest Complex",
+                                         "coord":  [
+                                                       34232,
+                                                       104194
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1869,
+                                         "name":  "Jade Promenade",
+                                         "coord":  [
+                                                       34280.2,
+                                                       103671
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1875,
+                                         "name":  "Reaver's Ridge",
+                                         "coord":  [
+                                                       34998.1,
+                                                       102747
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1887,
+                                         "name":  "Southern Bluff",
+                                         "coord":  [
+                                                       34113.6,
+                                                       105285
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1894,
+                                         "name":  "The Jade Whirl",
+                                         "coord":  [
+                                                       34176.8,
+                                                       104554
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1900,
+                                         "name":  "Silent Surf",
+                                         "coord":  [
+                                                       34926.4,
+                                                       104874
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1911,
+                                         "name":  "Western Vale",
+                                         "coord":  [
+                                                       33515.9,
+                                                       103628
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1912,
+                                         "name":  "Archipelagos Rim",
+                                         "coord":  [
+                                                       34769.6,
+                                                       102167
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1914,
+                                         "name":  "Echovald Fringe",
+                                         "coord":  [
+                                                       33581.6,
+                                                       104830
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1919,
+                                         "name":  "Outer Terrace",
+                                         "coord":  [
+                                                       33992.2,
+                                                       102779
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1920,
+                                         "name":  "Xunlai Jade Quarry",
+                                         "coord":  [
+                                                       33602.7,
+                                                       102238
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1925,
+                                         "name":  "Flooded Basin",
+                                         "coord":  [
+                                                       34354.3,
+                                                       102945
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1928,
+                                         "name":  "Unwaking Waters",
+                                         "coord":  [
+                                                       34217.5,
+                                                       104798
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1929,
+                                         "name":  "Mother's Lament",
+                                         "coord":  [
+                                                       33542.4,
+                                                       105335
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "gd",
+                     "map_id":  1490,
+                     "name":  "Gyala Delve",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "The Jade Crisis",
+                                       "title":  "The Jade Crisis",
+                                       "revid":  2784028,
+                                       "headings":  [
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Dialogue",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Gather around to hear Chul-Moo's request",
+                                                      "Capture the Jadepillar Point base",
+                                                      "Defeat the enraged captain",
+                                                      "Escort Yao deeper into the mines",
+                                                      "Defeat Mal-Chin!",
+                                                      "Escort Rama and Gorrik deeper into the mines",
+                                                      "Capture the Behemoth's Gap base",
+                                                      "Defeat the oni blasphemer",
+                                                      "Escort Rama deeper into the mines",
+                                                      "Capture the Luxon Terminus base",
+                                                      "Head Deeper into the Mine",
+                                                      "Defeat the ravenous wanderer",
+                                                      "Destroy the remaining threats (Abyssal)",
+                                                      "Destroy the remaining threats (Mushroom King)",
+                                                      "Destroy the remaining threats (Twisted Skelk)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Behemoth's Gap Waypoint",
+                                           "id":  3474,
+                                           "chat_link":  "[&BJINAAA=]",
+                                           "coord":  [
+                                                         37423.6,
+                                                         102153
+                                                     ],
+                                           "wiki_page":  "Howling Caves",
+                                           "wiki_revid":  3086507
+                                       },
+                                       {
+                                           "name":  "Luxon Terminus Waypoint",
+                                           "id":  3481,
+                                           "chat_link":  "[&BJkNAAA=]",
+                                           "coord":  [
+                                                         37815,
+                                                         103075
+                                                     ],
+                                           "wiki_page":  "Jade Pools",
+                                           "wiki_revid":  3003741
+                                       },
+                                       {
+                                           "name":  "Jadepillar Point Waypoint",
+                                           "id":  3492,
+                                           "chat_link":  "[&BKQNAAA=]",
+                                           "coord":  [
+                                                         38285.3,
+                                                         101596
+                                                     ],
+                                           "wiki_page":  "The Hollow",
+                                           "wiki_revid":  3003739
+                                       },
+                                       {
+                                           "name":  "Park Mining Ops Waypoint",
+                                           "id":  3498,
+                                           "chat_link":  "[&BKoNAAA=]",
+                                           "coord":  [
+                                                         37631.4,
+                                                         100871
+                                                     ],
+                                           "wiki_page":  "Excavation Yard",
+                                           "wiki_revid":  3174199
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1961,
+                                         "name":  "Howling Caves",
+                                         "coord":  [
+                                                       37880.1,
+                                                       102403
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1962,
+                                         "name":  "Jade Pools",
+                                         "coord":  [
+                                                       37889.4,
+                                                       103060
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1963,
+                                         "name":  "The Deep",
+                                         "coord":  [
+                                                       37931.5,
+                                                       103599
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1964,
+                                         "name":  "Excavation Yard",
+                                         "coord":  [
+                                                       37588,
+                                                       100908
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1965,
+                                         "name":  "The Hollow",
+                                         "coord":  [
+                                                       37810.4,
+                                                       101676
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1966,
+                                         "name":  "Candescent Corridor",
+                                         "coord":  [
+                                                       37077.9,
+                                                       103207
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1967,
+                                         "name":  "Talus Passage",
+                                         "coord":  [
+                                                       37126.2,
+                                                       102327
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1968,
+                                         "name":  "Emerald Seiche",
+                                         "coord":  [
+                                                       37028.7,
+                                                       101513
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+                     "Wiki page 'Training Grounds' (for the area 'Training Grounds') isn't marked as within Seitung Province: its waypoints aren't used",
+                     "Wiki page 'Zu Heltzer Historical Site' (for the area 'Zu Heltzer Historical Site') isn't marked as within Arborstone: its waypoints aren't used",
+                     "Wiki page 'Arborstone' (for the area 'Arborstone') isn't marked as within Arborstone: its waypoints aren't used",
+                     "Waypoint 'Arborstone Waypoint' (3427) isn't on any of Arborstone's wiki area pages",
+                     "Waypoint 'Club Canach Waypoint' (3450) isn't on any of Arborstone's wiki area pages"
+                 ]
+}

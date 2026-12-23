@@ -1,0 +1,545 @@
+{
+    "tool":  "tools/meta_pack/Get-MetaFacts.ps1",
+    "tool_version":  "1.0",
+    "read_utc":  "2026-12-23 03:57 UTC",
+    "source":  "packs/src/living-world-season-2.json",
+    "credit":  "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied.",
+    "timer_data":  {
+                       "title":  "Widget:Event_timer/data.json",
+                       "revid":  3217039
+                   },
+    "maps":  [
+                 {
+                     "key":  "dt",
+                     "map_id":  988,
+                     "name":  "Dry Top",
+                     "timer":  "lws2-dt",
+                     "schedule":  [
+                                      {
+                                          "segment":  0,
+                                          "name":  "Crash Site",
+                                          "wiki_link":  "Crash Site (meta event)",
+                                          "duration_min":  40,
+                                          "starts_utc":  [
+                                                             "00:00",
+                                                             "01:00",
+                                                             "02:00",
+                                                             "03:00",
+                                                             "04:00",
+                                                             "05:00",
+                                                             "06:00",
+                                                             "07:00",
+                                                             "08:00",
+                                                             "09:00",
+                                                             "10:00",
+                                                             "11:00",
+                                                             "12:00",
+                                                             "13:00",
+                                                             "14:00",
+                                                             "15:00",
+                                                             "16:00",
+                                                             "17:00",
+                                                             "18:00",
+                                                             "19:00",
+                                                             "20:00",
+                                                             "21:00",
+                                                             "22:00",
+                                                             "23:00"
+                                                         ],
+                                          "chatlink":  null,
+                                          "timer":  "lws2-dt"
+                                      },
+                                      {
+                                          "segment":  1,
+                                          "name":  "Sandstorm",
+                                          "wiki_link":  "Sandstorm!",
+                                          "duration_min":  20,
+                                          "starts_utc":  [
+                                                             "00:40",
+                                                             "01:40",
+                                                             "02:40",
+                                                             "03:40",
+                                                             "04:40",
+                                                             "05:40",
+                                                             "06:40",
+                                                             "07:40",
+                                                             "08:40",
+                                                             "09:40",
+                                                             "10:40",
+                                                             "11:40",
+                                                             "12:40",
+                                                             "13:40",
+                                                             "14:40",
+                                                             "15:40",
+                                                             "16:40",
+                                                             "17:40",
+                                                             "18:40",
+                                                             "19:40",
+                                                             "20:40",
+                                                             "21:40",
+                                                             "22:40",
+                                                             "23:40"
+                                                         ],
+                                          "chatlink":  "[&BIAHAAA=]",
+                                          "timer":  "lws2-dt",
+                                          "chatlink_waypoint":  "Dry Top Entry Waypoint"
+                                      }
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Crash Site (meta event)",
+                                       "title":  "Crash Site (meta event)",
+                                       "revid":  3221804,
+                                       "headings":  [
+                                                        "Event schedule",
+                                                        "Objectives",
+                                                        "Dynamic events"
+                                                    ],
+                                       "events":  [
+                                                      "Clear the jungle tendril and its roots",
+                                                      "Race against the Inquest to collect crystal shards for the Zephyrites",
+                                                      "Defeat Three-Toed Tootsie",
+                                                      "Protect the Maguuma Shaman as she casts a spell to cleanse the oasis",
+                                                      "Protect crash victims from encroaching vines",
+                                                      "Escort Rustbucket to the repair station",
+                                                      "Prevent skritt from stealing supplies",
+                                                      "Challenge and spar with Nochtli",
+                                                      "Slay the colocal queen",
+                                                      "Rescue the captive Zephyrites",
+                                                      "Defeat the champion N4-SR before the Inquest can lock down their base",
+                                                      "Protect Serene as she recovers crystals lost in the crash",
+                                                      "Drive the Mordrem away from the vine bridge planting area",
+                                                      "Shut down the Inquest experimentation into Aspect crystals",
+                                                      "Defeat the light-infused Inquest golem blocking passage to the ley line hub",
+                                                      "Gather insect parts from nearby beetles",
+                                                      "Defend the kite basket of supplies from the Inquest",
+                                                      "Rescue injured Zephyrites from the Inquest inside the mine and escort them outside",
+                                                      "Clear out the Mordrem infesting the ley line hub",
+                                                      "Clear Prosperity of jungle tendrils and Mordrem",
+                                                      "Defeat the Inquest's experimental Aspect suit"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Sandstorm!",
+                                       "title":  "Sandstorm!",
+                                       "revid":  3221806,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Dynamic events",
+                                                        "Event schedule",
+                                                        "[[Slay the rare creature]] schedule",
+                                                        "Related achievements",
+                                                        "Notes",
+                                                        "References"
+                                                    ],
+                                       "events":  [
+                                                      "Escort Haze to safety",
+                                                      "Carry and detonate explosives to demolish the cave-in debris while avoiding tunneling devourers",
+                                                      "Stop the skritt burglar before it escapes with the treasure",
+                                                      "Cull the encroaching dust mites threatening the Zephyrites",
+                                                      "Stop the skritt from stealing Zephyrite crystals and returning them to their queen",
+                                                      "Defeat the legendary giant before the sandstorm dissipates",
+                                                      "Protect Researcher Eway while he investigates inert dust mites",
+                                                      "Slay the rare creature (Sol Eater)",
+                                                      "Slay the rare creature (Sand Savage)",
+                                                      "Slay the rare creature (Bloodscale)",
+                                                      "Slay the rare creature (Grit)",
+                                                      "Slay the rare creature (Dune Soarer)",
+                                                      "Defeat the champion devourer queen",
+                                                      "Save the chickens trapped in the dust mite twister",
+                                                      "Defeat the dust mite twister!",
+                                                      "Defeat Queen Chrii'kkt IV and her royal subjects",
+                                                      "Defeat the dust monster!",
+                                                      "Defeat the giant beetle"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Prosperity Waypoint",
+                                           "id":  1914,
+                                           "chat_link":  "[&BHoHAAA=]",
+                                           "coord":  [
+                                                         37988.4,
+                                                         32717.8
+                                                     ],
+                                           "wiki_page":  "Prospect Valley",
+                                           "wiki_revid":  3170430
+                                       },
+                                       {
+                                           "name":  "Dry Top Entry Waypoint",
+                                           "id":  1920,
+                                           "chat_link":  "[&BIAHAAA=]",
+                                           "coord":  [
+                                                         38299.1,
+                                                         33089
+                                                     ],
+                                           "wiki_page":  "Prospect Valley",
+                                           "wiki_revid":  3170430
+                                       },
+                                       {
+                                           "name":  "Vine Bridge Waypoint",
+                                           "id":  1926,
+                                           "chat_link":  "[&BIYHAAA=]",
+                                           "coord":  [
+                                                         36895,
+                                                         32688.1
+                                                     ],
+                                           "wiki_page":  "Uplands Oasis",
+                                           "wiki_revid":  3186406
+                                       },
+                                       {
+                                           "name":  "Restoration Refuge Waypoint",
+                                           "id":  1928,
+                                           "chat_link":  "[&BIgHAAA=]",
+                                           "coord":  [
+                                                         37730.7,
+                                                         32727.2
+                                                     ],
+                                           "wiki_page":  "Treadrock Uplands",
+                                           "wiki_revid":  3170431
+                                       },
+                                       {
+                                           "name":  "Repair Station Waypoint",
+                                           "id":  1943,
+                                           "chat_link":  "[&BJcHAAA=]",
+                                           "coord":  [
+                                                         36713.1,
+                                                         32755.1
+                                                     ],
+                                           "wiki_page":  "Challenger Cliffs",
+                                           "wiki_revid":  3004333
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1186,
+                                         "name":  "Prospect Valley",
+                                         "coord":  [
+                                                       37927.6,
+                                                       32843.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1187,
+                                         "name":  "Treadrock Uplands",
+                                         "coord":  [
+                                                       37591,
+                                                       32581
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1188,
+                                         "name":  "Challenger Cliffs",
+                                         "coord":  [
+                                                       36919.8,
+                                                       33047.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1189,
+                                         "name":  "Cavern of the Shining Lights",
+                                         "coord":  [
+                                                       37218.3,
+                                                       33352.8
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1190,
+                                         "name":  "Unswept Uplands",
+                                         "coord":  [
+                                                       37222.2,
+                                                       32915.7
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1191,
+                                         "name":  "Uplands Oasis",
+                                         "coord":  [
+                                                       36955.4,
+                                                       32437.7
+                                                   ]
+                                     }
+                                 ]
+                 },
+                 {
+                     "key":  "sw",
+                     "map_id":  1015,
+                     "name":  "The Silverwastes",
+                     "timer":  "",
+                     "schedule":  [
+
+                                  ],
+                     "pages":  [
+                                   {
+                                       "requested":  "Foothold",
+                                       "title":  "Foothold",
+                                       "revid":  2972114,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Dynamic events",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Donate bandit crests to requisition additional camp services",
+                                                      "Retake Amber Sandfall from the Mordrem",
+                                                      "Defend Amber Sandfall and protect Lightbringer Osa from the Mordrem",
+                                                      "Repair the fort's walls by bringing rubble to the supply officer",
+                                                      "Escort supplies to Amber Sandfall",
+                                                      "Retake Blue Oasis from the Mordrem",
+                                                      "Defend Blue Oasis and protect Tactician Mansell from the Mordrem",
+                                                      "Escort supplies to Blue Oasis",
+                                                      "Retake Indigo Cave from the Mordrem",
+                                                      "Defend Indigo Cave and protect Magister Wiggs from the Mordrem",
+                                                      "Escort supplies to Indigo Cave",
+                                                      "Retake Red Rock Bastion from the Mordrem",
+                                                      "Defend Red Rock Bastion and protect Warmaster Gritblade from the Mordrem",
+                                                      "Escort supplies to Red Rock Bastion"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "The Breach",
+                                       "title":  "The Breach",
+                                       "revid":  3011000,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Dynamic events",
+                                                        "Rewards",
+                                                        "Dialogue",
+                                                        "Related achievements"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat Mordremoth's champion (Husk)",
+                                                      "Defeat Mordremoth's champions",
+                                                      "Defeat Mordremoth's champion (Thrasher)",
+                                                      "Defeat Mordremoth's champion (Troll)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Mordrem Vinewrath",
+                                       "title":  "Mordrem Vinewrath",
+                                       "revid":  3123444,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Rewards",
+                                                        "\"Bonus Reward!\" — When a champion is defeated",
+                                                        "Walkthrough",
+                                                        "Events",
+                                                        "Dialogue",
+                                                        "Related achievements",
+                                                        "Notes"
+                                                    ],
+                                       "events":  [
+                                                      "Protect the siege carrier and its ammunition (north)",
+                                                      "Protect the siege carrier and its ammunition (central)",
+                                                      "Protect the siege carrier and its ammunition (south)",
+                                                      "Defeat the Mordrem Vinewrath's champion (Beekeeper)",
+                                                      "Defeat the Mordrem Vinewrath's champion (Dark Wing)",
+                                                      "Defeat the Mordrem Vinewrath's champion (Mangler)"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   },
+                                   {
+                                       "requested":  "Time Out (meta event)",
+                                       "title":  "Time Out (meta event)",
+                                       "revid":  3127720,
+                                       "headings":  [
+                                                        "Objectives",
+                                                        "Dynamic events",
+                                                        "Related achievements",
+                                                        "Trivia"
+                                                    ],
+                                       "events":  [
+                                                      "Defeat the Mordrem champion (Tendril)",
+                                                      "Defeat the Mordrem champion (Wolf)",
+                                                      "Defeat the Mordrem champion (Vile Thrasher)",
+                                                      "Defeat the Mordrem champion (Husk)",
+                                                      "Defeat the Mordrem champion (Leeching Thrasher)",
+                                                      "Find and open nightmare pods within the Tangled Labyrinth"
+                                                  ],
+                                       "waypoints_named":  [
+
+                                                           ]
+                                   }
+                               ],
+                     "npcs":  [
+
+                              ],
+                     "near":  [
+
+                              ],
+                     "waypoints":  [
+                                       {
+                                           "name":  "Camp Resolve Waypoint",
+                                           "id":  1919,
+                                           "chat_link":  "[&BH8HAAA=]",
+                                           "coord":  [
+                                                         38451.1,
+                                                         31736.5
+                                                     ],
+                                           "wiki_page":  "Camp Resolve",
+                                           "wiki_revid":  3175005
+                                       },
+                                       {
+                                           "name":  "Hidden Depths Waypoint",
+                                           "id":  1964,
+                                           "chat_link":  "[&BKwHAAA=]",
+                                           "coord":  [
+                                                         37668.8,
+                                                         32070.6
+                                                     ],
+                                           "wiki_page":  "Sharp Valley",
+                                           "wiki_revid":  2893553
+                                       },
+                                       {
+                                           "name":  "Drydock Grotto Waypoint",
+                                           "id":  1978,
+                                           "chat_link":  "[&BLoHAAA=]",
+                                           "coord":  [
+                                                         38233.6,
+                                                         31107.6
+                                                     ],
+                                           "wiki_page":  "Northeastern Silverwastes",
+                                           "wiki_revid":  2966869
+                                       }
+                                   ],
+                     "sectors":  [
+                                     {
+                                         "id":  1196,
+                                         "name":  "Central Silverwastes",
+                                         "coord":  [
+                                                       37617,
+                                                       31656
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1197,
+                                         "name":  "Northwestern Silverwastes",
+                                         "coord":  [
+                                                       37266.7,
+                                                       31197.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1198,
+                                         "name":  "Southwestern Silverwastes",
+                                         "coord":  [
+                                                       37125.8,
+                                                       31701.3
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1199,
+                                         "name":  "Northern Silverwastes",
+                                         "coord":  [
+                                                       37776.7,
+                                                       31156
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1200,
+                                         "name":  "Sharp Valley",
+                                         "coord":  [
+                                                       37569.3,
+                                                       32030.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1201,
+                                         "name":  "Camp Resolve",
+                                         "coord":  [
+                                                       38397.8,
+                                                       31772.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1202,
+                                         "name":  "Desperate Passage",
+                                         "coord":  [
+                                                       37181.4,
+                                                       31003.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1203,
+                                         "name":  "Southeastern Silverwastes",
+                                         "coord":  [
+                                                       38021.5,
+                                                       31747
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1204,
+                                         "name":  "Northeastern Silverwastes",
+                                         "coord":  [
+                                                       38194.7,
+                                                       31330.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1211,
+                                         "name":  "Tangled Labyrinth",
+                                         "coord":  [
+                                                       37013.4,
+                                                       31877.5
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1212,
+                                         "name":  "Quarrel Gully",
+                                         "coord":  [
+                                                       36794.2,
+                                                       31791.9
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1213,
+                                         "name":  "The Sealed Cavern",
+                                         "coord":  [
+                                                       37170.4,
+                                                       30898
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1214,
+                                         "name":  "Far Silverwastes",
+                                         "coord":  [
+                                                       37860.7,
+                                                       30864
+                                                   ]
+                                     },
+                                     {
+                                         "id":  1215,
+                                         "name":  "Vinewrath Tangle",
+                                         "coord":  [
+                                                       36890,
+                                                       31415.5
+                                                   ]
+                                     }
+                                 ]
+                 }
+             ],
+    "warnings":  [
+
+                 ]
+}
