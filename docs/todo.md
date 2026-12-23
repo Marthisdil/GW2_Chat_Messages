@@ -208,6 +208,26 @@ repository automatically instead of opening GitHub in a browser.
 themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
 at least behind an explicit opt-in on each report, until the privacy side is settled.
 
+### f) Addon text bugs found by the wiki audit, A1-A5 (added 2026-12-23, owner)
+
+In-app help texts that no longer match what the addon does. Found while checking the wiki against
+the code at `f94629b` (noted as A1-A5 in the untracked `docs/wiki-audit-handoff.md`; line numbers
+are from that commit). The wiki itself was fixed in #302.
+
+- **A1** (`src/Ui.cpp:10395`): the help for **Wait until I've finished typing in chat** names Send
+  now and the quick menu, but on-screen buttons wait too.
+- **A2** (`src/Ui.cpp:1238`): the Send log window's first line leaves out on-screen buttons.
+- **A3** (`src/Ui.cpp:8752` and `:6177`): the tooltips of both search boxes don't mention notes.
+- **A4** (`src/Ui.cpp:10499`): the map list's help leaves out the refresh after a game update.
+- **A5** (`src/Ui.cpp:4541`, `:10458`, and the text file link's help): texts name a "Lines tab" or
+  "Raw text tab". They aren't tabs any more: it's **Edit the lines as:** in the **Advanced**
+  section.
+
+Fixing them changes `T("...")` texts, so it needs `tools\localization.ps1 -Write` and new German,
+French and Spanish texts.
+
+**Advanced option?** **No:** text fixes, not a feature.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
