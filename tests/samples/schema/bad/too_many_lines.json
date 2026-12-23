@@ -1,0 +1,220 @@
+{
+  "must_fail_at": "$.root.children[0].lines",
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "0"
+          },
+          {
+            "channel": "say",
+            "message": "1"
+          },
+          {
+            "channel": "say",
+            "message": "2"
+          },
+          {
+            "channel": "say",
+            "message": "3"
+          },
+          {
+            "channel": "say",
+            "message": "4"
+          },
+          {
+            "channel": "say",
+            "message": "5"
+          },
+          {
+            "channel": "say",
+            "message": "6"
+          },
+          {
+            "channel": "say",
+            "message": "7"
+          },
+          {
+            "channel": "say",
+            "message": "8"
+          },
+          {
+            "channel": "say",
+            "message": "9"
+          },
+          {
+            "channel": "say",
+            "message": "10"
+          },
+          {
+            "channel": "say",
+            "message": "11"
+          },
+          {
+            "channel": "say",
+            "message": "12"
+          },
+          {
+            "channel": "say",
+            "message": "13"
+          },
+          {
+            "channel": "say",
+            "message": "14"
+          },
+          {
+            "channel": "say",
+            "message": "15"
+          },
+          {
+            "channel": "say",
+            "message": "16"
+          },
+          {
+            "channel": "say",
+            "message": "17"
+          },
+          {
+            "channel": "say",
+            "message": "18"
+          },
+          {
+            "channel": "say",
+            "message": "19"
+          },
+          {
+            "channel": "say",
+            "message": "20"
+          },
+          {
+            "channel": "say",
+            "message": "21"
+          },
+          {
+            "channel": "say",
+            "message": "22"
+          },
+          {
+            "channel": "say",
+            "message": "23"
+          },
+          {
+            "channel": "say",
+            "message": "24"
+          },
+          {
+            "channel": "say",
+            "message": "25"
+          },
+          {
+            "channel": "say",
+            "message": "26"
+          },
+          {
+            "channel": "say",
+            "message": "27"
+          },
+          {
+            "channel": "say",
+            "message": "28"
+          },
+          {
+            "channel": "say",
+            "message": "29"
+          },
+          {
+            "channel": "say",
+            "message": "30"
+          },
+          {
+            "channel": "say",
+            "message": "31"
+          },
+          {
+            "channel": "say",
+            "message": "32"
+          },
+          {
+            "channel": "say",
+            "message": "33"
+          },
+          {
+            "channel": "say",
+            "message": "34"
+          },
+          {
+            "channel": "say",
+            "message": "35"
+          },
+          {
+            "channel": "say",
+            "message": "36"
+          },
+          {
+            "channel": "say",
+            "message": "37"
+          },
+          {
+            "channel": "say",
+            "message": "38"
+          },
+          {
+            "channel": "say",
+            "message": "39"
+          },
+          {
+            "channel": "say",
+            "message": "40"
+          },
+          {
+            "channel": "say",
+            "message": "41"
+          },
+          {
+            "channel": "say",
+            "message": "42"
+          },
+          {
+            "channel": "say",
+            "message": "43"
+          },
+          {
+            "channel": "say",
+            "message": "44"
+          },
+          {
+            "channel": "say",
+            "message": "45"
+          },
+          {
+            "channel": "say",
+            "message": "46"
+          },
+          {
+            "channel": "say",
+            "message": "47"
+          },
+          {
+            "channel": "say",
+            "message": "48"
+          },
+          {
+            "channel": "say",
+            "message": "49"
+          },
+          {
+            "channel": "say",
+            "message": "50"
+          }
+        ]
+      }
+    ]
+  }
+}

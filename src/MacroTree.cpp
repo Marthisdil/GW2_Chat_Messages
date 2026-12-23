@@ -118,7 +118,7 @@ namespace MacroTree
         }
 
         // The fields each object of the format knows. Anything else is a newer version's, kept in
-        // Extra and written back.
+        // Extra and written back. A new one also goes into docs/macros.schema.json (SavedFields).
         constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned", "chains"};
         constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
@@ -584,6 +584,20 @@ namespace MacroTree
         for (size_t i = 0; i < static_cast<size_t>(EChannel::Count); i++)
             if (aKey == kChannels[i].Key) return static_cast<EChannel>(i);
         return EChannel::Current;
+    }
+
+    std::vector<std::string> SavedFields(ESavedObject aObject)
+    {
+        switch (aObject)
+        {
+            case ESavedObject::File:      return {std::begin(kTopKeys), std::end(kTopKeys)};
+            case ESavedObject::Root:      return {std::begin(kRootKeys), std::end(kRootKeys)};
+            case ESavedObject::Chains:    return {std::begin(kChainsKeys), std::end(kChainsKeys)};
+            case ESavedObject::Item:      return {std::begin(kNodeKeys), std::end(kNodeKeys)};
+            case ESavedObject::Line:      return {std::begin(kLineKeys), std::end(kLineKeys)};
+            case ESavedObject::TrashItem: return {std::begin(kTrashKeys), std::end(kTrashKeys)};
+        }
+        return {};
     }
 
     json NodeToJson(const Node& aNode) { return NodeJson(aNode); }

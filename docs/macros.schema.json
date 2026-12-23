@@ -1,0 +1,327 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/macros.schema.json",
+  "title": "GW2 Chat Messages library or export",
+  "description": "The file format of macros.json (the library, its .bak and its backups) and of .json exports of the Guild Wars 2 addon GW2 Chat Messages, formats 1 and 2. A file that passes loads with nothing dropped or repaired, except for what a schema can't check: ids that repeat, siblings with the same name, folders nested more than 6 deep, and the limits on unknown fields. The addon reads more than this: it repairs a file that breaks a rule here and says what it changed. Unknown fields are allowed on every object: they belong to a newer version, and the addon keeps them (at most 32 per object, 8 levels deep, 256 values) and writes them back. The rules behind it: docs/design.md, \"Saved files\".",
+  "type": "object",
+  "required": ["format", "root"],
+  "properties": {
+    "format": {
+      "description": "The format number. 1: no chains. 2: format 1 plus \"chains\". It only goes up for a change an older version would read wrongly; new fields and channels don't change it. A higher number is a newer version's file, which this schema doesn't describe.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "saved_by": {
+      "description": "The addon version that wrote the file (\"2026.12.16.0000\"), or the name of another tool.",
+      "type": "string",
+      "maxLength": 64
+    },
+    "kind": {
+      "description": "\"library\": macros.json or a backup. \"export\": some folders, macros and chains to share.",
+      "type": "string",
+      "enum": ["library", "export"]
+    },
+    "root": {
+      "description": "The library: folders and macros.",
+      "type": "object",
+      "required": ["children"],
+      "properties": {
+        "children": { "$ref": "#/definitions/libraryItems" }
+      }
+    },
+    "chains": {
+      "description": "The Chains section: chains, and folders of chains. Left out when there are none. Needs format 2.",
+      "type": "object",
+      "required": ["children"],
+      "properties": {
+        "children": { "$ref": "#/definitions/chainItems" },
+        "trash": {
+          "description": "Chains, folders of chains and chains' macros in the trash bin, newest first. Library only.",
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/definitions/trashEntry" },
+              { "properties": { "item": { "$ref": "#/definitions/chainTrashItem" } } }
+            ]
+          }
+        }
+      }
+    },
+    "trash": {
+      "description": "Library folders and macros in the trash bin, newest first. Library only: never imported.",
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "#/definitions/trashEntry" },
+          { "properties": { "item": { "$ref": "#/definitions/libraryItem" } } }
+        ]
+      }
+    },
+    "pinned": {
+      "description": "Ids of the favourites pinned to the top of the quick menu, in order. Library only.",
+      "type": "array",
+      "maxItems": 10,
+      "uniqueItems": true,
+      "items": { "$ref": "#/definitions/id" }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "required": ["chains"] },
+      "then": { "properties": { "format": { "minimum": 2 } } }
+    },
+    {
+      "if": { "required": ["kind"], "properties": { "kind": { "const": "export" } } },
+      "then": {
+        "properties": {
+          "trash": false,
+          "pinned": false,
+          "chains": { "properties": { "trash": false } }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "id": {
+      "description": "A 64-bit number in hex, 16 digits as written, unique in the file. An item without one gets a new one, and an import always gives new ids.",
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{1,16}$"
+    },
+    "libraryItems": {
+      "description": "In the order shown when the library is arranged by hand. Two folders, or two macros, in one place can't share a name (upper and lower case count as the same).",
+      "type": "array",
+      "items": { "$ref": "#/definitions/libraryItem" }
+    },
+    "libraryItem": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["folder", "macro"] } },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "folder" } } },
+          "then": { "$ref": "#/definitions/folder" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "macro" } } },
+          "then": { "$ref": "#/definitions/macro" }
+        }
+      ]
+    },
+    "chainItems": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/chainItem" }
+    },
+    "chainItem": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["folder", "chain"] } },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "folder" } } },
+          "then": { "$ref": "#/definitions/chainFolder" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "chain" } } },
+          "then": { "$ref": "#/definitions/chain" }
+        }
+      ]
+    },
+    "chainTrashItem": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["folder", "chain", "macro"] } },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "enum": ["folder", "chain"] } } },
+          "then": { "$ref": "#/definitions/chainItem" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "macro" } } },
+          "then": { "$ref": "#/definitions/chainStep" }
+        }
+      ]
+    },
+    "item": {
+      "description": "What folders, chains and macros have in common.",
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "type": "string" },
+        "id": { "$ref": "#/definitions/id" },
+        "name": {
+          "description": "At most 100 bytes of UTF-8 (so fewer characters when some aren't plain ASCII).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "favourite": {
+          "description": "In the quick menu's Favourites. Not in exports, and not used in the Chains section.",
+          "type": "boolean"
+        },
+        "colour": {
+          "description": "The colour of a folder's or chain's name: a key of the addon's palette, never RGB. A key the addon doesn't know is kept and drawn in the default colour.",
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,24}$",
+          "examples": ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"]
+        },
+        "game_modes": {
+          "description": "Where it's active. Left out (or empty): in every game mode. A folder's or chain's filter also limits everything inside it.",
+          "type": "array",
+          "items": { "type": "string", "enum": ["pve", "wvw", "pvp"] }
+        },
+        "map_ids": {
+          "description": "The maps it's active on (ids from the GW2 API's /v2/maps). Left out: on every map.",
+          "type": "array",
+          "maxItems": 50,
+          "items": { "type": "integer", "minimum": 1, "maximum": 2147483647 }
+        }
+      }
+    },
+    "folder": {
+      "description": "A library folder. At most 6 folder levels: the addon reads deeper ones, but nothing more can be added in them.",
+      "allOf": [{ "$ref": "#/definitions/item" }],
+      "required": ["children"],
+      "properties": {
+        "expanded": { "description": "Shown open in the library.", "type": "boolean" },
+        "children": { "$ref": "#/definitions/libraryItems" }
+      }
+    },
+    "chainFolder": {
+      "description": "A folder of chains. A chain counts as a level too, so at most 5 folders above it.",
+      "allOf": [{ "$ref": "#/definitions/item" }],
+      "required": ["children"],
+      "properties": {
+        "expanded": { "description": "Shown open in the library.", "type": "boolean" },
+        "children": { "$ref": "#/definitions/chainItems" }
+      }
+    },
+    "chain": {
+      "description": "A chain: macros sent one at a time, in this order.",
+      "allOf": [{ "$ref": "#/definitions/item" }],
+      "required": ["children"],
+      "properties": {
+        "expanded": { "description": "Shown open in the library.", "type": "boolean" },
+        "chain_note": {
+          "description": "What the chain is for. Never sent. Not called \"note\", which is a macro's.",
+          "allOf": [{ "$ref": "#/definitions/noteText" }]
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/chainStep" }
+        }
+      }
+    },
+    "macro": {
+      "allOf": [{ "$ref": "#/definitions/item" }],
+      "required": ["lines"],
+      "properties": {
+        "lines": {
+          "description": "Sent in this order, each to its own channel.",
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/definitions/line" }
+        },
+        "link_file": {
+          "description": "The text file the macro is kept in step with: a path on the player's PC. Never in an export, and dropped by an import.",
+          "type": "string"
+        },
+        "hotkey": {
+          "description": "In English, whatever the addon's language, with the modifiers in this order: \"Ctrl+Alt+Shift+R\". An import leaves it out unless the player asks to keep hotkeys.",
+          "type": "string",
+          "pattern": "^(Ctrl\\+)?(Alt\\+)?(Shift\\+)?(Mouse [345]|Backspace|Tab|Enter|Pause|Caps Lock|Escape|Space|Page Up|Page Down|End|Home|Left|Up|Right|Down|Print Screen|Insert|Delete|Num Lock|Scroll Lock|Num [-0-9*+./]|F([1-9]|1[0-9]|2[0-4])|[A-Z0-9]|[-;=,./`'\\[\\]\\\\]|Key 0x[0-9A-F]{2})$"
+        },
+        "cooldown_sec": {
+          "description": "Seconds before the hotkey sends the macro again. Left out: none.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "note": {
+          "description": "What the macro is for. Never sent.",
+          "allOf": [{ "$ref": "#/definitions/noteText" }]
+        },
+        "random_line": {
+          "description": "Each send picks one line at random instead of sending them all.",
+          "type": "boolean"
+        }
+      }
+    },
+    "chainStep": {
+      "description": "A macro in a chain. It has no hotkey. A cooldown, a favourite mark and random_line are ignored there: a step always sends every line.",
+      "type": "object",
+      "allOf": [{ "$ref": "#/definitions/macro" }],
+      "properties": {
+        "type": { "const": "macro" },
+        "hotkey": false
+      }
+    },
+    "noteText": {
+      "description": "At most 1000 bytes of UTF-8 and 10 lines, separated by \\n.",
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": "^[^\\n]*(\\n[^\\n]*){0,9}$"
+    },
+    "knownChannel": {
+      "description": "\"current\" types into whichever channel the game's chat is on. \"team\" is /team, \"guild\" the represented guild, \"guild1\" to \"guild6\" the guild slots.",
+      "enum": [
+        "current", "emote", "say", "map", "party", "squad", "team", "reply", "whisper",
+        "guild", "guild1", "guild2", "guild3", "guild4", "guild5", "guild6"
+      ]
+    },
+    "line": {
+      "type": "object",
+      "required": ["channel", "message"],
+      "properties": {
+        "channel": {
+          "description": "One of knownChannel, or a newer version's channel. A line for a channel the addon doesn't know is kept as it is and never sent. A tool that wants only today's channels can check against knownChannel as well.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "examples": ["say", "map", "party", "squad", "whisper"]
+        },
+        "message": {
+          "description": "The text, without a chat command. It can hold placeholders such as {map}. After they're filled in it must be at most 199 UTF-16 units (the game's limit), or it isn't sent. Control characters are read as spaces.",
+          "type": "string"
+        },
+        "whisper_to": {
+          "description": "The recipient, for \"whisper\": a character name or an account name.",
+          "type": "string",
+          "maxLength": 29
+        },
+        "squad_broadcast": {
+          "description": "For \"squad\": send it as a squad broadcast. Left out: false.",
+          "type": "boolean"
+        }
+      }
+    },
+    "trashEntry": {
+      "description": "One item in the trash bin and where it came from.",
+      "type": "object",
+      "required": ["item"],
+      "properties": {
+        "item": { "type": "object" },
+        "from_ids": {
+          "description": "The folders it was in, top level first. Empty: the top level. As many as from_names.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/id" }
+        },
+        "from_names": {
+          "description": "The names of those folders, in the same order.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "from_index": {
+          "description": "Its place in that folder, from 0.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "deleted_at": {
+          "description": "UTC.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      }
+    }
+  }
+}

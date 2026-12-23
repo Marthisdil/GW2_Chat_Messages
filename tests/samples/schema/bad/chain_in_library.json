@@ -1,0 +1,27 @@
+{
+  "must_fail_at": "$.root.children[0].type",
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "chain",
+        "id": "0000000000000020",
+        "name": "Boss",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000011",
+            "name": "Hello",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "Hello!"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

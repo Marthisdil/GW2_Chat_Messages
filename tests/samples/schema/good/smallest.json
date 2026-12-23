@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ]
+      }
+    ]
+  }
+}

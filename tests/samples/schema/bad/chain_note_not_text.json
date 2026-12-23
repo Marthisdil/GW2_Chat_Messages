@@ -1,0 +1,33 @@
+{
+  "must_fail_at": "$.chains.children[0].chain_note",
+  "format": 2,
+  "kind": "export",
+  "root": {
+    "children": []
+  },
+  "chains": {
+    "children": [
+      {
+        "type": "chain",
+        "id": "0000000000000020",
+        "name": "Boss",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000011",
+            "name": "Hello",
+            "lines": [
+              {
+                "channel": "say",
+                "message": "Hello!"
+              }
+            ]
+          }
+        ],
+        "chain_note": [
+          "a"
+        ]
+      }
+    ]
+  }
+}

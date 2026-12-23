@@ -1,0 +1,24 @@
+{
+  "must_fail_at": "$.root.children[0].game_modes[1]",
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ],
+        "game_modes": [
+          "pve",
+          "raid"
+        ]
+      }
+    ]
+  }
+}

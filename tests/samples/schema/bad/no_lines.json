@@ -1,0 +1,14 @@
+{
+  "must_fail_at": "$.root.children[0]",
+  "format": 1,
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello"
+      }
+    ]
+  }
+}

@@ -38,6 +38,17 @@ when it loads.
   so the newer file is never damaged. Update the addon to edit it.
 - Each file records which version of the addon saved it.
 
+## For tools that read or write these files
+
+The format of `macros.json` and of exported .json files is described by a
+[JSON Schema](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/docs/macros.schema.json),
+so a web editor or converter can check its files before you import them. With
+[check-jsonschema](https://pypi.org/project/check-jsonschema/), for example:
+
+```
+check-jsonschema --schemafile https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/macros.schema.json my-export.json
+```
+
 ## If `macros.json` can't be read
 
 The addon never overwrites a file it can't read. It renames it aside (so you can fix or recover
