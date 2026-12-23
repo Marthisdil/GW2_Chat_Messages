@@ -2216,7 +2216,8 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
 - The copied text has the addon name and version (with the build stamp and the Nexus version),
   a "System:" line (Windows or Wine, Nexus' and the addon's language; 2026-12-03), the local
   time, what was done, the error and where in game (mode and map), one per line. Unknown parts
-  are left out. `src/HostInfo.*` finds the Nexus version (the file version of the DLL that holds
+  are left out, and an account name in a path (`C:\Users\Name`) is written as `...`
+  (`ReportForm::HideUserNames`, 2026-12-23). `src/HostInfo.*` finds the Nexus version (the file version of the DLL that holds
   Nexus' API functions, read once on the writer thread: Nexus has no version call) and the
   system (ntdll's `RtlGetVersion`, and Wine's `wine_get_version` / `wine_get_host_version`
   exports, at load, no disk). The game's own language isn't known to addons.
@@ -2234,14 +2235,13 @@ tested in `tests/ErrorReportTests.cpp`), window in `Ui.cpp`.)*
 - **Report it on GitHub?** (built 2026-11-30 from the todo list): every **Copy to clipboard**
   opens a small window of its own (`###chatmsg_report`, centred, not a pop-up), asked every time
   (owner: no "Don't ask again", Copy already means they want to report it). **Open the bug report
-  form** opens the built-in address
-  `https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml`
-  (`Storage::OpenWebPage`, https only) and closes it; **Not now** and the x close it. Nothing from
-  the error goes into the address: the user pastes it. It's drawn after the error window and kept
+  form** opens the addon's own form with the copied error in it (since 2026-12-23: "Reports from
+  the game"; before, it opened an empty GitHub form to paste into) and closes the question;
+  **Not now** and the x close it. It's drawn after the error window and kept
   in front of it (not over an open pop-up); while the error is a pop-up inside the Name pop-up
-  (a modal), it waits until that closes. The text says a GitHub account is needed and that in
-  full screen the browser opens behind the game (Alt+Tab). Not behind Advanced options: errors
-  are for everyone, and it only opens an address after a click. The issue forms and how reports
+  (a modal), it waits until that closes. The text says a GitHub account is needed and that nothing
+  is sent before **Submit**. Not behind Advanced options: errors
+  are for everyone, and it only opens a form after a click. The issue forms and how reports
   are handled: `docs/issues.md`.
 - Not errors, so they stay where they are: good news (exported, sent), warnings next to what they
   are about (line length, whisper recipient, hotkey conflicts, link state, import notes), and the
@@ -2478,20 +2478,82 @@ added by the owner the same day); all in `Ui.cpp`'s `DrawToolbar`.)*
   row (`UiFont::Row`), so it moves to the next line with the gear when the window is narrow.
   Its tooltip: "Help: report a problem, suggest a feature, or read the FAQ and the wiki."
 - **The menu** (`##help_menu`, the pop-up style of **Import and export**: `BeginPopup` and
-  `MenuItem`, opened at the main window's ID level) has four links, each opened in the browser by
-  `Storage::OpenWebPage` (`https://` only), with a tooltip saying what opens and showing the
-  address:
-  1. **Report a problem**: the bug report form (`kReportIssueUrl`, the same address as the error
-     window's "Report it on GitHub?");
-  2. **Suggest a feature**: the idea form (`kSuggestIdeaUrl`, `.github/ISSUE_TEMPLATE/idea.yml`);
+  `MenuItem`, opened at the main window's ID level) has four entries:
+  1. **Report a problem** and
+  2. **Suggest a feature** open the addon's own form (since 2026-12-23: "Reports from the game",
+     below);
   3. **FAQ**: the wiki's FAQ page (`kFaqUrl`);
   4. **Wiki**: the wiki's Home page (`kWikiUrl`).
-  The addresses are built in; nothing from the library, the settings or the game goes into them.
-- **Advanced options (owner, 2026-12-12):** **not** behind the box. It's help for everyone, sends
-  none of the user's data, and touches no input. The same four links show with the box off (the
-  default) and on.
+  The last two are built-in addresses, opened by `Storage::OpenWebPage` (`https://` only), with a
+  tooltip showing the address; nothing from the library, the settings or the game goes into them.
+- **Advanced options (owner, 2026-12-12):** **not** behind the box. It's help for everyone and
+  touches no input. The same four entries show with the box off (the default) and on.
 - **Saved files:** no change. **Render-thread budget:** one more button per frame (and its
   tooltip while hovered); the menu's four items are drawn only while it's open.
+
+## Reports from the game
+
+*(Decided by the owner and built 2026-12-23 from the todo list (section 1, "Send a bug report or
+feature request from the game"); `src/ReportForm.*` (the rules, unit tested in
+`tests/ReportFormTests.cpp`), `Storage::OpenReportForm`, and the window in `Ui.cpp`.)*
+
+**Report a problem** and **Suggest a feature** (Help menu), and the question after an error's
+**Copy to clipboard**, open a form in the addon. Its button opens GitHub's issue form in the
+browser, filled in. **The addon submits nothing:** no token, no server; the player checks the
+page, signs in if needed, adds pictures and submits it there.
+
+- **What the player types** (bug): a title (an error's own text to start with), what happened,
+  the steps, how often. For an idea: a title, the idea, why. All of it can be left empty and filled
+  in on GitHub, which insists on the required fields.
+- **What the addon fills in** (bug): the version, build, Nexus version and time (with the offset
+  from UTC) always; and, each with a tick, its whole text shown and an **Edit** button: the error
+  (the same text as **Copy to clipboard**), the settings the form asks for (text size, languages,
+  Advanced options, the system), the setup check and the last 10 sends. After a failed send all
+  are ticked; after another error the setup check and the sends are offered but not ticked; without
+  an error they're ticked. An idea only carries the version.
+- **Privacy:** what's on the form is exactly what goes along, and nothing leaves the PC before the
+  click. No text of a macro's lines, whisper names, character or account names, or API keys are
+  gathered. Names of macros and folders, and hotkeys, can be in the error, the setup check and the
+  sends, and an error can quote the placeholder it's about: that's why they're shown and can be
+  edited. An account name in a path is replaced by `...`. The form says everyone can read a report.
+- **The fields** are the `id`s in `.github/ISSUE_TEMPLATE/`. GitHub fills in text fields only
+  (its docs: "custom text fields"; players report that dropdowns and checkboxes stay empty), so
+  **How often** became a text field there. The macro's lines and the pictures are never filled in.
+- **The limits** (measured 2026-12-23, not signed in):
+
+  | Step | Worked | Failed |
+  |---|---|---|
+  | GitHub's form address | 6,789 characters | 6,889 (error 500; 414 from about 8,200) |
+  | Its sign-in page: `login?return_to=` + the address encoded again | 6,446 | 6,586 (error 500) |
+  | Windows (`ShellExecuteW`, Chrome) | 6,598 | not reached |
+
+  Encoding twice makes a line break 5 characters and a `★` 15, so the sign-in page is often the
+  first to fail. The caps are **5,000** for the address and **5,500** for the sign-in address, both
+  checked, with room for what a signed-in browser adds.
+- **Too long:** parts go in whole, the most important first: what happened, the steps, the error,
+  the settings, the setup check, the last sends. One that doesn't fit is left out and a smaller one
+  after it may still go in. The form names what's missing, the button puts the **whole** report on
+  the clipboard, and the error field says to paste it there. When everything fits, the clipboard
+  isn't touched. **Copy it all** is there for a page that comes up empty (after signing in).
+- **The address is built from untrusted text,** so: two built-in form addresses; every value
+  percent-encoded, all but letters, digits and `-_.~`; control, direction-changing and invisible
+  characters taken out first; no ``` in what the addon gathered (GitHub shows it as a code block).
+  `Storage::OpenReportForm` opens it only if `ReportForm::IsFormAddress` accepts every character:
+  one of the two addresses, known fields, each once, valid escapes, within the cap.
+- **If Windows can't open it,** the report goes on the clipboard and the error window gives the
+  form's plain address.
+- **What the player did is kept** (in memory only) when the window is closed, until the page was
+  opened: the words, the edits, the ticks and the error. Opened again from the menu, only the
+  gathered texts the player didn't change are brought up to date (`ReportForm::Renew`), so nothing
+  taken out comes back. A report nobody touched is gathered from scratch. A new error replaces the
+  gathered parts, and the title and time unless the player changed them.
+- **The setup check is run** when the form opens (as **Check now** does; its folder test is on the
+  writer thread). The list in the form is taken again when the answers are back, unless the player
+  changed it, is editing it, or has opened the page.
+- **Advanced options (owner, 2026-12-23):** no. **Saved files:** no change. **Render-thread
+  budget:** the window is drawn only while it's open; the address is made again only after a
+  change; the sends are gathered once, on the click, from memory, and the setup check's text
+  again only when its list was built again. No disk or network on the render thread; `ShellExecuteW` runs on the click, as for every link.
 
 ## Waiting for chat
 

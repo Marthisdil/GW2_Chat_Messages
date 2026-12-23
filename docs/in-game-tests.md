@@ -124,14 +124,14 @@ current build.
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
 | 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | Not run yet | Before |
-| 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). All new (2026-12-12). | Done: AI1 and AI2 passed (`107273f`). | Done |
+| 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asks for a **Copy** button for each command with the full command to paste into a PowerShell window, placed under the step it belongs to instead of all at the bottom, and the same for every other check with local commands to copy (a request for the main session, see the report). J14 and J15 (share codes, new 2026-12-22) not run yet. | Can wait |
 | 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `packs/heart-of-thorns.json` and `packs/world-bosses.json` from the branch or `main`, Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22); AS5 and AS6 (the other ten packs) new (2026-12-23). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 to AS6 not run yet. | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
-| 35 | N. The error window | 3 | A3. N4 (new): a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | Done: N1 to N5 passed (`2ca43dd`). | Done |
+| 35 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | N1 to N3 and N5 passed (`2ca43dd`, in Done). N4 re-test (2026-12-23: the form in the game). | Can wait |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
 | 37 | S. Advanced options | 3 | K1 (`test.txt` linked to `Two`), F9 (`Say`'s cooldown). | S4 passed (`44fe326`, in Done). S1 to S3 not run yet. | Can wait |
 | 38 | AL. Pin to Favourites | 3 | A3's `Test` folder (`Say`, `Two`, `Whisper`, `Fill`), room for 10 favourites. AL5: ten favourites in all. AL6: the trash bin on. AL8: Advanced options on. AL9: a text editor for `macros.json` with the game closed. All new (2026-12-15). | Not run yet | Can wait |
@@ -1156,7 +1156,48 @@ the cursor.
 
 ### AI. Help menu
 
-AI1 and AI2 passed (`107273f`): their text is in [Done](#done-passed-checks).
+AI1 and AI2 passed (`107273f`): their text is in [Done](#done-passed-checks). AI3 to AI7 are new
+(2026-12-23): **Report a problem** and **Suggest a feature** open a form here in the game. You need a
+web browser and your GitHub account. **Never submit the issue** in these checks: close the page.
+
+**AI3. The form shows everything.** *(new, 2026-12-23)* With **Advanced options** off, click **?** >
+**Report a problem**: a form opens in front, with **When it happened** filled in (your time and the
+offset from UTC). At the bottom, **Your settings**, **Setup check** and (after at least one send)
+**Your last sends** are ticked, with their whole text under them. Check that no line's text, whisper
+name, character name or account name is in them. Then:
+- untick a part: its text goes; tick it: it's back. **Edit**, change a word, **Done**: the change
+  shows;
+- type fast in every box, with accents and Enter in the big ones: no letter is lost and nothing
+  reaches the game. Your hotkeys don't fire while you type;
+- close it with the x and open it again: what you typed, the word you changed and what you unticked
+  are as you left them. Click **Report a problem** while it's open: it only comes to the front;
+- right after starting the game, before using **Check my setup**: a moment after the form opens, its
+  **Setup check** says whether the addon folder can be written, with no "checking..." left in it;
+- turn **Advanced options** on: the form is the same, and a new report says "Advanced options: on".
+
+**AI4. GitHub's form, filled in (signed in).** *(new, 2026-12-23)* Be signed in to GitHub in your
+browser. Fill in every box of the form, with `ü`, `★`, `&`, `#`, `%` and a line break in **What
+happened**, and click **Open it on GitHub**. The browser opens the **Bug report** form with the
+title ("[Bug] " and yours), **Error report**, version, build, Nexus version, time, what happened, the
+steps, **How often** and the settings filled in, exactly as in the game. The form in the game says
+it's open in your browser. Your clipboard is as it was. (**How often** and the new texts only work once
+this change is on `main`: GitHub reads the forms from there.)
+
+**AI5. GitHub's form after signing in.** *(new, 2026-12-23)* Sign out of GitHub in the browser (or
+make a private window your default browser's front window) and do AI4 again: GitHub asks you to sign
+in first. After signing in (with your second step, if you use one) the form is still filled in. If it
+isn't: note it, and check that **Copy it all** in the game and Ctrl+V in **Error report** gives the
+whole report.
+
+**AI6. Too long.** *(new, 2026-12-23)* Paste a long text (about 6,000 characters) into **What
+happened**: the yellow line at the bottom names what's too long to fill in. **Open it on GitHub**: the
+page opens with the rest filled in, and Ctrl+V gives the whole report. Make the long text shorter
+again: the yellow line goes.
+
+**AI7. Suggest a feature, and text sizes.** *(new, 2026-12-23)* **?** > **Suggest a feature**: title,
+idea and why; the page opens as **Idea or request** with them and the version filled in. At the
+smallest and the biggest text size, and with the window made small, every box and button of both
+forms can be reached. In German, the forms' texts fit.
 
 ### Z. Send log
 
@@ -1429,10 +1470,29 @@ the time changes once more. On a first start with no `maps.json`, the list is fe
 
 ### N. The error window
 
-Every N check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
+N1 to N3 and N5 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). N4 is due again.
 
 These look at the error window itself. The other sessions have already opened it many times:
 note anything odd you saw there too.
+
+**N4. Report it on GitHub.** *(re-test, 2026-12-23: the button opens a form in the game with the error
+in it)* Make an error (N1's `test` folder). Click **Copy to clipboard**: a small **Report it on
+GitHub?** window opens in front of the error window, in the middle of the screen, saying the error is
+copied, that a form opens here in the game and that nothing is sent before you submit it on GitHub.
+Then:
+- click the error window or the library: the question stays in front; **Not now** closes it,
+  and the error window is still there;
+- **Copy to clipboard** again: it asks again; **Open the bug report form**: the question closes and
+  the **Report a problem** form opens in front, its title the error's text, **The error** ticked with
+  the text you copied, and **Setup check** and **Your last sends** there but not ticked;
+- make a send fail (press Escape while a long macro is sending) and report that: the setup check and
+  the last sends are ticked this time, and the title is the new error;
+- **Open it on GitHub**: the page has all of it. Don't submit it. In windowed full screen and in full
+  screen, the game keeps its keys and mouse after switching back (Alt+Tab), and nothing was typed
+  into the game;
+- make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
+  clipboard**: the question waits until you click **OK** in that error, then opens;
+- at the biggest text size: the question and its buttons fit.
 
 ### K. Text file links
 
@@ -1719,10 +1779,12 @@ P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach 
 R7
 Y5  Y7  Y10
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
+AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 J9  J14  J15 (did a cut-off code ever list anything?):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
+N4
 K1  K2  K3  K4  K5  K6  K7  K8  K9
 S1  S2  S3
 AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
@@ -1932,7 +1994,6 @@ Progress table.
 | N1 | Passed | `2ca43dd` | Looks and buttons. |
 | N2 | Passed | `2ca43dd` | Queue and the game. |
 | N3 | Passed | `2ca43dd` | Text size. |
-| N4 | Passed | `2ca43dd` | Report it on GitHub. |
 | N5 | Passed | `2ca43dd` | Check my setup from a failed send. |
 | S4 | Passed | `44fe326` | Off by default: with `"advanced_options"` deleted from `settings.json`, the box starts unticked. |
 | M1 | Passed | `44fe326` | The choices: **Nexus font** on a first run, the windows on screen, the sizes change within a frame (no entries noted). |
@@ -3072,22 +3133,6 @@ hotkeys back afterwards.
 
 **N3. Text size.** At the biggest text size the error window and its text get bigger and nothing
 is cut off.
-
-**N4. Report it on GitHub.** *(new, 2026-11-30)* Make an error (N1's `test` folder). Click **Copy
-to clipboard**: a small **Report it on GitHub?** window opens in front of the error window, in
-the middle of the screen, saying the error is copied, that the form opens in your web browser
-(a GitHub account is needed) and that in full screen the browser opens behind the game. Then:
-- click the error window or the library: the question stays in front; **Not now** closes it,
-  and the error window is still there;
-- **Copy to clipboard** again: it asks again; **Open the bug report form**: the browser opens
-  `github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml` (the **Bug
-  report** form; nothing from the error in the address) and the question closes. Paste with
-  Ctrl+V into **Error report**: the copied text is there. Don't submit it;
-- in windowed full screen and in full screen: the game keeps its keys and mouse after
-  switching back (Alt+Tab); nothing was typed into the game;
-- make a duplicate name in the **New folder** box (the error shows inside it), **Copy to
-  clipboard**: the question waits until you click **OK** in that error, then opens;
-- at the biggest text size: the window and its buttons fit.
 
 **N5. Check my setup from a failed send.** *(new, 2026-12-02)* Clear **Chat** in Nexus > Options
 > Game Keybinds (note your key first) and send a macro from the library:

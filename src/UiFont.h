@@ -23,6 +23,9 @@ namespace UiFont
     float Px(float aDesignPx);
     ImVec2 Px(float aDesignW, float aDesignH);
 
+    // The saved choice as it's stored ("nexus"), for a bug report.
+    const char* ChoiceKey();
+
     // The "Text size" dropdown. Saves the choice when it changes.
     void DrawCombo(const char* aLabel);
     float ComboWidth(const char* aLabel); // the dropdown with its label, for a Row

@@ -22,6 +22,7 @@
 #include "Localization.h"
 #include "MacroTree.h"
 #include "PathText.h"
+#include "ReportForm.h"
 #include "SettingsFile.h"
 #include "WorkQueue.h"
 
@@ -411,6 +412,11 @@ bool Storage::OpenWebPage(const char* aUrl)
     if (!aUrl || std::strncmp(aUrl, "https://", 8) != 0) return false;
     const std::wstring url = PathText::FromUtf8(aUrl).wstring();
     return ShellOpened(ShellExecuteW(nullptr, L"open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL));
+}
+
+bool Storage::OpenReportForm(const std::string& aUrl)
+{
+    return ReportForm::IsFormAddress(aUrl) && OpenWebPage(aUrl.c_str());
 }
 
 bool Storage::WriteJson(const fs::path& aFile, const nlohmann::json& aJson, bool aKeepBackup)

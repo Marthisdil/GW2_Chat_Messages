@@ -318,10 +318,10 @@ The buttons are in groups:
   **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see
   [Sending macros](Sending-Macros#send-log)).
-- **?** (Help): a menu of links, each opened in your web browser: **Report a problem** (the bug
-  report form, see [Reporting a problem](Reporting-a-Problem)), **Suggest a feature** (the idea
-  form), the **FAQ** and the **Wiki** (this wiki). Hover one to see its address. In full screen,
-  the browser opens behind the game: switch to it with Alt+Tab.
+- **?** (Help): a menu with **Report a problem** and **Suggest a feature**, which open a form here
+  in the game (see [Reporting a problem](Reporting-a-Problem)), and links to the **FAQ** and the
+  **Wiki** (this wiki), which open in your web browser. In full screen, the browser opens behind the
+  game: switch to it with Alt+Tab.
 - **The gear** (last): opens and closes the [Settings window](#settings).
 
 When the window is too narrow, the buttons that don't fit continue on the next line.

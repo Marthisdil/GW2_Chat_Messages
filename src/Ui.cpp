@@ -63,6 +63,7 @@
 #include "PasteRules.h"
 #include "PieTheme.h"
 #include "PieUi.h"
+#include "ReportForm.h"
 #include "Placeholders.h"
 #include "QuickLists.h"
 #include "QuickWindow.h"
@@ -447,6 +448,8 @@ namespace
     void ShowSetupCheck();              // opens the Settings window at it, and runs it
     void ShowAdvancedTab();             // opens the Settings window at its Advanced tab
     std::string SetupCheckText();       // the list as text, for the error report
+    std::string SetupListText();        // the last check's list as text: complete once its answers are back
+    uint32_t    SetupListGen();         // counts up when that list is built again
     void OpenSendLog();                 // the Send log window, below with sending
     std::string SendLogReportText();    // its last entries as text, for a send failure's report
     std::string ReportLanguages();      // "de, addon de": Nexus' language and ours, for the test report
@@ -898,20 +901,27 @@ namespace
                   Fmt(T("Windows couldn't open the web page. Copy this address into your browser: %s"), aUrl ? aUrl : ""));
     }
 
+    void OpenReportForm(ReportForm::EKind aKind, bool aFromError); // "Reports from the game" (below)
+
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
     // clicked. Its own small window, drawn after the error window and kept in front of it; while the
     // error is a pop-up inside the Name pop-up (a modal, which blocks other windows) it waits until
-    // that closes. It only opens this built-in address: nothing from the error goes into it, the
-    // user pastes the copied text into the form.
-    constexpr const char* kReportIssueUrl =
-        "https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=bug_report.yml";
+    // that closes. Its button opens the addon's own report form with the copied error in it.
     // The toolbar's Help (?) menu (docs/design.md, "Help menu"): built-in addresses only.
-    constexpr const char* kSuggestIdeaUrl =
-        "https://github.com/Marthisdil/GW2_Chat_Messages/issues/new?template=idea.yml";
     constexpr const char* kFaqUrl  = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/FAQ";
     constexpr const char* kWikiUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki";
     bool s_ReportAsk   = false; // the question is up (until answered or closed)
     bool s_ReportFocus = false; // bring it forward once, when Copy was clicked
+    // The error that was copied, for the report form: it may be gone from the queue by then.
+    ErrorReport::Report s_ReportError;
+    std::string         s_ReportErrorSends; // a send failure's last sends, as copied
+
+    // The version line of a copied error, "2026.12.17.1920 (build abc1234, ..., Nexus 2026.12.8)".
+    std::string ReportVersion()
+    {
+        return std::string(kVersionText) + " (build " + BuildStamp::Text() + ", Nexus " + HostInfo::NexusVersion() + ")";
+    }
+    std::string ReportSystem() { return HostInfo::System() + "; Nexus language " + ReportLanguages(); }
 
     // The first error and its buttons. Returns true when OK was clicked (that error is gone).
     bool DrawErrorBody()
@@ -930,11 +940,9 @@ namespace
         if (ImGui::Button(T("Copy to clipboard")))
         {
             // A send failed: "Check my setup"'s list and the last sends go with it (gathered now: no disk work).
-            ImGui::SetClipboardText(ErrorReport::ToText(e, std::string(kVersionText) + " (build " + BuildStamp::Text() +
-                                                            ", Nexus " + HostInfo::NexusVersion() + ")",
-                                                        e.SetupHint ? SetupCheckText() : std::string(),
-                                                        e.SetupHint ? SendLogReportText() : std::string(),
-                                                        HostInfo::System() + "; Nexus language " + ReportLanguages()).c_str());
+            s_ReportError      = e;
+            s_ReportErrorSends = e.SetupHint ? SendLogReportText() : std::string();
+            ImGui::SetClipboardText(ErrorReport::ToText(e, ReportVersion(), e.SetupHint ? SetupCheckText() : std::string(), s_ReportErrorSends, ReportSystem()).c_str());
             s_ErrorCopiedUntil = ImGui::GetTime() + 3.0;
             s_ReportAsk   = true; // then: report it on GitHub?
             s_ReportFocus = true;
@@ -1051,18 +1059,17 @@ namespace
             ImGui::PushTextWrapPos(0.0f);
             ImGui::TextUnformatted(T("The error is copied. Report it on GitHub, so it can be fixed?"));
             ImGui::Spacing();
-            ImGui::TextDisabled("%s", T("This opens the addon's bug report form in your web browser. Paste the error "
-                                        "into it (Ctrl+V) and add what you were doing. You need a GitHub account to send it."));
-            ImGui::TextDisabled("%s", T("In full screen, the browser opens behind the game: switch to it with Alt+Tab."));
+            ImGui::TextDisabled("%s", T("This opens a form here in the game with the error already in it. You see everything "
+                                        "that goes along, and nothing is sent until you press Submit on GitHub. You need a "
+                                        "(free) GitHub account."));
             ImGui::PopTextWrapPos();
             ImGui::Spacing();
             UiFont::Row row;
             if (ImGui::Button(T("Open the bug report form")))
             {
-                OpenWebPageOrError(kReportIssueUrl, T("Open the bug report form"));
+                OpenReportForm(ReportForm::EKind::Bug, true);
                 open = false;
             }
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", kReportIssueUrl);
             row.Next(UiFont::ButtonWidth(T("Not now")));
             if (ImGui::Button(T("Not now"))) open = false;
         }
@@ -4150,6 +4157,297 @@ namespace
     {
         return ImGui::InputTextMultiline(aLabel, aStr.data(), aStr.capacity() + 1, aSize,
                                          ImGuiInputTextFlags_CallbackResize, StringResizeCallback, &aStr);
+    }
+
+    // --- Reports from the game (ReportForm.h; docs/design.md, "Reports from the game") ----------
+    // The form behind "Report a problem", "Suggest a feature" and a copied error's question. It
+    // gathers what the addon knows, shows all of it, and opens GitHub's form with it filled in.
+    // Nothing leaves the PC before that click, and only the player submits it, on GitHub.
+
+    struct ReportDraft
+    {
+        ReportForm::Form Form;
+        ReportForm::Page Page;           // the address, made again only after a change (Dirty)
+        bool   Dirty      = true;
+        bool   Opened     = false;       // the page was opened: closing the window ends this report
+        bool   EditError  = false, EditSettings = false, EditSetup = false, EditSends = false;
+        double CopiedUntil = 0.0;
+        bool   Touched    = false;       // the player changed something: opened again, it goes on
+        uint32_t SetupGen = 0;           // SetupListGen of the setup check in it
+        std::string AutoSettings, AutoSetup, AutoSends; // the gathered texts as the addon put them (ReportForm::Renew)
+        std::string AutoTitle, AutoWhen; // what the addon filled in: replaced by the next report's, the player's own isn't
+    };
+    ReportDraft s_BugForm, s_IdeaForm; // what was typed is kept (in memory) until the page was opened
+    ReportForm::EKind s_ReportKind = ReportForm::EKind::Bug;
+    bool  s_ShowReportForm  = false;
+    bool  s_ReportFormFocus = false;
+    bool  s_ReportFormTop   = false; // a new report: scrolled to its start
+    float s_ReportFooterH   = 0.0f; // the buttons' height, as drawn last frame
+    UiFont::WindowFit s_ReportFormFit;
+
+    // This PC's offset from UTC, "(UTC+0100)": the owner reads the report somewhere else.
+    std::string UtcOffsetText()
+    {
+        const std::time_t now = std::time(nullptr);
+        std::tm local{};
+        localtime_s(&local, &now);
+        char buf[16];
+        std::strftime(buf, sizeof(buf), "%z", &local);
+        return std::string("(UTC") + buf + ")";
+    }
+
+    void OpenReportForm(ReportForm::EKind aKind, bool aFromError)
+    {
+        using namespace ReportForm;
+        ReportDraft& d = aKind == EKind::Idea ? s_IdeaForm : s_BugForm;
+        const bool upAlready = s_ShowReportForm && s_ReportKind == aKind;
+        s_ReportFormFocus = true;
+        if (upAlready && !aFromError) return; // open already, maybe with an error in it: only brought forward
+        if (d.Opened) d = ReportDraft{}; // that one was sent: a new report
+        Form& f = d.Form;
+        // Closed while it was being written: the player's words, edits and ticks stay, and the error
+        // too. Only a new error, or a report nobody touched, is gathered from scratch.
+        const bool goOn = d.Touched && !aFromError;
+        f.Kind    = aKind;
+        f.Version = kVersionText;
+        if (aKind == EKind::Bug)
+        {
+            const std::string nexus = HostInfo::NexusVersion();
+            f.Build = BuildStamp::Text();
+            f.Nexus = nexus == "unknown" ? std::string() : nexus;
+            const auto gather = [goOn](ReportForm::Extra& aExtra, std::string& aAuto, const std::string& aText, bool aTick)
+            {
+                const std::string text = Gathered(aText);
+                if (goOn) { Renew(aExtra, aAuto, text); return; }
+                aExtra = {text, aTick};
+                aAuto  = text;
+            };
+            gather(f.Settings, d.AutoSettings, std::string("Text size: ") + UiFont::ChoiceKey() + "\nLanguage: Nexus " + ReportLanguages() +
+                                   "\nAdvanced options: " + (s_AdvancedOn ? "on" : "off") + "\nSystem: " + HostInfo::System(), true);
+            std::string title, when = NowText();
+            if (aFromError)
+            {
+                const ErrorReport::Report& e = s_ReportError;
+                when    = e.When;
+                f.Error = {Gathered(ErrorReport::ToText(e, ReportVersion(), {}, {}, ReportSystem())), true};
+                title   = Gathered(e.Message);
+                std::replace(title.begin(), title.end(), '\n', ' ');
+                title = ChatLine::CutToUtf16(title, kMaxTitle);
+            }
+            else if (!goOn) f.Error = {};
+            when += " " + UtcOffsetText();
+            if (!goOn || f.Error.Text.empty()) // going on with an error's report: its title and time stay
+            {
+                if (f.Title.empty() || f.Title == d.AutoTitle) f.Title = title;
+                if (f.When.empty() || f.When == d.AutoWhen)    f.When  = when;
+                d.AutoTitle = title;
+                d.AutoWhen  = when;
+            }
+            // The setup and the last sends say why a send failed. For another error they're offered,
+            // not ticked; without an error the addon can't tell, so they're ticked.
+            const bool sendFailed = aFromError && s_ReportError.SetupHint;
+            RunSetupCheck(); // its answers come back in a moment: DrawReportForm takes them over
+            d.SetupGen = SetupListGen();
+            gather(f.Setup, d.AutoSetup, SetupListText(), sendFailed || !aFromError);
+            gather(f.Sends, d.AutoSends, sendFailed ? s_ReportErrorSends : SendLogReportText(), sendFailed || !aFromError);
+            d.EditError = d.EditSettings = d.EditSetup = d.EditSends = false;
+        }
+        d.Dirty          = true;
+        s_ReportKind     = aKind;
+        s_ShowReportForm = true;
+        s_ReportFormTop  = true;
+    }
+
+    // One text the addon gathered: a tick, and the text as it goes along (or a box to edit it in).
+    void DrawReportExtra(const char* aLabel, ReportForm::Extra& aExtra, bool& aEdit, bool& aChanged, const char* aHint = nullptr)
+    {
+        if (aExtra.Text.empty() && !aEdit) return;
+        ImGui::PushID(aLabel);
+        UiFont::Row row;
+        if (ImGui::Checkbox(aLabel, &aExtra.Include)) aChanged = true;
+        if (aHint && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", aHint);
+        if (aExtra.Include)
+        {
+            row.Next(UiFont::ButtonWidth(aEdit ? T("Done##report") : T("Edit##report")));
+            if (ImGui::SmallButton(aEdit ? T("Done##report") : T("Edit##report"))) aEdit = !aEdit;
+            if (aEdit)
+            {
+                if (InputStringMultiline("##text", aExtra.Text, ImVec2(-1.0f, ImGui::GetTextLineHeight() * 7.0f))) aChanged = true;
+            }
+            else
+            {
+                ImGui::Indent();
+                ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+                ImGui::TextUnformatted(aExtra.Text.c_str());
+                ImGui::PopStyleColor();
+                ImGui::Unindent();
+            }
+        }
+        ImGui::PopID();
+        ImGui::Spacing();
+    }
+
+    // A box of a few lines for the player's own words, under its question.
+    void DrawReportBox(const char* aId, const char* aQuestion, std::string& aText, bool& aChanged)
+    {
+        ImGui::TextUnformatted(aQuestion);
+        if (InputStringMultiline(aId, aText, ImVec2(-1.0f, ImGui::GetTextLineHeight() * 5.0f + ImGui::GetStyle().FramePadding.y * 2.0f)))
+            aChanged = true;
+    }
+
+    void DrawReportFields(ReportDraft& aDraft)
+    {
+        using namespace ReportForm;
+        Form& f = aDraft.Form;
+        bool changed = false;
+        ImGui::TextUnformatted(T("Title"));
+        ImGui::SetNextItemWidth(-1.0f);
+        if (InputString("##title", f.Kind == EKind::Bug ? T("The problem in a few words") : T("Your idea in a few words"), f.Title))
+        {
+            f.Title = ChatLine::CutToUtf16(f.Title, kMaxTitle);
+            changed = true;
+        }
+        if (f.Kind == EKind::Idea)
+        {
+            DrawReportBox("##idea", T("What would you like?"), f.Idea, changed);
+            DrawReportBox("##why", T("Why would it help? What do you do today instead?"), f.Why, changed);
+            ImGui::TextDisabled(T("Also filled in: Chat Messages %s."), f.Version.c_str());
+        }
+        else
+        {
+            DrawReportBox("##what", T("What happened, and what did you expect?"), f.What, changed);
+            DrawReportBox("##steps", T("Steps to make it happen again, one per line"), f.Steps, changed);
+            ImGui::TextUnformatted(T("How often does it happen?"));
+            ImGui::SetNextItemWidth(Px(220.0f));
+            if (ImGui::BeginCombo("##often", f.Often.empty() ? T("Choose...") : Localization::Lookup(f.Often.c_str())))
+            {
+                for (const char* choice : OftenChoices())
+                    if (ImGui::Selectable(Localization::Lookup(choice), f.Often == choice)) { f.Often = choice; changed = true; }
+                ImGui::EndCombo();
+            }
+            ImGui::TextUnformatted(T("When it happened"));
+            ImGui::SetNextItemWidth(Px(300.0f));
+            if (InputString("##when", "", f.When))
+            {
+                f.When  = ChatLine::CutToUtf16(f.When, kMaxShort);
+                changed = true;
+            }
+            ImGui::Spacing();
+            ImGui::Separator();
+            ImGui::TextUnformatted(T("The addon adds this. Untick what you don't want to share, or edit it:"));
+            ImGui::TextDisabled(T("Always: Chat Messages %s, build %s, Nexus %s"), f.Version.c_str(), f.Build.c_str(),
+                                f.Nexus.empty() ? "?" : f.Nexus.c_str());
+            DrawReportExtra(T("The error###error"), f.Error, aDraft.EditError, changed);
+            DrawReportExtra(T("Your settings###settings"), f.Settings, aDraft.EditSettings, changed);
+            DrawReportExtra(T("Setup check###setup"), f.Setup, aDraft.EditSetup, changed);
+            DrawReportExtra(T("Your last sends###sends"), f.Sends, aDraft.EditSends, changed,
+                            T("From the send log: the names of macros and their channels, never what the lines say."));
+        }
+        if (changed) aDraft.Dirty = aDraft.Touched = true;
+    }
+
+    void OpenReportPage(ReportDraft& aDraft)
+    {
+        // What didn't fit has to be pasted. Otherwise the clipboard is left alone.
+        if (!aDraft.Page.LeftOut.empty()) ImGui::SetClipboardText(ReportForm::FullText(aDraft.Form).c_str());
+        if (Storage::OpenReportForm(aDraft.Page.Url))
+        {
+            aDraft.Opened = true;
+            return;
+        }
+        ImGui::SetClipboardText(ReportForm::FullText(aDraft.Form).c_str());
+        ShowError(Fmt(T("Clicked %s"), T("Open it on GitHub")),
+                  Fmt(T("Windows couldn't open the web page. Your report is on the clipboard: open this address in your browser "
+                        "and paste it there: %s"), ReportForm::BaseUrl(aDraft.Form.Kind)));
+    }
+
+    void DrawReportFooter(ReportDraft& aDraft, bool& aOpen)
+    {
+        ImGui::Separator();
+        if (!aDraft.Page.LeftOut.empty())
+        {
+            std::string names;
+            for (const ReportForm::EPart p : aDraft.Page.LeftOut) names += (names.empty() ? "" : ", ") + std::string(ReportForm::PartName(p));
+            ImGui::TextColored(kWarnColor, T("Too long to fill in: %s. The button copies the whole report: paste it into the page with Ctrl+V."),
+                               names.c_str());
+        }
+        if (aDraft.Opened)
+            ImGui::TextColored(kOkColor, "%s", T("Opened in your web browser: check it there and press the button at the end of the page. "
+                                                 "In full screen, the browser is behind the game (Alt+Tab)."));
+        UiFont::Row row;
+        if (ImGui::Button(T("Open it on GitHub"))) OpenReportPage(aDraft);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Opens GitHub's form in your web browser with this filled in.\nNothing is sent until you submit it there."));
+        row.Next(UiFont::ButtonWidth(T("Copy it all")));
+        if (ImGui::Button(T("Copy it all")))
+        {
+            ImGui::SetClipboardText(ReportForm::FullText(aDraft.Form).c_str());
+            aDraft.CopiedUntil = ImGui::GetTime() + 3.0;
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Copies the whole report, in case the page comes up empty\n(for example after signing in)."));
+        row.Next(UiFont::ButtonWidth(T("Close")));
+        if (ImGui::Button(T("Close"))) aOpen = false;
+        if (ImGui::GetTime() < aDraft.CopiedUntil)
+        {
+            row.Next(UiFont::TextWidth(T("Copied.")));
+            ImGui::TextDisabled("%s", T("Copied."));
+        }
+    }
+
+    void DrawReportForm()
+    {
+        if (!s_ShowReportForm) return;
+        const bool bug = s_ReportKind == ReportForm::EKind::Bug;
+        ReportDraft& draft = bug ? s_BugForm : s_IdeaForm;
+        UiFont::BeforeBegin(s_ReportFormFit, ImVec2(560.0f, 640.0f), ImVec2(380.0f, 320.0f));
+        if (s_ReportFormFocus)
+        {
+            ImGui::SetNextWindowFocus();
+            s_ReportFormFocus = false;
+        }
+        bool open = true;
+        const bool shown = ImGui::Begin(bug ? T("Report a problem###chatmsg_reportform") : T("Suggest a feature###chatmsg_reportform"),
+                                        &open, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_ReportFormFit);
+        if (shown)
+        {
+            ImGui::PushTextWrapPos(0.0f);
+            // At least a few lines of the form, however small the window: the buttons then scroll.
+            const float height = std::max(ImGui::GetContentRegionAvail().y - s_ReportFooterH, ImGui::GetTextLineHeightWithSpacing() * 6.0f);
+            ImGui::BeginChild(bug ? "##bug" : "##idea", ImVec2(0.0f, height));
+            if (s_ReportFormTop) ImGui::SetScrollY(0.0f);
+            s_ReportFormTop = false;
+            ImGui::PushTextWrapPos(0.0f);
+            ImGui::TextDisabled("%s", T("Nothing is sent from here. The button opens GitHub's form in your web browser with what you see "
+                                        "below filled in; you check it there and submit it. You need a (free) GitHub account. What you "
+                                        "leave empty you can fill in there, and you can add pictures."));
+            ImGui::TextColored(kWarnColor, "%s", T("Everyone can read it: take out anything private."));
+            ImGui::Spacing();
+            // The setup check's answers came back: the new list, unless the player changed that text,
+            // has it open for editing, or opened the page already.
+            if (bug && !draft.Opened && !draft.EditSetup && draft.SetupGen != SetupListGen())
+            {
+                draft.SetupGen = SetupListGen();
+                if (ReportForm::Renew(draft.Form.Setup, draft.AutoSetup, ReportForm::Gathered(SetupListText()))) draft.Dirty = true;
+            }
+            DrawReportFields(draft);
+            ImGui::PopTextWrapPos();
+            ImGui::EndChild();
+            if (draft.Dirty) // only after a change
+            {
+                draft.Page  = ReportForm::Build(draft.Form);
+                draft.Dirty = false;
+            }
+            const float top = ImGui::GetCursorPosY();
+            DrawReportFooter(draft, open);
+            s_ReportFooterH = ImGui::GetCursorPosY() - top + ImGui::GetStyle().ItemSpacing.y;
+            ImGui::PopTextWrapPos();
+        }
+        ImGui::End();
+        if (open) return;
+        s_ShowReportForm = false;
+        if (draft.Opened) draft = ReportDraft{}; // done; a report that wasn't opened keeps what was typed
     }
 
     // aUnknown: a newer version's channel the line has (Line::UnknownChannel), shown as "? name".
@@ -8712,8 +9010,12 @@ namespace
                 if (ImGui::MenuItem(aLabel)) OpenWebPageOrError(aUrl, aLabel);
                 if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", aWhat, aUrl);
             };
-            link(T("Report a problem"), kReportIssueUrl, T("Opens the bug report form on GitHub in your browser:"));
-            link(T("Suggest a feature"), kSuggestIdeaUrl, T("Opens the idea form on GitHub in your browser:"));
+            if (ImGui::MenuItem(T("Report a problem"))) OpenReportForm(ReportForm::EKind::Bug, false);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Opens a form here in the game. The addon fills in what it knows,\nand you send it on GitHub in your browser."));
+            if (ImGui::MenuItem(T("Suggest a feature"))) OpenReportForm(ReportForm::EKind::Idea, false);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Opens a form here in the game for your idea.\nYou send it on GitHub in your browser."));
             link(T("FAQ"), kFaqUrl, T("Opens the wiki's FAQ in your browser:"));
             link(T("Wiki"), kWikiUrl, T("Opens the wiki's home page in your browser:"));
             ImGui::EndPopup();
@@ -9692,6 +9994,7 @@ namespace
     // out, PollSetupCheck builds it again when an answer comes back.
     uint32_t s_SetupShortcutGen    = 0;
     uint32_t s_SetupKeysGen        = 0; // KeyFiles::Gen the list was built with
+    uint32_t s_SetupListGen        = 0; // counts up with every list built (SetupListGen)
     bool     s_SetupHotkeysPending = false;
     double   s_SetupBuiltAt        = 0; // a skipped check (keys held) is asked again later: rebuild then too
 
@@ -9703,6 +10006,7 @@ namespace
         const SetupCheck::Facts f = GatherSetupFacts();
         s_SetupHotkeysPending = f.HotkeysUnknown > 0;
         s_SetupItems = SetupCheck::Build(f);
+        s_SetupListGen++;
     }
 
     void RunSetupCheck()
@@ -9731,6 +10035,8 @@ namespace
         s_SetupTabRequest    = false;
     }
 
+    std::string SetupListText() { return SetupCheck::ToText(s_SetupItems); }
+    uint32_t    SetupListGen() { return s_SetupListGen; }
     std::string SetupCheckText() { return SetupCheck::ToText(SetupCheck::Build(GatherSetupFacts())); }
 
     // The game doesn't tell addons its language: the report gives Nexus' and ours, and the tester adds the game's.
@@ -12447,6 +12753,12 @@ void Ui::Shutdown()
     s_ShowMoveTo      = false;
     s_ReportAsk       = false;
     s_ReportFocus     = false;
+    s_ReportError     = {};
+    s_ReportErrorSends.clear();
+    s_BugForm         = ReportDraft{};
+    s_IdeaForm        = ReportDraft{};
+    s_ShowReportForm  = false;
+    s_ReportFormFocus = false;
     s_MoveToId        = 0;
     s_MoveToCache     = {};
     s_ShowSettings    = false;
@@ -12572,6 +12884,7 @@ void Ui::Render()
         DrawSettingsWindow();
         DrawSortAskWindow();
         DrawSendLogWindow();
+        DrawReportForm();
         DrawChatWaitBox();
     }
 #ifdef CHATMSG_PERF_RECORDER

@@ -109,6 +109,8 @@ void UiFont::Pop()
 float UiFont::Px(float aDesignPx) { return aDesignPx * s_Scale; }
 ImVec2 UiFont::Px(float aDesignW, float aDesignH) { return ImVec2(aDesignW * s_Scale, aDesignH * s_Scale); }
 
+const char* UiFont::ChoiceKey() { return TextSize::Key(s_Choice); }
+
 void UiFont::DrawCombo(const char* aLabel)
 {
     const std::vector<TextSize::Font> fonts   = CurrentFonts(); // a copy: Save() and drawing may read it again

@@ -112,6 +112,7 @@ namespace ScreenshotMode
     constexpr const char* kImportWindow   = "###chatmsg_import";
     constexpr const char* kMoveToWindow   = "###chatmsg_moveto";
     constexpr const char* kSendLogWindow  = "###chatmsg_sendlog";
+    constexpr const char* kReportWindow   = "###chatmsg_reportform";
 
     // A place designed at the default text size, scaled to the text size and kept on the screen.
     struct Box

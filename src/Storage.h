@@ -61,6 +61,9 @@ namespace Storage
     // click. Anything that isn't an https:// address is refused. Never pass an address from a
     // macro, a file or the network. False if it was refused or Windows couldn't open it.
     bool OpenWebPage(const char* aUrl);
+    // The one address that isn't a constant: GitHub's form filled in by ReportForm::Build. Anything
+    // else is refused (ReportForm::IsFormAddress checks every character). Only ever on a click.
+    bool OpenReportForm(const std::string& aUrl);
 
     // Writes via a temporary file and rename so a crash can't leave a half-written file.
     // With aKeepBackup, the previous file is first copied to "<file>.bak".

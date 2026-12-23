@@ -139,6 +139,15 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
   or be reached from any other code. Its known limit (accepted): a left Ctrl the player presses
   during the few-frame hold is let go by our Ctrl up. **The release that ships the paste path
   needs the full audit of the input path** (`docs/security-audit.md`).
+- **The report address** (`src/ReportForm.*`, `Storage::OpenReportForm`, since 2026-12-23): the only
+  address made from untrusted text (names of macros and folders, error texts, which can quote a
+  file), opened with `ShellExecuteW`. Report any way to open something other than one of the two
+  built-in `https://github.com/...` form addresses, to add or repeat a field, to get a character
+  through that isn't percent-encoded (`IsFormAddress` must refuse what `Build` can't make), or to
+  pass the caps. Also **privacy:** anything that goes into the address without being shown on the
+  form, that leaves the PC before the player's click, or that gathers a macro's text, a whisper
+  name, an account name or a key. Known and accepted: names of macros and folders and hotkeys (shown,
+  can be edited or left out), and the address staying in the browser's history.
 - **Threads:** the render thread (owns the tree and ImGui), the sender thread, the WndProc hook,
   Nexus keybind callbacks and the HTTP/map-name workers. Look for shared state without a lock or
   atomic, ImGui calls off the render thread, the tree changed while drawn (it must go through a
@@ -159,7 +168,8 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
 
 - `std::mt19937_64` for macro IDs (`MacroTree.cpp`) and `{random}` (`Sender.cpp`): neither needs
   to be unpredictable.
-- `ShellExecuteW` in `Storage::OpenFolder`: opens our own addon folder.
+- `ShellExecuteW` in `Storage::OpenFolder`: opens our own addon folder. (`Storage::OpenReportForm`
+  is worth reporting: see "The report address" under "Bug classes that matter here".)
 - No sockets, named pipes, registry, `CreateProcess` or `LoadLibrary` are used; there are no
   secrets or API keys in the code.
 

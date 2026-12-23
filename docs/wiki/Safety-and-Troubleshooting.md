@@ -30,7 +30,8 @@ you did to get it, and two buttons:
 - **OK** closes it. If more errors are waiting it says "Error 1 of 3", and OK shows the next.
 - **Copy to clipboard** copies the error for a bug report: the addon version and build stamp,
   the Nexus version, your system (Windows, or Wine or Proton) and the languages, the time, what
-  you did, the error, and where you were in game.
+  you did, the error, and where you were in game. It then asks if you want to
+  [report it](Reporting-a-Problem).
 
 When a macro couldn't be sent, the window also has a **Check my setup** button (see
 [below](#check-my-setup)) and a **Send log** button (your last sends and what happened to each:
@@ -122,6 +123,8 @@ please report it with your frame rate and where you were (see below).
 
 ## Getting help
 
-Open an issue on the project's GitHub page, with what you did, what happened, and the lines from
-the Nexus log that mention Chat Messages. If the error window was shown, click **Copy to
-clipboard** and paste that in too. [Reporting a problem](Reporting-a-Problem) has the steps.
+Click the **?** button in the library's toolbar, then **Report a problem**. If the error window is
+showing, click **Copy to clipboard** in it instead, then **Open the bug report form**. The addon fills
+in what it knows and opens GitHub's form in your browser. Lines from the Nexus log that mention Chat
+Messages help too: paste them in there. [Reporting a problem](Reporting-a-Problem) has the steps and
+what a report contains.

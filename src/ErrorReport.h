@@ -26,7 +26,8 @@ namespace ErrorReport
     // The text copied to the clipboard: addon and version, time, what was done, the error, where,
     // "Check my setup"'s list when one is given (SetupCheck::ToText, CRLF lines), and the send
     // log's last entries when given (SendLog::ToText). aSystem, when given, is a "System:" line
-    // under the first (Windows or Wine, Nexus' and the addon's language).
+    // under the first (Windows or Wine, Nexus' and the addon's language). An account name in a
+    // path (C:\Users\Name) is hidden (ReportForm::HideUserNames).
     std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup = std::string(),
                        const std::string& aSendLog = std::string(), const std::string& aSystem = std::string());
 

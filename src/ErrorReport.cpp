@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #include "ErrorReport.h"
 
+#include "ReportForm.h"
+
 namespace ErrorReport
 {
     std::string ToText(const Report& aReport, const std::string& aAddonVersion, const std::string& aSetup,
@@ -14,7 +16,7 @@ namespace ErrorReport
         if (!aReport.Where.empty())  t += "In game: " + aReport.Where + "\r\n";
         if (!aSetup.empty())         t += "Setup check:\r\n" + aSetup;
         if (!aSendLog.empty())       t += "Last sends (newest first):\r\n" + aSendLog;
-        return t;
+        return ReportForm::HideUserNames(t);
     }
 
     void Add(std::vector<Report>& aQueue, Report aReport)

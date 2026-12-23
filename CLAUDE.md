@@ -458,6 +458,14 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
 - `src/ErrorReport.*`: the error window's queue and its clipboard text. No Nexus or ImGui
   dependency. Tested by `tests/ErrorReportTests.cpp`. Errors in `Ui.cpp` go through `ShowError`
   (what the user did + the error); never show an error inline instead.
+- `src/ReportForm.*`: reports from the game (`docs/design.md`, "Reports from the game"): the form's
+  data, the address of GitHub's pre-filled form (`Build`, `Encode`, the two caps, what's left out),
+  the clipboard text (`FullText`), `Clean`/`Gathered`/`HideUserNames` for untrusted text, and
+  `IsFormAddress`, which `Storage::OpenReportForm` asks before opening anything. The field ids it
+  fills must be text fields in `.github/ISSUE_TEMPLATE/*.yml` (GitHub can't pre-fill a dropdown):
+  change both together, the tests compare them. No Nexus or ImGui dependency. Tested by
+  `tests/ReportFormTests.cpp`. `Ui.cpp` draws the window (`DrawReportForm`,
+  `###chatmsg_reportform`).
 - `src/TextSize.*`: the text size rules (which Nexus fonts the dropdown lists, the scale, window
   rescaling). No Nexus or ImGui dependency. Tested by `tests/TextSizeTests.cpp`.
   `src/UiFont.*`: the ImGui side: `Push`/`Pop` the chosen font around our windows, `Px()` for
