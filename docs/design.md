@@ -2686,11 +2686,14 @@ Rules this addon follows:
     again before each paste. Refused when it holds anything that isn't text
     (`PasteRules::Check`: text formats, the history and cloud marks, and what Windows 11 Notepad
     and Chromium add: "DataObject", "Ole Private Data", "EnterpriseDataProtectionId", "HTML
-    Format"; only the plain text is put back) or text over 4 M units (one exception, the
+    Format"; only the plain text is put back; HTML with no plain text beside it is refused, SEC-081) or text over 4 M units (one exception, the
     setting below). Our text goes on owned by a
     message-only window of ours, with `ExcludeClipboardContentFromMonitorProcessing`,
     `CanIncludeInClipboardHistory` = 0 and `CanUploadToCloudClipboard` = 0; the thread handles
-    that window's messages while it waits. The sequence number is checked right before the
+    that window's messages while it waits. Whenever the clipboard is emptied (our text on, the
+    player's back, the clearing below), its sequence number is compared, with the clipboard open,
+    with the one of what we know is on it: something copied in between is never lost (SEC-079).
+    The sequence number and the owner (our window: SEC-080) are checked right before the
     press and once the paste is done: anything else changing it stops the macro (Escape, nothing
     sent). **The player's text goes back right after the paste, before Enter** (one drawn frame
     after Ctrl up): AH's E3 showed the game reads the clipboard during the Ctrl+V itself, so
@@ -2700,7 +2703,8 @@ Rules this addon follows:
     path (a stall, a stop at unload): a stalled game could otherwise still handle the queued
     Ctrl+V and paste the player's own text into the box. If no frame comes within 1.5 s, our
     line is left on the clipboard (the player's copy is lost, never pasted) and the error says
-    so. The Ctrl+V check uses a fresh read of the key files: every send asks for one
+    so. While the addon unloads no frame is drawn at all, so Ctrl+V isn't pressed any more then
+    (SEC-082). The Ctrl+V check uses a fresh read of the key files: every send asks for one
     (`KeyFiles::Refresh(now, 0)` in `Ui.cpp`'s `SendMacro`, right before `Sender::Start`), and the
     sender thread waits for it (`CtrlVNow` in `Sender.cpp`, up to 2 s, else refused as "still being
     read") before anything is sent, then checks Ctrl+V in that table (`GameBinds::CtrlVTaken`).
