@@ -11,6 +11,7 @@
 #include "Advanced.h"
 #include "Backups.h"
 #include "ChainSteps.h"
+#include "CharPicker.h"
 #include "ChatWait.h"
 #include "EditorLayout.h"
 #include "Examples.h"
@@ -236,7 +237,7 @@ namespace ScreenshotMode
              {{kLibraryWindow, kMain, true}, {kSettingsWindow, kBeside, false}, {kMoveToWindow, {1020.0f, 60.0f, 420.0f, 460.0f}, false}}},
             {kEditor, false, "en",
              "Boss pull is the macro for most rows; Greetings has the random line, Guild ad the long line and Stars the "
-             "special characters. Ctrl+F1 is on both Boss pull and Stack up, so it sends nothing. The game keys pop-up shows "
+             "special characters: its icon opens their window, with some already in Recent. Ctrl+F1 is on both Boss pull and Stack up, so it sends nothing. The game keys pop-up shows "
              "again at the first Set... Save your bindings in the game for the key rows.",
              {{kLibraryWindow, kMain, true}}},
             {kEditorAdv, true, "en",
@@ -500,6 +501,11 @@ namespace ScreenshotMode
         s[QuickWindow::kPosSetting]         = nullptr; // no spot yet: it opens at the pointer
         s["recent_count"]                   = QuickLists::kDefaultRecent;
         s["recently_sent"]                  = recent.ToJson();
+        // For special-characters.png; every other group starts with none.
+        CharPicker::Recent chars;
+        if (Is(aGroup, kEditor))
+            for (const uint32_t cp : {0x00A9u, 0x2192u, 0x266Au, 0x2660u, 0x2665u, 0x2605u}) chars.Picked(cp);
+        s[CharPicker::kRecentSetting]       = chars.ToJson();
         s[OnScreenButtons::kSetting]        = buttons.ToJson();
         s[OnScreenButtons::kShownSetting]   = true;
         s[ChainSteps::kSetting]             = steps.ToJson();

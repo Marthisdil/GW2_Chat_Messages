@@ -10,6 +10,9 @@ namespace Ui
     // The settings gear's texture (IDB_GEAR), loaded by AddonLoad; drawn by the library's toolbar.
     constexpr const char* kGearTextureId  = "ICON_CHATMSG_GEAR";
 
+    // The special character picker: exactly its window's name, for GUI_RegisterCloseOnEscape.
+    constexpr const char* kCharPickerWindowName = "###chatmsg_charpicker";
+
     void  Init();     // loads the library; call in AddonLoad before registering render callbacks
     void  Shutdown(); // saves pending changes; call in AddonUnload after deregistering renders
 
@@ -24,4 +27,5 @@ namespace Ui
     void  ToggleMainWindow();
     void  ToggleSettingsWindow(); // our own Settings window: the options page's settings, one click away
     bool* MainWindowOpenFlag(); // for GUI_RegisterCloseOnEscape
+    bool* CharPickerOpenFlag(); // the same, for the special character picker
 }

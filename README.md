@@ -212,6 +212,10 @@ both texts. The first release, 2026.12.09.0548, was published under the GPLv3 al
 that licence. The libraries in `vendor/` (Dear ImGui, nlohmann/json, the Nexus and MumbleLink
 headers) keep their own MIT licences.
 
+The special character picker's built-in font is made from glyphs of
+[JuliaMono](https://github.com/cormullion/juliamono) and M PLUS 1p, both under the SIL Open Font
+License 1.1. The font keeps that licence; both texts are in [resources/fonts](resources/fonts).
+
 ## AI Disclosure
 
 This addon was built with the help of AI. Most of the code, design notes and documentation were

@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Special characters with a click.** Each line in the macro editor has a small **Ω** icon beside
+  its message. It opens a window with over 700 characters the game's chat can show (★ ♥ → ■ ① ½ é
+  and many more), in tabs, with your last 16 in a **Recent** row. A click puts the character where
+  your text cursor is, and the window stays open so you can pick several. Hover one to see it large
+  with its name, its Alt code on your PC, and whether it's typed or pasted into chat.
+- **A line shows what it will look like in chat.** The message box shows a **?** for characters its
+  font doesn't have. Such a line now has an **In chat:** line under it with the real characters.
 - **Report a problem or suggest a feature from the game.** The library's **?** menu, and the
   question after an error's **Copy to clipboard**, now open a small form in the game. The addon
   fills in what it knows (the error, the versions, a few settings, the setup check and your last
@@ -65,6 +72,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   start sorted.
 
 ### Fixed
+- **Undo stays in its own message.** Ctrl+Z in a line's message box could bring back text from
+  the macro you had edited before. It now only undoes changes to the message you're in.
 - **Help texts that were out of date.** The help for **Wait until I've finished typing in chat**,
   the **Send log**'s first line, the cooldown and **Where it's active** texts and **Only active**
   now mention on-screen buttons; both search boxes say they also look in notes; the map list's

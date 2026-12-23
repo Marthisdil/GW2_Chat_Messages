@@ -35,7 +35,7 @@ when it loads.
 - the **Advanced options** box, and whether a pasted line may clear a picture or file from your
   clipboard;
 - waiting until you've finished typing in chat (and its delay);
-- which of the macro editor's sections are open.
+- which of the macro editor's sections are open, and the last 16 special characters you picked.
 
 ## Saving
 

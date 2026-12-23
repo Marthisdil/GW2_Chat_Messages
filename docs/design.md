@@ -443,6 +443,65 @@ Defaults (owner, 2026-11-26):
 - When built: new screenshots of the pane with the box off, and with it on where it differs;
   the in-game checks for the screens it changes.
 
+## Special character picker (built 2026-12-23)
+
+*(From the to-do items "Special character picker" and "Pasted lines: the follow-ups", part 2;
+decided by the owner on 2026-12-12 and 2026-12-23. The research, the tabs and what's left out:
+`docs/reference/gw2-chat-characters.md`, "What this means for the picker".)*
+
+- **Opened** by the **Ω** icon between a line's message box and its count (it closes it too). One
+  small window, `###chatmsg_charpicker`, with a **Recent** row (the last 16 picked), ten tabs and
+  small headed groups. No title bar: its own heading and **X**; it can be dragged by any empty spot.
+  It opens under the line's box (one text line lower, so the "In chat:" line stays in view), or
+  above it when there's more room there; where neither has room, its grid gets lower and scrolls.
+- **Only what works:** a character is typed when it's in the PC's code page (`CodePage::CanType`),
+  pasted when it isn't but is on `PasteRules::Allowed` (a yellow dot, explained at the bottom with
+  a **Why?** link), and greyed and not clickable otherwise. A tab with nothing this PC can send is
+  hidden. The table (`src/CharTable.cpp`, 724 characters) only has characters tested in game, never
+  the seven that show blank, never a control or invisible one, and no political or religious
+  symbols. Letters nobody has tested in chat (č ř ő ...) aren't in it, though a Central European PC
+  can type them.
+- **Hovering** shows the character large, its English name and code, the Alt code for this PC's
+  code page (`CharPicker::AltCode`: one byte from 128 up, else none), or "Pasted into chat", and
+  that it's 1 of the 199. The names are English only for now, outside `T`/`TX` (`docs/todo.md`,
+  section 4); tab and group headings are translated.
+- **A click** puts the character at the text cursor of that message box, over a selection, and
+  into Recent; the box gets the keyboard back with the cursor after it, so typing goes on, and
+  Ctrl+Z takes it out. The box's cursor is remembered (`CharPicker::Caret`) for one macro, one line and one exact text:
+  when any of them differs (another macro, a moved or removed line, Raw text, a link file), the
+  character goes to the end. A UTF-8 character is never split (`Snap`). Over 199 shows the
+  usual red count and line.
+- **Recent keeps its order** while you click in it; a click in the grid moves things. Saved as
+  `"recent_characters"` in `settings.json` (a list of one-character texts, newest first; read as
+  untrusted: at most 16, only characters in the table).
+- **Closes** when it loses the focus to anything but its own message box, on Escape, on a click on
+  the game world, when the library closes, and when its line is gone. Escape is Nexus' own
+  close-on-Escape; while the message box has the keyboard, Escape goes to ImGui, and we close the
+  picker and keep the text that was typed.
+- **Input safety:** it has no text field and takes no message; nothing in the input path changed.
+- **Its font:** Nexus' fonts lack most of these, so `resources/fonts/symbols.ttf` (90 KB, made by
+  `tools/build_symbol_font.py` from JuliaMono and M PLUS 1p, both SIL OFL 1.1, renamed because
+  JuliaMono is a reserved name) is built in and loaded through Nexus (`src/SymbolFont.*`).
+  Released Nexus ignores an addon font's glyph ranges and builds every font with Latin plus the
+  characters in its localization texts, so `Init` also gives Nexus one text with all the table's
+  characters. Side effect: Nexus' own fonts gain those of them they have. The `ImFont*` is taken
+  from Nexus' callback, dropped when it sends nullptr (before every rebuild), and released on
+  unload. A character the font lacks is hidden and logged; without the font only what the current
+  font can draw is offered.
+- **"In chat:"** (owner, 2026-12-23): the message box itself still draws `?` for these, so a line with
+  such a character shows its text once more below, drawn with both fonts; Raw text's "Will send"
+  list draws them too. The library and other texts still show `?` ("Show every letter a player can
+  type", `docs/todo.md`, section 4, is for that).
+- **Undo:** ImGui keeps one undo memory per box id, and line 1's box has the same id in every
+  macro, so Ctrl+Z could bring in another macro's text. The memory is now dropped when the box
+  shows another message than the one it was made for.
+- **Rules** in `src/CharPicker.*`, no Nexus or ImGui, tested by `tests/CharPickerTests.cpp` (the
+  whole table on ten code pages, against `SendPlan`, and against the font file).
+- **Frame rate:** which characters show and how they're sent is worked out once (again only when
+  the font or the code page changes), and only rows in view are drawn. Closed, it costs one check
+  per line for characters the font lacks, cached per text.
+- **Advanced option:** no: it only inserts text.
+
 ## Library look (UI review, built 2026-11-30)
 
 From the frontend-design skill's review of the UI (owner, 2026-11-29: build them all; todo
