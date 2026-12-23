@@ -1,6 +1,6 @@
 # Characters and symbols in Guild Wars 2 chat
 
-Research for the special character picker (`docs/todo.md`, section 4, "Special character
+Research for the special character picker (`docs/todo.md`, section 3, "Special character
 picker"), gathered 2026-11-26. ArenaNet has never published a list of what the chat font can
 draw, so everything here comes from players' tests. **Treat it as a starting point: each group
 the picker offers still needs an in-game check** (see "Still to check in game" below).
