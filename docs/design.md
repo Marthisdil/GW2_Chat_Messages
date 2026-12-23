@@ -376,16 +376,16 @@ reading a newer one (someone going back a version, or importing a friend's expor
   - Your own language files were behind it from 2026-11-25 to 2026-11-26; they now have their
     own opt-in next to the Language dropdown ("Languages"), since players who use a language file
     don't need the other advanced features.
-  - Planned behind it (owner, 2026-11-25; each in `docs/todo.md`): timed lines, scheduled and
-    repeating macros (split 2026-12-23 into a reminder box, sent by a click, whose box decision is
-    being asked again, and repeating sends by themselves), copy to the clipboard as a fallback,
-    and your own text values (`{v:...}`).
+  - Planned behind it (owner, 2026-11-25; each in `docs/todo.md`): timed lines, macros
+    that repeat by themselves, copy to the clipboard as a fallback, and your own text values
+    (`{v:...}`). "Scheduled macros" was on this list; on 2026-12-23 the owner took it off, since
+    each send is a click.
     Reading the player's real keybinds was on this list too; on 2026-12-03 the
     owner took it off: it only makes the hotkey warnings right, so it works with the box off
     (`docs/todo.md`, section 1). `{pick a|b|c}` was on it too; on 2026-12-06 the owner took it off
     with "Send one line at random" (neither is behind the box: one press still sends one
     message). A per-macro feature (a placeholder,
-    timed or scheduled lines) goes into `Advanced::Uses`, so a macro using it is blocked while
+    timed lines) goes into `Advanced::Uses`, so a macro using it is blocked while
     the box is off; one that isn't per-macro (the clipboard offer) is simply hidden
     and not used while it's off. A placeholder behind the box is left as typed while it's off,
     so the macro is blocked rather than sending a raw `{v:guild}`.
@@ -1866,6 +1866,255 @@ or the text size changes; tooltips are built only while hovered. The quick menu'
 the active-here cache (`s_TreeGen` and the map); its name search is cached on the query, the map
 and `s_TreeGen` (refreshed every `kCacheRefreshSec`). `SyncChainPositions` runs once per library
 change (one walk of the Chains tree and the bin), never per frame.
+
+## Scheduled macros
+
+*(Designed with the owner 2026-12-23, from the todo list (section 4, "Reminder box for a macro",
+first added 2026-11-24 as "Scheduled and repeating macros"). Not built yet. Two PRs: "Building it"
+below.)*
+
+A **scheduled macro** has times. When one comes, a small box on the screen offers a big **Send**
+button, and the player clicks it. **Nothing is ever sent without a click**: ArenaNet's macro policy
+(read again 2026-12-23) asks that a macro needs the user's input before it repeats, and our policy
+page promises that nothing is sent on a timer. The addon only reminds.
+
+For whom: a guild rally at 7:15 pm, a squad advert every 15 minutes between 7:30 and 10:00 pm.
+
+**Advanced options: no** (owner, 2026-12-23, replacing the yes of 2026-11-25, which was about
+macros that send by themselves). Everything works the same with the box off and on.
+
+**Words used here:** a *turn* is one time the macro is due. A *run* is the turns from **Start** to
+the last one: one evening's, for a schedule with hours. A box is *open* from the moment the player
+opens it until it's cancelled or closes itself, also while it's hidden.
+
+### Decisions (owner, 2026-12-23)
+
+1. Scheduled macros live in their own section of the library, **Scheduled**, like **Chains**.
+2. **Opening the box turns the schedule on; Cancel turns it off** and closes the box, for every day.
+   Opening only opens it, wherever it's opened from: it never sends.
+3. **Start sends the macro** and is turn 1. The editor's Schedule section, the button's tooltip and
+   the wiki page say so.
+4. With hours, **Start** is greyed until they begin, and each day needs its own click on Start.
+5. Set times are the player's local time; each is for **Once**, **Every day** or **chosen days**.
+6. Each scheduled macro has its own box, independent of the others.
+7. While it waits the box is small; when it's due it grows, its border pulses, and a sound can be
+   turned on (off by default). **Hide until due** hides it while it waits.
+8. An unanswered turn is replaced by the next one and counts as missed. With no next one it stays
+   for 30 minutes.
+9. On a map the filters don't allow, the box still works, with a note: **Force Start**, **Force Send**.
+10. **Skip** drops one turn. Before Start it means "not today".
+11. A due box behaves the same in combat.
+12. Sends, skips, cancels and missed turns are in the send log.
+13. "Send one line at random" is allowed (unlike in chains). No hotkeys.
+14. Exports and share codes carry the schedule. An import never opens or starts anything.
+15. An older build opens the library read-only while there are scheduled macros, as for chains.
+16. **Cancel all** on the Scheduled section, after a question.
+17. Chains can't be scheduled in this version.
+
+**Not chosen:** sending by itself (the policy); a reminder set on ordinary library macros (its
+own section keeps older builds and the library's rules simple, and the owner wanted it like
+chains); a Start that sends nothing (a schedule with hours would lose its first turn); keeping
+scheduled macros in a file of their own (backups, exports and the trash bin would need a second path).
+
+### The schedule
+
+Two kinds, chosen in the macro's **Schedule** section:
+
+- **At a set time:** a time (7:15 pm) and its days.
+- **Every X minutes or hours:** 1 minute to 24 hours, whole minutes (the game suppresses messages
+  sent too often). Optional, and they can be combined (whichever ends first):
+  - **Only between** two times, with days. The end may be earlier than the start (10 pm to 1 am):
+    such a run belongs to the day it began. The same time twice is refused.
+  - **At most N times** (1 to 99) in a run. Turn 1 is Start's send; skipped and missed turns count.
+
+One schedule per macro (Duplicate it for a second one). A new scheduled macro starts as "every 15
+minutes". Times are shown in Windows' 12 or 24 hour form.
+
+**When the turns are:**
+- **With hours:** on the marks counted from the start time (7:30, 7:45, 8:00 ... and 10:00 itself).
+  Start can be clicked at any time within the hours. After it, a mark less than half an interval
+  away is left out: Start at 7:44 is followed by 8:00, not 7:45.
+- **Without hours:** counted from the click on Start (7:34, 7:49 ...).
+- A late answer never shifts the next turn.
+
+### The box
+
+```
+Opened 7:13              7:30                     After Start              7:45
+┌────────────────────┐   ┌────────────────────┐   ┌────────────────────┐   ┌────────────────────┐
+│ Guild rally        │   │ Guild rally        │   │ Guild rally        │   │ Guild rally        │
+│ Starts 7:30 pm,    │   │ Until 10:00 pm,    │   │ next in 14:58      │   │ due 7:45 pm        │
+│ every 15 min       │   │ every 15 min       │   │ [Skip]    [Cancel] │   │ ┌────────────────┐ │
+│ ┌────────────────┐ │   │ ┌────────────────┐ │   └────────────────────┘   │ │      SEND      │ │
+│ │ Start (greyed) │ │   │ │     START      │ │                            │ └────────────────┘ │
+│ └────────────────┘ │   │ └────────────────┘ │                            │ [Skip]    [Cancel] │
+│ [Skip]    [Cancel] │   │ [Skip]    [Cancel] │                            └────────────────────┘
+└────────────────────┘   └────────────────────┘
+```
+
+(An every-day schedule. For Once, **Skip** isn't there before Start.) **Opening it** within the hours
+gives **Ready** at once; after the hours or the set time, the next day the schedule allows ("Starts
+tomorrow 7:30 pm"). Once means the first such time after opening. With **At most N times** the title row also shows the turn ("3/10"). The states and what leads out
+of each:
+
+| State | Shown | Goes to |
+|---|---|---|
+| **Before its time** (hours or a set time) | "Starts 7:30 pm, every 15 min" with a greyed **Start**, or "At 7:15 pm" with a greyed **Send**; "tomorrow" or the day's name when it isn't today | **Ready** when the hours begin; **Due** at the set time |
+| **Ready** (hours, or no hours at all) | **Start** | **Waiting** once Start's send went out; at the end of the hours: one missed entry, then the run is over |
+| **Waiting** | the small box, "next in 14:58" | **Due** at the next turn |
+| **Due** | **Send** | **Waiting**, or the run is over, once it was sent or skipped; missed when the next turn comes (**Due** again, for that one) or, with no next turn, after 30 minutes |
+
+**When a run is over:** every day or chosen days: **Before its time**, for the next day. Once: the
+box closes itself. No hours: **Ready**, with "Done: 10 of 10".
+
+- **A turn is only used up when the macro was really sent.** Refused, ignored (another macro was
+  being sent), failed part-way or dropped while waiting for chat: the box stays as it was (**Ready**
+  or **Due**) and can be clicked again. While it's being sent, or held by "Wait until I've
+  finished typing in chat", its buttons are faded and no turn is counted as missed.
+- **Skip:** on **Due**, that turn; on **Waiting**, the coming one; before Start, today's (the box
+  goes to the next day). Not shown where there's nothing to skip to: before Start for Once, and
+  without hours.
+- **Cancel:** closes the box and turns the schedule off.
+- **Force:** when the macro isn't active here (its own and its folders' filters), the box says "Not
+  set for this map" and the button reads **Force Start** or **Force Send**. It overrides the filter
+  only: every other check still applies. The label follows the map.
+- **Blocked** (a linked macro while Advanced options are off): the button is greyed with the reason
+  on hover. Turns pass as missed.
+- **Moving and locking**, the grip and the title that drag it, staying on the screen, the text size
+  and Pie UI's colours: as for a chain's window. First opened near the middle.
+- **Right-click:** **Hide until due** (ticked or not), **Lock** / **Unlock**, **Open in the library**.
+- **Tooltip** of the main button: the macro's note and lines as for an on-screen button, what a
+  click does ("Click to start: this sends the first message."), and the schedule in words.
+- **Attention:** when the box becomes **Ready** or **Due** (not when it's just been opened) its
+  border pulses for 5 seconds. **Play a sound when a scheduled macro is due** (General tab, off by
+  default) plays Windows' default sound (`MessageBeep`).
+- **Not in gameplay** (loading, character select, cutscenes): not drawn; the time goes on, and a
+  due box is there when the player is back. "Show/hide on-screen buttons" hides these boxes too,
+  and turns then pass as missed; opening a box shows them all again.
+- **Limit:** open boxes count toward the 50 on-screen buttons.
+
+**After the game or the addon restarts:** open boxes with a set time or hours are open again. A run
+that had begun goes on with its count, without a new Start. Turns that passed while the game was
+closed are skipped without an entry; a **Once** whose time passed is closed with one missed entry.
+A box without hours comes back as **Ready**.
+
+**While it's open:** an edited line, name or note counts at once. A changed schedule ends the run (one
+cancelled entry if it had begun), and the box starts again with the new times. Deleting the macro, or
+moving it out of Scheduled, closes the box; restoring it from the bin doesn't open it.
+
+### In the library
+
+- **The Scheduled node** sits between **Chains** and the trash bin, always drawn, with a colour of its
+  own and "Scheduled (N)". Like the Chains node it can't be renamed, moved, deleted or dragged. Its
+  menu: **New scheduled macro**, **New folder**, **Sort contents A-Z**, **Expand/Collapse all
+  inside**, **Cancel all** (greyed when no box is open; asks first; one log entry per box).
+- **Inside it:** folders and macros, both allowed at its top, with the library's 6 folder levels, sibling
+  names, filters, folder colours and A-Z order. A macro's row ends with its schedule ("7:30 pm to
+  10:00 pm, every 15 min").
+- **Making one:** **New** > **Scheduled macro** (into the selected folder of Scheduled, else its top);
+  right-click a macro > **Move to Scheduled...** / **Copy to Scheduled...**; or dragging it there. Moving one
+  in takes away its hotkey, cooldown, favourite mark, pin and on-screen button, after the question
+  chains ask; copying leaves the original alone. Moving one out drops its schedule, after a question
+  (into a chain, also its random-line choice). Folders don't cross, as for chains.
+- **Its editor:** the ordinary one with a **Schedule** section first and no hotkey, favourite or
+  cooldown rows. The section has the kind, times, days and count, one line saying the whole schedule in words, and
+  "Start sends the first message, then each turn waits for your click. Nothing is sent by itself."
+  The header has **Open box** beside **Send now** and **Preview**; the tree's right-click menu too.
+- **Send now**, Preview and Recently sent work as for any macro and never touch the schedule: that's
+  how to send one early.
+- **Search** finds scheduled macros like others. **Duplicate** copies the schedule; its box is closed.
+
+### Quick menu and the New > Button list
+
+- **Scheduled**, below **Chains**: folders and macros, all of them, also those not set for this map.
+  A row shows its schedule, or its state while open ("next in 4:12"). **A click only opens the box**
+  and closes the menu; on an open one it makes the box pulse and shows it if it was hidden until due.
+- The menu's search finds them by name, under a "Scheduled" heading. As for chains, Enter and the
+  arrow keys skip them.
+- **New** > **Button** lists them after the chains; picking one opens its box.
+- Hotkeys, Favourites, pins and on-screen buttons never list them.
+
+### Send log
+
+A send from the box is logged like any other, started by "Scheduled box" ("Scheduled box, Start" for
+the first). New results: **Skipped**, **Missed** and **Cancelled**, each with the turn's time or the
+reason. The same macro's missed turns in a row count up in one entry, so a forgotten box can't push the rest out.
+
+### Saved files
+
+- **`macros.json`: breaking, format 3**, written only while there's something in Scheduled or its part
+  of the bin (else 2 with chains, 1 without: `Tree::Format`). An older build could drop the
+  section and save over it; with format 3 it opens the library read-only instead, and loses nothing.
+  No upgrade step: format 3 is format 2 plus `"scheduled"`. Sample: `tests/samples/macros_format3.json`.
+- A top-level `"scheduled"` object, `{"children": [...], "trash": [...]}`, like `"chains"`. Its macros
+  are ordinary ones without `hotkey`, `cooldown_sec` and `favourite`, plus:
+
+  ```json
+  "schedule": {"kind": "every", "every_min": 15, "times": 10,
+               "from": "19:30", "to": "22:00", "days": "daily"}
+  "schedule": {"kind": "at", "at": "19:15", "days": ["mon", "thu"]}
+  ```
+
+  `days` is `"once"`, `"daily"` or a list of `mon` to `sun`. `times`, and `from` + `to` + `days`, are
+  left out when not used. Times are local, 24-hour, with no time zone.
+- **Reading it (untrusted input):** strict `HH:MM`; numbers outside their limits, half a pair of hours,
+  or an empty or unknown day list make the schedule **not set**, with a warning: the macro is kept, and
+  its box can't be opened until the schedule is set. An unknown `kind` (a newer version's) is kept as
+  written, like an unknown channel, and can't be opened either. Unknown fields inside `schedule` are kept
+  (`Extra`). A `schedule` outside Scheduled and a chain inside it are dropped with a warning.
+- **Exports and share codes** carry `"scheduled"` (format 3 then) with the schedule. The preview lists
+  them under a **Scheduled** heading, each with its schedule and "your local time"; they go to the top
+  of Scheduled, never merged, a taken name gets " (2)". "A whole library" wraps them in a folder, as chains.
+- **`settings.json`, additive:** `"scheduled_boxes"`: per open box its id, place, locked, hide until
+  due, the day it's for, and for a run that has begun its turn count. (Not in `"screen_buttons"`:
+  an older build would draw a "missing" button for each.) `"scheduled_sound"` (bool). Never exported.
+- `docs/macros.schema.json`, `SavedFields` and the schema samples get the new section.
+
+### Rules for the build
+
+- **`src/Schedule.*`** (no Nexus or ImGui; `tests/ScheduleTests.cpp`): the schedule and its JSON, its
+  words, the turns, the states and what each action does, and `"scheduled_boxes"`. The time and the
+  local-time conversion come in from outside, so tests can set any date. Test at least: midnight,
+  both clock changes, Start just before a mark, a late answer, the last turn's 30 minutes, a failed
+  send, a restart within a run and after a Once has passed, and the PC's clock set back.
+- **Clock:** turns with hours or a set time are worked out as moments from the PC's local time, and
+  again when the clock jumps or the time zone changes. A time that doesn't exist on the day
+  the clocks go forward moves on by an hour; one that comes twice counts once. Without hours: a steady clock, which
+  the PC's clock doesn't affect.
+- **The tree:** a third one, `Tree::Scheduled()`, its top node with a fixed id that is never handed out or
+  kept from a file, as `kChainsNodeId`. `Find` covers it. Every place that treats Chains specially has to be
+  looked at (`InChains`, `Chains()`: `MacroTree`, `Exchange`, `ButtonPicker`, `LibraryOrder`,
+  `SetupCheck`, `Advanced`, `Ui.cpp`).
+- **Sending:** only through `SendMacro`, with a source of its own (`ESendFrom`, `SendLog::EFrom`,
+  `ChatWait::ESource`) that follows an on-screen button's rules: ignored while another macro is
+  sending or waiting, and within a second of its last send. `SendMacro` returning true only means it
+  was started or held: the turn is used up when the sender reports it done.
+- **Input safety:** SEC-071's rule for every button (the press must start on it). Since a box changes by
+  itself, a press also counts only when its buttons haven't changed or moved for 0.5 seconds, so a click meant for the
+  game or for Skip can't land on a Send that just appeared. The boxes never take the keyboard and stop no
+  message. `Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`, `PasteRules`, `Clipboard` and
+  `TextInput` are unchanged.
+- **Frame rate:** nothing while no box is open. Each open box's state is checked once a second (and on a
+  click or a library change), its texts are rebuilt only when they change, and the countdown once a second. No
+  walk of the library per frame: ids are looked up as for on-screen buttons. Settings are saved on
+  events, never per tick.
+
+### Building it
+
+1. **PR 1, the library side:** the tree, format 3, the schema, the Schedule section, moving and copying, the trash
+   bin, search, order, import, export and share codes. **Open box** isn't there yet, so no
+   release between the two PRs.
+2. **PR 2, the boxes:** the turns and states, the boxes, the quick menu, **New** > **Button**, the send
+   log, **Cancel all** and the sound.
+
+With them: a wiki page **Scheduled macros** (with examples: the starter library gets none, as it would
+make every new library format 3), and changes to the wiki's ArenaNet's policies page (a box reminds,
+only a click sends), Advanced options (scheduled lines are no longer planned behind the box), Send log,
+quick menu, import and share code pages; `docs/security-review.md`; in-game checks and screenshots. The
+new section is an untrusted input, so the release that has it needs the full audit.
+
+**Later ideas** (`docs/todo.md`, section 6): a Snooze choice, scheduled chains, schedules in UTC,
+event presets, and macros that repeat by themselves.
 
 ## Character counter
 
