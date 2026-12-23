@@ -255,43 +255,7 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   are prohibited (matters for the de, fr, es packs), and so are add-ons that break the User
   Agreement.
 
-### g) Brainstorm: share a macro or chain with a share code or link (added 2026-12-17, owner; absorbs "Share a macro as a short text", added 2026-12-02, moved here from section 4) (moved from section 3 to section 4, 2026-12-19, owner; was 3j; was 4n) (moved from section 4 to section 1, 2026-12-22, owner; was 4o)
-
-The owner's words: "ability to share a macro or chain macro with a share code/link of some sort
-where users can share more easily (similar to how you can generate and share build links in game
-with others)". Today sharing means files in the exports folder.
-
-**Difficulty:** **medium**. The export JSON and `Exchange::BuildPlan` exist; new are the compact
-text (a prefix, a version, base64, a size cap), a **Copy share code** command and a paste box in
-the Import window, and their checks. The pasted code is a new untrusted input: tests,
-`docs/security-review.md`, and a quick audit.
-
-**Copy share code** on a macro, a folder or a chain puts a compact, versioned text on the
-clipboard (for example `CHATMSG1:` plus base64 of the export JSON), to paste into Discord, a guild
-note or the game's chat, like a build template link. The Import window gets **Paste share code**:
-a box to paste it into, then the usual import preview, so nothing is added unseen.
-- **Player:** guilds and raid groups hand out their callouts in one message. **Developer:** reuses
-  the export format (a chain is exported as format 2) and `Exchange::BuildPlan`.
-- **Points to settle:**
-  - A length limit that fits a Discord message and GW2's 199-unit chat line; a big macro or chain
-    won't fit, so a code may need to be split, compressed, or replaced by a link.
-  - A **link** instead of a code: it needs somewhere to host the text (a paste service or our own
-    repository) and so a network call to an address built into the addon only (CLAUDE.md's rule,
-    `Http` on a worker thread). That is a bigger step than a code and could share the host with
-    the chain packs (item e).
-  - No hotkeys in shared text (as with an export); the source line (`Exchange::SourceNoteLine`)
-    says it came from a code.
-  - Whether a code the addon reads out of the game's own chat (a player pastes it into chat and
-    another copies it) is wanted: reading chat is not possible for us, so it stays a copy and paste.
-- Pasted text is an untrusted input (size cap, same checks as an import file; add it to
-  `docs/security-review.md`). Clipboard use is the player's own copy and paste, never the sender.
-
-**Advanced option?** Proposed **no**: it's the same as export and import in a handier form, the
-player sees everything in the import preview, and nothing sends by itself. A shared macro that
-uses a feature behind Advanced options is blocked while the box is off, like any macro. A link
-(network host) would need a second look.
-
-### h) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p)
+### g) Brainstorm: send a bug report or feature request from the game (added 2026-12-17, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3k; was 4o) (moved from section 4 to section 1, 2026-12-22, owner; was 4p; was 1h)
 
 The owner's words: a form opened in the game for a bug report or feature request, submitted to the
 repository automatically instead of opening GitHub in a browser.
@@ -320,16 +284,6 @@ repository automatically instead of opening GitHub in a browser.
 **Advanced option?** Proposed **no** for option 2 (it only opens a page the player submits
 themselves). Option 1 sends data off the PC by itself, so it would sit behind Advanced options, or
 at least behind an explicit opt-in on each report, until the privacy side is settled.
-
-### i) A published schema for `macros.json` (added 2026-12-02, brainstorm) (moved from section 5 to section 2, 2026-12-14, owner) (was 3f) (moved from section 3 to section 1, 2026-12-22, owner; was 3e)
-
-A JSON Schema file for `macros.json` and exports in `docs/`, checked by the tests against
-`tests/samples/`, so other tools (a web editor, a converter) can read and write the format, and a
-format change shows up as a schema change.
-- **Player:** none directly. **Developer:** the saved-file rules ("Saved files") become
-  checkable; the YAML/JSON checker is already in use for the workflows.
-
-**Advanced option?** No: documentation and tests, nothing in game.
 
 ## 2. Requests from players
 
@@ -669,7 +623,7 @@ and whether they must be built in. Three ways, which can be combined:
    - Translations: one file per pack and language (`commander.de.json`), or a pack with texts
      in several languages; the window shows the player's language first, then English.
 3. **Shared by players, outside the addon:** packs as plain export files posted anywhere (a
-   forum, Discord), imported with the Import window as today, or as a share code (see section 1, item g). No code beyond what's there, but nothing reviewed either.
+   forum, Discord), imported with the Import window as today, or as a share code (built, see section 7, item r). No code beyond what's there, but nothing reviewed either.
 - **Versions and updates:** a pack has a version; an import remembers which pack and version a
   folder came from (an optional field, additive), so the window can say "a newer version of
   Commander is available" and offer the import preview again (changed lines shown, the player's
@@ -1582,6 +1536,19 @@ Details: `docs/design.md`, "Test checklists". In-game X15. Local builds only.
 Both lists, the wiki and the README reviewed; `tools\check_doc_places.ps1` is the kept checker
 (`docs/design.md`, "Test checklists", **Stale places**). Advanced options: n/a (documentation and
 a developer tool).
+
+### q) ~~A published schema for `macros.json`~~ (added 2026-12-02; built 2026-12-22, [PR #296](https://github.com/Marthisdil/GW2_Chat_Messages/pull/296))
+
+Details: `docs/design.md`, "Saved files" (`docs/macros.schema.json`, checked by the tests and
+`tools\check_schema.ps1`). Advanced options: no (documentation and tests, nothing in game).
+
+### r) ~~Share a macro or chain with a share code~~ (added 2026-12-17, owner, with "Share a macro as a short text", added 2026-12-02; built 2026-12-22, merged 2026-12-23 UTC, [PR #299](https://github.com/Marthisdil/GW2_Chat_Messages/pull/299))
+
+Details: `docs/design.md`, "Import / export" (**Share codes**); how a code is made and read is on
+the wiki's `Share-Codes` page. Works for a macro, a folder and a chain. Decided on the way: a text
+code only, without a link and so without any network; no compression in this version; notes and
+hotkeys stay out; **Paste from clipboard** reads a code, so there's no second paste button.
+In-game J14 and J15; screenshots #101 and #13 (retake). Advanced options: no.
 
 ## 8. Removed
 
