@@ -265,8 +265,8 @@ to send a pasted line**, unticked, a (?) and a grey line saying it's lost. Tick 
 still on. Copy a few cells in Excel (or formatted text in Word; skip without either), send
 `Paste`: refused, the error ends with "It wasn't cleared for you because there's text on it too.",
 and the cells still paste. Then a picture on the clipboard and a macro with only typed lines
-(`Say`): it's sent and the picture is still there. Then `Paste` with your Chat key unbound in Nexus > Options >
-Game Keybinds: the error is about the key, and the picture is still there (bind it again). The
+(`Say`): it's sent and the picture is still there. Then `Paste` with your Chat key unbound in
+Nexus > Options > Game Keybinds: the error is about the key, and the picture is still there (bind it again). The
 same with Shift held for 3 seconds after clicking **Send now**. Untick
 **Advanced options** and send `Paste`: refused as in AJ13; tick it again: the setting is still
 ticked. Restart the game: still ticked. Untick it when you're done.
@@ -1543,6 +1543,7 @@ the page itself doesn't scroll (or only a little, when Nexus' window is very sho
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
+AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15
 X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):

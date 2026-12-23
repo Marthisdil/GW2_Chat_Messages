@@ -72,9 +72,10 @@ to the todo list", add it there (don't start building it). Move agreed items int
 - **The clipboard (paste path only, `src/Clipboard.*`, sender thread):** refuse when it holds
   anything but text (`PasteRules::Check`); one exception (owner, 2026-12-22): with **Clear a
   picture or file from my clipboard** ticked (`"clear_clipboard"`, off by default, behind Advanced
-  options), a clipboard with no text format on it at all is cleared right before the paste, only
+  options), a clipboard with no text on it at all is cleared right before the paste, only
   if it hasn't changed since it was read (`PasteRules::Decide`, `Clipboard::Clear`); our text
-  carries the history and cloud marks; check `GetClipboardSequenceNumber` before the press and after; put the player's text back right after
+  carries the history and cloud marks; check `GetClipboardSequenceNumber` before the press and
+  after; put the player's text back right after
   the paste (before Enter; AH's E3: the game reads it during the Ctrl+V), only if it's still ours.
   Everything else is typed with `WM_CHAR`.
 - Open chat with `GameBinds_Press/Release` (`GB_UiChatFocus`, `GB_UiSquadBroadcastChatFocus`);
@@ -496,7 +497,8 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   lacks"): the allow-list (`Allowed`, from `docs/reference/gw2-chat-characters.md`, "Pasted,
   every character": change both together), `Sort`, `StartsCommand`, the clipboard check
   (`Check`; `Clearable` and `Decide` for the `"clear_clipboard"` setting), the Ctrl+V events and
-  key-up rule (`PressEvents`, `StillDown`) and the hold (`Hold`). No Nexus, ImGui or windows.h dependency. Tested by `tests/PasteRulesTests.cpp` (with
+  key-up rule (`PressEvents`, `StillDown`) and the hold (`Hold`). No Nexus, ImGui or windows.h
+  dependency. Tested by `tests/PasteRulesTests.cpp` (with
   `SendPlan`'s `Paste` steps). `src/Clipboard.*`: the Windows clipboard for it (read, write with
   the marks, put back, clear, the owner window), sender thread only.
 - `src/Sender.*`: runs a plan on its own thread. Keys and text are executed on the game's window

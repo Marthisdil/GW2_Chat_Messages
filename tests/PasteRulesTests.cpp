@@ -149,7 +149,10 @@ static void TestClearing()
     CHECK(Clearable({{0xC050, "Shell IDList Array"}, {15, ""}, {0xC051, "FileNameW"}}) == ELost::File);
     CHECK(Clearable({{8, ""}, {15, ""}}) == ELost::File);
     CHECK(Clearable({{12, ""}}) == ELost::Else); // CF_WAVE
-    CHECK(Clearable({{0xC040, ""}}) == ELost::Else);
+    CHECK(Clearable({{0xC050, "Some Program's Shapes"}}) == ELost::Else);
+    // A registered format whose name couldn't be read may be text.
+    CHECK(Clearable({{0xC040, ""}}) == ELost::None);
+    CHECK(Clearable({{0xC040, ""}, {8, ""}}) == ELost::None);
     // Any text format, in any place: never clearable (Excel cells, Word text).
     for (unsigned text : {1u, 7u, 13u})
     {
@@ -160,6 +163,18 @@ static void TestClearing()
     // Rich text alone is text as well.
     CHECK(Clearable({{0xC030, "Rich Text Format"}}) == ELost::None);
     CHECK(Clearable({{2, ""}, {0xC032, "Rich Text Format Without Objects"}}) == ELost::None);
+    // So is HTML with no picture or file beside it (a web page's own Copy button), and CSV.
+    CHECK(Clearable({{0xC010, "HTML Format"}, {0xC060, "Chromium internal source URL"}}) == ELost::None);
+    CHECK(Clearable({{0xC061, "text/html"}}) == ELost::None);
+    CHECK(Clearable({{0xC010, "HTML Format"}, {15, ""}}) == ELost::File);
+    CHECK(Clearable({{0xC062, "text/_moz_htmlcontext"}, {0xC010, "HTML Format"}, {8, ""}}) == ELost::Picture);
+    CHECK(Clearable({{8, ""}, {0xC063, "text/plain"}}) == ELost::None);
+    CHECK(Clearable({{0xC064, "Csv"}}) == ELost::None);
+    for (unsigned text : {4u, 5u, 0x81u}) CHECK(Clearable({{text, ""}}) == ELost::None); // CF_SYLK, CF_DIF, CF_DSPTEXT
+    // Format names ignore case.
+    CHECK(Clearable({{0xC030, "rich text format"}}) == ELost::None);
+    CHECK(Clearable({{0xC010, "Html format"}, {0xC060, "x"}}) == ELost::None);
+    CHECK(Clearable({{0xC031, "png"}}) == ELost::Picture);
     // Nothing on it, only marks, or plain text: nothing to clear.
     CHECK(Clearable({}) == ELost::None);
     CHECK(Clearable({{0xC021, PasteRules::kNoHistory}}) == ELost::None);

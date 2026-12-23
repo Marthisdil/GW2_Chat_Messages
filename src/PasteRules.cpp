@@ -152,23 +152,43 @@ namespace PasteRules
         return EClip::Empty;
     }
 
+    namespace
+    {
+        // Windows' registered format names ignore case: a program gets them as they were first
+        // registered since the PC started, by whichever program that was.
+        std::string Lower(std::string aName)
+        {
+            for (char& c : aName)
+                if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+            return aName;
+        }
+    }
+
     ELost Clearable(const std::vector<Format>& aFormats)
     {
         std::string others;
         if (Check(aFormats, others) != EClip::Other) return ELost::None;
         // Standard formats (no windows.h here).
-        constexpr unsigned kText[]     = {1, 7, 13};           // CF_TEXT, CF_OEMTEXT, CF_UNICODETEXT
-        constexpr unsigned kPictures[] = {2, 3, 6, 8, 14, 17}; // CF_BITMAP, METAFILEPICT, TIFF, DIB, ENHMETAFILE, DIBV5
-        constexpr unsigned kHdrop      = 15;                   // CF_HDROP: files copied in Explorer
-        bool picture = false, file = false;
+        constexpr unsigned kText[]     = {1, 4, 5, 7, 13, 0x81}; // CF_TEXT, SYLK, DIF, OEMTEXT, UNICODETEXT, DSPTEXT
+        constexpr unsigned kPictures[] = {2, 3, 6, 8, 14, 17};   // CF_BITMAP, METAFILEPICT, TIFF, DIB, ENHMETAFILE, DIBV5
+        constexpr unsigned kHdrop      = 15;                     // CF_HDROP: files copied in Explorer
+        // Text under a registered name, also when the program added no plain text beside it.
+        static const char* const kTextNames[] = {"rich text format", "rich text format without objects", "csv",
+                                                 "text/plain", "text/plain;charset=utf-8", "text/richtext", "text/rtf", "text/csv"};
+        bool picture = false, file = false, html = false;
         for (const Format& f : aFormats)
         {
             if (std::find(std::begin(kText), std::end(kText), f.Id) != std::end(kText)) return ELost::None;
-            // Text too, also when the program added no plain text beside it.
-            if (f.Name == "Rich Text Format" || f.Name == "Rich Text Format Without Objects") return ELost::None;
+            if (f.Id >= 0xC000 && f.Name.empty()) return ELost::None; // its name couldn't be read: it may be text
+            const std::string name = Lower(f.Name);
+            if (std::find(std::begin(kTextNames), std::end(kTextNames), name) != std::end(kTextNames)) return ELost::None;
+            if (name == "html format" || name.rfind("text/", 0) == 0) html = true;
             if (f.Id == kHdrop) file = true;
-            if (std::find(std::begin(kPictures), std::end(kPictures), f.Id) != std::end(kPictures) || f.Name == "PNG") picture = true;
+            if (std::find(std::begin(kPictures), std::end(kPictures), f.Id) != std::end(kPictures) || name == "png") picture = true;
         }
+        // A browser's Copy image has HTML beside the picture, which only points at it. HTML with
+        // neither a picture nor a file is copied text.
+        if (html && !picture && !file) return ELost::None;
         return file ? ELost::File : picture ? ELost::Picture : ELost::Else;
     }
 

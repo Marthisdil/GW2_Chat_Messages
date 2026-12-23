@@ -352,7 +352,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
     box, its [?], the description and the counts, then a note of the other places that show
     advanced options, and, with the box on, the local builds' tools (recorder, checklists,
     character lab). It's shown with the box off too, so the box can be found. A settings tab
-    with advanced options of its own (General, clearing the clipboard; Library, **Refresh map list**) has one **Advanced**
+    with advanced options of its own (General, clearing the clipboard; Library, **Refresh map
+    list**) has one **Advanced**
     heading at its bottom, only while the box is on (`AdvancedHeading`). The note comes from
     `Advanced::Places()`: the tab sections, the macro editor's Advanced section and the Import
     window. A new place gets an `Advanced::EPlace` and a row there; a test checks that every place
@@ -2649,8 +2650,9 @@ Rules this addon follows:
     player's copy. With the box off it's hidden and does nothing, and its value is kept
     (`Advanced::ClearClipboard`). The value counts as it is when the send starts
     (`Sender::Start`'s `aClear`), for every way of sending; there's no question asked.
-    - **What it clears:** only a clipboard with no text format on it, rich text included (`PasteRules::Clearable`,
-      `Decide`): a picture, copied files, anything else. Text with more beside it (Excel cells,
+    - **What it clears:** only a clipboard with no text on it (`PasteRules::Clearable`,
+      `Decide`): a picture, copied files, anything else. Rich text, CSV, HTML without a picture or
+      a file, and a format whose name can't be read count as text (names compared without case). Text with more beside it (Excel cells,
       text from Word) is still refused, setting or not, and the error says so.
     - **When:** right before the paste, with chat open (`PasteText`), not at the check before the
       macro starts, and only once the press' own checks passed (no key held, the game in front, our

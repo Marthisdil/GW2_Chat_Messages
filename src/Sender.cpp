@@ -436,6 +436,7 @@ namespace
         if (PasteRules::Decide(saved.Kind, saved.Lost, s_Clear) == PasteRules::EUse::Clear)
         {
             if (std::string why = PasteNotReady(owner); !why.empty()) return why;
+            if (s_Stop) return TR("Stopped."); // the addon unloads: nothing is sent, so nothing is lost
             const Clipboard::ECleared cleared = Clipboard::Clear(owner.Hwnd(), saved.Seq);
             if (cleared == Clipboard::ECleared::Failed)
                 return TR("it's pasted into chat, and your clipboard couldn't be cleared (another program is using it). Try again in a moment.");

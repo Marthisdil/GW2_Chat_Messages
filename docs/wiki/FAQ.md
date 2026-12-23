@@ -58,7 +58,8 @@ symbol your code page doesn't have, when the game's chat can show every such sym
 1,130 of them, tested one by one: arrows, stars, hearts, shapes, circled numbers, maths and
 technical signs and more; the list is in
 [Editing macros](Editing-Macros#pasted-lines)). The macro editor shows a red line under each such
-line, so you always know. There's no setting to turn pasting on or off: a line is pasted only when it can't be sent
+line, so you always know. There's no setting to turn pasting on or off: a line is pasted only
+when it can't be sent
 otherwise.
 
 Pasting means using your clipboard and pressing Ctrl+V through Windows, which this addon avoids
@@ -68,7 +69,8 @@ everywhere else. That's why it's done with care:
   moment, and puts your text back right after the paste (before the line is sent). If your
   clipboard holds a picture, a file or anything that isn't plain text, the addon refuses instead
   of losing it, and tells you. Only if you ticked the advanced option for it does it
-  [clear a picture or a file](Advanced-Options#clearing-the-clipboard) instead. (Text copied from a web page loses its formatting, not its text.)
+  [clear a picture or a file](Advanced-Options#clearing-the-clipboard) instead. (Text copied from
+  a web page loses its formatting, not its text.)
 - **Nothing in your clipboard history.** The pasted line is marked so Windows' clipboard history
   (Win+V), the cloud clipboard and clipboard managers that honour the mark skip it.
 - **Never your own text into chat.** If another program changes the clipboard just before or
