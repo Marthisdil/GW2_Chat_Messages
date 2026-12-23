@@ -73,7 +73,8 @@ because PR #178 rewrote that import for SEC-041, SEC-043 and SEC-044. The owner 
 ships the paste path waits until it passes (it's the one place the addon presses a key through
 Windows), as does the full audit of the input path. **AK** (typing in the addon's text
 fields, new 2026-12-12) is **Before** too: it's the one place the addon stops a game message. It
-passed with `44fe326` (2026-12-13).
+passed with `44fe326` (2026-12-13). **AT** (the special character window, new 2026-12-23) is
+**Before** as well: it changes the message box every player types in and adds a font to Nexus'.
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -139,6 +140,7 @@ current build.
 | 40 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 41 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
 | 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 failed again with `8f37fc8`** (2026-12-19: "widening the window, safety copy isn't ever on one line - it stays as 2 no matter how wide i drag the window"; first failed with `05e35d1`). AC5 and AC6 not run yet. | Can wait |
+| 45 | AT. Special character window | 4 | A3's `Say` and `Two`, your home instance, not in a party. AT3: the smallest and the biggest Text size. AT5: a second addon with text in Nexus' font, or Nexus' own options. AT6: Advanced options on. All new (2026-12-23). | Not run yet | Before |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -1761,6 +1763,42 @@ Then tick **Advanced options**: the tab's own text says "editing lines as Raw te
 text file link's help. Look at the two search tooltips and **Only active** in German, French or
 Spanish too (session Q).
 
+### AT. Special character window (before release)
+
+New, 2026-12-23 (`docs/design.md`, "Special character picker"). **Advanced options** off, except
+AT6. It says "before release" though it's mostly looks: it changes the message box every player
+types in, and it adds a font to the ones Nexus shares between addons.
+
+**AT1. Picking.** Open `Say` and click into the middle of its message. Click the **Ω** icon beside
+the box: the window opens under the line and the text cursor is still in the box, where it was.
+Click ★, then ♥ (**Symbols** tab): both are in the message at that place, in that order (as `?` in
+the box), the window stays open, and typing a letter goes on after them. The **In chat:** line
+under the box shows the real ★ and ♥. **Ctrl+Z** takes out the letter, then ♥. Select a word and
+click →: it replaces the word. Both new characters are first in **Recent**, also after a game
+restart.
+**AT2. It arrives.** Not in a party. Make a macro with one Say line per tab, with three or four
+characters from each (typed and pasted ones, from the first and the last group), and **Send now**: every
+character shows in chat, none as a blank. Look at the largest and the smallest chat font size.
+Your clipboard's text is still there afterwards.
+**AT3. How it looks.** Go through all ten tabs: no `?`, no empty cell, nothing cut off or over
+another cell; the characters look like the ones in chat. Hover a few: large, with an English name,
+the code, and "Alt + ..." (©: `Alt + 0 1 6 9`) or "Pasted into chat (no Alt code)". Do the same at
+the smallest and the biggest **Text size**, and with the line near the bottom of the screen: the
+window is always fully on the screen and never covers the message box.
+**AT4. It closes, and the game keeps its keys.** With it open, each of these closes it: **Escape**
+(what you typed in the box stays), the **Ω** icon again, its **X**, a click on the game world, a
+click in the library's tree, and closing the library. Pick another line's icon while it's open: it
+works for that line. Remove the line it's open for: it closes. After it has closed, your movement
+keys and your chat key work at once, and with it open but no text box in use they work too.
+**AT5. Nexus' fonts.** Nexus' own windows, the game's Nexus icons and another addon look the same as
+before. The Nexus log has no line "Character picker: ... aren't in its font". Change Nexus' font size (Nexus > Options), then open the
+window again: the characters are still there. Disable the addon in Nexus with the window
+open, and enable it again: no crash, and it opens again.
+**AT6. Raw text and undo.** With **Advanced options** on, choose **Edit the lines as: Raw text**
+while the window is open: it closes, and the **Will send** list shows ★ as ★. Back to **Lines**:
+type in `Say`'s message, click `Two`, click in its first message and press **Ctrl+Z** a few times:
+nothing from `Say` appears.
+
 ## Report template
 
 ```
@@ -1791,6 +1829,7 @@ AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
 Q6  Q7  Q9   Translations that read oddly:
 AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
 AC4  AC5  AC6
+AT1  AT2 (any blank? which, at which size?):  AT3 (any that looks wrong or cut off?):  AT4 (any key that didn't reach the game?):  AT5 (did another addon's text change?):  AT6
 Nexus log warnings:
 ```
 

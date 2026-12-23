@@ -390,6 +390,16 @@ forms are in `.github/ISSUE_TEMPLATE/` (bug report, idea; blank issues off).
   saved as true), and the Advanced tab's note of where advanced options show (`Places`: a new tab
   section, drawn with `AdvancedHeading`, needs its `EPlace` and row). `Ui.cpp` hides the features while it's off. Settings are always kept. A new feature behind the box: add its
   rule here, and hide it in the UI. No Nexus or ImGui dependency. Tested by `tests/AdvancedTests.cpp`.
+- `src/CharPicker.*` and `src/CharTable.cpp`: the special character picker's rules
+  (`docs/design.md`, "Special character picker"): the table (only characters tested in game;
+  English names, not `TX`), how each gets into chat on this PC (`HowSent`), its Alt code, what
+  shows (`Build`), the `"recent_characters"` setting (`Recent`) and where a click puts it (`Caret`,
+  `Snap`, `Insert`). No Nexus or ImGui dependency. Tested by `tests/CharPickerTests.cpp`, also
+  against the font: a new character needs `tools/build_symbol_font.py` run again (its docstring
+  says how). `src/SymbolFont.*`: the built-in font (`resources/fonts/symbols.ttf`, resource type
+  `TTF`, SIL OFL 1.1, licences beside it), loaded through Nexus; its `ImFont*` lives only between
+  Nexus' callbacks. `Ui.cpp` draws the window (`DrawCharPicker`, `###chatmsg_charpicker`), the
+  message box (`MessageInput`) and the "In chat:" line (`SymbolLine`).
 - `src/EditorLayout.*`: the macro editor's folding sections (which are open, saved as
   `"editor_sections"` in `settings.json`) and the note's one-line summary (`ShortNote`). No Nexus
   or ImGui dependency. Tested by `tests/EditorLayoutTests.cpp`. The layout itself is in `Ui.cpp`

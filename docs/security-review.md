@@ -105,7 +105,11 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    only kept as a short key of `a-z`, `0-9`, `_` and `-` (`MacroTree::ValidColourKey`), never
    drawn as text. Backups are read (capped at
    32 MB) only under names `Backups::ParseFileName` accepts, and a restore checks the whole file
-   before the library changes.
+   before the library changes. The special character picker's `"recent_characters"`
+   (`settings.json`): at most 16 are kept, each a text of exactly one character that's in the
+   picker's own table (`CharPicker::Recent::FromJson`); anything else is skipped. The picker's
+   font is built into the DLL, never read from a file, and its clicks only change a message's
+   text: `SendPlan` still checks every line when it's sent.
 9. **The test checklists' lists** (`src/Checklist.*`, since 2026-12-22; **local builds only**, never
    in a release): `in-game-tests.md` and `screenshots.md` in a folder the owner chooses
    (`"checklist_folder"` in `settings.json`, or `src/FolderDialog.*`), which may be synced or

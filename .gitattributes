@@ -1,2 +1,5 @@
 # Test samples that are binary files (git would guess, but never convert line endings in them).
 tests/samples/*.db binary
+
+# The built-in font.
+*.ttf binary

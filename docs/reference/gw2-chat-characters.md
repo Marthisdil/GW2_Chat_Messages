@@ -268,20 +268,22 @@ smallest size) aren't wrong, only made at the other size.
 
 ## What this means for the picker
 
+Built 2026-12-23 (`docs/design.md`, "Special character picker"); the table is `src/CharTable.cpp`.
+
 **What it offers:**
 
-- **Only tested characters:** the 114 Windows-1252 characters that show (session AE), and, if a
-  paste path is built, the list from "Pasted, every character" above (session AG; AG2 took
-  none out at the smallest size). Hand-picked, not whole blocks: leave out the
-  near-duplicates (‐ ‑ ‒ beside – —), the political and religious symbols that can offend
-  (☭ ☪ ☦ ... are a call for the owner), and the CJK ideographs (too many, and the addon's font
-  would need them: see below).
+- **Only tested characters:** the 114 Windows-1252 characters that show (session AE), and the
+  list from "Pasted, every character" above (session AG; AG2 took none out at the smallest
+  size). Hand-picked, not whole blocks: 724 characters. Left out: the near-duplicates
+  (‐ ‑ ‒ beside – —), the CJK ideographs, the trigrams ☰-☷, ♁ and ☤, and the **political and
+  religious symbols** ☭ ☪ ☫ ☬ ☦ ☧ ☨ ☩ ☥ ☸ (owner, 2026-12-23; the wiki says so and why).
+  ☮ and ☯ are in (owner, 2026-12-23). A left-out character can still be pasted into a message by hand.
 - **Never offer** control codes (U+0000-001F, U+007F-009F), the invisible spaces, joiners and
   direction marks (U+2000-200F, U+2028-202F, U+2060-206F), variation selectors (U+FE00-FE0F), or
   the seven Windows-1252 characters that show blank (`ˆ ˜ ¤ · ¸ ƒ ÿ`).
 - **Each cell says whether this PC can send it** (owner, 2026-12-10): a character on the PC's
-  code page is clickable ("typed"); one on the paste list is clickable and marked "pasted" only
-  once a paste path exists; anything else is dimmed and can't be clicked.
+  code page is clickable ("typed"); one on the paste list is clickable and marked "pasted" (a
+  yellow dot); anything else is dimmed and can't be clicked.
 - **Length:** every offered character is one UTF-16 unit, one of the 199.
 
 **Layout (owner, 2026-12-12: tabbed and grouped):**
@@ -305,10 +307,8 @@ smallest size) aren't wrong, only made at the other size.
   | Lines | box pieces that show `─ ━ ┌ ┐ ┬ ═ ╔ ╗ ╱ ╲ ╳`; blocks `▁ ▂ ▃ ▄ ▅ ▆ ▇` |
   | CJK | brackets and marks `、 。 「 」 『 』 【 】 〈 〉 《 》 〒` |
 
-  On a Western PC without a paste path, most of Maths, Arrows, Shapes, Symbols, Numbers, Lines
-  and CJK is dimmed: the tab still shows them (so a player sees what exists), and its name says
-  how many can be used ("Arrows (0 of 109)"). A tab with nothing usable could also be hidden: to
-  decide when it's built.
+  A tab with nothing this PC can send is hidden (owner, 2026-12-23). With the paste path, every
+  PC can send something from each tab.
 - **Hovering a character** shows a tooltip with:
   - the character, large, and its English name and code ("Black heart suit, U+2665");
   - how it gets into chat: **"Alt + 0 1 6 9"** (the keys to press on the number pad, worked
@@ -318,15 +318,14 @@ smallest size) aren't wrong, only made at the other size.
 - **Clicking** inserts the character at the text cursor of the message box the picker was
   opened from (not at the end), and adds it to Recent. The window stays open until it loses
   focus or Escape, so several can be picked in a row.
-- **Names:** the tooltip's names are a built-in table of short English names; they're `TX`
-  texts like every other UI text, so translators can translate them (a few hundred short names; a
-  name missing in a language falls back to English).
+- **Names:** the tooltip's names are a built-in table of short English names, English only for now
+  (owner, 2026-12-23): not `TX` texts, so the translations' completeness check doesn't ask for
+  them. Translating them: `docs/todo.md`, section 4. The tabs' and groups' headings are translated.
 
-**The addon's own font:** the picker draws in Nexus' ImGui font. That font must have these glyph
-ranges, or the picker shows "?" even where the game shows the character. The plan (`docs/todo.md`,
-"Special character picker") is a built-in open-licence font loaded with just the picker's
-characters; at start each one is checked with `ImFont::FindGlyphNoFallback` and any the font
-lacks is hidden and logged. Never keep an `ImFont*` (`CLAUDE.md`).
+**The addon's own font:** Nexus' ImGui fonts don't have most of these characters, so the picker
+draws with a small built-in font of just the table's characters (`resources/fonts/symbols.ttf`,
+from JuliaMono and M PLUS 1p, SIL OFL 1.1; `tools/build_symbol_font.py`). Any character it lacks is
+hidden and logged. It says nothing about the game's font: only the in-game tests do.
 
 **Advanced option?** No (already decided in `docs/todo.md`, kept 2026-12-12 for the tabs and
 the hover): it only inserts text, and the dimming keeps it from offering what can't be sent.
@@ -343,8 +342,7 @@ Still open in `docs/in-game-tests.md`, session AG:
 - **AG5:** what another player sees: Part 3 of `paste-test.txt` is one line of characters that
   showed and one of characters that didn't, to paste in a party or squad with a friend.
 - **AG6:** Alt codes typed straight into the game's chat (Alt+0169, and the DOS-style Alt+3).
-- When the picker is built, its own session (the next free letter, priority tier 4) checks each
-  tab's characters in chat at both font sizes.
+- The picker's own session, **AT**, checks a few of each tab's characters in chat.
 
 ## Sources
 

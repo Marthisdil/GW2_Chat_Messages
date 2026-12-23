@@ -46,8 +46,10 @@ Any character in your Windows code page: on a Western PC, letters with accents, 
 macro, is in [Editing macros](Editing-Macros#special-characters). A line with a character
 outside that set (★, ♥, ←...) is pasted instead, if the game's chat can show it (a red line in
 the editor says so); one it can't show (☀, emoji...) gets a red line and isn't sent (see
-[the next question](#how-does-the-addon-send-stars-hearts-and-other-symbols)). A special
-character picker for the macro editor is planned.
+[the next question](#how-does-the-addon-send-stars-hearts-and-other-symbols)).
+
+The easiest way to add one is the **Ω** icon beside a line's message: it opens
+[a window of characters](Editing-Macros#the-special-character-window) to click.
 
 ## How does the addon send stars, hearts and other symbols?
 

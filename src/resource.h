@@ -15,3 +15,7 @@
 
 // CHANGELOG.md (resource type "NOTES"), for "What's new" after an update (docs/design.md, "Update notes").
 #define IDR_CHANGELOG   301
+
+// The special character picker's font (resource type "TTF"), made by tools/build_symbol_font.py
+// under the SIL Open Font License (resources/fonts/).
+#define IDR_SYMBOL_FONT 401

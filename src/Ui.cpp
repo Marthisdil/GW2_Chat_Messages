@@ -38,6 +38,7 @@
 #include "Backups.h"
 #include "ButtonPicker.h"
 #include "ChainSteps.h"
+#include "CharPicker.h"
 #include "BuildStamp.h"
 #include "HostInfo.h"
 #include "ChatLine.h"
@@ -88,6 +89,7 @@
 #include "CharLabUi.h"
 #endif
 #include "Storage.h"
+#include "SymbolFont.h"
 #include "UiFont.h"
 #include "Welcome.h"
 
@@ -986,6 +988,7 @@ namespace
     {
         if (ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopup)) return false;
         const ImGuiWindow* ours[] = {ImGui::FindWindowByName(Ui::kMainWindowName),
+                                     ImGui::FindWindowByName(Ui::kCharPickerWindowName),
                                      ImGui::FindWindowByName("###chatmsg_import"),
                                      ImGui::FindWindowByName("###chatmsg_export"),
                                      ImGui::FindWindowByName("###chatmsg_welcome"),
@@ -4651,13 +4654,569 @@ namespace
         ImGui::Separator();
     }
 
+    // --- Special character picker (docs/design.md, "Special character picker") -------------------
+    // A small window of characters beside a line's message box: a click puts one where the text
+    // cursor is. Rules and table: CharPicker.*; its font: SymbolFont.*. It has no text field and
+    // stops no message: Nexus closes it on Escape (GUI_RegisterCloseOnEscape), and a click
+    // elsewhere closes it here. A click takes the keyboard from the message box, so it's given
+    // back right after, with the text cursor behind the new character.
+
+    bool s_CharPickOpen = false; // Nexus clears it on Escape
+    struct CharPickState
+    {
+        uint64_t       Macro = 0; // whose message box it's for
+        int            Line  = 0;
+        ImGuiID        BoxId = 0;
+        ImRect         Box;            // the message box and its icon, this frame
+        int            DrawnFrame = -1; // the frame that line was last drawn in
+        bool           Refocus = false; // give the box the keyboard, the text cursor at Caret
+        int            RefocusTries = 0;
+        bool           Place = false;   // just opened: work out where it goes
+        ImVec2         Size;            // the window's, measured in its first frame (which ImGui hides)
+        float          GridH = 0.0f;    // the character grid's height, less where there's little room
+        Hotkeys::Seen  Seen;
+        std::vector<uint32_t> Recent;   // the row as shown: a pick from it doesn't move the others
+    };
+    CharPickState      s_CharPick;
+    CharPicker::Caret  s_Caret;     // the text cursor of the message box used last
+    CharPicker::Recent s_CharRecent; // settings.json "recent_characters"
+    int                s_CharTab = 0; // which tab, by its place in the table
+
+    // The characters as this PC and our font have them, worked out once (never per frame).
+    CharPicker::View s_CharView;
+    unsigned         s_CharViewGen  = ~0u;
+    unsigned         s_CharViewPage = 0;
+    bool             s_CharViewPasted = false, s_CharViewNo = false; // some are pasted, some can't be sent
+
+    const CharPicker::View& CharView()
+    {
+        const unsigned page = GetACP();
+        if (s_CharViewGen == SymbolFont::Gen() && s_CharViewPage == page) return s_CharView;
+        if (!SymbolFont::Get()) return s_CharView; // Nexus is rebuilding its fonts: the next frame
+        s_CharViewGen  = SymbolFont::Gen();
+        s_CharViewPage = page;
+        s_CharView     = CharPicker::Build(page, SymbolFont::Has);
+        s_CharViewPasted = s_CharViewNo = false;
+        for (const CharPicker::ViewTab& tab : s_CharView.Tabs)
+            for (const CharPicker::ViewGroup& g : tab.Groups)
+                for (const CharPicker::Cell& c : g.Cells)
+                {
+                    s_CharViewPasted = s_CharViewPasted || c.How == CharPicker::EHow::Pasted;
+                    s_CharViewNo     = s_CharViewNo || c.How == CharPicker::EHow::No;
+                }
+        if (!s_CharView.Lacking.empty())
+            LogF(LOGL_WARNING, "Character picker: %zu characters aren't in its font and are hidden (%s).", s_CharView.Lacking.size(),
+                 CodePage::Describe(s_CharView.Lacking, 20).c_str());
+        return s_CharView;
+    }
+
+    void OpenCharPicker(uint64_t aMacro, int aLine, ImGuiID aBoxId, const ImRect& aBox)
+    {
+        s_CharPick       = CharPickState{};
+        s_CharPick.Macro = aMacro;
+        s_CharPick.Line  = aLine;
+        s_CharPick.BoxId = aBoxId;
+        s_CharPick.Box   = aBox;
+        s_CharPick.DrawnFrame = ImGui::GetFrameCount();
+        s_CharPick.Refocus = true; // so the player sees where a character goes
+        s_CharPick.Place   = true;
+        s_CharPick.Seen    = Hotkeys::SeenPresses(); // presses from before it opened never count
+        s_CharPick.Recent  = s_CharRecent.Chars();
+        s_CharPickOpen     = true;
+    }
+
+    // The message box's text, its text cursor, and a place to put that at.
+    struct MessageInputData
+    {
+        std::string*      Text = nullptr;
+        bool              Active = false; // it has the keyboard this frame
+        CharPicker::Range At;
+        bool              Put = false;    // move the text cursor to PutAt
+        CharPicker::Range PutAt;
+    };
+    int MessageInputCallback(ImGuiInputTextCallbackData* aData)
+    {
+        auto& box = *static_cast<MessageInputData*>(aData->UserData);
+        if (aData->EventFlag == ImGuiInputTextFlags_CallbackResize)
+        {
+            box.Text->resize(static_cast<size_t>(aData->BufTextLen));
+            aData->Buf = box.Text->data();
+            return 0;
+        }
+        if (box.Put)
+        {
+            aData->SelectionStart = std::min(static_cast<int>(box.PutAt.Start), aData->BufTextLen);
+            aData->SelectionEnd   = std::min(static_cast<int>(box.PutAt.End), aData->BufTextLen);
+            aData->CursorPos      = aData->SelectionEnd;
+        }
+        box.Active = true;
+        const bool selected = aData->SelectionStart != aData->SelectionEnd; // else both can be old
+        box.At.Start = static_cast<size_t>(selected ? aData->SelectionStart : aData->CursorPos);
+        box.At.End   = static_cast<size_t>(selected ? aData->SelectionEnd : aData->CursorPos);
+        return 0;
+    }
+
+    // A line's message box (its width set by the caller), which remembers its text cursor for the picker.
+    void MessageInput(Line& aLine, uint64_t aMacro, int aIndex)
+    {
+        const ImGuiID id   = ImGui::GetID("##msg");
+        const bool    here = s_CharPickOpen && s_CharPick.Macro == aMacro && s_CharPick.Line == aIndex;
+        MessageInputData box{&aLine.Message};
+        // ImGui keeps one text box's undo steps, by an id that every macro's line 1 shares: they
+        // go when it isn't this message any more, or Ctrl+Z here would bring in another macro's text.
+        if (GImGui->InputTextState.ID == id && GImGui->ActiveId != id && !s_Caret.IsFor(aMacro, aIndex, aLine.Message))
+            GImGui->InputTextState.ID = 0;
+        if (here)
+        {
+            s_CharPick.BoxId = id;
+            if (s_CharPick.Refocus && ++s_CharPick.RefocusTries > 5) s_CharPick.Refocus = false;
+            if (s_CharPick.Refocus)
+            {
+                if (GImGui->ActiveId != id) ImGui::SetKeyboardFocusHere(); // it has it in the next frame
+                box.Put   = true;
+                box.PutAt = s_Caret.In(aMacro, aIndex, aLine.Message);
+            }
+            // Escape in the box closes the picker (Nexus gives the key to ImGui while a text box is
+            // used) and leaves the box. ImGui would also put back the text from when the box was
+            // entered, which was after the last pick: what was typed since is kept instead.
+            else if (GImGui->ActiveId == id && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false))
+            {
+                ImVector<char>& initial = GImGui->InputTextState.InitialTextA;
+                initial.resize(static_cast<int>(aLine.Message.size()) + 1);
+                std::memcpy(initial.Data, aLine.Message.c_str(), aLine.Message.size() + 1);
+                s_CharPickOpen = false;
+            }
+        }
+        const bool changed = ImGui::InputTextWithHint("##msg", T("Message"), aLine.Message.data(), aLine.Message.capacity() + 1,
+                                                      ImGuiInputTextFlags_CallbackResize | ImGuiInputTextFlags_CallbackAlways,
+                                                      MessageInputCallback, &box);
+        if (changed)
+        {
+            aLine.Message = ChatLine::ControlsToSpaces(aLine.Message); // as InputString (SEC-026)
+            MarkDirty();
+        }
+        if (box.Active)
+        {
+            s_Caret.Note(aMacro, aIndex, aLine.Message, box.At.Start, box.At.End);
+            if (here) s_CharPick.Refocus = false;
+        }
+        else if (ImGui::IsItemDeactivated()) // Escape: ImGui put the text back, and that can be undone
+            s_Caret.Note(aMacro, aIndex, aLine.Message, aLine.Message.size(), aLine.Message.size());
+    }
+
+    // The picker's icon, right of the message box: an ohm sign, the usual one for special characters.
+    void CharPickerButton(uint64_t aMacro, int aIndex, const ImRect& aBox)
+    {
+        const float  h = ImGui::GetFrameHeight();
+        const bool   clicked = ImGui::InvisibleButton("##chars", ImVec2(h, h));
+        const ImRect r(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
+        const ImRect both(aBox.Min, ImVec2(std::max(aBox.Max.x, r.Max.x), std::max(aBox.Max.y, r.Max.y)));
+        const bool   here = s_CharPickOpen && s_CharPick.Macro == aMacro && s_CharPick.Line == aIndex;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(r.Min, r.Max, ImGui::GetColorU32(ImGui::IsItemActive() || here ? ImGuiCol_ButtonActive
+                                                           : ImGui::IsItemHovered() ? ImGuiCol_ButtonHovered : ImGuiCol_Button),
+                          ImGui::GetStyle().FrameRounding);
+        const ImU32 fg = ImGui::GetColorU32(ImGuiCol_Text);
+        const std::string ohm = CharPicker::Utf8(0x2126);
+        if (SymbolFont::Has(0x2126))
+        {
+            const float  size = ImGui::GetFontSize();
+            const ImVec2 s    = SymbolFont::Measure(size, ohm.c_str());
+            SymbolFont::Draw(dl, ImVec2(r.Min.x + (h - s.x) * 0.5f, r.Min.y + (h - s.y) * 0.5f), size, fg, ohm.c_str());
+        }
+        else
+        {
+            const ImVec2 s = ImGui::CalcTextSize("...");
+            dl->AddText(ImVec2(r.Min.x + (h - s.x) * 0.5f, r.Min.y + (h - s.y) * 0.5f), fg, "...");
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Special characters: opens a small window. Click a character in it to put it\n"
+                                      "in this message, where the text cursor is."));
+        if (here)
+        {
+            s_CharPick.Box        = both;
+            s_CharPick.DrawnFrame = ImGui::GetFrameCount();
+        }
+        if (!clicked) return;
+        if (here) s_CharPickOpen = false;
+        else OpenCharPicker(aMacro, aIndex, ImGui::GetID("##msg"), both);
+    }
+
+    // The message box's own undo list gets the pick too, as if the character had been typed, so
+    // Ctrl+Z takes it out again. When the box's memory isn't of this text, it's dropped: an old
+    // undo step would garble the new text.
+    void PickInUndo(ImGuiID aBoxId, const std::string& aBefore, const CharPicker::Range& aAt, uint32_t aCp, const std::string& aAfter)
+    {
+        ImGuiInputTextState& st = GImGui->InputTextState;
+        if (aBoxId == 0 || st.ID != aBoxId) return;
+        auto textIs = [&st](const std::string& aText) {
+            std::vector<ImWchar> w(aText.size() + 1);
+            const int n = ImTextStrFromUtf8(w.data(), static_cast<int>(w.size()), aText.c_str(), nullptr);
+            return n == st.CurLenW && st.TextW.Size > n && std::equal(w.begin(), w.begin() + n, st.TextW.Data);
+        };
+        if (textIs(aBefore))
+        {
+            const char* s = aBefore.c_str();
+            st.Stb.select_start = ImTextCountCharsFromUtf8(s, s + aAt.Start);
+            st.Stb.select_end   = ImTextCountCharsFromUtf8(s, s + aAt.End);
+            st.Stb.cursor       = st.Stb.select_end;
+            const ImGuiInputTextFlags flags = st.UserFlags;
+            st.UserFlags = flags | ImGuiInputTextFlags_CallbackResize; // its text may grow
+            st.OnKeyPressed(static_cast<int>(aCp));
+            st.UserFlags = flags;
+        }
+        if (!textIs(aAfter)) st.ID = 0;
+    }
+
+    void PickCharacter(const CharPicker::Cell& aCell, bool aFromRecent)
+    {
+        if (aCell.How == CharPicker::EHow::No) return;
+        Node* macro = s_Tree.Find(s_CharPick.Macro);
+        if (!macro || !macro->IsMacro() || s_CharPick.Line < 0 || static_cast<size_t>(s_CharPick.Line) >= macro->Lines.size()) return;
+        std::string& message = macro->Lines[static_cast<size_t>(s_CharPick.Line)].Message;
+        const std::string       before = message;
+        const CharPicker::Range at     = s_Caret.In(macro->Id, s_CharPick.Line, message);
+        const CharPicker::Range after  = CharPicker::Insert(message, at, aCell.What->Cp);
+        PickInUndo(s_CharPick.BoxId, before, at, aCell.What->Cp, message);
+        s_Caret.Note(macro->Id, s_CharPick.Line, message, after.Start, after.End);
+        s_CharPick.Refocus      = true;
+        s_CharPick.RefocusTries = 0;
+        MarkDirty();
+
+        s_CharRecent.Picked(aCell.What->Cp);
+        if (!aFromRecent) s_CharPick.Recent = s_CharRecent.Chars();
+        if (!Storage::SaveSetting(CharPicker::kRecentSetting, s_CharRecent.ToJson()))
+            LogF(LOGL_WARNING, "The recent characters couldn't be saved.");
+    }
+
+    // The mark of a pasted character: a small dot in its cell's corner, and in the note below them.
+    void PastedDot(ImDrawList* aList, const ImVec2& aCentre)
+    {
+        aList->AddCircleFilled(aCentre, std::max(1.5f, ImGui::GetFontSize() * 0.11f), ImGui::GetColorU32(kWarnColor), 8);
+    }
+
+    void CharTooltip(const CharPicker::Cell& aCell)
+    {
+        ImGui::BeginTooltip();
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, Px(8.0f, 4.0f)); // the grid around it has none
+        UiFont::PushTooltipWrap();
+        const float  big  = ImGui::GetFontSize() * 3.0f;
+        const ImVec2 size = SymbolFont::Measure(big, aCell.Text.c_str());
+        const ImVec2 pos  = ImGui::GetCursorScreenPos();
+        SymbolFont::Draw(ImGui::GetWindowDrawList(), pos, big, ImGui::GetColorU32(ImGuiCol_Text), aCell.Text.c_str());
+        ImGui::Dummy(ImVec2(size.x, size.y));
+        ImGui::SameLine(0.0f, ImGui::GetStyle().ItemSpacing.x * 2.0f);
+        ImGui::BeginGroup();
+        ImGui::TextUnformatted(aCell.What->Name);
+        ImGui::TextDisabled("U+%04X", static_cast<unsigned>(aCell.What->Cp));
+        switch (aCell.How)
+        {
+        case CharPicker::EHow::Typed:
+            if (aCell.Alt.empty()) ImGui::TextUnformatted(T("Typed into chat (no Alt code)"));
+            else
+            {
+                std::string keys; // "0 1 6 9": the keys, one after another
+                for (char c : aCell.Alt)
+                {
+                    if (!keys.empty()) keys += ' ';
+                    keys += c;
+                }
+                ImGui::TextUnformatted(Fmt(T("Typed into chat: Alt + %s on the number pad"), keys.c_str()).c_str());
+            }
+            break;
+        case CharPicker::EHow::Pasted: ImGui::TextUnformatted(T("Pasted into chat (no Alt code)")); break;
+        case CharPicker::EHow::No:     ImGui::TextColored(kErrorColor, "%s", T("Can't be sent from this PC")); break;
+        }
+        ImGui::TextDisabled(T("1 of the %zu characters"), ChatLine::kMaxChatLength);
+        ImGui::EndGroup();
+        ImGui::PopTextWrapPos();
+        ImGui::PopStyleVar();
+        ImGui::EndTooltip();
+    }
+
+    // One character; true when it was clicked (the press has to start on it too).
+    bool CharCell(const CharPicker::Cell& aCell, float aSide)
+    {
+        ImGui::PushID(static_cast<int>(aCell.What->Cp));
+        const bool clicked = ImGui::InvisibleButton("##c", ImVec2(aSide, aSide));
+        const bool can     = aCell.How != CharPicker::EHow::No;
+        if (ImGui::IsItemVisible())
+        {
+            const ImVec2 min = ImGui::GetItemRectMin(), max = ImGui::GetItemRectMax();
+            const bool   hovered = ImGui::IsItemHovered();
+            ImDrawList*  dl = ImGui::GetWindowDrawList();
+            const ImU32  back = !can || !(hovered || ImGui::IsItemActive()) ? ImGui::GetColorU32(ImGuiCol_FrameBg, 0.35f)
+                                : ImGui::GetColorU32(ImGui::IsItemActive() ? ImGuiCol_ButtonActive : ImGuiCol_ButtonHovered);
+            dl->AddRectFilled(ImVec2(min.x + 1.0f, min.y + 1.0f), ImVec2(max.x - 1.0f, max.y - 1.0f), back, ImGui::GetStyle().FrameRounding);
+            const float  size = aSide * 0.72f;
+            const ImVec2 s    = SymbolFont::Measure(size, aCell.Text.c_str());
+            SymbolFont::Draw(dl, ImVec2(min.x + (aSide - s.x) * 0.5f, min.y + (aSide - s.y) * 0.5f), size,
+                             ImGui::GetColorU32(ImGuiCol_Text, can ? 1.0f : 0.30f), aCell.Text.c_str());
+            if (aCell.How == CharPicker::EHow::Pasted)
+                PastedDot(dl, ImVec2(max.x - aSide * 0.17f, min.y + aSide * 0.17f));
+            if (hovered) CharTooltip(aCell);
+        }
+        ImGui::PopID();
+        return clicked && can;
+    }
+
+    void DrawCharPickerBody()
+    {
+        const CharPicker::View& view = CharView();
+        const float side   = std::floor(ImGui::GetFontSize() * 1.75f);
+        const float bar    = ImGui::GetStyle().ScrollbarSize;
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        const float pad    = ImGui::GetStyle().WindowPadding.x * 2.0f;
+        // As wide as the Recent row, less on a screen too small for that.
+        const int   columns = std::max(6, std::min(static_cast<int>(CharPicker::kMaxRecent),
+                                                   static_cast<int>((screen.x * 0.9f - pad - bar) / side)));
+        const float width   = side * static_cast<float>(columns) + bar;
+        const float left    = ImGui::GetCursorPosX();
+        ImGui::PushTextWrapPos(left + width);
+
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Special characters"));
+        const float x = ImGui::GetFrameHeight();
+        ImGui::SameLine(left + width - x);
+        const bool close = ImGui::Button("X##close", ImVec2(x, x));
+        ImGui::Separator();
+
+        const CharPicker::Cell* picked = nullptr;
+        bool fromRecent = false;
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, 0.0f));
+        ImGui::PushID("recent");
+        ImGui::TextDisabled("%s", T("Recent"));
+        const float rowY = ImGui::GetCursorPosY();
+        int n = 0;
+        for (uint32_t cp : s_CharPick.Recent)
+        {
+            const CharPicker::Cell* c = CharPicker::FindCell(view, cp);
+            if (!c) continue;
+            if (n > 0 && n < columns) ImGui::SameLine();
+            if (++n > columns) break;
+            if (CharCell(*c, side)) { picked = c; fromRecent = true; }
+        }
+        if (n == 0)
+        {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("%s", T("The characters you pick show here."));
+        }
+        ImGui::SetCursorPosY(rowY + side); // the same height with and without
+        ImGui::PopID();
+        ImGui::PopStyleVar();
+        ImGui::Separator();
+
+        const CharPicker::ViewTab* shown = nullptr;
+        for (const CharPicker::ViewTab& tab : view.Tabs)
+            if (tab.Label == CharPicker::Tabs()[s_CharTab].Label) shown = &tab;
+        if (!shown && !view.Tabs.empty()) shown = &view.Tabs.front();
+        UiFont::Row row; // the tabs: buttons that wrap, so every one shows at every text size
+        for (const CharPicker::ViewTab& tab : view.Tabs)
+        {
+            const char* label = Localization::Lookup(tab.Label);
+            if (&tab != &view.Tabs.front())
+            {
+                if (ImGui::GetItemRectMax().x + ImGui::GetStyle().ItemSpacing.x + UiFont::ButtonWidth(label) <=
+                    ImGui::GetWindowPos().x + left + width) ImGui::SameLine();
+            }
+            const bool on = &tab == shown;
+            if (on) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+            ImGui::PushID(tab.Label);
+            if (ImGui::Button(label))
+                for (size_t i = 0; i < CharPicker::TabCount(); i++)
+                    if (CharPicker::Tabs()[i].Label == tab.Label) s_CharTab = static_cast<int>(i);
+            ImGui::PopID();
+            if (on) ImGui::PopStyleColor();
+        }
+
+        if (s_CharPick.GridH <= 0.0f) s_CharPick.GridH = side * 8.0f;
+        const float height = s_CharPick.GridH;
+        ImGui::PushID(shown ? shown->Label : "none"); // each tab keeps its own scroll place
+        ImGui::BeginChild("##grid", ImVec2(width, height), false, ImGuiWindowFlags_NoNav);
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, 0.0f));
+        if (!shown) ImGui::TextWrapped("%s", T("The characters can't be shown: their font didn't load."));
+        else
+            for (const CharPicker::ViewGroup& g : shown->Groups)
+            {
+                if (&g != &shown->Groups.front()) ImGui::Dummy(ImVec2(0.0f, side * 0.2f));
+                ImGui::TextDisabled("%s", Localization::Lookup(g.Label));
+                int at = 0;
+                for (const CharPicker::Cell& c : g.Cells)
+                {
+                    if (at++ % columns != 0) ImGui::SameLine();
+                    if (CharCell(c, side)) picked = &c;
+                }
+            }
+        ImGui::PopStyleVar();
+        ImGui::EndChild();
+        ImGui::PopID();
+
+        if (s_CharViewPasted)
+        {
+            const float  h = ImGui::GetTextLineHeight();
+            const ImVec2 p = ImGui::GetCursorScreenPos();
+            PastedDot(ImGui::GetWindowDrawList(), ImVec2(p.x + h * 0.4f, p.y + h * 0.5f));
+            ImGui::Dummy(ImVec2(h * 0.8f, h));
+            ImGui::SameLine(0.0f, ImGui::GetStyle().ItemInnerSpacing.x);
+            ImGui::TextDisabled("%s", T("Pasted into chat, not typed."));
+            ImGui::SameLine();
+            DrawLink(T("Why?"), kPasteHelpUrl);
+        }
+        if (s_CharViewNo) ImGui::TextDisabled("%s", T("Greyed: can't be sent from this PC."));
+        ImGui::PopTextWrapPos();
+
+        if (picked) PickCharacter(*picked, fromRecent);
+        if (close) s_CharPickOpen = false;
+    }
+
+    void DrawCharPicker()
+    {
+        if (!s_CharPickOpen) return;
+        CharPickState& w = s_CharPick;
+        // Its line isn't on the screen any more: another macro, the Raw text, the library closed.
+        if (w.DrawnFrame != ImGui::GetFrameCount())
+        {
+            s_CharPickOpen = false;
+            return;
+        }
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        if (w.Place) // under the message box and its "In chat" line, or above when there's no room; it can be dragged after
+        {
+            const float gap = ImGui::GetStyle().ItemSpacing.y;
+            ImVec2 pos(w.Box.Min.x, w.Box.Max.y + gap * 2.0f + ImGui::GetTextLineHeight());
+            const float below = screen.y - pos.y, above = w.Box.Min.y - gap;
+            if (w.Size.y > below && w.Size.y > above) // no room: a lower grid (it scrolls), so the box stays in view
+            {
+                const float less = std::max(ImGui::GetFontSize() * 4.4f, w.GridH - (w.Size.y - std::max(below, above)));
+                w.Size.y -= w.GridH - less;
+                w.GridH   = less;
+            }
+            if (w.Size.y > below && above > below) pos.y = above - w.Size.y;
+            pos.x = std::max(0.0f, std::min(pos.x, screen.x - w.Size.x));
+            pos.y = std::max(0.0f, std::min(pos.y, screen.y - w.Size.y));
+            ImGui::SetNextWindowPos(pos, ImGuiCond_Always);
+            if (w.Size.x > 0.0f) w.Place = false; // the first frame only measures (ImGui hides it)
+        }
+        ImGui::SetNextWindowBgAlpha(1.0f); // it covers the editor's text, which would show through
+        const bool drawn = ImGui::Begin(Ui::kCharPickerWindowName, nullptr,
+                                        ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar |
+                                        ImGuiWindowFlags_NoScrollWithMouse | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
+                                        ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
+        ImGuiWindow* self = ImGui::GetCurrentWindow();
+        // The library comes to the front each time its message box gets the keyboard back.
+        const ImGuiWindow* library = ImGui::FindWindowByName(Ui::kMainWindowName);
+        for (int i = GImGui->Windows.Size - 1; i >= 0 && GImGui->Windows[i] != self; i--)
+            if (GImGui->Windows[i] == library)
+            {
+                ImGui::BringWindowToDisplayFront(self);
+                break;
+            }
+        if (drawn) DrawCharPickerBody();
+        const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByPopup |
+                                                    ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
+        ImGui::End();
+        if (w.Place) w.Size = ImGui::CalcWindowNextAutoFitSize(self); // what it needs, before it's first seen
+
+        // A click anywhere but here and on its own message box closes it, one on the game world too
+        // (only our hook sees that). So does an Escape that only the hook saw.
+        const Hotkeys::Seen seen = Hotkeys::SeenPresses();
+        const bool clicked = ImGui::IsMouseClicked(ImGuiMouseButton_Left) || ImGui::IsMouseClicked(ImGuiMouseButton_Right) ||
+                             ImGui::IsMouseClicked(ImGuiMouseButton_Middle) || seen.Clicks != w.Seen.Clicks;
+        const bool escape  = seen.Escapes != w.Seen.Escapes;
+        w.Seen = seen;
+        if (escape || (clicked && !hovered && !w.Box.Contains(ImGui::GetIO().MousePos))) s_CharPickOpen = false;
+    }
+
+    // --- A message with its real symbols ---------------------------------------------------------
+    // The text sizes' fonts have few of the characters above and show a "?" for the rest, also in
+    // the message box (ImGui draws a text box in one font). Under such a line the message is shown
+    // again, with the picker's font for what the other lacks.
+
+    bool NeedsSymbols(const std::string& aText)
+    {
+        if (aText.size() > ChatLine::kMaxChatLength * 4) return false; // too long to send: already marked
+        const ImFont* font = ImGui::GetFont();
+        for (size_t i = 0; i < aText.size();)
+        {
+            if (static_cast<unsigned char>(aText[i]) < 0x80) { i++; continue; }
+            uint32_t cp = 0;
+            i += ChatLine::CodePointAt(aText, i, cp);
+            if (cp <= 0xFFFF && !font->FindGlyphNoFallback(static_cast<ImWchar>(cp)) && SymbolFont::Has(cp)) return true;
+        }
+        return false;
+    }
+
+    // Wraps at the content's right edge, at a space where there is one.
+    void SymbolText(const std::string& aText, ImU32 aColour)
+    {
+        ImFont* font = ImGui::GetFont();
+        const float  size  = ImGui::GetFontSize();
+        const float  lineH = ImGui::GetTextLineHeight();
+        const ImVec2 start = ImGui::GetCursorScreenPos();
+        const float  room  = std::max(size * 4.0f, ImGui::GetContentRegionAvail().x);
+        ImDrawList*  dl    = ImGui::GetWindowDrawList();
+        struct Glyph { size_t At, Len; float X, W; int Row; bool Symbol; };
+        std::vector<Glyph> glyphs;
+        float x = 0.0f, widest = 0.0f;
+        int   rowN = 0;
+        size_t word = 0; // the first character of the word being laid out
+        for (size_t i = 0; i < aText.size();)
+        {
+            uint32_t cp = 0;
+            const size_t len = std::max<size_t>(1, ChatLine::CodePointAt(aText, i, cp));
+            const bool symbol = cp >= 0x80 && cp <= 0xFFFF && !font->FindGlyphNoFallback(static_cast<ImWchar>(cp)) && SymbolFont::Has(cp);
+            const char* s = aText.data() + i;
+            const float w = symbol ? SymbolFont::Measure(size, s, s + len).x : font->CalcTextSizeA(size, FLT_MAX, 0.0f, s, s + len).x;
+            if (cp != ' ' && x + w > room && x > 0.0f)
+            {
+                rowN++;
+                x = 0.0f;
+                if (word < glyphs.size() && glyphs[word].X > 0.0f) // the whole word moves down
+                    for (size_t g = word; g < glyphs.size(); g++)
+                    {
+                        glyphs[g].Row = rowN;
+                        glyphs[g].X   = x;
+                        x += glyphs[g].W;
+                    }
+            }
+            glyphs.push_back({i, len, x, w, rowN, symbol});
+            x += w;
+            widest = std::max(widest, x);
+            if (cp == ' ') word = glyphs.size();
+            i += len;
+        }
+        const ImFont* symbols = SymbolFont::Get();
+        // The same baseline for both fonts.
+        const float drop = symbols ? font->Ascent * size / font->FontSize - symbols->Ascent * size / symbols->FontSize : 0.0f;
+        for (const Glyph& g : glyphs)
+        {
+            const char*  s = aText.data() + g.At;
+            const ImVec2 p(start.x + g.X, start.y + lineH * static_cast<float>(g.Row));
+            if (g.Symbol) SymbolFont::Draw(dl, ImVec2(p.x, p.y + drop), size, aColour, s, s + g.Len);
+            else dl->AddText(font, size, p, aColour, s, s + g.Len);
+        }
+        ImGui::Dummy(ImVec2(std::min(widest, room), lineH * static_cast<float>(rowN + 1)));
+    }
+
+    // Under a line's message box, when that box can't show all of it.
+    void SymbolLine(const std::string& aMessage)
+    {
+        if (!NeedsSymbols(aMessage)) return;
+        ImGui::TextDisabled("%s", T("In chat:"));
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("The box above shows a \"?\" for characters its font doesn't have.\n"
+                                      "They're sent as they are here."));
+        ImGui::SameLine();
+        SymbolText(aMessage, ImGui::GetColorU32(ImGuiCol_Text));
+    }
+
     // Dragging a line by its handle: which macro and which line (only dropped in the same macro).
     constexpr const char* kLinePayload = "CHATMSG_LINE";
     struct LineDrag { uint64_t Macro; int Index; };
     std::string s_LineHint, s_LineHintNext; // "Above line 3", as s_DragHint for the tree
 
     // One row per line: grab handle, number, channel (a Whisper's recipient or a Squad line's
-    // Broadcast box next to it), message, character count, up/down and remove. The message box
+    // Broadcast box next to it), message, special characters, character count, up/down and remove. The message box
     // takes what's left of the row; on a narrow pane (or with big text) it gets a row of its own.
     void DrawLinesEditor(Node& aMacro)
     {
@@ -4667,7 +5226,7 @@ namespace
         const float sp     = ImGui::GetStyle().ItemSpacing.x;
         const float frame  = ImGui::GetFrameHeight();
         const float countW = UiFont::TextWidth("~000/000");
-        const float tailW  = countW + sp + frame + 2.0f + frame + sp + frame; // count, up, down, remove
+        const float tailW  = frame + sp + countW + sp + frame + 2.0f + frame + sp + frame; // characters, count, up, down, remove
         const int count = static_cast<int>(lines.size());
 
         for (int i = 0; i < count; i++)
@@ -4724,7 +5283,10 @@ namespace
                 if (ImGui::GetFrameCount() - s_FocusLineFrame <= 5) ImGui::SetKeyboardFocusHere();
                 s_FocusLineMacro = 0;
             }
-            if (InputString("##msg", T("Message"), l.Message)) MarkDirty();
+            MessageInput(l, aMacro.Id, i);
+            const ImRect msgBox(ImGui::GetItemRectMin(), ImGui::GetItemRectMax());
+            ImGui::SameLine();
+            CharPickerButton(aMacro.Id, i, msgBox);
             ImGui::SameLine();
             LengthLabel(l);
             // The arrows line up whatever the count's width.
@@ -4738,6 +5300,7 @@ namespace
             if (ImGui::Button("X##remove", ImVec2(frame, frame))) removeAt = i;
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Remove this line"));
 
+            SymbolLine(l.Message);
             const size_t len = ChatLine::Utf16Length(ChatLine::TypedText(l));
             if (ChatLine::LengthLevel(len) == ChatLine::ELengthLevel::Over)
             {
@@ -4884,7 +5447,8 @@ namespace
             }
             LengthLabel(l);
             ImGui::SameLine();
-            ImGui::TextWrapped("%s", l.Message.c_str());
+            if (NeedsSymbols(l.Message)) SymbolText(l.Message, ImGui::GetColorU32(ImGuiCol_Text));
+            else ImGui::TextWrapped("%s", l.Message.c_str());
             if (LineWarnings(l, aMacro.Id)) replaceAt = static_cast<int>(i);
             ImGui::PopID();
         }
@@ -12234,6 +12798,8 @@ namespace
         const auto recent = aSettings.find(kRecentSetting);
         if (recent != aSettings.end()) s_Recent.FromJson(*recent);
         else s_Recent.Clear();
+        const auto recentChars = aSettings.find(CharPicker::kRecentSetting); // untrusted: only characters of the table are taken
+        s_CharRecent.FromJson(recentChars != aSettings.end() ? *recentChars : nlohmann::json());
         const auto recentCount = aSettings.find(kRecentCountSetting);
         s_RecentCount = recentCount != aSettings.end() ? QuickLists::CountFromJson(*recentCount) : QuickLists::kDefaultRecent;
         const auto backups = aSettings.find(kBackupsSetting);
@@ -12799,6 +13365,13 @@ void Ui::Shutdown()
     s_ChainWinsShown  = {};
     s_OpenInLibraryId = 0;
     s_Picker = ButtonPickerState{};
+    s_CharPickOpen = false;
+    s_CharPick     = CharPickState{};
+    s_Caret.Forget();
+    s_CharRecent   = CharPicker::Recent{};
+    s_CharView     = CharPicker::View{};
+    s_CharViewGen  = ~0u;
+    s_CharTab      = 0;
     s_ButtonRefs.clear();
     s_ButtonRefsTree = ~0ull;
     s_ButtonWins.clear();
@@ -12872,6 +13445,11 @@ void Ui::Render()
     {
         const PerfRec::Scope perf(Perf::Section::Library);
         DrawMainWindow();
+    }
+    if (s_CharPickOpen)
+    {
+        const PerfRec::Scope perf(Perf::Section::Windows);
+        DrawCharPicker(); // after the library, whose message box it belongs to
     }
     {
         const PerfRec::Scope perf(Perf::Section::Windows);
@@ -12978,3 +13556,4 @@ void Ui::ToggleQuickMenu()
     s_QuickMenuToggleRequest = true; // DrawQuickMenuWindow opens or closes it
 }
 bool* Ui::MainWindowOpenFlag() { return &s_ShowMainWindow; }
+bool* Ui::CharPickerOpenFlag() { return &s_CharPickOpen; }

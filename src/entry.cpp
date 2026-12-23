@@ -27,6 +27,7 @@
 #include "PieUi.h"
 #include "Sender.h"
 #include "Storage.h"
+#include "SymbolFont.h"
 #include "TextInput.h"
 #include "Ui.h"
 #include "resource.h"
@@ -132,6 +133,7 @@ namespace
 #endif
         GameCursor::Init(); // looks at the game's cursor on its own thread (tooltips clear of it)
         PieUi::Init();   // Pie UI's theme, if it's loaded: its handlers only copy the checked payload
+        SymbolFont::Init(); // the special character picker's font, through Nexus' font API
 
         // Quick Access textures must exist before the shortcut is added.
         g_Api->Textures_LoadFromResource(kIconId, IDB_ICON, s_Module, nullptr);
@@ -161,6 +163,7 @@ namespace
         g_Api->GUI_Register(RT_Render, AddonRender);
         g_Api->GUI_Register(RT_OptionsRender, AddonOptions);
         g_Api->GUI_RegisterCloseOnEscape(Ui::kMainWindowName, Ui::MainWindowOpenFlag());
+        g_Api->GUI_RegisterCloseOnEscape(Ui::kCharPickerWindowName, Ui::CharPickerOpenFlag());
 
         LogF(LOGL_INFO, "Loaded %s (build %s).", kVersionText, BuildStamp::Text());
     }
@@ -170,6 +173,7 @@ namespace
         // Before the render callback goes: a paste needs a drawn frame after its Ctrl+V to put the
         // player's clipboard back, so none may start once frames stop (SEC-082).
         Sender::Stop();
+        g_Api->GUI_DeregisterCloseOnEscape(Ui::kCharPickerWindowName);
         g_Api->GUI_DeregisterCloseOnEscape(Ui::kMainWindowName);
         g_Api->GUI_Deregister(AddonOptions);
         g_Api->GUI_Deregister(AddonRender);
@@ -182,6 +186,7 @@ namespace
         g_Api->InputBinds_Deregister(kMenuKeybind);
         g_Api->InputBinds_Deregister(kToggleKeybind);
         PieUi::Shutdown(); // no Pie UI event reaches us after this
+        SymbolFont::Shutdown(); // nothing draws any more
 
         PerfRec::Shutdown(); // a recording stops (its last rows go to the writer thread)
         TextInput::Shutdown(); // first: nothing more is taken from the game's messages

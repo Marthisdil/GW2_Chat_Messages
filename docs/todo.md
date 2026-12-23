@@ -254,7 +254,7 @@ editor's red line and the Check my setup line.
 
 The paste path (section 7, item b, "Special characters the code page lacks"; `docs/design.md`, "Pasting
 characters the code page lacks") sends a line with symbols the code page lacks by pasting it.
-Two things were left out of its PR:
+Two things were left out of its PR (the second is built):
 
 1. **"Pasted" tags in the quick menu and the library tree.** A macro with a line that will be
    pasted gets a small tag (like the channel tags), so the player knows before sending that the
@@ -265,14 +265,7 @@ Two things were left out of its PR:
    UI: the tag's text (`pasted`, a clipboard icon), and whether the quick menu shows it or only
    the tree. **Advanced option?** No: it only says what already happens, like the editor's red
    line.
-2. **The special character picker's paste list** (needs the picker itself: section 3, "Special
-   character picker"; it can be built with it, or right after). The characters on
-   `PasteRules::Allowed` that this PC's code page lacks (★ ♥ ← → ■ ● ① ...) are clickable instead
-   of dimmed, in their own group marked "pasted" ("will be pasted", no setting: owner,
-   2026-12-10), and the hover says "Pasted into chat (no Alt code)". Characters on neither list
-   stay dimmed ("Can't be sent from this PC"). **Advanced option?** No: the same as the picker.
-   **Decided (owner, 2026-12-23):** the pasted characters are in the picker from the start
-   (section 3, item i), so this part is built with it.
+2. ~~The special character picker's paste list~~: built with the picker (2026-12-23; section 7).
 
 ### b) Frame rate A: the library window's cost while it's open (moved from section 1, 2026-12-09)
 
@@ -473,68 +466,6 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### i) Special character picker (added 2026-11-20) (was 4g) (moved from section 4 to section 3, 2026-12-22, owner; was 4f)
-
-Add an icon next to the message box that opens a small window of special characters, so they can
-be clicked into a message.
-
-- Research (2026-11-26): [docs/reference/gw2-chat-characters.md](reference/gw2-chat-characters.md)
-  lists what the chat font draws, what it doesn't, and what that means for the picker.
-- Only offer characters that actually show up correctly in Guild Wars 2's chat. This needed
-  research: which symbols the game's chat font can draw (for example arrows, hearts, stars,
-  music notes, box and block characters), and which ones show as empty boxes or get stripped.
-- Points to settle:
-  - Whether to test each character in game ourselves, or start from a community-tested list.
-  - The addon's own window has to draw the characters too. That means adding those glyph ranges
-    to the ImGui font, or the picker will show "?" boxes even when the game can show them.
-  - Grouping (arrows, symbols, shapes...), a "recently used" row, and inserting at the text
-    cursor rather than at the end of the message.
-  - Each special character counts toward the 199-character limit (one or two units).
-- **The picker's font (2026-11-26):** the game's own font can't be used: it's packed inside
-  `Gw2.dat`, no API exposes it, and shipping it would mean handing out ArenaNet's files. What
-  other players see depends only on their game's font, so what matters is offering only
-  characters checked in game. For our own window:
-  - Build in a font with an open licence (e.g. from the Noto family) as a resource and load it
-    with `Fonts_AddFromResource`/`Fonts_AddFromMemory`, with ImGui glyph ranges set to just the
-    picker's characters, so the window draws exactly those. Leave the CJK range out (atlas size).
-  - At startup, test each picker character with `ImFont::FindGlyphNoFallback` and hide (and log)
-    any the font lacks, so the picker never shows a "?" box. It may also show whether Nexus'
-    own fonts already have them (not known yet).
-  - Every tested character is one UTF-16 unit, which ImGui v1.80 handles as it is. Never keep the
-    `ImFont*` (`CLAUDE.md`, Nexus addon rules).
-- **Only what this PC can send (2026-12-10, owner, after SEC-045):** the game only takes typed
-  characters from the PC's code page, so the picker must not offer what the sender then refuses.
-  It shows its whole hand-picked list, but only characters with `CodePage::CanType` are
-  clickable; the rest are dimmed with a tooltip ("Can't be typed into chat on this PC"). A
-  Western PC (1252) gets – — • … “ ” « » € £ © ® ™ ° ± × ÷ ½ and the accented letters; a
-  Central European one (1250) also č ř ž ł ő. The wiki's chart (`docs/wiki/Editing-Macros.md`,
-  "Special characters") is the list for 1252, tested in game (session AE, 2026-12-10). Never
-  offer `ˆ ˜ ¤ · ¸ ƒ ÿ`: they can be typed, but the chat font draws them as blanks
-  (`docs/reference/gw2-chat-characters.md`, "Tested in game: Windows-1252").
-- **Layout and tooltip (owner, 2026-12-12):** a Recent row, then tabs by family (Punctuation,
-  Money and signs, Maths, Arrows, Shapes, Symbols, Numbers, Letters, Lines, CJK), each split into
-  small headed groups. Hovering a character shows it large with its name and code, and how it
-  gets into chat: the Alt code worked out for this PC's code page ("Alt + 0 1 6 9", typed on the
-  number pad), "Pasted into chat (no Alt code)", or "Can't be sent from this PC". The full design
-  and how Alt codes work: `docs/reference/gw2-chat-characters.md`, "How a player can type them"
-  and "What this means for the picker". **Advanced option?** No (the same as the picker).
-- **The paste list** (the paste path is built, 2026-12-12): section 3, "Pasted lines: the
-  follow-ups", part 2.
-- The wiki already says a picker is planned (FAQ, Editing macros).
-
-**Decided (owner, 2026-12-23):** agreed to build.
-- Pasted characters (`PasteRules::Allowed`, section 3, item a, part 2) are included from the
-  start.
-- Political and religious symbols are left out, and the wiki page says so and why.
-- Character names are English only for now (translating them: section 4, "Brainstorm: translate
-  the special character picker's names").
-- A tab with nothing this PC can send is hidden.
-- `docs/reference/gw2-chat-characters.md`, "What this means for the picker", still says the names
-  are translatable `TX` texts and leaves the hidden tabs open: the building PR updates it.
-
-**Advanced option?** No (2026-11-26, kept 2026-12-10): it only inserts text, and the dimming
-keeps it from offering what can't be sent.
-
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
@@ -706,7 +637,9 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
   decision (fonts of several MB; see "Brainstorm: languages that need other fonts").
 - **Checks:** the font atlas size and the frame time (`docs/performance.md`), the Text size
   dropdown (each size), and that the game's own windows look the same (Nexus' atlas is shared).
-- Together with the picker's font plan in section 3. "More text sizes from a font of our own"
+- The special character picker has a built-in font since 2026-12-23 (`docs/design.md`, "Special
+  character picker"): `src/SymbolFont.*` loads one through Nexus, and what it found about released
+  Nexus' font building applies here too. "More text sizes from a font of our own"
   (section 5) stays separate: merging glyphs into Nexus' fonts needs no font of our own for sizes.
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
@@ -831,8 +764,8 @@ CHANGELOG: when built.
 
 ### j) Brainstorm: translate the special character picker's names (added 2026-12-23, owner)
 
-Needs the picker first (section 3, "Special character picker"), whose names are English only at
-first. A few hundred short names in German, French and Spanish. The tests require those languages
+The picker is built (section 7, "Special character picker"); its names are English only at
+first. That's about 700 short names in German, French and Spanish. The tests require those languages
 to be complete for every `TX` text, so the names must stay outside that check until this is
 decided.
 
@@ -1614,6 +1547,13 @@ Details: `docs/design.md`, "Reports from the game". The addon opens GitHub's for
 player submits it: a web service of our own, or a token in the DLL, were decided against (owner).
 Found on the way: GitHub can't pre-fill a dropdown, and its sign-in page has the tightest limit.
 In-game checks AI3 to AI7 and N4; screenshots #102 and #103. Advanced options: no.
+
+### v) ~~Special character picker, with the paste list~~ (added 2026-11-20, owner; decided 2026-12-12 and 2026-12-23, owner; built 2026-12-23, [PR #312](https://github.com/Marthisdil/GW2_Chat_Messages/pull/312); was 3i, and part 2 of 3a)
+
+Details: `docs/design.md`, "Special character picker"; what's in it and what's left out:
+`docs/reference/gw2-chat-characters.md`. Names are English only for now (section 4, "Brainstorm:
+translate the special character picker's names"). In-game session AT; screenshot #104. Advanced
+options: no.
 
 ## 8. Removed
 
