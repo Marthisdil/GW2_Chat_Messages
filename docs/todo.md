@@ -174,292 +174,6 @@ shipped, so the box has nothing to hide. Its buttons are in the Screenshots need
 opens only with the box on and stays open when a group's set-up turns the box off.
 
 
-### e) A note on the chain itself (added 2026-12-19, owner)
-
-The owner: on a chain, allow a notes field on the chain's own entry, not just on its macros.
-- **Today:** `Node::Note` is a macro's field only. It's written and read in `MacroTree.cpp`
-  inside the macro branch (`"note"`), cleaned by `Tree::CleanNote` (10 lines, 1000 bytes, never
-  sent) and drawn by `Ui.cpp`'s `DrawNote` in the macro editor. A chain is a folder-type node,
-  so it is saved without a note and `DrawChainDetails` has no box: a `"note"` on a chain in a
-  file would be dropped or kept only as a newer version's field (`Extra`). So this is new, not
-  a switch to flip. Its steps are ordinary macros and already have notes.
-- **Why:** the meta chain packs (item 4n; owner's decision 4 and 8) put each meta's UTC schedule
-  and the date it was last updated in the chain's note, and chain packs (4m) need a place for
-  "what this chain is for".
-- **Open points:**
-  1. Shown where: the chain's details pane only, or also the chain window's tooltip and the
-     quick menu's Chains entry (hover preview, as a macro's note is)?
-  2. Searched like a macro's note ("found in its note")?
-  3. Copied by `MakeChainFromFolder` (a folder has no note, so nothing to copy), a chain
-     duplicate if there is one, and exports/imports (an exported chain carries it; the import
-     preview shows it; `Exchange` and `NoteWithSource`)?
-  4. Folders of chains: only chains, or every folder under Chains? (Suggest chains only.)
-  5. Saved file: **additive** (`"note"` on a chain node, written only when there is one; the
-     format stays 2, `kFormatWithChains`). An older version keeps it as an unknown field
-     (`Extra`); a test and an addition to `tests/samples/macros_format2.json` are needed.
-- **Size:** small (a field, one save/read path, one editor box reusing `DrawNote`, search, export,
-  tests); the chain window's tooltip would add a little.
-- **Model:** Opus when built (`Ui.cpp` and the saved format).
-
-**Advanced option?** **No** (owner's call to confirm): it's a note that is never sent, macros
-already have one without the box, and it's useful to anyone who writes a chain. Hiding it would
-only make chains differ from macros.
-
-### f) No "Send one line at random" in chains (added 2026-12-19, owner)
-
-The owner: "chains do not need the send a line at random box to be present (as we will never want
-to do that in a chain). same with any macro in a chain series."
-- **Today (checked 2026-12-19 against `8f37fc8`):**
-  - The box is drawn only by `Ui.cpp`'s `DrawRandomLine`, called from `DrawMacroEditor`. A
-    chain's own pane (`DrawChainDetails`) already has none, so for the chain itself nothing is
-    to be done. A chain's step is an ordinary macro opened in `DrawMacroEditor`, so it shows the
-    box.
-  - `random_line` is a macro field (`Node::RandomLine`, saved when true). `Tree::CopyToChain`
-    and `Tree::Duplicate` copy it, `MakeChainFromFolder` and a move into Chains go through
-    `StripForChain`, which clears only the hotkey, cooldown and favourite, and
-    `Exchange::Apply` copies it. So a macro with it set arrives in a chain with it still set.
-  - `design.md` ("Chained macros": a chain's macro "has the ordinary editor (lines, random
-    line, ...)"; the chain window's step hover and the quick menu's Chains entry list "One of
-    these, at random:") describes it as allowed; those lines change with the build.
-- **The change:** hide the box on a chain's steps (`DrawMacroEditor`: skip `DrawRandomLine`
-  when `InChains(aMacro)`, as `DrawCooldownRow` already is), and keep a step's `RandomLine` off.
-- **Open points:**
-  1. A step that already has it set (copied in, or from an older file): clear it on the way in
-     (add it to `StripForChain`: copy, make-from-folder, move, import **and** loading a file
-     already call it, so one line covers all), or keep the flag and just ignore it? A flag that is kept but hidden would be a
-     step that quietly sends one line, which is exactly what a chain must not do, so the send
-     must ignore it too (`SendMacro`: random only when not a chain step). Suggest: clear it in
-     `StripForChain`, ignore it in the send as a second guard.
-  2. Moving a step back out of Chains to the library: its random choice is gone (cleared); fine,
-     it was off in the chain anyway. Say so in the changelog.
-  3. Remove the "random" paths for chains: `RandomTag`, the hover preview's "One of these, at
-     random:" and the quick menu's Chains lines, since a step can no longer have it (only
-     reachable through a stale flag, so cheap to leave, but dead).
-  4. Saved file: **additive** (no new field; a chain step's `"random_line"` is no longer
-     written, and one found in a file is dropped on load). The format stays 2. An older
-     version reads the file without it. Needs a test in `tests/ChainTests.cpp` (`StripForChain`,
-     copy, make-from-folder, load) and the sample `tests/samples/macros_format2.json` checked
-     for a step with it.
-- **Size:** small (one UI condition, one line in `StripForChain`, the load clean-up, the send
-  guard, tests, `design.md` and wiki lines).
-- **Model:** Opus when built (`Ui.cpp` and the tree rules).
-
-**Advanced option?** **No**: this removes an option where it makes no sense, so there is
-nothing to hide behind the box and no new feature to gate. It works the same with the box off
-and on.
-
-### g) Clear a clipboard the paste can't handle (added 2026-12-20, owner)
-
-The owner: "when sending a macro that needs to be pasted in, an option in settings that the user
-can check (unchecked by default) where, if checked, and the contents of the clipboard are
-something we can't handle (say, an image), the clipboard will be cleared first, so that the
-pasting to send will work."
-- **Today (checked 2026-12-20 against `16ec531`):** a pasted line needs a clipboard that is empty
-  or holds text. `PasteRules::Check` returns `EClip::Other` for a picture, a file or anything
-  without a text format, and `ClipboardRefusal` (`Sender.cpp`) refuses the send, before the macro
-  starts and again before each paste: nothing is sent, the clipboard is untouched, and the error
-  window says "your clipboard holds something that isn't plain text (a picture or a file, for
-  example), which the paste would lose. Copy some text instead, or clear the clipboard, then send
-  it again." Text is put back after the paste (`Clipboard::Saved` keeps only the text).
-- **The change:** a setting, off by default. When on and the check finds `EClip::Other`, the
-  sender thread empties the clipboard (`EmptyClipboard` under our owner window) and goes on with
-  the paste; the macro then runs as for an empty clipboard. **The player's picture or file copy
-  is destroyed and can't be brought back.**
-- **Owner's answers (2026-12-20):**
-  1. **Clear it**, don't save every format and restore it (copying handles, delayed formats and
-     file lists is fragile and big images could hit memory limits).
-  2. **Silent once ticked**: no confirm box. The setting's wording says the contents are lost.
-  3. **Only `EClip::Other`** counts (no text format at all). Text with a picture or rich text
-     alongside it already works and is left alone.
-  4. **Settings**, near the paste and sending options, unchecked by default. Wording, roughly:
-     "Clear my clipboard when it holds a picture or a file, so a pasted line can be sent. What's
-     on the clipboard is lost and can't be brought back."
-  5. **Behind Advanced options: yes** (see below). The refusal error that shows today gets one
-     more sentence telling the player where to change this: the setting's name, and that it sits
-     under Advanced options (with the box off the sentence says to turn that on first).
-  6. **Send log: yes**: one entry, "Clipboard cleared (a picture or a file)", naming the kind of
-     formats, never the contents; also one line in the Nexus log.
-  7. **All three** ways of sending (hotkey, Send now, quick menu) may clear it.
-- **Open points:**
-  1. The clear happens at the same two places as the check (before the macro starts, before each
-     paste); a macro with several pasted lines is cleared once, since our own text and then the
-     player's text are put back after that. Check the "put back" step still does the right thing
-     when the original was cleared (nothing to put back: leave the clipboard empty).
-  2. Settings key (additive, e.g. `"clear_clipboard"`, off unless saved as true); never a new
-     meaning under an old name. A macro is never blocked by it (the Advanced rule is the setting
-     itself: with the box off the setting does nothing, its value is kept).
-  3. Where exactly the row goes, the translations (`T`/`TR`, de/fr/es), and the error text.
-- **Rules change:** this changes the input path and `CLAUDE.md`'s "The clipboard" rules (today:
-  refuse when it holds anything but text), and `design.md` ("Pasting characters the code page
-  lacks": "No setting, and not behind Advanced options"). It needs the owner's OK to change the
-  rule before building, Opus, a **high** code review, and a security audit of the paste path
-  (`docs/security-review.md`; log it in `docs/security-findings.md`). Also: tests
-  (`tests/PasteRulesTests.cpp`, `tests/AdvancedTests.cpp`), `docs/in-game-tests.md` (a check that
-  an image on the clipboard is cleared and the line pasted, and that with the setting off it is
-  still refused), the screenshot list, the wiki (Editing-Macros "Pasted lines", Settings) and the
-  changelog.
-- **Size:** medium (a small change in `Sender.cpp`/`Clipboard.*`/`PasteRules.*`, a settings row,
-  texts in four languages, tests, docs and an audit).
-- **Model:** Opus when built (input path, saved-file setting, `Ui.cpp` row).
-
-**Advanced option?** **Yes**: it is rare (a player who copies pictures and also sends pasted
-lines), surprising (a send empties the clipboard), and it destroys the player's data, so it
-stays hidden until they have turned Advanced options on. With the box off (the default) the
-setting is hidden and does nothing, a pasted line is refused as today, and the error says how to
-turn it on; with the box on, the row shows in Settings. The saved value is kept either way.
-
-### h) An Advanced tab in the settings (added 2026-12-20, owner)
-
-The owner: "create an advanced tab that contains the checkbox to enable advanced options.
-include any other advanced options that would have appeared in the general tab in this tab
-(after the box is checked). any advanced options in the other tabs, keep in their tabs, but
-have an advanced section where they are shown after the box is enabled. have a note in the
-advanced tab stating what other tabs that would have advanced options displayed when the box is
-checked."
-- **Today (checked 2026-12-20 against `25841ec`):** the box (`DrawAdvancedOption`, with its [?]
-  link and the "linked macros can't be sent" / "cooldowns ignored" warnings) is the last heading
-  of the **General** tab (`Ui.cpp`, around line 11327). Under it, only while the box is on:
-  the frame recorder and the two checklist buttons (local builds only), and the character lab
-  button (local builds only). The one advanced option in another tab is **Refresh map list**
-  (`DrawMapListOptions`, in the **Library** tab). The other advanced features (file links,
-  cooldowns, Raw text, Import's "A whole library", Keep hotkeys on import) are in the macro
-  editor and the Import window, not in the settings.
-- **The change:**
-  1. A new tab **Advanced** (`###chatmsg_tab_advanced`, last, after Restore). It holds the box, its [?] link, the description and the warnings (moved out of
-     General), and after the box is ticked: the frame recorder, the checklist buttons and the
-     character lab button (moved out of General).
-  2. The other tabs keep their own advanced options, but each gets one **Advanced** heading,
-     at the bottom of the tab, that appears only while the box is on and holds them (today:
-     **Refresh map list**, under the Library tab's map list; moved into an Advanced heading).
-     A tab with none shows no heading. Any future option goes under its own tab's heading.
-  3. A note in the Advanced tab names the tabs that show advanced options once the box is
-     ticked (today: "Library: Refresh map list"; and where the macro editor and the Import
-     window show theirs, since those aren't tabs). With the box off the note says which tabs
-     will gain a section. **Build the list from one table in code** (tab, what it shows), so the
-     note can't go stale when an option is added; a test checks every tab with an Advanced
-     heading is in it.
-- **Owner's answers (2026-12-20):**
-  1. **Tab position: last**, after Restore.
-  2. **The note names the non-tab places too**: the macro editor's **Advanced** section and
-     Import's **A whole library**, next to the tabs' sections.
-  3. **A button on the "turn on Advanced options" errors that opens the Advanced tab** (as
-     Check my setup does with `s_SetupTabRequest`), so it's one click. Those messages (blocked
-     linked macro, hidden Raw text and so on) need the button where they're shown.
-- **Still to do when building:** the wiki's `Advanced-Options` and Settings pages, the tour text
-  (it names the box once), the "[?] next to Advanced options" link text, the in-game checks that
-  say "General tab" and the screenshots of the General tab and the box (ids to re-take): grep
-  `docs/` for "General tab". Saved files: **additive**, no new setting (the same
-  `"advanced_options"`).
-- **Size:** small to medium (one tab, two moves, a table and a test, texts in four languages,
-  docs, wiki, screenshots).
-- **Model:** Opus when built (new `Ui.cpp` work).
-
-**Advanced option?** **No**: this is the box's own home, so it can't sit behind itself, and
-the tab must be there with the box off (the default) so a player can find and tick it. With
-the box off the tab shows the box, its explanation, the warnings and the note; with it on, the
-same plus the options moved from General. The other tabs show their Advanced heading only
-while it's on.
-
-### i) Keep the checklist windows open when Advanced options is turned off (added 2026-12-20, owner)
-
-The owner: "if the screenshots needed window is already open, if a screenshot is needing to be
-taken with advanced options off, please KEEP the screenshots window open on the screen for
-reference."
-- **Today (checked 2026-12-20 against `1e4fdb7`):** `DrawShotsWindow` and `DrawTestsWindow`
-  (`Ui.cpp`) close their window on the first frame the box is off (`if (!s_AdvancedOn) {
-  s_ShotsOpen = false; return; }`), and the buttons and Quick Access entries that open them are
-  drawn only while it's on. So a picture that must be taken with the box off (the default look)
-  loses the list. Local builds only (`CHATMSG_PERF_RECORDER`: no published release has them).
-- **Owner's answers (2026-12-20):**
-  1. **Both windows**, **Screenshots needed** and **In-game tests**: one rule.
-  2. **Only an already-open window survives.** With the box off the buttons and menu entries
-     stay hidden (the settings and menus look as a player's do, which is what the pictures
-     show), so a window closed with the box off is opened again only after turning it on.
-  3. **Memory only**: open while the game runs, not saved between runs (no new setting).
-- **The change:** drop the two `if (!s_AdvancedOn) ... = false` lines and let the windows draw
-  while open; nothing else about them is behind the box. The recorder keeps its own rule.
-- **Open points:** the window must not trap the "Advanced options off" look it's there to
-  help: it floats over the screenshot, so say in the build report to move it aside or crop; the
-  checklist windows' own tests (`tests/ChecklistTests.cpp`) don't cover `Ui.cpp`, so this is an
-  in-game check in the session that covers the checklist windows. Wiki: none (local builds are
-  not in the wiki); `design.md`, "Test checklists", changes by a line.
-- **Size:** tiny (two lines, a `design.md` line and an in-game check). Saved files: no change.
-- **Model:** Opus when built (`Ui.cpp`), or Sonnet if the owner says it's a small fix outside
-  the input path (the model rule lists small fixes outside the input path under Sonnet).
-
-**Advanced option?** The windows stay **behind** the box (it isn't changed): only how long an
-open one lasts changes, and only in local builds. Nothing a player sees changes, with the box
-off or on.
-
-### j) Review the in-game tests and screenshots lists for places that moved (added 2026-12-20, owner)
-
-The owner: "review all text in the in-game tests and the screenshots needed and make sure things
-point to the right places (to account for changes to settings locations, etc) - it seems that
-many refer to earlier version locations and no longer match."
-- **Today (counted 2026-12-20 against `0394590`):** `docs/in-game-tests.md` (2,950 lines) and
-  `docs/screenshots.md` (249 lines) name the settings and their places by words: "General tab",
-  "Look and language", "Library tab", "Nexus > Options", "the options page", "gear >", the
-  Advanced options box and so on (the tests name Settings about 50 times and Advanced options
-  about 110 times, the screenshots about 15 and 60). The tabs today are General, Look and
-  language, Library, Backups and Restore (`Ui.cpp`, around line 11300), and Settings also opens
-  as our own window, not only under Nexus > Options. Earlier layouts moved controls between
-  tabs and headings, so some texts point at places that no longer exist.
-- **Owner's answers (2026-12-20):**
-  1. **Timing: after the Advanced tab (1h) is built** (owner, 2026-12-20), and when the owner
-     starts it, after their weekly usage reset with usage left. One pass then covers both the
-     old stale places and the new Advanced tab (the box, its options and the Advanced headings
-     in the other tabs), so there is no second pass. It isn't started before 1h is built.
-  2. **Method: read each text against the code, plus a small kept checker** (a tool script
-     under `tools/`, run by hand and in CI if cheap): it matches every tab, heading and bold
-     control name in the two lists against the tab and heading names in `Ui.cpp` and the texts
-     in `localization/en.json`, and lists names that don't exist, so a later UI change can be
-     checked in a minute. Its test is a made-up sample, not the real docs.
-  3. **Scope: the two lists and also the wiki (`docs/wiki/`) and the README**, in the same pass.
-     The wiki needs the publish after the merge (`CLAUDE.md`, "Wiki at every merge cleanup"),
-     and the PR says which pages changed.
-  4. **A wording-only fix isn't a re-test.** A check is moved back and labelled `*(re-test)*`
-     only when its steps or expected result change.
-- **How:** per list, go section by section; for each place named, find it in `Ui.cpp` and fix
-  the text; keep every check and picture id (`CLAUDE.md`, "Order of both lists"); list in the PR
-  what was wrong (count per file, a few examples) and anything that points at a control that no
-  longer exists (that one is a real finding: ask before deleting a check).
-- **Size:** medium (about 3,200 lines of lists plus the wiki, mostly reading, little editing;
-  the checker is small).
-- **Model:** Sonnet (docs-only PR and list updates, `CLAUDE.md`, "Which model for which task");
-  the checker script is small and needs no input-path change.
-
-**Advanced option?** No: it's documentation and a developer tool, nothing a player sees. Saved
-files: no change. Wiki: yes, pages named in the PR. CHANGELOG: no change.
-
-### k) Local builds read the test and screenshot lists from a folder (added 2026-12-21, owner; a brainstorm)
-
-The goal: an update to `docs/in-game-tests.md` or `docs/screenshots.md` shows in the In-game
-tests and Screenshots windows without building a new DLL.
-- **Today:** the `.rc` builds both files into the DLL (`TESTLIST`, `SHOTLIST`), so the windows show
-  the lists as they were at build time (`docs/design.md`, "Test checklists"). The windows are
-  only in builds made on the owner's PC.
-- **Owner's answers (2026-12-21):**
-  1. The files are read from a **folder on this computer**: it can be the repo's `docs` folder,
-     but may be anywhere.
-  2. A **file-picker box** chooses the location.
-  3. **No built-in copy**, if possible, so that a changed list never needs a new DLL.
-- **Ideas:** save the folder in `settings.json`; with none chosen, or a file missing or not
-  parseable, the window says so and offers the picker; read the files on the writer thread
-  (render-thread budget), when a window opens, on a **Reload** button and perhaps when a file's
-  time changes. Dropping the built-in copy also removes the two resource types from the `.rc`.
-- **Open points:**
-  - The picker: the Windows folder dialog (on its own thread, never the render thread; check it
-    over the game and under Wine) or a small folder browser drawn by us.
-  - A folder (both files by their usual names) or one picker per file.
-  - Lists newer than the DLL can name features the build doesn't have, and the copied report
-    would give the build's stamp but not which lists were used (add the files' dates?).
-  - Marks in `checklist.json` are keyed by id, which never changes, so they should carry over;
-    check how a check moved back as *(re-test)* behaves.
-
-**Advanced option?** Already behind it, like the windows themselves; local builds only, never in a
-release (`check_no_recorder.ps1` must still pass). Saved files: one setting (additive). Wiki: no
-change.
-
 ## 2. Requests from players
 
 Ideas and requests from players: GitHub issues (the **Idea or request** form in
@@ -1815,6 +1529,41 @@ owner's request, kept as the record:
 feature - enable sorting a-z by default - folders at top, standalone macros after, at every level.  checkbox in the appropriate tab in settings to enable manual sorting (which would enable the drag/drop handles).  if manual sorting is enabled, clicking the Sort A-Z button at the top of the window would display a confirmation warning along the lines of "You have enabled manual sorting. Clicking this button could move folders/macros from where you set them.  Is this what you want to do?" with a Confirm/Cancel selection.  If confirmed, sort as directed (and leave manual sorting enabled in settings).  section 3 of todo
 ```
 
+### j) ~~A note on the chain itself~~ (added 2026-12-19, owner; built 2026-12-22, [PR #289](https://github.com/Marthisdil/GW2_Chat_Messages/pull/289))
+
+Details: `docs/design.md`, "Chained macros". It's saved as `"chain_note"`, not the `"note"` this
+item first proposed: builds that already have chains would drop a `"note"` on a chain. In-game
+AP15, AP16 (AP5 and AQ5 changed); screenshot #99. Advanced options: no.
+
+### k) ~~No "Send one line at random" in chains~~ (added 2026-12-19, owner; built 2026-12-22, [PR #289](https://github.com/Marthisdil/GW2_Chat_Messages/pull/289))
+
+Details: `docs/design.md`, "Chained macros" and "Send one line at random". Advanced options: no.
+
+### l) ~~Clear a clipboard the paste can't handle~~ (added 2026-12-20, owner; built 2026-12-22, [PR #290](https://github.com/Marthisdil/GW2_Chat_Messages/pull/290))
+
+Details: `docs/design.md`, "Input safety" (**Clearing a picture or a file**). A correction to this
+item's answer 3: text with a picture or rich text beside it did not "already work". It is still
+refused, as before, and is never cleared. The clear happens only right before the paste, not
+before the macro starts. In-game AJ13 to AJ15; screenshot #100. Advanced options: yes.
+
+### m) ~~An Advanced tab in the settings~~ (added 2026-12-20, owner; built 2026-12-22, [PR #288](https://github.com/Marthisdil/GW2_Chat_Messages/pull/288))
+
+Details: `docs/design.md`, "Advanced options" (**The Advanced tab**). In-game Y5, Y7 and Y10.
+Advanced options: no (it's the box's own home).
+
+### n) ~~Keep the checklist windows open when Advanced options is turned off~~ (added 2026-12-20, owner; built 2026-12-22, [PR #288](https://github.com/Marthisdil/GW2_Chat_Messages/pull/288))
+
+Details: `docs/design.md`, "Test checklists". In-game X9. Local builds only.
+
+### o) ~~Local builds read the test and screenshot lists from a folder~~ (added 2026-12-21, owner; built 2026-12-22, [PR #291](https://github.com/Marthisdil/GW2_Chat_Messages/pull/291))
+
+Details: `docs/design.md`, "Test checklists". In-game X15. Local builds only.
+
+### p) ~~Review the in-game tests and screenshots lists for places that moved~~ (added 2026-12-20, owner; done 2026-12-22, PR #JNUM)
+
+Both lists, the wiki and the README reviewed; `tools\check_doc_places.ps1` is the kept checker
+(`docs/design.md`, "Test checklists", **Stale places**). Advanced options: n/a (documentation and
+a developer tool).
 
 ## 8. Removed
 

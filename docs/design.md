@@ -2364,6 +2364,11 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   not per frame. Also written while checklist.json couldn't be read (which is then never
   written): its first line says it only has the marks made since the game started. A list that
   wasn't read gets a line saying so in place of its part.
+- **Stale places** (todo 1j, 2026-12-22): after moving or renaming a control, run
+  `tools\check_doc_places.ps1`. It lists bold names, tabs and headings in the two lists, the wiki
+  and the README that match no text in `localization/en.json` or no tab or settings heading in
+  `Ui.cpp`. A hit is something to read, not always a mistake (a check's own macro names are bold
+  too). `run_tests.ps1` runs its self-test, not the real docs.
 
 ## Import / export
 
