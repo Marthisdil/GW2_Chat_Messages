@@ -239,8 +239,15 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   session AS.
 - **World bosses built (2026-12-22):** `packs/world-bosses.json` (13 chains, the bosses on the
   wiki's main timer; Drakkar, Dragonstorm and the like belong to their expansions' packs). Pack
-  notes are now the chain's own note. **Left:** the other expansions and releases, the owner's
-  review of each file, and the in-game checks (AS).
+  notes are now the chain's own note.
+- **Other expansions and releases built (2026-12-23):** 10 packs, 100 chains, in `packs/`
+  (core Tyria, Living World Seasons 2 to 4, Path of Fire, The Icebrood Saga, End of Dragons,
+  Secrets of the Obscure, Janthir Wilds, Visions of Eternity). Metas run as one train are one chain
+  (Silverwastes, Dry Top, Dragonfall, Drizzlewood north and south, the Jade Sea preparations, the
+  Invasions of Orr with the Temple of Balthazar). Left out: the core metas that only lead up to a
+  world boss already in the world boss pack, and special/festival, dungeon and public-instance
+  events. Aspenwood (on the wiki's event timer, not its meta list) is in. **Left:** the owner's
+  review of each file and the in-game checks (AS).
 - **ArenaNet's Content Terms of Use** (read 2026-12-22, updated 2025-10-28,
   https://www.arena.net/en/legal/content-terms-of-use): the owner decides on publishing. Free,
   non-commercial fan projects with some originality are typically allowed; they need the ArenaNet
