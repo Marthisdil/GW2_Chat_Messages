@@ -742,27 +742,22 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### e) Reminder box for a macro (added 2026-11-24 as "Scheduled and repeating macros", split 2026-12-23, owner) (was 4f; was 4j; was 4i)
+### e) Scheduled macros (added 2026-11-24 as "Scheduled and repeating macros", split 2026-12-23, owner; was "Reminder box for a macro") (was 4f; was 4j; was 4i)
 
-**Status:** being designed; not agreed for building yet. Open questions are being brainstormed
-with the owner. The sends that happen by themselves are now section 6, "Re-explore repeating
-macros that send by themselves".
+**Status:** designed with the owner (2026-12-23), not built yet. The full design is in
+`docs/design.md`, "Scheduled macros".
 
-The design so far (owner, 2026-12-23):
-- At the set time a small box appears on the screen, which the player can move: the macro's name
-  at the top, a large **Send**, a small **Skip**, and a small **Cancel** that stops that macro's
-  reminders from popping up again.
-- Nothing is ever sent without the player's click.
-- Times:
-  - at a set local time (7:15 pm);
-  - every X minutes or hours;
-  - every X between a start and an end time (7:00 pm to 9:00 pm, every 10 minutes);
-  - every X for N times (every 20 minutes, 10 times).
-- A send is logged in the send log like any other; Skip and Cancel are logged too.
+A section of the library, **Scheduled**, holds macros with times. When one comes, a small box on
+the screen offers a big **Send** button: nothing is ever sent without the player's click. The
+sends that happen by themselves are section 6, "Re-explore repeating macros that send by
+themselves".
 
-**Advanced option (owner, 2026-11-25):** behind the **Advanced options** checkbox
-(`src/Advanced.*`; `docs/design.md`, "Advanced options"): hidden, and not working, while the box
-is off. It's being asked again (2026-12-23), since the macro is now sent by a click.
+**Built in two parts** (two PRs, with no release between them):
+1. The Scheduled section, saving, import and export.
+2. Timing, the boxes, the quick menu and the send log.
+
+**Advanced option?** **No** (owner, 2026-12-23, replacing the yes of 2026-11-25, which was about
+macros that send by themselves).
 
 ### f) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4g; was 4k; was 4j)
 
@@ -1207,11 +1202,51 @@ macros sit among the old ones.
 
 **Advanced option?** No: a marker only, no behaviour change.
 
-### m) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f)
+### m) Snooze a due box (added 2026-12-23, owner)
+
+A **Snooze** choice on a scheduled macro's due box ("remind me in 5 minutes"), for a player who's
+in the middle of something and doesn't want to skip the turn. Needs scheduled macros first
+(section 4, "Scheduled macros").
+- Points to settle: fixed or chosen delays, and what happens when the next turn comes first.
+
+**Advanced option?** No (proposed): one more button on the box, and nothing is sent without a
+click.
+
+### n) Scheduled chains (added 2026-12-23, owner)
+
+A chain in the Scheduled section: each turn's **Send** sends the chain's next step. Needs
+scheduled macros first (section 4, "Scheduled macros").
+- Points to settle: what happens after the last step, whether a skipped or missed turn moves the
+  chain on, and going back a step from the box.
+
+**Advanced option?** No (proposed): chains and scheduled macros both work with the box off.
+
+### o) Schedules in UTC (added 2026-12-23, owner)
+
+A schedule's times given in UTC, so an event time doesn't shift when the player's clocks change
+(summer time, a change of time zone). Needs scheduled macros first (section 4, "Scheduled
+macros").
+- Points to settle: a choice per schedule or one for all, and how the box and the library show a
+  UTC time beside the local one. It changes what's saved.
+
+**Advanced option?** Yes (proposed): a rare need, and a time that isn't the player's own clock is
+easy to get wrong.
+
+### p) Event presets for a schedule (added 2026-12-23, owner)
+
+Pick a meta event from a list and its times are filled in. Needs scheduled macros first (section
+4, "Scheduled macros").
+- Points to settle: where the times come from and who keeps them up to date (built into the addon,
+  so no new download), and whether it needs "Schedules in UTC" first, as event times are set in
+  UTC.
+
+**Advanced option?** No (proposed): it only fills in a schedule, which helps new players most.
+
+### q) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6m)
 
 **Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
-"Scheduled and repeating macros"; the version that sends only on a click is section 4, "Reminder
-box for a macro".
+"Scheduled and repeating macros"; the version that sends only on a click is section 4,
+"Scheduled macros".
 
 **Findings (2026-12-23):** ArenaNet's macro policy (read again 2026-12-23; page last updated
 2025-03-27) prohibits unattended macros and asks that each macro be a single action needing the
