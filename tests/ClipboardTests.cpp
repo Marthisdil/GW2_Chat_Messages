@@ -125,6 +125,25 @@ namespace
 
 void RunClipboardTests()
 {
+    // The station below is shared by everything that asks for one in the same Windows logon: two
+    // test runs at once (two worktrees) take turns, or each would see the other's copies.
+    struct Turn
+    {
+        HANDLE Mutex = CreateMutexW(nullptr, FALSE, L"Local\\GW2ChatMessagesClipboardTests");
+        bool   Mine  = false;
+        Turn()
+        {
+            const DWORD r = Mutex ? WaitForSingleObject(Mutex, 60000) : WAIT_FAILED;
+            Mine = r == WAIT_OBJECT_0 || r == WAIT_ABANDONED; // abandoned: the other run crashed
+        }
+        ~Turn()
+        {
+            if (Mine) ReleaseMutex(Mutex);
+            if (Mutex) CloseHandle(Mutex);
+        }
+    } turn;
+    CHECK(turn.Mine);
+    if (!turn.Mine) return;
     const HWINSTA before = GetProcessWindowStation();
     const HWINSTA station = CreateWindowStationW(nullptr, 0, WINSTA_ALL_ACCESS, nullptr);
     if (!station || !SetProcessWindowStation(station) || OnTheRealStation())
