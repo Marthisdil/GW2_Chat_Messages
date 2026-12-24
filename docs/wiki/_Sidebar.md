@@ -13,6 +13,7 @@
 - [Placeholders](Placeholders)
 - [Import and export](Import-and-Export)
 - [Share codes](Share-Codes)
+- [Meta chain packs](Chain-Packs)
 - [Languages](Languages)
 - [Files and data](Files-and-Data)
 - [Backups and restore](Backups-and-Restore)
