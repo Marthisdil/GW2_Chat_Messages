@@ -183,7 +183,8 @@ namespace Checklist
     // The report template filled in: on the "Build:" line, "(stamp from the log)" gets aBuild,
     // "(Nexus version)" aNexus, "(languages)" aLanguages and "(system)" aSystem (each only when given: a report
     // written by hand keeps the placeholder); each check id gets "ok", "FAIL", "skip" or
-    // "changed" after it, and each line ends with its notes. aListDate, when given, adds a line
+    // "changed (was FAIL)" after it, with the mark's build when it isn't aBuild's commit ("ok (with
+    // 05e35d1)", "changed (was FAIL with 05e35d1)"), and each line ends with its notes. aListDate, when given, adds a line
     // after "Build:" saying which list the marks were made against (it isn't the DLL's).
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
                        const std::string& aNexus = std::string(), const std::string& aLanguages = std::string(),
