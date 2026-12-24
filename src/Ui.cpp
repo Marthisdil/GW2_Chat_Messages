@@ -358,6 +358,11 @@ namespace
     Action s_Pending;
     Action s_SectionAsk; // the move between the library, a chain and Scheduled the pop-up asks about
 
+    // The pop-up that asks for a new item's name, at the end of aTarget (0: the top level).
+    void AskNewName(ENameMode aMode, uint64_t aTarget) { s_Pending = {EAction::OpenName, 0, aTarget, EDrop::Into, 0, aMode}; }
+    // Opens or closes every folder in aId (0: the whole library).
+    void AskExpandAll(uint64_t aId, bool aOpen) { s_Pending = {EAction::ExpandAll, aId, 0, EDrop::Into, 0, ENameMode::NewFolder, aOpen}; }
+
     // The drag tooltip's second line: why the drop target refuses (s_DragError) or what the drop
     // will do (s_DragHint). Targets set the *Next ones while the tree is drawn; DrawTree hands them
     // over at its end, so the tooltip shows them whichever row it's drawn on (one frame later).
@@ -609,6 +614,29 @@ namespace
     };
     ActiveHere       s_ActiveHere;
     constexpr double kCacheRefreshSec = 0.5; // the caches below are rebuilt at least this often
+
+    // One value worked out from the whole library: aWork runs again only after a library change, and at
+    // least every kCacheRefreshSec (never a walk every frame).
+    template <typename V>
+    struct TreeValue
+    {
+        uint64_t Gen = ~0ull;
+        double   At  = -1.0;
+        V        Value{};
+
+        template <typename F>
+        V Get(F&& aWork)
+        {
+            const double now = ImGui::GetTime();
+            if (Gen != s_TreeGen || now < At || now - At >= kCacheRefreshSec)
+            {
+                Gen   = s_TreeGen;
+                At    = now;
+                Value = aWork();
+            }
+            return Value;
+        }
+    };
 
     // Fills aOut for aFolder's contents; true when an active macro is somewhere inside.
     bool FillActive(const Node& aFolder, const Here& aHere, ActiveHere& aOut)
@@ -3634,7 +3662,7 @@ namespace
     }
 
     // --- Chains node (docs/design.md, "Chained macros") ------------------------------------------
-    // Drawn like a folder just above the trash bin, always (its right-click menu makes the first
+    // Drawn like a folder below the library's own, above Scheduled, always (its right-click menu makes the first
     // chain). It isn't a library folder: it can't be renamed, moved or deleted, and its open
     // state isn't saved. Drawing it never changes the tree.
 
@@ -3645,85 +3673,99 @@ namespace
             else if (c->IsFolder()) CountChains(*c, aCount);
     }
 
-    // How many chains there are, cached on the library's changes (not a walk every frame).
+    // How many chains there are.
     size_t ChainCount()
     {
-        static uint64_t gen   = ~0ull;
-        static double   at    = -1.0;
-        static size_t   count = 0;
-        const double now = ImGui::GetTime();
-        if (gen != s_TreeGen || now < at || now - at >= kCacheRefreshSec)
+        static TreeValue<size_t> count;
+        return count.Get([] {
+            size_t n = 0;
+            CountChains(s_Tree.Chains(), n);
+            return n;
+        });
+    }
+
+    // What the Chains and the Scheduled node don't share: their names, colour and count.
+    struct SectionNode
+    {
+        const char* Id;     // ImGui IDs: the row's, the tree node's and the right-click menu's
+        const char* NodeId;
+        const char* MenuId;
+        ImVec4      Colour;
+        const char* Label;  // with a %zu for Count
+        size_t      Count;
+        const char* Hint;   // the tooltip
+    };
+
+    // Draws aTop, the top of Chains or Scheduled, with what's in it. aMenu draws its right-click menu's items.
+    template <typename F>
+    void DrawSectionNode(Node& aTop, const SectionNode& aLook, F&& aMenu)
+    {
+        if (s_Search.Active && !s_Search.Shows(aTop.Id)) return;
+        ImGui::Spacing();
+        ImGui::PushID(aLook.Id);
+        ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
+        if (aTop.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
+        if (aTop.Children.empty()) flags |= ImGuiTreeNodeFlags_Leaf;
+        const bool forced = s_Search.ForcedOpen(aTop.Id);
+        ImGui::SetNextItemOpen(forced || (aTop.Expanded && !aTop.Children.empty()), ImGuiCond_Always);
+        ImGui::PushStyleColor(ImGuiCol_Text, aLook.Colour);
+        const bool open = ImGui::TreeNodeEx(aLook.NodeId, flags, aLook.Label, aLook.Count);
+        ImGui::PopStyleColor();
+        if (!forced && !aTop.Children.empty()) aTop.Expanded = open; // not saved
+        if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = aTop.Id; s_TrashSelId = 0; }
+        if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload()) ImGui::SetTooltip("%s", aLook.Hint);
+        if (!s_Search.Active) HandleDropTarget(aTop, true);
+        if (ImGui::BeginPopupContextItem(aLook.MenuId))
         {
-            gen   = s_TreeGen;
-            at    = now;
-            count = 0;
-            CountChains(s_Tree.Chains(), count);
+            s_SelectedId = aTop.Id;
+            s_TrashSelId = 0;
+            aMenu();
+            ImGui::EndPopup();
         }
-        return count;
+        if (open)
+        {
+            for (auto& child : aTop.Children) DrawNode(*child);
+            ImGui::TreePop();
+        }
+        ImGui::PopID();
+    }
+
+    // The section menus' items for everything in the section.
+    void DrawSectionSortItems(const Node& aTop)
+    {
+        if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aTop.Id}; // sorted already otherwise
+        if (ImGui::MenuItem(T("Expand all inside"))) AskExpandAll(aTop.Id, true);
+        if (ImGui::MenuItem(T("Collapse all inside"))) AskExpandAll(aTop.Id, false);
     }
 
     void DrawChainsNode()
     {
         Node& chains = s_Tree.Chains();
-        if (s_Search.Active && !s_Search.Shows(chains.Id)) return;
-        ImGui::Spacing();
-        ImGui::PushID("##chains");
-        ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
-        if (chains.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
-        if (chains.Children.empty()) flags |= ImGuiTreeNodeFlags_Leaf;
-        const bool forced = s_Search.ForcedOpen(chains.Id);
-        ImGui::SetNextItemOpen(forced || (chains.Expanded && !chains.Children.empty()), ImGuiCond_Always);
-        ImGui::PushStyleColor(ImGuiCol_Text, kChainsColor);
-        const bool open = ImGui::TreeNodeEx("##chainsnode", flags, T("Chains (%zu)"), ChainCount());
-        ImGui::PopStyleColor();
-        if (!forced && !chains.Children.empty()) chains.Expanded = open; // not saved
-        if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = chains.Id; s_TrashSelId = 0; }
-        if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload())
-            ImGui::SetTooltip("%s", T("Chains: lists of macros sent one after another, in order.\n"
-                                      "Right-click to make a chain; drag macros into a chain to add them."));
-        if (!s_Search.Active) HandleDropTarget(chains, true);
-        if (ImGui::BeginPopupContextItem("##chainsctx"))
-        {
-            s_SelectedId = chains.Id;
-            s_TrashSelId = 0;
-            if (ImGui::MenuItem(T("New chain")))
-                s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewChain};
-            if (ImGui::MenuItem(T("New folder for chains")))
-                s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewFolder};
+        const SectionNode look{"##chains", "##chainsnode", "##chainsctx", kChainsColor, T("Chains (%zu)"), ChainCount(),
+                               T("Chains: lists of macros sent one after another, in order.\n"
+                                 "Right-click to make a chain; drag macros into a chain to add them.")};
+        DrawSectionNode(chains, look, [&] {
+            if (ImGui::MenuItem(T("New chain"))) AskNewName(ENameMode::NewChain, chains.Id);
+            if (ImGui::MenuItem(T("New folder for chains"))) AskNewName(ENameMode::NewFolder, chains.Id);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
             ImGui::Separator();
-            if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, chains.Id}; // sorted already otherwise
-            if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, chains.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
-            if (ImGui::MenuItem(T("Collapse all inside"))) s_Pending = {EAction::ExpandAll, chains.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
-            ImGui::EndPopup();
-        }
-        if (open)
-        {
-            for (auto& child : chains.Children) DrawNode(*child);
-            ImGui::TreePop();
-        }
-        ImGui::PopID();
+            DrawSectionSortItems(chains);
+        });
     }
 
     // --- Scheduled node (docs/design.md, "Scheduled macros") ---------------------------------------
     // As the Chains node: drawn like a folder between Chains and the trash bin, always; it can't be
     // renamed, moved or deleted, and its open state isn't saved.
 
-    // How many scheduled macros there are, cached on the library's changes (not a walk every frame).
+    // How many scheduled macros there are.
     size_t ScheduledCount()
     {
-        static uint64_t gen   = ~0ull;
-        static double   at    = -1.0;
-        static size_t   count = 0;
-        const double now = ImGui::GetTime();
-        if (gen != s_TreeGen || now < at || now - at >= kCacheRefreshSec)
-        {
-            gen   = s_TreeGen;
-            at    = now;
-            count = 0;
-            Tree::CountDescendants(s_Tree.Scheduled(), nullptr, &count);
-        }
-        return count;
+        static TreeValue<size_t> count;
+        return count.Get([] {
+            size_t n = 0;
+            Tree::CountDescendants(s_Tree.Scheduled(), nullptr, &n);
+            return n;
+        });
     }
 
     // "Cancel all" on the Scheduled node.
@@ -3756,49 +3798,21 @@ namespace
     void DrawScheduledNode()
     {
         Node& top = s_Tree.Scheduled();
-        if (s_Search.Active && !s_Search.Shows(top.Id)) return;
-        ImGui::Spacing();
-        ImGui::PushID("##scheduled");
-        ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_OpenOnDoubleClick;
-        if (top.Id == s_SelectedId) flags |= ImGuiTreeNodeFlags_Selected;
-        if (top.Children.empty()) flags |= ImGuiTreeNodeFlags_Leaf;
-        const bool forced = s_Search.ForcedOpen(top.Id);
-        ImGui::SetNextItemOpen(forced || (top.Expanded && !top.Children.empty()), ImGuiCond_Always);
-        ImGui::PushStyleColor(ImGuiCol_Text, kScheduledColor);
-        const bool open = ImGui::TreeNodeEx("##schedulednode", flags, T("Scheduled (%zu)"), ScheduledCount());
-        ImGui::PopStyleColor();
-        if (!forced && !top.Children.empty()) top.Expanded = open; // not saved
-        if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) { s_SelectedId = top.Id; s_TrashSelId = 0; }
-        if (ImGui::IsItemHovered() && !ImGui::GetDragDropPayload())
-            ImGui::SetTooltip("%s", T("Scheduled: macros with times. A box on the screen reminds you; your click sends them.\n"
-                                      "Right-click to make one, or drag a macro here."));
-        if (!s_Search.Active) HandleDropTarget(top, true);
-        if (ImGui::BeginPopupContextItem("##scheduledctx"))
-        {
-            s_SelectedId = top.Id;
-            s_TrashSelId = 0;
-            if (ImGui::MenuItem(T("New scheduled macro")))
-                s_Pending = {EAction::OpenName, 0, top.Id, EDrop::Into, 0, ENameMode::NewMacro};
-            if (ImGui::MenuItem(T("New folder")))
-                s_Pending = {EAction::OpenName, 0, top.Id, EDrop::Into, 0, ENameMode::NewFolder};
+        const SectionNode look{"##scheduled", "##schedulednode", "##scheduledctx", kScheduledColor, T("Scheduled (%zu)"), ScheduledCount(),
+                               T("Scheduled: macros with times. A box on the screen reminds you; your click sends them.\n"
+                                 "Right-click to make one, or drag a macro here.")};
+        DrawSectionNode(top, look, [&] {
+            if (ImGui::MenuItem(T("New scheduled macro"))) AskNewName(ENameMode::NewMacro, top.Id);
+            if (ImGui::MenuItem(T("New folder"))) AskNewName(ENameMode::NewFolder, top.Id);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Scheduled. It can hold scheduled macros and other folders."));
             ImGui::Separator();
-            if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, top.Id}; // sorted already otherwise
-            if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, top.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
-            if (ImGui::MenuItem(T("Collapse all inside"))) s_Pending = {EAction::ExpandAll, top.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
+            DrawSectionSortItems(top);
             ImGui::Separator();
             if (ImGui::MenuItem(T("Cancel all..."), nullptr, false, !s_Boxes.Empty())) s_Pending = {EAction::OpenCancelBoxes};
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
                 ImGui::SetTooltip("%s", s_Boxes.Empty() ? T("No scheduled macro's box is open.")
                                                         : T("Closes every open box, which turns their schedules off. It asks first."));
-            ImGui::EndPopup();
-        }
-        if (open)
-        {
-            for (auto& child : top.Children) DrawNode(*child);
-            ImGui::TreePop();
-        }
-        ImGui::PopID();
+        });
     }
 
     void DrawTree()
@@ -3842,18 +3856,18 @@ namespace
         if (ImGui::BeginPopupContextItem("##tree_end_ctx"))
         {
             if (ImGui::MenuItem(T("New folder at the top level")))
-                s_Pending = {EAction::OpenName, 0, 0, EDrop::Into, 0, ENameMode::NewFolder};
+                AskNewName(ENameMode::NewFolder, 0);
             if (ImGui::MenuItem(T("New macro at the top level")))
-                s_Pending = {EAction::OpenName, 0, 0, EDrop::Into, 0, ENameMode::NewMacro};
+                AskNewName(ENameMode::NewMacro, 0);
             if (ImGui::MenuItem(T("New chain")))
-                s_Pending = {EAction::OpenName, 0, kChainsNodeId, EDrop::Into, 0, ENameMode::NewChain};
+                AskNewName(ENameMode::NewChain, kChainsNodeId);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A new chain at the top of Chains, at the bottom of the tree."));
             if (ImGui::MenuItem(T("New scheduled macro")))
-                s_Pending = {EAction::OpenName, 0, kScheduledNodeId, EDrop::Into, 0, ENameMode::NewMacro};
+                AskNewName(ENameMode::NewMacro, kScheduledNodeId);
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A new macro with times at the top of Scheduled, at the bottom of the tree."));
             ImGui::Separator();
-            if (ImGui::MenuItem(T("Expand all")))   s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
-            if (ImGui::MenuItem(T("Collapse all"))) s_Pending = {EAction::ExpandAll, 0, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
+            if (ImGui::MenuItem(T("Expand all")))   AskExpandAll(0, true);
+            if (ImGui::MenuItem(T("Collapse all"))) AskExpandAll(0, false);
             if (s_ManualSort) // sorted already otherwise
             {
                 if (ImGui::MenuItem(T("Sort A-Z"))) s_SortAsk = ESortAsk::SortAll; // asks first
@@ -3949,7 +3963,7 @@ namespace
                 }
             }
             break;
-        case EAction::Sort: // a folder's (or the Chains node's) "Sort contents A-Z"; the whole library is DrawSortAskWindow's
+        case EAction::Sort: // a folder's (or the Chains or Scheduled node's) "Sort contents A-Z"; the whole library is DrawSortAskWindow's
             if (Node* node = s_Tree.Find(a.Id))
                 if (LibraryOrder::Sort(*node, false)) MarkDirty();
             break;
@@ -6411,6 +6425,8 @@ namespace
     uint64_t s_EveryFor   = 0;
     bool     s_EveryHours = false;
 
+    float TimeBoxWidth() { return UiFont::TextWidth("00:00 pm") + ImGui::GetStyle().FramePadding.x * 2.0f; }
+
     // aOther: the other end of the hours, which may not be the same time (-1: none).
     void DrawTimeBox(const char* aId, uint64_t aMacroId, TimeBox& aBox, int& aValue, int aOther)
     {
@@ -6424,7 +6440,7 @@ namespace
             aBox.Problem = nullptr;
         }
         const bool bad = aBox.Problem != nullptr;
-        ImGui::SetNextItemWidth(UiFont::TextWidth("00:00 pm") + ImGui::GetStyle().FramePadding.x * 2.0f);
+        ImGui::SetNextItemWidth(TimeBoxWidth());
         if (bad) ImGui::PushStyleColor(ImGuiCol_Text, kErrorColor);
         // A text that couldn't be used is tried again every frame: the other end may have changed.
         if (InputString(aId, "", aBox.Text) || bad)
@@ -6501,7 +6517,8 @@ namespace
         }
     }
 
-    void DrawRepeating(Node& aMacro)
+    // "Every 15 minutes": the number, and whether it's typed in minutes or hours.
+    void DrawEvery(Node& aMacro)
     {
         Schedule::Setting& s = aMacro.Schedule;
         if (s_EveryFor != aMacro.Id)
@@ -6510,91 +6527,96 @@ namespace
             s_EveryHours = s.EveryMin % 60 == 0;
         }
         if (s.EveryMin % 60 != 0) s_EveryHours = false; // changed elsewhere (an undone import)
+        UiFont::Row row;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Every"));
+        const float w = Px(60.0f);
+        row.Next(w);
+        ImGui::SetNextItemWidth(w);
+        const int unit = s_EveryHours ? 60 : 1;
+        int every = s.EveryMin / unit;
+        const auto set = [&s](int aMinutes)
         {
-            UiFont::Row row;
+            const int next = std::clamp(aMinutes, Schedule::kMinEvery, Schedule::kMaxEvery);
+            if (next == s.EveryMin) return;
+            s.EveryMin = next;
+            MarkDirty();
+        };
+        if (ImGui::InputInt("##schedule_every", &every, 0, 0)) set(std::clamp(every, 1, Schedule::kMaxEvery / unit) * unit);
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("From 1 minute to 24 hours."));
+        const float comboW = std::max(UiFont::TextWidth(T("minutes")), UiFont::TextWidth(T("hours"))) +
+                             ImGui::GetStyle().FramePadding.x * 2.0f + ImGui::GetFrameHeight();
+        row.Next(comboW);
+        ImGui::SetNextItemWidth(comboW);
+        if (ImGui::BeginCombo("##schedule_unit", s_EveryHours ? T("hours") : T("minutes")))
+        {
+            if (ImGui::Selectable(T("minutes"), !s_EveryHours)) s_EveryHours = false;
+            if (ImGui::Selectable(T("hours"), s_EveryHours) && !s_EveryHours)
+            {
+                s_EveryHours = true;
+                set((s.EveryMin + 59) / 60 * 60); // whole hours, rounded up
+            }
+            ImGui::EndCombo();
+        }
+    }
+
+    // "Only between 7:00 pm and 11:00 pm", with the days.
+    void DrawHours(Node& aMacro)
+    {
+        Schedule::Setting& s = aMacro.Schedule;
+        // The label changes with the tick; the id after "###" doesn't.
+        const std::string label = std::string(s.Hours ? T("Only between") : T("Only between two times")) + "###schedule_hours";
+        UiFont::Row row;
+        if (ImGui::Checkbox(label.c_str(), &s.Hours)) MarkDirty();
+        if (s.Hours)
+        {
+            row.Next(TimeBoxWidth());
+            DrawTimeBox("##schedule_from", aMacro.Id, s_TimeFrom, s.From, s.To);
+            row.Next(UiFont::TextWidth(T("and")));
             ImGui::AlignTextToFramePadding();
-            ImGui::TextUnformatted(T("Every"));
-            const float w = Px(60.0f);
+            ImGui::TextUnformatted(T("and"));
+            row.Next(TimeBoxWidth());
+            DrawTimeBox("##schedule_to", aMacro.Id, s_TimeTo, s.To, s.From);
+            DrawTimeProblem(s_TimeFrom);
+            DrawTimeProblem(s_TimeTo);
+            ImGui::Indent();
+            DrawScheduleDays(s, nullptr);
+            ImGui::Unindent();
+        }
+    }
+
+    // "Stop after 5 times".
+    void DrawTimes(Node& aMacro)
+    {
+        Schedule::Setting& s = aMacro.Schedule;
+        bool limited = s.Times > 0;
+        const std::string label = std::string(limited ? T("Stop after") : T("Stop after a number of times")) + "###schedule_count";
+        UiFont::Row row;
+        if (ImGui::Checkbox(label.c_str(), &limited))
+        {
+            s.Times = limited ? Schedule::kDefaultTimes : 0;
+            MarkDirty();
+        }
+        if (s.Times > 0)
+        {
+            const float w = Px(50.0f);
             row.Next(w);
             ImGui::SetNextItemWidth(w);
-            const int unit = s_EveryHours ? 60 : 1;
-            int every = s.EveryMin / unit;
-            const auto set = [&s](int aMinutes)
+            int times = s.Times;
+            if (ImGui::InputInt("##schedule_times", &times, 0, 0))
             {
-                const int next = std::clamp(aMinutes, Schedule::kMinEvery, Schedule::kMaxEvery);
-                if (next == s.EveryMin) return;
-                s.EveryMin = next;
-                MarkDirty();
-            };
-            if (ImGui::InputInt("##schedule_every", &every, 0, 0)) set(std::clamp(every, 1, Schedule::kMaxEvery / unit) * unit);
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("From 1 minute to 24 hours."));
-            const float comboW = std::max(UiFont::TextWidth(T("minutes")), UiFont::TextWidth(T("hours"))) +
-                                 ImGui::GetStyle().FramePadding.x * 2.0f + ImGui::GetFrameHeight();
-            row.Next(comboW);
-            ImGui::SetNextItemWidth(comboW);
-            if (ImGui::BeginCombo("##schedule_unit", s_EveryHours ? T("hours") : T("minutes")))
-            {
-                if (ImGui::Selectable(T("minutes"), !s_EveryHours)) s_EveryHours = false;
-                if (ImGui::Selectable(T("hours"), s_EveryHours) && !s_EveryHours)
+                times = std::clamp(times, Schedule::kMinTimes, Schedule::kMaxTimes);
+                if (times != s.Times)
                 {
-                    s_EveryHours = true;
-                    set((s.EveryMin + 59) / 60 * 60); // whole hours, rounded up
+                    s.Times = times;
+                    MarkDirty();
                 }
-                ImGui::EndCombo();
             }
-        }
-        {
-            // The label changes with the tick; the id after "###" doesn't.
-            const std::string label = std::string(s.Hours ? T("Only between") : T("Only between two times")) + "###schedule_hours";
-            UiFont::Row row;
-            if (ImGui::Checkbox(label.c_str(), &s.Hours)) MarkDirty();
-            if (s.Hours)
-            {
-                const float boxW = UiFont::TextWidth("00:00 pm") + ImGui::GetStyle().FramePadding.x * 2.0f;
-                row.Next(boxW);
-                DrawTimeBox("##schedule_from", aMacro.Id, s_TimeFrom, s.From, s.To);
-                row.Next(UiFont::TextWidth(T("and")));
-                ImGui::AlignTextToFramePadding();
-                ImGui::TextUnformatted(T("and"));
-                row.Next(boxW);
-                DrawTimeBox("##schedule_to", aMacro.Id, s_TimeTo, s.To, s.From);
-                DrawTimeProblem(s_TimeFrom);
-                DrawTimeProblem(s_TimeTo);
-                ImGui::Indent();
-                DrawScheduleDays(s, nullptr);
-                ImGui::Unindent();
-            }
-        }
-        {
-            bool limited = s.Times > 0;
-            const std::string label = std::string(limited ? T("Stop after") : T("Stop after a number of times")) + "###schedule_count";
-            UiFont::Row row;
-            if (ImGui::Checkbox(label.c_str(), &limited))
-            {
-                s.Times = limited ? Schedule::kDefaultTimes : 0;
-                MarkDirty();
-            }
-            if (s.Times > 0)
-            {
-                const float w = Px(50.0f);
-                row.Next(w);
-                ImGui::SetNextItemWidth(w);
-                int times = s.Times;
-                if (ImGui::InputInt("##schedule_times", &times, 0, 0))
-                {
-                    times = std::clamp(times, Schedule::kMinTimes, Schedule::kMaxTimes);
-                    if (times != s.Times)
-                    {
-                        s.Times = times;
-                        MarkDirty();
-                    }
-                }
-                if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip("%s", T("From 1 to 99. The first one is Start's; skipped and missed ones count too."));
-                row.Next(UiFont::TextWidth(T("times")));
-                ImGui::AlignTextToFramePadding();
-                ImGui::TextUnformatted(T("times"));
-            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("From 1 to 99. The first one is Start's; skipped and missed ones count too."));
+            row.Next(UiFont::TextWidth(T("times")));
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("times"));
         }
     }
 
@@ -6624,13 +6646,18 @@ namespace
         if (ImGui::RadioButton(T("At a set time"), s.Kind == EKind::At)) pick(EKind::At);
         if (s.IsSet())
         {
-            if (s.Kind == EKind::Every) DrawRepeating(aMacro);
+            if (s.Kind == EKind::Every)
+            {
+                DrawEvery(aMacro);
+                DrawHours(aMacro);
+                DrawTimes(aMacro);
+            }
             else
             {
                 UiFont::Row row;
                 ImGui::AlignTextToFramePadding();
                 ImGui::TextUnformatted(T("At"));
-                row.Next(UiFont::TextWidth("00:00 pm") + ImGui::GetStyle().FramePadding.x * 2.0f);
+                row.Next(TimeBoxWidth());
                 DrawTimeBox("##schedule_at", aMacro.Id, s_TimeAt, s.At, -1);
                 DrawScheduleDays(s, &row);
                 DrawTimeProblem(s_TimeAt);
@@ -6801,9 +6828,9 @@ namespace
         ImGui::TextDisabled(T("Contains %zu chain(s)"), ChainCount());
         ImGui::Spacing();
         UiFont::Row row;
-        if (ImGui::Button(T("New chain"))) s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewChain};
+        if (ImGui::Button(T("New chain"))) AskNewName(ENameMode::NewChain, chains.Id);
         row.Next(UiFont::ButtonWidth(T("New folder for chains")));
-        if (ImGui::Button(T("New folder for chains"))) s_Pending = {EAction::OpenName, 0, chains.Id, EDrop::Into, 0, ENameMode::NewFolder};
+        if (ImGui::Button(T("New folder for chains"))) AskNewName(ENameMode::NewFolder, chains.Id);
     }
 
     // A chain's details: its macros in order, its colour, filter and note, and New macro inside.
@@ -6847,7 +6874,7 @@ namespace
         DrawNoteSection(aChain);
         ImGui::Spacing();
         if (ImGui::Button(T("New macro inside")))
-            s_Pending = {EAction::OpenName, 0, aChain.Id, EDrop::Into, 0, ENameMode::NewMacro};
+            AskNewName(ENameMode::NewMacro, aChain.Id);
     }
 
     // The Scheduled node's details (docs/design.md, "Scheduled macros"): what scheduled macros are,
@@ -6864,9 +6891,9 @@ namespace
         ImGui::Spacing();
         UiFont::Row row;
         if (ImGui::Button(T("New scheduled macro")))
-            s_Pending = {EAction::OpenName, 0, kScheduledNodeId, EDrop::Into, 0, ENameMode::NewMacro};
+            AskNewName(ENameMode::NewMacro, kScheduledNodeId);
         row.Next(UiFont::ButtonWidth(T("New folder")));
-        if (ImGui::Button(T("New folder"))) s_Pending = {EAction::OpenName, 0, kScheduledNodeId, EDrop::Into, 0, ENameMode::NewFolder};
+        if (ImGui::Button(T("New folder"))) AskNewName(ENameMode::NewFolder, kScheduledNodeId);
     }
 
     void DrawDetails()
@@ -6905,8 +6932,6 @@ namespace
         }
         if (node->IsFolder())
         {
-            size_t folders = 0, macros = 0;
-            Tree::CountDescendants(*node, &folders, &macros);
             const int level = Tree::FolderLevel(*node);
             const bool inChains = InChains(*node);
             ImGui::TextDisabled(T("Folder level %d of %d"), level, kMaxFolderDepth);
@@ -6918,6 +6943,8 @@ namespace
             }
             else
             {
+                size_t folders = 0, macros = 0;
+                Tree::CountDescendants(*node, &folders, &macros);
                 ImGui::TextDisabled(T("Contains %zu folder(s) and %zu macro(s)"), folders, macros);
                 // Only the library's folders can be favourites or on-screen buttons.
                 if (SectionOf(*node) == ESection::Library) DrawFavouriteRow(*node);
@@ -6929,16 +6956,16 @@ namespace
             if (level < kMaxFolderDepth)
             {
                 if (ImGui::Button(T("New folder inside")))
-                    s_Pending = {EAction::OpenName, 0, node->Id, EDrop::Into, 0, ENameMode::NewFolder};
+                    AskNewName(ENameMode::NewFolder, node->Id);
                 newRow.Next(UiFont::ButtonWidth(T("New macro inside")));
             }
             if (inChains)
             {
                 if (level < kMaxFolderDepth && ImGui::Button(T("New chain inside")))
-                    s_Pending = {EAction::OpenName, 0, node->Id, EDrop::Into, 0, ENameMode::NewChain};
+                    AskNewName(ENameMode::NewChain, node->Id);
             }
             else if (ImGui::Button(T("New macro inside")))
-                s_Pending = {EAction::OpenName, 0, node->Id, EDrop::Into, 0, ENameMode::NewMacro};
+                AskNewName(ENameMode::NewMacro, node->Id);
         }
         else
         {
