@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.24.1435] - 2026-12-24 (Rel)
+
 ### Good to know after this update
 - **Your library is now sorted A-Z**, unless you had arranged it by hand: then nothing moves.
   Settings > **Library** > **Arrange the library by hand** switches it.

@@ -21,7 +21,8 @@ release.
 - [Chained macros](Chained-Macros): macros in an order of their own, under Chains in the library,
   sent one at a time from a small on-screen window with Prev and Next, with a step-by-step example
   (a meta event).
-- [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts, raw text.
+- [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts,
+  special characters, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.
 - [Game keys](Game-Keys): how the hotkey warnings know your game and Nexus keys, which files
   are read (never changed), and how to keep them up to date.
