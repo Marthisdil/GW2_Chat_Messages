@@ -225,6 +225,22 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   `MakeChainFromFolder`. Hotkeys, the quick menu, favourites and on-screen buttons walk `Root()`
   only. A library or export with chains is saved as format 2 (`kFormatWithChains`), without as
   format 1 (`Tree::Format`). Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format2.json`).
+  Scheduled macros (`docs/design.md`, "Scheduled macros"): the third tree `Tree::Scheduled()` (top node id
+  `kScheduledNodeId`, saved as the top-level `"scheduled"`; format 3, `kFormatWithScheduled`, while
+  there's anything in it or its part of the bin), with folders and macros that have a
+  `Node::Schedule`. `SectionOf` says which tree a node is in, and `Tree::Top` gives a tree's top node.
+  **Every route into a tree drops what isn't allowed there** (`FitSection` for moves, restores and
+  imports, `StripForChain` and `StripForScheduled` when reading a file; a schedule outside
+  Scheduled): a new route must too. `CopyToScheduled`. Tested by
+  `tests/ScheduledTests.cpp` (sample `tests/samples/macros_format3.json`).
+- `src/Schedule.*`: a scheduled macro's schedule: its limits, strict reading of its JSON (an untrusted
+  input: anything wrong is "not set", an unknown kind is kept), the typed times (`ParseTyped`) and
+  its words (`Title`, `Words`; 12 or 24 hours). No Nexus, ImGui or windows.h dependency. Tested by
+  `tests/ScheduleTests.cpp`. Only the library side is built (2026-12-24): the boxes, the turns and
+  `"scheduled_boxes"` come with the second PR, and **no release may be made before it**. Nothing here
+  ever sends: a schedule may only lead to a box the player clicks. `Ui.cpp` draws the node
+  (`DrawScheduledNode`), the section (`DrawScheduleSection`) and the question before a move that loses
+  something (`DrawSectionMovePopup`, for chains too).
 - `src/ChainSteps.*`: chained macros' sending side (`docs/design.md`, "Chained macros"): a chain's
   current step (`Resolve`, `At`, Prev/Next/Start over: `HasPrev`, `HasNext`, `AtLast`, the counter),
   the `"chain_positions"` setting (`Positions`: chain id -> macro id and step), which chain the

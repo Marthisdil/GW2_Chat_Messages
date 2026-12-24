@@ -78,7 +78,8 @@ Windows), as does the full audit of the input path. **AK** (typing in the addon'
 fields, new 2026-12-12) is **Before** too: it's the one place the addon stops a game message. It
 passed with `44fe326` (2026-12-13). **AT** (the special character window, new 2026-12-23) is
 **Before** as well: it changes the message box every player types in and adds a font to Nexus'.
-It passed with `81c6e37` (2026-12-24).
+It passed with `81c6e37` (2026-12-24). **AU** (scheduled macros in the library, new 2026-12-24) is
+**Before** for the release that ships scheduled macros: it changes how the library is saved.
 
 **Release 2026.12.24.1435:** the owner decided on 2026-12-24 that the checks still open don't hold it up.
 The last two sessions marked **Before** moved to **Can wait**: **Y** (Y5, Y7, Y10, Y11) and **AR**
@@ -127,6 +128,7 @@ current build.
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
+| 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Before |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -519,8 +521,8 @@ are session AQ (2026-12-16), so nothing here steps through a chain. Start with *
 folder (with `Test > Inner`), `Say` on Ctrl+F1 (F1), ticked as a favourite and with **Show a
 button on the screen** ticked, `Two`, and the trash bin on.
 
-**AP1. The Chains node.** Under the library's last row, just above **Trash bin**: **Chains (0)**
-in light blue. Hover it: a tooltip says what chains are. Click it: the details pane explains
+**AP1. The Chains node.** Under the library's last row, just above **Scheduled** and **Trash bin**:
+**Chains (0)** in light blue. Hover it: a tooltip says what chains are. Click it: the details pane explains
 chains and has **New chain** and **New folder for chains**, but no Rename or Delete. It can't be
 dragged, and right-clicking it gives **New chain**, **New folder for chains**, **Expand all inside** and **Collapse all inside** only (and **Sort contents
 A-Z** with **Arrange the library by hand** ticked). **New** > **Chained macro** in the
@@ -839,6 +841,135 @@ two chain windows shown and press next-step before clicking either: neither move
 then it does. Open the game's chat and type a message, pressing the step keys in it: the chain
 doesn't move (whatever the keys type in the message is Nexus' and the game's business).
 Set the keys back to none afterwards if you like.
+
+### AU. Scheduled macros: the library
+
+All new (2026-12-24). The library side of scheduled macros (`docs/design.md`, "Scheduled macros"): a
+**Scheduled** node between **Chains** and the Trash bin, and a **Schedule** section in the editor.
+The boxes on the screen, **Open box**, the quick menu's Scheduled entry and the sound come with the
+next change, so in this session **nothing opens or reminds you, and nothing is ever sent by
+itself**: if anything is, that's a fail of the worst kind. Start with **Advanced options** off; AU17
+runs it on.
+
+**AU1. A backup first.** With the game closed, copy the whole
+`<GW2>\addons\GW2_Chat_Messages` folder somewhere safe (or, in the game, gear > Backups > **Back up
+now**). Do this before anything else: as soon as something is in **Scheduled**, the released version
+(2026.12.24.1435) opens this library **read-only**. AU13 says how to go back.
+
+**AU2. The Scheduled node.** Under **Chains**, just above **Trash bin**: **Scheduled (0)** in light
+green. Hover it: a tooltip says what it is. Click it: the details pane explains scheduled macros,
+says "Contains 0 scheduled macro(s)" and has **New scheduled macro** and **New folder**, but no
+Rename or Delete. It can't be dragged. Right-click it: **New scheduled macro**, **New folder**,
+**Expand all inside** and **Collapse all inside** only (and **Sort contents A-Z** with **Arrange the
+library by hand** ticked).
+
+**AU3. Making them.** **New** > **Scheduled macro** with nothing selected: the pop-up says "New
+scheduled macro title:"; name it `Advert`: it's in **Scheduled**, which is now **Scheduled (1)**, open,
+and its row ends with "every 15 min" in grey. Make a folder `Guild` in **Scheduled**, select it, and
+**New** > **Scheduled macro** `Rally`: it's inside `Guild`. With `Guild` selected **New** > **Macro**
+and **New** > **Folder** go into it too, and the grey "New items go into:" line says `Guild`
+(`Scheduled` with the node selected). Right-click the empty space under the tree > **New scheduled
+macro**: at the top of **Scheduled**. A second `Advert` there is refused. Give each a line to
+`/party`; delete the extra ones.
+
+**AU4. A repeating schedule.** Select `Rally`. The first section, above its lines, is **Schedule:
+every 15 minutes**. **Repeating** is picked. Then:
+- type 20 in **Every**: the header, the line in words and the row in the tree follow at once;
+- pick **hours**: it becomes 1; type 30: it stops at 24; pick **minutes** and set 15 again;
+- tick **Only between**: two times and **Days** show. Type `7:30 pm` and `10 pm`, pick **Chosen
+  days** and leave only Mon and Thu ticked: the line says "Mon, Thu, 7:30 pm to 10:00 pm: every 15
+  minutes" and "Your local time."; the last ticked day can't be unticked;
+- tick **Stop after** and type 5: "At most 5 times." is added; 0 becomes 1, 200 becomes 99;
+- the grey line says **Start** sends the first message and nothing is sent by itself;
+- fold the section, select `Advert` and come back: it's still folded, and the header still says
+  the schedule. Open it again.
+
+**AU5. A set time, and wrong times.** On `Advert` pick **At a set time**: a time and **Days** show.
+Type `19:15`, then click elsewhere: it's shown as Windows shows times (`7:15 pm` or `19:15`). Try
+`7pm`, `1930` and `19.30`: taken. Type `7:75 pm`, then `abc`, then empty the box: the text is red,
+and a red line says it isn't a time and which time stays. Click elsewhere: it's still red. Select
+`Rally` and come back: the last good time is there. On `Rally`, make both times of **Only between**
+the same: red, "The two times can't be the same."; change the other one, and both are used. Pick **Repeating** on `Advert` and then **At a set
+time** again: its time is still there.
+
+**AU6. Moving in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto **Scheduled**: a
+pop-up "Move it to Scheduled?" lists what it loses (its hotkey Ctrl+F1, its favourite mark, its
+on-screen button). **Cancel**: nothing changes. Drag it again, **Move**: it's in **Scheduled** with
+"every 15 min", no hotkey, no `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends
+nothing**. Drag it back to `Test`: a pop-up "Move it out of Scheduled?" says its schedule is removed.
+**Move**: no schedule in its row, and no hotkey (give it Ctrl+F1, Favourite and its button again).
+Then the same with the right-click menu: **Move to Scheduled...** opens a window with **Scheduled**
+already picked and the same loss lines above **Move**, with no second question. **Move to...** on a
+scheduled macro lists the library and **Scheduled**. **Move to chain...** on `Rally` says its schedule
+goes; **Cancel**.
+
+**AU7. Copies.** Right-click `Two` > **Copy to Scheduled...** > **Copy**: `Two` stays where it is and
+the copy is in **Scheduled**, every 15 minutes. **Duplicate** on `Rally`: `Rally (2)` has the same
+schedule. **Copy to Scheduled...** on `Rally`, into the top: that copy has it too. **Copy to
+chain...** on `Rally` into `Meta`: a yellow line says the copy has no schedule. Delete the copies.
+
+**AU8. Refused moves.** Drag `Test > Inner` onto **Scheduled**, `Meta` (a chain) onto **Scheduled**, and
+the folder `Guild` from Scheduled into the library: each is refused with a reason in the drag
+tooltip, and nothing moves. Folders in **Scheduled** go at most 6 deep.
+
+**AU9. Never a hotkey, favourite, pin or button.** `Rally`'s editor has a grey line "In Scheduled: no
+hotkey, cooldown, favourite or on-screen button." and no **Hotkey and favourite** section; its
+right-click menu and that of `Guild` have no **Favourite**; `Guild`'s details have no **Favourite**,
+**Pin to Favourites** or **Show a button on the screen**. **New** > **Button** and the quick menu's
+folders and search don't list scheduled macros.
+
+**AU10. Sending and preview.** **Send now** on `Rally` sends its line and **Preview** shows it, as for
+any macro; its schedule doesn't change. The quick menu's **Recently sent** lists it as
+`Rally  (Scheduled > Guild)`: a click sends it, and right-clicking it there doesn't offer **Pin to
+Favourites** (nor for a chain's macro). Move AD's macro with **Send one line at random** into
+**Scheduled**: it keeps the box, and one line goes each time. Leave the game running for 20 minutes
+with `Advert` on every 15 minutes: **nothing is sent and nothing opens**.
+
+**AU11. Search and filters.** Type `Rally` in the library's search box: **Scheduled** and `Guild` open
+with it marked; a word from its line or note finds it too. Give `Guild` a filter (WvW only): in PvE
+it and `Rally` are dimmed, and with **Only active in...** ticked they're hidden. Clear both.
+
+**AU12. The trash bin.** Delete `Rally`: the bin shows `Rally  (scheduled)`, and its details say
+"Scheduled macro in the trash bin", its lines and its schedule. **Restore**: it's back in `Guild` with
+the same schedule. Delete `Rally`, then `Guild`; restore `Rally`: a pop-up offers **Recreate the
+folders** and **Put it at the top of Scheduled**; try the second. Restore `Guild`.
+
+**AU13. Saved, and read again.** Restart the game: **Scheduled**, its folder, macros and schedules are
+all back. With the game closed, `macros.json` says `"format": 3` and has a `"scheduled"` section; there's
+a `macros.json.v1.bak` or `macros.json.v2.bak` from before. Then, at the very end of this session (after
+AU14): delete everything in **Scheduled** and empty the trash bin: `macros.json` says `"format": 2`
+(or 1 without chains) and has no `"scheduled"`, and the released version can edit it again.
+
+**AU14. The released version.** With something in **Scheduled**, close the game and put release
+2026.12.24.1435's DLL in place: the library window says the macros are **read-only** (saved by a newer
+version), they still send, and an edit isn't saved: `macros.json` still has its `"scheduled"` section
+after closing the game. **Back up now** makes a copy as it is, and **Restore...** is refused. Put this
+build back: everything is there and editable.
+
+**AU15. Export, import and share codes.** **Export some...**: a **Scheduled** heading with `Guild` and
+`Advert`; tick only `Guild`, save it, and import that file: the preview has a **Scheduled** heading,
+each macro with its schedule and "your local time" where it has times. Import it: `Guild (2)` is in
+**Scheduled**, whatever folder was picked; a taken name's list has no **Merge**. **Undo import**.
+Right-click `Rally` > **Export** > **Copy share code**, then **Import...** > **Paste from clipboard**: the
+same. Open the exported file in Notepad, change `"every"` in one schedule to `"every_moon"`, and
+import it: the macro comes in, its **Schedule** section says in yellow that this version doesn't know
+that kind. Change it to `"every_min": 0` with the kind `"every"` instead: a warning, and the macro
+comes in "not set". Undo both.
+
+**AU16. The order.** Sorted A-Z (the default), scheduled folders come first, then macros, A-Z. With
+**Arrange the library by hand** ticked they can be dragged into another order and moved up and down,
+and **Sort contents A-Z** sorts them.
+
+**AU17. Advanced options on.** Tick **Advanced options**: AU4 to AU6 work the same; `Rally`'s
+**Advanced** section has no cooldown row. Link `Rally` to a text file (session K) and edit the file:
+the lines follow, the schedule stays. Untick **Advanced options**: `Rally` is dimmed with "(advanced
+option)". Tick it again and unlink it.
+
+**AU18. Text size, 24 hours and languages.** At the smallest and the biggest text size: the Schedule
+section's rows wrap and nothing is cut off, also in German; the pop-ups and the Move to Scheduled
+window fit. Set Windows to a 24-hour clock (Settings > Time & language > Language & region > Regional
+format) and reload the addon: times show as `19:30` in the section, the tree and the import preview.
+Set it back.
 
 ### P. Search box
 
@@ -1679,6 +1810,7 @@ AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN
 AO5
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
+AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Y5  Y7  Y10  Y11
@@ -2774,22 +2906,22 @@ letter at once, without a stutter in the game. With a search showing, rename a m
 its row shows the new name within half a second, highlighted where it matches. Switch the
 language (session Q) with a search showing: the rows' hotkey labels change language too.
 
-**T1. A newer library opens read-only.** In `macros.json`, change `"format": 1` to `"format": 2`.
+**T1. A newer library opens read-only.** In `macros.json`, change the number after `"format"` to 9.
 Start the game and open the library:
 - a yellow line under the toolbar says it's read-only (saved by a newer version), and the error
   window says the same once;
 - send `Say` (Send now and its hotkey): it's sent;
 - rename `Say` to `Say 2` and wait 10 seconds, then unload the addon (or close the game): the
-  file still has `"format": 2` and the name `Say`;
+  file still has `"format": 9` and the name `Say`;
 - on the options page, **Back up now**: the new file in `backups\` is a copy of `macros.json` as
-  it was (`"format": 2`);
+  it was (`"format": 9`);
 - on the Restore tab, **Restore...** an older backup: the error window says the library is
-  read-only and nothing is restored; `macros.json` still has `"format": 2`.
+  read-only and nothing is restored; `macros.json` still has `"format": 9`.
 
-**T2. Fields from a newer version are kept.** Put `"format": 1` back. Add `"colour": "red",` to a
+**T2. Fields from a newer version are kept.** Put the number back. Add `"colour": "red",` to a
 folder's object and `"delay_ms": 250,` to one of `Two`'s lines. Start the game, rename `Two` to
 `Two b`, wait for the save, close the game: both fields are still in `macros.json`, unchanged.
-The file starts with `"format": 1`, `"saved_by"` (this build's version) and `"kind": "library"`.
+The file starts with `"format"` (1, 2 with chains, 3 with scheduled macros), `"saved_by"` (this build's version) and `"kind": "library"`.
 
 **T3. An unknown channel.** Change one of `Two`'s lines to `"channel": "guild_hall"`. Start the
 game:
@@ -2809,8 +2941,8 @@ game:
   `Two` is linked, within a second its file gets the Say line (the macro wins, it isn't replaced
   by the file).
 
-**T4. Importing a newer export.** Export `Two` (as .json). In the file, change `"format": 1` to
-`"format": 2` and add `"pinned_at": 5,` to the macro. Import it: the import window warns it was
+**T4. Importing a newer export.** Export `Two` (as .json). In the file, change the number after
+`"format"` to 9 and add `"pinned_at": 5,` to the macro. Import it: the import window warns it was
 saved by a newer version, the preview marks `Two` **NEWER VERSION** (hover: why), and the line
 above the preview counts it. Import it: it comes in, and after the next save `pinned_at` is in
 `macros.json` with it.

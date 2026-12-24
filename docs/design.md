@@ -37,6 +37,8 @@ channel ∈ Current, Emote, Say, Map, Party, Squad, Team, Reply, Whisper,
   limit bhm uses. The editor shows a live character count.
 - **Chains** (2026-12-16) are a second tree next to the library: `Chain = Folder with chain: true`,
   only under the top-level `"chains"`, holding only macros (see "Chained macros").
+- **Scheduled** (2026-12-24) is a third tree, saved as the top-level `"scheduled"`: folders and
+  macros, each macro with a `schedule` (see "Scheduled macros").
 
 ## Saved files (2026-11-26)
 
@@ -100,10 +102,13 @@ reading a newer one (someone going back a version, or importing a friend's expor
   while there are chains (else the file stays format 1), so an older build, which could drop
   `chains` and save over it, opens it read-only instead (see "Chained macros", "An older
   build"). No upgrade step; sample `tests/samples/macros_format2.json`.
-- **JSON Schema** (2026-12-22): `docs/macros.schema.json` (draft-07) describes formats 1 and 2,
+- **Format 3** (2026-12-24, `kFormatVersion` 3) is format 2 plus `scheduled`, written only while
+  there's something in it or its part of the trash bin, for the same reason (see "Scheduled macros",
+  "Saved files"). No upgrade step; sample `tests/samples/macros_format3.json`.
+- **JSON Schema** (2026-12-22): `docs/macros.schema.json` (draft-07) describes formats 1 to 3,
   libraries and exports, for other tools and for checking files made by hand. It describes what the
   addon writes, so it's stricter than the reader, which repairs what it can; unknown fields are
-  allowed everywhere, and an unknown channel too. A file above format 2 fails: a breaking format
+  allowed everywhere, and an unknown channel too. A file above format 3 fails: a breaking format
   needs a new schema. **A new field, channel, colour or limit goes into the schema in the same
   PR**: `tests/SchemaTests.cpp` compares it with the code (`MacroTree::SavedFields`) and writes a
   library with every field set to `build/tests/schema/`. Then `tools/check_schema.ps1` (run last
@@ -403,7 +408,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
 *(Owner's pick from five drawn options, to-do "Look at the layout of the macro settings": layout
 B, one column, most-used first. Built in `Ui.cpp` (`DrawDetailsHeader`, `DrawMacroEditor`,
 `DrawAdvanced`); the folding state is `src/EditorLayout.*`, saved as `"editor_sections"` in
-`settings.json` (`where`, `hotkey`, `note`, `advanced`; Hotkey and Note open by default). A tabbed layout as a choice on the options page is in `docs/todo.md`, section
+`settings.json` (`where`, `hotkey`, `note`, `advanced`, and since 2026-12-24 `schedule`; Schedule, Hotkey and Note open by default). A tabbed layout as a choice on the options page is in `docs/todo.md`, section
 4.)*
 
 The details pane for a selected macro, top to bottom:
@@ -1773,7 +1778,7 @@ while the box is off).
   Chains is 8 deep, so a few short chains fit, but a folder of chains (10 deep) or more than about
   20 macros don't, and it would drop the whole section and save over it. So (owner, 2026-12-16,
   of three options: this, accepting the loss, or a `chains.json` of their own) **a library with
-  chains is saved as format 2** (`kFormatWithChains`), and one without as format 1
+  chains is saved as format 2** (`kFormatWithChains`; 3 with scheduled macros), and one without as format 1
   (`kFormatWithoutChains`; `Tree::Format`, `HasChains`: chains, folders of chains or a chain
   item in the bin). An older build opens a format 2 file **read-only** (sending works, edits
   aren't saved) and never saves over it, so nothing is lost; deleting every chain and emptying
@@ -1983,8 +1988,8 @@ change (one walk of the Chains tree and the bin), never per frame.
 ## Scheduled macros
 
 *(Designed with the owner 2026-12-23, from the todo list (section 4, "Reminder box for a macro",
-first added 2026-11-24 as "Scheduled and repeating macros"). Not built yet. Two PRs: "Building it"
-below.)*
+first added 2026-11-24 as "Scheduled and repeating macros"). Two PRs: "Building it" below. **PR 1,
+the library side, was built 2026-12-24** ("As built" at the end); the boxes aren't built yet.)*
 
 A **scheduled macro** has times. When one comes, a small box on the screen offers a big **Send**
 button, and the player clicks it. **Nothing is ever sent without a click**: ArenaNet's macro policy
@@ -2214,7 +2219,7 @@ reason. The same macro's missed turns in a row count up in one entry, so a forgo
 
 ### Building it
 
-1. **PR 1, the library side:** the tree, format 3, the schema, the Schedule section, moving and copying, the trash
+1. **PR 1, the library side (built 2026-12-24):** the tree, format 3, the schema, the Schedule section, moving and copying, the trash
    bin, search, order, import, export and share codes. **Open box** isn't there yet, so no
    release between the two PRs.
 2. **PR 2, the boxes:** the turns and states, the boxes, the quick menu, **New** > **Button**, the send
@@ -2228,6 +2233,39 @@ new section is an untrusted input, so the release that has it needs the full aud
 
 **Later ideas** (`docs/todo.md`, section 6): a Snooze choice, scheduled chains, schedules in UTC,
 event presets, and macros that repeat by themselves.
+
+### As built: the library side (2026-12-24)
+
+What the build settled beyond the design above. The wiki pages and the changelog entry come with PR 2
+(owner, 2026-12-24).
+
+- **The tree** (`MacroTree`): `Tree::Scheduled()`, top node id `kScheduledNodeId`. `SectionOf(node)`
+  says which of the three trees a node is in (`ESection`), `Tree::Top(section)` gives its top node, and
+  `FitSection` fits a macro to where it lands (move, drag, restore, import; reading a file and copying
+  drop the same with `StripForScheduled`), so nothing in Scheduled can have a hotkey, cooldown,
+  favourite mark or pin, and nothing outside it a schedule. `CopyToScheduled` keeps a schedule the macro
+  already has. The on-screen button goes in `Ui.cpp`, as for chains.
+- **The editor's Schedule section** (owner's pick of the drawn look, 2026-12-24): times are **typed**
+  (`Schedule::ParseTyped`: "7:30 pm", "7pm", "19:30", "19.30", "19h30", "1930"; a lone "7" is refused,
+  since it could be either half of the day). A time that can't be read is red, with a line saying which
+  one stays; nothing is saved until it can be. The 12 or 24 hour form is read from Windows once, at load.
+- **A schedule is always whole:** `from`, `to` and `days` come together or the schedule is not set. A
+  macro in Scheduled without a `schedule` is "not set" silently; one that can't be read gives a warning.
+  An unknown kind's name must be 1 to 32 of `a-z`, `0-9`, `_`, `-`.
+- **Changing the kind in the editor loses nothing** until the game closes: every value stays in
+  memory, and only the ones the kind uses are saved.
+- **Moving out asks** only when there's a schedule to lose, and moving in only when something else is.
+  **Move to Scheduled...** starts with the top of Scheduled picked and shows the losses above its button.
+- **Import:** a folder of scheduled macros can be skipped or replaced but never merged (Merge isn't
+  offered, nor for chains any more, where it did the same as Keep both). One exported scheduled macro
+  is under `"scheduled"` too, so it keeps its schedule.
+- **The trash bin:** a scheduled item is marked "(scheduled)", and one put back at the top goes to the top of
+  Scheduled. It counts for format 3 until the bin is emptied, since its schedule is in the file.
+- **Recently sent** can hold a scheduled or a chain's macro; neither can be pinned from there.
+- **Frame rate:** the tree is searched, sorted and counted with the other two, by the same caches
+  (keyed on `s_TreeGen`); the row's schedule text is only built for rows that are drawn.
+- **For PR 2:** `Schedule::Setting` holds what the turns need, `IsSet()` says whether a box may open,
+  and `"scheduled_boxes"` and `"scheduled_sound"` aren't read or written yet.
 
 ## Character counter
 

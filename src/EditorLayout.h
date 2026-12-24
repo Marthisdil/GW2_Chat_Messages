@@ -15,7 +15,7 @@ namespace EditorLayout
 {
     constexpr const char* kSetting = "editor_sections";
 
-    // The folding sections under the lines. Open or closed is the user's choice, kept between
+    // The folding sections. Open or closed is the user's choice, kept between
     // macros: one state per section, not per macro.
     struct Sections
     {
@@ -23,10 +23,12 @@ namespace EditorLayout
         bool Hotkey   = true;  // "Hotkey and favourite"
         bool Note     = true;  // "Note": open at first, so notes are found
         bool Advanced = false; // "Advanced" (only shown while advanced options are on)
+        bool Schedule = true;  // "Schedule" (scheduled macros only, above the lines)
 
         bool operator==(const Sections& o) const
         {
-            return Where == o.Where && Hotkey == o.Hotkey && Note == o.Note && Advanced == o.Advanced;
+            return Where == o.Where && Hotkey == o.Hotkey && Note == o.Note && Advanced == o.Advanced &&
+                   Schedule == o.Schedule;
         }
         bool operator!=(const Sections& o) const { return !(*this == o); }
     };

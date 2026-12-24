@@ -1,0 +1,18 @@
+{
+  "must_fail_at": "$.scheduled.children[0].type",
+  "format": 3,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "chain",
+        "id": "0000000000000020",
+        "name": "Boss",
+        "children": []
+      }
+    ]
+  }
+}

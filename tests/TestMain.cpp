@@ -23,6 +23,8 @@ void RunLabelTextTests();
 void RunTrashTests();
 void RunSearchTests();
 void RunChainTests();
+void RunScheduleTests();
+void RunScheduledTests();
 void RunChainStepsTests();
 void RunLibraryOrderTests();
 void RunLocalizationTests();
@@ -84,6 +86,8 @@ int main()
     RunTrashTests();
     RunSearchTests();
     RunChainTests();
+    RunScheduleTests();
+    RunScheduledTests();
     RunChainStepsTests();
     RunLibraryOrderTests();
     RunLocalizationTests();

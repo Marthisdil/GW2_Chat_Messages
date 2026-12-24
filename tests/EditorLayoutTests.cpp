@@ -13,7 +13,7 @@ using namespace EditorLayout;
 static void TestSections()
 {
     const Sections def;
-    CHECK(!def.Where && def.Hotkey && def.Note && !def.Advanced);
+    CHECK(!def.Where && def.Hotkey && def.Note && !def.Advanced && def.Schedule);
 
     // Round trip.
     Sections s;
@@ -21,7 +21,7 @@ static void TestSections()
     s.Note = false;
     s.Advanced = true;
     CHECK(FromJson(ToJson(s)) == s);
-    CHECK(ToJson(s).dump() == R"({"advanced":true,"hotkey":true,"note":false,"where":true})");
+    CHECK(ToJson(s).dump() == R"({"advanced":true,"hotkey":true,"note":false,"schedule":true,"where":true})");
 
     // Missing, wrong types and unknown keys keep the defaults.
     CHECK(FromJson(nlohmann::json()) == def);

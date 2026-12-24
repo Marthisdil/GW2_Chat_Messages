@@ -2,15 +2,15 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/macros.schema.json",
   "title": "GW2 Chat Messages library or export",
-  "description": "The file format of macros.json (the library, its .bak and its backups) and of .json exports of the Guild Wars 2 addon GW2 Chat Messages, formats 1 and 2. A file that passes loads with nothing dropped or repaired, except for what a schema can't check: ids that repeat, siblings with the same name, folders nested more than 6 deep, and the limits on unknown fields. The addon reads more than this: it repairs a file that breaks a rule here and says what it changed. Unknown fields are allowed on every object: they belong to a newer version, and the addon keeps them (at most 32 per object, 8 levels deep, 256 values) and writes them back. The rules behind it: docs/design.md, \"Saved files\".",
+  "description": "The file format of macros.json (the library, its .bak and its backups) and of .json exports of the Guild Wars 2 addon GW2 Chat Messages, formats 1 to 3. A file that passes loads with nothing dropped or repaired, except for what a schema can't check: ids that repeat, siblings with the same name, folders nested more than 6 deep, a schedule from and to the same time, and the limits on unknown fields. The addon reads more than this: it repairs a file that breaks a rule here and says what it changed. Unknown fields are allowed on every object: they belong to a newer version, and the addon keeps them (at most 32 per object, 8 levels deep, 256 values) and writes them back. The rules behind it: docs/design.md, \"Saved files\".",
   "type": "object",
   "required": ["format", "root"],
   "properties": {
     "format": {
-      "description": "The format number. 1: no chains. 2: format 1 plus \"chains\". It only goes up for a change an older version would read wrongly; new fields and channels don't change it. A higher number is a newer version's file, which this schema doesn't describe.",
+      "description": "The format number. 1: no chains or scheduled macros. 2: format 1 plus \"chains\". 3: format 2 plus \"scheduled\". It only goes up for a change an older version would read wrongly; new fields and channels don't change it. A higher number is a newer version's file, which this schema doesn't describe.",
       "type": "integer",
       "minimum": 1,
-      "maximum": 2
+      "maximum": 3
     },
     "saved_by": {
       "description": "The addon version that wrote the file (\"2026.12.16.0000\"), or the name of another tool.",
@@ -18,7 +18,7 @@
       "maxLength": 64
     },
     "kind": {
-      "description": "\"library\": macros.json or a backup. \"export\": some folders, macros and chains to share.",
+      "description": "\"library\": macros.json or a backup. \"export\": some folders, macros, chains and scheduled macros to share.",
       "type": "string",
       "enum": ["library", "export"]
     },
@@ -48,6 +48,24 @@
         }
       }
     },
+    "scheduled": {
+      "description": "The Scheduled section: macros with a time, and folders of them. Left out when there are none. Needs format 3.",
+      "type": "object",
+      "required": ["children"],
+      "properties": {
+        "children": { "$ref": "#/definitions/scheduledItems" },
+        "trash": {
+          "description": "Scheduled macros and their folders in the trash bin, newest first. Library only.",
+          "type": "array",
+          "items": {
+            "allOf": [
+              { "$ref": "#/definitions/trashEntry" },
+              { "properties": { "item": { "$ref": "#/definitions/scheduledItem" } } }
+            ]
+          }
+        }
+      }
+    },
     "trash": {
       "description": "Library folders and macros in the trash bin, newest first. Library only: never imported.",
       "type": "array",
@@ -72,12 +90,17 @@
       "then": { "properties": { "format": { "minimum": 2 } } }
     },
     {
+      "if": { "required": ["scheduled"] },
+      "then": { "properties": { "format": { "minimum": 3 } } }
+    },
+    {
       "if": { "required": ["kind"], "properties": { "kind": { "const": "export" } } },
       "then": {
         "properties": {
           "trash": false,
           "pinned": false,
-          "chains": { "properties": { "trash": false } }
+          "chains": { "properties": { "trash": false } },
+          "scheduled": { "properties": { "trash": false } }
         }
       }
     }
@@ -104,7 +127,27 @@
         },
         {
           "if": { "required": ["type"], "properties": { "type": { "const": "macro" } } },
-          "then": { "$ref": "#/definitions/macro" }
+          "then": { "$ref": "#/definitions/libraryMacro" }
+        }
+      ]
+    },
+    "scheduledItems": {
+      "description": "Sorted and named by the same rules as the library's items.",
+      "type": "array",
+      "items": { "$ref": "#/definitions/scheduledItem" }
+    },
+    "scheduledItem": {
+      "type": "object",
+      "required": ["type"],
+      "properties": { "type": { "enum": ["folder", "macro"] } },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "folder" } } },
+          "then": { "$ref": "#/definitions/scheduledFolder" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "macro" } } },
+          "then": { "$ref": "#/definitions/scheduledMacro" }
         }
       ]
     },
@@ -156,7 +199,7 @@
           "maxLength": 100
         },
         "favourite": {
-          "description": "In the quick menu's Favourites. Not in exports, and not used in the Chains section.",
+          "description": "In the quick menu's Favourites. Not in exports, and not used in the Chains and Scheduled sections.",
           "type": "boolean"
         },
         "colour": {
@@ -185,6 +228,15 @@
       "properties": {
         "expanded": { "description": "Shown open in the library.", "type": "boolean" },
         "children": { "$ref": "#/definitions/libraryItems" }
+      }
+    },
+    "scheduledFolder": {
+      "description": "A folder of scheduled macros. At most 6 folder levels.",
+      "allOf": [{ "$ref": "#/definitions/item" }],
+      "required": ["children"],
+      "properties": {
+        "expanded": { "description": "Shown open in the library.", "type": "boolean" },
+        "children": { "$ref": "#/definitions/scheduledItems" }
       }
     },
     "chainFolder": {
@@ -247,13 +299,83 @@
         }
       }
     },
+    "libraryMacro": {
+      "description": "A macro in the library. Only a scheduled macro has a schedule.",
+      "allOf": [{ "$ref": "#/definitions/macro" }],
+      "properties": { "schedule": false }
+    },
+    "scheduledMacro": {
+      "description": "A macro in the Scheduled section. It has no hotkey. A cooldown and a favourite mark are ignored there. Nothing is sent by itself: when it's due, the addon only shows a box, and the player clicks Send.",
+      "allOf": [{ "$ref": "#/definitions/macro" }],
+      "properties": {
+        "hotkey": false,
+        "schedule": { "$ref": "#/definitions/schedule" }
+      }
+    },
+    "schedule": {
+      "description": "When a scheduled macro is due. Left out: not set, and its box can't be opened. Every time is the player's local time, 24 hours, without a time zone. One the addon can't read makes the schedule not set; the macro is kept.",
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "description": "\"every\": every so many minutes. \"at\": at a set time. Any other is a newer version's: kept as it is and not used.",
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,32}$",
+          "examples": ["every", "at"]
+        }
+      },
+      "if": { "required": ["kind"], "properties": { "kind": { "enum": ["every", "at"] } } },
+      "then": { "$ref": "#/definitions/scheduleTimes" }
+    },
+    "scheduleTimes": {
+      "description": "A schedule of a kind this version knows.",
+      "properties": {
+        "every_min": { "description": "For \"every\": minutes between two turns.", "type": "integer", "minimum": 1, "maximum": 1440 },
+        "times": { "description": "For \"every\": at most this many turns in a run, the first one included. Left out: no limit.", "type": "integer", "minimum": 1, "maximum": 99 },
+        "from": { "description": "For \"every\", with to and days: only between these two times.", "$ref": "#/definitions/clockTime" },
+        "to": { "description": "The end of the hours. Earlier than from: the next day.", "$ref": "#/definitions/clockTime" },
+        "at": { "description": "For \"at\": the time.", "$ref": "#/definitions/clockTime" },
+        "days": {
+          "description": "\"once\", \"daily\" or the days of the week (with hours past midnight: the day they begin).",
+          "oneOf": [
+            { "enum": ["once", "daily"] },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 7,
+              "uniqueItems": true,
+              "items": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] }
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "every" } } },
+          "then": {
+            "required": ["every_min"],
+            "if": { "anyOf": [{ "required": ["from"] }, { "required": ["to"] }, { "required": ["days"] }] },
+            "then": { "required": ["from", "to", "days"] }
+          }
+        },
+        {
+          "if": { "required": ["kind"], "properties": { "kind": { "const": "at" } } },
+          "then": { "required": ["at", "days"] }
+        }
+      ]
+    },
+    "clockTime": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+    },
     "chainStep": {
       "description": "A macro in a chain. It has no hotkey. A cooldown, a favourite mark and random_line are ignored there: a step always sends every line.",
       "type": "object",
       "allOf": [{ "$ref": "#/definitions/macro" }],
       "properties": {
         "type": { "const": "macro" },
-        "hotkey": false
+        "hotkey": false,
+        "schedule": false
       }
     },
     "noteText": {

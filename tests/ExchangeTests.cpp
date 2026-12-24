@@ -217,13 +217,14 @@ namespace
             {"type":"macro","name":"M","lines":[{"channel":"say","message":"a"}]}]}]}})J", threw);
         CHECK(!threw && (odd.Ok() || (odd.Error == "It couldn't be read." && odd.Items.Root().Children.empty())));
 
-        // Numbers and true/false read as before: missing, 1, 1.5, 2 and true aren't newer; 3 is.
+        // Numbers and true/false read as before: missing, 1, 1.5, 2, 3 and true aren't newer; 4 is.
         CHECK(!HasWarning(Pkg("{" + body.substr(1)), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":1" + body), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":1.5" + body), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":true" + body), "newer version"));
         CHECK(!HasWarning(Pkg("{\"format\":2" + body), "newer version"));
-        CHECK(HasWarning(Pkg("{\"format\":3" + body), "newer version"));
+        CHECK(!HasWarning(Pkg("{\"format\":3" + body), "newer version"));
+        CHECK(HasWarning(Pkg("{\"format\":4" + body), "newer version"));
     }
 
     void TestPlanSimple()

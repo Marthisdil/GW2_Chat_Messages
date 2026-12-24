@@ -342,7 +342,7 @@ namespace
         const uint64_t chainId = l.formup->Id, aId = l.a->Id, bId = l.b->Id;
         // A chain's macro: back at its old place.
         CHECK(l.t.MoveToTrash(*l.a, "2026-12-16T10:00:00Z").Ok);
-        CHECK(l.t.Trash().size() == 1 && l.t.Trash()[0].FromChains && l.t.Trash()[0].FromIndex == 0);
+        CHECK(l.t.Trash().size() == 1 && l.t.Trash()[0].From == ESection::Chains && l.t.Trash()[0].FromIndex == 0);
         CHECK(Tree::FromPathText(l.t.Trash()[0]) == "Chains > Metas > Formups");
         CHECK(l.t.OriginalFolderExists(0));
         Result r = l.t.Restore(0, ERestoreTo::Original);
@@ -357,7 +357,7 @@ namespace
 
         // A whole chain: back with its macros.
         CHECK(l.t.MoveToTrash(*l.formup, "2026-12-16T10:03:00Z").Ok && !l.t.Find(aId));
-        CHECK(l.t.Trash()[0].FromChains && l.t.Trash()[0].Item->IsChain());
+        CHECK(l.t.Trash()[0].From == ESection::Chains && l.t.Trash()[0].Item->IsChain());
         r = l.t.Restore(0, ERestoreTo::Original);
         CHECK(r.Ok && r.Target && r.Target->Id == chainId && r.Target->IsChain() && r.Target->Parent == l.metas);
         const Node* backA = l.t.Find(aId);
@@ -388,7 +388,7 @@ namespace
         r = l.t.Restore(0, ERestoreTo::TopLevel);
         CHECK(r.Ok && r.Target->Parent == &l.t.Chains());
         // A library item still restores into the library.
-        CHECK(l.t.MoveToTrash(*l.gors, "2026-12-16T10:08:00Z").Ok && !l.t.Trash()[0].FromChains);
+        CHECK(l.t.MoveToTrash(*l.gors, "2026-12-16T10:08:00Z").Ok && l.t.Trash()[0].From == ESection::Library);
         CHECK(l.t.Restore(0, ERestoreTo::Original).Ok && l.gors->Parent == l.wing);
         // A chain's macro with no chain on record can't have its folders recreated.
         Tree t;
@@ -411,7 +411,7 @@ namespace
         Node* gone = l.t.AddFolder(nullptr, "Gone").Target;
         l.t.MoveToTrash(*gone, "2026-12-16T11:00:00Z");
         const json j = l.t.ToJson();
-        CHECK(j.value("format", 0) == kFormatWithChains && kFormatVersion == 2); // with chains: format 2
+        CHECK(j.value("format", 0) == kFormatWithChains && kFormatWithChains == 2); // with chains: format 2
         CHECK(j.contains("chains") && j["chains"]["children"].size() == 2);
         CHECK(j["chains"]["children"][0]["type"] == "folder" && j["chains"]["children"][0]["children"][0]["type"] == "chain");
         CHECK(j["chains"]["children"][1]["type"] == "chain");
@@ -428,8 +428,8 @@ namespace
         const Node* formup = metas ? Child(*metas, "Formups") : nullptr;
         CHECK(formup && formup->IsChain() && formup->Id == l.formup->Id && formup->Children.size() == 1);
         CHECK(Child(back.Chains(), "Solo") && Child(back.Chains(), "Solo")->IsChain());
-        CHECK(back.Trash().size() == 2 && back.Trash()[0].Item->Name == "Gone" && !back.Trash()[0].FromChains);
-        CHECK(back.Trash()[1].Item->Name == "B" && back.Trash()[1].FromChains);
+        CHECK(back.Trash().size() == 2 && back.Trash()[0].Item->Name == "Gone" && back.Trash()[0].From == ESection::Library);
+        CHECK(back.Trash()[1].Item->Name == "B" && back.Trash()[1].From == ESection::Chains);
         CHECK(back.ToJson() == j); // the same file again
     }
 
@@ -451,7 +451,7 @@ namespace
         CHECK(!l.t.HasChains() && l.t.Format() == kFormatWithoutChains && l.t.ToJson().value("format", 0) == 1);
         // A newer version's file keeps its own number, chains or not.
         Tree newer;
-        CHECK(newer.FromJson(json::parse(R"({"format":3,"root":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 3);
+        CHECK(newer.FromJson(json::parse(R"({"format":4,"root":{"children":[]}})")) && newer.FromNewerVersion() && newer.Format() == 4);
         // Format 2 is read by this build: not a newer version's.
         Tree two;
         CHECK(two.FromJson(json::parse(R"({"format":2,"root":{"children":[]}})")) && !two.FromNewerVersion() && two.Format() == 1);
@@ -492,9 +492,9 @@ namespace
         CHECK(t.Trash().size() == 3);
         if (t.Trash().size() == 3)
         {
-            CHECK(t.Trash()[0].FromChains && t.Trash()[0].Item->Name == "Formup: Dragon's Stand" && t.OriginalFolderExists(0));
-            CHECK(!t.Trash()[1].FromChains && t.Trash()[1].Item->Name == "Old hello");
-            CHECK(t.Trash()[2].FromChains && t.Trash()[2].Item->IsChain() && t.Trash()[2].Item->Children.size() == 1);
+            CHECK(t.Trash()[0].From == ESection::Chains && t.Trash()[0].Item->Name == "Formup: Dragon's Stand" && t.OriginalFolderExists(0));
+            CHECK(t.Trash()[1].From == ESection::Library && t.Trash()[1].Item->Name == "Old hello");
+            CHECK(t.Trash()[2].From == ESection::Chains && t.Trash()[2].Item->IsChain() && t.Trash()[2].Item->Children.size() == 1);
             CHECK(t.Restore(0, ERestoreTo::Original).Ok && formups && formups->Children.size() == 3 &&
                   formups->Children[2]->Name == "Formup: Dragon's Stand");
         }
@@ -555,7 +555,7 @@ namespace
         const auto copy = c.Take();
         CHECK(copy && copy->ToJson() == l.t.ToJson());
         CHECK(copy && copy->Find(l.formup->Id) && copy->Find(l.formup->Id)->IsChain());
-        CHECK(copy && copy->Trash().size() == 1 && copy->Trash()[0].FromChains);
+        CHECK(copy && copy->Trash().size() == 1 && copy->Trash()[0].From == ESection::Chains);
     }
 
     void TestExchange()

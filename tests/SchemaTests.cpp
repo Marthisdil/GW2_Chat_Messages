@@ -20,6 +20,7 @@
 #include "FolderColours.h"
 #include "Hotkey.h"
 #include "MacroTree.h"
+#include "Schedule.h"
 #include "TestCheck.h"
 
 using namespace MacroTree;
@@ -70,7 +71,10 @@ namespace
         check("root", ESavedObject::Root, {&s["properties"]["root"]});
         check("chains", ESavedObject::Chains, {&s["properties"]["chains"]});
         check("item", ESavedObject::Item,
-              {&d["item"], &d["folder"], &d["chainFolder"], &d["chain"], &d["macro"], &d["chainStep"]});
+              {&d["item"], &d["folder"], &d["chainFolder"], &d["chain"], &d["macro"], &d["chainStep"], &d["libraryMacro"],
+               &d["scheduledFolder"], &d["scheduledMacro"]});
+        check("scheduled", ESavedObject::Scheduled, {&s["properties"]["scheduled"]});
+        check("schedule", ESavedObject::Schedule, {&d["schedule"], &d["scheduleTimes"]});
         check("line", ESavedObject::Line, {&d["line"]});
         check("trash item", ESavedObject::TrashItem, {&d["trashEntry"]});
     }
@@ -88,6 +92,14 @@ namespace
         CHECK(macro["lines"]["maxItems"] == kMaxLines);
         CHECK(macro["cooldown_sec"]["maximum"] == Cooldown::kMaxSec);
         CHECK(d["noteText"]["maxLength"] == kMaxNoteLength);
+        const json& schedule = d["scheduleTimes"]["properties"];
+        CHECK(schedule["every_min"]["minimum"] == Schedule::kMinEvery && schedule["every_min"]["maximum"] == Schedule::kMaxEvery);
+        CHECK(schedule["times"]["minimum"] == Schedule::kMinTimes && schedule["times"]["maximum"] == Schedule::kMaxTimes);
+        const std::regex kind(d["schedule"]["properties"]["kind"]["pattern"].get<std::string>());
+        CHECK(std::regex_match(std::string(Schedule::kMaxKindLen, 'a'), kind) && !std::regex_match(std::string(Schedule::kMaxKindLen + 1, 'a'), kind));
+        const std::regex clock(d["clockTime"]["pattern"].get<std::string>());
+        for (int m = 0; m < Schedule::kDayMinutes; m++) CHECK(std::regex_match(Schedule::TimeToText(m), clock));
+        for (const char* bad : {"24:00", "7:15", "07:60", "07:15 "}) CHECK(!std::regex_match(std::string(bad), clock));
         CHECK(line["channel"]["maxLength"] == kMaxChannelKeyLen);
         CHECK(line["whisper_to"]["maxLength"] == ChatLine::kMaxRecipientLength);
 
@@ -164,6 +176,21 @@ namespace
         CHECK(old && t.MoveToTrash(*old, UtcStamp(0)).Ok);
         CHECK(t.MoveToTrash(*t.AddChain(nullptr, "Old chain").Target, UtcStamp(0)).Ok);
         CHECK(t.MoveToTrash(*t.AddFolder(&t.Chains(), "Old chains").Target, UtcStamp(0)).Ok);
+
+        // Every kind of schedule, and one that isn't set.
+        Node* rallies = t.AddFolder(&t.Scheduled(), "Rallies").Target;
+        Node* every = t.CopyToScheduled(*m, rallies).Target;
+        every->Schedule.Times   = Schedule::kMaxTimes;
+        every->Schedule.Hours   = true;
+        every->Schedule.Days    = Schedule::EDays::Chosen;
+        every->Schedule.DayMask = Schedule::D_Mon | Schedule::D_Sun;
+        CHECK(t.CopyToScheduled(*m, nullptr).Ok); // every 15 minutes
+        Node* at = t.CopyToScheduled(*m, nullptr).Target;
+        at->Schedule.Kind = Schedule::EKind::At;
+        at->Schedule.Days = Schedule::EDays::Once;
+        t.CopyToScheduled(*m, nullptr).Target->Schedule.Kind = Schedule::EKind::NotSet;
+        CHECK(t.MoveToTrash(*t.CopyToScheduled(*m, rallies).Target, UtcStamp(0)).Ok);
+        CHECK(t.MoveToTrash(*t.AddFolder(&t.Scheduled(), "Old rallies").Target, UtcStamp(0)).Ok);
     }
 
     void Write(const fs::path& aFile, const json& aJson)
@@ -182,8 +209,8 @@ namespace
         const json library = t.ToJson();
         Names used, all;
         CollectNames(library, used);
-        for (ESavedObject o : {ESavedObject::File, ESavedObject::Root, ESavedObject::Chains, ESavedObject::Item,
-                               ESavedObject::Line, ESavedObject::TrashItem})
+        for (ESavedObject o : {ESavedObject::File, ESavedObject::Root, ESavedObject::Chains, ESavedObject::Scheduled,
+                               ESavedObject::Item, ESavedObject::Schedule, ESavedObject::Line, ESavedObject::TrashItem})
             for (const std::string& f : SavedFields(o)) all.insert(f);
         for (const std::string& f : all)
             if (!used.count(f)) std::printf("  FillLibrary doesn't set \"%s\"\n", f.c_str());
@@ -196,7 +223,7 @@ namespace
         std::error_code ec;
         fs::create_directories(dir, ec);
         Write(dir / "library.json", library);
-        Write(dir / "export.json", Exchange::ExportJson({t.Root().Children[0].get(), &t.Chains()}, t.Format()));
+        Write(dir / "export.json", Exchange::ExportJson({t.Root().Children[0].get(), &t.Chains(), &t.Scheduled()}, t.Format()));
         Write(dir / "starter.json", starter.ToJson());
         Write(dir / "empty.json", Tree().ToJson());
     }

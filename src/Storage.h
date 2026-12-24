@@ -81,7 +81,7 @@ namespace Storage
     // so a big library's save never holds up a frame. Returns the save's number, or 0 for a tree
     // from a newer version (Tree::FromNewerVersion) or no copy: that file is never written over.
     // A tree read from a format older than the one it's saved in (Tree::Format: 2 while it has
-    // chains) first keeps the file as "macros.json.v<N>.bak" (once).
+    // chains, 3 while it has scheduled macros) first keeps the file as "macros.json.v<N>.bak" (once).
     // LastMacrosSave says how the newest finished save went (a save replaced by a newer one
     // while it waited never finishes: compare with the number you got last).
     uint64_t SaveMacrosLater(std::shared_ptr<const MacroTree::Tree> aCopy);

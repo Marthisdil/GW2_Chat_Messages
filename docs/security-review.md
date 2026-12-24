@@ -38,6 +38,15 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      (`kMaxFileBytes`, `kMaxDocBytes`, `kMaxDocuments`); text from the file is repaired to UTF-8
      and its link file is never taken. Only `Documents\...\chat_shorts\macros.db`, `imports\`
      or a path the user types is read.
+   - **Schedules** (since 2026-12-24, `src/Schedule.*`, `MacroTree`'s `"scheduled"` section; in
+     `macros.json`, exports, share codes and whole libraries): check that `Schedule::FromJson` takes
+     only whole numbers within the limits, an exact `HH:MM`, known days without an empty list, and an
+     unknown kind only by a short plain name, with everything else "not set" and the macro kept; that
+     unknown fields are kept only within `Extra`'s size limits; that a schedule outside Scheduled, a
+     chain inside it, and a hotkey, cooldown, favourite, pin or on-screen button on a scheduled macro
+     never survive any route in (`FitSection`, `StripForScheduled`); and that a library with anything in Scheduled is
+     saved as format 3, so an older build can't save over it. **A schedule never sends anything**: it
+     may only lead to a box the player has to click.
 2. **File paths:**
    - Link files (`src/LinkSync.*`): the user may type an absolute path (allowed), but no path may
      come from an imported file.

@@ -37,8 +37,8 @@ namespace LibraryOrder
     // ignored); everything else byte by byte.
     int CompareKeys(const std::string& aA, const std::string& aB);
 
-    // Whether aFolder's children are put in A-Z order: a folder (the top level, the Chains node
-    // and their folders), never a chain.
+    // Whether aFolder's children are put in A-Z order: a folder (the top level, the Chains and
+    // Scheduled nodes and their folders), never a chain.
     bool Sortable(const MacroTree::Node& aFolder);
 
     // Whether aFolder's children (and, with aRecursive, every sortable folder inside) are in A-Z
@@ -55,7 +55,7 @@ namespace LibraryOrder
     // (false); any other order was made by hand, and is kept (true).
     bool FirstStartManual(const MacroTree::Tree& aTree);
 
-    // Keeps the whole library (the top level and the Chains node, recursively) in A-Z order,
+    // Keeps the whole library (the top level, the Chains and Scheduled nodes, recursively) in A-Z order,
     // with each name's key cached by node id, so checking an unchanged library folds nothing.
     // Render thread only.
     class Keeper

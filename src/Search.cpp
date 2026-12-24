@@ -266,11 +266,17 @@ void Search::FoldCache::Prune()
 void Search::Run(const MacroTree::Node& aRoot, const std::string& aQuery, const Where& aWhere, Result& aOut,
                  FoldCache* aCache)
 {
-    Run(aRoot, nullptr, aQuery, aWhere, aOut, aCache);
+    Run(aRoot, std::initializer_list<const MacroTree::Node*>{}, aQuery, aWhere, aOut, aCache);
 }
 
 void Search::Run(const MacroTree::Node& aRoot, const MacroTree::Node* aAlso, const std::string& aQuery, const Where& aWhere,
                  Result& aOut, FoldCache* aCache, bool aPrune)
+{
+    Run(aRoot, std::initializer_list<const MacroTree::Node*>{aAlso}, aQuery, aWhere, aOut, aCache, aPrune);
+}
+
+void Search::Run(const MacroTree::Node& aRoot, std::initializer_list<const MacroTree::Node*> aAlso, const std::string& aQuery,
+                 const Where& aWhere, Result& aOut, FoldCache* aCache, bool aPrune)
 {
     aOut.Active = false;
     aOut.Matches.clear();
@@ -284,12 +290,13 @@ void Search::Run(const MacroTree::Node& aRoot, const MacroTree::Node* aAlso, con
     if (q.empty() && !aWhere.ActiveOnly) return;
     aOut.Active = true;
     Walk(aRoot, q, aWhere, false, aOut, aCache);
-    if (aAlso)
+    for (const MacroTree::Node* top : aAlso)
     {
-        // A second tree (the Chains node): its top shows, and opens, when something below it does.
-        const Walked also = Walk(*aAlso, q, aWhere, false, aOut, aCache);
-        if (also.Shown) aOut.Visible.insert(aAlso->Id);
-        if (also.Reason) aOut.Open.insert(aAlso->Id);
+        if (!top) continue;
+        // Another tree (the Chains node, say): its top shows, and opens, when something below it does.
+        const Walked also = Walk(*top, q, aWhere, false, aOut, aCache);
+        if (also.Shown) aOut.Visible.insert(top->Id);
+        if (also.Reason) aOut.Open.insert(top->Id);
     }
     if (aCache && aPrune && !q.empty()) aCache->Prune(); // every node in the trees was just looked at
 }
