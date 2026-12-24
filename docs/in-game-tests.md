@@ -103,7 +103,7 @@ current build.
 | 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ2, AJ5 and AJ6 to re-test (2026-12-23: how the clipboard is checked and put back). AJ13 to AJ15 new (2026-12-22: the setting that clears a picture or a file) and AJ16 new (2026-12-23: only HTML on it), not run yet. Done: AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
-| 8 | B. Sending: does the game take our keys? | 1 | A3. | Done: B1, B3, B3b, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Done |
+| 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | B3b to re-test and B7 new (2026-12-23: Preview looks like the game's chat). B1, B3, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Can wait |
 | 9 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 10 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
@@ -320,8 +320,26 @@ macros the other sessions use.
 
 ### B. Sending: does the game take our keys? (most important)
 
-Every B check passed (B4 after the leftover-text fix in PR #142; B2 again and B6 after the code
+Every other B check passed (B4 after the leftover-text fix in PR #142; B2 again and B6 after the code
 page fix, SEC-045): their text is in [Done](#done-passed-checks).
+
+**B3b. Preview.** *(re-test, 2026-12-23: it now looks like the game's chat)* Select `Two` and click
+**Preview** (next to **Send now**): under the buttons, on a dark panel, each line reads as in chat
+(`[S] You: ...`, `[P] You: ...`), and under it, small and grey, exactly what would be typed (`/s ...`,
+`/p ...`); nothing appears in chat. Hover a line: its number and channel. Change a line: the preview
+goes away. Preview a whisper macro: `[W] To Name: ...`, and in grey `/w Name (then Tab, then) ...`.
+Preview `Fill` with `/s {map} {random 1 6}`: the map name and a number. Preview a macro with a Current
+line `hello` (white, no tag, "(goes to the channel your chat is on)"), a Current line `/wave` ("(a chat
+command: the game shows its own text)") and `★ ready` to Say (★, not `?`, and the grey line says it's
+pasted). Preview a line over the limit once filled in (I4): the error window opens ("Clicked Preview for ...
+(nothing was sent)"), the same message Send now gives. Make the window narrow and try the smallest and
+biggest **Text size**: the lines wrap and nothing is cut off. **Close preview** hides it. Back in the
+game, keys and Tab work.
+**B7. Preview matches chat (new, 2026-12-23).** Make a macro with a line to each channel you can use
+(Say, Party, Squad, Guild, Guild 1, a whisper to a friend, and Emote `waves hello`), click **Preview** and
+then **Send now**, and compare the two: the same tags, the same order and colours that look the same,
+with **You** where chat has your name. With a commander tag, a squad line with **Broadcast** ticked reads
+`[Squad] Squad: ...` in both. Say whether the game adds an "Incoming Broadcast" line by itself.
 
 
 ### C. Whispers and Tab
@@ -524,8 +542,8 @@ macro a very long name: its label is cut with "..." and the tooltip shows the fu
 the box for `Two`: its button goes.
 
 **AN2. A macro's button sends.** Click `Say`'s button: it's sent, and the send log (session Z)
-says "On-screen button". Hover it: the tooltip shows its lines with their channels, as Preview
-does. Click it twice quickly: it's sent once (the second click is in the send log as ignored,
+says "On-screen button". Hover it: the tooltip shows its lines with their channels, as they're
+typed. Click it twice quickly: it's sent once (the second click is in the send log as ignored,
 within a second of its last send). While the long macro is sending, click `Say`'s button: the
 button is faded, nothing is sent and the log says another macro was still sending. With **Wait
 until I've finished typing in chat** ticked (session AB), open chat and click the button: it
@@ -1805,6 +1823,7 @@ nothing from `Say` appears.
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
 AJ2  AJ5  AJ6  AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15  AJ16
+B3b  B7 (which colour or tag differed? does the game add "Incoming Broadcast"?):
 X15 (any stuck key or freeze around the folder window?):  X16 (were both hashes and dates the same?):  X17 (which library after a normal game restart, and after the forced close?):  X18 (which group's set-up was off?):  X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
@@ -1889,7 +1908,6 @@ Progress table.
 | B1 | Passed | `95b3a16` | Send now types `test 1` in Say and chat closes. |
 | B2 | Passed | `c474e28` | Two lines in order and channels, an emote, a 196-character line; accents, – , “ ” and € typed as code page bytes (re-tested after SEC-045). |
 | B3 | Passed | `95b3a16` | Right-click > Send now. |
-| B3b | Passed | `95b3a16` | Preview: each line's channel and text, placeholders filled in, the too-long error. |
 | B6 | Passed | `c474e28` | Characters the code page lacks (★ ♥ č): red line naming them (Advanced options off and on), Preview and Send now refused, chat never opened; `x!Hop` sent once they were taken out. |
 | B4 | Passed after a fix | `757aa8a` | Leftover chat text is cleared before typing (failed with `95b3a16`: `leftover/s test 1` was sent; fixed in PR #142). |
 | B5 | Passed | `95b3a16` | 4-5 lines to different channels, sent a few times: all arrive in order. |
@@ -2175,14 +2193,6 @@ waves. `Long`: arrives in full. `Accents`: every character arrives exactly as wr
 and € included.
 
 **B3. Right-click.** Right-click `Say` in the tree > **Send now**: same as the button.
-
-**B3b. Preview.** Select `Two` and click **Preview** (next to **Send now**): under the buttons,
-each line with its channel and exactly what would be typed (`/s ...`, `/p ...`); nothing appears
-in chat. Change a line: the preview goes away. Preview a whisper macro: `/w Name`, then "then
-Tab, then:", then the message. Preview `Fill` with `/s {map} {random 1 6}`: the map name and a
-number. Preview a line over the limit once filled in (I4): the error window opens ("Clicked
-Preview for ... (nothing was sent)"), the same message Send now gives. **Close preview** hides
-it. Back in the game, keys and Tab work.
 
 **B5. Many lines in a row (new 2026-11-25).** Make a macro with 4 or 5 lines, each to a
 different channel you can use (for example Party, Squad, and `/g1` to `/g5` for the guilds

@@ -292,7 +292,8 @@ reading a newer one (someone going back a version, or importing a friend's expor
     still bring in outside text. `Placeholders::Result::FromValue` marks the bytes that came from values.
   - Waypoint and other chat links (`[&BDAEAAA=]`) need no feature: they're typed as text and the
     game turns them into links.
-- **Preview** (built 2026-11-23): a button next to **Send now** shows what it would type, line by
+- **Preview** (built 2026-11-23; its look since 2026-12-23: "Preview in the chat look"): a button
+  next to **Send now** shows what it would type, line by
   line, without sending anything. It goes through `SendPlan::Prepare` (fill in placeholders, then
   `Build` with their origins), the same function a real send uses, so every check runs (199
   units, control characters, SEC-013 commands, an empty whisper recipient or one over
@@ -502,6 +503,38 @@ decided by the owner on 2026-12-12 and 2026-12-23. The research, the tabs and wh
   per line for characters the font lacks, cached per text.
 - **Advanced option:** no: it only inserts text.
 
+## Preview in the chat look (built 2026-12-23)
+
+*(From the to-do item "Preview in the game's chat look", decided by the owner on 2026-12-23. How the
+game's chat looks, with a picture and the colours: `docs/reference/gw2-chat-look.md`.)*
+
+- **What it shows:** each line as it reads in chat, `[P] You: I'll wait for you`, with the tag, the
+  name and the message in the game's own colours, and under it, smaller and grey, what's typed
+  (`/p I'll wait for you`). The player is always **You**, never the character's name (owner): the
+  addon doesn't show it. All of it on a dark panel of its own, as the colours are made for the
+  game's dark chat box and a theme's window can be light.
+- **Only in Preview** for now (owner), not in the editor's rows or the tooltips.
+- **Nothing it told before is lost:** placeholders are filled in, a whisper's grey line has the Tab
+  step (`/w Name (then Tab, then) message`), a broadcast's says it goes in the broadcast box, a pasted
+  message says so, and a random-line macro has its line above the list. Hovering an entry names the
+  line's number and channel.
+- **Current** has no known channel: white, no tag, and the grey line says it goes to the channel the
+  player's chat is on.
+- **A channel command written in the message** counts, as in the game: `/g hi` on Current is guild
+  chat. The last one in a row wins (`/s /g hi`), the same rule `SendPlan` uses for SEC-013.
+- **Emotes:** `/e waves hello` reads "You waves hello" (one grey, no tag, no colon): the text after
+  the name exactly as it's typed, where others see the character's name. `/wave` and every other
+  command that isn't a channel's shows "(a chat command: the game shows its own text)", never as
+  something said; so does a `/w` written by hand.
+- **Reply** shows "the last player who whispered you", as the addon can't know who that is.
+- **Rules** in `src/ChatLook.*` (`Build`, from `SendPlan::Typed`), no Nexus or ImGui, tested by
+  `tests/ChatLookTests.cpp`. Sending is unchanged. The channel colours elsewhere in the addon
+  (`ChatLine::ChannelColor`) are unchanged too.
+- **Drawing:** `LayOutText` / `DrawTextLayout` in `Ui.cpp`, shared with the "In chat:" line, so ★ shows
+  as ★. The texts and their wrapping are worked out once, and again when the width, the text size,
+  the fonts or the language change.
+- **Advanced option:** no: it's how Preview looks, for everyone.
+
 ## Library look (UI review, built 2026-11-30)
 
 From the frontend-design skill's review of the UI (owner, 2026-11-29: build them all; todo
@@ -511,7 +544,7 @@ works with the box off and on.
 - **Kept as they are, on purpose:** Nexus' ImGui theme (every addon shares it, so a palette of
   our own would look foreign; Pie UI's theme is the player's own opt-in, see "Pie UI theme"), Nexus' fonts
   (until a font of our own, `docs/todo.md` section 5), and no animation (it would cost frames).
-  The one bold touch is meant for the preview in the game's chat look (`docs/todo.md`, section 3).
+  The one bold touch is **Preview**, in the game's chat look ("Preview in the chat look").
 - **Toolbar** (`DrawToolbar`), in groups with a wider gap between them (`UiFont::Px(10)` more
   than the item spacing, none at the start of a wrapped row): **New** (2026-12-16: replaced
   **New folder** and **New macro**; see "The New button") |
@@ -1458,7 +1491,7 @@ blocked while the box is off.
   gone, in the trash bin, or a macro blocked by Advanced options being off. Restoring it from the
   bin brings the button back to life (the id is the same).
 - **The tooltip** (built only while hovered): the full name, the reason when it can't be used,
-  the macro's note (grey) and its lines with their channels, as **Preview** shows them (at most
+  the macro's note (grey) and its lines with their channels, as they're typed (at most
   30, then "...and N more"); a random-line macro lists every line with text under "One of these,
   at random:" (owner, 2026-12-16). A folder's says "Click to see what's in it.". The last line
   says how to move it and that right-click has more. One function (`ScreenButtonTooltip`), which

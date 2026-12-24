@@ -16,12 +16,24 @@ its name.
 
 ### Preview
 
-**Preview**, next to **Send now**, shows what Send now would type, without sending anything:
+**Preview**, next to **Send now**, shows how your lines will read in chat, without sending anything:
 
-- each line with its channel, as it goes into the chat box (`/s hello`, `/g3 see you`), with
-  [placeholders](Placeholders) filled in;
-- for a whisper, `/w Name`, then Tab, then the message;
-- for a squad broadcast (when you're the commander), just the message.
+- each line as the game's chat shows it, in the game's colours, with
+  [placeholders](Placeholders) filled in: `[P] You: I'll wait for you at the gate`. It always says
+  **You**; other players see your character's name there;
+- under it, small and grey, what's typed for it: `/p I'll wait for you at the gate`. For a whisper
+  that's `/w Name`, then Tab, then the message; for a squad broadcast (when you're the commander),
+  just the message, in the broadcast box.
+
+Hover a line for its number and channel. Some lines read a little differently:
+
+- **Current** lines have no tag and are white: they go to whichever channel your chat is on.
+- **Emotes** (`/e waves hello`) read "You waves hello", without a tag, as in chat.
+- **Commands** like `/wave` say "(a chat command: the game shows its own text)".
+- **Reply** says "the last player who whispered you": the addon can't know who that is.
+
+The tags (`[P]`, `[Squad]`) are the English client's. It leaves out what the addon doesn't know or
+show: the time, your guild's tag, "Commander" and the map in WvW.
 
 It runs the same checks as a real send. If one fails (a line too long once filled in, a whisper
 with no recipient, a placeholder that can't be filled in), the error window says why, exactly as
@@ -290,7 +302,7 @@ or open a folder's list, without opening the library or a menu.
   [sends one line at random](Editing-Macros#send-one-line-at-random) works too: each click picks a
   line.
 - **Hover a button** to see the full name, the macro's note (in grey) and the lines it sends with
-  their channels, as **Preview** shows them (see [Preview](#preview)). A random-line macro lists
+  their channels, as they're typed. A random-line macro lists
   every line under "One of these, at random:". A folder's tooltip says "Click to see what's in
   it.".
 - **A folder's button:** a click opens a window right beside the button (on the right, or on the

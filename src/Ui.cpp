@@ -42,6 +42,7 @@
 #include "BuildStamp.h"
 #include "HostInfo.h"
 #include "ChatLine.h"
+#include "ChatLook.h"
 #include "ChatShorts.h"
 #include "ChatWait.h"
 #include "CodePage.h"
@@ -2308,82 +2309,40 @@ namespace
         ImGui::Unindent();
     }
 
-    // --- Preview: what Send now would type, without sending ---------------------------------------
+    // --- Preview: how the lines read in chat, without sending (drawn below, after the text layout) -
 
+    // A text laid out by LayOutText.
+    using ColourRun = ChatLook::Look::Run; // covers the bytes up to End; Colour is what the caller makes of it
+    struct TextLayout
+    {
+        struct Piece { size_t At, Len; float X; int Row; bool Symbol; uint32_t Colour; };
+        std::vector<Piece> Pieces;
+        float Width = 0.0f;
+        int   Rows  = 1;
+    };
+
+    struct PreviewLine
+    {
+        SendPlan::Typed Typed;
+        ChatLook::Look  Look;
+        TextLayout      Chat, Under; // Look.Text, and Look.Typed smaller under it
+    };
     struct PreviewState
     {
-        uint64_t                     MacroId = 0; // 0: no preview shown
-        std::vector<Line>            Lines;       // the lines it was made from: an edit hides it
-        std::vector<SendPlan::Typed> Typed;
-        bool                         HasPlaceholders = false;
+        uint64_t                 MacroId = 0; // 0: no preview shown
+        std::vector<Line>        Lines;       // the lines it was made from: an edit hides it
+        std::vector<PreviewLine> Shown;
+        bool                     HasPlaceholders = false;
+        // What the texts and layouts were made for; made again when one changes.
+        std::string    You;             // "You" in the language shown
+        const void*    Font    = nullptr; // compared only, never read through
+        unsigned       FontGen = 0;
+        float          Size = 0.0f, Room = 0.0f;
     };
     PreviewState s_Preview;
 
-    bool SameLines(const std::vector<Line>& a, const std::vector<Line>& b)
-    {
-        if (a.size() != b.size()) return false;
-        for (size_t i = 0; i < a.size(); i++)
-            if (a[i].Channel != b[i].Channel || a[i].Message != b[i].Message || a[i].WhisperTo != b[i].WhisperTo ||
-                a[i].SquadBroadcast != b[i].SquadBroadcast || a[i].UnknownChannel != b[i].UnknownChannel) return false;
-        return true;
-    }
-
-    void MakePreview(const Node& aMacro)
-    {
-        s_Preview = {};
-        const SendPlan::Plan plan = Sender::Preview(aMacro.Lines);
-        if (!plan.Error.empty())
-        {
-            ShowError(Fmt(T("Clicked Preview for \"%s\" (nothing was sent)"), aMacro.Name.c_str()), plan.Error);
-            return;
-        }
-        s_Preview.MacroId = aMacro.Id;
-        s_Preview.Lines   = aMacro.Lines;
-        s_Preview.Typed   = SendPlan::Describe(plan, aMacro.Lines);
-        for (const Line& l : aMacro.Lines)
-            if (Placeholders::HasPlaceholders(l.Message) || Placeholders::HasPlaceholders(l.WhisperTo))
-                s_Preview.HasPlaceholders = true;
-    }
-
-    // Under Send now while it matches the macro's current lines; gone after an edit or Close.
-    void DrawPreview(const Node& aMacro)
-    {
-        if (s_Preview.MacroId != aMacro.Id) return;
-        if (!SameLines(s_Preview.Lines, aMacro.Lines))
-        {
-            s_Preview = {};
-            return;
-        }
-        ImGui::BeginGroup();
-        ImGui::TextDisabled(T("Preview: what Send now would type (nothing was sent)"));
-        if (aMacro.RandomLine) ImGui::TextDisabled(T("One of these lines is sent, picked at random."));
-        ImGui::Indent();
-        for (const SendPlan::Typed& t : s_Preview.Typed)
-        {
-            const ImVec4 colour = ChannelColorVec(t.Channel);
-            const std::string label = t.Broadcast ? std::string(T("Squad broadcast"))
-                                                  : std::string(Localization::Lookup(ChannelLabel(t.Channel)));
-            ImGui::TextDisabled(T("Line %zu, %s:"), t.Line + 1, label.c_str());
-            ImGui::Indent();
-            ImGui::PushStyleColor(ImGuiCol_Text, colour);
-            ImGui::TextWrapped("%s", t.Text.c_str());
-            if (t.Tab)
-            {
-                ImGui::PopStyleColor();
-                ImGui::TextDisabled("%s", T("then Tab, then:"));
-                ImGui::PushStyleColor(ImGuiCol_Text, colour);
-                ImGui::TextWrapped("%s", t.AfterTab.c_str());
-            }
-            ImGui::PopStyleColor();
-            if (t.Pasted) ImGui::TextDisabled("%s", T("(the message is pasted with Ctrl+V, not typed)"));
-            ImGui::Unindent();
-        }
-        if (s_Preview.HasPlaceholders)
-            ImGui::TextDisabled(T("Placeholders are filled in again when it's sent ({random} and the time can differ)."));
-        ImGui::Unindent();
-        if (ImGui::SmallButton(T("Close preview"))) s_Preview = {};
-        ImGui::EndGroup();
-    }
+    void MakePreview(const Node& aMacro);
+    void DrawPreview(const Node& aMacro);
 
     void DrawSendStatus()
     {
@@ -5146,28 +5105,26 @@ namespace
         return false;
     }
 
-    // Wraps at the content's right edge, at a space where there is one.
-    void SymbolText(const std::string& aText, ImU32 aColour)
+    // Text in one or more colours, each character in the font that has it, wrapped at a width (at a
+    // space where there is one). Worked out by LayOutText, drawn by DrawTextLayout.
+    TextLayout LayOutText(const std::string& aText, const std::vector<ColourRun>& aRuns, float aSize, float aRoom)
     {
-        ImFont* font = ImGui::GetFont();
-        const float  size  = ImGui::GetFontSize();
-        const float  lineH = ImGui::GetTextLineHeight();
-        const ImVec2 start = ImGui::GetCursorScreenPos();
-        const float  room  = std::max(size * 4.0f, ImGui::GetContentRegionAvail().x);
-        ImDrawList*  dl    = ImGui::GetWindowDrawList();
-        struct Glyph { size_t At, Len; float X, W; int Row; bool Symbol; };
+        const ImFont* font = ImGui::GetFont();
+        struct Glyph { size_t At, Len; float X, W; int Row; bool Symbol; uint32_t Colour; };
         std::vector<Glyph> glyphs;
-        float x = 0.0f, widest = 0.0f;
-        int   rowN = 0;
+        TextLayout out;
+        float  x    = 0.0f;
+        int    rowN = 0;
         size_t word = 0; // the first character of the word being laid out
+        size_t run  = 0;
         for (size_t i = 0; i < aText.size();)
         {
             uint32_t cp = 0;
             const size_t len = std::max<size_t>(1, ChatLine::CodePointAt(aText, i, cp));
             const bool symbol = cp >= 0x80 && cp <= 0xFFFF && !font->FindGlyphNoFallback(static_cast<ImWchar>(cp)) && SymbolFont::Has(cp);
             const char* s = aText.data() + i;
-            const float w = symbol ? SymbolFont::Measure(size, s, s + len).x : font->CalcTextSizeA(size, FLT_MAX, 0.0f, s, s + len).x;
-            if (cp != ' ' && x + w > room && x > 0.0f)
+            const float w = symbol ? SymbolFont::Measure(aSize, s, s + len).x : font->CalcTextSizeA(aSize, FLT_MAX, 0.0f, s, s + len).x;
+            if (cp != ' ' && x + w > aRoom && x > 0.0f)
             {
                 rowN++;
                 x = 0.0f;
@@ -5179,23 +5136,59 @@ namespace
                         x += glyphs[g].W;
                     }
             }
-            glyphs.push_back({i, len, x, w, rowN, symbol});
+            while (run < aRuns.size() && i >= aRuns[run].End) run++;
+            glyphs.push_back({i, len, x, w, rowN, symbol, run < aRuns.size() ? aRuns[run].Colour : 0});
             x += w;
-            widest = std::max(widest, x);
+            out.Width = std::max(out.Width, x);
             if (cp == ' ') word = glyphs.size();
             i += len;
         }
+        for (const Glyph& g : glyphs) // characters next to each other that look the same are drawn together
+        {
+            if (!out.Pieces.empty())
+            {
+                TextLayout::Piece& p = out.Pieces.back();
+                if (p.Row == g.Row && p.Symbol == g.Symbol && p.Colour == g.Colour)
+                {
+                    p.Len += g.Len;
+                    continue;
+                }
+            }
+            out.Pieces.push_back({g.At, g.Len, g.X, g.Row, g.Symbol, g.Colour});
+        }
+        out.Rows = rowN + 1;
+        return out;
+    }
+
+    // aColour: for every run when aRunColours is false; else each run's 0xRRGGBB.
+    void DrawTextLayout(const TextLayout& aLayout, const std::string& aText, const ImVec2& aPos, float aSize, ImU32 aColour, bool aRunColours)
+    {
+        ImFont*       font    = ImGui::GetFont();
+        ImDrawList*   dl      = ImGui::GetWindowDrawList();
         const ImFont* symbols = SymbolFont::Get();
         // The same baseline for both fonts.
-        const float drop = symbols ? font->Ascent * size / font->FontSize - symbols->Ascent * size / symbols->FontSize : 0.0f;
-        for (const Glyph& g : glyphs)
+        const float drop = symbols ? font->Ascent * aSize / font->FontSize - symbols->Ascent * aSize / symbols->FontSize : 0.0f;
+        for (const TextLayout::Piece& p : aLayout.Pieces)
         {
-            const char*  s = aText.data() + g.At;
-            const ImVec2 p(start.x + g.X, start.y + lineH * static_cast<float>(g.Row));
-            if (g.Symbol) SymbolFont::Draw(dl, ImVec2(p.x, p.y + drop), size, aColour, s, s + g.Len);
-            else dl->AddText(font, size, p, aColour, s, s + g.Len);
+            const ImU32  c = aRunColours ? ImGui::GetColorU32(ImVec4(static_cast<float>((p.Colour >> 16) & 0xFF) / 255.0f,
+                                                                     static_cast<float>((p.Colour >> 8) & 0xFF) / 255.0f,
+                                                                     static_cast<float>(p.Colour & 0xFF) / 255.0f, 1.0f))
+                                         : aColour;
+            const char*  s = aText.data() + p.At;
+            const ImVec2 at(aPos.x + p.X, aPos.y + aSize * static_cast<float>(p.Row));
+            if (p.Symbol) SymbolFont::Draw(dl, ImVec2(at.x, at.y + drop), aSize, c, s, s + p.Len);
+            else dl->AddText(font, aSize, at, c, s, s + p.Len);
         }
-        ImGui::Dummy(ImVec2(std::min(widest, room), lineH * static_cast<float>(rowN + 1)));
+    }
+
+    // Wraps at the content's right edge.
+    void SymbolText(const std::string& aText, ImU32 aColour)
+    {
+        const float      size   = ImGui::GetFontSize();
+        const float      room   = std::max(size * 4.0f, ImGui::GetContentRegionAvail().x);
+        const TextLayout layout = LayOutText(aText, {}, size, room);
+        DrawTextLayout(layout, aText, ImGui::GetCursorScreenPos(), size, aColour, false);
+        ImGui::Dummy(ImVec2(std::min(layout.Width, room), size * static_cast<float>(layout.Rows)));
     }
 
     // Under a line's message box, when that box can't show all of it.
@@ -5208,6 +5201,115 @@ namespace
                                       "They're sent as they are here."));
         ImGui::SameLine();
         SymbolText(aMessage, ImGui::GetColorU32(ImGuiCol_Text));
+    }
+
+    // --- Preview -------------------------------------------------------------------------------
+
+    bool SameLines(const std::vector<Line>& a, const std::vector<Line>& b)
+    {
+        if (a.size() != b.size()) return false;
+        for (size_t i = 0; i < a.size(); i++)
+            if (a[i].Channel != b[i].Channel || a[i].Message != b[i].Message || a[i].WhisperTo != b[i].WhisperTo ||
+                a[i].SquadBroadcast != b[i].SquadBroadcast || a[i].UnknownChannel != b[i].UnknownChannel) return false;
+        return true;
+    }
+
+    void MakePreview(const Node& aMacro)
+    {
+        s_Preview = {};
+        const SendPlan::Plan plan = Sender::Preview(aMacro.Lines);
+        if (!plan.Error.empty())
+        {
+            ShowError(Fmt(T("Clicked Preview for \"%s\" (nothing was sent)"), aMacro.Name.c_str()), plan.Error);
+            return;
+        }
+        s_Preview.MacroId = aMacro.Id;
+        s_Preview.Lines   = aMacro.Lines;
+        for (SendPlan::Typed& t : SendPlan::Describe(plan, aMacro.Lines)) s_Preview.Shown.push_back({std::move(t), {}, {}, {}});
+        for (const Line& l : aMacro.Lines)
+            if (Placeholders::HasPlaceholders(l.Message) || Placeholders::HasPlaceholders(l.WhisperTo))
+                s_Preview.HasPlaceholders = true;
+    }
+
+    // Under Send now while it matches the macro's current lines; gone after an edit or Close. Each
+    // line as chat shows it, with what's typed for it small and grey under it, on a dark panel (the
+    // chat's colours are made for the game's dark chat box, and a theme's window can be light).
+    void DrawPreview(const Node& aMacro)
+    {
+        PreviewState& p = s_Preview;
+        if (p.MacroId != aMacro.Id) return;
+        if (!SameLines(p.Lines, aMacro.Lines))
+        {
+            p = {};
+            return;
+        }
+        ImGui::BeginGroup();
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextDisabled("%s", T("Preview: how it reads in chat, with what's typed in grey under it (nothing was sent)"));
+        if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("One of these lines is sent, picked at random."));
+        ImGui::PopTextWrapPos();
+
+        const float size  = ImGui::GetFontSize();
+        const float small = std::max(std::floor(size * 0.85f), std::min(size, 13.0f)); // never too small to read
+        const float pad   = std::floor(size * 0.5f), indent = std::floor(size), gap = std::floor(size * 0.4f);
+        const float width = std::max(size * 8.0f, ImGui::GetContentRegionAvail().x);
+        const float room  = width - pad * 2.0f;
+        const void* font  = ImGui::GetFont();
+        if (p.You != T("You")) // new, or the language changed
+        {
+            p.You = T("You");
+            for (PreviewLine& l : p.Shown) l.Look = ChatLook::Build(l.Typed);
+            p.Font = nullptr;
+        }
+        if (p.Font != font || p.FontGen != SymbolFont::Gen() || p.Size != size || p.Room != room)
+        {
+            p.Font = font;
+            p.FontGen = SymbolFont::Gen();
+            p.Size = size;
+            p.Room = room;
+            for (PreviewLine& l : p.Shown)
+            {
+                l.Chat  = LayOutText(l.Look.Text, l.Look.Runs, size, room);
+                l.Under = LayOutText(l.Look.Typed, {}, small, room - indent);
+            }
+        }
+        if (!p.Shown.empty())
+        {
+            float height = pad * 2.0f - gap;
+            for (const PreviewLine& l : p.Shown)
+                height += size * static_cast<float>(l.Chat.Rows) + small * static_cast<float>(l.Under.Rows) + gap;
+            const ImVec2 start = ImGui::GetCursorScreenPos();
+            ImGui::GetWindowDrawList()->AddRectFilled(start, ImVec2(start.x + width, start.y + height),
+                                                      ImGui::GetColorU32(ImVec4(0.06f, 0.07f, 0.08f, 0.85f)), Px(3.0f));
+            ImGui::Dummy(ImVec2(width, height));
+            const bool hovered = ImGui::IsItemHovered();
+            const ImU32 grey = ImGui::GetColorU32(ImVec4(0.62f, 0.62f, 0.62f, 1.0f));
+            float y = start.y + pad;
+            for (const PreviewLine& l : p.Shown)
+            {
+                const float top = y;
+                DrawTextLayout(l.Chat, l.Look.Text, ImVec2(start.x + pad, y), size, 0, true);
+                y += size * static_cast<float>(l.Chat.Rows);
+                DrawTextLayout(l.Under, l.Look.Typed, ImVec2(start.x + pad + indent, y), small, grey, false);
+                y += small * static_cast<float>(l.Under.Rows);
+                const float mouse = ImGui::GetIO().MousePos.y;
+                if (hovered && mouse >= top && mouse < y)
+                {
+                    const char* channel = l.Typed.Broadcast ? T("Squad broadcast") : Localization::Lookup(ChannelLabel(l.Look.Channel));
+                    if (l.Look.Kind == ChatLook::EKind::Unknown)
+                        ImGui::SetTooltip(T("Line %zu: a chat command"), l.Typed.Line + 1);
+                    else
+                        ImGui::SetTooltip(T("Line %zu: %s"), l.Typed.Line + 1, channel);
+                }
+                y += gap;
+            }
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        if (p.HasPlaceholders)
+            ImGui::TextDisabled("%s", T("Placeholders are filled in again when it's sent ({random} and the time can differ)."));
+        ImGui::PopTextWrapPos();
+        if (ImGui::SmallButton(T("Close preview"))) p = {};
+        ImGui::EndGroup();
     }
 
     // Dragging a line by its handle: which macro and which line (only dropped in the same macro).
@@ -6002,8 +6104,8 @@ namespace
             head.Next(UiFont::ButtonWidth(T("Preview")));
             if (ImGui::Button(T("Preview"))) MakePreview(aNode);
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip(T("Shows what Send now would type, with placeholders filled in,\n"
-                                  "and runs the same checks. Nothing is sent."));
+                ImGui::SetTooltip(T("Shows how each line will read in chat, with placeholders filled in\n"
+                                  "and what's typed for it, and runs the same checks. Nothing is sent."));
             // A chain's macro: Send now and Preview never move the chain; this does (and sends nothing).
             if (const Node* chain = ChainOf(aNode))
             {
