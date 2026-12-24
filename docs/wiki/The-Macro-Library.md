@@ -367,7 +367,8 @@ The tabs are framed boxes at the top; the selected one is filled and joins the l
 They stay at the top while you scroll: only the tab's contents scroll, and each tab remembers how
 far down you were. The addon's version, its build, and the links to
 this project and to [ArenaNet's macro policy](ArenaNet-Policies) are at the end of every tab,
-under a line.
+under a line. **Licences**, under them, opens the licences of the open source code and fonts built
+into the addon, in a window in the game.
 Each tab is split into titled sections. Where a setting has a longer explanation, hover the grey
 **(?)** after it: the explanation opens beside or below the mouse cursor, never under it, at any
 interface size and with any mouse contrast setting (this goes for all of the addon's tooltips).
