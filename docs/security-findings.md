@@ -101,6 +101,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-082](#sec-082) | 2026-12-23 00:45 | Low | `src/Sender.cpp` (`PasteText`) | With an unload pending and no key held, Ctrl+V is still pressed, then let go at once, and the player's copied text can't be put back (older) | Fixed | PR #304, commit `fb6f71b`, first `main` build `f69eb3d`; released in 2026.12.24.1435 |
 | [SEC-083](#sec-083) | 2026-12-23 00:45 | Info | `src/Ui.cpp` (`SendMacro`) | A send that ends between `PollSender` and `Sender::Start` can lose its result: its send log entry stays "Sending" (older) | Fixed | PR #304, commit `daa37e1`, first `main` build `f69eb3d`; released in 2026.12.24.1435 |
 | [SEC-084](#sec-084) | 2026-12-24 17:38 | Info | `tests/ScheduledTests.cpp` (`TestCopies`) | A test uses a pointer after a null check that may have failed (clang-analyzer `core.NullDereference`) | Fixed | PR #331, commit `51227f2`, first `main` build `063a4a8` |
+| [SEC-085](#sec-085) | 2026-12-24 19:10 | Info | `tests/ScheduleBoxesTests.cpp` | Two casts to `int64_t` after an `int` calculation (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #333, commit `535fb93` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1545,6 +1546,16 @@ triage stands as first written.
 - **Decision:** fix it, as SEC-006.
 - **Status:** Fixed in PR #331, commit `51227f2`, first `main` build `063a4a8`: the test stops there without a copy. The rest of that audit (136 files,
   `src/` included) and the security review of the PR's changes with [security-review.md](security-review.md) found nothing.
+
+### SEC-085
+
+- **Found:** 2026-12-24 19:10 UTC, by the clang audit on the owner's PC (clang-tidy `bugprone-misplaced-widening-cast`),
+  commit `81d0df7` (the boxes of scheduled macros), before PR #333 was opened.
+- **Severity:** Info (test code only, never in the DLL). **Where:** `tests/ScheduleBoxesTests.cpp`, two made-up time zones.
+- **Finding:** the number is worked out as an `int` and widened after, which would lose digits if it were too big. These
+  are a few hours in seconds, so nothing was lost.
+- **Decision:** fix it, to keep the audit clean.
+- **Status:** Fixed in PR #333, commit `535fb93`. The rest of that audit (138 files, `src/` included) found nothing.
 
 ## Scan log
 
