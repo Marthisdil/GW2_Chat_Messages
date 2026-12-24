@@ -1555,7 +1555,9 @@ triage stands as first written.
 - **Finding:** the number is worked out as an `int` and widened after, which would lose digits if it were too big. These
   are a few hours in seconds, so nothing was lost.
 - **Decision:** fix it, to keep the audit clean.
-- **Status:** Fixed in PR #333, commit `535fb93`. The rest of that audit (138 files, `src/` included) found nothing.
+- **Status:** Fixed in PR #333, commit `535fb93`. The rest of that audit (138 files, `src/` included)
+  and the quick audit of the PR's changes (`/security-review` with [security-review.md](security-review.md), 2026-12-24
+  19:28 UTC, commit `c0b6720`) found nothing.
 
 ## Scan log
 
