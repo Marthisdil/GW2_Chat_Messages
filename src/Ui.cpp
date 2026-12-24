@@ -2182,7 +2182,7 @@ namespace
     int s_MapIdInput = 0;
 
     // The filter editor's map search: names from the GW2 API's full list (MapNames), maps you've
-    // been to first. Results are refreshed when the text changes and twice a second (names that
+    // been to first. Results are refreshed when the text changes and every 30 frames (names that
     // arrive meanwhile).
     char                         s_MapSearch[64] = "";
     std::string                  s_MapSearchFor;
@@ -2214,11 +2214,11 @@ namespace
         UiFont::Row row;
         ImGui::SetNextItemWidth(Px(240.0f));
         ImGui::InputTextWithHint("##mapsearch", T("Find a map by name or id"), s_MapSearch, sizeof(s_MapSearch));
-        const std::vector<MapNames::Entry> visited = MapNames::Visited(30);
         row.Next(UiFont::ButtonWidth(T("Maps you've been to")) + ImGui::GetFrameHeight());
         ImGui::SetNextItemWidth(UiFont::ButtonWidth(T("Maps you've been to")) + ImGui::GetFrameHeight());
         if (ImGui::BeginCombo("##visited", T("Maps you've been to")))
         {
+            const std::vector<MapNames::Entry> visited = MapNames::Visited(30); // a copy: only while the list is open
             if (visited.empty()) ImGui::TextDisabled(T("None yet: maps are remembered as you visit them."));
             for (const MapNames::Entry& e : visited) pick(e);
             ImGui::EndCombo();
@@ -2316,6 +2316,10 @@ namespace
         return open;
     }
 
+    void DrawFilterModes(Node& aNode); // the section's parts, below
+    void DrawFilterMaps(Node& aNode, const Here& aHere);
+    void DrawFilterHere(bool aActive, const Here& aHere);
+
     // "Where it's active" for a macro or a folder (a folder's filter limits everything inside it).
     void DrawFilters(Node& aNode)
     {
@@ -2323,7 +2327,8 @@ namespace
         const Here here = WhereAmI();
         const bool active = IsActiveHere(aNode, here);
         const std::string header = Fmt(T("Where it's active: %s"), FilterSummary(aNode).c_str());
-        const char* warning = NeverActive(aNode) ? T("(can't be active anywhere)") : active ? nullptr : T("(not here)");
+        const bool never = NeverActive(aNode);
+        const char* warning = never ? T("(can't be active anywhere)") : active ? nullptr : T("(not here)");
         if (!Section(header, warning, s_Sections.Where, "##sec_where")) return;
         ImGui::Indent();
         if (folder)
@@ -2334,11 +2339,20 @@ namespace
                                "favourite is faded elsewhere, but still sends). Send now here in the library always works."));
         const std::string limits = FolderLimits(aNode);
         if (!limits.empty()) ImGui::TextWrapped(T("Also limited by the folders above it: %s"), limits.c_str());
-        if (NeverActive(aNode))
+        if (never)
             ImGui::TextColored(kWarnColor, "%s", folder ? T("Nothing in this folder can be active anywhere: its filter and the folders above it have no game mode or map in common.")
                                                         : T("This macro can't be active anywhere: its filter and its folders' have no game mode or map in common."));
 
-        // Game modes. At least one stays ticked: "none" would mean the macro can never be used.
+        DrawFilterModes(aNode);
+        DrawFilterMaps(aNode, here);
+        DrawFilterHere(active, here);
+        ImGui::Unindent();
+    }
+
+    // Game modes. At least one stays ticked: "none" would mean the macro can never be used.
+    void DrawFilterModes(Node& aNode)
+    {
+        const bool folder = aNode.IsFolder();
         if (aNode.GameModes == GM_None) aNode.GameModes = GM_All;
         UiFont::Row modesRow;
         ImGui::AlignTextToFramePadding();
@@ -2368,8 +2382,11 @@ namespace
                 else ImGui::SetTooltip(T("PvP maps, including the Heart of the Mists lobby."));
             }
         }
+    }
 
-        // Maps: one button per map, flowing onto more rows when there are many.
+    // Maps: one button per map, flowing onto more rows when there are many, then the ways to add one.
+    void DrawFilterMaps(Node& aNode, const Here& aHere)
+    {
         UiFont::Row mapsRow;
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(T("Maps:"));
@@ -2417,8 +2434,8 @@ namespace
             if (aId <= 0) ShowError(action, T("Map ids are positive numbers."));
             else if (hasMap(aId)) ShowError(action, T("That map is already in the list."));
             else if (aNode.MapIds.size() >= kMaxMapIds)
-                ShowError(action, folder ? Fmt(T("A folder can list at most %zu maps."), kMaxMapIds)
-                                         : Fmt(T("A macro can list at most %zu maps."), kMaxMapIds));
+                ShowError(action, aNode.IsFolder() ? Fmt(T("A folder can list at most %zu maps."), kMaxMapIds)
+                                                   : Fmt(T("A macro can list at most %zu maps."), kMaxMapIds));
             else
             {
                 aNode.MapIds.push_back(aId);
@@ -2426,10 +2443,10 @@ namespace
             }
         };
 
-        const int current = static_cast<int>(here.MapId);
+        const int current = static_cast<int>(aHere.MapId);
         const bool canAddCurrent = current > 0 && !hasMap(current);
         if (!canAddCurrent) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
-        const std::string addCurrent = current > 0 ? Fmt(T("Add this map: %s"), MapNames::Label(here.MapId).c_str()) : std::string(T("Add this map"));
+        const std::string addCurrent = current > 0 ? Fmt(T("Add this map: %s"), MapNames::Label(aHere.MapId).c_str()) : std::string(T("Add this map"));
         UiFont::Row addRow;
         if (ImGui::SmallButton(addCurrent.c_str()) && canAddCurrent) addMap(current);
         if (!canAddCurrent) ImGui::PopStyleVar();
@@ -2440,11 +2457,14 @@ namespace
         if (ImGui::SmallButton(T("Add id"))) addMap(s_MapIdInput);
         DrawMapPicker(hasMap, addMap);
         ImGui::TextDisabled(T("Map names come from the GW2 API. Ids are also listed on the GW2 wiki."));
+    }
 
-        const std::string where = here.MapId ? MapNames::Label(here.MapId) : std::string(T("no map"));
-        if (active) ImGui::TextDisabled(T("Active here (%s, %s)."), ModeName(here.Mode), where.c_str());
-        else ImGui::TextColored(kWarnColor, T("Not active here (%s, %s)."), ModeName(here.Mode), where.c_str());
-        ImGui::Unindent();
+    // Whether it's active on the map the player is on.
+    void DrawFilterHere(bool aActive, const Here& aHere)
+    {
+        const std::string where = aHere.MapId ? MapNames::Label(aHere.MapId) : std::string(T("no map"));
+        if (aActive) ImGui::TextDisabled(T("Active here (%s, %s)."), ModeName(aHere.Mode), where.c_str());
+        else ImGui::TextColored(kWarnColor, T("Not active here (%s, %s)."), ModeName(aHere.Mode), where.c_str());
     }
 
     // --- Preview: how the lines read in chat, without sending (drawn below, after the text layout) -
