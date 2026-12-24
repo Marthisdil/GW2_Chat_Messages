@@ -2765,6 +2765,13 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   the Build line gets this build's stamp, the Nexus version, the system and Nexus' and the
   addon's language (only "Game language:" is left for the tester), each id gets " ok", " FAIL", " skip" or " changed",
   and the notes follow as `[id: note]`.
+- **Commands to run** (owner, 2026-12-13; under their step since 2026-12-23): a PowerShell command in
+  a check or a session's intro is shown with a **Copy** button right under the list item or
+  paragraph it's in, not at the bottom of the check (`Checklist::SplitSteps`, `Check::Steps`,
+  `Session::IntroSteps`). A command that two steps need is under both. Nothing special is written
+  in the list: a `` `...` `` span that is a script call or a line on the addon folder
+  (`Checklist::Commands`) is enough, so put a command in the step that needs it. At most 8 per step
+  and 32 per check or intro; the text of any beyond that still shows, without a button.
 - **Screenshots needed:** a "taken" tick per picture, and a copy of the taken pictures' list.
 - **Saved in `<addon>\checklist.json`** (`"format"` 1, local builds only, never in a release):
   per check id its result, note, the build stamp it was marked with and a hash of the check's

@@ -149,6 +149,15 @@ namespace Checklist
             return out;
         }
 
+        // "- item", "* item" or "12. item" (aLine trimmed).
+        bool IsListItem(const std::string& aLine)
+        {
+            size_t digits = 0;
+            while (digits < aLine.size() && IsDigit(aLine[digits])) digits++;
+            return StartsWith(aLine, "- ") || StartsWith(aLine, "* ") ||
+                   (digits > 0 && digits <= 3 && aLine.compare(digits, 2, ". ") == 0);
+        }
+
         std::string Unquote(const std::string& aCell) // "`welcome.png`" -> "welcome.png"
         {
             if (aCell.size() >= 2 && aCell.front() == '`' && aCell.back() == '`') return aCell.substr(1, aCell.size() - 2);
@@ -322,10 +331,7 @@ namespace Checklist
             const std::string t = Trim(raw);
             const bool fence = StartsWith(t, "```");
             if (fence) inFence = !inFence;
-            size_t digits = 0;
-            while (digits < t.size() && IsDigit(t[digits])) digits++;
-            const bool item = StartsWith(t, "- ") || StartsWith(t, "* ") ||
-                              (digits > 0 && digits <= 3 && t.compare(digits, 2, ". ") == 0);
+            const bool item = IsListItem(t);
             const bool text = !fence && !inFence && !t.empty() && !item && !StartsWith(t, "|") && !StartsWith(t, "#") &&
                               !StartsWith(t, "Needs:");
             if (text && joinable)
@@ -339,6 +345,43 @@ namespace Checklist
             out += text ? t : raw;
             joinable = text || item;
         }
+        return out;
+    }
+
+    std::vector<Step> SplitSteps(const std::string& aMarkdown)
+    {
+        std::vector<Step> out;
+        std::vector<std::string> step;  // the lines since the last cut
+        std::vector<std::string> block; // the list item or paragraph being read
+        size_t left  = kMaxCommands;
+        bool inFence = false;
+
+        auto endStep = [&](std::vector<std::string> aCommands) {
+            Step s;
+            s.Text     = Reflow(Plain(Join(step)));
+            s.Commands = std::move(aCommands);
+            if (!s.Text.empty()) out.push_back(std::move(s));
+            step.clear();
+        };
+        auto endBlock = [&] {
+            std::vector<std::string> commands;
+            if (left > 0 && !block.empty()) commands = Commands(Join(block));
+            if (commands.size() > left) commands.resize(left);
+            left -= commands.size();
+            step.insert(step.end(), block.begin(), block.end());
+            block.clear();
+            if (!commands.empty()) endStep(std::move(commands));
+        };
+
+        for (const std::string& line : Lines(aMarkdown))
+        {
+            const std::string t = Trim(line);
+            if (!inFence && (t.empty() || IsListItem(t))) endBlock();
+            if (StartsWith(t, "```")) inFence = !inFence;
+            block.push_back(line);
+        }
+        endBlock();
+        endStep({});
         return out;
     }
 
@@ -372,18 +415,13 @@ namespace Checklist
             if (check)
             {
                 const std::string raw = Join(body);
-                check->Text = Reflow(Plain(raw));
+                check->Steps = SplitSteps(raw);
                 check->Hash = HashOf(check->Id + "\n" + check->Title + "\n" + raw);
                 // "**A1. Loading.** *(re-test, 2026-12-03: why)* ...": moved back from Done.
                 const size_t first = raw.find_first_not_of(" \t");
                 check->Retest = first != std::string::npos && raw.compare(first, 9, "*(re-test") == 0;
-                check->Commands = Commands(raw);
             }
-            else if (session)
-            {
-                session->Intro    = Reflow(Plain(Join(body)));
-                session->Commands = Commands(Join(body));
-            }
+            else if (session) session->IntroSteps = SplitSteps(Join(body));
             body.clear();
         };
 

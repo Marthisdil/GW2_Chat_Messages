@@ -11118,10 +11118,10 @@ namespace
         return aFull.substr(0, lo) + "...";
     }
 
-    // The commands a check (or a session's intro) asks you to run, each with a Copy button, since
-    // the window's text can't be selected. The copy is ready to paste in PowerShell (a script call
-    // in the repository folder, a line on the addon folder's files anywhere): "<addon>" is filled
-    // in (built only on hover or click).
+    // The commands a step of a check (or of an intro) asks you to run, each with a Copy button,
+    // since the window's text can't be selected. The copy is ready to paste in PowerShell (a script
+    // call in the repository folder, a line on the addon folder's files anywhere): "<addon>" is
+    // filled in (built only on hover or click).
     void DrawCommands(const std::vector<std::string>& aCommands)
     {
         for (size_t i = 0; i < aCommands.size(); ++i)
@@ -11141,6 +11141,23 @@ namespace
                 else if (hover)
                     ImGui::SetTooltip(T("Copies this command, ready to paste in any PowerShell window:\n%s"), filled.c_str());
             }
+            ImGui::PopID();
+        }
+    }
+
+    // A check's text or a session's intro: each step with its commands right under it (owner, 2026-12-19).
+    void DrawSteps(const std::vector<Checklist::Step>& aSteps, bool aIntro)
+    {
+        for (size_t i = 0; i < aSteps.size(); ++i)
+        {
+            if (aIntro) ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+            ImGui::TextUnformatted(aSteps[i].Text.c_str());
+            if (aIntro) ImGui::PopStyleColor();
+            if (aSteps[i].Commands.empty()) continue;
+            ImGui::PushID(static_cast<int>(i));
+            ImGui::Indent();
+            DrawCommands(aSteps[i].Commands);
+            ImGui::Unindent();
             ImGui::PopID();
         }
     }
@@ -11168,8 +11185,7 @@ namespace
         if (stale)
             ImGui::TextColored(kWarnColor, T("Its text changed since you marked it \"%s\" (build %s): check it again."),
                                ResultWord(m->Result), m->Build.c_str());
-        ImGui::TextUnformatted(aCheck.Text.c_str());
-        DrawCommands(aCheck.Commands);
+        DrawSteps(aCheck.Steps, false);
         const Checklist::EResult cur = m && !stale ? m->Result : Checklist::EResult::None;
         if (ImGui::RadioButton(T("Pass"), cur == Checklist::EResult::Pass)) SetCheckResult(aCheck, Checklist::EResult::Pass);
         ImGui::SameLine();
@@ -11256,13 +11272,9 @@ namespace
             if (cut && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", full.c_str());
             if (!open) continue;
             ImGui::Indent();
-            if (!se.Intro.empty()) ImGui::TextDisabled("%s", se.Intro.c_str());
-            if (!se.Commands.empty())
-            {
-                ImGui::PushID(se.Letter.c_str());
-                DrawCommands(se.Commands);
-                ImGui::PopID();
-            }
+            ImGui::PushID(se.Letter.c_str());
+            DrawSteps(se.IntroSteps, true);
+            ImGui::PopID();
             if (!se.Needs.empty()) ImGui::TextDisabled(T("Needs: %s"), se.Needs.c_str());
             for (const Checklist::Check& c : se.Checks) DrawCheck(c);
             ImGui::Unindent();

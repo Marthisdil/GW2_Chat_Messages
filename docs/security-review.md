@@ -117,7 +117,8 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    device path). Check the size cap (`kMaxListFile`, kept to while reading, whatever the file
    does), that only a regular file is opened, that a zero byte refuses the file and other control
    characters become spaces (`CleanList`), and that texts reach ImGui only as `%s` arguments or
-   unformatted. The one way out of the window is a check's **Copy** button: a PowerShell command
+   unformatted. The buttons per check are capped (`kMaxCommands`), since each is drawn every
+   frame. The one way out of the window is a check's **Copy** button: a PowerShell command
    from the file goes on the clipboard, only on a click, with the whole command shown next to it,
    on one line so a paste can't run it by itself. Nothing is ever run from the file.
 10. **The screenshot mode's files** (`src/ScreenshotMode.*`, `Storage`'s demo part, since 2026-12-23;
