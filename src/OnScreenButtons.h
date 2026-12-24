@@ -33,7 +33,7 @@ namespace OnScreenButtons
     constexpr const char* kSetting      = "screen_buttons";       // the list of buttons
     constexpr const char* kShownSetting = "screen_buttons_shown"; // show/hide all: true or false (true when missing)
 
-    constexpr size_t kMaxButtons     = 50;   // entries kept, shown or not (a hand-edited file may hold more)
+    constexpr size_t kMaxButtons     = 50;   // entries kept, shown or not (a hand-edited file may hold more), with the open boxes of scheduled macros
     constexpr int    kAppearFrames   = 2;    // a window is drawn unseen (and takes no clicks) while its size settles
     constexpr float  kMaxLabelBasePx = 200.0f; // the longest label at the base text size (times the text size's scale)
 
@@ -80,8 +80,8 @@ namespace OnScreenButtons
         size_t CountShown() const;
 
         // Ticks or unticks the box: adds an entry when there's none (Full when kMaxButtons are
-        // taken); unticking keeps the entry (and its place).
-        ESet SetShown(uint64_t aId, bool aOn);
+        // taken, aOthers of them by scheduled macros' boxes); unticking keeps the entry (and its place).
+        ESet SetShown(uint64_t aId, bool aOn, size_t aOthers = 0);
         bool SetLocked(uint64_t aId, bool aOn);
         bool SetPlace(uint64_t aId, const Spot& aPlace);
         bool Remove(uint64_t aId);

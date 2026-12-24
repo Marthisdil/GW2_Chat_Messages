@@ -99,6 +99,35 @@ namespace
         CHECK(log.Entries().size() == 6);
     }
 
+    // A scheduled macro's missed turns count up in one entry, whatever other boxes add between them.
+    void TestMissedTurns()
+    {
+        Log log;
+        log.Add(Make(1, EResult::Sent));
+        Entry a = Make(5, EResult::Missed, "Due 7:30 pm, not answered.", EFrom::Box);
+        log.Add(a);
+        for (int i = 0; i < 200; i++) // two boxes left alone all evening
+        {
+            log.Add(Make(6, EResult::Missed, "x", EFrom::Box));
+            a.Detail = "Due 7:45 pm, not answered.";
+            log.Add(a);
+        }
+        CHECK(log.Entries().size() == 3 && log.Entries().front().MacroId == 1);
+        CHECK(log.Entries().back().MacroId == 5 && log.Entries().back().Count == 201 && log.Entries().back().Detail == a.Detail);
+        a.Count = 7; // several at once
+        log.Add(a);
+        CHECK(log.Entries().back().Count == 208);
+        // Something else of the same macro in between: a new entry.
+        log.Add(Make(5, EResult::Skipped, "s", EFrom::Box));
+        log.Add(Make(5, EResult::Skipped, "s", EFrom::Box));
+        a.Count = 0;
+        log.Add(a);
+        CHECK(log.Entries().size() == 6 && log.Entries().back().Count == 1);
+        CHECK(std::string(ResultWord(EResult::Missed)) == "Missed" && std::string(ResultWord(EResult::Skipped)) == "Skipped" &&
+              std::string(ResultWord(EResult::Cancelled)) == "Cancelled");
+        CHECK(std::string(FromWord(EFrom::Box)) == "Scheduled box" && std::string(FromWord(EFrom::BoxStart)) == "Scheduled box, Start");
+    }
+
     void TestToText()
     {
         Log log;
@@ -180,6 +209,7 @@ void RunSendLogTests()
     TestAddAndCap();
     TestFinish();
     TestIgnoredRepeats();
+    TestMissedTurns();
     TestToText();
     TestChannelSummary();
     TestResolve();

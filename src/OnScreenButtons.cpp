@@ -128,7 +128,7 @@ namespace OnScreenButtons
         return static_cast<size_t>(std::count_if(m_Entries.begin(), m_Entries.end(), [](const Entry& e) { return e.Shown; }));
     }
 
-    ESet List::SetShown(uint64_t aId, bool aOn)
+    ESet List::SetShown(uint64_t aId, bool aOn, size_t aOthers)
     {
         if (aId == 0) return ESet::Unchanged;
         if (Entry* e = FindMutable(aId))
@@ -139,7 +139,7 @@ namespace OnScreenButtons
             return ESet::Changed;
         }
         if (!aOn) return ESet::Unchanged;
-        if (m_Entries.size() >= kMaxButtons) return ESet::Full;
+        if (m_Entries.size() + aOthers >= kMaxButtons) return ESet::Full;
         Entry e;
         e.Id = aId;
         m_Entries.push_back(e);

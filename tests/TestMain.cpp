@@ -24,6 +24,7 @@ void RunTrashTests();
 void RunSearchTests();
 void RunChainTests();
 void RunScheduleTests();
+void RunScheduleBoxesTests();
 void RunScheduledTests();
 void RunChainStepsTests();
 void RunLibraryOrderTests();
@@ -87,6 +88,7 @@ int main()
     RunSearchTests();
     RunChainTests();
     RunScheduleTests();
+    RunScheduleBoxesTests();
     RunScheduledTests();
     RunChainStepsTests();
     RunLibraryOrderTests();

@@ -2,8 +2,9 @@
 #pragma once
 
 // The send log (docs/design.md, "Send log"): the last sends, from anywhere (Send now, a hotkey,
-// the quick menu), each with the time, the macro, how it was started, its channels and what
-// happened: sent, or why it failed, was refused or ignored. Kept in memory only (cleared when the
+// the quick menu, an on-screen button, a scheduled macro's box), each with the time, the macro, how it was started, its channels and what
+// happened: sent, or why it failed, was refused or ignored; and a scheduled macro's turns that were
+// skipped, missed or cancelled. Kept in memory only (cleared when the
 // game closes) and never with the message text. The render thread builds it from what Ui.cpp
 // already knows when a send starts and from the sender's status when it ends, so the sender
 // itself is unchanged. Also the channel summary shown after a macro's name in the library
@@ -21,7 +22,15 @@ namespace SendLog
 {
     constexpr size_t kMaxEntries = 50; // older entries are dropped beyond this
 
-    enum class EFrom { Library, Hotkey, QuickMenu, Button }; // Button: an on-screen button or its folder window
+    enum class EFrom
+    {
+        Library,
+        Hotkey,
+        QuickMenu,
+        Button,   // an on-screen button or its folder window
+        Box,      // a scheduled macro's box
+        BoxStart, // its Start: the first send of a run
+    };
 
     enum class EResult
     {
@@ -32,6 +41,11 @@ namespace SendLog
         Ignored, // a hotkey press that didn't start a send (another send running, a cooldown)
         Waiting, // held until the player has finished typing in chat (ChatWait.h)
         NotSent, // was held, then dropped (cancelled, map changed, ...): Detail says why
+        // A scheduled macro's box (ScheduleBoxes.h): nothing was sent. Detail has the turn's time
+        // or the reason.
+        Skipped,   // the player skipped a turn
+        Missed,    // a turn passed without a click
+        Cancelled, // the box was closed
     };
 
     struct Entry
@@ -45,7 +59,7 @@ namespace SendLog
         std::string Channels;      // ChannelSummary(..., false)
         EResult     Result = EResult::Sending;
         std::string Detail;        // the sender's message ("Sent 2 lines.", "Line 2: chat didn't open...")
-        unsigned    Count = 1;     // the same ignored press, repeated (shown as "x3")
+        unsigned    Count = 1;     // the same ignored press, or missed turns in a row (shown as "x3")
     };
 
     class Log
@@ -54,6 +68,9 @@ namespace SendLog
         // Adds an entry at the end (newest last) and returns its Id; keeps at most kMaxEntries.
         // An Ignored entry that repeats the newest one (same macro, start, result and detail)
         // counts it up and takes its time instead, so a held or hammered key doesn't fill the log.
+        // A Missed entry does the same with this macro's newest entry when that's Missed too, wherever
+        // it is in the log (and moves to the end with the new detail), so boxes left alone all
+        // evening can't push the rest out. aEntry.Count: this many missed turns at once.
         uint64_t Add(Entry aEntry);
 
         // The send of aMacroId ended: the newest entry for it that is still Sending takes the
