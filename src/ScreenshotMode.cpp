@@ -233,7 +233,8 @@ namespace ScreenshotMode
              {{kLibraryWindow, kMain, true}}},
             {kLibrary, false, "en",
              "Arrange the library by hand and channel tags are off: tick them (gear > Library) for the rows that ask for "
-             "it. The macro to move into a chain is Ready check (tick its on-screen button first). Take text-size.png last.",
+             "it. The macro to move into a chain or to Scheduled is Ready check (tick its on-screen button first). Take "
+             "text-size.png last.",
              {{kLibraryWindow, kMain, true}, {kSettingsWindow, kBeside, false}, {kMoveToWindow, {1020.0f, 60.0f, 420.0f, 460.0f}, false}}},
             {kEditor, false, "en",
              "Boss pull is the macro for most rows; Greetings has the random line, Guild ad the long line and Stars the "
@@ -399,6 +400,24 @@ namespace ScreenshotMode
             Macro(t, instructions, "Groups", {To(EChannel::Squad, "Please join a subgroup, five players in each.")});
             Macro(t, instructions, "Boons", {To(EChannel::Squad, "Each subgroup needs quickness and alacrity.")});
             Macro(t, instructions, "Break bars", {To(EChannel::Squad, "Save your control skills for the break bars.")});
+
+            // One of each kind of schedule, two in a folder.
+            Node* evenings = t.AddFolder(&t.Scheduled(), "Guild evenings").Target;
+            evenings->Colour   = "purple";
+            evenings->Expanded = true;
+            t.Scheduled().Expanded = true;
+            Node* rally = Macro(t, evenings, "Guild rally", {To(EChannel::Guild, "Rally at the guild hall, everyone is welcome!")});
+            rally->Schedule.Kind    = Schedule::EKind::Every;
+            rally->Schedule.Hours   = true;
+            rally->Schedule.From    = 19 * 60 + 30;
+            rally->Schedule.To      = 22 * 60;
+            rally->Schedule.Days    = Schedule::EDays::Chosen;
+            rally->Schedule.DayMask = Schedule::D_Mon | Schedule::D_Thu;
+            rally->Schedule.Times   = 10;
+            Node* missions = Macro(t, evenings, "Missions tonight", {To(EChannel::Guild, "Guild missions start in 15 minutes.")});
+            missions->Schedule.Kind = Schedule::EKind::At;
+            missions->Schedule.At   = 19 * 60 + 15;
+            Macro(t, &t.Scheduled(), "Squad advert", {To(EChannel::Map, "Open squad for the world bosses, join in!")}); // every 15 minutes
 
             t.Pin(ids.ReadyCheck);
             t.Pin(ids.GuildHello);

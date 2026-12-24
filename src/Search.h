@@ -7,6 +7,7 @@
 // of its lines, a whisper's recipient, its note, or its hotkey ("ctrl+f1"); a folder on its name.
 
 #include <cstdint>
+#include <initializer_list>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -120,11 +121,14 @@ namespace Search
     void Run(const MacroTree::Node& aRoot, const std::string& aQuery, const Where& aWhere, Result& aOut,
              FoldCache* aCache = nullptr);
     void Run(const MacroTree::Node& aRoot, const std::string& aQuery, Result& aOut); // no filter
-    // The same over two trees (the library's search: the library and the Chains node, aAlso).
-    // aAlso itself never matches, but it's Visible (and Open) when something below it shows.
+    // The same over more trees (the library's search: the library and the Chains and Scheduled
+    // nodes, aAlso; a null one is skipped). Those nodes themselves never match, but each is
+    // Visible (and Open) when something below it shows.
     // aPrune: Prune the cache afterwards (only a caller that walks every tree the cache holds).
+    void Run(const MacroTree::Node& aRoot, std::initializer_list<const MacroTree::Node*> aAlso, const std::string& aQuery,
+             const Where& aWhere, Result& aOut, FoldCache* aCache = nullptr, bool aPrune = true);
     void Run(const MacroTree::Node& aRoot, const MacroTree::Node* aAlso, const std::string& aQuery, const Where& aWhere,
-             Result& aOut, FoldCache* aCache = nullptr, bool aPrune = true);
+             Result& aOut, FoldCache* aCache = nullptr, bool aPrune = true); // one more tree
 
     std::string Trim(const std::string& aText);
 }

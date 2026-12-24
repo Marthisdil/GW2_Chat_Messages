@@ -195,13 +195,13 @@ namespace
     void TestNewerFormat()
     {
         json j = json::parse(kNewer);
-        j["format"] = 3;
+        j["format"] = 4;
         Tree t;
         std::vector<std::string> w;
         CHECK(t.FromJson(j, &w));
-        CHECK(w.empty() && t.FromNewerVersion() && t.Format() == 3 && t.FormatRead() == 3);
+        CHECK(w.empty() && t.FromNewerVersion() && t.Format() == 4 && t.FormatRead() == 4);
         // Written (an export, a backup copy) with its own number, never ours.
-        CHECK(t.ToJson().value("format", 0) == 3);
+        CHECK(t.ToJson().value("format", 0) == 4);
 
         // An older or missing format reads as 1.
         for (const char* f : {"", R"("format":0,)", R"("format":-4,)"})

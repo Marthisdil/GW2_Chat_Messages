@@ -1,0 +1,24 @@
+{
+  "must_fail_at": "$.scheduled",
+  "format": 3,
+  "kind": "export",
+  "root": {
+    "children": []
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ]
+      }
+    ],
+    "trash": []
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "format": 3,
+  "saved_by": "2026.12.26.0000",
+  "kind": "library",
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000020",
+        "name": "Hello",
+        "hotkey": "Ctrl+F1",
+        "favourite": true,
+        "lines": [ { "channel": "say", "message": "Hello!" } ]
+      }
+    ]
+  },
+  "pinned": ["0000000000000020"],
+  "trash": [
+    {
+      "item": { "type": "macro", "id": "0000000000000030", "name": "Old hello", "lines": [ { "channel": "say", "message": "Hi" } ] },
+      "from_ids": [],
+      "from_names": [],
+      "from_index": 1,
+      "deleted_at": "2026-12-24T10:00:00Z"
+    }
+  ],
+  "chains": {
+    "children": [
+      {
+        "type": "chain",
+        "id": "0000000000000200",
+        "name": "Instructions",
+        "children": [
+          { "type": "macro", "id": "0000000000000201", "name": "Phase 1a", "lines": [ { "channel": "squad", "message": "Stack on the tag" } ] }
+        ]
+      }
+    ]
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "folder",
+        "id": "0000000000000400",
+        "name": "Rallies",
+        "expanded": true,
+        "colour": "blue",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000410",
+            "name": "WvW rally",
+            "game_modes": ["wvw"],
+            "random_line": true,
+            "note": "Reset night",
+            "lines": [
+              { "channel": "guild1", "message": "Rally at {time}!" },
+              { "channel": "guild1", "message": "Join the squad" }
+            ],
+            "schedule": { "kind": "every", "every_min": 15, "from": "19:30", "to": "22:00", "days": ["mon", "thu"], "times": 10 }
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000411",
+            "name": "Late rally",
+            "lines": [ { "channel": "guild1", "message": "Still going" } ],
+            "schedule": { "kind": "every", "every_min": 60, "from": "22:00", "to": "01:00", "days": "daily" }
+          }
+        ]
+      },
+      {
+        "type": "macro",
+        "id": "0000000000000420",
+        "name": "Guild missions",
+        "lines": [ { "channel": "guild1", "message": "Missions in 15 minutes" } ],
+        "schedule": { "kind": "at", "at": "19:15", "days": "once" }
+      },
+      {
+        "type": "macro",
+        "id": "0000000000000421",
+        "name": "Not set yet",
+        "lines": []
+      },
+      {
+        "type": "macro",
+        "id": "0000000000000422",
+        "name": "Weekly reset",
+        "lines": [ { "channel": "guild1", "message": "Reset!" } ],
+        "schedule": { "kind": "weekly_reset", "before_min": 15 }
+      }
+    ],
+    "trash": [
+      {
+        "item": {
+          "type": "macro", "id": "0000000000000412", "name": "Old rally",
+          "lines": [ { "channel": "guild1", "message": "Rally" } ],
+          "schedule": { "kind": "every", "every_min": 30 }
+        },
+        "from_ids": ["0000000000000400"],
+        "from_names": ["Rallies"],
+        "from_index": 0,
+        "deleted_at": "2026-12-25T09:00:00Z"
+      }
+    ]
+  }
+}

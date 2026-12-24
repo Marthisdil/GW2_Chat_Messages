@@ -1,0 +1,44 @@
+{
+  "format": 3,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Newer kind",
+        "lines": [],
+        "schedule": {
+          "kind": "weekly_reset",
+          "before_min": [
+            15,
+            5
+          ],
+          "days": 7
+        }
+      },
+      {
+        "type": "macro",
+        "id": "0000000000000012",
+        "name": "Newer field",
+        "lines": [],
+        "cooldown_sec": 10,
+        "schedule": {
+          "kind": "every",
+          "every_min": 15,
+          "sound": "bell"
+        }
+      },
+      {
+        "type": "macro",
+        "id": "0000000000000013",
+        "name": "Not set",
+        "lines": []
+      }
+    ],
+    "collapsed_by": "x"
+  }
+}

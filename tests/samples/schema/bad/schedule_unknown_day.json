@@ -1,0 +1,31 @@
+{
+  "must_fail_at": "$.scheduled.children[0].schedule.days",
+  "format": 3,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ],
+        "schedule": {
+          "kind": "at",
+          "at": "19:15",
+          "days": [
+            "mon",
+            "someday"
+          ]
+        }
+      }
+    ]
+  }
+}

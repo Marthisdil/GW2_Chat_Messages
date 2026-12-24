@@ -61,6 +61,7 @@ namespace
         const auto look = [&](const Node& n) { if (!found && n.Name == aName) found = &n; };
         Walk(aTree.Root(), look);
         Walk(aTree.Chains(), look);
+        Walk(aTree.Scheduled(), look);
         return found;
     }
 }
@@ -209,7 +210,7 @@ static void TestRealGroups()
     // The names the list uses are in the demo library.
     const Demo d = BuildFor("2. The library window");
     for (const char* name : {"Raids", "Wing 3", "WvW", "Guild", "Roaming", "LA", "Meta trains", "Meta formups", "Instructions",
-                             "Two channels", "Example: Battle in Tarir"})
+                             "Two channels", "Example: Battle in Tarir", "Guild evenings", "Guild rally", "Squad advert"})
     {
         CHECK(md.find(name) != std::string::npos);
         CHECK(Named(d.Library, name) != nullptr);
@@ -247,6 +248,7 @@ static void TestGroupLibraries()
     const Demo first = BuildFor("1. First run and updates");
     CHECK(first.Library.Root().Children.size() == 1 && Examples::Find(first.Library) != nullptr);
     CHECK(first.Library.Trash().empty());
+    CHECK(!first.Library.HasScheduled()); // a new player's library has none
     CHECK(first.Settings[Welcome::kPendingSetting] == true && first.Settings[Welcome::kShownSetting] == false);
 
     const Demo lib = BuildFor("2. The library window");
@@ -255,6 +257,10 @@ static void TestGroupLibraries()
     CHECK(formups && formups->IsChain() && formups->Children.size() == 4);
     CHECK(Named(lib.Library, "Instructions")->Children.size() == 3);
     CHECK(lib.Library.Pinned().size() == 3);
+    const Node* rally = Named(lib.Library, "Guild rally");
+    CHECK(rally && MacroTree::InScheduled(*rally) && rally->Schedule.Times == 10 && rally->Schedule.Hours);
+    CHECK(Schedule::Title(Named(lib.Library, "Missions tonight")->Schedule, true) == "7:15 pm, every day");
+    CHECK(Schedule::Title(Named(lib.Library, "Squad advert")->Schedule, true) == "every 15 minutes");
     ChainSteps::Positions pos;
     pos.FromJson(lib.Settings[ChainSteps::kSetting]);
     CHECK(pos.Get(formups->Id) && pos.Get(formups->Id)->Macro == formups->Children[1]->Id);

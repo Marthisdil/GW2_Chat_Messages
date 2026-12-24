@@ -1,6 +1,6 @@
 {
   "must_fail_at": "$.format",
-  "format": 3,
+  "format": 4,
   "kind": "library",
   "root": {
     "children": [

@@ -18,13 +18,14 @@ EditorLayout::Sections EditorLayout::FromJson(const nlohmann::json& aValue)
     ReadBool(aValue, "hotkey", s.Hotkey);
     ReadBool(aValue, "note", s.Note);
     ReadBool(aValue, "advanced", s.Advanced);
+    ReadBool(aValue, "schedule", s.Schedule);
     return s;
 }
 
 nlohmann::json EditorLayout::ToJson(const Sections& aSections)
 {
     return {{"where", aSections.Where}, {"hotkey", aSections.Hotkey}, {"note", aSections.Note},
-            {"advanced", aSections.Advanced}};
+            {"advanced", aSections.Advanced}, {"schedule", aSections.Schedule}};
 }
 
 std::string EditorLayout::ShortNote(const std::string& aNote, size_t aMaxBytes)

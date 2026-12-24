@@ -76,10 +76,12 @@ namespace
         aWarnings.push_back(MoreWarnings(more));
     }
 
-    // Everything a package holds: its library part and its chains (docs/design.md, "Chained macros").
+    // Everything a package holds: its library part, its chains and its scheduled macros
+    // (docs/design.md, "Chained macros", "Scheduled macros").
     size_t ItemCount(const Tree& aItems)
     {
-        return Tree::CountDescendants(aItems.Root()) + Tree::CountDescendants(aItems.Chains());
+        return Tree::CountDescendants(aItems.Root()) + Tree::CountDescendants(aItems.Chains()) +
+               Tree::CountDescendants(aItems.Scheduled());
     }
 
     void Finish(Exchange::Package& aPkg)
@@ -360,7 +362,8 @@ namespace
             auto it = Opt.PerItem.find(&aSrc);
             Exchange::EChoice c = it != Opt.PerItem.end() ? it->second : aSrc.IsFolder() ? Opt.FolderConflict : Opt.MacroConflict;
             // A chain is never merged (two lists in one order make no sense): kept apart instead.
-            if ((aSrc.IsMacro() || aSrc.IsChain()) && c == Exchange::EChoice::Merge) c = Exchange::EChoice::Rename;
+            // Neither is a folder of scheduled macros.
+            if (c == Exchange::EChoice::Merge && !Exchange::CanMerge(aSrc)) c = Exchange::EChoice::Rename;
             return c;
         }
 
@@ -533,9 +536,19 @@ namespace
         aDst.Hotkey    = aKeepHotkey ? aSrc.Hotkey : Hotkey::Combo();
         aDst.CooldownSec = aSrc.CooldownSec;
         aDst.RandomLine  = aSrc.RandomLine;
+        aDst.Schedule    = aSrc.Schedule;
         aDst.Note      = aSourceNote.empty() ? aSrc.Note : Exchange::NoteWithSource(aSrc.Note, aSourceNote);
         aDst.Colour    = aSrc.Colour; // a newer version's macro colour, kept as it came
         aDst.Extra     = aSrc.Extra; // a newer version's fields come along (the lines keep theirs)
+    }
+
+    // What the imported macro can't have in aDest: in a chain no hotkey, cooldown or random line, in
+    // Scheduled no hotkey or cooldown (and always a schedule), in the library no schedule.
+    void FitInto(const Node& aDest, const Node& aSrc, Node& aDst)
+    {
+        MacroTree::FitSection(aDst, aDest, MacroTree::SectionOf(aSrc));
+        if (aDest.IsChain()) MacroTree::StripForChain(aDst);
+        else if (MacroTree::InScheduled(aDest)) MacroTree::StripForScheduled(aDst);
     }
 
     // Adds a folder, chain or macro, with "Name (2)" if the plan's name is taken after all.
@@ -593,7 +606,7 @@ namespace
                     else
                     {
                         CopyMacro(src, *existing, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
-                        if (aDest.IsChain()) MacroTree::StripForChain(*existing);
+                        FitInto(aDest, src, *existing);
                     }
                     continue;
                 }
@@ -619,7 +632,7 @@ namespace
             else
             {
                 CopyMacro(src, *added, aOpt.KeepHotkeys && !item.HotkeyCleared, aOpt.SourceNote);
-                if (aDest.IsChain()) MacroTree::StripForChain(*added); // no hotkey, cooldown or random line in a chain
+                FitInto(aDest, src, *added);
             }
         }
     }
@@ -630,12 +643,13 @@ namespace Exchange
     json ExportJson(const std::vector<const Node*>& aNodes, int aFormat)
     {
         // Library items go under "root", the Chains tree's under "chains" (a chain's macro on its
-        // own is an ordinary macro: under "root"). The Chains node stands for everything in it.
-        json children = json::array(), chains = json::array();
+        // own is an ordinary macro: under "root"), the Scheduled tree's under "scheduled" (a macro
+        // on its own too: it has its schedule). The Chains or Scheduled node stands for everything in it.
+        json children = json::array(), chains = json::array(), scheduled = json::array();
         std::vector<const Node*> nodes;
         for (const Node* n : aNodes)
         {
-            if (n && n->Id == MacroTree::kChainsNodeId && !n->Parent)
+            if (n && (n->Id == MacroTree::kChainsNodeId || n->Id == MacroTree::kScheduledNodeId) && !n->Parent)
                 for (const auto& c : n->Children) nodes.push_back(c.get());
             else nodes.push_back(n);
         }
@@ -655,13 +669,17 @@ namespace Exchange
                 if (it != cur->end() && it->is_array())
                     for (json& c : *it) stack.push_back(&c);
             }
-            (MacroTree::InChains(*n) && !n->IsMacro() ? chains : children).push_back(std::move(j));
+            const MacroTree::ESection from = MacroTree::SectionOf(*n);
+            (from == MacroTree::ESection::Scheduled                 ? scheduled
+             : from == MacroTree::ESection::Chains && !n->IsMacro() ? chains : children).push_back(std::move(j));
         }
         const int format = aFormat > MacroTree::kFormatVersion ? aFormat
+                         : !scheduled.empty() ? MacroTree::kFormatWithScheduled
                          : chains.empty() ? MacroTree::kFormatWithoutChains : MacroTree::kFormatWithChains;
         json out{{"format", format}, {"saved_by", CHATMSG_VER_TEXT}, {"kind", "export"},
                  {"root", {{"children", std::move(children)}}}};
         if (!chains.empty()) out["chains"] = {{"children", std::move(chains)}};
+        if (!scheduled.empty()) out["scheduled"] = {{"children", std::move(scheduled)}};
         return out;
     }
 
@@ -744,6 +762,7 @@ namespace Exchange
         {
             for (const auto& c : aTree.Root().Children) SetPickedSubtree(aPick, *c, true);
             for (const auto& c : aTree.Chains().Children) SetPickedSubtree(aPick, *c, true);
+            for (const auto& c : aTree.Scheduled().Children) SetPickedSubtree(aPick, *c, true);
         }
     }
 
@@ -757,25 +776,31 @@ namespace Exchange
         aFolders = aMacros = 0;
         CountIn(aPick, aTree.Root(), aFolders, aMacros);
         CountIn(aPick, aTree.Chains(), aFolders, aMacros); // chains count as folders
+        CountIn(aPick, aTree.Scheduled(), aFolders, aMacros);
     }
 
     json ExportPickedJson(const Tree& aTree, const Pick& aPick)
     {
-        std::vector<const Node*> top, topChains;
-        for (const auto& c : aTree.Root().Children)
-            if (IsPicked(aPick, *c)) top.push_back(c.get());
-        for (const auto& c : aTree.Chains().Children)
-            if (IsPicked(aPick, *c)) topChains.push_back(c.get());
+        const auto ticked = [&aPick](const Node& aTop) {
+            std::vector<const Node*> out;
+            for (const auto& c : aTop.Children)
+                if (IsPicked(aPick, *c)) out.push_back(c.get());
+            return out;
+        };
+        const std::vector<const Node*> top = ticked(aTree.Root()), topChains = ticked(aTree.Chains()),
+                                       topScheduled = ticked(aTree.Scheduled());
         std::vector<const Node*> all = top;
         all.insert(all.end(), topChains.begin(), topChains.end());
+        all.insert(all.end(), topScheduled.begin(), topScheduled.end());
         json j = ExportJson(all, aTree.Format());
-        json& children = j["root"]["children"];
-        for (size_t i = 0; i < top.size() && i < children.size(); i++) Prune(children[i], *top[i], aPick);
-        if (!topChains.empty())
-        {
-            json& chains = j["chains"]["children"];
-            for (size_t i = 0; i < topChains.size() && i < chains.size(); i++) Prune(chains[i], *topChains[i], aPick);
-        }
+        const auto prune = [&](const char* aSection, const std::vector<const Node*>& aTop) {
+            if (aTop.empty()) return;
+            json& children = j[aSection]["children"];
+            for (size_t i = 0; i < aTop.size() && i < children.size(); i++) Prune(children[i], *aTop[i], aPick);
+        };
+        prune("root", top);
+        prune("chains", topChains);
+        prune("scheduled", topScheduled);
         return j;
     }
 
@@ -789,7 +814,7 @@ namespace Exchange
         json j = ExportJson({&aNode}, aFormat);
         j.erase("saved_by");
         j.erase("kind");
-        for (const char* part : {"root", "chains"})
+        for (const char* part : {"root", "chains", "scheduled"})
             if (auto p = j.find(part); p != j.end())
                 for (json& item : (*p)["children"]) SlimForCode(item);
         // Compact. Text that isn't UTF-8 is written as U+FFFD instead of throwing.
@@ -865,6 +890,7 @@ namespace Exchange
             }
             ClearLinkFiles(p.Items.Root());
             ClearLinkFiles(p.Items.Chains());
+            ClearLinkFiles(p.Items.Scheduled());
             Finish(p);
             return p;
         }
@@ -1131,28 +1157,16 @@ namespace Exchange
     Node* WrapInFolder(Package& aPkg, const std::string& aName)
     {
         Node& root = aPkg.Items.Root();
-        if (root.Children.empty() && aPkg.Items.Chains().Children.empty()) return nullptr;
+        if (root.Children.empty() && aPkg.Items.Chains().Children.empty() && aPkg.Items.Scheduled().Children.empty())
+            return nullptr;
         std::string name = Tree::CleanName(aName);
         if (name.empty()) name = LibraryFolderFallback();
-        // Their chains too, into a folder of the same name at the top of the Chains tree.
-        Node* chains = WrapTop(aPkg.Items, aPkg.Items.Chains(), name);
-        if (root.Children.empty()) return chains;
-        // Take the top level out first, so the new folder's name can't clash with one of them.
-        std::vector<std::unique_ptr<Node>> items = std::move(root.Children);
-        root.Children.clear();
-        Result r = aPkg.Items.AddFolder(nullptr, name);
-        Node* folder = r.Ok ? r.Target : nullptr;
-        if (!folder) // can't happen with an empty top level; put everything back
-        {
-            root.Children = std::move(items);
-            return nullptr;
-        }
-        for (auto& item : items)
-        {
-            item->Parent = folder;
-            folder->Children.push_back(std::move(item));
-        }
-        return folder;
+        // Their chains and scheduled macros too, each into a folder of the same name at the top of
+        // that tree.
+        Node* chains    = WrapTop(aPkg.Items, aPkg.Items.Chains(), name);
+        Node* scheduled = WrapTop(aPkg.Items, aPkg.Items.Scheduled(), name);
+        if (!root.Children.empty()) return WrapTop(aPkg.Items, root, name);
+        return chains ? chains : scheduled;
     }
 
     const char* ChoiceLabel(EChoice aChoice)
@@ -1166,6 +1180,8 @@ namespace Exchange
         }
         return "";
     }
+
+    bool CanMerge(const Node& aSrc) { return aSrc.IsFolder() && !aSrc.IsChain() && !MacroTree::InScheduled(aSrc); }
 
     bool IsSelected(const Options& aOptions, const Node& aNode) { return !aOptions.Unselected.count(&aNode); }
 
@@ -1211,6 +1227,7 @@ namespace Exchange
         {
             for (const auto& c : aPackage.Root().Children) SetSubtree(aOptions, *c, false);
             for (const auto& c : aPackage.Chains().Children) SetSubtree(aOptions, *c, false);
+            for (const auto& c : aPackage.Scheduled().Children) SetSubtree(aOptions, *c, false);
         }
     }
 
@@ -1232,6 +1249,12 @@ namespace Exchange
         {
             Dest chains(&aTree.Chains(), 0);
             planner.Children(aPackage.Chains(), chains, plan.ChainItems);
+        }
+        // Scheduled macros and their folders to the top of Scheduled, by the same rule.
+        if (!aPackage.Scheduled().Children.empty())
+        {
+            Dest scheduled(&aTree.Scheduled(), 0);
+            planner.Children(aPackage.Scheduled(), scheduled, plan.ScheduledItems);
         }
         return plan;
     }
@@ -1323,9 +1346,12 @@ namespace Exchange
         size_t count = 0;
         ApplyItems(aTree, aTarget, aPlan.Items, aOptions, count);
         if (count) aTarget.Expanded = true;
-        const size_t before = count;
+        size_t before = count;
         ApplyItems(aTree, aTree.Chains(), aPlan.ChainItems, aOptions, count);
         if (count > before) aTree.Chains().Expanded = true;
+        before = count;
+        ApplyItems(aTree, aTree.Scheduled(), aPlan.ScheduledItems, aOptions, count);
+        if (count > before) aTree.Scheduled().Expanded = true;
         return count;
     }
 }

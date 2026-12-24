@@ -1,0 +1,27 @@
+{
+  "must_fail_at": "$.scheduled.children[0].schedule.every_min",
+  "format": 3,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000011",
+        "name": "Hello",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ],
+        "schedule": {
+          "kind": "every",
+          "every_min": 1441
+        }
+      }
+    ]
+  }
+}

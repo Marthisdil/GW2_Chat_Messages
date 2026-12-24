@@ -129,7 +129,8 @@ namespace LibraryOrder
         const Node* examples = nullptr;
         for (const auto& c : aTree.Root().Children)
             if (c->Id == MacroTree::kReservedExamplesId) examples = c.get();
-        return !IsSorted(aTree.Root(), true, examples) || !IsSorted(aTree.Chains(), true);
+        return !IsSorted(aTree.Root(), true, examples) || !IsSorted(aTree.Chains(), true) ||
+               !IsSorted(aTree.Scheduled(), true);
     }
 
     // --- Keeper ------------------------------------------------------------------------------
@@ -174,9 +175,10 @@ namespace LibraryOrder
         m_Visited    = 0;
         const bool a = RunFolder(aTree.Root());
         const bool b = RunFolder(aTree.Chains());
+        const bool c = RunFolder(aTree.Scheduled());
         // Deleted nodes' ids stay in the cache until it's much bigger than the library: then it
         // starts again (the next run folds every name once).
         if (m_Keys.size() > 2 * m_Visited + 256) m_Keys.clear();
-        return a || b;
+        return a || b || c;
     }
 }
