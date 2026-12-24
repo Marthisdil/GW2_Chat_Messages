@@ -2777,15 +2777,24 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
   open when the box is turned off (owner, 2026-12-20; built 2026-12-22; todo 1i), for the checks
   and pictures that need it off; once closed, it opens again only with the box on. Not saved: both
   are closed at each start.
-- **In-game tests:** one folding header per session; per check Pass / Fail / Skip, Clear and an
-  optional note (500 bytes). A check marked **Pass** is hidden at once (and a session whose
+- **In-game tests:** one folding header per session; per check Pass / Fail / Skip, Clear (the
+  note too) and an optional note (500 bytes). A check marked **Pass** is hidden at once (and a session whose
   checks all passed): it moves to Done in the doc with the next update. **Show passed checks**
   shows them again (to clear a mistaken Pass); **Hide marked checks** also hides Fail and Skip
-  (owner, 2026-12-02). A check moved back from Done starts with `*(re-test, date: why)*` after
-  its title (`Check::Retest`) and shows a yellow **Re-test** tag. **Copy report** fills in the report template:
+  (owner, 2026-12-02). A check moved back from Done, or one that failed and
+  was fixed, starts with `*(re-test, date: why)*` after its title (`Check::Retest`) and shows a yellow **Re-test** tag. **Copy report** fills in the report template:
   the Build line gets this build's stamp, the Nexus version, the system and Nexus' and the
   addon's language (only "Game language:" is left for the tester), each id gets " ok", " FAIL", " skip" or " changed",
   and the notes follow as `[id: note]`.
+- **Old notes** (owner, 2026-12-24): a note belongs to the text it was written against. Once a
+  check's text changed (`Checklist::Old`), its note field is empty and the old mark is a grey line
+  over the choices: `Last time: Fail (with 05e35d1): "sent twice"`. Picking a result or typing a
+  note starts a new mark without it (`SetResult`, `SetNote`), so a fail's note never ends up on
+  the Pass after the fix. The report leaves an old note out; it keeps `changed (was FAIL with
+  05e35d1)`. A note on an unchanged check stays when its result changes. The label is what changes
+  the text, so **every fixed check gets one**, with a new date or reason each time. Considered:
+  dropping the old note without the grey line (the tester loses what to look for), and clearing
+  it by hand in `checklist.json` (the running game would write it back).
 - **Commands to run** (owner, 2026-12-13; under their step since 2026-12-23): a PowerShell command in
   a check or a session's intro is shown with a **Copy** button right under the list item or
   paragraph it's in, not at the bottom of the check (`Checklist::SplitSteps`, `Check::Steps`,

@@ -74,7 +74,6 @@ A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Captured (2026-11-30), retake |
-| 46 | `whats-new.png` | **What's new in Chat Messages** after an update: a version's title, headings and bullets, the scrollbar, **Show what's new after each update** ticked and **Close**. | Installation | Needed |
 | 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. Basics now has **Welcome (random)** with its `[random (3)]` tag (2026-12-06). | Quick start guide, The macro library | Captured (2026-11-30), retake |
 
 ### 2. The library window
@@ -271,3 +270,4 @@ its row goes back to **Needed** in the list above.
 | 94 | `quick-start-macro.png` | With **Advanced options** off: a new macro in the editor (made with **New** > **Macro**, name `Hello guild`) with one line typed ("Hello everyone!"), its channel dropdown open on the line, and **Send now** and **Preview** in the header. Crop to the editor. (Added 2026-12-17, for the Quick start guide.) | Quick start guide | Captured (2026-12-22) |
 | 95 | `quick-start-favourite-button.png` | With **Advanced options** off: a macro's **Hotkey and favourite** section open with a hotkey set, **Favourite**, **Pin to Favourites** and **Show a button on the screen** ticked. Crop to the section. (Added 2026-12-17, for the Quick start guide.) | Quick start guide | Captured (2026-12-22) |
 | 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): a macro selected, its header outlined in yellow, and the step's box beside it, with the same yellow border and a solid background, showing "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Captured (2026-12-22) |
+| 46 | `whats-new.png` | **What's new in Chat Messages** after an update: a version's title, headings and bullets, the scrollbar, **Show what's new after each update** ticked and **Close**. | Installation | Captured (2026-12-24) |

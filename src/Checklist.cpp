@@ -789,6 +789,31 @@ namespace Checklist
         return aMark.Taken && aMark.Hash != aShot.Hash;
     }
 
+    bool Old(const Mark& aMark, const Check& aCheck)
+    {
+        // A note alone whose text isn't known (no hash saved) is kept as a current one.
+        return Stale(aMark, aCheck) || (!aMark.Note.empty() && !aMark.Hash.empty() && aMark.Hash != aCheck.Hash);
+    }
+
+    void SetResult(Mark& aMark, const Check& aCheck, EResult aResult, const std::string& aBuild)
+    {
+        if (aResult == EResult::None || Old(aMark, aCheck)) aMark.Note.clear();
+        aMark.Result = aResult;
+        aMark.Build  = aBuild;
+        aMark.Hash   = aCheck.Hash;
+    }
+
+    void SetNote(Mark& aMark, const Check& aCheck, const std::string& aNote, const std::string& aBuild)
+    {
+        if (Old(aMark, aCheck)) aMark = Mark();
+        aMark.Note = CleanNote(aNote);
+        aMark.Hash = aCheck.Hash;
+        // Without a result the build is the note's own: the report names it (Report).
+        if (aMark.Build.empty() || aMark.Result == EResult::None) aMark.Build = aBuild;
+    }
+
+    std::string Commit(const std::string& aBuild) { return aBuild.substr(0, aBuild.find(',')); }
+
     bool Done(const Results& aResults, const Check& aCheck)
     {
         const auto m = aResults.Checks.find(aCheck.Id);
@@ -803,9 +828,6 @@ namespace Checklist
 
     namespace
     {
-        // The commit in a build stamp: "05e35d1" of "05e35d1, 2026-12-18 01:41 UTC".
-        std::string Commit(const std::string& aBuild) { return aBuild.substr(0, aBuild.find(',')); }
-
         // What the report says after a check's id. A mark from another build than the report's names
         // it, and a changed check keeps its old result: AC4's fail from 05e35d1 came back in the
         // 8f37fc8 report as if it had failed again (2026-12-19).
@@ -851,8 +873,10 @@ namespace Checklist
                 const auto c = byId.find(id);
                 const auto m = aResults.Checks.find(id);
                 if (c == byId.end() || m == aResults.Checks.end()) continue;
-                filled += MarkText(m->second, Stale(m->second, *c->second), aBuild);
-                if (!m->second.Note.empty()) notes.push_back(id + ": " + m->second.Note);
+                const bool old = Old(m->second, *c->second);
+                if (old && m->second.Result == EResult::None) continue; // only an old note
+                filled += MarkText(m->second, old, aBuild);
+                if (!old && !m->second.Note.empty()) notes.push_back(id + ": " + m->second.Note);
             }
             const bool buildLine = StartsWith(filled, "Build:");
             if (buildLine)

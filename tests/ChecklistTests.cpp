@@ -139,13 +139,13 @@ namespace
         CHECK(Report(t, r, "abc", "", "").find("Nexus version: (Nexus version)") != std::string::npos); // not known: kept
         // Marks made with the report's own build don't name it.
         CHECK(full.find("A1 ok  A1b FAIL (did it?):  AA12 changed (was skip)  B7  [") != std::string::npos);
-        // AC4, 2026-12-19: a fail from an older build, against older text, isn't a new fail.
+        // AC4, 2026-12-19: a fail from an older build, against older text, isn't a new fail, and its note stays out.
         Results old;
         old.Checks["AA12"] = {EResult::Fail, "two lines", "05e35d1, 2026-12-18 01:41 UTC", "0000000000000000"};
         old.Checks["A1"]   = {EResult::Pass, "", "8f37fc8, 2026-12-18 09:00 UTC", t.Sessions[0].Checks[0].Hash}; // same commit, built again
         old.Checks["A1b"]  = {EResult::Pass, "", "", t.Sessions[0].Checks[1].Hash};                             // no build saved
         const std::string later = Report(t, old, "8f37fc8, 2026-12-19 20:51 UTC");
-        CHECK(later.find("A1 ok  A1b ok (did it?):  AA12 changed (was FAIL with 05e35d1)  B7  [") != std::string::npos);
+        CHECK(later.find("A1 ok  A1b ok (did it?):  AA12 changed (was FAIL with 05e35d1)  B7\r\n") != std::string::npos);
         old.Checks["A1b"] = {EResult::None, "a note only", "05e35d1, 2026-12-18 01:41 UTC", ""};
         CHECK(Report(t, old, "8f37fc8").find("A1b (with 05e35d1) (did it?):") != std::string::npos);
         CHECK(HostInfo::FormatVersion(0x0001000FUL, 0x00020003UL) == "1.15.2.3");
@@ -159,6 +159,54 @@ namespace
         CHECK(!Passed(r, t.Sessions[1].Checks[1]));  // not marked
         r.Checks["AA12"].Result = EResult::Pass;
         CHECK(!Passed(r, t.Sessions[1].Checks[0]));  // a Pass on older text: shown again
+    }
+
+    // A note belongs to the text it was written against (owner, 2026-12-24): once the check changed,
+    // it's an old note, and a new result or note starts without it.
+    void TestOldNotes()
+    {
+        const Tests t = ParseTests(kTests);
+        const Check& c = t.Sessions[0].Checks[0]; // A1
+        const std::string older = "0000000000000000";
+
+        CHECK(!Old({}, c));
+        CHECK(!Old({EResult::Fail, "x", "abc", c.Hash}, c));
+        CHECK(Old({EResult::Fail, "x", "abc", older}, c));
+        CHECK(Old({EResult::Fail, "", "abc", older}, c));
+        CHECK(Old({EResult::None, "x", "abc", older}, c)); // only a note, against older text
+        CHECK(!Old({EResult::None, "x", "abc", ""}, c));   // which text isn't known: kept
+
+        // A result: an old note goes, a current one stays, and Clear (None) empties it.
+        Mark m = {EResult::Fail, "sent twice", "abc", older};
+        SetResult(m, c, EResult::Pass, "def");
+        CHECK(m.Result == EResult::Pass && m.Note.empty() && m.Build == "def" && m.Hash == c.Hash);
+        m = {EResult::None, "just typed", "abc", c.Hash};
+        SetResult(m, c, EResult::Fail, "def");
+        CHECK(m.Result == EResult::Fail && m.Note == "just typed" && m.Build == "def");
+        SetResult(m, c, EResult::Pass, "def");
+        CHECK(m.Result == EResult::Pass && m.Note == "just typed");
+        SetResult(m, c, EResult::None, "def");
+        CHECK(m.Result == EResult::None && m.Note.empty());
+
+        // A note: on an old mark it starts a new one; on a current one the result and its build stay.
+        m = {EResult::Fail, "sent twice", "abc", older};
+        SetNote(m, c, "w\n", "def");
+        CHECK(m.Result == EResult::None && m.Note == "w" && m.Build == "def" && m.Hash == c.Hash);
+        m = {EResult::Fail, "", "abc", c.Hash};
+        SetNote(m, c, "why", "def");
+        CHECK(m.Result == EResult::Fail && m.Note == "why" && m.Build == "abc" && m.Hash == c.Hash);
+        m = {EResult::None, "x", "abc", ""};
+        SetNote(m, c, "xy", "def");
+        CHECK(m.Note == "xy" && m.Build == "def" && m.Hash == c.Hash);
+
+        // The report: the old result stays, the old note doesn't; an old note alone says nothing.
+        Results r;
+        r.Checks["A1"]   = {EResult::Fail, "sent twice", "05e35d1, 2026-12-18 01:41 UTC", older};
+        r.Checks["A1b"]  = {EResult::Fail, "new note", "8f37fc8", t.Sessions[0].Checks[1].Hash};
+        r.Checks["AA12"] = {EResult::None, "old words", "05e35d1", older};
+        const std::string rep = Report(t, r, "8f37fc8");
+        CHECK(rep.find("A1 changed (was FAIL with 05e35d1)  A1b FAIL (did it?):  AA12  B7  [A1b: new note]\r\n") != std::string::npos);
+        CHECK(rep.find("sent twice") == std::string::npos && rep.find("old words") == std::string::npos);
     }
 
     void TestRetest()
@@ -572,6 +620,7 @@ void RunChecklistTests()
 {
     TestParseTests();
     TestReport();
+    TestOldNotes();
     TestRetest();
     TestParseShots();
     TestResultsJson();

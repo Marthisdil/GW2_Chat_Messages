@@ -36,6 +36,9 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
   In-game tests window shows it with a yellow **Re-test** tag, and its old Pass shows as changed.
   Its Done table row goes, and its Progress row says what to re-test. When it passes again, the
   label goes with it back into Done.
+- **Failed, then fixed (owner, 2026-12-24):** the check stays in its session and gets the same
+  label, saying what was fixed, even when its steps didn't change. That empties its old choice and
+  note in the In-game tests window, which shows them as a grey **Last time** line instead.
 - **Before a release (owner, 2026-12-05; renamed 2026-12-07):** every session has a **First
   release** cell in the Progress table: **Before** (it must pass before the first public
   release), **Can wait** (it can be tested after the release), or **Done**. A session that must
@@ -114,7 +117,7 @@ current build.
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 12 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
+| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). To do: X19 (new, 2026-12-24: old notes in the In-game tests window). | Can wait |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
@@ -304,14 +307,26 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 
 ### X. Frame recorder and test checklists
 
-Every X check passed (X6 with `b01dbfd`; X9 again and X15 to X18 in an earlier game session, build not
-noted): their text is in [Done](#done-passed-checks).
+Every X check up to X18 passed (X6 with `b01dbfd`; X9 again and X15 to X18 in an earlier game session,
+build not noted): their text is in [Done](#done-passed-checks). X19 is new (2026-12-24).
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
 first release (a Rel version), re-check X1 on a local build. Turn **Advanced options** on (options page,
 Advanced tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
+
+**X19. Old notes in the In-game tests window.** *(new, 2026-12-24)* Copy `in-game-tests.md` and
+`screenshots.md` into a folder of their own and pick it with **Choose folder...** (pick your usual
+folder again afterwards). Use two checks you haven't marked yet:
+- mark both **Fail**, each with a note. In the copy, add `*(re-test, 2026-12-24: test)*` after both
+  titles and click **Reload**: no choice is picked, the note field is empty, and a grey line says
+  **Last time: Fail** with the build and your note;
+- **Copy report** and paste it: both say `changed (was FAIL)`, without the notes;
+- mark the first **Pass**, then tick **Show passed checks**: the grey line is gone and its note is empty;
+- type a note on the second without picking a result: the grey line goes and only the new note is
+  there; pick **Fail**: the new note stays, and **Copy report** has it;
+- click **Clear**: the choice and the note are both gone. **Clear** the first one too.
 
 ### L. Final checks
 
@@ -1656,6 +1671,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
+X19
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -2365,7 +2381,7 @@ or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (f
   Pass, and **Clear** takes a mark off; **Hide marked checks** hides the Fail and Skip too;
 - *(new, 2026-12-02)* add `*(re-test, 2026-12-02: test)*` after a check's title in
   `docs\in-game-tests.md` and click **Reload**: that check shows a yellow **Re-test** tag (its tooltip
-  says it passed before); without the label no tag shows;
+  says it was run before); without the label no tag shows;
 - **Copy report** and paste it into a text file: the report template, the Build line with this
   build's stamp, " ok", " FAIL" and " skip" after those ids, and the note after the Fail;
 - close it, unload and load the addon, open it again: the marks and the note are still there
@@ -2378,7 +2394,8 @@ or **Screenshots needed**. Turn the box on: both show. Open **In-game tests** (f
   it only has the marks made since the game started, and `checklist.json` is unchanged (take the
   `{` out again afterwards);
 - change a marked check's text in `docs\in-game-tests.md` and click **Reload**: that
-  check says its text changed and shows " changed" in the report; the others keep their marks.
+  check shows its old mark as a grey **Last time** line (since 2026-12-24: X19) and " changed" in the
+  report; the others keep their marks.
 - *(new, 2026-12-05)* make the window narrow (drag its edge in) and then wide: the text of a
   session's intro and of each check fills the line and wraps only at the window's edge (no short
   lines, no line starting with a comma); list items (`- `) start on their own line, with their

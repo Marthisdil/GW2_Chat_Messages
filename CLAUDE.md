@@ -659,7 +659,10 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   (the check into its session and the Progress table; the picture's row to "Needed"). A check
   moved back is labelled `*(re-test, YYYY-MM-DD: why)*` right after its title (owner,
   2026-12-02: the In-game tests window tags it **Re-test**); put it in the PR that causes it,
-  and ask the owner to review that PR again. The window hides a check as soon as it's marked
+  and ask the owner to review that PR again. **A failed check that gets a fix is labelled too**
+  (owner, 2026-12-24), even when its steps didn't change, in the PR with the fix, with a new date or
+  reason each time: the changed text is what empties its old choice and note in the window
+  (`docs/design.md`, "Test checklists", Old notes). The window hides a check as soon as it's marked
   Pass, so moving passed checks to Done after each pasted report keeps the two in step.
 - The repo is in Dropbox. Compile-time PDB writes (`/Zi`) fail under `C:\Dropbox` with
   `C1090 PDB API call failed`. Use `DebugInformationFormat=OldStyle` (`/Z7`) for Debug.

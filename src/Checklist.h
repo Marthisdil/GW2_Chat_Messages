@@ -175,6 +175,16 @@ namespace Checklist
     // The mark was made against another version of the check's text (or picture's row).
     bool Stale(const Mark& aMark, const Check& aCheck);
     bool Stale(const ShotMark& aMark, const Shot& aShot);
+    // The mark, or a note without a result, is about another version of the check's text: the window
+    // shows it as "Last time", and the report leaves its note out.
+    bool Old(const Mark& aMark, const Check& aCheck);
+    // A result picked (None: Clear, which empties the note too). An old note goes; one written
+    // against this text stays.
+    void SetResult(Mark& aMark, const Check& aCheck, EResult aResult, const std::string& aBuild);
+    // A note typed (cleaned here). On an old mark it starts a new one, without a result.
+    void SetNote(Mark& aMark, const Check& aCheck, const std::string& aNote, const std::string& aBuild);
+    // The commit in a build stamp: "05e35d1" of "05e35d1, 2026-12-18 01:41 UTC".
+    std::string Commit(const std::string& aBuild);
     // Marked, and not stale.
     bool Done(const Results& aResults, const Check& aCheck);
     // Marked Pass, and not stale: the window hides it (it moves to Done in the docs with the next update).
@@ -184,7 +194,8 @@ namespace Checklist
     // "(Nexus version)" aNexus, "(languages)" aLanguages and "(system)" aSystem (each only when given: a report
     // written by hand keeps the placeholder); each check id gets "ok", "FAIL", "skip" or
     // "changed (was FAIL)" after it, with the mark's build when it isn't aBuild's commit ("ok (with
-    // 05e35d1)", "changed (was FAIL with 05e35d1)"), and each line ends with its notes. aListDate, when given, adds a line
+    // 05e35d1)", "changed (was FAIL with 05e35d1)"), and each line ends with its notes (never an old
+    // one: Old). aListDate, when given, adds a line
     // after "Build:" saying which list the marks were made against (it isn't the DLL's).
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
                        const std::string& aNexus = std::string(), const std::string& aLanguages = std::string(),
