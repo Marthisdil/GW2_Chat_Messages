@@ -69,7 +69,8 @@ a build you're happy to share. `Remove-Item Env:VT_API_KEY` afterwards.
 ## How a release runs
 
 1. Prepare the release as before: `tools\set_version.ps1 -Channel Dev`, commit `src/Version.h`
-   and `CHANGELOG.md` in a PR, merge it.
+   and `CHANGELOG.md` in a PR, merge it. In this project, a Rel release PR also checks the
+   Raidcore listing (`CLAUDE.md`, "Raidcore listing").
 2. Tag the merged commit with the version's numbers and push the tag:
 
    ```powershell

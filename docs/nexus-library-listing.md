@@ -1,8 +1,9 @@
 # Nexus addon library listing
 
 The text for the addon's page in Nexus' addon library:
-<https://raidcore.gg/gw2/addons/chat-messages>. After a release that adds something players should
-see there, change it here first, then paste it into the page on Raidcore. How it was submitted:
+<https://raidcore.gg/gw2/addons/chat-messages>. Every Rel release's PR updates it here for new or
+changed major features (`CLAUDE.md`, "Raidcore listing"); once the release is published, paste it
+into the page on Raidcore. How it was submitted:
 Raidcore's
 [Packaging and Distributing](https://raidcore.gg/gw2/guides/tools/nexus/addon-development/packaging-and-distribution)
 guide, "Listing your addon in the Nexus library". Raidcore reviews every addon before it's
@@ -10,7 +11,8 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-below was updated on 2026-12-24 for version 2026.12.24.1435, which is out: paste it into the page.
+and the short summary below were updated on 2026-12-24 for version 2026.12.24.1435, which is out:
+paste both into the page.
 
 ## Steps
 
@@ -29,7 +31,7 @@ signature) reaches players through Nexus.
 | Field | Value |
 |---|---|
 | Name | GW2 Chat Messages |
-| Short summary | Chat macros in folders: send one or more lines to any chat channel from a hotkey, a menu or a button. |
+| Short summary | Chat macros in folders and chains: send them to any chat channel from a hotkey, a menu or a button. |
 | Signature | `0x523CBA0E` (never changes; it's the value `GetAddonDef` returns) |
 | Release source URL | `https://github.com/Marthisdil/GW2_Chat_Messages` |
 | Direct download URL | `https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest/download/GW2_Chat_Messages.dll` |
@@ -61,38 +63,110 @@ Paste as the page's text (it's plain Markdown).
 **GW2 Chat Messages** keeps your chat macros in a library you organise yourself, and types
 them into chat for you, from a hotkey, a menu or a button.
 
-### What it does
+![The macro library window](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/library-window.png)
 
-- **Folders:** keep macros in folders up to 6 levels deep (expansion › map › event), sorted A–Z
-  or arranged by hand, give folders a colour, and search by name, text, hotkey or note.
-- **Chains:** put macros in order for a meta train or another event. A small on-screen window shows
-  the current step: one button sends it, Prev and Next move along. Ready-made
-  [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
-  game's meta events and world bosses are there to download and import.
+### Chains for meta trains and events
+
+- **Chains:** put macros in the order you'll send them. A small on-screen window shows the
+  current step: one button sends it, and **< Prev** and **Next >** move along (you can set keys
+  for them). Nothing is sent or moves by itself, and the addon remembers your step.
+- **Ready-made packs:** 12
+  [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) with 117
+  chains for the game's meta events and world bosses, from core Tyria to Visions of Eternity,
+  with callouts and waypoint links. They're in English, and they're files you download and
+  import.
+
+### Organise
+
+- **Folders:** up to 6 levels deep (expansion › map › event), with colours and drag and drop.
+  The library is sorted A–Z, or tick **Arrange the library by hand** to keep your own order.
+- **Search:** find a macro by name, line text, hotkey or note.
+- **Filters:** limit a macro, or a whole folder, to PvE, WvW or PvP and to certain maps, so one
+  hotkey can do different things in different places.
+- **Notes:** add a reminder to a macro or a chain. It's never typed into chat.
+- **Trash bin:** deleted macros and folders can be restored until you empty it.
+
+### Write
+
 - **Multi-line macros:** each line goes to its own channel: say, map, party, squad (with squad
-  broadcast as commander), team, guild 1–6, whisper, emote, reply, or the open chat tab.
-  English, German, French and Spanish chat commands all work.
-- **Special characters:** pick from over 700 characters the game's chat can show (★ ♥ → and many
-  more) in the macro editor.
-- **Four ways to send:** a hotkey (with Ctrl, Alt or Shift, mouse buttons 3 to 5 too), the
-  quick menu (right-click the chat bubble icon or press its key: favourites and recent macros at
-  the top), a button on the screen for a macro or a folder, or **Send now** in the library.
-  **Preview** shows how your lines will read in chat, without sending anything.
-- **Filters:** limit a macro or a folder to PvE, WvW or PvP and to certain maps, so one hotkey
-  can do different things in different places.
-- **Placeholders:** `{time}`, `{today}`, `{random 1 6}`, `{map}` and more, filled in as it's
-  sent.
-- **Import and export:** share a macro, a folder or your whole library as files, through the
-  clipboard or as a share code (one line of text to paste into Discord), with a preview and undo.
-  Import your macros from Blish HUD's Chat Shorts module.
-- **Safe for your keyboard and your frame rate:** keys go only to the game window, chat opens
-  with your own Chat key, and nothing fires while you're typing. A line with a symbol that can't be
-  typed (like ★) is pasted: that's the only time the addon presses Ctrl+V. While you
-  play, the addon costs about 0.04 ms a frame
+  broadcast when you're commander), team, guild, guild 1–6, whisper, reply, emote, or
+  whichever chat tab is open.
+- **Special characters:** click a line's **Ω** icon to pick from over 700 characters the game's
+  chat can show (★ ♥ → and many more).
+- **Placeholders:** `{time}`, `{today}`, `{random 1 6}`, `{map}` and more, filled in as the
+  message is sent.
+- **Chat links:** paste waypoint and item links into a line, and they work in game.
+- **Variety:** **Send one line at random** picks one of a macro's lines each time (not in
+  chains).
+- **Long lines:** a counter shows how close you are to the game's 199-character limit, and
+  **Split into two lines** fixes one that's over.
+
+![Chat lines sent by a two-line macro](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/chat-result.png)
+
+### Send
+
+- **Hotkeys:** give a macro its own key, with Ctrl, Alt or Shift if you like (mouse buttons 3
+  to 5 need one of them). The addon warns you if it's already a game key or a Nexus keybind.
+- **Quick menu:** right-click the chat bubble icon in the Nexus bar, or set a key to open it as
+  a small window at your mouse. It has your favourites (pin the ones you want on top), recently
+  sent macros and a search box.
+- **On-screen buttons:** a button for a macro, or for a folder that opens its list. Drag it,
+  lock it, or hide them all with a key.
+- **Send now** in the library, and **Preview** to see how your lines will read in chat without
+  sending anything.
+- **Wait until I've finished typing in chat:** optional. A macro you send while chat is open
+  goes out once you close it (not for hotkeys).
+
+![The quick menu](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/quick-menu.png)
+
+### Share and import
+
+- **Share codes:** copy a macro, folder or chain as one line of text, paste it into Discord,
+  and your friend pastes it into their Import window. A very long one doesn't fit in one
+  Discord message: send a file then.
+  [How share codes work](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Share-Codes)
+- **Files and clipboard:** export one macro, a selection or your whole library as `.json` (or a
+  macro as `.txt`). English, German, French and Spanish chat commands work in text files.
+- **Safe imports:** a preview shows what will happen before anything changes, and **Undo
+  import** puts it back.
+- **From Blish HUD:** bring over your Chat Shorts macros.
+
+### Safe for your game
+
+- Keys go only to the game window, chat opens with your own Chat key, and a macro won't fire
+  while you're typing.
+- Hotkeys are read, never blocked: the key still does its normal job in game, so pick one you
+  don't use.
+- A line with a symbol that can't be typed (like ★) is pasted. That's the only time the addon
+  presses Ctrl+V, never while you hold a key, and your clipboard's text is put back.
+- While you play, the addon costs about 0.04 ms a frame
   ([how that's measured](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Frame-Rate)).
-- **Also:** a trash bin, scheduled backups with restore, a send log, reports from the game
-  (GitHub's form opens in your browser, filled in, for you to check and submit), text size, and
-  English, German, French and Spanish.
+
+### Help, backups and extras
+
+- **Send log:** "did my hotkey fire?" It lists your last sends and why one didn't go.
+- **Check my setup** shows what the addon needs and what to do about anything missing.
+- **Report a problem** or **Suggest a feature** from the library's **?** menu. GitHub's form
+  opens in your browser, filled in, for you to check and submit. Nothing is sent by itself.
+- **Backups** on the schedule you choose, with restore (and a weekly safety copy while they're
+  off).
+- **Getting going:** an Examples folder, a short tour, and **What's new** after updates.
+- **Looks and language:** text size, Pie UI's colours if you use it, and English, German,
+  French and Spanish (or your own language file).
+
+### Advanced options
+
+A few extras stay hidden behind the **Advanced options** box (in the settings' **Advanced**
+tab), so the addon stays simple. It's off by default.
+
+- **Text file links:** keep a macro in step with a `.txt` file, both ways.
+- **Cooldown:** make a hotkey wait before it sends that macro again.
+- **Raw text:** edit lines the way you'd type them in game.
+- Importing **A whole library**, and **Keep hotkeys** on import.
+- **Clear a picture or file from my clipboard to send a pasted line:** what was on the
+  clipboard is lost.
+
+[More about Advanced options](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Advanced-Options)
 
 ### Getting started
 
@@ -102,7 +176,9 @@ them into chat for you, from a hotkey, a menu or a button.
 3. Left-click the chat bubble icon in the Nexus bar. The **Examples** folder shows what a macro
    can do, and a short tour walks you through the library.
 
-The [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki) explains every feature.
+The [Quick start guide](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Quick-Start-Guide)
+takes you from there, and the [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki)
+explains every feature.
 
 ### Macros and ArenaNet's policy
 
@@ -112,6 +188,9 @@ yourself. This addon only types chat: you start every send, one press sends a ma
 once, and it never uses skills, moves your character or sends while you're away. Read
 ArenaNet's own pages, and how the addon fits them:
 [ArenaNet's policies](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/ArenaNet-Policies).
+
+It's unofficial: ArenaNet and NCSOFT haven't made, reviewed or endorsed it, and you use it at
+your own risk.
 
 ### Thanks
 
@@ -126,4 +205,4 @@ Nekres. Thank you to Delta and the Raidcore team for Nexus.
 - The ArenaNet policy paragraph matches the
   [ArenaNet-Policies](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/ArenaNet-Policies)
   wiki page (it's the longer version; I kept this one short).
-- The summary fits the form's length limit (it's 101 characters).
+- The summary fits the form's length limit (it's 99 characters).
