@@ -6026,6 +6026,15 @@ namespace
         }
     }
 
+    // Every linked macro, in tree order: the library, Chains, Scheduled.
+    void ListLinked(std::vector<Node*>& aOut)
+    {
+        aOut.clear();
+        CollectLinked(s_Tree.Root(), aOut);
+        CollectLinked(s_Tree.Chains(), aOut);
+        CollectLinked(s_Tree.Scheduled(), aOut);
+    }
+
     // A link path that CheckPath refuses (only one loaded from macros.json or a backup: typed
     // paths are checked when linked): why, for the editor. "" if it's fine (SEC-048).
     std::string RefusedLinkProblem(const std::string& aPath)
@@ -6106,10 +6115,7 @@ namespace
         // changed, and go on from the same place (typing in a macro changes it every few frames).
         if (s_LinkRoundGen != s_TreeGen)
         {
-            s_LinkRound.clear();
-            CollectLinked(s_Tree.Root(), s_LinkRound);
-            CollectLinked(s_Tree.Chains(), s_LinkRound);
-            CollectLinked(s_Tree.Scheduled(), s_LinkRound);
+            ListLinked(s_LinkRound);
             s_LinkRoundGen = s_TreeGen;
             s_LinkRoundAt  = std::min(s_LinkRoundAt, s_LinkRound.size());
         }
@@ -6128,12 +6134,9 @@ namespace
         }
         if (newRound)
         {
-            s_LinkRound.clear();
-            s_LinkRoundAt  = 0;
+            ListLinked(s_LinkRound);
             s_LinkRoundGen = s_TreeGen;
-            CollectLinked(s_Tree.Root(), s_LinkRound);
-            CollectLinked(s_Tree.Chains(), s_LinkRound);
-            CollectLinked(s_Tree.Scheduled(), s_LinkRound);
+            s_LinkRoundAt  = 0;
             // Forget macros that were unlinked or deleted.
             std::unordered_set<uint64_t> ids;
             for (const Node* n : s_LinkRound) ids.insert(n->Id);
@@ -6153,21 +6156,6 @@ namespace
         }
     }
 
-    // Is this file already linked to another macro? (Two macros writing one file would fight.)
-    const Node* LinkedElsewhere(const Node& aFolder, const Node& aMacro, const std::filesystem::path& aDir, const std::filesystem::path& aFile)
-    {
-        for (const auto& c : aFolder.Children)
-        {
-            if (c->IsFolder())
-            {
-                if (const Node* n = LinkedElsewhere(*c, aMacro, aDir, aFile)) return n;
-            }
-            else if (c.get() != &aMacro && !c->LinkFile.empty() && LinkSync::SamePath(LinkSync::Resolve(aDir, c->LinkFile), aFile))
-                return c.get();
-        }
-        return nullptr;
-    }
-
     void LinkMacro(Node& aMacro, const std::string& aPath)
     {
         const std::string action = Fmt(T("Linked \"%s\" to the file \"%s\""), aMacro.Name.c_str(), aPath.c_str());
@@ -6182,14 +6170,14 @@ namespace
         const std::filesystem::path dir = Storage::AddonDir();
         if (dir.empty()) { ShowError(action, T("The addon folder isn't available.")); return; }
         const std::filesystem::path file = LinkSync::Resolve(dir, aPath);
-        const Node* other = LinkedElsewhere(s_Tree.Root(), aMacro, dir, file);
-        if (!other) other = LinkedElsewhere(s_Tree.Chains(), aMacro, dir, file);
-        if (!other) other = LinkedElsewhere(s_Tree.Scheduled(), aMacro, dir, file);
-        if (other)
-        {
-            ShowError(action, Fmt(T("\"%s\" is already linked to that file."), other->Name.c_str()));
-            return;
-        }
+        std::vector<Node*> linked;
+        ListLinked(linked);
+        for (const Node* other : linked) // two macros writing one file would fight
+            if (other != &aMacro && LinkSync::SamePath(LinkSync::Resolve(dir, other->LinkFile), file))
+            {
+                ShowError(action, Fmt(T("\"%s\" is already linked to that file."), other->Name.c_str()));
+                return;
+            }
 
         LinkSync::State st;
         bool exists = false;
