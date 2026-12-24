@@ -619,6 +619,10 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   suffixed tags); Dev and Beta releases are GitHub pre-releases. Release by pushing that tag on
   the merged commit (only on the owner's OK: it publishes): the Release workflow builds, scans
   and publishes it (`docs/virustotal.md`). Never create a release by hand.
+  **Raidcore listing (owner, 2026-12-24):** every Rel release PR checks the "Page content" of
+  `docs/nexus-library-listing.md` against the new changelog section and updates it for new or
+  changed major features, or says "Raidcore listing: no change" in its body. After the release is
+  published, remind the owner to paste the page content into the Raidcore page if it changed.
 
 ## Building (local notes)
 
