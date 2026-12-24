@@ -11092,10 +11092,7 @@ namespace
 
     void SetCheckResult(const Checklist::Check& aCheck, Checklist::EResult aResult)
     {
-        Checklist::Mark& m = s_ChkResults.Checks[aCheck.Id];
-        m.Result = aResult;
-        m.Build  = BuildStamp::Text();
-        m.Hash   = aCheck.Hash;
+        Checklist::SetResult(s_ChkResults.Checks[aCheck.Id], aCheck, aResult, BuildStamp::Text());
         MarkChecklistChanged();
     }
 
@@ -11239,7 +11236,7 @@ namespace
     {
         const auto found = s_ChkResults.Checks.find(aCheck.Id);
         const Checklist::Mark* m = found == s_ChkResults.Checks.end() ? nullptr : &found->second;
-        const bool stale = m && Checklist::Stale(*m, aCheck);
+        const bool old = m && Checklist::Old(*m, aCheck);
         // A passed check is hidden: it moves to Done in the docs with the next update. "Show
         // passed checks" brings it back (to clear a Pass made by mistake).
         if (!s_ChkShowPassed && Checklist::Passed(s_ChkResults, aCheck)) return;
@@ -11247,19 +11244,27 @@ namespace
         ImGui::PushID(aCheck.Id.c_str());
         ImGui::Separator();
         const std::string head = aCheck.Title.empty() ? aCheck.Id : aCheck.Id + ". " + aCheck.Title;
-        if (aCheck.Retest) // moved back from Done: it passed before, and a change means it's due again
+        if (aCheck.Retest) // it was run before, and a change (or a fix) means it's due again
         {
             ImGui::TextColored(kWarnColor, "%s", T("Re-test"));
             if (ImGui::IsItemHovered())
-                ImGui::SetTooltip("%s", T("This check passed before. A change since means it needs running again."));
+                ImGui::SetTooltip("%s", T("This check was run before. A change since means it needs running again."));
             ImGui::SameLine();
         }
         ImGui::TextColored(kFolderColor, "%s", head.c_str());
-        if (stale)
-            ImGui::TextColored(kWarnColor, T("Its text changed since you marked it \"%s\" (build %s): check it again."),
-                               ResultWord(m->Result), m->Build.c_str());
         DrawSteps(aCheck.Steps, false);
-        const Checklist::EResult cur = m && !stale ? m->Result : Checklist::EResult::None;
+        if (old) // gone once a result is picked or a note is typed (Checklist::SetResult, SetNote)
+        {
+            const char* result = m->Result == Checklist::EResult::None ? T("no result") : ResultWord(m->Result);
+            const std::string commit = Checklist::Commit(m->Build);
+            const std::string last = m->Note.empty()
+                ? Fmt(T("Last time: %s (with %s)"), result, commit.c_str())
+                : Fmt(T("Last time: %s (with %s): \"%s\""), result, commit.c_str(), m->Note.c_str());
+            ImGui::TextDisabled("%s", last.c_str());
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("The check changed since then: run it again. This line goes once you pick a result or type a note."));
+        }
+        const Checklist::EResult cur = m && !old ? m->Result : Checklist::EResult::None;
         if (ImGui::RadioButton(T("Pass"), cur == Checklist::EResult::Pass)) SetCheckResult(aCheck, Checklist::EResult::Pass);
         ImGui::SameLine();
         if (ImGui::RadioButton(T("Fail"), cur == Checklist::EResult::Fail)) SetCheckResult(aCheck, Checklist::EResult::Fail);
@@ -11271,15 +11276,11 @@ namespace
             if (ImGui::SmallButton(T("Clear"))) SetCheckResult(aCheck, Checklist::EResult::None);
         }
         char note[Checklist::kMaxNote + 1] = {};
-        if (m) std::snprintf(note, sizeof(note), "%s", m->Note.c_str());
+        if (m && !old) std::snprintf(note, sizeof(note), "%s", m->Note.c_str());
         ImGui::SetNextItemWidth(-FLT_MIN);
         if (ImGui::InputTextWithHint("##note", T("Note (optional)"), note, sizeof(note)))
         {
-            Checklist::Mark& w = s_ChkResults.Checks[aCheck.Id];
-            w.Note = Checklist::CleanNote(note);
-            if (w.Hash.empty()) w.Hash = aCheck.Hash;
-            // Without a result the build is the note's own: the report names it (Checklist::Report).
-            if (w.Build.empty() || w.Result == Checklist::EResult::None) w.Build = BuildStamp::Text();
+            Checklist::SetNote(s_ChkResults.Checks[aCheck.Id], aCheck, note, BuildStamp::Text());
             MarkChecklistChanged();
         }
         ImGui::PopID();

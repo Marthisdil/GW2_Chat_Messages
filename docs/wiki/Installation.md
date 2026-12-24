@@ -73,5 +73,4 @@ None has a key by default. Your macro hotkeys are set in the addon itself (see
   `<GW2>\addons\GW2_Chat_Messages\` (they're back if you install it again) until you delete that
   folder: see [Uninstalling](Uninstalling).
 
-<!-- screenshot: whats-new.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the What's new window after an update.*
+![The What's new window after an update](../images/whats-new.png)
