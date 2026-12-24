@@ -517,7 +517,7 @@ namespace
         Pc run(5, 1, 19, 30);
         run.Open(1, Hours(15, k730pm, k10pm));
         run.Click(1);
-        run.Zone = [](int64_t) { return static_cast<int64_t>(-3 * 3600 + 20 * 60); };
+        run.Zone = [](int64_t) { return int64_t{-3 * 3600 + 20 * 60}; };
         run.Run(1);
         CHECK(run.State() == EState::Waiting && run.B().Begun && run.B().Turns == 1 && run.B().Turn > static_cast<double>(run.T.Utc));
         run.Zone = london;
@@ -770,7 +770,7 @@ namespace
     // ever started, and no turn is ever used up by a send.
     void TestNothingWithoutClick()
     {
-        const OffsetFn zones[] = {NewYork, [](int64_t) { return static_cast<int64_t>(5 * 3600 + 1800); }, [](int64_t) { return static_cast<int64_t>(-11 * 3600); }};
+        const OffsetFn zones[] = {NewYork, [](int64_t) { return int64_t{5 * 3600 + 1800}; }, [](int64_t) { return int64_t{-11 * 3600}; }};
         Pc pc(10, 30, 18, 0);
         pc.Open(1, Hours(7, k730pm, 60));
         pc.Open(2, Every(3, 5));
