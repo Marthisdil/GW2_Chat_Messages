@@ -37,7 +37,7 @@ session (and in a Pro plan usage window). Each area has its own effort level:
 
 | Area | Covers | Effort |
 |---|---|---|
-| **A. Untrusted files** | `Exchange` (imports), `LinkSync`, `Storage`, `MacroTree` (JSON), `Localization`, `Languages`, `Backups` (backup names and files), `PathText` (paths read from disk), `LiteDb` and `ChatShorts` (Blish HUD's `macros.db`), `GameBinds` and `KeyFiles` (the key files), `PieTheme` and `PieUi` (Pie UI's event payload) | high |
+| **A. Untrusted files** | `Exchange` (imports), `LinkSync`, `Storage`, `MacroTree` (JSON), `Localization`, `Languages`, `Backups` (backup names and files), `PathText` (paths read from disk), `ShareCode` (codes pasted from the clipboard), `SettingsFile` (which settings file is used), `LiteDb` and `ChatShorts` (Blish HUD's `macros.db`), `GameBinds` and `KeyFiles` (the key files), `PieTheme` and `PieUi` (Pie UI's event payload), `ReportForm` and `Storage::OpenReportForm` (untrusted text put into a web address that Windows opens) | high |
 | **B. Input path** | `Sender`, `SendPlan`, `CodePage` (the bytes typed, SEC-045), `PasteRules` and `Clipboard` (the paste path, its one `SendInput`), `Hotkeys`, `Hotkey`, `TextInput` and `TextQueue` (`WM_CHAR` taken for our own text fields), `Placeholders`, `ChatLine`, `ChatWait` (holds a send until chat closes), `CharLab` and `CharLabRun` (the character lab's tries, with its own guarded `SendInput` Ctrl+V; local builds only, never in a release, but they press keys in the owner's game; its window, `CharLabUi`, is area D) | high |
 | **C. Network** | `Http`, `MapNames`, `MapCatalog` | medium |
 | **D. Everything else** | `Ui`, `entry`, the other `src/` modules, `tests/`, `tools/`, `.github/workflows/` | low |

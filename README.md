@@ -21,12 +21,16 @@ chat for you, from a hotkey, a menu or a button.
 - **Chains:** put macros in order in a chain under **Chains** in the library, for a meta train or
   another event. Chain macros have no hotkeys, so nothing is sent out of order. Drag macros in,
   copy them, or make a chain from a folder. A small on-screen window shows the current step:
-  one button sends it, and Prev and Next move along the chain.
+  one button sends it, and Prev and Next move along the chain. Ready-made
+  [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
+  game's meta events and world bosses are in the wiki, to download and import.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
   typed the way you would in game (`/s hi`, `/w [Name] hi`). German, French and Spanish chat
   commands work too.
+- **Special characters:** click a line's **Ω** icon to pick from over 700 characters the game's
+  chat can show (★ ♥ → and many more).
 - **Ways to send:**
   - **Hotkeys:** give any macro a key, with Ctrl, Alt or Shift if you like. Mouse 3, 4 and 5
     work too, with Ctrl, Alt or Shift. The left and right mouse buttons can never be hotkeys,
@@ -40,8 +44,8 @@ chat for you, from a hotkey, a menu or a button.
     **New** > **Button** in the library) and a small button appears on the screen. Click a
     macro's button to send it, or a folder's to open a list of what's in it beside the button.
     Drag a button by its grip, lock it in place, and hide or show them all with a keybind.
-  - **Send now** in the library. **Preview**, next to it, shows exactly what would be typed
-    (placeholders filled in, channel commands added) without sending anything.
+  - **Send now** in the library. **Preview**, next to it, shows how your lines will read
+    in chat, in the game's colours, with what's typed for them underneath, without sending anything.
   - A **send log** lists your last sends and what happened to each (sent, or why not), so "did
     my hotkey fire?" has an answer. It's kept only until the game closes, without your text.
 - **Filters:** limit a macro, or a whole folder, to PvE, WvW or PvP, and to certain maps. A
@@ -121,8 +125,8 @@ your own risk and are responsible for following ArenaNet's rules. More in the wi
 ## Documentation
 
 Full usage documentation is in the [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki): installation, the macro
-library, editing and sending macros, filters, placeholders, import and export, languages, files, backups,
-troubleshooting, frame rate and ArenaNet's policies.
+library, editing and sending macros, chains and the meta chain packs, filters, placeholders, import and
+export, share codes, languages, files, backups, troubleshooting, frame rate and ArenaNet's policies.
 
 ## Building from source
 

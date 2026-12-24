@@ -1,14 +1,17 @@
-# Nexus addon library listing (draft)
+# Nexus addon library listing
 
-The text for the addon's page in Nexus' addon library, to paste into Raidcore's
-**Start a project** form after the first release is published. How to submit: Raidcore's
+The text for the addon's page in Nexus' addon library:
+<https://raidcore.gg/gw2/addons/chat-messages>. After a release that adds something players should
+see there, change it here first, then paste it into the page on Raidcore. How it was submitted:
+Raidcore's
 [Packaging and Distributing](https://raidcore.gg/gw2/guides/tools/nexus/addon-development/packaging-and-distribution)
 guide, "Listing your addon in the Nexus library". Raidcore reviews every addon before it's
 listed; only approved, public addons with a signature and a release source show in the game.
 
-**Status (2026-12-09):** submitted to Raidcore on 2026-12-09 (steps 1 to 4 are done), waiting on
-approval. After approval, do step 5: check the addon shows in Nexus' in-game library and
-installs from it.
+**Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
+2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
+below was updated on 2026-12-24 for the release after 2026.12.17.1920: paste it into the page once
+that release is out, not before.
 
 ## Steps
 
@@ -61,26 +64,36 @@ them into chat for you, from a hotkey, a menu or a button.
 
 ### What it does
 
-- **Folders:** keep macros in folders up to 6 levels deep (expansion › map › event), drag and
-  drop to arrange them, give folders a colour, and search by name, text or hotkey.
+- **Folders:** keep macros in folders up to 6 levels deep (expansion › map › event), sorted A–Z
+  or arranged by hand, give folders a colour, and search by name, text, hotkey or note.
+- **Chains:** put macros in order for a meta train or another event. A small on-screen window shows
+  the current step: one button sends it, Prev and Next move along. Ready-made
+  [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
+  game's meta events and world bosses are there to download and import.
 - **Multi-line macros:** each line goes to its own channel: say, map, party, squad (with squad
   broadcast as commander), team, guild 1–6, whisper, emote, reply, or the open chat tab.
   English, German, French and Spanish chat commands all work.
-- **Three ways to send:** a hotkey (with Ctrl, Alt or Shift, mouse buttons 3 to 5 too), the
+- **Special characters:** pick from over 700 characters the game's chat can show (★ ♥ → and many
+  more) in the macro editor.
+- **Four ways to send:** a hotkey (with Ctrl, Alt or Shift, mouse buttons 3 to 5 too), the
   quick menu (right-click the chat bubble icon or press its key: favourites and recent macros at
-  the top), or **Send now** in the library. **Preview** shows exactly what would be typed.
+  the top), a button on the screen for a macro or a folder, or **Send now** in the library.
+  **Preview** shows how your lines will read in chat, without sending anything.
 - **Filters:** limit a macro or a folder to PvE, WvW or PvP and to certain maps, so one hotkey
   can do different things in different places.
 - **Placeholders:** `{time}`, `{today}`, `{random 1 6}`, `{map}` and more, filled in as it's
   sent.
-- **Import and export:** share a macro, a folder or your whole library as files or through the
-  clipboard, with a preview and undo. Import your macros from Blish HUD's Chat Shorts module.
+- **Import and export:** share a macro, a folder or your whole library as files, through the
+  clipboard or as a share code (one line of text to paste into Discord), with a preview and undo.
+  Import your macros from Blish HUD's Chat Shorts module.
 - **Safe for your keyboard and your frame rate:** keys go only to the game window, chat opens
-  with your own Chat key, your modifiers are never pressed for you, and nothing fires while
-  you're typing. While you play, the addon costs about 0.04 ms a frame
+  with your own Chat key, and nothing fires while you're typing. A line with a symbol that can't be
+  typed (like ★) is pasted: that's the only time the addon presses Ctrl+V. While you
+  play, the addon costs about 0.04 ms a frame
   ([how that's measured](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Frame-Rate)).
-- **Also:** a trash bin, scheduled backups with restore, a send log, text size, and English,
-  German, French and Spanish.
+- **Also:** a trash bin, scheduled backups with restore, a send log, reports from the game
+  (GitHub's form opens in your browser, filled in, for you to check and submit), text size, and
+  English, German, French and Spanish.
 
 ### Getting started
 

@@ -5,12 +5,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Good to know after this update
+- **Your library is now sorted A-Z**, unless you had arranged it by hand: then nothing moves.
+  Settings > **Library** > **Arrange the library by hand** switches it.
+- **A macro in a chain now always sends all its lines.** If one of yours had **Send one line at
+  random** ticked, check it before you use the chain.
+- **The Advanced options box moved** to its own **Advanced** tab, the last one in the settings.
+
 ### Added
-- **Special characters with a click.** Each line in the macro editor has a small **Ω** icon beside
-  its message. It opens a window with over 700 characters the game's chat can show (★ ♥ → ■ ① ½ é
-  and many more), in tabs, with your last 16 in a **Recent** row. A click puts the character where
-  your text cursor is, and the window stays open so you can pick several. Hover one to see it large
-  with its name, its Alt code on your PC, and whether it's typed or pasted into chat.
+- **Special characters with a click.** Each line in the macro editor has a small Omega icon beside
+  its message. It opens a window with over 700 characters the game's chat can show: stars, hearts,
+  arrows, shapes, circled numbers, accented letters and more. They're in tabs, with your last 16 in
+  a **Recent** row. A click puts the character where your text cursor is, and the window stays open
+  so you can pick several. Hover one to see it large with its name, its Alt code on your PC, and
+  whether it's typed or pasted into chat.
 - **A line shows what it will look like in chat.** The message box shows a **?** for characters its
   font doesn't have. Such a line now has an **In chat:** line under it with the real characters.
 - **Preview looks like the game's chat.** Each line now shows the way it will read in chat,
@@ -29,7 +37,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   clicks **Paste from clipboard** in the Import window, with the usual preview. Hotkeys and notes
   aren't in a code. If it's too long for one Discord message, the addon says so: send a file then.
 - **Send a pasted line with a picture on your clipboard** (an advanced option, off by default). A
-  line with characters like ★ is pasted, and that isn't possible while your clipboard holds a
+  line with characters like a star is pasted, and that isn't possible while your clipboard holds a
   picture or a file. Tick **Clear a picture or file from my clipboard to send a pasted line**
   (Settings > **General**, under **Advanced** at the bottom) and the addon clears it right before
   the paste, without asking: **what was on the clipboard is lost and can't be brought back.** Text
@@ -43,6 +51,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   is for, when it starts, and so on. It's never typed into chat. It shows in grey when you hover
   the chain in its on-screen window or in the quick menu, the library's search finds it, and it's
   exported and imported with the chain.
+- **Ready-made chains for meta events and world bosses.** 12 packs (117 chains) with the callouts
+  and waypoint links for each step, from core Tyria to Visions of Eternity. They're files you
+  download and import, not part of the addon: see **Meta chain packs** in the
+  [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs).
 - **The licences of what's built in, in the game.** The end of every settings tab has a
   **Licences** link: it shows the notices and licences of the open source code and fonts the addon
   uses. They now travel in the addon's one file.
