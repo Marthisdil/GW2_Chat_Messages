@@ -37,7 +37,7 @@ marked "Can wait" in the Progress table, none of them holding anything up (updat
 - **AG5** (pasted characters, what a friend sees);
 - **AG6** and **V10** (Alt codes: need a keyboard with a number pad, which the owner's lacks);
 - **G3** (action camera), **R7** (needs session K), **Z5** (needs session K), **J9** (crafted
-  files: re-test with the Copy buttons);
+  files: re-test, the Copy buttons are under their steps now);
 - sessions **H** (filters), **U** (the rest after U7), **K** (text file links) and **S1 to S3**
   (Advanced options);
 - priority 4: **Q6, Q7, Q9** (languages), **AA3, AA4** (Pie UI) and **AC4** (a backup and a safety

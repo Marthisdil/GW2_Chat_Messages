@@ -40,23 +40,29 @@ namespace Checklist
 
     // --- docs/in-game-tests.md -----------------------------------------------------------------
 
+    // A piece of a check's text (or a session's intro) and the commands it asks you to run, which
+    // the window shows right under it, each with a Copy button.
+    struct Step
+    {
+        std::string Text; // ready to show (markdown marks removed)
+        std::vector<std::string> Commands; // the PowerShell commands in it (Commands)
+    };
+
     struct Check
     {
         std::string Id;    // "A1", "J3b"
         std::string Title; // "Loading"
-        std::string Text;  // the check's text, ready to show (markdown marks removed)
+        std::vector<Step> Steps; // its text (SplitSteps)
         std::string Hash;  // of its id, title and text as written
         bool        Retest = false; // its text starts with "*(re-test": it passed before and is due again
-        std::vector<std::string> Commands; // the PowerShell commands in it (Commands), for Copy buttons
     };
 
     struct Session
     {
         std::string Letter;   // "A", "AA"
         std::string Title;    // "Loading and the library"
-        std::string Intro;    // the text before its first check ("" if none)
+        std::vector<Step> IntroSteps; // the text before its first check (empty if none)
         std::string Needs;    // from the Progress table ("" if not there)
-        std::vector<std::string> Commands; // the PowerShell commands in its intro
         int         Priority = 0; // the "## Priority N" it's under
         std::vector<Check> Checks;
     };
@@ -210,6 +216,14 @@ namespace Checklist
     // must be readable in full before it's copied.
     constexpr size_t kMaxCommand = 1000;
     std::vector<std::string> Commands(const std::string& aMarkdown);
+
+    // A check's or an intro's markdown cut after each list item or paragraph that has commands, so
+    // each command is shown under the step that needs it (a command two steps need, under both).
+    // What has none stays with what follows it. A code block is never cut. After kMaxCommands
+    // commands the rest is one step without any: the file is an untrusted input, and each is a
+    // button drawn every frame.
+    constexpr size_t kMaxCommands = 32;
+    std::vector<Step> SplitSteps(const std::string& aMarkdown);
 
     // A script call (run it in the repository folder: the scripts are tools\...); otherwise a
     // PowerShell line, which runs in any PowerShell window once <addon> is filled in.

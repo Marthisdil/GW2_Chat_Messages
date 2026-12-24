@@ -74,6 +74,14 @@ namespace
         "\r\n"
         "**A2. Done.** Passed.\r\n";
 
+    // All the text of a check or an intro, its steps one per line.
+    std::string TextOf(const std::vector<Step>& aSteps)
+    {
+        std::string out;
+        for (const Step& st : aSteps) out += (out.empty() ? "" : "\n") + st.Text;
+        return out;
+    }
+
     void TestParseTests()
     {
         const Tests t = ParseTests(kTests);
@@ -81,20 +89,20 @@ namespace
         if (t.Sessions.size() != 2) return;
         const Session& a = t.Sessions[0];
         CHECK(a.Letter == "A" && a.Title == "Loading" && a.Priority == 1);
-        CHECK(a.Intro == "Start with a fresh folder.");
+        CHECK(TextOf(a.IntroSteps) == "Start with a fresh folder.");
         CHECK(a.Needs == "A fresh folder.");
         CHECK(a.Checks.size() == 2);
         if (a.Checks.size() == 2)
         {
             CHECK(a.Checks[0].Id == "A1" && a.Checks[0].Title == "Loading");
-            CHECK(a.Checks[0].Text == "Start the game. In the log: Loaded.");
+            CHECK(TextOf(a.Checks[0].Steps) == "Start the game. In the log: Loaded.");
             CHECK(a.Checks[1].Id == "A1b" && a.Checks[1].Title == "Examples");
-            CHECK(a.Checks[1].Text == "(new, 2026-12-02) The examples\n- are there;");
+            CHECK(TextOf(a.Checks[1].Steps) == "(new, 2026-12-02) The examples\n- are there;");
             CHECK(a.Checks[0].Hash.size() == 16 && a.Checks[0].Hash != a.Checks[1].Hash);
         }
         const Session& aa = t.Sessions[1];
         CHECK(aa.Letter == "AA" && aa.Priority == 3 && aa.Checks.size() == 2 && aa.Checks[0].Id == "AA12");
-        CHECK(aa.Checks.size() == 2 && aa.Checks[1].Id == "AA13" && aa.Checks[1].Title.empty() && aa.Checks[1].Text == "No title.");
+        CHECK(aa.Checks.size() == 2 && aa.Checks[1].Id == "AA13" && aa.Checks[1].Title.empty() && TextOf(aa.Checks[1].Steps) == "No title.");
         CHECK(aa.Needs.empty());
         CHECK(t.Template.size() == 3 && t.Template[1] == "A1  A1b (did it?):  AA12  B7");
 
@@ -151,7 +159,7 @@ namespace
         CHECK(t.Sessions.size() == 1);
         if (t.Sessions.size() != 1 || t.Sessions[0].Checks.size() != 3) { CHECK(false); return; }
         CHECK(t.Sessions[0].Checks[0].Retest);
-        CHECK(t.Sessions[0].Checks[0].Text == "(re-test, 2026-12-03: the icon changed) Start the game.");
+        CHECK(TextOf(t.Sessions[0].Checks[0].Steps) == "(re-test, 2026-12-03: the icon changed) Start the game.");
         CHECK(!t.Sessions[0].Checks[1].Retest);
         CHECK(!t.Sessions[0].Checks[2].Retest);
     }
@@ -291,10 +299,10 @@ namespace
         const Tests t = ParseTests(md);
         CHECK(t.Sessions.size() == 1);
         if (t.Sessions.size() != 1) return;
-        CHECK(t.Sessions[0].Intro == "Intro line continues here.");
+        CHECK(TextOf(t.Sessions[0].IntroSteps) == "Intro line continues here.");
         CHECK(t.Sessions[0].Checks.size() == 1);
         if (t.Sessions[0].Checks.size() != 1) return;
-        CHECK(t.Sessions[0].Checks[0].Text == "First line second line.\n- item more\n\nNew paragraph.");
+        CHECK(TextOf(t.Sessions[0].Checks[0].Steps) == "First line second line.\n- item more\n\nNew paragraph.");
     }
 
     // The real lists: everything to do parses, ids are unique and match their session, and the
@@ -311,20 +319,30 @@ namespace
         for (const Session& s : t.Sessions)
         {
             CHECK(s.Priority >= 1 && s.Priority <= 4);
-            CHECK(!s.Checks.empty() || !s.Intro.empty()); // a session with all done says so
+            CHECK(!s.Checks.empty() || !s.IntroSteps.empty()); // a session with all done says so
             for (const Check& c : s.Checks)
             {
                 CHECK(c.Id.rfind(s.Letter, 0) == 0 && c.Id.size() > s.Letter.size() &&
                       c.Id[s.Letter.size()] >= '0' && c.Id[s.Letter.size()] <= '9');
-                CHECK(!c.Text.empty()); // the title may be empty ("**E1.** Add a Squad line...")
+                CHECK(!TextOf(c.Steps).empty()); // the title may be empty ("**E1.** Add a Squad line...")
                 const bool fresh = ids.insert(c.Id).second;
                 CHECK(fresh);
                 if (!fresh) std::printf("  duplicate check id %s\n", c.Id.c_str());
                 // J9's crafted files: a Copy button for each file it makes, and one to delete them.
                 if (c.Id == "J9")
                 {
-                    CHECK(c.Commands.size() == 6);
-                    for (const std::string& cmd : c.Commands) CHECK(!ScriptCall(cmd));
+                    // Each is under its own step, whose text has the command in it.
+                    size_t commands = 0;
+                    for (const Step& st : c.Steps)
+                    {
+                        CHECK(st.Commands.size() <= 1);
+                        for (const std::string& cmd : st.Commands)
+                        {
+                            CHECK(!ScriptCall(cmd) && st.Text.find(cmd) != std::string::npos);
+                            commands++;
+                        }
+                    }
+                    CHECK(commands == 6);
                 }
             }
         }
@@ -440,7 +458,8 @@ namespace
         // Control characters never reach a command that's copied into PowerShell.
         CHECK(TakeTests("## Priority 1: x\n\n### A. S\n\n**A1. T.** Run `tools\\x.ps1 \x1b[2J\x03 -Key F1`.\n\n"
                         "## Report template\n\n```\nA1\n```\n\n## Done\n", t) == EFile::Ok);
-        CHECK(t.Sessions[0].Checks[0].Commands.size() == 1 && t.Sessions[0].Checks[0].Commands[0] == "tools\\x.ps1 [2J -Key F1");
+        const std::vector<Step>& steps = t.Sessions[0].Checks[0].Steps;
+        CHECK(steps.size() == 1 && steps[0].Commands == std::vector<std::string>{"tools\\x.ps1 [2J -Key F1"});
     }
 
     void TestCommands()
@@ -482,10 +501,59 @@ namespace
         CHECK(t.Sessions.size() == 1);
         if (t.Sessions.size() == 1)
         {
-            CHECK(t.Sessions[0].Commands.size() == 1 && t.Sessions[0].Commands[0] == "tools/a.ps1");
-            CHECK(t.Sessions[0].Checks.size() == 1 && t.Sessions[0].Checks[0].Commands.size() == 1 &&
-                  t.Sessions[0].Checks[0].Commands[0] == "tools/b.ps1 -F");
+            CHECK(t.Sessions[0].IntroSteps.size() == 1 &&
+                  t.Sessions[0].IntroSteps[0].Commands == std::vector<std::string>{"tools/a.ps1"});
+            CHECK(t.Sessions[0].Checks.size() == 1 && t.Sessions[0].Checks[0].Steps.size() == 1 &&
+                  t.Sessions[0].Checks[0].Steps[0].Commands == std::vector<std::string>{"tools/b.ps1 -F"});
         }
+    }
+
+    // Each command under the bullet or paragraph that needs it (owner, 2026-12-19).
+    void TestSteps()
+    {
+        using Cmds = std::vector<std::string>;
+        // Steps without a command stay together, blank lines and all.
+        auto s = SplitSteps("Intro.\n\n- one\n- two\n  more\n\nEnd.");
+        CHECK(s.size() == 1 && s[0].Text == "Intro.\n\n- one\n- two more\n\nEnd." && s[0].Commands.empty());
+        CHECK(SplitSteps("").empty() && SplitSteps("\n \n").empty());
+
+        // A bullet's command comes after the whole bullet, its continuation lines included.
+        s = SplitSteps("Do these.\n- first: `tools/a.ps1 -F`.\n  Then look.\n- plain\n1. third `tools/b.ps1\n   -G`\n\nAfter.\n");
+        CHECK(s.size() == 3);
+        if (s.size() == 3)
+        {
+            CHECK(s[0].Text == "Do these.\n- first: tools/a.ps1 -F. Then look." && s[0].Commands == Cmds{"tools/a.ps1 -F"});
+            CHECK(s[1].Text == "- plain\n1. third tools/b.ps1 -G" && s[1].Commands == Cmds{"tools/b.ps1 -G"});
+            CHECK(s[2].Text == "After." && s[2].Commands.empty());
+        }
+
+        // Paragraphs are steps too; a command two steps need is under both, once each.
+        s = SplitSteps("Run `x.ps1` and `x.ps1`,\nthen `y.ps1`.\n\nAgain `x.ps1`.");
+        CHECK(s.size() == 2);
+        if (s.size() == 2)
+        {
+            CHECK(s[0].Commands == (Cmds{"x.ps1", "y.ps1"}));
+            CHECK(s[1].Text == "Again x.ps1." && s[1].Commands == Cmds{"x.ps1"});
+        }
+
+        // A stray ` in one step doesn't change the commands of the next.
+        s = SplitSteps("- stray ` here\n- run `x.ps1`");
+        CHECK(s.size() == 1 && s[0].Commands == Cmds{"x.ps1"});
+
+        // A code block isn't cut at its blank lines or at lines that look like list items.
+        s = SplitSteps("```\na\n\n- b\n```\nafter `x.ps1`");
+        CHECK(s.size() == 1 && s[0].Commands == Cmds{"x.ps1"});
+
+        // The list is an untrusted file: no more than kMaxCommands buttons per text, and none of
+        // the text is lost.
+        std::string many;
+        for (size_t i = 0; i < kMaxCommands + 5; i++) many += "- `x" + std::to_string(i) + ".ps1`\n";
+        s = SplitSteps(many + "- last");
+        size_t commands = 0;
+        for (const Step& st : s) commands += st.Commands.size();
+        CHECK(commands == kMaxCommands && s.size() == kMaxCommands + 1);
+        CHECK(!s.empty() && s.back().Text.find("- last") != std::string::npos &&
+              s.back().Text.find("x" + std::to_string(kMaxCommands) + ".ps1") != std::string::npos);
     }
 }
 
@@ -501,6 +569,7 @@ void RunChecklistTests()
     TestRealFiles();
     TestCommands();
     TestLongCommand();
+    TestSteps();
     TestFolderSetting();
     TestTakeLists();
     TestReadLists();
