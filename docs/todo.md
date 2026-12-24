@@ -21,36 +21,29 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Four releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Five releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
-2026.12.10.1514, and 2026.12.13.2018 (2026-12-13: the paste path, the replace-with-a-space
-question and the typing fix). The addon was submitted to Raidcore's library on 2026-12-09 and
-`docs/nexus-library-listing.md` still lists it as waiting on approval. What's left over from
-getting there (refreshed 2026-12-14):
+2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
+fix) and 2026.12.17.1920 (the latest). The addon has been listed in Raidcore's library since about
+2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
+
+**Now (2026-12-23):** the next release is planned as a full (Rel) release (approved by the owner
+2026-12-23), with no target date: it goes out when the security scans (areas A, B and D; C skipped)
+and the in-game round are done. Scheduled macros (section 4, item e, parts 1 and 2) come after it.
+
+What's left over from getting there (refreshed 2026-12-23):
 
 ### a) In-game testing
 
-Work through `docs/in-game-tests.md`. Everything the first release needed has passed, and so
-have the special-character sessions AE, AF, AH and AJ, the typing session AK, sessions I (I6
-passed at `6baa4ee`) and M (M1 to M5 at `44fe326`), A7 and the J12 re-test. Still to run, all
-marked "Can wait" in the Progress table, none of them holding anything up (updated 2026-12-14):
-- **AG5** (pasted characters, what a friend sees);
-- **AG6** and **V10** (Alt codes: need a keyboard with a number pad, which the owner's lacks);
-- **G3** (action camera), **R7** (needs session K), **Z5** (needs session K), **J9** (crafted
-  files: re-test, the Copy buttons are under their steps now);
-- sessions **H** (filters), **U** (the rest after U7), **K** (text file links) and **S1 to S3**
-  (Advanced options);
-- priority 4: **Q6, Q7, Q9** (languages), **AA3, AA4** (Pie UI) and **AC4** (a backup and a safety
-  copy).
+Work through `docs/in-game-tests.md`. What is still to run, and where each session stands, is in
+its "Progress" table (not repeated here, so it can't go stale).
 
 One thing to look into from AJ4 (2026-12-13): the error text for a clipboard that holds a picture
 or a file shows on screen but may be cut off at smaller resolutions.
 
-The "Progress" table has where each session stands.
-
 ### b) Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
 
-**Reminder (owner), still held (2026-12-14: the sessions above are still open):** once every session in `docs/in-game-tests.md` has been run and passed,
+**Reminder (owner), still held (2026-12-23: sessions in the Progress table are still open):** once every session in `docs/in-game-tests.md` has been run and passed,
 make one cleanup PR for `src/Ui.cpp` alone (about 8,900 lines at 2026-12-14, no unit tests): run `/simplify`
 on it, with no feature changes in the same PR. Rules from `CLAUDE.md` ("`/simplify`"): behaviour
 stays the same (texts, popup IDs, JSON keys, the `Action` queue), the input path is left out,
