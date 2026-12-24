@@ -801,6 +801,27 @@ namespace Checklist
         return m != aResults.Checks.end() && m->second.Result == EResult::Pass && !Stale(m->second, aCheck);
     }
 
+    namespace
+    {
+        // The commit in a build stamp: "05e35d1" of "05e35d1, 2026-12-18 01:41 UTC".
+        std::string Commit(const std::string& aBuild) { return aBuild.substr(0, aBuild.find(',')); }
+
+        // What the report says after a check's id. A mark from another build than the report's names
+        // it, and a changed check keeps its old result: AC4's fail from 05e35d1 came back in the
+        // 8f37fc8 report as if it had failed again (2026-12-19).
+        std::string MarkText(const Mark& aMark, bool aStale, const std::string& aBuild)
+        {
+            std::string result;
+            if (aMark.Result == EResult::Pass) result = "ok";
+            else if (aMark.Result == EResult::Fail) result = "FAIL";
+            else if (aMark.Result == EResult::Skip) result = "skip";
+            const std::string commit = Commit(aMark.Build);
+            const std::string with   = commit.empty() || commit == Commit(aBuild) ? std::string() : "with " + commit;
+            if (aStale) return " changed (was " + result + (with.empty() ? "" : " " + with) + ")";
+            return (result.empty() ? "" : " " + result) + (with.empty() ? "" : " (" + with + ")");
+        }
+    }
+
     std::string Report(const Tests& aTests, const Results& aResults, const std::string& aBuild,
                        const std::string& aNexus, const std::string& aLanguages, const std::string& aSystem,
                        const std::string& aListDate)
@@ -830,10 +851,7 @@ namespace Checklist
                 const auto c = byId.find(id);
                 const auto m = aResults.Checks.find(id);
                 if (c == byId.end() || m == aResults.Checks.end()) continue;
-                if (Stale(m->second, *c->second)) filled += " changed";
-                else if (m->second.Result == EResult::Pass) filled += " ok";
-                else if (m->second.Result == EResult::Fail) filled += " FAIL";
-                else if (m->second.Result == EResult::Skip) filled += " skip";
+                filled += MarkText(m->second, Stale(m->second, *c->second), aBuild);
                 if (!m->second.Note.empty()) notes.push_back(id + ": " + m->second.Note);
             }
             const bool buildLine = StartsWith(filled, "Build:");

@@ -11205,7 +11205,8 @@ namespace
             Checklist::Mark& w = s_ChkResults.Checks[aCheck.Id];
             w.Note = Checklist::CleanNote(note);
             if (w.Hash.empty()) w.Hash = aCheck.Hash;
-            if (w.Build.empty()) w.Build = BuildStamp::Text();
+            // Without a result the build is the note's own: the report names it (Checklist::Report).
+            if (w.Build.empty() || w.Result == Checklist::EResult::None) w.Build = BuildStamp::Text();
             MarkChecklistChanged();
         }
         ImGui::PopID();

@@ -2776,7 +2776,10 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
 - **Saved in `<addon>\checklist.json`** (`"format"` 1, local builds only, never in a release):
   per check id its result, note, the build stamp it was marked with and a hash of the check's
   text; per picture file name the same for its row. A mark whose hash no longer matches the
-  list's text shows as changed (check it again); marks for ids that are gone are kept. Read and
+  list's text shows as changed (check it again); marks for ids that are gone are kept. In the
+  report a mark made with another build names it (`ok (with 05e35d1)`), and a changed check keeps
+  its old result (`changed (was FAIL with 05e35d1)`): neither is a result of the report's build
+  (`MarkText`; AC4's old fail was once recorded as a new one, 2026-12-19). Read and
   written on the writer thread (`Storage::ReadAddonFile`, `Storage::Post` with a key), never on
   the render thread; a change is saved a second later, and on unload. A file that can't be read
   is never overwritten: the window says so and nothing is saved until it's fixed or deleted.

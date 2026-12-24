@@ -130,13 +130,24 @@ namespace
         r.Checks["AA12"] = {EResult::Skip, "", "abc", "0000000000000000"}; // marked against older text
         const std::string rep = Report(t, r, "b4d140a, 2026-12-02 07:53 UTC");
         CHECK(rep == "Build: b4d140a, 2026-12-02 07:53 UTC   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:\r\n"
-                     "A1 ok  A1b FAIL (did it?):  AA12 changed  B7  [A1b: no Filters folder]\r\n"
+                     "A1 ok (with abc)  A1b FAIL (with abc) (did it?):  AA12 changed (was skip with abc)  B7  [A1b: no Filters folder]\r\n"
                      "Nexus log warnings:\r\n");
         // The window fills in the Nexus version and the languages; the game's language stays for the tester.
         const std::string full = Report(t, r, "abc", "0.15.2.0", "de, addon de", "Wine 9.0 on Linux 6.8.0");
         CHECK(full.find("Build: abc   Nexus version: 0.15.2.0   System: Wine 9.0 on Linux 6.8.0   "
                         "Nexus and addon language: de, addon de   Game language:\r\n") == 0);
         CHECK(Report(t, r, "abc", "", "").find("Nexus version: (Nexus version)") != std::string::npos); // not known: kept
+        // Marks made with the report's own build don't name it.
+        CHECK(full.find("A1 ok  A1b FAIL (did it?):  AA12 changed (was skip)  B7  [") != std::string::npos);
+        // AC4, 2026-12-19: a fail from an older build, against older text, isn't a new fail.
+        Results old;
+        old.Checks["AA12"] = {EResult::Fail, "two lines", "05e35d1, 2026-12-18 01:41 UTC", "0000000000000000"};
+        old.Checks["A1"]   = {EResult::Pass, "", "8f37fc8, 2026-12-18 09:00 UTC", t.Sessions[0].Checks[0].Hash}; // same commit, built again
+        old.Checks["A1b"]  = {EResult::Pass, "", "", t.Sessions[0].Checks[1].Hash};                             // no build saved
+        const std::string later = Report(t, old, "8f37fc8, 2026-12-19 20:51 UTC");
+        CHECK(later.find("A1 ok  A1b ok (did it?):  AA12 changed (was FAIL with 05e35d1)  B7  [") != std::string::npos);
+        old.Checks["A1b"] = {EResult::None, "a note only", "05e35d1, 2026-12-18 01:41 UTC", ""};
+        CHECK(Report(t, old, "8f37fc8").find("A1b (with 05e35d1) (did it?):") != std::string::npos);
         CHECK(HostInfo::FormatVersion(0x0001000FUL, 0x00020003UL) == "1.15.2.3");
         CHECK(HostInfo::FormatVersion(0xFFFFFFFFUL, 0UL) == "65535.65535.0.0");
         CHECK(Done(r, t.Sessions[0].Checks[0]) && Done(r, t.Sessions[0].Checks[1]));
