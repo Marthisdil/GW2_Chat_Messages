@@ -57,6 +57,7 @@ void RunTextQueueTests();
 void RunPackTests();
 void RunSchemaTests();
 void RunShareCodeTests();
+void RunLicencesTests();
 void RunScreenshotModeTests();
 void RunCharPickerTests();
 void RunChatLookTests();
@@ -117,6 +118,7 @@ int main()
     RunPackTests();
     RunSchemaTests();
     RunShareCodeTests();
+    RunLicencesTests();
     RunScreenshotModeTests();
     RunCharPickerTests();
     RunChatLookTests();

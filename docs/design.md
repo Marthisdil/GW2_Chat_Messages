@@ -915,6 +915,27 @@ its own box.
   untrusted input; `"notes_seen"` is read as a string and anything that isn't a version counts
   as none.
 
+## Licence notices in the DLL
+
+Built 2026-12-24 (owner, for the release after 2026.12.17.1920). The updater and the Nexus library
+ship only the DLL, and the MIT licence and the SIL Open Font License ask for their notices to go
+with every copy, so the notices are in the DLL itself.
+
+- **Built in** as resource type `LICENCE`: `THIRD-PARTY-NOTICES.txt` (`IDR_NOTICES`) and the two
+  fonts' licences, `resources/fonts/LICENSE-JuliaMono.txt` and `LICENSE-MPLUS1p.txt`. A new
+  library or font: add it to the notices, and its licence file here if it has its own.
+- **Licences**, a link under the version at the end of every settings tab (our window and Nexus'
+  page), opens a window of its own (`###chatmsg_licences`, starts at 700 x 520, remembers its
+  place, closed at each start) with the three files under their names, as they are: in English,
+  not translated (the window's own texts are). Their lines aren't wrapped; a big text size scrolls
+  sideways. One of our windows the error window stays in front of.
+- **Render-thread budget:** nothing while it's closed. The texts are drawn straight from the
+  loaded DLL (`BuiltInText`, looked up on the click), never copied, and unwrapped, so ImGui skips
+  the lines out of view.
+- **Advanced option:** no: licence notices are for everyone.
+- `tests/LicencesTests.cpp`: the files are embedded, plain ASCII, short lines, and name every
+  submodule and font.
+
 ## Settings window
 
 *(Built 2026-11-28; in `Ui.cpp`: `DrawSettings`, `DrawSettingsWindow`, `GearButton`.)*

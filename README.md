@@ -238,6 +238,9 @@ both texts. The first release, 2026.12.09.0548, was published under the GPLv3 al
 that licence. The libraries in `vendor/` (Dear ImGui, nlohmann/json, the Nexus and MumbleLink
 headers) keep their own MIT licences.
 
+The notices and licences of everything built in are also in the addon itself: **Licences**, at the
+end of every settings tab.
+
 The special character window's built-in font ("Chat Symbols", `resources/fonts/symbols.ttf`) isn't
 under the LGPL. It's a modified version of parts of two fonts and stays under their licence, the
 [SIL Open Font License 1.1](https://openfontlicense.org):

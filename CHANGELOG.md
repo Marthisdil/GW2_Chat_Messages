@@ -43,6 +43,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   is for, when it starts, and so on. It's never typed into chat. It shows in grey when you hover
   the chain in its on-screen window or in the quick menu, the library's search finds it, and it's
   exported and imported with the chain.
+- **The licences of what's built in, in the game.** The end of every settings tab has a
+  **Licences** link: it shows the notices and licences of the open source code and fonts the addon
+  uses. They now travel in the addon's one file.
 
 ### Changed
 - **No Send one line at random in chains.** The box isn't shown for a chain's macros any more: a
@@ -78,7 +81,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - **Undo stays in its own message.** Ctrl+Z in a line's message box could bring back text from
   the macro you had edited before. It now only undoes changes to the message you're in.
-- **Help texts that were out of date.** The help for **Wait until I've finished typing in chat**,
+- **Help texts that were out of date.** The tour now says that **Preview** shows how your lines
+  will read in chat. The help for **Wait until I've finished typing in chat**,
   the **Send log**'s first line, the cooldown and **Where it's active** texts and **Only active**
   now mention on-screen buttons; both search boxes say they also look in notes; the map list's
   help says it's fetched again after a game update; and nothing calls **Raw text** a tab any more.

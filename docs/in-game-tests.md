@@ -124,7 +124,7 @@ current build.
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
+| 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
 | 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | Not run yet | Before |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
@@ -1021,7 +1021,8 @@ Features many players use, and the Advanced options box with it off (the default
 ### Y. The Settings window (before release)
 
 Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). Y5 and Y7
-are due again and Y10 is new (2026-12-22): Advanced options have their own tab.
+are due again and Y10 is new (2026-12-22): Advanced options have their own tab. Y11 is new
+(2026-12-24): the licences of what's built in.
 
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
@@ -1079,6 +1080,19 @@ K) and **Advanced options** off:
 - tick the box: the note and its button are gone, and **Send now** works. Another error (New > Folder
   with a name that's taken) has no such button.
 Try it in German once (session Q): the button and the tab's rows fit and wrap.
+
+**Y11. Licences.** *(new, 2026-12-24)* With **Advanced options** off, then on, at the end of any
+tab:
+- **Licences** is under the **ArenaNet's macro policy** link, underlined like it; hovering it shows
+  the hand and a tooltip. Click it in our Settings window, then on Nexus' page: each time a
+  **Licences** window opens in front, and no web page opens;
+- it has two lines at the top and a box that scrolls: `THIRD-PARTY-NOTICES.txt`,
+  `LICENSE-JuliaMono.txt` and `LICENSE-MPLUS1p.txt`, one under the other, each to its last line, with no `?`
+  or boxes in the text;
+- at the biggest text size the box scrolls sideways too and no line is cut off for good; the
+  window can be resized and moved, and **X** closes it. After a reload it's closed;
+- **General** > **Take the tour**: the *Send now and Preview* step says that Preview "shows how
+  they'll read in chat".
 
 ### AR. The library's order (before release)
 
@@ -1784,7 +1798,7 @@ AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
-Y5  Y7  Y10
+Y5  Y7  Y10  Y11
 AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):
