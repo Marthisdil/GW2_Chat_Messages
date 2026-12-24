@@ -2287,7 +2287,9 @@ What the second PR settled beyond the design above.
   first, and a click meant for what's gone does nothing). The half second counts from when the box can be seen.
 - **Used up only when sent:** `SendStarted` marks the box busy, `PollSender` reports the end
   (`SendEnded`), and `StepBoxes` frees a busy box whose send ended without a report (a held macro that was dropped or
-  refused): the turn stays. A schedule edited meanwhile makes that send count for nothing.
+  refused): the turn stays. A schedule edited meanwhile makes that send count for nothing. A click held while chat
+  is open is dropped ("You cancelled it.") when its box is closed (**Cancel all...**) or its schedule
+  changes before chat closes (`TickChatWait`, `s_ChatWaitBox`).
 - **Width:** a box stays as wide as its widest text so far, so its buttons don't move from state to state; a
   line longer than 240 px (at the default text size) wraps. It grows downwards from its top left corner. Its first place
   is near the middle where no other box is, then it's kept.

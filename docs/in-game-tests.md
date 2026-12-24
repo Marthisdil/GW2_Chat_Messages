@@ -1023,7 +1023,8 @@ button (an alert), and the box is still due with "2/3". Close chat, click **Send
 **AV7. Waiting for chat.** Tick **Wait until I've finished typing in chat**. With `Advert` due and
 chat open, click **Send**: the waiting box shows and the scheduled box's buttons are faded. Close chat:
 it's sent, and only then the box counts down. Again, and click **Cancel** in the waiting box: nothing is
-sent and the box is still due.
+sent and the box is still due. Once more, and with chat still open use **Cancel all...** (AV14): the waiting box
+goes too, and nothing is sent when chat closes.
 
 **AV8. Hours.** Set `Advert` to **Only between**, from 2 minutes from now for an hour, **Every day**. Open its box:
 "Starts ..." with a greyed **Start**. When the hours begin: it pulses and **Start** can be clicked;

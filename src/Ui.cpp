@@ -1423,6 +1423,7 @@ namespace
     int              s_WaitForChatSec = ChatWait::kDefaultDelaySec; // settings.json "wait_for_chat_sec"
     ChatWait::Waiter s_ChatWait;
     ChatWait::Result s_ChatWaitNow;              // this frame's answer, for the box
+    bool             s_ChatWaitBox = false;      // held for a click in a scheduled macro's box
     std::string      s_ChatWaitName;             // the held macro's name (for the box and the alerts)
     uint64_t         s_ChatWaitGen    = ~0ull;   // s_TreeGen when we last looked the macro up
     bool             s_ChatWaitExists = true;    // it was still in the library then
@@ -1542,6 +1543,7 @@ namespace
             {
                 const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // "Chain: macro", as the send log names it
                 s_ChatWaitName   = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
+                s_ChatWaitBox    = aFrom == ESendFrom::Box || aFrom == ESendFrom::BoxStart;
                 s_ChatWaitGen    = ~0ull; // looked up again on the next tick
                 s_ChatWaitExists = true;
                 s_ChatWaitNow    = {};
@@ -11308,6 +11310,17 @@ namespace
         {
             s_ChatWaitGen    = s_TreeGen;
             s_ChatWaitExists = s_Tree.Find(s_ChatWait.MacroId()) != nullptr; // not the trash bin
+        }
+        // Clicked in a scheduled macro's box, and that box was closed (Cancel all) or its schedule
+        // changed since: the click was for a turn that's gone, so it doesn't go out.
+        if (s_ChatWaitBox && s_ChatWaitExists)
+        {
+            const ScheduleBoxes::Box* b = s_Boxes.Find(s_ChatWait.MacroId());
+            if (!b || !b->Busy)
+            {
+                ChatWaitDropped(s_ChatWait.Drop(ChatWait::EDrop::Cancelled, now), false);
+                return;
+            }
         }
         ChatWait::Facts f;
         f.ChatOpen    = ChatOpen();
