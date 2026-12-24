@@ -7383,7 +7383,7 @@ namespace
         return true;
     }
 
-    // A row that opens in place, without the pin menu (the Chains row and folders of chains).
+    // A row that opens in place, without the pin menu (the Chains and Scheduled rows and the folders in them).
     bool ChainsFolderRow(const char* aLabel, const ImVec4& aColour, FolderList& aState)
     {
         const ImGuiID id = ImGui::GetID("##folder");
@@ -7399,6 +7399,27 @@ namespace
         return nowOpen;
     }
 
+    // The Chains or Scheduled row, or a folder in them: it opens in place in the quick menu window
+    // (aInPlace), or is a sub-menu in the Quick Access menu (nullptr). aDraw draws what's in it.
+    template <typename F>
+    void DrawMenuSection(const char* aName, const ImVec4& aColour, FolderList* aInPlace, F&& aDraw)
+    {
+        if (aInPlace)
+        {
+            if (!ChainsFolderRow(aName, aColour, *aInPlace)) return;
+            aDraw();
+            ImGui::TreePop();
+            return;
+        }
+        ImGui::PushStyleColor(ImGuiCol_Text, aColour);
+        // SEC-052: only a name with "##" is copied, not every folder every frame.
+        const bool open = ImGui::BeginMenu(LabelText::NeedsFix(aName) ? LabelText::Label(aName).c_str() : aName);
+        ImGui::PopStyleColor();
+        if (!open) return;
+        aDraw();
+        ImGui::EndMenu();
+    }
+
     // The chains and folders of chains in aFolder that have a macro active here. aInPlace: the
     // quick menu window (rows open in place); nullptr: the Quick Access menu (sub-menus).
     void DrawMenuChainsIn(const Node& aFolder, const Here& aHere, FolderList* aInPlace)
@@ -7410,25 +7431,7 @@ namespace
             if (!n.IsFolder() || !HasActiveMacros(n, aHere)) continue;
             ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
             if (n.IsChain()) DrawMenuChain(n, aHere, busy);
-            else if (aInPlace)
-            {
-                if (ChainsFolderRow(n.Name.c_str(), FolderColourVec(n), *aInPlace))
-                {
-                    DrawMenuChainsIn(n, aHere, aInPlace);
-                    ImGui::TreePop();
-                }
-            }
-            else
-            {
-                ImGui::PushStyleColor(ImGuiCol_Text, FolderColourVec(n));
-                const bool open = ImGui::BeginMenu(LabelText::NeedsFix(n.Name) ? LabelText::Label(n.Name).c_str() : n.Name.c_str());
-                ImGui::PopStyleColor();
-                if (open)
-                {
-                    DrawMenuChainsIn(n, aHere, nullptr);
-                    ImGui::EndMenu();
-                }
-            }
+            else DrawMenuSection(n.Name.c_str(), FolderColourVec(n), aInPlace, [&] { DrawMenuChainsIn(n, aHere, aInPlace); });
             ImGui::PopID();
         }
     }
@@ -7439,25 +7442,7 @@ namespace
         const Node& chains = s_Tree.Chains();
         if (!HasActiveMacros(chains, aHere)) return;
         ImGui::PushID("##menuchains");
-        if (aInPlace)
-        {
-            if (ChainsFolderRow(T("Chains"), kChainsColor, *aInPlace))
-            {
-                DrawMenuChainsIn(chains, aHere, aInPlace);
-                ImGui::TreePop();
-            }
-        }
-        else
-        {
-            ImGui::PushStyleColor(ImGuiCol_Text, kChainsColor);
-            const bool open = ImGui::BeginMenu(T("Chains"));
-            ImGui::PopStyleColor();
-            if (open)
-            {
-                DrawMenuChainsIn(chains, aHere, nullptr);
-                ImGui::EndMenu();
-            }
-        }
+        DrawMenuSection(T("Chains"), kChainsColor, aInPlace, [&] { DrawMenuChainsIn(chains, aHere, aInPlace); });
         ImGui::PopID();
     }
 
@@ -7514,15 +7499,43 @@ namespace
     const std::string& BoxWhen(const ScheduleBoxes::Box& aBox); // below, with the boxes
     void ButtonTipLines(const Node& aMacro);                    // below, with the on-screen buttons
 
+    // The rows' schedules in words, kept until the library or the language changes, and at most
+    // kCacheRefreshSec.
+    struct ScheduleTitles
+    {
+        std::unordered_map<uint64_t, std::string> Texts; // by macro id
+        uint64_t                                  Gen  = ~0ull;
+        double                                    At   = -1.0;
+        const Localization::Catalog*              Lang = nullptr;
+    };
+    ScheduleTitles s_MenuScheduleTitles;
+
+    const std::string& MenuScheduleOf(const Node& aMacro)
+    {
+        ScheduleTitles& t = s_MenuScheduleTitles;
+        const double now = ImGui::GetTime();
+        if (t.Gen != s_TreeGen || t.Lang != Localization::Active() || now < t.At || now - t.At >= kCacheRefreshSec)
+        {
+            t.Texts.clear();
+            t.Gen  = s_TreeGen;
+            t.At   = now;
+            t.Lang = Localization::Active();
+        }
+        const auto hit = t.Texts.find(aMacro.Id);
+        if (hit != t.Texts.end()) return hit->second;
+        return t.Texts.emplace(aMacro.Id, Schedule::Title(aMacro.Schedule, s_12Hours, true)).first->second;
+    }
+
     void DrawMenuScheduledMacro(const Node& n, const Here& aHere)
     {
         const ScheduleBoxes::Box* box = s_Boxes.Find(n.Id);
         const bool active = IsActiveHere(n, aHere);
         ImVec4 color = ChannelColorVec(n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel);
         if (!active) color.w *= kDimAlpha;
-        const std::string when = box ? BoxWhen(*box) : Schedule::Title(n.Schedule, s_12Hours, true);
+        const std::string& when = box ? BoxWhen(*box) : MenuScheduleOf(n);
         ImGui::PushStyleColor(ImGuiCol_Text, color);
-        const bool clicked = ImGui::MenuItem(LabelText::Label(n.Name).c_str(), when.c_str(), box != nullptr, n.Schedule.IsSet()) &&
+        const bool clicked = ImGui::MenuItem(LabelText::NeedsFix(n.Name) ? LabelText::Label(n.Name).c_str() : n.Name.c_str(), when.c_str(),
+                                             box != nullptr, n.Schedule.IsSet()) &&
                              PressStartedOnItem();
         ImGui::PopStyleColor();
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
@@ -7553,19 +7566,7 @@ namespace
             if (n.IsFolder() && !QuickLists::HasActive(n, nullptr)) continue;
             ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
             if (n.IsMacro()) DrawMenuScheduledMacro(n, aHere);
-            else if (aInPlace)
-            {
-                if (ChainsFolderRow(n.Name.c_str(), FolderColourVec(n), *aInPlace))
-                {
-                    DrawMenuScheduledIn(n, aHere, aInPlace);
-                    ImGui::TreePop();
-                }
-            }
-            else if (BeginFolderMenu(n, n.Name.c_str(), false))
-            {
-                DrawMenuScheduledIn(n, aHere, nullptr);
-                ImGui::EndMenu();
-            }
+            else DrawMenuSection(n.Name.c_str(), FolderColourVec(n), aInPlace, [&] { DrawMenuScheduledIn(n, aHere, aInPlace); });
             ImGui::PopID();
         }
     }
@@ -7576,25 +7577,7 @@ namespace
         const Node& top = s_Tree.Scheduled();
         if (ScheduledCount() == 0) return;
         ImGui::PushID("##menuscheduled");
-        if (aInPlace)
-        {
-            if (ChainsFolderRow(T("Scheduled"), kScheduledColor, *aInPlace))
-            {
-                DrawMenuScheduledIn(top, aHere, aInPlace);
-                ImGui::TreePop();
-            }
-        }
-        else
-        {
-            ImGui::PushStyleColor(ImGuiCol_Text, kScheduledColor);
-            const bool open = ImGui::BeginMenu(T("Scheduled"));
-            ImGui::PopStyleColor();
-            if (open)
-            {
-                DrawMenuScheduledIn(top, aHere, nullptr);
-                ImGui::EndMenu();
-            }
-        }
+        DrawMenuSection(T("Scheduled"), kScheduledColor, aInPlace, [&] { DrawMenuScheduledIn(top, aHere, aInPlace); });
         ImGui::PopID();
     }
 
@@ -9268,8 +9251,8 @@ namespace
     }
 
     // Once a frame, after the sender's result and the held macro were looked at: a few compares while no
-    // box is open. The states are checked once a second, and the library's macros looked up only
-    // after it changed.
+    // box is open. The states are checked once a second, and the macros in Scheduled looked up only
+    // after the library or a box changed.
     void StepBoxes()
     {
         if (!s_Boxes.Empty())
@@ -9375,7 +9358,6 @@ namespace
     // have included, so it doesn't change with its state or the map.
     float BoxWidth(BoxWin& w, const ScheduleBoxes::Box& aBox, float aTitleX)
     {
-        using ScheduleBoxes::EState;
         const ImGuiStyle& style = ImGui::GetStyle();
         const float font = ImGui::GetFontSize();
         const auto textW = [](const std::string& s) { return UiFont::OneLineWidth(s.c_str()); };
@@ -9496,6 +9478,49 @@ namespace
         return look;
     }
 
+    // The first place near the middle that no other box is at.
+    size_t FreeBoxSlot(uint64_t aId, QuickWindow::Vec aSize, QuickWindow::Vec aScreen, float aStep)
+    {
+        size_t slot = 0;
+        for (; slot < 9; slot++)
+        {
+            const QuickWindow::Vec at = OnScreenButtons::DefaultPos(slot, aSize, aScreen, aStep);
+            const bool taken = std::any_of(s_BoxWins.begin(), s_BoxWins.end(), [&](const auto& kv) {
+                return kv.first != aId && std::fabs(kv.second.Win.Pos.X - at.X) < aStep * 0.5f &&
+                       std::fabs(kv.second.Win.Pos.Y - at.Y) < aStep * 0.5f;
+            });
+            if (!taken) break;
+        }
+        return slot;
+    }
+
+    // The title row: the grip, the macro's name and the turn. The grip (aDragged) and the row
+    // (TitleHeld) drag the box. aLeft: where the box's contents start. Returns how wide they are.
+    float BoxTitleRow(const ScheduleBoxes::Box& aBox, BoxWin& aWin, const Node& aMacro, bool aActive, bool aBlocked, float aLeft, bool& aDragged)
+    {
+        ButtonWin& w = aWin.Win;
+        if (!aBox.Locked)
+        {
+            GripHandle("##grip", ImGui::GetFrameHeight(), true);
+            aDragged = ImGui::IsItemActive();
+            if (ImGui::IsItemHovered() && !aDragged) ImGui::SetTooltip("%s", T("Drag to move the box."));
+            ImGui::SameLine();
+        }
+        FitTitle(w, aMacro.Name);
+        const ImVec2 title = ImGui::GetCursorScreenPos();
+        const float  width = BoxWidth(aWin, aBox, title.x - aLeft);
+        const float  textY = title.y + std::floor((ImGui::GetFrameHeight() - ImGui::GetTextLineHeight()) * 0.5f);
+        ImGui::InvisibleButton("##title", ImVec2(std::max(1.0f, aLeft + width - title.x), ImGui::GetFrameHeight()));
+        w.TitleHeld = !aBox.Locked && ImGui::IsItemActive() && (w.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
+        if (!w.TitleHeld && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) BoxTooltip(aBox, aMacro, aActive, aBlocked, false);
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddText(ImVec2(title.x, textY), ImGui::GetColorU32(ImGuiCol_Text), w.Title.c_str());
+        if (!aWin.Count.empty())
+            dl->AddText(ImVec2(std::floor(aLeft + width - ImGui::CalcTextSize(aWin.Count.c_str()).x), textY),
+                        ImGui::GetColorU32(ImGuiCol_Text), aWin.Count.c_str());
+        return width;
+    }
+
     // One box's window: placed, moved and settled unseen like an on-screen button's. Returns what was
     // clicked; nothing is changed or sent while it's drawn (ApplyBoxAct does it after).
     EBoxAct DrawBox(const ScheduleBoxes::Box& aBox, BoxWin& bw, const Here& aHere)
@@ -9510,16 +9535,7 @@ namespace
         {
             w.Appearing = OnScreenButtons::kAppearFrames;
             bw.Guard.NotDrawn();
-            if (!aBox.Place.Valid) // the first place near the middle that no other box is at
-                for (bw.Slot = 0; bw.Slot < 9; bw.Slot++)
-                {
-                    const QuickWindow::Vec at = OnScreenButtons::DefaultPos(bw.Slot, w.Size, screen, step);
-                    const bool taken = std::any_of(s_BoxWins.begin(), s_BoxWins.end(), [&](const auto& kv) {
-                        return kv.first != aBox.Id && std::fabs(kv.second.Win.Pos.X - at.X) < step * 0.5f &&
-                               std::fabs(kv.second.Win.Pos.Y - at.Y) < step * 0.5f;
-                    });
-                    if (!taken) break;
-                }
+            if (!aBox.Place.Valid) bw.Slot = FreeBoxSlot(aBox.Id, w.Size, screen, step);
         }
         w.LastFrame = ImGui::GetFrameCount();
         const bool hidden = w.Appearing > 0;
@@ -9562,27 +9578,8 @@ namespace
             if (hidden) bw.Guard.NotDrawn(); // the half second counts from when it can be seen
             const bool counts = bw.Guard.Counts(ImGui::GetIO().MouseClickedTime[ImGuiMouseButton_Left]);
 
-            // The title row: the grip, the macro's name and the turn. The grip and the row drag it.
-            bool dragged = false;
-            if (!aBox.Locked)
-            {
-                GripHandle("##grip", ImGui::GetFrameHeight(), true);
-                dragged = ImGui::IsItemActive();
-                if (ImGui::IsItemHovered() && !dragged) ImGui::SetTooltip("%s", T("Drag to move the box."));
-                ImGui::SameLine();
-            }
-            FitTitle(w, n.Name);
-            const ImVec2 title = ImGui::GetCursorScreenPos();
-            const float  width = BoxWidth(bw, aBox, title.x - left);
-            const float  textY = title.y + std::floor((ImGui::GetFrameHeight() - ImGui::GetTextLineHeight()) * 0.5f);
-            ImGui::InvisibleButton("##title", ImVec2(std::max(1.0f, left + width - title.x), ImGui::GetFrameHeight()));
-            w.TitleHeld = !aBox.Locked && ImGui::IsItemActive() && (w.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
-            if (!w.TitleHeld && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) BoxTooltip(aBox, n, active, blocked, false);
-            ImDrawList* dl = ImGui::GetWindowDrawList();
-            dl->AddText(ImVec2(title.x, textY), ImGui::GetColorU32(ImGuiCol_Text), w.Title.c_str());
-            if (!bw.Count.empty())
-                dl->AddText(ImVec2(std::floor(left + width - ImGui::CalcTextSize(bw.Count.c_str()).x), textY),
-                            ImGui::GetColorU32(ImGuiCol_Text), bw.Count.c_str());
+            bool        dragged = false; // by its grip
+            const float width   = BoxTitleRow(aBox, bw, n, active, blocked, left, dragged);
 
             // When, and that it isn't set for this map.
             ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width + 1.0f);
@@ -15046,6 +15043,7 @@ void Ui::Shutdown()
     s_ChainSyncSeen.clear();
     s_MenuChainSearch = ChainSearch{};
     s_MenuScheduledSearch = ScheduledSearch{};
+    s_MenuScheduleTitles  = ScheduleTitles{};
     FlushBoxes(); // a click in the last frame is saved; Storage writes the settings after this
     ResetBoxes();
     s_BoxSound = false;
