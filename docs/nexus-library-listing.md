@@ -56,7 +56,11 @@ the author didn't declare, so declare honestly:
 
 ## Page content
 
-Paste as the page's text (it's plain Markdown).
+Raidcore's editor (TinyMCE) doesn't take Markdown, so paste from the HTML copy,
+[nexus-library-listing-tinymce.html](nexus-library-listing-tinymce.html): open it in a web
+browser, press Ctrl+A then Ctrl+C, and paste into the editor. If the editor has a **Source code**
+(`<>`) button, you can paste the file's text there instead. A change to the text below goes into
+that file too.
 
 ---
 
