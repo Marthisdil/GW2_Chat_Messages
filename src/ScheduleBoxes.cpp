@@ -216,9 +216,10 @@ namespace ScheduleBoxes
 
     bool CanSend(const Box& b) { return !b.Busy && (b.State == EState::Ready || b.State == EState::Due); }
 
-    bool CanSkip(const Box& b)
+    bool CanSkip(const Box& b) { return !b.Busy && HasSkip(b); }
+
+    bool HasSkip(const Box& b)
     {
-        if (b.Busy) return false;
         if (b.State == EState::Waiting || b.State == EState::Due) return true;
         return b.Times.UsesDays() && b.Times.Days != EDays::Once;
     }

@@ -106,7 +106,8 @@ namespace ScheduleBoxes
     };
 
     bool CanSend(const Box& aBox); // the main button does something: Ready or Due, and not being sent
-    bool CanSkip(const Box& aBox); // Skip is there (nothing to skip to: before Start for Once or without hours)
+    bool HasSkip(const Box& aBox); // Skip is there (nothing to skip to: before Start for Once or without hours)
+    bool CanSkip(const Box& aBox); // ... and its macro isn't being sent
     // Whether a box that's hidden until due shows now.
     bool ShowsNow(const Box& aBox);
     // The turn in its title ("3/10"), 0 when the schedule has no "at most N times".
