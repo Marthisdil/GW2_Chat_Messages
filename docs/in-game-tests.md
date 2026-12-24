@@ -77,6 +77,10 @@ passed with `44fe326` (2026-12-13). **AT** (the special character window, new 20
 **Before** as well: it changes the message box every player types in and adds a font to Nexus'.
 It passed with `81c6e37` (2026-12-24).
 
+**Release 2026.12.24.1435:** the owner decided on 2026-12-24 that the checks still open don't hold it up.
+The last two sessions marked **Before** moved to **Can wait**: **Y** (Y5, Y7, Y10, Y11) and **AR**
+(AR2 to AR10; AR1 passed). They, and the report form's checks (N4, AI3 to AI7), are still to run.
+
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
 about looks. A failed check that comes up after the release is fixed in the next release like
@@ -124,8 +128,8 @@ current build.
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
-| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Before |
+| 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Can wait |
+| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
@@ -890,7 +894,7 @@ sub-folder `Sub` and a macro `Junk` (one line) inside `Sub`.
 
 Features many players use, and the Advanced options box with it off (the default).
 
-### Y. The Settings window (before release)
+### Y. The Settings window
 
 Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). Y5 and Y7
 are due again and Y10 is new (2026-12-22): Advanced options have their own tab. Y11 is new
@@ -966,7 +970,7 @@ tab:
 - **General** > **Take the tour**: the *Send now and Preview* step says that Preview "shows how
   they'll read in chat".
 
-### AR. The library's order (before release)
+### AR. The library's order
 
 New (2026-12-17). The library is sorted A-Z by itself; **Arrange the library by hand** (gear >
 Library tab, under *How macros look*, off by default) gives the old drag-and-sort back. Start with

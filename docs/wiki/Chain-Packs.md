@@ -32,8 +32,8 @@ Take any packs you like. None of them needs another.
 | Janthir Wilds | [janthir-wilds.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/janthir-wilds.json) | 6 | 30 |
 | Visions of Eternity | [visions-of-eternity.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/visions-of-eternity.json) | 4 | 21 |
 
-You need version 2026.12.17.1920 or newer. The note on each chain (start times and sources) only
-shows in versions released after that one.
+You need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
+shows from version 2026.12.24.1435 on.
 
 ## Import a pack
 
