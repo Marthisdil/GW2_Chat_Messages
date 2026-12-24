@@ -691,9 +691,11 @@ from their Content Terms of Use; re-check it when a new expansion is named.
 - **Wait for CI (owner, 2026-11-25):** never ask whether a PR is merged while its CI is still
   running or failing. All green: ask. Still running (normal runs take 7-12 minutes): say so and
   check again when the user asks. Failing: fix it on the branch first. CI runs once per PR
-  commit and skips a PR that only changes docs that aren't built in or tested (owner,
-  2026-12-10; the list is in `build.yml`): with no run, there's nothing to wait for, so ask
-  straight away. A branch without a PR builds only by hand (`gh workflow run build.yml --ref
+  commit and skips a PR that only changes docs (owner, 2026-12-10; `CHANGELOG.md` and
+  `docs/macros.schema.json` still run it; the list is in `build.yml`): with no run, there's
+  nothing to wait for, so ask straight away. The tests read `docs/in-game-tests.md` and
+  `docs/screenshots.md`, but these skip CI too (owner, 2026-12-24): run `tools\run_tests.ps1`
+  before a PR that changes either. A branch without a PR builds only by hand (`gh workflow run build.yml --ref
   <branch>`). The build job stops
   itself after 30 minutes (`timeout-minutes` in `.github/workflows/build.yml`); a run that hit
   it or hangs is re-run (`gh run rerun`) or cancelled only on the user's OK.

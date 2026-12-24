@@ -2,19 +2,18 @@ name: Build
 
 # Once per pull request commit (it used to run on push too, so every commit built twice), and
 # by hand ("Run workflow") for a branch without a pull request. Skipped when a pull request only
-# changes docs that aren't built into the DLL or read by the tests: the paths below, in order
-# (a later line wins). Built in or tested: CHANGELOG.md (What's new), docs/in-game-tests.md and
-# docs/screenshots.md (the test checklists' lists, read by tests/ChecklistTests.cpp), and
-# docs/macros.schema.json (tests/SchemaTests.cpp, tools/check_schema.ps1). Nothing requires this
-# check on main, so a skipped run never blocks a merge.
+# changes docs: the paths below, in order (a later line wins). Docs that still run it: CHANGELOG.md
+# (built in as What's new) and docs/macros.schema.json (tests/SchemaTests.cpp,
+# tools/check_schema.ps1). docs/in-game-tests.md and docs/screenshots.md are read by the tests too
+# (tests/ChecklistTests.cpp), but don't run it (owner, 2026-12-24): run tools\run_tests.ps1 before
+# a pull request that changes them. Nothing requires this check on main, so a skipped run never
+# blocks a merge.
 on:
   pull_request:
     paths:
       - '**'
       - '!docs/**'
       - '!**.md'
-      - 'docs/in-game-tests.md'
-      - 'docs/screenshots.md'
       - 'docs/macros.schema.json'
       - 'CHANGELOG.md'
   workflow_dispatch:
