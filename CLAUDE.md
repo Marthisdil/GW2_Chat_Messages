@@ -639,6 +639,11 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   `docs/nexus-library-listing.md` against the new changelog section and updates it for new or
   changed major features, or says "Raidcore listing: no change" in its body. After the release is
   published, remind the owner to paste the page content into the Raidcore page if it changed.
+  **The HTML copy (owner, 2026-12-24):** `docs/nexus-library-listing-tinymce.html` is the same page
+  content for Raidcore's TinyMCE editor, and it's the file the owner pastes from. Every change to
+  the "Page content" section of `docs/nexus-library-listing.md` updates it in the same commit:
+  same text, headings, lists, links, images and bold, and nothing else from that file. Keep it a
+  plain HTML fragment in ASCII (`&rsaquo;`, `&ndash;`, `&#9733;` ...).
 
 ## Building (local notes)
 
