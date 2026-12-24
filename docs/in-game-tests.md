@@ -101,7 +101,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ2, AJ5 and AJ6 to re-test (2026-12-23: how the clipboard is checked and put back). AJ13 to AJ15 new (2026-12-22: the setting that clears a picture or a file) and AJ16 new (2026-12-23: only HTML on it), not run yet. Done: AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ13 to AJ15 (new, 2026-12-22: the setting that clears a picture or a file) and AJ16 (new, 2026-12-23: only HTML on it) to finish: reported as passed with `11a9624` (2026-12-24), but its Nexus log has no cleared clipboard, no refusal with the clear setting on and no game restart. Done: AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
@@ -110,7 +110,7 @@ current build.
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
 | 12 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | X15 to run (new, 2026-12-22: the lists come from a folder); X16 to X18 to run after it (new, 2026-12-23: the screenshot mode); X9 to re-test after X15 (2026-12-22: open windows stay when Advanced options go off). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Can wait |
+| 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). | Done |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
@@ -125,7 +125,7 @@ current build.
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
-| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | Not run yet | Before |
+| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 to finish: passed with `11a9624` (2026-12-24) up to its game restart. The rest not run yet | Before |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
@@ -242,23 +242,8 @@ with a Ctrl+V the addon presses through Windows: the one place it does. These ch
 it never disturbs your keys or loses your clipboard. Everything goes to **Say** in your home
 instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Before each send, copy
 `my own text` in Notepad, unless the check says otherwise; after it, press Ctrl+V in Notepad to
-see what's on the clipboard.
-
-**AJ2. Sending it.** *(re-test, 2026-12-23: how the clipboard is checked and put back, SEC-079 and SEC-080)* **Send now** on `Paste`: chat opens, `/s ` is typed, the message appears
-and is sent: ★ ♥ → show in Say. Notepad's Ctrl+V gives `my own text`. Then set the hotkey
-Ctrl+Shift+F2 on `Paste` and press it (let go normally): sent the same way, and your clipboard
-is back. Afterwards Tab still targets, and Ctrl, Shift and Alt aren't stuck (Ctrl+click and
-Shift+click do what they normally do). Pass if both send, the clipboard is back both times, and
-no key is stuck.
-
-**AJ5. An empty clipboard.** *(re-test, 2026-12-23: how the clipboard is checked and put back, SEC-079 and SEC-080)* Clear the clipboard (Win+V, **Clear all**; or restart the PC
-and copy nothing), then send `Paste`: it's sent, and afterwards Notepad's Ctrl+V pastes
-nothing. Pass if it's sent and the clipboard is empty again.
-
-**AJ6. Text from other programs.** *(re-test, 2026-12-23: how the clipboard is checked and put back, SEC-079 and SEC-080)* Copy a sentence in Windows 11 Notepad and send `Paste`: sent,
-and the sentence is back. Copy a sentence from a web page in Edge or Chrome and send again: sent,
-and the sentence is back (as plain text: its formatting is gone). Pass if both send and the
-text is back.
+see what's on the clipboard. **Send `Paste` itself:** a macro without `★` or another such character is
+typed, never looks at the clipboard, and is sent whatever is on it.
 
 **AJ13. A picture, the setting off.** *(new, 2026-12-22: todo 1g)* With **Advanced
 options** off, press Win+Shift+S and take a picture of anything, then send `Paste` with **Send
@@ -290,15 +275,18 @@ same with Shift held for 3 seconds after clicking **Send now**. Untick
 **Advanced options** and send `Paste`: refused as in AJ13; tick it again: the setting is still
 ticked. Restart the game: still ticked. Untick it when you're done.
 
-**AJ16. Only HTML on the clipboard.** *(new, 2026-12-23: SEC-081)* Run this in a PowerShell window (it puts
-web formatting without plain text on the clipboard):
-`powershell -NoProfile -Sta -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.Clipboard]::SetText('<b>only HTML</b>', 'Html')"`.
-Send `Paste`: refused, chat doesn't open, and the error says the clipboard holds something that isn't
-plain text. Run the command again, tick the clear setting (AJ14) and send: still refused, and it
-ends with "It wasn't cleared for you because there's text on it too.". Untick it again.
+**AJ16. Only HTML on the clipboard.** *(new, 2026-12-23: SEC-081)* It uses the macro `Paste` (with `★`).
+- Untick the clear setting (AJ14). Run this in a PowerShell window (it puts web formatting without
+  plain text on the clipboard):
+  `powershell -NoProfile -Sta -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.Clipboard]::SetText('<b>only HTML</b>', 'Html')"`.
+  Send `Paste`: refused, chat doesn't open, and the error says the clipboard holds something that
+  isn't plain text.
+- Tick the clear setting, run the command again and send `Paste`: still refused, and the error now
+  ends with "It wasn't cleared for you because there's text on it too.". Untick it again.
 
 Every other AJ check passed (AJ1, AJ4, AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
-`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13): their text is in
+`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13; AJ2, AJ5 and AJ6 again with `11a9624`,
+2026-12-24): their text is in
 [Done](#done-passed-checks).
 
 ### AK. Typing in the addon's text fields (before release)
@@ -351,91 +339,14 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 
 ### X. Frame recorder and test checklists
 
-Every X check but X9 passed (X6 with `b01dbfd`): their text is in [Done](#done-passed-checks). X9 is
-due again (2026-12-22), and X15 to X18 are new: run X15 first, the windows are empty until it's done.
+Every X check passed (X6 with `b01dbfd`; X9 again and X15 to X18 in an earlier game session, build not
+noted): their text is in [Done](#done-passed-checks).
 
 Only in a build made on your own PC: a DLL from GitHub (any release, or a CI artifact) doesn't
 have them. A local build has them whatever the version says (Dev, Beta or Rel); after the
 first release (a Rel version), re-check X1 on a local build. Turn **Advanced options** on (options page,
 Advanced tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
-
-**X15. The lists come from a folder.** *(new, 2026-12-22)* With this build loaded for the first
-time, open **In-game tests** (options page, Advanced tab):
-- it has no list, asks for the folder and shows only **Choose folder...**. Click it: Windows' own
-  folder window opens in front of the game, which keeps running behind it (no freeze). Click the
-  game: it takes keys and clicks as normal, no key is stuck, and the button now says **Show the
-  folder window**, which brings that window back in front. Cancel it: nothing changes;
-- click **Choose folder...** again and pick the repository's `docs` folder: the window shows the
-  folder, `in-game-tests.md` with when it last changed (UTC), and the sessions. Marks you made
-  with an older build are still there. **Screenshots needed** has its list too;
-- change the text of a check that you marked, in `docs\in-game-tests.md`, save, and click
-  **Reload**: the new text shows without a new DLL, and the check says its text changed. Undo
-  the change and close and open the window: the old text is back, with its mark;
-- **Copy report** and paste it: under the Build line, a `List: in-game-tests.md, last changed ...`
-  line has the same date as the window;
-- choose a folder without the two files: a red line says `in-game-tests.md` isn't in this folder,
-  and the list read before stays. Choose `docs` again: the red line goes;
-- restart the game and open the window: the folder is remembered. Click **Choose folder...**, leave
-  Windows' window open and unload the addon in Nexus: that window closes and the game goes on as
-  normal. Load the addon again: both windows still open and work.
-
-If you play with the game in true full screen, say what happens when the folder window opens.
-Under Wine or Proton, say whether it opens at all.
-
-**X16. The screenshot mode, there and back.** *(new, 2026-12-23)* Make a backup first (gear >
-Backups > **Back up now**). Move the library window and the settings window somewhere you'll
-recognise and give them an odd size. Now click this check's **Copy** button and paste the command in
-a PowerShell window, which stays open until the end (don't copy it again later: in the demo library
-it names the demo folder):
-`Set-Location -LiteralPath <addon> ; Get-Item macros.json, settings.json | % { $_.Name, $_.LastWriteTime, (Get-FileHash $_).Hash }`.
-- click **Use the demo library**: the window says to reload, and your own library is still there.
-  Unload the addon and run the command again (Up arrow, Enter): these hashes and dates are the
-  starting point;
-- load the addon: the library is the demo one, and **Screenshots needed** opens by itself and
-  says that screenshot mode is on. Your picture ticks are still there;
-- rename a demo macro, change the text size, make a backup and an export. Unload, load: still the
-  demo library, with your change. Then click **Set up this group** in group 2 and unload;
-- run the command again (Up arrow): both hashes **and** both dates are the same as at the starting point;
-- load the addon, click **Back to my own library**, unload and load: your own library, settings,
-  hotkeys and favourites are back, the demo changes aren't in them, and the library and settings
-  windows are where you put them, with their odd size. Restart the game: still so, and
-  `screenshot_mode.json` is gone from the addon folder.
-
-**X17. The screenshot mode when something goes wrong.** *(new, 2026-12-23)* After X16. Each time, your own library
-must be the one that comes back, with your windows in their places:
-- **a normal restart:** with the demo library in use, close the game normally and start it again.
-  Say which library you get: the demo one if Nexus unloads its addons when the game closes, else
-  your own with a line in **Screenshots needed** that the last run didn't end cleanly. Both are fine;
-- **a crash:** with the demo library in use, end `Gw2-64.exe` in Task Manager and start the game:
-  your own library, and that line;
-- **no demo folder:** click **Use the demo library**, unload, rename the addon folder's `demo` folder,
-  load: your own library, and a line that the demo folder was missing. Rename it back;
-- **a broken one:** the same, but put `x` in front of the text in `demo\macros.json`: the same line;
-- **changed your mind:** click **Use the demo library**, then **Stay in my own library**, and reload:
-  your own library.
-
-**X18. Set up this group.** *(new, 2026-12-23)* With the demo library in use, click **Set up this
-group** in groups 1 to 4 and 6 to 9, one after another. Each time compare with the group's first line
-and rows in the list: the right macros are there, the **Advanced options** box is as asked, and the
-windows are fully on the screen, not over the Screenshots needed window's button. Also:
-- group 1: the welcome shows; after **Not now**, What's new opens with the newest release's notes;
-- group 4, with Advanced options on, then group 2: the box is off and Screenshots needed stays open;
-- group 6: the on-screen buttons and the chain window are there;
-- group 8: the Restore tab lists three backups and a safety copy;
-- group 9: everything is in German but the Screenshots needed window; group 2 brings English back;
-- groups 5 and 10 have no button and say so;
-- **In-game tests** opened during a demo run still has your marks.
-
-**X9. The Screenshots needed window.** *(re-test, 2026-12-22: open windows stay when Advanced options go off)* Open **Screenshots needed** (from
-the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
-group by group with what to set up first, each with its number, file name and what it shows (and
-the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
-pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
-Open **In-game tests** too, then turn Advanced options off: both windows stay open and still take
-marks, while their buttons, the Quick Access entries, the frame recorder and the character lab's
-window go. Close one: it can't be opened again until the box is ticked. Restart the game: both
-are closed.
 
 ### L. Final checks
 
@@ -1787,8 +1698,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
-AJ2  AJ5  AJ6  AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15  AJ16
-X15 (any stuck key or freeze around the folder window?):  X16 (were both hashes and dates the same?):  X17 (which library after a normal game restart, and after the forced close?):  X18 (which group's set-up was off?):  X9
+AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15  AJ16
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -1847,8 +1757,11 @@ Progress table.
 | AH7 | Answered | `643d72d` | E4a (`/p abc`, a line break, `def`): the box switched to party chat and showed `abc def`; the line break became a space and nothing was sent. E4b (250 characters): the ruler stopped at 199, the same limit as typing. |
 | AH8 | Passed | `643d72d` | The "Char lab" log lines came with the report. |
 | AJ1 | Passed | `107273f` | The editor's red lines, Advanced options off and on. |
+| AJ2 | Passed after a re-test | `11a9624` | Sent with Send now and the hotkey, the clipboard back both times, no key stuck (after SEC-079 and SEC-080). |
 | AJ3 | Passed | `a5a22d0` | Keys held: it waited for F2, refused after 2 s with F2 or the right mouse button held, nothing sent or pasted, no key stuck. |
 | AJ4 | Passed | `107273f` | A picture and a file on the clipboard refused, nothing lost. Note: the error text shows on screen, but may be cut off at smaller resolutions (owner, 2026-12-13; to look into). |
+| AJ5 | Passed after a re-test | `11a9624` | An empty clipboard: sent, and empty again afterwards. |
+| AJ6 | Passed after a re-test | `11a9624` | Text copied in Windows 11 Notepad and in a browser: sent, and the text is back. |
 | AJ7 | Passed | `107273f` | Kept out of clipboard history. |
 | AJ8 | Passed | `a5a22d0` | Two pasted lines in order, and a whisper with a typed name and a pasted message; the clipboard back after each. |
 | AJ9 | Passed after a fix | `6baa4ee` | Ctrl+V as a game key: with Dodge on Ctrl+V (bindings saved), Send now on a pasted line was refused and named the action. It pasted with `a5a22d0`: the check used the key files' previous read (fixed in PR #218). |
@@ -1930,6 +1843,11 @@ Progress table.
 | AD8 | Passed | `9b2c948` | The Welcome (random) example. |
 | X11 | Passed | `9b2c948` | Copy buttons for the PowerShell commands in the In-game tests window. |
 | X14 | Passed after a re-test | `9b2c948` | Searching while you change things: a changed line, a renamed folder, the quick menu, a hotkey in another language (re-tested with `rally`). |
+| X15 | Passed | - | The lists come from a folder. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
+| X16 | Passed | - | The screenshot mode, there and back. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
+| X17 | Passed | - | The screenshot mode when something goes wrong. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
+| X18 | Passed | - | Set up this group. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
+| X9 | Passed after a re-test | - | The Screenshots needed window. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
 | L1 | Passed | `2ca43dd` | Game input after everything: movement, skills, Tab, modifier combos, hotkeys' own game actions, mouse, camera and chat; no key stuck. |
 | L2 | Passed | `2ca43dd` | Unloading while sending `Long` and while a map name is looked up; five unloads and loads with nothing sending. |
 | L3 | Passed | `2ca43dd` | Unloading within a second of a rename and a text size change: both kept. |
@@ -2544,6 +2462,83 @@ clears). Type rally back in: it's found again. Rename a folder to `Zebra stripes
 found. Open the quick menu, search `zebra`: the macros in it that are active here are listed.
 Change the language (Settings > **Look and language**) and search a hotkey's name as it's shown
 in that language (German: `Strg`): the hotkey macros are found.
+
+**X15. The lists come from a folder.** With this build loaded for the first
+time, open **In-game tests** (options page, Advanced tab):
+- it has no list, asks for the folder and shows only **Choose folder...**. Click it: Windows' own
+  folder window opens in front of the game, which keeps running behind it (no freeze). Click the
+  game: it takes keys and clicks as normal, no key is stuck, and the button now says **Show the
+  folder window**, which brings that window back in front. Cancel it: nothing changes;
+- click **Choose folder...** again and pick the repository's `docs` folder: the window shows the
+  folder, `in-game-tests.md` with when it last changed (UTC), and the sessions. Marks you made
+  with an older build are still there. **Screenshots needed** has its list too;
+- change the text of a check that you marked, in `docs\in-game-tests.md`, save, and click
+  **Reload**: the new text shows without a new DLL, and the check says its text changed. Undo
+  the change and close and open the window: the old text is back, with its mark;
+- **Copy report** and paste it: under the Build line, a `List: in-game-tests.md, last changed ...`
+  line has the same date as the window;
+- choose a folder without the two files: a red line says `in-game-tests.md` isn't in this folder,
+  and the list read before stays. Choose `docs` again: the red line goes;
+- restart the game and open the window: the folder is remembered. Click **Choose folder...**, leave
+  Windows' window open and unload the addon in Nexus: that window closes and the game goes on as
+  normal. Load the addon again: both windows still open and work.
+
+If you play with the game in true full screen, say what happens when the folder window opens.
+Under Wine or Proton, say whether it opens at all.
+
+**X16. The screenshot mode, there and back.** Make a backup first (gear >
+Backups > **Back up now**). Move the library window and the settings window somewhere you'll
+recognise and give them an odd size. Now click this check's **Copy** button and paste the command in
+a PowerShell window, which stays open until the end (don't copy it again later: in the demo library
+it names the demo folder):
+`Set-Location -LiteralPath <addon> ; Get-Item macros.json, settings.json | % { $_.Name, $_.LastWriteTime, (Get-FileHash $_).Hash }`.
+- click **Use the demo library**: the window says to reload, and your own library is still there.
+  Unload the addon and run the command again (Up arrow, Enter): these hashes and dates are the
+  starting point;
+- load the addon: the library is the demo one, and **Screenshots needed** opens by itself and
+  says that screenshot mode is on. Your picture ticks are still there;
+- rename a demo macro, change the text size, make a backup and an export. Unload, load: still the
+  demo library, with your change. Then click **Set up this group** in group 2 and unload;
+- run the command again (Up arrow): both hashes **and** both dates are the same as at the starting point;
+- load the addon, click **Back to my own library**, unload and load: your own library, settings,
+  hotkeys and favourites are back, the demo changes aren't in them, and the library and settings
+  windows are where you put them, with their odd size. Restart the game: still so, and
+  `screenshot_mode.json` is gone from the addon folder.
+
+**X17. The screenshot mode when something goes wrong.** After X16. Each time, your own library
+must be the one that comes back, with your windows in their places:
+- **a normal restart:** with the demo library in use, close the game normally and start it again.
+  Say which library you get: the demo one if Nexus unloads its addons when the game closes, else
+  your own with a line in **Screenshots needed** that the last run didn't end cleanly. Both are fine;
+- **a crash:** with the demo library in use, end `Gw2-64.exe` in Task Manager and start the game:
+  your own library, and that line;
+- **no demo folder:** click **Use the demo library**, unload, rename the addon folder's `demo` folder,
+  load: your own library, and a line that the demo folder was missing. Rename it back;
+- **a broken one:** the same, but put `x` in front of the text in `demo\macros.json`: the same line;
+- **changed your mind:** click **Use the demo library**, then **Stay in my own library**, and reload:
+  your own library.
+
+**X18. Set up this group.** With the demo library in use, click **Set up this
+group** in groups 1 to 4 and 6 to 9, one after another. Each time compare with the group's first line
+and rows in the list: the right macros are there, the **Advanced options** box is as asked, and the
+windows are fully on the screen, not over the Screenshots needed window's button. Also:
+- group 1: the welcome shows; after **Not now**, What's new opens with the newest release's notes;
+- group 4, with Advanced options on, then group 2: the box is off and Screenshots needed stays open;
+- group 6: the on-screen buttons and the chain window are there;
+- group 8: the Restore tab lists three backups and a safety copy;
+- group 9: everything is in German but the Screenshots needed window; group 2 brings English back;
+- groups 5 and 10 have no button and say so;
+- **In-game tests** opened during a demo run still has your marks.
+
+**X9. The Screenshots needed window.** Open **Screenshots needed** (from
+the options page or Quick Access): it lists the pictures still needed or waiting on a retake,
+group by group with what to set up first, each with its number, file name and what it shows (and
+the retake's reason). Tick two as taken: the count changes, and **Copy the list of taken
+pictures** copies their numbers and file names. Unload and load the addon: the ticks are kept.
+Open **In-game tests** too, then turn Advanced options off: both windows stay open and still take
+marks, while their buttons, the Quick Access entries, the frame recorder and the character lab's
+window go. Close one: it can't be opened again until the box is ticked. Restart the game: both
+are closed.
 
 **L1. Game input after everything.** Movement keys, skills, Tab targeting, Shift/Ctrl/Alt combos,
 the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
@@ -3312,3 +3307,19 @@ open, and enable it again: no crash, and it opens again.
 while the window is open: it closes, and the **Will send** list shows ★ as ★. Back to **Lines**:
 type in `Say`'s message, click `Two`, click in its first message and press **Ctrl+Z** a few times:
 nothing from `Say` appears.
+
+**AJ2. Sending it.** **Send now** on `Paste`: chat opens, `/s ` is typed, the message appears
+and is sent: ★ ♥ → show in Say. Notepad's Ctrl+V gives `my own text`. Then set the hotkey
+Ctrl+Shift+F2 on `Paste` and press it (let go normally): sent the same way, and your clipboard
+is back. Afterwards Tab still targets, and Ctrl, Shift and Alt aren't stuck (Ctrl+click and
+Shift+click do what they normally do). Pass if both send, the clipboard is back both times, and
+no key is stuck.
+
+**AJ5. An empty clipboard.** Clear the clipboard (Win+V, **Clear all**; or restart the PC
+and copy nothing), then send `Paste`: it's sent, and afterwards Notepad's Ctrl+V pastes
+nothing. Pass if it's sent and the clipboard is empty again.
+
+**AJ6. Text from other programs.** Copy a sentence in Windows 11 Notepad and send `Paste`: sent,
+and the sentence is back. Copy a sentence from a web page in Edge or Chrome and send again: sent,
+and the sentence is back (as plain text: its formatting is gone). Pass if both send and the
+text is back.
