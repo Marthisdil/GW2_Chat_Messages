@@ -1988,8 +1988,8 @@ change (one walk of the Chains tree and the bin), never per frame.
 ## Scheduled macros
 
 *(Designed with the owner 2026-12-23, from the todo list (section 4, "Reminder box for a macro",
-first added 2026-11-24 as "Scheduled and repeating macros"). Two PRs: "Building it" below. **PR 1,
-the library side, was built 2026-12-24** ("As built" at the end); the boxes aren't built yet.)*
+first added 2026-11-24 as "Scheduled and repeating macros"). **Built 2026-12-24** in two PRs, the
+library side (PR #331) and the boxes: "As built" at the end says what each settled.)*
 
 A **scheduled macro** has times. When one comes, a small box on the screen offers a big **Send**
 button, and the player clicks it. **Nothing is ever sent without a click**: ArenaNet's macro policy
@@ -2219,7 +2219,9 @@ reason. The same macro's missed turns in a row count up in one entry, so a forgo
 
 ### Building it
 
-1. **PR 1, the library side (built 2026-12-24):** the tree, format 3, the schema, the Schedule section, moving and copying, the trash
+Both built 2026-12-24.
+
+1. **PR 1, the library side:** the tree, format 3, the schema, the Schedule section, moving and copying, the trash
    bin, search, order, import, export and share codes. **Open box** isn't there yet, so no
    release between the two PRs.
 2. **PR 2, the boxes:** the turns and states, the boxes, the quick menu, **New** > **Button**, the send
@@ -2264,9 +2266,51 @@ What the build settled beyond the design above. The wiki pages and the changelog
 - **Recently sent** can hold a scheduled or a chain's macro; neither can be pinned from there.
 - **Frame rate:** the tree is searched, sorted and counted with the other two, by the same caches
   (keyed on `s_TreeGen`); the row's schedule text is only built for rows that are drawn.
-- **For PR 2:** `Schedule::Setting` holds what the turns need, `IsSet()` says whether a box may open,
-  and `"scheduled_boxes"` and `"scheduled_sound"` aren't read or written yet.
+### As built: the boxes (2026-12-24)
 
+What the second PR settled beyond the design above.
+
+- **Where it is:** the turns, runs, states, `"scheduled_boxes"`, the texts and the press rule are in a module of
+  their own, `src/ScheduleBoxes.*` (`List`, `PressGuard`; no Nexus, ImGui or windows.h), so `Schedule.*` stays
+  the schedule itself. `Ui.cpp` draws the boxes (`DrawBox`), checks them once a second (`StepBoxes`)
+  and does what was clicked after drawing (`ApplyBoxAct`). **`ApplyBoxAct` is the only place that starts a send
+  from a box**, and only for a click; the module itself can't send.
+- **The look (owner, 2026-12-24, from drawn examples):** a due box has a gold border, pulsing for 5
+  seconds and then steady until it's answered, and a taller **Send** filled gold with dark text; the thin bar in its first
+  line's channel colour stays. A box that isn't due has a plain border and a button in the theme's
+  colour. Name and turn count on top, then one line saying when, "Not set for this map" in yellow under
+  it, the button, **Skip** at the left and **Cancel** at the right. A waiting box has no big button and
+  doesn't show the map line.
+- **A click** needs all of: the press began on the button (SEC-071); the box's buttons (`BoxLook`: state,
+  turn, day, Force, blocked, being sent), place and size were the same for 0.5 s before the press and still are
+  at the release (`PressGuard`); and nothing moved on in the last second (the clock is looked at again
+  first, and a click meant for what's gone does nothing). The half second counts from when the box can be seen.
+- **Used up only when sent:** `SendStarted` marks the box busy, `PollSender` reports the end
+  (`SendEnded`), and `StepBoxes` frees a busy box whose send ended without a report (a held macro that was dropped or
+  refused): the turn stays. A schedule edited meanwhile makes that send count for nothing.
+- **Width:** a box stays as wide as its widest text so far, so its buttons don't move from state to state; a
+  line longer than 240 px (at the default text size) wraps. It grows downwards from its top left corner. Its first place
+  is near the middle where no other box is, then it's kept.
+- **The turn count** is the turn the box is on: Due that turn, Waiting the coming one, before Start 1.
+- **Pulse and sound** come when hours begin or a turn is due, not on opening nor when a run ends into
+  **Ready**, and wait until the box can be seen (a loading screen, hidden boxes). The sound is played on the
+  writer thread.
+- **Hide until due:** opening a hidden box (**Open box**, the quick menu) shows it until it next becomes ready
+  or due; after that it hides again by itself.
+- **After a restart:** turns that passed while the game was closed aren't in the count toward "at most N
+  times". A Once that had begun and whose hours passed also gives the one missed entry.
+- **Clocks:** marks are local times, so on the day the clocks go back a mark that comes twice counts
+  once, and hours whose start is skipped keep their length. The PC's clock set back by 5 seconds or more
+  makes an unanswered turn wait for its moment again; answered turns stay answered. After several
+  missed days (the PC asleep) each run gives one missed entry. **Skip** before Start goes at most 366 days ahead.
+- **Send log:** missed turns count up in that macro's newest entry, wherever it is in the list, so two boxes
+  can't push the rest out by turns.
+- **Quick menu:** rows of scheduled macros without a schedule are greyed, ones not set for this map faded (a click still opens
+  the box), and open ones have a tick.
+- **`"scheduled_boxes"`:** `[{"id": "<16 hex digits>", "locked": bool, "hide_until_due": bool, "x", "y",
+  "screen_w", "screen_h", "day": "YYYY-MM-DD", "turns": 3}]`; `turns` only once Start was sent. Read
+  strictly: at most 50, ids of macros in Scheduled with a schedule, each once; a wrong field is as if it
+  weren't there; nothing read from it can start a run or send.
 ## Character counter
 
 *(Built 2026-11-21 from the todo item; levels in `ChatLine::LengthLevel`, tested in

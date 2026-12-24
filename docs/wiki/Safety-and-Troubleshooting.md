@@ -82,6 +82,8 @@ this section and runs the check.
 | A text box is open in game | You were typing in chat or another text box. Close it and try again, or tick **Wait until I've finished typing in chat** in the settings ([Sending macros](Sending-Macros#waiting-until-youve-finished-typing)). |
 | ... wasn't sent: you changed map / chat was open too long | A macro waiting for you to finish typing was dropped. Send it again. |
 | ... is waiting for chat. Cancel it first. | Another macro is waiting for you to finish typing. Wait for it, or click **Cancel** in its box. |
+| ... has no schedule, so its box can't be opened | Pick its times in the **Schedule** section of its editor first (see [Scheduled macros](Scheduled-Macros#the-schedule)). |
+| You can have up to 50 on-screen buttons and boxes together | Untick a button or cancel a scheduled macro's box you don't need. |
 | A Shift, Ctrl, Alt or Windows key is held down | Release it and try again. |
 | Already sending a macro | Wait for it to finish. |
 | Chat closed while typing | You clicked away or pressed Escape. Send it again. |

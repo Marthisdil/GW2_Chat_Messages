@@ -30,8 +30,12 @@ window) have a link to the macro policy at the bottom, under the version number 
 ## How the addon fits
 
 - **You start every send.** A macro is sent only when you press its hotkey, pick it in the quick
-  menu, click its on-screen button or click **Send now**. Nothing is sent on a timer, on a game
-  event, or while you're away.
+  menu, click its on-screen button, click **Start** or **Send** in a scheduled macro's box, or click
+  **Send now**. Nothing is sent on a timer, on a game event, or while you're away.
+- **A schedule only reminds you.** A [scheduled macro](Scheduled-Macros) has times, but when one
+  comes, all that happens is that a box on your screen shows a **Send** button (with a sound, if you
+  want one). The macro goes out when you click it, once, and every repeat needs a new click. If you're
+  away, nothing is sent, and the turn is listed as missed.
 - **One press, one macro.** A press (or a click on an on-screen button) sends that macro's lines
   once, then stops. Presses that come while a macro is still being sent are ignored, never queued.
 - **Chat only.** The addon opens chat, types the text and presses Enter. It doesn't use skills,
@@ -42,7 +46,7 @@ window) have a link to the macro policy at the bottom, under the version number 
 
 - automate gameplay of any kind, or anything that should be a skill, a movement or an action;
 - send messages while you're away from the keyboard (AFK), or keep sending to keep yourself
-  "active";
+  "active" (so don't use another program to click a scheduled macro's box for you);
 - spam chat, flood a channel or harass other players (ArenaNet's
   [Code of Conduct](https://www.arena.net/en/legal/code-of-conduct) applies to everything you
   send);

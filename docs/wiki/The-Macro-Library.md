@@ -101,6 +101,8 @@ Examples
 - **New** > **Chained macro** makes a new chain under **Chains** at the bottom of the tree: it asks
   for a name ("New chain name:"), and puts the chain into the selected folder of chains, or at the
   top of Chains (see [Chained macros](Chained-Macros#making-chains-and-folders)).
+- **New** > **Scheduled macro** makes a macro with times under **Scheduled**: a box on the screen
+  reminds you and your click sends it (see [Scheduled macros](Scheduled-Macros)).
 - When you create or rename a folder, the name box also has **Active in:** PvE, WvW, PvP: the
   game modes everything in the folder is limited to (see
   [Filters on folders](Filters#filters-on-folders)).
@@ -108,7 +110,7 @@ Examples
 ![The New folder name box with "Active in:"](../images/new-folder-modes.png)
 
 <!-- screenshot: new-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the toolbar's New menu open, with Macro, Folder, Button and Chained macro, and the mouse over Chained macro so its tooltip shows.*
+> 📷 *Screenshot to come: the toolbar's New menu open, with Macro, Folder, Button, Chained macro and Scheduled macro, and the mouse over Chained macro so its tooltip shows.*
 
 ### Folder colours
 
@@ -182,6 +184,9 @@ Right-click any item in the tree for:
   out; hover one to see why.
 - **Move to chain...** / **Copy to chain...** (macros): put the macro, or a copy of it, into a
   chain (see [Chained macros](Chained-Macros#putting-macros-in-a-chain)).
+- **Move to Scheduled...** / **Copy to Scheduled...** (macros): put the macro, or a copy of it, under
+  **Scheduled** to give it times (see [Scheduled macros](Scheduled-Macros#making-a-scheduled-macro)).
+  A scheduled macro's menu has **Open box**.
 - **Make a chain from this folder** (folders): a new chain under **Chains** with a copy of every
   macro inside, in order; the folder isn't changed.
 - **Export**: copy a [share code](Share-Codes) for Discord, save as a .json or .txt file, or copy
@@ -205,7 +210,7 @@ the top level, and a new chain to the top of Chains).
 
 ## Chains
 
-Just above the trash bin, a light blue **Chains** entry holds your **chains**: lists of macros in
+Near the bottom of the tree, a light blue **Chains** entry holds your **chains**: lists of macros in
 an order of your own, for things like a meta train. Right-click it for **New chain** or **New
 folder for chains**. Macros in a chain have no hotkey, so they're only sent in order, when you
 send them, one at a time, from the chain's small on-screen window (**Prev**, **Next** and a button
@@ -215,6 +220,18 @@ them, with a step-by-step example.
 
 <!-- screenshot: chains-tree.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list.*
+
+## Scheduled
+
+Between **Chains** and the trash bin, a pale green **Scheduled** entry holds your **scheduled macros**:
+macros with times, like every 15 minutes in the evening, or Thursdays at 7:15 pm. **Open box** puts a small box on the screen
+that reminds you when it's time, and your click sends the macro. Nothing is sent by itself. They have no
+hotkey. Right-click the entry for **New scheduled macro**, **New folder** and **Cancel all...** (closes every
+open box). Drag a macro onto it, or use **Move to Scheduled...** / **Copy to Scheduled...**. See
+[Scheduled macros](Scheduled-Macros) for everything about them, with examples.
+
+<!-- screenshot: scheduled-tree.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the tree with Scheduled open: a folder with two scheduled macros, each row with its schedule.*
 
 ## Trash bin
 
@@ -241,7 +258,7 @@ The trash bin is never exported, and isn't imported from someone else's `macros.
 ## How the library is ordered
 
 The library is **sorted A-Z** by itself: at every level, folders come first and then macros (in
-**Chains**, folders, then chains). Case and accents don't matter, and numbers go in number order:
+**Chains**, folders, then chains; **Scheduled** is like the library). Case and accents don't matter, and numbers go in number order:
 "Boss 2" comes before "Boss 10". A new, renamed, moved or imported item takes its place on its
 own, and the [quick menu](Sending-Macros#the-quick-menu-window) and the on-screen folder windows
 show the same order. Never sorted: the macros inside a chain (they're in sending order), a
@@ -308,8 +325,10 @@ everything above applies.
 The buttons are in groups:
 
 - **New**: a menu with **Macro** and **Folder** (they go into the selected folder; the line under
-  the toolbar says which), **Button** (a button on the screen for a macro or folder you have)
-  and **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)).
+  the toolbar says which), **Button** (a button on the screen for a macro or folder you have),
+  **Chained macro** (a new chain under **Chains**, see [Chained macros](Chained-Macros)) and
+  **Scheduled macro** (a macro with times under **Scheduled**, see
+  [Scheduled macros](Scheduled-Macros)).
 - **Expand all** / **Collapse all**, and **Sort A-Z** (only with **Arrange the library by hand**
   ticked, after asking: see [How the library is ordered](#how-the-library-is-ordered)): sorts
   every folder, folders first and then macros, each alphabetically. It sorts folders of chains

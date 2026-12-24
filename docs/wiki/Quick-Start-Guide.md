@@ -1,7 +1,7 @@
 # Quick start guide
 
 This page takes you from installing the addon to sending your first macro, with a hotkey, the
-quick menu, an on-screen button and a chain. It shows the **default setup** (the **Advanced
+quick menu, an on-screen button, a chain and a scheduled macro. It shows the **default setup** (the **Advanced
 options** box off). Each step ends with a link to the full page if you want more.
 
 ## 1. Install it
@@ -121,6 +121,21 @@ at the bottom of the tree.
 > 📷 *Screenshot to come: the chain window for Example: Battle in Tarir on step 2/6.*
 
 More: [Chained macros](Chained-Macros).
+
+## 9. Get reminded with a scheduled macro
+
+A **scheduled macro** has times, for something like a squad advert every 15 minutes or a guild rally on
+Thursdays. A box on the screen reminds you; nothing is sent until you click.
+
+1. Click **New** > **Scheduled macro**, name it and write its line.
+2. Pick its times in the **Schedule** section, then click **Open box**.
+3. Click **Start** in the box to send the first message. When the box turns gold, click **Send** for the
+   next one, or **Skip**. **Cancel** turns it off.
+
+<!-- screenshot: scheduled-box-due.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a due box with its gold border and Send button.*
+
+More: [Scheduled macros](Scheduled-Macros).
 
 ## Where to find the rest
 

@@ -47,6 +47,14 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      never survive any route in (`FitSection`, `StripForScheduled`); and that a library with anything in Scheduled is
      saved as format 3, so an older build can't save over it. **A schedule never sends anything**: it
      may only lead to a box the player has to click.
+   - **The open boxes** (since 2026-12-24, `"scheduled_boxes"` in `settings.json`,
+     `ScheduleBoxes::List::FromJson`): check that at most 50 are read, an id only as 16 hex digits of
+     a macro in Scheduled with a valid schedule, each once; that a wrong place, day or turn count is ignored;
+     that extreme dates, times and counts can't overflow or loop long (`kMaxDaysAhead`,
+     `kMaxTurnCount`); and that nothing in it opens a box as **Due** for a turn that passed, or sends. **Only
+     `ApplyBoxAct` in `Ui.cpp` may use `ESendFrom::Box` and `BoxStart`**, for a click that passed
+     `OnScreenButtons::PressStartedIn` and `ScheduleBoxes::PressGuard`: report any path from a timer,
+     a restart, a map or library change, an import or a setting to `SendMacro`.
 2. **File paths:**
    - Link files (`src/LinkSync.*`): the user may type an absolute path (allowed), but no path may
      come from an imported file.

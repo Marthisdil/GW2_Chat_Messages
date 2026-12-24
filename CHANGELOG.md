@@ -5,6 +5,34 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Good to know after this update
+- **Once you make a scheduled macro, an older version of the addon opens your library read-only.**
+  Nothing is lost: update the addon again to edit. Without scheduled macros nothing changes.
+
+### Added
+- **Scheduled macros.** Give a macro times: every 15 minutes, every hour between 7:30 and 10:00 pm on
+  Mondays and Thursdays, or once at 7:15 pm. **Nothing is ever sent by itself**: when it's time, a
+  small box on the screen reminds you, and your click sends the macro.
+  - They have their own place in the library, **Scheduled**, below Chains. Make one with **New** >
+    **Scheduled macro**, or drag or copy a macro there, and pick its times in the **Schedule** section of
+    its editor. Times are your PC's local time.
+  - **Open box** puts its box on the screen, which turns the schedule on. **Start** sends the first
+    message, then the box counts down to the next one. When it's due, the box gets a gold border and a
+    big **Send** button. **Skip** leaves one out, and **Cancel** turns the schedule off.
+  - A turn you don't answer isn't sent. The next one takes its place, and the send log lists it as
+    missed. A turn only counts once the macro was really sent.
+  - Right-click a box to lock it or to hide it until it's due. Open boxes come back after a restart, and
+    nothing is sent then.
+  - On a map the macro isn't set for, the button says **Force Send**, and still works.
+  - Want a sound too? Tick **Play a sound when a scheduled macro is due** (Settings > **General**).
+  - The quick menu has a **Scheduled** row, its search finds them, and **New** > **Button** lists them. A
+    click there opens the box and never sends.
+  - Exports and share codes carry the times. An import never opens a box and never sends anything.
+
+### Changed
+- The **send log** has three new results, **Skipped**, **Missed** and **Cancelled**, for scheduled
+  macros.
+
 ## [2026.12.24.1435] - 2026-12-24 (Rel)
 
 ### Good to know after this update

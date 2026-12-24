@@ -18,7 +18,10 @@ From top to bottom:
   **Duplicate** and **Delete**. Under the name, in grey, in a few words: the folder it's in, its
   hotkey and where it's active, for example "In Examples > Basics. Hotkey Ctrl+F1. Active
   everywhere." A macro inside a [chain](Chained-Macros) also has **Make this the current step**
-  here: it makes this macro the one the chain sends next, and sends nothing.
+  here: it makes this macro the one the chain sends next, and sends nothing. A
+  [scheduled macro](Scheduled-Macros) has **Open box**, which puts its box on the screen.
+- **Schedule**, only for a scheduled macro: its times (see
+  [Scheduled macros](Scheduled-Macros#the-schedule)). It has no **Hotkey and favourite** section.
 - **Lines (n):** one row per line (see [Lines](#lines)), and **Add line** under them.
 - Three sections that fold open and closed, each showing a summary when closed:
   **Where it's active** (see [Filters](Filters)), **Hotkey and favourite**, and **Note**. A
