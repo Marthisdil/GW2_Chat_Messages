@@ -75,6 +75,7 @@ Windows), as does the full audit of the input path. **AK** (typing in the addon'
 fields, new 2026-12-12) is **Before** too: it's the one place the addon stops a game message. It
 passed with `44fe326` (2026-12-13). **AT** (the special character window, new 2026-12-23) is
 **Before** as well: it changes the message box every player types in and adds a font to Nexus'.
+It passed with `81c6e37` (2026-12-24).
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -103,7 +104,7 @@ current build.
 | 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ2, AJ5 and AJ6 to re-test (2026-12-23: how the clipboard is checked and put back). AJ13 to AJ15 new (2026-12-22: the setting that clears a picture or a file) and AJ16 new (2026-12-23: only HTML on it), not run yet. Done: AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
-| 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | B3b to re-test and B7 new (2026-12-23: Preview looks like the game's chat). B1, B3, B5 passed (`95b3a16`); B4 passed after the fix (`757aa8a`); B2 passed again and B6 passed (`c474e28`, after SEC-045). | Can wait |
+| 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
 | 9 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 10 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
 | 11 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
@@ -140,7 +141,7 @@ current build.
 | 40 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 41 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
 | 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 needs a re-test** with any build from `e88c452` on (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). The fail noted with `8f37fc8` was that same `05e35d1` mark, repeated in the later report: AC4 hasn't been run since the fix. AC5 and AC6 not run yet. | Can wait |
-| 45 | AT. Special character window | 4 | A3's `Say` and `Two`, your home instance, not in a party. AT3: the smallest and the biggest Text size. AT5: a second addon with text in Nexus' font, or Nexus' own options. AT6: Advanced options on. All new (2026-12-23). | Not run yet | Before |
+| 45 | AT. Special character window | 4 | A3's `Say` and `Two`, your home instance, not in a party. AT3: the smallest and the biggest Text size. AT5: a second addon with text in Nexus' font, or Nexus' own options. AT6: Advanced options on. All new (2026-12-23). | Done: AT1 to AT6 passed (`81c6e37`, 2026-12-24). | Done |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
 ## How to report
@@ -320,27 +321,8 @@ macros the other sessions use.
 
 ### B. Sending: does the game take our keys? (most important)
 
-Every other B check passed (B4 after the leftover-text fix in PR #142; B2 again and B6 after the code
-page fix, SEC-045): their text is in [Done](#done-passed-checks).
-
-**B3b. Preview.** *(re-test, 2026-12-23: it now looks like the game's chat)* Select `Two` and click
-**Preview** (next to **Send now**): under the buttons, on a dark panel, each line reads as in chat
-(`[S] You: ...`, `[P] You: ...`), and under it, small and grey, exactly what would be typed (`/s ...`,
-`/p ...`); nothing appears in chat. Hover a line: its number and channel. Change a line: the preview
-goes away. Preview a whisper macro: `[W] To Name: ...`, and in grey `/w Name (then Tab, then) ...`.
-Preview `Fill` with `/s {map} {random 1 6}`: the map name and a number. Preview a macro with a Current
-line `hello` (white, no tag, "(goes to the channel your chat is on)"), a Current line `/wave` ("(a chat
-command: the game shows its own text)") and `★ ready` to Say (★, not `?`, and the grey line says it's
-pasted). Preview a line over the limit once filled in (I4): the error window opens ("Clicked Preview for ...
-(nothing was sent)"), the same message Send now gives. Make the window narrow and try the smallest and
-biggest **Text size**: the lines wrap and nothing is cut off. **Close preview** hides it. Back in the
-game, keys and Tab work.
-**B7. Preview matches chat (new, 2026-12-23).** Make a macro with a line to each channel you can use
-(Say, Party, Squad, Guild, Guild 1, a whisper to a friend, and Emote `waves hello`), click **Preview** and
-then **Send now**, and compare the two: the same tags, the same order and colours that look the same,
-with **You** where chat has your name. With a commander tag, a squad line with **Broadcast** ticked reads
-`[Squad] Squad: ...` in both. Say whether the game adds an "Incoming Broadcast" line by itself.
-
+Every B check passed (B4 after the leftover-text fix in PR #142; B2 again and B6 after the code
+page fix, SEC-045; B3b again and B7 with `81c6e37`): their text is in [Done](#done-passed-checks).
 
 ### C. Whispers and Tab
 
@@ -1782,41 +1764,9 @@ Then tick **Advanced options**: the tab's own text says "editing lines as Raw te
 text file link's help. Look at the two search tooltips and **Only active** in German, French or
 Spanish too (session Q).
 
-### AT. Special character window (before release)
+### AT. Special character window
 
-New, 2026-12-23 (`docs/design.md`, "Special character picker"). **Advanced options** off, except
-AT6. It says "before release" though it's mostly looks: it changes the message box every player
-types in, and it adds a font to the ones Nexus shares between addons.
-
-**AT1. Picking.** Open `Say` and click into the middle of its message. Click the **Ω** icon beside
-the box: the window opens under the line and the text cursor is still in the box, where it was.
-Click ★, then ♥ (**Symbols** tab): both are in the message at that place, in that order (as `?` in
-the box), the window stays open, and typing a letter goes on after them. The **In chat:** line
-under the box shows the real ★ and ♥. **Ctrl+Z** takes out the letter, then ♥. Select a word and
-click →: it replaces the word. Both new characters are first in **Recent**, also after a game
-restart.
-**AT2. It arrives.** Not in a party. Make a macro with one Say line per tab, with three or four
-characters from each (typed and pasted ones, from the first and the last group), and **Send now**: every
-character shows in chat, none as a blank. Look at the largest and the smallest chat font size.
-Your clipboard's text is still there afterwards.
-**AT3. How it looks.** Go through all ten tabs: no `?`, no empty cell, nothing cut off or over
-another cell; the characters look like the ones in chat. Hover a few: large, with an English name,
-the code, and "Alt + ..." (©: `Alt + 0 1 6 9`) or "Pasted into chat (no Alt code)". Do the same at
-the smallest and the biggest **Text size**, and with the line near the bottom of the screen: the
-window is always fully on the screen and never covers the message box.
-**AT4. It closes, and the game keeps its keys.** With it open, each of these closes it: **Escape**
-(what you typed in the box stays), the **Ω** icon again, its **X**, a click on the game world, a
-click in the library's tree, and closing the library. Pick another line's icon while it's open: it
-works for that line. Remove the line it's open for: it closes. After it has closed, your movement
-keys and your chat key work at once, and with it open but no text box in use they work too.
-**AT5. Nexus' fonts.** Nexus' own windows, the game's Nexus icons and another addon look the same as
-before. The Nexus log has no line "Character picker: ... aren't in its font". Change Nexus' font size (Nexus > Options), then open the
-window again: the characters are still there. Disable the addon in Nexus with the window
-open, and enable it again: no crash, and it opens again.
-**AT6. Raw text and undo.** With **Advanced options** on, choose **Edit the lines as: Raw text**
-while the window is open: it closes, and the **Will send** list shows ★ as ★. Back to **Lines**:
-type in `Say`'s message, click `Two`, click in its first message and press **Ctrl+Z** a few times:
-nothing from `Say` appears.
+Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ## Report template
 
@@ -1824,7 +1774,6 @@ nothing from `Say` appears.
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
 AJ2  AJ5  AJ6  AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15  AJ16
-B3b  B7 (which colour or tag differed? does the game add "Incoming Broadcast"?):
 X15 (any stuck key or freeze around the folder window?):  X16 (were both hashes and dates the same?):  X17 (which library after a normal game restart, and after the forced close?):  X18 (which group's set-up was off?):  X9
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
@@ -1849,7 +1798,6 @@ AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
 Q6  Q7  Q9   Translations that read oddly:
 AA3 (theme names tried; anything hard to read?):  AA4 (colours back after a reload?):
 AC4  AC5  AC6
-AT1  AT2 (any blank? which, at which size?):  AT3 (any that looks wrong or cut off?):  AT4 (any key that didn't reach the game?):  AT5 (did another addon's text change?):  AT6
 Nexus log warnings:
 ```
 
@@ -1909,9 +1857,11 @@ Progress table.
 | B1 | Passed | `95b3a16` | Send now types `test 1` in Say and chat closes. |
 | B2 | Passed | `c474e28` | Two lines in order and channels, an emote, a 196-character line; accents, – , “ ” and € typed as code page bytes (re-tested after SEC-045). |
 | B3 | Passed | `95b3a16` | Right-click > Send now. |
+| B3b | Passed after a re-test | `81c6e37` | Preview in the game's chat look. |
 | B6 | Passed | `c474e28` | Characters the code page lacks (★ ♥ č): red line naming them (Advanced options off and on), Preview and Send now refused, chat never opened; `x!Hop` sent once they were taken out. |
 | B4 | Passed after a fix | `757aa8a` | Leftover chat text is cleared before typing (failed with `95b3a16`: `leftover/s test 1` was sent; fixed in PR #142). |
 | B5 | Passed | `95b3a16` | 4-5 lines to different channels, sent a few times: all arrive in order. |
+| B7 | Passed | `81c6e37` | Preview matches chat. Whether the game adds an "Incoming Broadcast" line by itself wasn't answered. |
 | C1 | Passed after a fix | PR #83 (`7a24eb6`) | Failed with the PR #81 build (the message after Tab was lost); fixed in PR #82 with pauses after `/w ` and Tab. Whispers send properly (ping 65-68 ms). |
 | C2 | Answered | PR #81 | The game needs Tab for whispers: a space or a pasted `/w Name message` doesn't move to the message box. |
 | C3 | Passed | PR #83 (`7a24eb6`) | The error window stays in front of the library. |
@@ -2140,6 +2090,12 @@ under their old names, and start again: your own library, no examples added.
 | AO6 | Passed | `8f37fc8` | Advanced options on. |
 | Z5 | Passed | `8f37fc8` | From a failed send (marked ok in the report; it was skipped with `05e35d1` for lack of a linked macro). |
 | AS2 | Passed | `8f37fc8` | Run one meta with the chain: ok, no notes on the meta, a wrong step or the matched waypoints (report left that blank). |
+| AT1 | Passed | `81c6e37` | Picking. |
+| AT2 | Passed | `81c6e37` | The characters arrive in chat. |
+| AT3 | Passed | `81c6e37` | How it looks. |
+| AT4 | Passed | `81c6e37` | It closes, and the game keeps its keys. |
+| AT5 | Passed | `81c6e37` | Nexus' fonts. |
+| AT6 | Passed | `81c6e37` | Raw text and undo (Advanced options on). |
 
 **A4. The line editor.** On `Two`:
 - *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
@@ -3294,3 +3250,51 @@ the tree), **New** > **Macro**: the name pop-up opens, and the macro goes to the
 **New** > **Folder**: refused in the error window, "Clicked New > Folder with ... selected", and
 "Folders can be nested at most 6 levels deep."; **New** > **Macro** there works. Delete what you
 made.
+
+**B3b. Preview.** Select `Two` and click
+**Preview** (next to **Send now**): under the buttons, on a dark panel, each line reads as in chat
+(`[S] You: ...`, `[P] You: ...`), and under it, small and grey, exactly what would be typed (`/s ...`,
+`/p ...`); nothing appears in chat. Hover a line: its number and channel. Change a line: the preview
+goes away. Preview a whisper macro: `[W] To Name: ...`, and in grey `/w Name (then Tab, then) ...`.
+Preview `Fill` with `/s {map} {random 1 6}`: the map name and a number. Preview a macro with a Current
+line `hello` (white, no tag, "(goes to the channel your chat is on)"), a Current line `/wave` ("(a chat
+command: the game shows its own text)") and `★ ready` to Say (★, not `?`, and the grey line says it's
+pasted). Preview a line over the limit once filled in (I4): the error window opens ("Clicked Preview for ...
+(nothing was sent)"), the same message Send now gives. Make the window narrow and try the smallest and
+biggest **Text size**: the lines wrap and nothing is cut off. **Close preview** hides it. Back in the
+game, keys and Tab work.
+**B7. Preview matches chat (new, 2026-12-23).** Make a macro with a line to each channel you can use
+(Say, Party, Squad, Guild, Guild 1, a whisper to a friend, and Emote `waves hello`), click **Preview** and
+then **Send now**, and compare the two: the same tags, the same order and colours that look the same,
+with **You** where chat has your name. With a commander tag, a squad line with **Broadcast** ticked reads
+`[Squad] Squad: ...` in both. Say whether the game adds an "Incoming Broadcast" line by itself.
+
+**AT1. Picking.** Open `Say` and click into the middle of its message. Click the **Ω** icon beside
+the box: the window opens under the line and the text cursor is still in the box, where it was.
+Click ★, then ♥ (**Symbols** tab): both are in the message at that place, in that order (as `?` in
+the box), the window stays open, and typing a letter goes on after them. The **In chat:** line
+under the box shows the real ★ and ♥. **Ctrl+Z** takes out the letter, then ♥. Select a word and
+click →: it replaces the word. Both new characters are first in **Recent**, also after a game
+restart.
+**AT2. It arrives.** Not in a party. Make a macro with one Say line per tab, with three or four
+characters from each (typed and pasted ones, from the first and the last group), and **Send now**: every
+character shows in chat, none as a blank. Look at the largest and the smallest chat font size.
+Your clipboard's text is still there afterwards.
+**AT3. How it looks.** Go through all ten tabs: no `?`, no empty cell, nothing cut off or over
+another cell; the characters look like the ones in chat. Hover a few: large, with an English name,
+the code, and "Alt + ..." (©: `Alt + 0 1 6 9`) or "Pasted into chat (no Alt code)". Do the same at
+the smallest and the biggest **Text size**, and with the line near the bottom of the screen: the
+window is always fully on the screen and never covers the message box.
+**AT4. It closes, and the game keeps its keys.** With it open, each of these closes it: **Escape**
+(what you typed in the box stays), the **Ω** icon again, its **X**, a click on the game world, a
+click in the library's tree, and closing the library. Pick another line's icon while it's open: it
+works for that line. Remove the line it's open for: it closes. After it has closed, your movement
+keys and your chat key work at once, and with it open but no text box in use they work too.
+**AT5. Nexus' fonts.** Nexus' own windows, the game's Nexus icons and another addon look the same as
+before. The Nexus log has no line "Character picker: ... aren't in its font". Change Nexus' font size (Nexus > Options), then open the
+window again: the characters are still there. Disable the addon in Nexus with the window
+open, and enable it again: no crash, and it opens again.
+**AT6. Raw text and undo.** With **Advanced options** on, choose **Edit the lines as: Raw text**
+while the window is open: it closes, and the **Will send** list shows ★ as ★. Back to **Lines**:
+type in `Say`'s message, click `Two`, click in its first message and press **Ctrl+Z** a few times:
+nothing from `Say` appears.
