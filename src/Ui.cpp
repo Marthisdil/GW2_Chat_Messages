@@ -2061,6 +2061,13 @@ namespace
         MarkDirty();
     }
 
+    // Room for one more favourite: a count of the whole library, so not every frame.
+    bool FavouritePlaceFree()
+    {
+        static TreeValue<bool> place;
+        return place.Get([] { return QuickLists::CanAddFavourite(s_Tree); });
+    }
+
     void DrawScreenButtonBox(const Node& aNode); // below, with the on-screen buttons
 
     // Favourite: listed at the top of the quick menu, wherever you are. Pin to Favourites: at the
@@ -2078,7 +2085,7 @@ namespace
 
         row.Next(UiFont::CheckboxWidth(T("Pin to Favourites")));
         bool pin = aNode.Favourite && s_Tree.IsPinned(aNode.Id);
-        const bool canPin = pin || QuickLists::CanPin(s_Tree, aNode);
+        const bool canPin = pin || aNode.Favourite || FavouritePlaceFree(); // QuickLists::CanPin, its count kept
         if (!canPin)
         {
             ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
