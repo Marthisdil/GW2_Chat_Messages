@@ -101,7 +101,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ15: passed with `11a9624` (2026-12-24) except its step with the Chat key unbound. Done: AJ13, AJ14 and AJ16 passed (`11a9624`, 2026-12-24), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | Done: AJ13 to AJ16 passed (`11a9624`, 2026-12-24; AJ15's step with the Chat key unbound skipped), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
@@ -245,20 +245,9 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 see what's on the clipboard. **Send `Paste` itself:** a macro without `★` or another such character is
 typed, never looks at the clipboard, and is sent whatever is on it.
 
-**AJ15. What it never clears.** *(new, 2026-12-22; advanced option: clear the clipboard)* Only the step
-with the Chat key unbound is left (the rest passed with `11a9624`, 2026-12-24). The setting
-still on. Copy a few cells in Excel (or formatted text in Word; skip without either), send
-`Paste`: refused, the error ends with "It wasn't cleared for you because there's text on it too.",
-and the cells still paste. Then a picture on the clipboard and a macro with only typed lines
-(`Say`): it's sent and the picture is still there. Then `Paste` with your Chat key unbound in
-Nexus > Options > Game Keybinds: the error is about the key, and the picture is still there (bind it again). The
-same with Shift held for 3 seconds after clicking **Send now**. Untick
-**Advanced options** and send `Paste`: refused as in AJ13; tick it again: the setting is still
-ticked. Restart the game: still ticked. Untick it when you're done.
-
-Every other AJ check passed (AJ1, AJ4, AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
-`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13; AJ2, AJ5 and AJ6 again, and AJ13, AJ14
-and AJ16, with `11a9624`, 2026-12-24): their text is in
+Every AJ check passed (AJ1, AJ4, AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
+`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13; AJ2, AJ5 and AJ6 again, and AJ13
+to AJ16, with `11a9624`, 2026-12-24; one step of AJ15 skipped): their text is in
 [Done](#done-passed-checks).
 
 ### AK. Typing in the addon's text fields (before release)
@@ -1663,7 +1652,6 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
-AJ15 (the Chat key unbound):
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -1735,6 +1723,7 @@ Progress table.
 | AJ12 | Passed | `6baa4ee` | Replacing characters that can't be sent: Yes/No, Raw text rows, and no "/" brought to the start (SEC-046), Advanced options off and on. |
 | AJ13 | Passed | `11a9624` | A picture with the clear setting off: refused, with Advanced options off and on; the picture stayed. |
 | AJ14 | Passed | `11a9624` | The clear setting on: a picture and a file cleared and the line sent, copied text put back, two pasted lines sent. |
+| AJ15 | Passed, one step skipped | `11a9624` | Cells or formatted text refused and kept, `Say` leaves the picture alone, Shift held, Advanced options off, still ticked after a restart. The step with the Chat key unbound wasn't run (owner, 2026-12-24: it shouldn't hold up the release); in the code, a send without a Chat key stops before the clipboard is cleared. |
 | AJ16 | Passed | `11a9624` | Only HTML on the clipboard: refused with the clear setting off and on. A first FAIL was a run with the wrong macro. |
 | AK1 | Passed | `44fe326` | Fast typing: every character arrived, in order, in every field listed, Advanced options off and on. |
 | AK2 | Passed | `44fe326` | Keys and characters reached the game after a field (Enter, Escape, a click, Alt+Tab). |
@@ -3312,6 +3301,16 @@ to send a pasted line**, unticked, a (?) and a grey line saying it's lost. Tick 
 - Copy `my own text` in Notepad and send: it's back on the clipboard, and the log says nothing
   about clearing.
 - A macro with two `★` lines and a picture on the clipboard: both lines arrive.
+
+**AJ15. What it never clears.** The setting
+still on. Copy a few cells in Excel (or formatted text in Word; skip without either), send
+`Paste`: refused, the error ends with "It wasn't cleared for you because there's text on it too.",
+and the cells still paste. Then a picture on the clipboard and a macro with only typed lines
+(`Say`): it's sent and the picture is still there. Then `Paste` with your Chat key unbound in
+Nexus > Options > Game Keybinds: the error is about the key, and the picture is still there (bind it again). The
+same with Shift held for 3 seconds after clicking **Send now**. Untick
+**Advanced options** and send `Paste`: refused as in AJ13; tick it again: the setting is still
+ticked. Restart the game: still ticked. Untick it when you're done.
 
 **AJ16. Only HTML on the clipboard.** It uses the macro `Paste` (with `★`).
 - Untick the clear setting (AJ14). Run this in a PowerShell window (it puts web formatting without
