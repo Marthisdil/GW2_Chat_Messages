@@ -43,8 +43,8 @@ const std::vector<Welcome::Step>& Welcome::Steps()
          TX("Finds macros by name, text, whisper recipient, hotkey or note. Tick \"Only active...\" next to it to see "
             "just the macros that can be sent on this map.")},
         {ETarget::Header, TX("Send now and Preview"),
-         TX("The selected macro. Send now types its lines into chat, one after the other. Preview shows what would "
-            "be typed, with placeholders filled in, and sends nothing. \"...\" renames, duplicates or deletes it.")},
+         TX("The selected macro. Send now types its lines into chat, one after the other. Preview shows how "
+            "they'll read in chat, with placeholders filled in, and sends nothing. \"...\" renames, duplicates or deletes it.")},
         {ETarget::Lines, TX("The lines"),
          TX("Each line goes to its own channel: say, party, squad, a whisper and more. The count on the right "
             "shows how close a line is to chat's limit of 199 characters. Placeholders (?) lists what you can "

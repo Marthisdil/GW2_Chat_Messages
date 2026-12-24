@@ -19,3 +19,9 @@
 // The special character picker's font (resource type "TTF"), made by tools/build_symbol_font.py
 // under the SIL Open Font License (resources/fonts/).
 #define IDR_SYMBOL_FONT 401
+
+// The licence notices of the outside code and fonts built into the DLL (resource type "LICENCE"):
+// the updater ships only the DLL, so they have to travel in it. Shown by the settings' "Licences".
+#define IDR_NOTICES         501
+#define IDR_OFL_JULIAMONO   502
+#define IDR_OFL_MPLUS1P     503

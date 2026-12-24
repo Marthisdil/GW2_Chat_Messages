@@ -70,6 +70,9 @@ Since version 2026.12.09.1951, the addon is licensed under the GNU LGPL v3 (LGPL
 [COPYING](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/COPYING). The first release,
 2026.12.09.0548, keeps the GPLv3 it was published under.
 
+The open source code and fonts built into the addon keep their own licences. To read them in the
+game, click **Licences** under the version at the end of any tab in the addon's settings.
+
 ## Credits
 
 The addon is modelled on [Chat Shorts](https://github.com/agaertner/bhm-chat-macros), a

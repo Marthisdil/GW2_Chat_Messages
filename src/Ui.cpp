@@ -23,6 +23,7 @@
 #include <optional>
 #include <random>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include <nlohmann/json.hpp>
@@ -995,6 +996,7 @@ namespace
                                      ImGui::FindWindowByName("###chatmsg_welcome"),
                                      ImGui::FindWindowByName("###chatmsg_settings"),
                                      ImGui::FindWindowByName("###chatmsg_sendlog"),
+                                     ImGui::FindWindowByName("###chatmsg_licences"),
                                      ImGui::FindWindowByName("###chatmsg_tests"),
                                      ImGui::FindWindowByName("###chatmsg_shots")};
         bool pastError = false;
@@ -10217,17 +10219,24 @@ namespace
     std::vector<ReleaseNotes::Section>              s_Notes;
     std::vector<std::vector<ReleaseNotes::Block>>   s_NoteBlocks;
 
-    // CHANGELOG.md, built into the DLL (resource type NOTES).
-    std::string ReadChangelog()
+    // A text file built into the DLL: its bytes in the loaded DLL itself (valid until it's
+    // unloaded, not null-terminated, not copied). Empty when it isn't there.
+    std::string_view BuiltInText(int aId, const wchar_t* aType)
     {
         HMODULE module = nullptr;
         GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                           reinterpret_cast<LPCWSTR>(&ReadChangelog), &module);
-        HRSRC res = module ? FindResourceW(module, MAKEINTRESOURCEW(IDR_CHANGELOG), L"NOTES") : nullptr;
+                           reinterpret_cast<LPCWSTR>(&BuiltInText), &module);
+        HRSRC res = module ? FindResourceW(module, MAKEINTRESOURCEW(aId), aType) : nullptr;
         HGLOBAL data = res ? LoadResource(module, res) : nullptr;
         const void* bytes = data ? LockResource(data) : nullptr;
-        if (!bytes) return std::string();
-        return std::string(static_cast<const char*>(bytes), SizeofResource(module, res));
+        if (!bytes) return {};
+        return {static_cast<const char*>(bytes), SizeofResource(module, res)};
+    }
+
+    // CHANGELOG.md, built into the DLL (resource type NOTES).
+    std::string ReadChangelog()
+    {
+        return std::string(BuiltInText(IDR_CHANGELOG, L"NOTES"));
     }
 
     void RememberNotesSeen()
@@ -10314,6 +10323,64 @@ namespace
         }
     }
 
+    // --- Licences (docs/design.md, "Licence notices in the DLL") -------------------------------
+
+    struct LicenceText
+    {
+        int              Id;
+        const char*      Name; // the file's name, as in the repository (not translated)
+        std::string_view Text; // points into the DLL; looked up when the window opens
+    };
+    LicenceText s_Licences[] = {{IDR_NOTICES, "THIRD-PARTY-NOTICES.txt", {}},
+                                {IDR_OFL_JULIAMONO, "LICENSE-JuliaMono.txt", {}},
+                                {IDR_OFL_MPLUS1P, "LICENSE-MPLUS1p.txt", {}}};
+    bool              s_ShowLicences  = false;
+    bool              s_LicencesFocus = false; // bring it to the front next frame (its link was clicked)
+    UiFont::WindowFit s_LicencesFit;
+
+    void OpenLicences()
+    {
+        for (LicenceText& l : s_Licences) l.Text = BuiltInText(l.Id, L"LICENCE");
+        s_ShowLicences  = true;
+        s_LicencesFocus = true;
+    }
+
+    // The texts as they are in the files, in English. Their lines are short, so they aren't wrapped
+    // (a big text size scrolls sideways): ImGui then skips the lines out of view, and nothing is
+    // copied or built per frame.
+    void DrawLicencesWindow()
+    {
+        if (!s_ShowLicences) return;
+        UiFont::BeforeBegin(s_LicencesFit, ImVec2(700.0f, 520.0f), ImVec2(380.0f, 240.0f));
+        if (s_LicencesFocus)
+        {
+            ImGui::SetNextWindowFocus();
+            s_LicencesFocus = false;
+        }
+        const bool shown = ImGui::Begin(T("Licences###chatmsg_licences"), &s_ShowLicences, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_LicencesFit);
+        if (!shown)
+        {
+            ImGui::End();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextUnformatted(T("Chat Messages is free software under the GNU LGPL v3. These are the notices and licences "
+                                 "of the open source code and fonts built into it."));
+        ImGui::PopTextWrapPos();
+        ImGui::BeginChild("##licences", ImVec2(0.0f, 0.0f), true, ImGuiWindowFlags_HorizontalScrollbar);
+        for (const LicenceText& l : s_Licences)
+        {
+            if (l.Text.empty()) continue;
+            ImGui::TextColored(kFolderColor, "%s", l.Name);
+            ImGui::TextUnformatted(l.Text.data(), l.Text.data() + l.Text.size());
+            ImGui::Spacing();
+            ImGui::Separator();
+        }
+        ImGui::EndChild();
+        ImGui::End();
+    }
+
     // --- Language (Nexus options page) -------------------------------------------------------
     // docs/design.md, "Languages". The list and the checks are in Languages.* / Localization.*.
 
@@ -10327,9 +10394,9 @@ namespace
         return label;
     }
 
-    // A clickable web link (ImGui 1.80 has none): underlined text in the link colour, the hand
-    // cursor on hover, the address in a tooltip. Only for the addon's built-in addresses.
-    void DrawLink(const char* aLabel, const char* aUrl)
+    // A clickable link (ImGui 1.80 has none): underlined text in the link colour, the hand cursor
+    // and a tooltip on hover. True when it's clicked.
+    bool LinkText(const char* aLabel, const char* aTooltip)
     {
         const ImVec4 colour = ImGui::GetStyleColorVec4(ImGuiCol_ButtonHovered);
         ImGui::TextColored(colour, "%s", aLabel);
@@ -10339,9 +10406,15 @@ namespace
         if (ImGui::IsItemHovered())
         {
             ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
-            ImGui::SetTooltip("%s", aUrl);
+            ImGui::SetTooltip("%s", aTooltip);
         }
-        if (ImGui::IsItemClicked()) OpenWebPageOrError(aUrl, aLabel);
+        return ImGui::IsItemClicked();
+    }
+
+    // A web link, its address in the tooltip. Only for the addon's built-in addresses.
+    void DrawLink(const char* aLabel, const char* aUrl)
+    {
+        if (LinkText(aLabel, aUrl)) OpenWebPageOrError(aUrl, aLabel);
     }
 
     // The frame recorder (PerfRecorder.h): only in builds made on the owner's PC, and only with
@@ -12520,6 +12593,7 @@ namespace
         ImGui::TextDisabled(T("Build %s"), BuildStamp::Text());
         DrawLink(T("Chat Messages on GitHub"), kRepositoryUrl);
         DrawLink(T("ArenaNet's macro policy"), kMacroPolicyUrl);
+        if (LinkText(T("Licences"), T("Shows the licences of the open source code and fonts in this addon, here in the game."))) OpenLicences();
         ImGui::TextDisabled(T("This addon only sends chat messages you start yourself. Don't use it to automate gameplay."));
     }
 
@@ -13462,6 +13536,7 @@ void Ui::Shutdown()
 #endif
     s_NotesPending    = false;
     s_NotesOpen       = false;
+    s_ShowLicences    = false;
     s_Notes.clear();
     s_NoteBlocks.clear();
     s_NexusLink       = nullptr;
@@ -13575,6 +13650,7 @@ void Ui::Render()
         DrawMoveToWindow();
         DrawExportWindow();
         DrawSettingsWindow();
+        DrawLicencesWindow(); // opened from the settings: after them
         DrawSortAskWindow();
         DrawSendLogWindow();
         DrawReportForm();

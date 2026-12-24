@@ -23,6 +23,11 @@ IDR_CHANGELOG   NOTES  "..\\CHANGELOG.md"
 // The special character picker's font (src/SymbolFont.cpp).
 IDR_SYMBOL_FONT TTF    "..\\resources\\fonts\\symbols.ttf"
 
+// The licence notices of what's built in (docs/design.md, "Licence notices in the DLL").
+IDR_NOTICES       LICENCE "..\\THIRD-PARTY-NOTICES.txt"
+IDR_OFL_JULIAMONO LICENCE "..\\resources\\fonts\\LICENSE-JuliaMono.txt"
+IDR_OFL_MPLUS1P   LICENCE "..\\resources\\fonts\\LICENSE-MPLUS1p.txt"
+
 // Shown in the DLL's Properties > Details. The numbers are YYYY, MM, DD, HHMM, all UTC.
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION    CHATMSG_VER_YEAR, CHATMSG_VER_MONTH, CHATMSG_VER_DAY, CHATMSG_VER_TIME
