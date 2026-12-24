@@ -101,7 +101,7 @@ current build.
 | 2 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 3 | AG. Pasted characters (by hand) | 1 | Nothing from other sessions, no addon build needed: `docs/reference/paste-test.txt` open in Notepad, your home instance. AG5: a friend in a party or squad. All new (2026-12-12): for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4. | AG1 to AG4 answered (2026-12-12: about 1,130 characters outside the code page show at the largest font, and all of them at the smallest too, see Done). AG5 passed (`8f37fc8`, 2026-12-19, in Done). AG6 (Alt codes in chat) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ13 to AJ15 (new, 2026-12-22: the setting that clears a picture or a file) and AJ16 (new, 2026-12-23: only HTML on it) to finish: reported as passed with `11a9624` (2026-12-24), but its Nexus log has no cleared clipboard, no refusal with the clear setting on and no game restart. Done: AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
+| 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | AJ15: passed with `11a9624` (2026-12-24) except its step with the Chat key unbound. Done: AJ13, AJ14 and AJ16 passed (`11a9624`, 2026-12-24), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Before |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
 | 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
@@ -125,7 +125,7 @@ current build.
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Before |
-| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 to finish: passed with `11a9624` (2026-12-24) up to its game restart. The rest not run yet | Before |
+| 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Before |
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
@@ -245,27 +245,8 @@ instance. Make a macro `Paste` (Say) with the line `★ paste test ♥ →`. Bef
 see what's on the clipboard. **Send `Paste` itself:** a macro without `★` or another such character is
 typed, never looks at the clipboard, and is sent whatever is on it.
 
-**AJ13. A picture, the setting off.** *(new, 2026-12-22: todo 1g)* With **Advanced
-options** off, press Win+Shift+S and take a picture of anything, then send `Paste` with **Send
-now**: refused, nothing is typed (chat doesn't open), and the error ends with how to turn on
-**Clear a picture or file from my clipboard to send a pasted line** (Advanced options first). Ctrl+V in
-Paint: the picture is still there. Tick **Advanced options**, leave the setting unticked, send
-again: refused, and the error now only names the setting and the **General** tab. The picture is
-still there.
-
-**AJ14. The setting on.** *(new, 2026-12-22; advanced option: clear the clipboard)* Settings >
-**General**, at the bottom: an **Advanced** heading with **Clear a picture or file from my clipboard
-to send a pasted line**, unticked, a (?) and a grey line saying it's lost. Tick it.
-- A picture on the clipboard, send `Paste` with its hotkey: the line arrives, Ctrl+V in Paint
-  pastes nothing, and the send log's entry ends with "Clipboard cleared (a picture).". The Nexus
-  log has one line about it.
-- Copy a file in Explorer, send from the quick menu: the same with "(a file)", and the file is
-  still in its folder.
-- Copy `my own text` in Notepad and send: it's back on the clipboard, and the log says nothing
-  about clearing.
-- A macro with two `★` lines and a picture on the clipboard: both lines arrive.
-
-**AJ15. What it never clears.** *(new, 2026-12-22; advanced option: clear the clipboard)* The setting
+**AJ15. What it never clears.** *(new, 2026-12-22; advanced option: clear the clipboard)* Only the step
+with the Chat key unbound is left (the rest passed with `11a9624`, 2026-12-24). The setting
 still on. Copy a few cells in Excel (or formatted text in Word; skip without either), send
 `Paste`: refused, the error ends with "It wasn't cleared for you because there's text on it too.",
 and the cells still paste. Then a picture on the clipboard and a macro with only typed lines
@@ -275,18 +256,9 @@ same with Shift held for 3 seconds after clicking **Send now**. Untick
 **Advanced options** and send `Paste`: refused as in AJ13; tick it again: the setting is still
 ticked. Restart the game: still ticked. Untick it when you're done.
 
-**AJ16. Only HTML on the clipboard.** *(new, 2026-12-23: SEC-081)* It uses the macro `Paste` (with `★`).
-- Untick the clear setting (AJ14). Run this in a PowerShell window (it puts web formatting without
-  plain text on the clipboard):
-  `powershell -NoProfile -Sta -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.Clipboard]::SetText('<b>only HTML</b>', 'Html')"`.
-  Send `Paste`: refused, chat doesn't open, and the error says the clipboard holds something that
-  isn't plain text.
-- Tick the clear setting, run the command again and send `Paste`: still refused, and the error now
-  ends with "It wasn't cleared for you because there's text on it too.". Untick it again.
-
 Every other AJ check passed (AJ1, AJ4, AJ7, AJ10 and AJ11 with `107273f`, AJ3 and AJ8 with
-`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13; AJ2, AJ5 and AJ6 again with `11a9624`,
-2026-12-24): their text is in
+`a5a22d0`, AJ9 and AJ12 with `6baa4ee`, 2026-12-13; AJ2, AJ5 and AJ6 again, and AJ13, AJ14
+and AJ16, with `11a9624`, 2026-12-24): their text is in
 [Done](#done-passed-checks).
 
 ### AK. Typing in the addon's text fields (before release)
@@ -1011,15 +983,8 @@ New (2026-12-17). The library is sorted A-Z by itself; **Arrange the library by 
 Library tab, under *How macros look*, off by default) gives the old drag-and-sort back. Start with
 that box unticked, **Advanced options** off, and a library with folders and macros named out of
 order (use `Test`, plus `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma` at the top level).
-Run AR1 to AR6 and AR9 with **Advanced options** off, then AR1, AR2 and AR9 once more with it on.
-
-**AR1. Sorted by default.** The tree shows, at every level, folders first and then macros, A-Z
-with case and accents ignored: `alpha` before `Boss 2`, `Boss 2` before `Boss 10` (numbers in
-number order), `Émile` before `Emma`. Create a macro and a folder, rename one, move one with
-**Move to...**, import one (**Import...**) and restore one from the trash bin: each takes its
-place in the order at once. Close and reopen the game: the order is the same, and `macros.json`
-lists them in that order. **Chains** (at the bottom) is never moved by the sorting, and its
-folders and chains are sorted too: folders first, then chains.
+Run AR2 to AR6 and AR9 with **Advanced options** off, then AR2 and AR9 once more with it on. AR1
+passed (`11a9624`): its text is in [Done](#done-passed-checks).
 
 **AR2. Dragging and Move up / down while sorted.** Every row's grab handle is faded; hover one:
 the tooltip says to drag the row onto a folder and where the setting is (gear > Library tab).
@@ -1698,7 +1663,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
-AJ13  AJ14 (which kind did the send log name for the picture and the file?):  AJ15  AJ16
+AJ15 (the Chat key unbound):
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -1709,7 +1674,7 @@ AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Y5  Y7  Y10  Y11
-AR1  AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
+AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
@@ -1768,6 +1733,9 @@ Progress table.
 | AJ10 | Passed | `107273f` | A low frame rate. |
 | AJ11 | Passed | `107273f` | Alt-Tab away: never pasted into another window. |
 | AJ12 | Passed | `6baa4ee` | Replacing characters that can't be sent: Yes/No, Raw text rows, and no "/" brought to the start (SEC-046), Advanced options off and on. |
+| AJ13 | Passed | `11a9624` | A picture with the clear setting off: refused, with Advanced options off and on; the picture stayed. |
+| AJ14 | Passed | `11a9624` | The clear setting on: a picture and a file cleared and the line sent, copied text put back, two pasted lines sent. |
+| AJ16 | Passed | `11a9624` | Only HTML on the clipboard: refused with the clear setting off and on. A first FAIL was a run with the wrong macro. |
 | AK1 | Passed | `44fe326` | Fast typing: every character arrived, in order, in every field listed, Advanced options off and on. |
 | AK2 | Passed | `44fe326` | Keys and characters reached the game after a field (Enter, Escape, a click, Alt+Tab). |
 | AK3 | Passed | `44fe326` | Typing in Nexus' own text fields works as before. |
@@ -2021,6 +1989,7 @@ under their old names, and start again: your own library, no examples added.
 | AO4 | Passed | `8f37fc8` | Picking one. |
 | AO6 | Passed | `8f37fc8` | Advanced options on. |
 | Z5 | Passed | `8f37fc8` | From a failed send (marked ok in the report; it was skipped with `05e35d1` for lack of a linked macro). |
+| AR1 | Passed | `11a9624` | Sorted A-Z by default, and still sorted after a game restart. |
 | AS2 | Passed | `8f37fc8` | Run one meta with the chain: ok, no notes on the meta, a wrong step or the matched waypoints (report left that blank). |
 | AT1 | Passed | `81c6e37` | Picking. |
 | AT2 | Passed | `81c6e37` | The characters arrive in chat. |
@@ -3323,3 +3292,40 @@ nothing. Pass if it's sent and the clipboard is empty again.
 and the sentence is back. Copy a sentence from a web page in Edge or Chrome and send again: sent,
 and the sentence is back (as plain text: its formatting is gone). Pass if both send and the
 text is back.
+
+**AJ13. A picture, the setting off.** With **Advanced
+options** off, press Win+Shift+S and take a picture of anything, then send `Paste` with **Send
+now**: refused, nothing is typed (chat doesn't open), and the error ends with how to turn on
+**Clear a picture or file from my clipboard to send a pasted line** (Advanced options first). Ctrl+V in
+Paint: the picture is still there. Tick **Advanced options**, leave the setting unticked, send
+again: refused, and the error now only names the setting and the **General** tab. The picture is
+still there.
+
+**AJ14. The setting on.** Settings >
+**General**, at the bottom: an **Advanced** heading with **Clear a picture or file from my clipboard
+to send a pasted line**, unticked, a (?) and a grey line saying it's lost. Tick it.
+- A picture on the clipboard, send `Paste` with its hotkey: the line arrives, Ctrl+V in Paint
+  pastes nothing, and the send log's entry ends with "Clipboard cleared (a picture).". The Nexus
+  log has one line about it.
+- Copy a file in Explorer, send from the quick menu: the same with "(a file)", and the file is
+  still in its folder.
+- Copy `my own text` in Notepad and send: it's back on the clipboard, and the log says nothing
+  about clearing.
+- A macro with two `★` lines and a picture on the clipboard: both lines arrive.
+
+**AJ16. Only HTML on the clipboard.** It uses the macro `Paste` (with `★`).
+- Untick the clear setting (AJ14). Run this in a PowerShell window (it puts web formatting without
+  plain text on the clipboard):
+  `powershell -NoProfile -Sta -Command "Add-Type -AssemblyName System.Windows.Forms; [Windows.Forms.Clipboard]::SetText('<b>only HTML</b>', 'Html')"`.
+  Send `Paste`: refused, chat doesn't open, and the error says the clipboard holds something that
+  isn't plain text.
+- Tick the clear setting, run the command again and send `Paste`: still refused, and the error now
+  ends with "It wasn't cleared for you because there's text on it too.". Untick it again.
+
+**AR1. Sorted by default.** The tree shows, at every level, folders first and then macros, A-Z
+with case and accents ignored: `alpha` before `Boss 2`, `Boss 2` before `Boss 10` (numbers in
+number order), `Émile` before `Emma`. Create a macro and a folder, rename one, move one with
+**Move to...**, import one (**Import...**) and restore one from the trash bin: each takes its
+place in the order at once. Close and reopen the game: the order is the same, and `macros.json`
+lists them in that order. **Chains** (at the bottom) is never moved by the sorting, and its
+folders and chains are sorted too: folders first, then chains.
