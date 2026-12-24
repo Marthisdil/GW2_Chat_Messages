@@ -168,6 +168,8 @@ click **Import selected**.
 
 ## Chains
 
+Looking for the ready-made meta event and world boss chains? See [Meta chain packs](Chain-Packs).
+
 Exports carry [chains](Chained-Macros) and folders of chains: the **Export** window lists a
 **Chains** heading, and the import preview lists them under one too. Imported chains always go to
 the top of the **Chains** node, never into a chain you already have: a taken name gets " (2)". A

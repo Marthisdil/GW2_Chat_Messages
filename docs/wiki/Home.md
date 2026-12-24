@@ -30,6 +30,8 @@ release.
 - [Import and export](Import-and-Export): share and back up macros, with a preview and undo.
 - [Share codes](Share-Codes): a macro, folder or chain as one line of text for Discord, and how
   the codes are made and read.
+- [Meta chain packs](Chain-Packs): ready-made chains for meta events and world bosses, and which
+  file to import.
 - [Languages](Languages): show the addon in English, German, French, Spanish, or a language
   file of your own.
 - [Files and data](Files-and-Data): where your macros are saved.
