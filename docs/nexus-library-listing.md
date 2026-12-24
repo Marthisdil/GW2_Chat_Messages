@@ -10,8 +10,7 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-below was updated on 2026-12-24 for version 2026.12.24.1435: paste it into the page once
-that release is out, not before.
+below was updated on 2026-12-24 for version 2026.12.24.1435, which is out: paste it into the page.
 
 ## Steps
 
