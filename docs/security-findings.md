@@ -100,6 +100,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-081](#sec-081) | 2026-12-23 00:45 | Low | `src/PasteRules.cpp` (`Check`) | A clipboard with only "HTML Format" (or "DataObject") counts as empty, so it is emptied without a word, setting on or off (older) | Fixed | PR #304, commit `48f5944`, first `main` build `f69eb3d`; released in 2026.12.24.1435 |
 | [SEC-082](#sec-082) | 2026-12-23 00:45 | Low | `src/Sender.cpp` (`PasteText`) | With an unload pending and no key held, Ctrl+V is still pressed, then let go at once, and the player's copied text can't be put back (older) | Fixed | PR #304, commit `fb6f71b`, first `main` build `f69eb3d`; released in 2026.12.24.1435 |
 | [SEC-083](#sec-083) | 2026-12-23 00:45 | Info | `src/Ui.cpp` (`SendMacro`) | A send that ends between `PollSender` and `Sender::Start` can lose its result: its send log entry stays "Sending" (older) | Fixed | PR #304, commit `daa37e1`, first `main` build `f69eb3d`; released in 2026.12.24.1435 |
+| [SEC-084](#sec-084) | 2026-12-24 17:38 | Info | `tests/ScheduledTests.cpp` (`TestCopies`) | A test uses a pointer after a null check that may have failed (clang-analyzer `core.NullDereference`) | Fixed | PR #331, commit `51227f2` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1533,6 +1534,17 @@ triage stands as first written.
   window would have been lost as well.
 - **Status:** Fixed in PR #304, commit `daa37e1`, first `main` build `f69eb3d`, released in 2026.12.24.1435. `SendMacro` reads whether the sender is busy before it takes in the last
   result, so a send that ends in between still counts as busy.
+
+### SEC-084
+
+- **Found:** 2026-12-24 17:38 UTC, by CI's clang audit (clang-tidy `clang-analyzer-core.NullDereference`) on PR #331,
+  commit `2b8b887` (the library side of scheduled macros).
+- **Severity:** Info (test code only, never in the DLL). **Where:** `tests/ScheduledTests.cpp`, `TestCopies`.
+- **Finding:** `CHECK` counts a failure and goes on, so the next line would read the copy through a null pointer if
+  `CopyToScheduled` ever failed: the test run would crash instead of saying what failed.
+- **Decision:** fix it, as SEC-006.
+- **Status:** Fixed in PR #331, commit `51227f2`: the test stops there without a copy. The rest of that audit (136 files,
+  `src/` included) and the security review of the PR's changes with [security-review.md](security-review.md) found nothing.
 
 ## Scan log
 
