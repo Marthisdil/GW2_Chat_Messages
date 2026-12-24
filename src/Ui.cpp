@@ -702,12 +702,14 @@ namespace
     // The current step's index (-1: an empty chain).
     int ChainStep(const Node& aChain) { return ChainSteps::Resolve(ChainStepIds(aChain), s_ChainPos.Get(aChain.Id)); }
 
-    // The current step's macro (nullptr: an empty chain).
-    const Node* ChainCurrent(const Node& aChain)
+    // The macro at step aStep (nullptr: there's no such step).
+    const Node* ChainMacroAt(const Node& aChain, int aStep)
     {
-        const int i = ChainStep(aChain);
-        return i >= 0 && static_cast<size_t>(i) < aChain.Children.size() ? aChain.Children[static_cast<size_t>(i)].get() : nullptr;
+        return aStep >= 0 && static_cast<size_t>(aStep) < aChain.Children.size() ? aChain.Children[static_cast<size_t>(aStep)].get() : nullptr;
     }
+
+    // The current step's macro (nullptr: an empty chain).
+    const Node* ChainCurrent(const Node& aChain) { return ChainMacroAt(aChain, ChainStep(aChain)); }
 
     void SaveChainPositions()
     {
@@ -8181,8 +8183,8 @@ namespace
     // menu. SEC-071: a button or row only acts when the press also started on it. No text field and
     // no keyboard focus; no message is stopped. Rules in OnScreenButtons.*.
     //
-    // A chain (chained macros, docs/todo.md) will reuse DrawScreenButtonWindow: its main button is
-    // DrawScreenButtonFace, and it adds a Prev/Next row and a step counter inside the same window.
+    // A chain's window (docs/design.md, "Chained macros") is DrawScreenButtonWindow too, with DrawChainFace
+    // inside: its main button is DrawScreenButtonFace, with a step counter and a Prev/Next row around it.
 
     bool InGameplay(); // below: not a loading screen, character select or cutscene
 
@@ -8258,23 +8260,12 @@ namespace
 
     OnScreenButtons::EState ButtonStateOf(const ButtonRef& aRef, const Here& aHere)
     {
+        // A chain: its current step's macro decides (dimmed where it isn't set, greyed when blocked).
+        if (aRef.Item && aRef.Item->IsChain()) return ChainStateHere(*aRef.Item, aHere);
         OnScreenButtons::Facts f;
         f.InTrash = aRef.InTrash;
         f.Exists  = aRef.Item != nullptr;
-        if (aRef.Item && aRef.Item->IsChain())
-        {
-            // A chain: its current step's macro decides (dimmed where it isn't set, greyed when blocked).
-            f.IsChain  = true;
-            f.IsFolder = true;
-            const Node* cur = ChainCurrent(*aRef.Item);
-            f.HasSteps = cur != nullptr;
-            if (cur)
-            {
-                f.Blocked    = IsBlocked(*cur);
-                f.ActiveHere = IsActiveHere(*cur, aHere);
-            }
-        }
-        else if (aRef.Item)
+        if (aRef.Item)
         {
             f.IsFolder = aRef.Item->IsFolder();
             if (f.IsFolder) f.HasActive = HasActiveMacros(*aRef.Item, aHere);
@@ -8293,8 +8284,8 @@ namespace
             LogF(LOGL_WARNING, "The on-screen buttons couldn't be saved.");
     }
 
-    // A macro moved into a chain loses its on-screen button (chained macros are only sent from
-    // their chain): the entry is hidden, never removed, like unticking the box.
+    // A macro moved into a chain or Scheduled loses its on-screen button (it's only sent from its
+    // chain or its box): the entry is hidden, never removed, like unticking the box.
     bool HasScreenButton(uint64_t aId) { return s_Buttons.IsShown(aId); }
     void HideScreenButton(uint64_t aId)
     {
@@ -8364,12 +8355,12 @@ namespace
         QuickWindow::Vec DragMouse;
         ImVec2           FaceMin, FaceMax; // the button itself, for its folder window's place
         bool             Hovered   = false;
-        bool             TitleHeld = false; // a chain's window: its title row is being dragged (set by DrawChainFace)
+        bool             TitleHeld = false; // a chain's window or a box: its title row is being dragged
         // The label, cut to fit, kept until the name or the text size changes.
         std::string      LabelFor;
         float            LabelFont = 0.0f;
         std::string      Label;
-        // A chain's window: its title (the chain's name), cut to fit, kept the same way.
+        // A chain's window or a box: its title (the name), cut to fit, kept the same way (FitTitle).
         std::string      TitleFor;
         float            TitleFont = 0.0f;
         std::string      Title;
@@ -8382,6 +8373,24 @@ namespace
         float            CounterW   = 0.0f; // the step counter at its widest ("88/88")
     };
     std::unordered_map<uint64_t, ButtonWin> s_ButtonWins;
+
+    // aName cut to an on-screen button's longest label, at the text size in use.
+    std::string FitName(const std::string& aName)
+    {
+        return OnScreenButtons::FitLabel(aName, Px(OnScreenButtons::kMaxLabelBasePx),
+                                         [](const std::string& s) { return ImGui::CalcTextSize(s.c_str()).x; });
+    }
+
+    // The title of a chain's window or a scheduled macro's box (its name), cut to fit in w.Title. Cut
+    // again only when the name or the text size changes.
+    void FitTitle(ButtonWin& w, const std::string& aName)
+    {
+        const float font = ImGui::GetFontSize();
+        if (w.TitleFor == aName && w.TitleFont == font && !w.Title.empty()) return;
+        w.TitleFor  = aName;
+        w.TitleFont = font;
+        w.Title     = FitName(aName.empty() ? std::string(" ") : aName);
+    }
 
     // The folder window of a folder button (one at a time).
     struct FolderWin
@@ -8414,10 +8423,7 @@ namespace
         w.SeenClicks = Hotkeys::SeenPresses().Clicks; // clicks from before it opened never count
     }
 
-    // The hover text: why it can't be used (when it can't), the macro's note and every line it
-    // could send (a random-line macro: every line with text, "one of these, at random"), or what a
-    // folder button does. Built only while hovered.
-    constexpr size_t kButtonTipLines = 30;
+    constexpr size_t kButtonTipLines = 30; // a macro's lines listed in a tooltip
 
     // A macro's note (grey) and every line it could send, with their channels, as Preview shows them.
     void ButtonTipLines(const Node& aMacro)
@@ -8441,14 +8447,10 @@ namespace
         if (withText > shown) ImGui::TextDisabled(T("...and %zu more line(s)"), withText - shown);
     }
 
-    void ScreenButtonTooltip(const ButtonRef& aRef, OnScreenButtons::EState aState, bool aLocked)
+    // Why a button does nothing here: a line for its tooltip (none when it can be used).
+    void ButtonStateLine(OnScreenButtons::EState aState)
     {
         using OnScreenButtons::EState;
-        ImGui::BeginTooltip();
-        UiFont::PushTooltipWrap();
-        const Node* n = aRef.Item;
-        if (n) ImGui::TextUnformatted(n->Name.c_str());
-        else if (aRef.InTrash) ImGui::TextUnformatted(aRef.TrashName.c_str());
         switch (aState)
         {
         case EState::Missing:  ImGui::TextColored(kWarnColor, "%s", T("The macro or folder for this button is gone. Right-click to hide the button.")); break;
@@ -8461,6 +8463,20 @@ namespace
         case EState::Empty:    ImGui::TextDisabled("%s", T("Nothing in this folder is set for this map or game mode.")); break;
         case EState::Ready:    break;
         }
+    }
+
+    // The hover text: why it can't be used (when it can't), the macro's note and every line it
+    // could send (a random-line macro: every line with text, "one of these, at random"), or what a
+    // folder button does. Built only while hovered.
+    void ScreenButtonTooltip(const ButtonRef& aRef, OnScreenButtons::EState aState, bool aLocked)
+    {
+        using OnScreenButtons::EState;
+        ImGui::BeginTooltip();
+        UiFont::PushTooltipWrap();
+        const Node* n = aRef.Item;
+        if (n) ImGui::TextUnformatted(n->Name.c_str());
+        else if (aRef.InTrash) ImGui::TextUnformatted(aRef.TrashName.c_str());
+        ButtonStateLine(aState);
         if (n && n->IsFolder())
         {
             if (aState == EState::Ready) ImGui::TextDisabled("%s", T("Click to see what's in it."));
@@ -8500,9 +8516,7 @@ namespace
         {
             aWin.LabelFor  = name;
             aWin.LabelFont = font;
-            const std::string shown = name.empty() ? std::string(T("Missing macro")) : name;
-            aWin.Label = OnScreenButtons::FitLabel(shown, Px(OnScreenButtons::kMaxLabelBasePx),
-                                                   [](const std::string& s) { return ImGui::CalcTextSize(s.c_str()).x; });
+            aWin.Label = FitName(name.empty() ? std::string(T("Missing macro")) : name);
         }
         const float barW  = std::max(Px(3.0f), std::floor(font * 0.2f));
         const float iconW = folder ? std::floor(font * 1.1f) : 0.0f;
@@ -8557,7 +8571,8 @@ namespace
                                                           {aWin.FaceMax.x, aWin.FaceMax.y});
     }
 
-    // Right-click on the button (or its grip): Lock/Unlock, Hide this button, Open in the library.
+    // Right-click on the button (or its grip): Lock/Unlock, Hide this button, Open in the library, and
+    // Start over for a chain's window.
     // Only records what to do; the list changes after the window is drawn.
     enum class EButtonAct { None, Lock, Unlock, Hide, OpenInLibrary, StartOver };
 
@@ -8628,7 +8643,7 @@ namespace
     // The window around a button: placed (its place scaled to this screen, always fully on it),
     // unseen for its first frames while its size settles (taking no clicks), the grip while
     // unlocked, and the right-click menu. aFace draws what's inside after the grip and returns
-    // whether it was clicked (a chain will draw its rows there too). True when it was clicked.
+    // whether it was clicked (a chain draws its rows there: DrawChainFace). True when it was clicked.
     template <typename F>
     bool DrawScreenButtonWindow(const OnScreenButtons::Entry& aEntry, size_t aIndex, ButtonWin& w, const ButtonRef& aRef, F&& aFace,
                                 EButtonAct& aAct)
@@ -8708,7 +8723,6 @@ namespace
     // what a click does.
     void ChainTooltip(const Node& aChain, int aShow, int aCurrent, OnScreenButtons::EState aState, const char* aClick, const char* aMore)
     {
-        using OnScreenButtons::EState;
         ImGui::BeginTooltip();
         UiFont::PushTooltipWrap();
         ImGui::TextDisabled(T("Chain: %s"), aChain.Name.c_str());
@@ -8718,24 +8732,12 @@ namespace
             ImGui::Separator();
         }
         const size_t count = aChain.Children.size();
-        const Node* m = aShow >= 0 && static_cast<size_t>(aShow) < count ? aChain.Children[static_cast<size_t>(aShow)].get() : nullptr;
+        const Node* m = ChainMacroAt(aChain, aShow);
         if (!m) ImGui::TextDisabled("%s", T("No macros in this chain yet: add some in the library."));
         else
         {
             ImGui::Text(T("Step %d of %zu: %s"), aShow + 1, count, m->Name.c_str());
-            if (aShow == aCurrent)
-            {
-                switch (aState)
-                {
-                case EState::Trashed:  ImGui::TextColored(kWarnColor, "%s", T("It's in the trash bin: restore it to use this button.")); break;
-                case EState::Blocked:
-                    ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off:\n"
-                                                           "turn on \"Advanced options\" on the addon's options page to send it."));
-                    break;
-                case EState::Inactive: ImGui::TextDisabled("%s", T("Not set for this map or game mode: the button doesn't send here.")); break;
-                default: break;
-                }
-            }
+            if (aShow == aCurrent) ButtonStateLine(aState);
             else if (IsBlocked(*m)) ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off."));
             else if (!IsActiveHere(*m, WhereAmI())) ImGui::TextDisabled("%s", T("Not set for this map or game mode."));
             ButtonTipLines(*m);
@@ -8778,6 +8780,30 @@ namespace
         return aOn && clicked && OnScreenButtons::PressStartedIn({press.x, press.y}, {mn.x, mn.y}, {mx.x, mx.y});
     }
 
+    // The widest step label and counter (StepsTextW, CounterW), for a width that stays the same while the
+    // chain steps.
+    void MeasureChainSteps(ButtonWin& aWin, const Node& aChain)
+    {
+        const float  font = ImGui::GetFontSize();
+        const double now  = ImGui::GetTime();
+        if (aWin.StepsGen == s_TreeGen && aWin.StepsFont == font && now >= aWin.StepsAt && now - aWin.StepsAt < kCacheRefreshSec) return;
+        aWin.StepsGen  = s_TreeGen;
+        aWin.StepsFont = font;
+        aWin.StepsAt   = now;
+        float widest = 0.0f;
+        for (const auto& c : aChain.Children)
+            widest = std::max(widest, ImGui::CalcTextSize(FitName(c->Name.empty() ? std::string(T("Missing macro")) : c->Name).c_str()).x);
+        aWin.StepsTextW = widest;
+        float digit = 0.0f;
+        for (char d = '0'; d <= '9'; d++)
+        {
+            const char s[2] = {d, '\0'};
+            digit = std::max(digit, ImGui::CalcTextSize(s).x);
+        }
+        const size_t digits = std::to_string(std::max<size_t>(aChain.Children.size(), 1)).size();
+        aWin.CounterW = digit * static_cast<float>(digits * 2) + ImGui::CalcTextSize("/").x;
+    }
+
     // aKeyTarget: the chain keybinds move this chain and another chain window is shown (its name is
     // underlined then, so the player can see which one the keys move).
     EChainAct DrawChainFace(ButtonWin& aWin, const Node& aChain, OnScreenButtons::EState aState, bool aBusy, bool aLocked, bool aKeyTarget)
@@ -8786,54 +8812,23 @@ namespace
         const char* more = aLocked ? T("Right-click for more.") : T("Drag the grip on its left or its title to move it. Right-click for more.");
         const size_t count = aChain.Children.size();
         const int step = ChainStep(aChain);
-        const float font = ImGui::GetFontSize();
-        if (aWin.TitleFor != aChain.Name || aWin.TitleFont != font || aWin.Title.empty())
-        {
-            aWin.TitleFor  = aChain.Name;
-            aWin.TitleFont = font;
-            aWin.Title = OnScreenButtons::FitLabel(aChain.Name.empty() ? std::string(" ") : aChain.Name, Px(OnScreenButtons::kMaxLabelBasePx),
-                                                   [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; });
-        }
-        // The widest step label and counter, for a width that stays the same while the chain steps.
-        const double now = ImGui::GetTime();
-        if (aWin.StepsGen != s_TreeGen || aWin.StepsFont != font || now < aWin.StepsAt || now - aWin.StepsAt >= kCacheRefreshSec)
-        {
-            aWin.StepsGen  = s_TreeGen;
-            aWin.StepsFont = font;
-            aWin.StepsAt   = now;
-            const auto width = [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; };
-            float widest = 0.0f;
-            for (const auto& c : aChain.Children)
-            {
-                const std::string shown = c->Name.empty() ? std::string(T("Missing macro")) : c->Name;
-                widest = std::max(widest, width(OnScreenButtons::FitLabel(shown, Px(OnScreenButtons::kMaxLabelBasePx), width)));
-            }
-            aWin.StepsTextW = widest;
-            float digit = 0.0f;
-            for (char d = '0'; d <= '9'; d++)
-            {
-                const char s[2] = {d, '\0'};
-                digit = std::max(digit, ImGui::CalcTextSize(s).x);
-            }
-            const size_t digits = std::to_string(std::max<size_t>(count, 1)).size();
-            aWin.CounterW = digit * static_cast<float>(digits * 2) + ImGui::CalcTextSize("/").x;
-        }
+        FitTitle(aWin, aChain.Name);
+        MeasureChainSteps(aWin, aChain);
         const ImGuiStyle& style = ImGui::GetStyle();
         const char* prevLabel = T("< Prev");
         const char* nextLabel = T("Next >");
         const char* overLabel = T("Start over");
-        const auto buttonW = [&](const char* l) { return ImGui::CalcTextSize(l, nullptr, true).x + style.FramePadding.x * 2.0f; };
         const bool canStartOver = count > 1;
         // A little room between the name and the step counter (owner, 2026-12-17): it follows the text size.
-        const float titleGap = std::floor(font * 0.75f);
+        const float titleGap = std::floor(ImGui::GetFontSize() * 0.75f);
         const float nameW    = ImGui::CalcTextSize(aWin.Title.c_str()).x;
         const float titleX   = ImGui::GetCursorPosX() - ImGui::GetCursorStartPos().x; // after the grip, on the same line
         OnScreenButtons::ChainWidths widths;
         widths.Title     = titleX + nameW + titleGap + aWin.CounterW;
         widths.Step      = count ? ScreenFaceWidth(aWin.StepsTextW, false) : ImGui::CalcTextSize(T("No macros yet")).x;
-        widths.Prev      = buttonW(prevLabel);
-        widths.Next      = buttonW(nextLabel);
-        widths.StartOver = canStartOver ? buttonW(overLabel) : 0.0f;
+        widths.Prev      = UiFont::ButtonWidth(prevLabel);
+        widths.Next      = UiFont::ButtonWidth(nextLabel);
+        widths.StartOver = canStartOver ? UiFont::ButtonWidth(overLabel) : 0.0f;
         widths.Spacing   = style.ItemSpacing.x;
         const OnScreenButtons::ChainRows rows = OnScreenButtons::ChainLayout(widths);
 
@@ -8867,7 +8862,7 @@ namespace
         if (RightClickedHere()) ImGui::OpenPopup("##btnctx"); // every part of the window has the menu
 
         // The main button: the current step's macro.
-        const Node* cur = ChainCurrent(aChain);
+        const Node* cur = ChainMacroAt(aChain, step);
         ButtonRef curRef;
         curRef.Item = cur;
         if (cur)
@@ -8917,10 +8912,72 @@ namespace
         return act;
     }
 
+    // No on-screen button is drawn this frame: the folder window closes, a chain key is dropped, and a
+    // drag ends where the window was.
+    void ButtonsNotDrawn()
+    {
+        if (s_FolderWin.Open) CloseFolderWindow();
+        s_ChainKeyRequest = 0; // the chain keybinds move only a chain whose window is on the screen
+        s_ChainKeyTarget  = 0;
+        s_ChainWinsShown.clear();
+        const QuickWindow::Vec screen = ScreenSize();
+        bool moved = false;
+        for (auto& kv : s_ButtonWins)
+        {
+            if (!kv.second.Dragging) continue;
+            kv.second.Dragging = false; // hidden mid-drag: it stays where it was let go of
+            moved = s_Buttons.SetPlace(kv.first, QuickWindow::SpotFor(kv.second.Pos, screen)) || moved;
+        }
+        if (moved) SaveScreenButtons();
+    }
+
+    // The chain keybinds: Prev or Next of the chain window last used, or of the only one shown
+    // (ChainSteps::KeyTarget). They only move the step, as the window's buttons do; never a send.
+    void ApplyChainKey()
+    {
+        s_ChainKeyTarget = ChainSteps::KeyTarget(s_ChainKeyLast, s_ChainWinsShown);
+        if (s_ChainKeyRequest != 0)
+        {
+            const int dir = s_ChainKeyRequest;
+            s_ChainKeyRequest = 0;
+            // Not while the game's chat box is open: a key typed into a message never moves a chain.
+            if (const Node* chain = s_ChainKeyTarget && !ChatOpen() ? ButtonRefOf(s_ChainKeyTarget).Item : nullptr; chain && chain->IsChain())
+            {
+                s_ChainKeyLast = s_ChainKeyTarget;
+                const int step = ChainStep(*chain);
+                const size_t count = chain->Children.size();
+                if (dir < 0 ? ChainSteps::HasPrev(step, count) : ChainSteps::HasNext(step, count)) SetChainStep(*chain, step + dir);
+            }
+        }
+    }
+
+    // The right-click menu's choice for aId's button, once no button is being drawn.
+    void ApplyButtonAct(uint64_t aId, EButtonAct aAct)
+    {
+        switch (aAct)
+        {
+        case EButtonAct::None: break;
+        case EButtonAct::Lock:
+        case EButtonAct::Unlock:
+            if (s_Buttons.SetLocked(aId, aAct == EButtonAct::Lock)) SaveScreenButtons();
+            break;
+        case EButtonAct::Hide:
+            // A button for something that's gone is removed; any other keeps its place for later.
+            if (ButtonRefOf(aId).Item || ButtonRefOf(aId).InTrash ? s_Buttons.SetShown(aId, false) == OnScreenButtons::ESet::Changed
+                                                                  : s_Buttons.Remove(aId))
+                SaveScreenButtons();
+            break;
+        case EButtonAct::OpenInLibrary: s_OpenInLibraryId = aId; break;
+        case EButtonAct::StartOver:
+            if (const Node* chain = ButtonRefOf(aId).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
+            break;
+        }
+    }
+
+    void DrawFolderWindow(const Here& aHere); // below
+
     // Every shown button, then the open folder window. Nothing when every button is hidden or the
     // game isn't in gameplay.
-    void DrawFolderWindow(const Here& aHere);
-
     void DrawScreenButtons()
     {
         if (s_ButtonsToggleRequest)
@@ -8931,19 +8988,7 @@ namespace
         const bool gameplay = InGameplay();
         if (!s_ButtonsAllShown || !gameplay || s_Buttons.CountShown() == 0)
         {
-            if (s_FolderWin.Open) CloseFolderWindow();
-            s_ChainKeyRequest = 0; // the chain keybinds move only a chain whose window is on the screen
-            s_ChainKeyTarget  = 0;
-            s_ChainWinsShown.clear();
-            const QuickWindow::Vec screen = ScreenSize();
-            bool moved = false;
-            for (auto& kv : s_ButtonWins)
-            {
-                if (!kv.second.Dragging) continue;
-                kv.second.Dragging = false; // hidden mid-drag: it stays where it was let go of
-                moved = s_Buttons.SetPlace(kv.first, QuickWindow::SpotFor(kv.second.Pos, screen)) || moved;
-            }
-            if (moved) SaveScreenButtons();
+            ButtonsNotDrawn();
             return;
         }
         const Here here = WhereAmI();
@@ -9015,42 +9060,9 @@ namespace
                 SendMacro(*ref.Item, ESendFrom::Button); // every check and refusal as for Send now
             }
         }
-        // The chain keybinds: Prev or Next of the chain window last used, or of the only one shown
-        // (ChainSteps::KeyTarget). They only move the step, as the window's buttons do; never a send.
-        s_ChainKeyTarget = ChainSteps::KeyTarget(s_ChainKeyLast, s_ChainWinsShown);
-        if (s_ChainKeyRequest != 0)
-        {
-            const int dir = s_ChainKeyRequest;
-            s_ChainKeyRequest = 0;
-            // Not while the game's chat box is open: a key typed into a message never moves a chain.
-            if (const Node* chain = s_ChainKeyTarget && !ChatOpen() ? ButtonRefOf(s_ChainKeyTarget).Item : nullptr; chain && chain->IsChain())
-            {
-                s_ChainKeyLast = s_ChainKeyTarget;
-                const int step = ChainStep(*chain);
-                const size_t count = chain->Children.size();
-                if (dir < 0 ? ChainSteps::HasPrev(step, count) : ChainSteps::HasNext(step, count)) SetChainStep(*chain, step + dir);
-            }
-        }
+        ApplyChainKey();
         DrawFolderWindow(here);
-        // The right-click menu's choice, now that no button is being drawn.
-        switch (what)
-        {
-        case EButtonAct::None: break;
-        case EButtonAct::Lock:
-        case EButtonAct::Unlock:
-            if (s_Buttons.SetLocked(act, what == EButtonAct::Lock)) SaveScreenButtons();
-            break;
-        case EButtonAct::Hide:
-            // A button for something that's gone is removed; any other keeps its place for later.
-            if (ButtonRefOf(act).Item || ButtonRefOf(act).InTrash ? s_Buttons.SetShown(act, false) == OnScreenButtons::ESet::Changed
-                                                                  : s_Buttons.Remove(act))
-                SaveScreenButtons();
-            break;
-        case EButtonAct::OpenInLibrary: s_OpenInLibraryId = act; break;
-        case EButtonAct::StartOver:
-            if (const Node* chain = ButtonRefOf(act).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
-            break;
-        }
+        ApplyButtonAct(act, what); // now that no button is being drawn
     }
 
     // A folder button's window: right beside its button, never dragged, at most 60% of the
@@ -9532,14 +9544,7 @@ namespace
                 if (ImGui::IsItemHovered() && !dragged) ImGui::SetTooltip("%s", T("Drag to move the box."));
                 ImGui::SameLine();
             }
-            const float font = ImGui::GetFontSize();
-            if (w.TitleFor != n.Name || w.TitleFont != font || w.Title.empty())
-            {
-                w.TitleFor  = n.Name;
-                w.TitleFont = font;
-                w.Title = OnScreenButtons::FitLabel(n.Name.empty() ? std::string(" ") : n.Name, Px(OnScreenButtons::kMaxLabelBasePx),
-                                                    [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; });
-            }
+            FitTitle(w, n.Name);
             const ImVec2 title = ImGui::GetCursorScreenPos();
             const float  width = BoxWidth(bw, aBox, title.x - left);
             const float  textY = title.y + std::floor((ImGui::GetFrameHeight() - ImGui::GetTextLineHeight()) * 0.5f);
