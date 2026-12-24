@@ -6,6 +6,7 @@
 - [Uninstalling](Uninstalling)
 - [The macro library](The-Macro-Library)
 - [Chained macros](Chained-Macros)
+- [Scheduled macros](Scheduled-Macros)
 - [Editing macros](Editing-Macros)
 - [Sending macros](Sending-Macros)
 - [Game keys](Game-Keys)

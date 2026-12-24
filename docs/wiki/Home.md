@@ -21,6 +21,8 @@ release.
 - [Chained macros](Chained-Macros): macros in an order of their own, under Chains in the library,
   sent one at a time from a small on-screen window with Prev and Next, with a step-by-step example
   (a meta event).
+- [Scheduled macros](Scheduled-Macros): macros with times. A small box on the screen reminds you, and
+  your click sends them, with examples (a squad advert every 15 minutes, a weekly guild rally).
 - [Editing macros](Editing-Macros): lines, channels, whispers, squad broadcasts,
   special characters, raw text.
 - [Sending macros](Sending-Macros): Send now, hotkeys, the quick menu and on-screen buttons.

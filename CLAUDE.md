@@ -236,11 +236,19 @@ from their Content Terms of Use; re-check it when a new expansion is named.
 - `src/Schedule.*`: a scheduled macro's schedule: its limits, strict reading of its JSON (an untrusted
   input: anything wrong is "not set", an unknown kind is kept), the typed times (`ParseTyped`) and
   its words (`Title`, `Words`; 12 or 24 hours). No Nexus, ImGui or windows.h dependency. Tested by
-  `tests/ScheduleTests.cpp`. Only the library side is built (2026-12-24): the boxes, the turns and
-  `"scheduled_boxes"` come with the second PR, and **no release may be made before it**. Nothing here
-  ever sends: a schedule may only lead to a box the player clicks. `Ui.cpp` draws the node
+  `tests/ScheduleTests.cpp`. Nothing here ever sends: a schedule may only lead to a box the player clicks. `Ui.cpp` draws the node
   (`DrawScheduledNode`), the section (`DrawScheduleSection`) and the question before a move that loses
   something (`DrawSectionMovePopup`, for chains too).
+- `src/ScheduleBoxes.*`: the boxes of scheduled macros (`docs/design.md`, "Scheduled macros", "As built:
+  the boxes"): the open boxes (`List`), their runs, turns and states (`Tick`, once a second), what Skip
+  and Cancel do, the events for the send log, `"scheduled_boxes"` (an untrusted input) and
+  `"scheduled_sound"`, the texts (`When`) and when a press counts (`PressGuard`). The time (`Now`) and the
+  zone's offset come in from outside. **It can't send, and a turn is used up only by
+  `SendEnded(sent)`, Skip, or passing.** No Nexus, ImGui or windows.h dependency. Tested by
+  `tests/ScheduleBoxesTests.cpp`. `Ui.cpp` draws the boxes (`DrawBox`, sharing
+  `DragButtonWindow` with the on-screen buttons), steps them (`StepBoxes`) and acts on a click
+  (`ApplyBoxAct`: the only place that may use `ESendFrom::Box` and `BoxStart`); opening one always goes
+  through `OpenBox`, which never sends.
 - `src/ChainSteps.*`: chained macros' sending side (`docs/design.md`, "Chained macros"): a chain's
   current step (`Resolve`, `At`, Prev/Next/Start over: `HasPrev`, `HasNext`, `AtLast`, the counter),
   the `"chain_positions"` setting (`Positions`: chain id -> macro id and step), which chain the
@@ -410,7 +418,7 @@ from their Content Terms of Use; re-check it when a new expansion is named.
 - `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
   New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
   trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or
-  nothing; never a second button). No Nexus or ImGui dependency. Tested by
+  nothing; never a second button). Scheduled macros are listed too: a pick opens the box (`OpenBox`). No Nexus or ImGui dependency. Tested by
   `tests/ButtonPickerTests.cpp`. `Ui.cpp` draws the **New** menu and the picker (`DrawToolbar`,
   `DrawButtonPicker`); a pick goes through `SetScreenButton`, the box's own code.
 - `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it

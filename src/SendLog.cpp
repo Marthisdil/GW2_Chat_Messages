@@ -2,6 +2,7 @@
 #include "SendLog.h"
 
 #include <algorithm>
+#include <iterator>
 #include <utility>
 
 #include "Localization.h"
@@ -22,8 +23,20 @@ namespace SendLog
                 return last.Id;
             }
         }
+        unsigned count = 1;
+        if (aEntry.Result == EResult::Missed)
+        {
+            count = std::max(aEntry.Count, 1u);
+            const auto last = std::find_if(m_Entries.rbegin(), m_Entries.rend(),
+                                           [&](const Entry& e) { return e.MacroId == aEntry.MacroId; });
+            if (last != m_Entries.rend() && last->Result == EResult::Missed)
+            {
+                count += last->Count;
+                m_Entries.erase(std::next(last).base());
+            }
+        }
         aEntry.Id    = m_NextId++;
-        aEntry.Count = 1;
+        aEntry.Count = count;
         m_Entries.push_back(std::move(aEntry));
         while (m_Entries.size() > kMaxEntries) m_Entries.pop_front();
         return m_Entries.back().Id;
@@ -72,6 +85,9 @@ namespace SendLog
         case EResult::Ignored: return TR("Ignored");
         case EResult::Waiting: return TR("Waiting for chat");
         case EResult::NotSent: return TR("Not sent");
+        case EResult::Skipped:   return TR("Skipped");
+        case EResult::Missed:    return TR("Missed");
+        case EResult::Cancelled: return TR("Cancelled");
         }
         return "";
     }
@@ -84,6 +100,8 @@ namespace SendLog
         case EFrom::Hotkey:    return TR("Hotkey");
         case EFrom::QuickMenu: return TR("Quick menu");
         case EFrom::Button:    return TR("On-screen button");
+        case EFrom::Box:       return TR("Scheduled box");
+        case EFrom::BoxStart:  return TR("Scheduled box, Start");
         }
         return "";
     }

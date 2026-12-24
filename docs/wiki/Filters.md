@@ -94,6 +94,8 @@ its sub-folders.
 - Moving a macro into a folder with a filter makes it follow that folder.
 - Chains and folders of chains have filters like folders, and a macro inside a chain adds its own
   filter to theirs (see [Chained macros](Chained-Macros#filters-and-colours)).
+- A [scheduled macro](Scheduled-Macros#on-a-map-its-not-set-for) whose filter doesn't allow where you
+  are can still be sent from its box: the button then says **Force Send**.
 - Exports carry a folder's filter, and an imported folder brings it along (see
   [Import and export](Import-and-Export)).
 

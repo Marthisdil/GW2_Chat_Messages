@@ -31,7 +31,7 @@ signature) reaches players through Nexus.
 | Field | Value |
 |---|---|
 | Name | GW2 Chat Messages |
-| Short summary | Chat macros in folders and chains: send them to any chat channel from a hotkey, a menu or a button. |
+| Short summary | Chat macros in folders and chains, with timed reminders: send them to any chat channel from a hotkey, a menu or a button. |
 | Signature | `0x523CBA0E` (never changes; it's the value `GetAddonDef` returns) |
 | Release source URL | `https://github.com/Marthisdil/GW2_Chat_Messages` |
 | Direct download URL | `https://github.com/Marthisdil/GW2_Chat_Messages/releases/latest/download/GW2_Chat_Messages.dll` |
@@ -79,6 +79,13 @@ them into chat for you, from a hotkey, a menu or a button.
   chains for the game's meta events and world bosses, from core Tyria to Visions of Eternity,
   with callouts and waypoint links. They're in English, and they're files you download and
   import.
+
+### Scheduled macros
+
+- **Reminders for squad adverts, guild rallies and missions:** give a macro times, like every 15
+  minutes between 7:30 and 10:00 pm, or Thursdays at 7:15 pm.
+- **Your click sends it:** when it's time, a small box on the screen shows a **Send** button. Nothing
+  is ever sent by itself, and you can skip one or cancel the rest.
 
 ### Organise
 

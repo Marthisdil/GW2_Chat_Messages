@@ -23,7 +23,9 @@ Every frame, the addon:
   of the game's cursor;
 - checks a couple of [text file links](Advanced-Options) (a round each second; a file is only
   read when it changed);
-- draws its open windows, and the on-screen buttons and chain windows if you have any. With none
+- looks at the clock once a second for the open boxes of [scheduled macros](Scheduled-Macros);
+- draws its open windows, and the on-screen buttons, chain windows and scheduled macros' boxes if you
+  have any. With none
   of those, the library closed and the quick menu shut, that's nothing.
 
 ## The rules it follows

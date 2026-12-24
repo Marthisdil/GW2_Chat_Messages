@@ -24,6 +24,9 @@ chat for you, from a hotkey, a menu or a button.
   one button sends it, and Prev and Next move along the chain. Ready-made
   [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
   game's meta events and world bosses are in the wiki, to download and import.
+- **Scheduled macros:** give a macro times, like every 15 minutes between 7:30 and 10:00 pm, or
+  Thursdays at 7:15 pm. When one comes, a small box on the screen reminds you, and your click sends
+  the macro. Nothing is ever sent by itself.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
@@ -107,9 +110,9 @@ Your macros are saved in `<GW2>\addons\GW2_Chat_Messages\macros.json`.
 ## Macro use and ArenaNet's policy
 
 This addon is for **your convenience**: it types chat messages that you start yourself (a
-hotkey, the quick menu, an on-screen button or **Send now**) into the channels you chose. One
-press sends one macro once. It never sends on a timer or while you're away, and it doesn't
-use skills, move your character or press any other game key.
+hotkey, the quick menu, an on-screen button, a scheduled macro's box or **Send now**) into the
+channels you chose. One press sends one macro once. It never sends on a timer or while you're away (a
+scheduled macro only reminds you, and waits for your click), and it doesn't use skills, move your character or press any other game key.
 
 **Don't try to use it to automate gameplay**, to play or stay "active" while you're away, or to
 spam other players. ArenaNet allows macros only while you're at the keyboard, and only when they
@@ -125,7 +128,7 @@ your own risk and are responsible for following ArenaNet's rules. More in the wi
 ## Documentation
 
 Full usage documentation is in the [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki): installation, the macro
-library, editing and sending macros, chains and the meta chain packs, filters, placeholders, import and
+library, editing and sending macros, chains and the meta chain packs, scheduled macros, filters, placeholders, import and
 export, share codes, languages, files, backups, troubleshooting, frame rate and ArenaNet's policies.
 
 ## Building from source

@@ -1,6 +1,7 @@
 # Share codes
 
-A share code is a macro, a folder or a [chain](Chained-Macros) as **one line of text**. Copy it,
+A share code is a macro (a [scheduled](Scheduled-Macros) one too), a folder or a
+[chain](Chained-Macros) as **one line of text**. Copy it,
 paste it into Discord, and your friend pastes it into their Import window. No file to send, no
 website in between: everything is in the code itself.
 
@@ -38,6 +39,7 @@ Nothing changes in your library before that click, and **Undo import** puts it b
 | Names, folders and their order | Hotkeys |
 | Every line with its channel, whisper recipient and squad broadcast tick | Notes, on macros and on chains |
 | [Filters](Filters) (game modes and maps) | [Text file links](Advanced-Options#text-file-links) |
+| A [scheduled macro's](Scheduled-Macros) times (in the reader's own local time) | Whether a scheduled macro's box is open |
 | Folder colours | Favourites, on-screen buttons, a chain's current step |
 | Cooldown and [Send one line at random](Editing-Macros#send-one-line-at-random) | The addon's internal ids and your addon's version |
 

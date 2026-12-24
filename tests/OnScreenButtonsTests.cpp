@@ -86,6 +86,8 @@ static void TestListChanges()
     CHECK(l.IsShown(7) && !l.Find(7)->Place.Valid && !l.Find(7)->Locked);
     CHECK(l.SetShown(7, true) == ESet::Unchanged);
     CHECK(l.SetShown(0, true) == ESet::Unchanged); // no id
+    // Open boxes of scheduled macros take places too.
+    CHECK(l.SetShown(9, true, kMaxButtons - 1) == ESet::Full && l.SetShown(9, true, kMaxButtons - 2) == ESet::Changed && l.Remove(9));
     // Unticked keeps the entry and its place, for when it's ticked again.
     CHECK(l.SetPlace(7, QuickWindow::SpotFor({10.0f, 20.0f}, {800.0f, 600.0f})));
     CHECK(l.SetShown(7, false) == ESet::Changed);

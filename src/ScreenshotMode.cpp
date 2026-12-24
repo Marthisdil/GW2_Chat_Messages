@@ -24,6 +24,7 @@
 #include "QuickLists.h"
 #include "QuickWindow.h"
 #include "ReleaseNotes.h"
+#include "ScheduleBoxes.h"
 #include "SettingsFile.h"
 #include "TextSize.h"
 #include "Welcome.h"
@@ -247,7 +248,9 @@ namespace ScreenshotMode
              {{kLibraryWindow, kMain, true}, {kSettingsWindow, kBeside, false}}},
             {kQuickMenu, false, "en",
              "Set a key for the quick menu in Nexus. Stand on the map each row names. The example chain is on step 2: use "
-             "Next for the last-step picture. The buttons are on the right of the screen.",
+             "Next for the last-step picture. The buttons are on the right of the screen, the scheduled macros' boxes left "
+             "of them. For scheduled-box-due.png set Squad advert to every 1 minute (it sends for real, to map chat: "
+             "change its line's channel to Party first).",
              {{kLibraryWindow, kMain, false}}},
             {kExchange, true, "en",
              "Untick Advanced options for import-blish.png. The Import window's files go in demo\\imports (in-game check J10).",
@@ -284,7 +287,7 @@ namespace ScreenshotMode
         struct Ids
         {
             uint64_t BossPull = 0, StackUp = 0, ReadyCheck = 0, GuildHello = 0, Missions = 0, Greetings = 0;
-            uint64_t SiegeUp = 0, Raids = 0, Formups = 0, FormupStep = 0, Tarir = 0, TarirStep = 0;
+            uint64_t SiegeUp = 0, Raids = 0, Rally = 0, Tonight = 0, Advert = 0, Formups = 0, FormupStep = 0, Tarir = 0, TarirStep = 0;
         };
 
         Node* Folder(Tree& aTree, Node* aParent, const char* aName, const char* aColour, bool aOpen)
@@ -414,10 +417,12 @@ namespace ScreenshotMode
             rally->Schedule.Days    = Schedule::EDays::Chosen;
             rally->Schedule.DayMask = Schedule::D_Mon | Schedule::D_Thu;
             rally->Schedule.Times   = 10;
+            ids.Rally = rally->Id;
             Node* missions = Macro(t, evenings, "Missions tonight", {To(EChannel::Guild, "Guild missions start in 15 minutes.")});
             missions->Schedule.Kind = Schedule::EKind::At;
             missions->Schedule.At   = 19 * 60 + 15;
-            Macro(t, &t.Scheduled(), "Squad advert", {To(EChannel::Map, "Open squad for the world bosses, join in!")}); // every 15 minutes
+            ids.Tonight = missions->Id;
+            ids.Advert  = Macro(t, &t.Scheduled(), "Squad advert", {To(EChannel::Map, "Open squad for the world bosses, join in!")})->Id; // every 15 minutes
 
             t.Pin(ids.ReadyCheck);
             t.Pin(ids.GuildHello);
@@ -489,6 +494,24 @@ namespace ScreenshotMode
             }
             buttons.SetLocked(ids.ReadyCheck, true);
         }
+        // The scheduled macros' boxes, left of the buttons. Without a day saved, each opens as if just
+        // opened by hand, whatever the date.
+        json boxes = json::array();
+        if (menu)
+        {
+            ScheduleBoxes::List open([](int64_t) { return int64_t{0}; });
+            float y = 0.12f;
+            for (const uint64_t id : {ids.Advert, ids.Tonight, ids.Rally})
+            {
+                const Node* n = d.Library.Find(id);
+                if (!n) continue;
+                open.Open(id, n->Schedule, {static_cast<int64_t>(aNow), 0.0}, 0);
+                open.SetPlace(id, QuickWindow::SpotFor({aScreenW * 0.36f, aScreenH * y}, {aScreenW, aScreenH}));
+                y += 0.16f;
+            }
+            boxes = open.ToJson();
+            for (json& b : boxes) b.erase("day");
+        }
 
         EditorLayout::Sections sections;
         sections.Where    = !Is(aGroup, kEditorAdv);
@@ -527,6 +550,8 @@ namespace ScreenshotMode
         s[CharPicker::kRecentSetting]       = chars.ToJson();
         s[OnScreenButtons::kSetting]        = buttons.ToJson();
         s[OnScreenButtons::kShownSetting]   = true;
+        s[ScheduleBoxes::kSetting]          = std::move(boxes);
+        s[ScheduleBoxes::kSoundSetting]     = false;
         s[ChainSteps::kSetting]             = steps.ToJson();
         s[EditorLayout::kSetting]           = EditorLayout::ToJson(sections);
         s["backups"]                        = Backups::ToJson(backups);

@@ -60,6 +60,45 @@ void ButtonPicker::AddChains(const MacroTree::Node& aChains, const Search::Resul
     if (!AddChainRows(aChains, 1, aResult, aOut)) aOut.resize(at);
 }
 
+namespace
+{
+    // True when a macro was added (a folder without a shown one is left out).
+    bool AddScheduledRows(const MacroTree::Node& aFolder, int aDepth, const Search::Result& aResult,
+                          std::vector<ButtonPicker::Row>& aOut)
+    {
+        bool any = false;
+        for (const auto& c : aFolder.Children)
+        {
+            if (!c || !aResult.Shows(c->Id)) continue;
+            ButtonPicker::Row row;
+            row.Id        = c->Id;
+            row.Name      = c->Name;
+            row.Folder    = c->IsFolder();
+            row.Scheduled = true;
+            row.Pickable  = !row.Folder;
+            row.Depth     = aDepth;
+            row.Match     = aResult.Active && aResult.Matches.count(c->Id) != 0;
+            if (row.Folder) row.Colour = c->Colour;
+            const size_t at = aOut.size();
+            aOut.push_back(std::move(row));
+            if (!c->IsFolder() || AddScheduledRows(*c, aDepth + 1, aResult, aOut)) any = true;
+            else aOut.resize(at);
+        }
+        return any;
+    }
+}
+
+void ButtonPicker::AddScheduled(const MacroTree::Node& aScheduled, const Search::Result& aResult, std::vector<Row>& aOut)
+{
+    const size_t at = aOut.size();
+    Row heading;
+    heading.Heading   = true;
+    heading.Scheduled = true;
+    heading.Pickable  = false;
+    aOut.push_back(heading);
+    if (!AddScheduledRows(aScheduled, 1, aResult, aOut)) aOut.resize(at);
+}
+
 void ButtonPicker::Build(const MacroTree::Node& aRoot, const Search::Result& aResult, std::vector<Row>& aOut)
 {
     aOut.clear();

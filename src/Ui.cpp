@@ -72,6 +72,7 @@
 #include "QuickWindow.h"
 #include "OnScreenButtons.h"
 #include "RandomLine.h"
+#include "ScheduleBoxes.h"
 #include "ReleaseNotes.h"
 #include "resource.h"
 #include "Search.h"
@@ -107,6 +108,7 @@ namespace
     constexpr char kDeletePopup[]  = TX("Delete?###chatmsg_delete");
     constexpr char kRestorePopup[] = TX("Restore?###chatmsg_restore");
     constexpr char kPurgePopup[]   = TX("Delete permanently?###chatmsg_purge");
+    constexpr char kCancelBoxesPopup[] = TX("Cancel all?###chatmsg_cancel_boxes");
     // One pop-up, whose title says where the macro goes (DrawSectionMovePopup).
     constexpr char kSectionMovePopup[]   = "###chatmsg_section_move";
     constexpr char kChainMoveTitle[]     = TX("Move it into the chain?###chatmsg_section_move");
@@ -338,7 +340,7 @@ namespace
     // Requests raised while drawing the tree, handled after it (never change the tree mid-draw).
     enum class EAction { None, Move, Shift, Sort, OpenName, OpenDelete, ExpandAll,
                          Trash, OpenRestore, RestoreNow, OpenPurge, OpenEmpty, Favourite, Duplicate,
-                         MakeChain, CopyToChain, CopyToScheduled };
+                         MakeChain, CopyToChain, CopyToScheduled, OpenCancelBoxes };
     struct Action
     {
         EAction  Type   = EAction::None;
@@ -1144,7 +1146,59 @@ namespace
 
     // Where a send was started. Hotkey and menu sends report failures as on-screen alerts, because
     // the library window (and its status line) may not be visible.
-    enum class ESendFrom { Window, Hotkey, Menu, Button }; // Button: an on-screen button or its folder window
+    enum class ESendFrom
+    {
+        Window,
+        Hotkey,
+        Menu,
+        Button,   // an on-screen button or its folder window
+        Box,      // a scheduled macro's box (below, "Scheduled macros' boxes")
+        BoxStart, // its Start
+    };
+    // Something on the screen that's clicked: extra clicks while a macro is sent or waits are ignored.
+    bool FromScreen(ESendFrom aFrom)
+    {
+        return aFrom == ESendFrom::Button || aFrom == ESendFrom::Box || aFrom == ESendFrom::BoxStart;
+    }
+    SendLog::EFrom LogFrom(ESendFrom aFrom)
+    {
+        switch (aFrom)
+        {
+        case ESendFrom::Window:   break;
+        case ESendFrom::Hotkey:   return SendLog::EFrom::Hotkey;
+        case ESendFrom::Menu:     return SendLog::EFrom::QuickMenu;
+        case ESendFrom::Button:   return SendLog::EFrom::Button;
+        case ESendFrom::Box:      return SendLog::EFrom::Box;
+        case ESendFrom::BoxStart: return SendLog::EFrom::BoxStart;
+        }
+        return SendLog::EFrom::Library;
+    }
+    // ChatWait's word for it (a hotkey is never held), and back.
+    ChatWait::ESource WaitSource(ESendFrom aFrom)
+    {
+        switch (aFrom)
+        {
+        case ESendFrom::Window:
+        case ESendFrom::Hotkey:   break;
+        case ESendFrom::Menu:     return ChatWait::ESource::QuickMenu;
+        case ESendFrom::Button:   return ChatWait::ESource::Button;
+        case ESendFrom::Box:      return ChatWait::ESource::Box;
+        case ESendFrom::BoxStart: return ChatWait::ESource::BoxStart;
+        }
+        return ChatWait::ESource::Library;
+    }
+    ESendFrom WaitedFrom(ChatWait::ESource aSource)
+    {
+        switch (aSource)
+        {
+        case ChatWait::ESource::Library:   break;
+        case ChatWait::ESource::QuickMenu: return ESendFrom::Menu;
+        case ChatWait::ESource::Button:    return ESendFrom::Button;
+        case ChatWait::ESource::Box:       return ESendFrom::Box;
+        case ChatWait::ESource::BoxStart:  return ESendFrom::BoxStart;
+        }
+        return ESendFrom::Window;
+    }
     bool s_SendAlertOnFail = false; // for the current/last send
 
     // The last send of each macro, for hotkey cooldowns and the 1 s guard (Cooldown.h). Sends from
@@ -1214,10 +1268,7 @@ namespace
         e.MacroId  = aMacro.Id;
         const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // a chain's macro: "Chain: macro"
         e.Macro    = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
-        e.From     = aFrom == ESendFrom::Hotkey ? SendLog::EFrom::Hotkey
-                   : aFrom == ESendFrom::Menu   ? SendLog::EFrom::QuickMenu
-                   : aFrom == ESendFrom::Button ? SendLog::EFrom::Button
-                                                : SendLog::EFrom::Library;
+        e.From     = LogFrom(aFrom);
         if (aFrom == ESendFrom::Hotkey) e.Hotkey = Hotkey::Display(aMacro.Hotkey);
         e.Channels = SendLog::ChannelSummary(aMacro.Lines, false); // no whisper names: the log can be copied
         e.Result   = aResult;
@@ -1234,6 +1285,7 @@ namespace
         case SendLog::EResult::Sent:    return kOkColor;
         case SendLog::EResult::Failed:  return kErrorColor;
         case SendLog::EResult::Refused:
+        case SendLog::EResult::Missed:
         case SendLog::EResult::NotSent: return kWarnColor;
         default:                        return ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled);
         }
@@ -1261,7 +1313,8 @@ namespace
         }
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextDisabled("%s", T("Your last sends since the game started, newest first: Send now, the quick menu, "
-                                    "hotkeys and on-screen buttons. It's kept until the game closes, and what your lines say is never kept."));
+                                    "hotkeys, on-screen buttons and scheduled macros' boxes (with the turns you skipped, missed "
+                                    "or cancelled). It's kept until the game closes, and what your lines say is never kept."));
         const auto& entries = s_SendLog.Entries();
         UiFont::Row row;
         if (ImGui::Button(T("Copy to clipboard##sendlog")))
@@ -1325,6 +1378,42 @@ namespace
 
     void PollSender(); // below
 
+    // --- Scheduled macros' boxes: the state (docs/design.md, "Scheduled macros") -----------------
+    // Which boxes are open, their turns and what a click means are ScheduleBoxes.*; drawing them
+    // and the clicks are below the on-screen buttons. Nothing here or there sends without a click.
+
+    // Local time minus UTC, in seconds, at a moment (UTC seconds): Windows' own rules, clock changes
+    // included, and the zone as it is now (the CRT keeps the one the game started with).
+    int64_t ZoneOffset(int64_t aUtc)
+    {
+        constexpr int64_t kTicks = 10000000, kTo1601 = 11644473600;
+        const auto ticks = [](const FILETIME& f) { return (static_cast<int64_t>(f.dwHighDateTime) << 32) | f.dwLowDateTime; };
+        if (aUtc < 0 || aUtc > 253402300799) return 0; // the year 9999: nothing gets near it
+        const uint64_t t = static_cast<uint64_t>(aUtc + kTo1601) * kTicks;
+        const FILETIME utcFile{static_cast<DWORD>(t & 0xFFFFFFFFu), static_cast<DWORD>(t >> 32)};
+        FILETIME localFile{};
+        SYSTEMTIME utc{}, local{};
+        if (!FileTimeToSystemTime(&utcFile, &utc) || !SystemTimeToTzSpecificLocalTime(nullptr, &utc, &local) ||
+            !SystemTimeToFileTime(&local, &localFile))
+            return 0;
+        return (ticks(localFile) - ticks(utcFile)) / kTicks;
+    }
+
+    ScheduleBoxes::Now BoxNow()
+    {
+        ScheduleBoxes::Now n;
+        n.Utc    = static_cast<int64_t>(std::time(nullptr));
+        n.Steady = std::chrono::duration<double>(std::chrono::steady_clock::now().time_since_epoch()).count();
+        return n;
+    }
+
+    ScheduleBoxes::List s_Boxes{ZoneOffset};  // settings.json "scheduled_boxes"
+    bool                s_BoxSound = false;   // settings.json "scheduled_sound"
+
+    // Opens aMacro's box, or points it out when it's open already; never sends. aWhat: what the
+    // user did, for the error window. Below, with the boxes.
+    void OpenBox(const Node& aMacro, const char* aWhat);
+
     // --- Waiting for chat (ChatWait.h; docs/design.md, "Waiting for chat") ---------------------
     // With the setting on, a macro started from Send now or the quick menu while the game's chat
     // box is open is held here, on the render thread, and sent later through SendMacro (and so
@@ -1334,6 +1423,7 @@ namespace
     int              s_WaitForChatSec = ChatWait::kDefaultDelaySec; // settings.json "wait_for_chat_sec"
     ChatWait::Waiter s_ChatWait;
     ChatWait::Result s_ChatWaitNow;              // this frame's answer, for the box
+    bool             s_ChatWaitBox = false;      // held for a click in a scheduled macro's box
     std::string      s_ChatWaitName;             // the held macro's name (for the box and the alerts)
     uint64_t         s_ChatWaitGen    = ~0ull;   // s_TreeGen when we last looked the macro up
     bool             s_ChatWaitExists = true;    // it was still in the library then
@@ -1360,9 +1450,7 @@ namespace
             e.Time    = ClockText();
             e.MacroId = aResult.MacroId;
             e.Macro   = s_ChatWaitName;
-            e.From    = aResult.Source == ChatWait::ESource::QuickMenu ? SendLog::EFrom::QuickMenu
-                      : aResult.Source == ChatWait::ESource::Button    ? SendLog::EFrom::Button
-                                                                       : SendLog::EFrom::Library;
+            e.From    = LogFrom(WaitedFrom(aResult.Source));
             e.Result  = SendLog::EResult::NotSent;
             e.Detail  = detail;
             s_SendLog.Add(std::move(e));
@@ -1372,7 +1460,8 @@ namespace
 
     // aWaitedSec >= 0: a macro held by ChatWait, now due (it's never held again).
     // True when the macro started sending or is now held for chat (the quick menu window closes);
-    // false when it was ignored or refused.
+    // false when it was ignored or refused. True doesn't mean it was sent: a scheduled macro's box
+    // counts its turn only when the sender reports it done (PollSender).
     bool SendMacro(const Node& aMacro, ESendFrom aFrom = ESendFrom::Window, double aWaitedSec = -1.0)
     {
         const bool held = aWaitedSec >= 0.0;
@@ -1383,9 +1472,9 @@ namespace
         const bool busy = Sender::IsBusy();
         PollSender();
         const bool alert = aFrom != ESendFrom::Window || held; // a held macro: the library may be closed by now
-        // One macro at a time; extra presses (and clicks on an on-screen button) are ignored.
+        // One macro at a time; extra presses (and clicks on an on-screen button or a box) are ignored.
         // A held macro (from a button) was checked when it was clicked: it isn't ignored now.
-        const bool ignoreWhenBusy = !held && (aFrom == ESendFrom::Hotkey || aFrom == ESendFrom::Button);
+        const bool ignoreWhenBusy = !held && (aFrom == ESendFrom::Hotkey || FromScreen(aFrom));
         if (ignoreWhenBusy && busy)
         {
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Another macro was still sending."));
@@ -1396,7 +1485,7 @@ namespace
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("A macro was waiting for chat."));
             return false;
         }
-        if (!held && aFrom == ESendFrom::Button && s_Cooldowns.ForHotkey(aMacro.Id, 0, ImGui::GetTime()).Seconds > 0.0)
+        if (!held && FromScreen(aFrom) && s_Cooldowns.ForHotkey(aMacro.Id, 0, ImGui::GetTime()).Seconds > 0.0)
         {
             // The 1 s guard only (a macro's own cooldown is for its hotkey): a double click sends once.
             LogSend(aMacro, aFrom, SendLog::EResult::Ignored, T("Clicked again within a second of its last send."));
@@ -1422,6 +1511,7 @@ namespace
         const std::string action = aFrom == ESendFrom::Hotkey ? Fmt(T("Pressed the hotkey %s to send %s"), Hotkey::Display(aMacro.Hotkey).c_str(), name.c_str())
                                  : aFrom == ESendFrom::Menu   ? Fmt(T("Sent %s from the quick menu"), name.c_str())
                                  : aFrom == ESendFrom::Button ? Fmt(T("Sent %s with its on-screen button"), name.c_str())
+                                 : aFrom == ESendFrom::Box || aFrom == ESendFrom::BoxStart ? Fmt(T("Sent %s from its scheduled box"), name.c_str())
                                                               : Fmt(T("Sent %s from the library (Send now)"), name.c_str());
         std::string error;
         if (!held && s_ChatWait.Waiting()) // one macro waits at a time
@@ -1449,13 +1539,11 @@ namespace
         // macro is being sent: then the chat box is ours, and Sender::Start refuses as before.
         if (!held && s_WaitForChat && aFrom != ESendFrom::Hotkey && !Sender::IsBusy() && ChatOpen())
         {
-            const ChatWait::ESource from = aFrom == ESendFrom::Menu   ? ChatWait::ESource::QuickMenu
-                                         : aFrom == ESendFrom::Button ? ChatWait::ESource::Button
-                                                                      : ChatWait::ESource::Library;
-            if (s_ChatWait.Hold(aMacro.Id, from, s_Mumble->Context.MapID, ImGui::GetTime()))
+            if (s_ChatWait.Hold(aMacro.Id, WaitSource(aFrom), s_Mumble->Context.MapID, ImGui::GetTime()))
             {
                 const Node* chain = aMacro.IsMacro() ? ChainOf(aMacro) : nullptr; // "Chain: macro", as the send log names it
                 s_ChatWaitName   = chain ? Fmt(T("%s: %s"), chain->Name.c_str(), aMacro.Name.c_str()) : aMacro.Name;
+                s_ChatWaitBox    = aFrom == ESendFrom::Box || aFrom == ESendFrom::BoxStart;
                 s_ChatWaitGen    = ~0ull; // looked up again on the next tick
                 s_ChatWaitExists = true;
                 s_ChatWaitNow    = {};
@@ -1563,7 +1651,12 @@ namespace
                 Alert((m ? m->Name + ": " : std::string()) + st.Message);
             }
         }
-        if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed) s_SendPick = {}; // that send is over
+        if (st.State == Sender::EState::Done || st.State == Sender::EState::Failed)
+        {
+            s_SendPick = {}; // that send is over
+            // A box that started it uses its turn up now, and only when it was really sent.
+            s_Boxes.SendEnded(st.MacroId, st.State == Sender::EState::Done, BoxNow());
+        }
     }
 
     // --- Hotkeys ------------------------------------------------------------------------------
@@ -2850,6 +2943,15 @@ namespace
         ImGui::EndDragDropTarget();
     }
 
+    // What Open box does, or why it can't.
+    const char* OpenBoxHint(const Node& aMacro)
+    {
+        if (!aMacro.Schedule.IsSet()) return T("It has no schedule yet: pick one in its Schedule section first.");
+        if (s_Boxes.Find(aMacro.Id)) return T("Its box is open: this points it out on the screen. Nothing is sent.");
+        return T("Puts its box on the screen, which turns its schedule on. Nothing is sent:\n"
+                 "the box waits for your click on Start or Send.");
+    }
+
     void DrawContextMenu(Node& aNode)
     {
         if (!ImGui::BeginPopupContextItem("##ctx")) return;
@@ -2873,6 +2975,12 @@ namespace
         else
         {
             if (ImGui::MenuItem(T("Send now"), nullptr, false, !Sender::IsBusy())) SendMacro(aNode); // doesn't change the tree
+            if (scheduled)
+            {
+                const bool set = aNode.Schedule.IsSet();
+                if (ImGui::MenuItem(T("Open box"), nullptr, false, set)) OpenBox(aNode, T("Clicked Open box (right-click menu)"));
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", OpenBoxHint(aNode));
+            }
             if (const Node* chain = inChains ? ChainOf(aNode) : nullptr)
             {
                 // Moves the chain's step here; nothing is sent (docs/design.md, "Chained macros").
@@ -3616,6 +3724,33 @@ namespace
         return count;
     }
 
+    // "Cancel all" on the Scheduled node.
+    void DrawCancelBoxesPopup()
+    {
+        ImGui::SetNextWindowSize(ImVec2(Px(400.0f), 0.0f), ImGuiCond_Always);
+        if (!ImGui::BeginPopupModal(T(kCancelBoxesPopup), nullptr, ImGuiWindowFlags_NoResize)) return;
+        if (s_Boxes.Empty()) // the last one closed by itself meanwhile
+        {
+            ImGui::CloseCurrentPopup();
+            ImGui::EndPopup();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextWrapped(T("Close every scheduled macro's box (%zu open)? That turns their schedules off until you open "
+                             "their boxes again."), s_Boxes.Boxes().size());
+        ImGui::TextDisabled(T("The macros and their schedules stay as they are. Nothing is sent."));
+        UiFont::Row row;
+        if (ImGui::Button(T("Cancel all")))
+        {
+            s_Boxes.CancelAll(BoxNow());
+            ImGui::CloseCurrentPopup();
+        }
+        row.Next(UiFont::ButtonWidth(T("Keep them open")));
+        if (ImGui::Button(T("Keep them open"))) ImGui::CloseCurrentPopup();
+        ImGui::PopTextWrapPos();
+        ImGui::EndPopup();
+    }
+
     void DrawScheduledNode()
     {
         Node& top = s_Tree.Scheduled();
@@ -3649,6 +3784,11 @@ namespace
             if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, top.Id}; // sorted already otherwise
             if (ImGui::MenuItem(T("Expand all inside"))) s_Pending = {EAction::ExpandAll, top.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, true};
             if (ImGui::MenuItem(T("Collapse all inside"))) s_Pending = {EAction::ExpandAll, top.Id, 0, EDrop::Into, 0, ENameMode::NewFolder, false};
+            ImGui::Separator();
+            if (ImGui::MenuItem(T("Cancel all..."), nullptr, false, !s_Boxes.Empty())) s_Pending = {EAction::OpenCancelBoxes};
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                ImGui::SetTooltip("%s", s_Boxes.Empty() ? T("No scheduled macro's box is open.")
+                                                        : T("Closes every open box, which turns their schedules off. It asks first."));
             ImGui::EndPopup();
         }
         if (open)
@@ -3857,6 +3997,7 @@ namespace
             s_PurgeId  = a.Id;
             ImGui::OpenPopup(kPurgePopup);
             break;
+        case EAction::OpenCancelBoxes: ImGui::OpenPopup(kCancelBoxesPopup); break;
         case EAction::Favourite:
             if (Node* node = s_Tree.Find(a.Id))
                 SetFavourite(*node, !node->Favourite, T("Clicked Favourite (right-click menu)"));
@@ -6579,6 +6720,15 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Shows how each line will read in chat, with placeholders filled in\n"
                                   "and what's typed for it, and runs the same checks. Nothing is sent."));
+            if (InScheduled(aNode))
+            {
+                const bool set = aNode.Schedule.IsSet();
+                head.Next(UiFont::ButtonWidth(T("Open box")));
+                if (!set) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+                if (ImGui::Button(T("Open box")) && set) OpenBox(aNode, T("Clicked Open box"));
+                if (!set) ImGui::PopStyleVar();
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", OpenBoxHint(aNode));
+            }
             // A chain's macro: Send now and Preview never move the chain; this does (and sends nothing).
             if (const Node* chain = ChainOf(aNode))
             {
@@ -7327,6 +7477,129 @@ namespace
         return c.Found;
     }
 
+    // --- Scheduled macros in the quick menu (docs/design.md, "Scheduled macros") ---------------------------
+    // Below Chains: every scheduled macro, also those not set for this map (faded), with its schedule
+    // at the right, or its state while its box is open. A click only opens the box (or points an open
+    // one out) and closes the menu: nothing is sent from here.
+
+    const std::string& BoxWhen(const ScheduleBoxes::Box& aBox); // below, with the boxes
+    void ButtonTipLines(const Node& aMacro);                    // below, with the on-screen buttons
+
+    void DrawMenuScheduledMacro(const Node& n, const Here& aHere)
+    {
+        const ScheduleBoxes::Box* box = s_Boxes.Find(n.Id);
+        const bool active = IsActiveHere(n, aHere);
+        ImVec4 color = ChannelColorVec(n.Lines.empty() ? EChannel::Current : n.Lines.front().Channel);
+        if (!active) color.w *= kDimAlpha;
+        const std::string when = box ? BoxWhen(*box) : Schedule::Title(n.Schedule, s_12Hours, true);
+        ImGui::PushStyleColor(ImGuiCol_Text, color);
+        const bool clicked = ImGui::MenuItem(LabelText::Label(n.Name).c_str(), when.c_str(), box != nullptr, n.Schedule.IsSet()) &&
+                             PressStartedOnItem();
+        ImGui::PopStyleColor();
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        {
+            ImGui::BeginTooltip();
+            UiFont::PushTooltipWrap();
+            ImGui::TextUnformatted(n.Name.c_str());
+            if (!active) ImGui::TextDisabled("%s", T("Not set for this map or game mode."));
+            ButtonTipLines(n);
+            ImGui::Separator();
+            ImGui::TextUnformatted(OpenBoxHint(n));
+            if (n.Schedule.IsSet()) ImGui::TextDisabled("%s", Schedule::Words(n.Schedule, s_12Hours).c_str());
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
+        }
+        if (!clicked) return;
+        OpenBox(n, T("Clicked a scheduled macro in the quick menu"));
+        s_MenuSent = true; // done with the menu: its window closes
+    }
+
+    // The scheduled macros and folders in aFolder. aInPlace as in DrawMenuChainsIn. Folders without any
+    // macro are left out.
+    void DrawMenuScheduledIn(const Node& aFolder, const Here& aHere, FolderList* aInPlace)
+    {
+        for (const auto& child : aFolder.Children)
+        {
+            const Node& n = *child;
+            if (n.IsFolder() && !QuickLists::HasActive(n, nullptr)) continue;
+            ImGui::PushID(static_cast<int>(n.Id ^ (n.Id >> 32)));
+            if (n.IsMacro()) DrawMenuScheduledMacro(n, aHere);
+            else if (aInPlace)
+            {
+                if (ChainsFolderRow(n.Name.c_str(), FolderColourVec(n), *aInPlace))
+                {
+                    DrawMenuScheduledIn(n, aHere, aInPlace);
+                    ImGui::TreePop();
+                }
+            }
+            else if (BeginFolderMenu(n, n.Name.c_str(), false))
+            {
+                DrawMenuScheduledIn(n, aHere, nullptr);
+                ImGui::EndMenu();
+            }
+            ImGui::PopID();
+        }
+    }
+
+    // The Scheduled row, after Chains: only when there's a scheduled macro.
+    void DrawMenuScheduled(const Here& aHere, FolderList* aInPlace)
+    {
+        const Node& top = s_Tree.Scheduled();
+        if (ScheduledCount() == 0) return;
+        ImGui::PushID("##menuscheduled");
+        if (aInPlace)
+        {
+            if (ChainsFolderRow(T("Scheduled"), kScheduledColor, *aInPlace))
+            {
+                DrawMenuScheduledIn(top, aHere, aInPlace);
+                ImGui::TreePop();
+            }
+        }
+        else
+        {
+            ImGui::PushStyleColor(ImGuiCol_Text, kScheduledColor);
+            const bool open = ImGui::BeginMenu(T("Scheduled"));
+            ImGui::PopStyleColor();
+            if (open)
+            {
+                DrawMenuScheduledIn(top, aHere, nullptr);
+                ImGui::EndMenu();
+            }
+        }
+        ImGui::PopID();
+    }
+
+    // The quick menu's search finds scheduled macros by their name only, like chains, on every map.
+    // Worked out again only when the text or the library changes.
+    struct ScheduledSearch
+    {
+        std::string Query;
+        uint64_t    Gen = ~0ull;
+        std::vector<const Node*> Found; // valid while s_TreeGen is unchanged
+    };
+    ScheduledSearch s_MenuScheduledSearch;
+
+    void CollectScheduledMatches(const Node& aFolder, const std::string& aFolded, std::vector<const Node*>& aOut)
+    {
+        for (const auto& c : aFolder.Children)
+            if (c->IsFolder()) CollectScheduledMatches(*c, aFolded, aOut);
+            else if (Search::Fold(c->Name).find(aFolded) != std::string::npos) aOut.push_back(c.get());
+    }
+
+    const std::vector<const Node*>& MenuScheduledMatches(const std::string& aQuery)
+    {
+        ScheduledSearch& c = s_MenuScheduledSearch;
+        if (c.Gen != s_TreeGen || c.Query != aQuery)
+        {
+            c.Query = aQuery;
+            c.Gen   = s_TreeGen;
+            c.Found.clear();
+            const std::string folded = Search::Fold(Search::Trim(aQuery));
+            if (!folded.empty()) CollectScheduledMatches(s_Tree.Scheduled(), folded, c.Found);
+        }
+        return c.Found;
+    }
+
     // The quick menu's search box. The quick menu window and the Quick Access menu each have their own; the
     // text is cleared whenever the menu wasn't drawn the frame before (it was closed).
     struct MenuSearch
@@ -7411,15 +7684,30 @@ namespace
             }
             ImGui::PopID();
         };
+        const std::vector<const Node*>& scheduled = MenuScheduledMatches(aQuery); // and scheduled macros
+        const auto drawScheduled = [&]()
+        {
+            if (scheduled.empty()) return;
+            ImGui::TextColored(kScheduledColor, "%s", T("Scheduled"));
+            ImGui::PushID("##scheduledresults");
+            for (size_t i = 0; i < scheduled.size() && i < kMenuResultsMax; i++)
+            {
+                ImGui::PushID(static_cast<int>(i));
+                DrawMenuScheduledMacro(*scheduled[i], aHere); // a click only, and it opens the box
+                ImGui::PopID();
+            }
+            ImGui::PopID();
+        };
         if (found.empty())
         {
-            if (chains.empty())
+            if (chains.empty() && scheduled.empty())
             {
                 ImGui::TextDisabled(T("No macro active here matches \"%s\"."), Search::Trim(aQuery).c_str());
                 return;
             }
             if (busy) ImGui::TextColored(kWarnColor, T("Sending..."));
             drawChains();
+            drawScheduled();
             return;
         }
         if (busy) ImGui::TextColored(kWarnColor, T("Sending..."));
@@ -7486,6 +7774,7 @@ namespace
         if (found.size() > kMenuResultsMax)
             ImGui::TextDisabled(T("...and %zu more: type more to narrow it down."), found.size() - kMenuResultsMax);
         drawChains();
+        drawScheduled();
         // Enter sends the highlighted one; if none can be sent (all blocked), the menu stays open, faded.
         if (aEnter && !busy && sendable(aSearch.Pick))
         {
@@ -7625,7 +7914,8 @@ namespace
 
         const Here here = WhereAmI();
         // Favourites show on every map, so the menu has something to list whenever one is marked.
-        if (!HasActiveMacros(s_Tree.Root(), here) && !HasActiveMacros(s_Tree.Chains(), here) && QuickLists::CountFavourites(s_Tree) == 0)
+        if (!HasActiveMacros(s_Tree.Root(), here) && !HasActiveMacros(s_Tree.Chains(), here) && ScheduledCount() == 0 &&
+            QuickLists::CountFavourites(s_Tree) == 0)
             ImGui::TextDisabled("%s", s_Tree.Root().Children.empty() ? T("No macros yet: open the library to make one.")
                                                                       : T("No macros for this map."));
         else
@@ -7644,7 +7934,8 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Finds the macros active here by name, line text, recipient, hotkey or note.\n"
                                   "Up and down pick one, Enter sends it.\n"
-                                  "Chains are found by name: click one to send its current step (Enter never sends a chain)."));
+                                  "Chains are found by name: click one to send its current step (Enter never sends a chain).\n"
+                                  "So are scheduled macros: click one to open its box."));
             const std::string query = aSearch.Buf;
             const bool listDrawn = aWin ? BeginMenuList(*aWin, boxW) : true;
             if (listDrawn)
@@ -7657,6 +7948,7 @@ namespace
                     if (aWin) DrawFolderList(s_Tree.Root(), here, aWin->Folders, false);
                     else DrawQuickMenuItems(s_Tree.Root(), here);
                     DrawMenuChains(here, aWin ? &aWin->Folders : nullptr); // after the folders, as in the library
+                    DrawMenuScheduled(here, aWin ? &aWin->Folders : nullptr);
                 }
             }
             if (aWin) EndMenuList(*aWin, listDrawn);
@@ -8023,10 +8315,13 @@ namespace
     // every place is taken.
     bool SetScreenButton(const Node& aNode, bool aOn, const char* aWhat)
     {
-        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn);
+        const OnScreenButtons::ESet r = s_Buttons.SetShown(aNode.Id, aOn, s_Boxes.Boxes().size()); // the open boxes take places too
         if (r == OnScreenButtons::ESet::Full)
         {
-            ShowError(aWhat, Localization::Fmt(TR("You can have up to %d on-screen buttons. Untick one first, then tick \"%s\"."),
+            ShowError(aWhat, Localization::Fmt(s_Boxes.Empty()
+                                                   ? TR("You can have up to %d on-screen buttons. Untick one first, then tick \"%s\".")
+                                                   : TR("You can have up to %d on-screen buttons, scheduled macros' open boxes included. "
+                                                        "Untick one or cancel a box first, then tick \"%s\"."),
                                                static_cast<int>(OnScreenButtons::kMaxButtons), aNode.Name.c_str()));
             return false;
         }
@@ -8298,6 +8593,38 @@ namespace
         return OnScreenButtons::PressStartedIn({press.x, press.y}, {mn.x, mn.y}, {mx.x, mx.y});
     }
 
+    // An on-screen button's window, or a scheduled macro's box: it sizes itself, never comes in front of
+    // our other windows and never takes the keyboard.
+    constexpr ImGuiWindowFlags kButtonWinFlags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
+                                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
+                                       ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
+                                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
+                                       ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNav;
+
+    // Moves the window while aHeld (its grip or its title). True when it was just let go of: save
+    // its place (w.Pos).
+    bool DragButtonWindow(ButtonWin& w, bool aHeld, QuickWindow::Vec aScreen)
+    {
+        if (!aHeld)
+        {
+            const bool letGo = w.Dragging;
+            w.Dragging = false;
+            return letGo;
+        }
+        if (!w.Dragging) // the drag starts: the window follows the pointer from where it was grabbed
+        {
+            w.Dragging = true;
+            w.DragFrom = w.Pos;
+            // From where the press began: the title only starts dragging past ImGui's drag
+            // threshold, and the window still follows the point that was grabbed.
+            const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+            w.DragMouse = {press.x, press.y};
+        }
+        const ImVec2 mouse = ImGui::GetIO().MousePos;
+        w.Pos = QuickWindow::Clamp({w.DragFrom.X + mouse.x - w.DragMouse.X, w.DragFrom.Y + mouse.y - w.DragMouse.Y}, w.Size, aScreen);
+        return false;
+    }
+
     // The window around a button: placed (its place scaled to this screen, always fully on it),
     // unseen for its first frames while its size settles (taking no clicks), the grip while
     // unlocked, and the right-click menu. aFace draws what's inside after the grip and returns
@@ -8322,14 +8649,8 @@ namespace
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(Px(3.0f), Px(3.0f)));
         ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(Px(1.0f), Px(1.0f)));
         if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
-        // While unseen it takes no clicks: nothing can be clicked that the player can't see. It never
-        // comes in front of our other windows, and it never takes the keyboard.
-        const ImGuiWindowFlags flags = ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
-                                       ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
-                                       ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize |
-                                       ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing |
-                                       ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoNav |
-                                       (hidden ? ImGuiWindowFlags_NoInputs : 0);
+        // While unseen it takes no clicks: nothing can be clicked that the player can't see.
+        const ImGuiWindowFlags flags = kButtonWinFlags | (hidden ? ImGuiWindowFlags_NoInputs : 0);
         bool clicked = false;
         if (ImGui::Begin(name, nullptr, flags))
         {
@@ -8346,27 +8667,11 @@ namespace
             w.TitleHeld = false;
             clicked = aFace();
             if (RightClickedHere()) ImGui::OpenPopup("##btnctx");
-            const ImVec2 mouse = ImGui::GetIO().MousePos;
             // A chain's title row drags it too (owner, 2026-12-17), only while unlocked and only by a
             // press that began on it (an ImGui item is only active then: SEC-071).
-            if (gripHeld || (!aEntry.Locked && w.TitleHeld))
-            {
-                if (!w.Dragging) // the drag starts: the window follows the pointer from where it was grabbed
-                {
-                    w.Dragging  = true;
-                    w.DragFrom  = w.Pos;
-                    // From where the press began: the title only starts dragging past ImGui's drag
-                    // threshold, and the window still follows the point that was grabbed.
-                    const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
-                    w.DragMouse = {press.x, press.y};
-                }
-                w.Pos = QuickWindow::Clamp({w.DragFrom.X + mouse.x - w.DragMouse.X, w.DragFrom.Y + mouse.y - w.DragMouse.Y}, w.Size, screen);
-            }
-            else if (w.Dragging)
-            {
-                w.Dragging = false;
-                if (s_Buttons.SetPlace(aEntry.Id, QuickWindow::SpotFor(w.Pos, screen))) SaveScreenButtons();
-            }
+            if (DragButtonWindow(w, gripHeld || (!aEntry.Locked && w.TitleHeld), screen) &&
+                s_Buttons.SetPlace(aEntry.Id, QuickWindow::SpotFor(w.Pos, screen)))
+                SaveScreenButtons();
             aAct = DrawScreenButtonContext(aEntry, aRef);
             w.Hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
             w.Size    = {win->Size.x, win->Size.y};
@@ -8832,7 +9137,550 @@ namespace
         if (OnScreenButtons::Decide(after) != OnScreenButtons::EClose::None) CloseFolderWindow();
     }
 
-    // A button's "Open in the library": selects it and opens the folders down to it. Run before the
+    // --- Scheduled macros' boxes (docs/design.md, "Scheduled macros") ---------------------------------
+    // One small window per open box: the macro's name and turn, when it's due, the Start or Send
+    // button (not while it only waits), Skip and Cancel. What's open, the turns and the states are
+    // ScheduleBoxes::List's (s_Boxes, above SendMacro); here they're drawn, a click is turned into a
+    // send, and the send log and settings.json are kept up.
+    //
+    // NOTHING IS SENT WITHOUT A CLICK: ESendFrom::Box and BoxStart are only used in ApplyBoxAct, for
+    // a click that began on the button (SEC-071) and on a box whose buttons hadn't changed, moved or
+    // appeared in the half second before it (ScheduleBoxes::PressGuard). A turn is used up only when
+    // the sender reports the macro sent (PollSender). A box never takes the keyboard and stops no
+    // message.
+
+    struct BoxWin
+    {
+        ButtonWin   Win;                 // where it is, dragging, its name cut to fit
+        const Node* Item = nullptr;      // in Scheduled; only while s_BoxItemsGen == s_TreeGen
+        std::string Name;                // the macro's, for the send log when it's gone
+        ScheduleBoxes::PressGuard Guard;
+        double      PulseUntil = 0.0;    // the border pulses until then
+        bool        Revealed   = false;  // hidden until due, but shown because the player asked for it
+        size_t      Slot       = 0;      // a first place no other box has
+        // Its texts, built again when the box changes, and each second while it counts down.
+        uint64_t    TextGen  = 0;
+        int64_t     TextAt   = -1;
+        const void* TextLang = nullptr;
+        std::string When, Count;
+        // Its width: that of its longest text so far, so it stays the same from state to state.
+        uint64_t    WidthGen  = ~0ull;
+        float       WidthFont = 0.0f;
+        const void* WidthLang = nullptr;
+        float       Width     = 0.0f;
+    };
+    std::unordered_map<uint64_t, BoxWin> s_BoxWins;
+    uint64_t s_BoxItemsGen = ~0ull; // s_TreeGen the items were looked up for
+    uint64_t s_BoxListGen  = 0;     // s_Boxes.Gen() the windows were looked over for
+    int64_t  s_BoxTickAt   = -1;    // the second the states were last checked in
+
+    void ResetBoxes()
+    {
+        s_Boxes = ScheduleBoxes::List{ZoneOffset};
+        s_BoxWins.clear();
+        s_BoxItemsGen = ~0ull;
+        s_BoxListGen  = 0;
+        s_BoxTickAt   = -1;
+    }
+
+    void CollectScheduled(const Node& aFolder, std::unordered_map<uint64_t, const Node*>& aOut)
+    {
+        for (const auto& c : aFolder.Children)
+            if (c->IsMacro()) aOut[c->Id] = c.get();
+            else CollectScheduled(*c, aOut);
+    }
+
+    // The boxes that were open when the game closed. After the library is loaded.
+    void LoadBoxes(const nlohmann::json& aSettings)
+    {
+        ResetBoxes();
+        const auto it = aSettings.find(ScheduleBoxes::kSetting);
+        if (it == aSettings.end()) return;
+        std::unordered_map<uint64_t, const Node*> items;
+        CollectScheduled(s_Tree.Scheduled(), items);
+        s_Boxes.FromJson(*it, [&](uint64_t aId) -> const Schedule::Setting* {
+            const auto n = items.find(aId);
+            return n == items.end() ? nullptr : &n->second->Schedule;
+        }, BoxNow());
+    }
+
+    // What happened to the boxes goes into the send log, and what's saved about them is saved.
+    void FlushBoxes()
+    {
+        for (const ScheduleBoxes::Event& ev : s_Boxes.TakeEvents())
+        {
+            const Node* n = s_Tree.Find(ev.Id); // gone from Scheduled, but maybe not from the library
+            const auto  w = s_BoxWins.find(ev.Id);
+            SendLog::Entry e;
+            e.Time    = ClockText();
+            e.MacroId = ev.Id;
+            e.Macro   = n ? n->Name : w != s_BoxWins.end() ? w->second.Name : std::string();
+            e.From    = SendLog::EFrom::Box;
+            if (n) e.Channels = SendLog::ChannelSummary(n->Lines, false); // no whisper names: the log can be copied
+            e.Result  = ev.Kind == ScheduleBoxes::EEvent::Skipped  ? SendLog::EResult::Skipped
+                      : ev.Kind == ScheduleBoxes::EEvent::Missed   ? SendLog::EResult::Missed
+                                                                   : SendLog::EResult::Cancelled;
+            e.Detail  = ScheduleBoxes::Detail(ev, s_12Hours);
+            e.Count   = ev.Count;
+            s_SendLog.Add(std::move(e));
+        }
+        if (s_Boxes.TakeUnsaved() && !Storage::SaveSetting(ScheduleBoxes::kSetting, s_Boxes.ToJson()))
+            LogF(LOGL_WARNING, "The open boxes of scheduled macros couldn't be saved.");
+    }
+
+    // Once a frame, after the sender's result and the held macro were looked at: a few compares while no
+    // box is open. The states are checked once a second, and the library's macros looked up only
+    // after it changed.
+    void StepBoxes()
+    {
+        if (!s_Boxes.Empty())
+        {
+            const ScheduleBoxes::Now now = BoxNow();
+            // A send that ended any other way than through PollSender's report (refused when its wait for
+            // chat was over, or dropped): the turn stays. IsBusy is read first: idle means the last
+            // result is out, so StatusSeq has it.
+            for (size_t i = 0; i < s_Boxes.Boxes().size(); i++)
+            {
+                const ScheduleBoxes::Box& b = s_Boxes.Boxes()[i];
+                if (!b.Busy || Sender::IsBusy() || Sender::StatusSeq() != s_SendSeenSeq) continue;
+                if (s_ChatWait.Waiting() && s_ChatWait.MacroId() == b.Id) continue;
+                s_Boxes.SendEnded(b.Id, false, now);
+                break; // the list may have changed; one is sent at a time anyway
+            }
+            if (s_BoxItemsGen != s_TreeGen || s_BoxListGen != s_Boxes.Gen())
+            {
+                std::unordered_map<uint64_t, const Node*> items;
+                CollectScheduled(s_Tree.Scheduled(), items);
+                const auto find = [&](uint64_t aId) -> const Node* {
+                    const auto n = items.find(aId);
+                    return n == items.end() ? nullptr : n->second;
+                };
+                if (s_BoxItemsGen != s_TreeGen)
+                    s_Boxes.Sync([&](uint64_t aId) -> const Schedule::Setting* {
+                        const Node* n = find(aId);
+                        return n ? &n->Schedule : nullptr;
+                    }, now);
+                FlushBoxes(); // while a closed box's name is still known
+                for (auto it = s_BoxWins.begin(); it != s_BoxWins.end();)
+                    it = s_Boxes.Find(it->first) ? std::next(it) : s_BoxWins.erase(it);
+                for (const ScheduleBoxes::Box& b : s_Boxes.Boxes())
+                {
+                    BoxWin& w = s_BoxWins[b.Id];
+                    w.Item = find(b.Id);
+                    if (w.Item) w.Name = w.Item->Name;
+                }
+                s_BoxItemsGen = s_TreeGen;
+                s_BoxListGen  = s_Boxes.Gen();
+            }
+            if (now.Utc != s_BoxTickAt)
+            {
+                s_BoxTickAt = now.Utc;
+                s_Boxes.Tick(now);
+            }
+        }
+        else if (!s_BoxWins.empty())
+        {
+            FlushBoxes();
+            s_BoxWins.clear();
+            s_BoxItemsGen = ~0ull;
+        }
+        FlushBoxes();
+    }
+
+    void OpenBox(const Node& aMacro, const char* aWhat)
+    {
+        switch (s_Boxes.Open(aMacro.Id, aMacro.Schedule, BoxNow(), s_Buttons.CountShown()))
+        {
+        case ScheduleBoxes::EOpen::Opened: break;
+        case ScheduleBoxes::EOpen::Already:
+        {
+            BoxWin& w = s_BoxWins[aMacro.Id];
+            w.PulseUntil = ImGui::GetTime() + ScheduleBoxes::kPulseSec;
+            w.Revealed   = true;
+            break;
+        }
+        case ScheduleBoxes::EOpen::NotSet:
+            ShowError(aWhat, Fmt(T("\"%s\" has no schedule, so its box can't be opened. Pick one in its Schedule section first."),
+                                 aMacro.Name.c_str()));
+            return;
+        case ScheduleBoxes::EOpen::Full:
+            ShowError(aWhat, Fmt(T("You can have up to %d on-screen buttons and boxes together. Untick a button or cancel a box "
+                                   "first, then open \"%s\"."), static_cast<int>(ScheduleBoxes::kMaxBoxes), aMacro.Name.c_str()));
+            return;
+        }
+        SetScreenButtonsShown(true); // hidden with the keybind: opening one shows them all again
+    }
+
+    // The box's line that says when, for the box and the quick menu.
+    const std::string& BoxWhen(const ScheduleBoxes::Box& aBox)
+    {
+        BoxWin& w = s_BoxWins[aBox.Id];
+        const ScheduleBoxes::Now now = BoxNow();
+        // The countdown each second; the others only name a day or a time ("tomorrow"): each minute.
+        const int64_t at = aBox.State == ScheduleBoxes::EState::Waiting ? now.Utc : now.Utc / 60;
+        if (w.TextGen != s_Boxes.Gen() || w.TextAt != at || w.TextLang != Localization::Active())
+        {
+            w.TextGen  = s_Boxes.Gen();
+            w.TextAt   = at;
+            w.TextLang = Localization::Active();
+            w.When     = ScheduleBoxes::When(s_Boxes, aBox, now, s_12Hours);
+            const int turn = ScheduleBoxes::TurnShown(aBox);
+            w.Count = turn > 0 ? ChainSteps::Counter(turn - 1, static_cast<size_t>(aBox.Times.Times)) : std::string();
+        }
+        return w.When;
+    }
+
+    constexpr float kBoxTextBasePx = 240.0f; // its line of text wraps when it's longer than this
+
+    // The box's width: its longest text so far (a longer line wraps), the names of every button it can
+    // have included, so it doesn't change with its state or the map.
+    float BoxWidth(BoxWin& w, const ScheduleBoxes::Box& aBox, float aTitleX)
+    {
+        using ScheduleBoxes::EState;
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const float font = ImGui::GetFontSize();
+        const auto textW = [](const std::string& s) { return UiFont::OneLineWidth(s.c_str()); };
+        const auto lineW = [&](const std::string& s) { return std::min(textW(s), Px(kBoxTextBasePx)); };
+        if (w.WidthGen != s_TreeGen || w.WidthFont != font || w.WidthLang != Localization::Active())
+        {
+            w.WidthGen  = s_TreeGen;
+            w.WidthFont = font;
+            w.WidthLang = Localization::Active();
+            float widest = lineW(T("Not set for this map"));
+            for (const char* word : {T("Start"), T("Send"), T("Force Start"), T("Force Send")})
+                widest = std::max(widest, ScreenFaceWidth(textW(word), false) + style.FramePadding.x);
+            widest = std::max(widest, textW(T("Skip")) + textW(T("Cancel")) + style.FramePadding.x * 4.0f + Px(12.0f));
+            widest = std::max(widest, lineW(Fmt(TR("next in %s"), aBox.Times.EveryMin >= 60 ? "00:00:00" : "00:00")));
+            w.Width = widest;
+        }
+        const float count = w.Count.empty() ? 0.0f
+                                            : std::floor(font * 0.75f) + textW(ChainSteps::Counter(aBox.Times.Times - 1,
+                                                                                                    static_cast<size_t>(aBox.Times.Times)));
+        w.Width = std::max({w.Width, std::ceil(aTitleX + textW(w.Win.Title) + count), lineW(w.When)});
+        return w.Width;
+    }
+
+    // What the box's parts say on hover: the macro's note and lines as an on-screen button's, why it
+    // can't be sent, what a click does and the schedule in words. Built only while hovered.
+    void BoxTooltip(const ScheduleBoxes::Box& aBox, const Node& aMacro, bool aActive, bool aBlocked, bool aButton)
+    {
+        using ScheduleBoxes::EState;
+        ImGui::BeginTooltip();
+        UiFont::PushTooltipWrap();
+        ImGui::TextUnformatted(aMacro.Name.c_str());
+        if (aBlocked)
+            ImGui::TextColored(kWarnColor, "%s", T("Linked to a text file, an advanced option that's off:\n"
+                                                   "turn on \"Advanced options\" on the addon's options page to send it."));
+        else if (!aActive)
+            ImGui::TextColored(kWarnColor, "%s", T("Not set for this map or game mode: Force sends it here anyway."));
+        ButtonTipLines(aMacro);
+        ImGui::Separator();
+        if (aButton && !aBlocked)
+        {
+            const bool at = aBox.Times.Kind == Schedule::EKind::At;
+            ImGui::TextUnformatted(aBox.Busy                   ? T("It's being sent, or waits until you've closed chat.")
+                                   : aBox.State == EState::Due   ? T("Click to send it now.")
+                                   : aBox.State == EState::Ready ? T("Click to start: this sends the first message.")
+                                   : at                          ? T("It isn't time yet: the button can be clicked when it is.")
+                                                                 : T("Its hours haven't begun: Start can be clicked when they do."));
+        }
+        ImGui::TextDisabled("%s", Schedule::Words(aBox.Times, s_12Hours).c_str());
+        ImGui::TextDisabled("%s", aBox.Locked ? T("Right-click for more.") : T("Drag the grip or the title to move the box. Right-click for more."));
+        ImGui::PopTextWrapPos();
+        ImGui::EndTooltip();
+    }
+
+    // Start or Send, across the box: the first line's channel colour as a thin bar at its left, as on
+    // an on-screen button. aGold (it's due): taller and gold with dark text. True for a click that
+    // began on it.
+    bool BoxMainButton(const char* aWord, const Node& aMacro, float aWidth, bool aGold, bool aOn)
+    {
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const float font = ImGui::GetFontSize();
+        const ImVec2 size(aWidth, aGold ? std::floor(ImGui::GetFrameHeight() * 1.6f) : ImGui::GetFrameHeight());
+        const ImVec2 pos = ImGui::GetCursorScreenPos();
+        const bool clicked = ImGui::InvisibleButton("##boxsend", size);
+        const bool hovered = aOn && ImGui::IsItemHovered();
+        const bool held    = hovered && ImGui::IsItemActive();
+        const float alpha  = aOn ? 1.0f : kDimAlpha;
+        ImVec4 bg   = style.Colors[held ? ImGuiCol_ButtonActive : hovered ? ImGuiCol_ButtonHovered : ImGuiCol_Button];
+        ImVec4 text = style.Colors[ImGuiCol_Text];
+        if (aGold)
+        {
+            bg = ImGui::ColorConvertU32ToFloat4(kTourColor);
+            const float shade = held ? 0.8f : hovered ? 1.0f : 0.9f;
+            bg.x *= shade;
+            bg.y *= shade;
+            bg.z *= shade;
+            text = ImVec4(0.10f, 0.08f, 0.02f, 1.0f);
+        }
+        bg.w   *= alpha;
+        text.w *= alpha;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(pos, ImVec2(pos.x + size.x, pos.y + size.y), ImGui::GetColorU32(bg), style.FrameRounding);
+        const float barW = std::max(Px(3.0f), std::floor(font * 0.2f));
+        ImVec4 bar = ChannelColorVec(aMacro.Lines.empty() ? EChannel::Current : aMacro.Lines.front().Channel);
+        bar.w *= alpha;
+        dl->AddRectFilled(pos, ImVec2(pos.x + barW, pos.y + size.y), ImGui::GetColorU32(bar), style.FrameRounding, ImDrawCornerFlags_Left);
+        const ImVec2 t = ImGui::CalcTextSize(aWord);
+        dl->AddText(ImVec2(std::max(pos.x + barW, std::floor(pos.x + (size.x - t.x) * 0.5f)), std::floor(pos.y + (size.y - t.y) * 0.5f)),
+                    ImGui::GetColorU32(text), aWord);
+        const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Left];
+        return aOn && clicked && OnScreenButtons::PressStartedIn({press.x, press.y}, {pos.x, pos.y}, {pos.x + size.x, pos.y + size.y});
+    }
+
+    enum class EBoxAct { None, Send, Skip, Cancel, HideUntilDue, ShowAlways, Lock, Unlock, OpenInLibrary };
+
+    EBoxAct DrawBoxContext(const ScheduleBoxes::Box& aBox)
+    {
+        EBoxAct act = EBoxAct::None;
+        if (!ImGui::BeginPopup("##boxctx")) return act;
+        if (ImGui::MenuItem(T("Hide until due"), nullptr, aBox.HideUntilDue)) act = aBox.HideUntilDue ? EBoxAct::ShowAlways : EBoxAct::HideUntilDue;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Ticked: the box is hidden while it waits, and shows again when it's ready or due.\n"
+                                      "To see it sooner, open it from the library or the quick menu."));
+        if (ImGui::MenuItem(aBox.Locked ? T("Unlock") : T("Lock"))) act = aBox.Locked ? EBoxAct::Unlock : EBoxAct::Lock;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", aBox.Locked ? T("Shows the grip again, to move the box.") : T("Hides the grip, so the box can't be moved by mistake."));
+        if (ImGui::MenuItem(T("Open in the library"))) act = EBoxAct::OpenInLibrary;
+        ImGui::EndPopup();
+        return act;
+    }
+
+    // Tells the box's buttons apart for the press guard: anything that changes what a click would do.
+    uint64_t BoxLook(const ScheduleBoxes::Box& aBox, bool aForce, bool aBlocked)
+    {
+        uint64_t look = static_cast<uint64_t>(aBox.State) | (aBox.Busy ? 8u : 0u) | (aForce ? 16u : 0u) | (aBlocked ? 32u : 0u) |
+                        (ScheduleBoxes::CanSkip(aBox) ? 64u : 0u);
+        look ^= std::hash<double>{}(aBox.Turn) * 0x9E3779B97F4A7C15ull; // another turn: another click
+        look ^= std::hash<int64_t>{}(aBox.Day) * 0xC2B2AE3D27D4EB4Full;
+        return look;
+    }
+
+    // One box's window: placed, moved and settled unseen like an on-screen button's. Returns what was
+    // clicked; nothing is changed or sent while it's drawn (ApplyBoxAct does it after).
+    EBoxAct DrawBox(const ScheduleBoxes::Box& aBox, BoxWin& bw, const Here& aHere)
+    {
+        using ScheduleBoxes::EState;
+        ButtonWin&  w = bw.Win;
+        const Node& n = *bw.Item;
+        const double now = ImGui::GetTime();
+        const QuickWindow::Vec screen = ScreenSize();
+        const float step = Px(30.0f);
+        if (w.LastFrame != ImGui::GetFrameCount() - 1) // shown again: settle unseen first
+        {
+            w.Appearing = OnScreenButtons::kAppearFrames;
+            bw.Guard.NotDrawn();
+            if (!aBox.Place.Valid) // the first place near the middle that no other box is at
+                for (bw.Slot = 0; bw.Slot < 9; bw.Slot++)
+                {
+                    const QuickWindow::Vec at = OnScreenButtons::DefaultPos(bw.Slot, w.Size, screen, step);
+                    const bool taken = std::any_of(s_BoxWins.begin(), s_BoxWins.end(), [&](const auto& kv) {
+                        return kv.first != aBox.Id && std::fabs(kv.second.Win.Pos.X - at.X) < step * 0.5f &&
+                               std::fabs(kv.second.Win.Pos.Y - at.Y) < step * 0.5f;
+                    });
+                    if (!taken) break;
+                }
+        }
+        w.LastFrame = ImGui::GetFrameCount();
+        const bool hidden = w.Appearing > 0;
+        const QuickWindow::Vec size = w.Size.X > 0.0f ? w.Size : QuickWindow::Vec{Px(180.0f), Px(110.0f)};
+        const QuickWindow::Vec first = OnScreenButtons::DefaultPos(bw.Slot, size, screen, step);
+        if (!w.Dragging) w.Pos = aBox.Place.Valid ? QuickWindow::AtSpot(aBox.Place, size, screen, first) : first;
+
+        const std::string& when = BoxWhen(aBox);
+        const bool active  = IsActiveHere(n, aHere);
+        const bool blocked = IsBlocked(n);
+        const bool due     = aBox.State == EState::Due;
+        const bool pulse   = now < bw.PulseUntil;
+
+        char name[48];
+        std::snprintf(name, sizeof(name), "###chatmsg_box_%016llx", static_cast<unsigned long long>(aBox.Id));
+        ImGui::SetNextWindowPos(ImVec2(w.Pos.X, w.Pos.Y), ImGuiCond_Always);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(std::floor(Px(6.0f)), std::floor(Px(5.0f))));
+        ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(Px(4.0f), Px(4.0f)));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowMinSize, ImVec2(Px(1.0f), Px(1.0f)));
+        if (hidden) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, 0.0f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize,
+                            due || pulse ? std::max(2.0f, std::floor(Px(3.0f))) : ImGui::GetStyle().WindowBorderSize);
+        ImVec4 border = ImGui::GetStyleColorVec4(ImGuiCol_Border);
+        if (due || pulse)
+        {
+            border = ImGui::ColorConvertU32ToFloat4(kTourColor);
+            if (pulse) border.w = 0.6f + 0.4f * static_cast<float>(std::cos(now * 7.0)); // about once a second
+        }
+        ImGui::PushStyleColor(ImGuiCol_Border, border);
+        const bool open = ImGui::Begin(name, nullptr, kButtonWinFlags | (hidden ? ImGuiWindowFlags_NoInputs : 0));
+        ImGui::PopStyleColor(); // Begin drew the border: its tooltips and menu keep their own
+        ImGui::PopStyleVar();
+        EBoxAct act = EBoxAct::None;
+        if (open)
+        {
+            const ImGuiWindow* win = ImGui::GetCurrentWindow();
+            const ImGuiStyle& style = ImGui::GetStyle();
+            const float left = ImGui::GetCursorScreenPos().x;
+            bw.Guard.Drawn(BoxLook(aBox, !active, blocked), w.Pos, {win->Size.x, win->Size.y}, now);
+            if (hidden) bw.Guard.NotDrawn(); // the half second counts from when it can be seen
+            const bool counts = bw.Guard.Counts(ImGui::GetIO().MouseClickedTime[ImGuiMouseButton_Left]);
+
+            // The title row: the grip, the macro's name and the turn. The grip and the row drag it.
+            bool dragged = false;
+            if (!aBox.Locked)
+            {
+                GripHandle("##grip", ImGui::GetFrameHeight(), true);
+                dragged = ImGui::IsItemActive();
+                if (ImGui::IsItemHovered() && !dragged) ImGui::SetTooltip("%s", T("Drag to move the box."));
+                ImGui::SameLine();
+            }
+            const float font = ImGui::GetFontSize();
+            if (w.TitleFor != n.Name || w.TitleFont != font || w.Title.empty())
+            {
+                w.TitleFor  = n.Name;
+                w.TitleFont = font;
+                w.Title = OnScreenButtons::FitLabel(n.Name.empty() ? std::string(" ") : n.Name, Px(OnScreenButtons::kMaxLabelBasePx),
+                                                    [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; });
+            }
+            const ImVec2 title = ImGui::GetCursorScreenPos();
+            const float  width = BoxWidth(bw, aBox, title.x - left);
+            const float  textY = title.y + std::floor((ImGui::GetFrameHeight() - ImGui::GetTextLineHeight()) * 0.5f);
+            ImGui::InvisibleButton("##title", ImVec2(std::max(1.0f, left + width - title.x), ImGui::GetFrameHeight()));
+            w.TitleHeld = !aBox.Locked && ImGui::IsItemActive() && (w.Dragging || ImGui::IsMouseDragging(ImGuiMouseButton_Left));
+            if (!w.TitleHeld && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) BoxTooltip(aBox, n, active, blocked, false);
+            ImDrawList* dl = ImGui::GetWindowDrawList();
+            dl->AddText(ImVec2(title.x, textY), ImGui::GetColorU32(ImGuiCol_Text), w.Title.c_str());
+            if (!bw.Count.empty())
+                dl->AddText(ImVec2(std::floor(left + width - ImGui::CalcTextSize(bw.Count.c_str()).x), textY),
+                            ImGui::GetColorU32(ImGuiCol_Text), bw.Count.c_str());
+
+            // When, and that it isn't set for this map.
+            ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width + 1.0f);
+            ImGui::TextUnformatted(when.c_str());
+            if (!active && aBox.State != EState::Waiting) ImGui::TextColored(kWarnColor, "%s", T("Not set for this map"));
+            ImGui::PopTextWrapPos();
+
+            if (aBox.State != EState::Waiting)
+            {
+                const bool can = ScheduleBoxes::CanSend(aBox) && !blocked;
+                if (BoxMainButton(Localization::Lookup(ScheduleBoxes::ButtonWord(aBox, !active)), n, width, due, can) && counts) act = EBoxAct::Send;
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup)) BoxTooltip(aBox, n, active, blocked, true);
+            }
+
+            // Skip at the left and Cancel at the right.
+            const float  cancelW = ImGui::CalcTextSize(T("Cancel")).x + style.FramePadding.x * 2.0f;
+            const ImVec2 row     = ImGui::GetCursorScreenPos();
+            if (ScheduleBoxes::HasSkip(aBox))
+            {
+                if (ChainStepButton(T("Skip"), ScheduleBoxes::CanSkip(aBox), 1) && counts) act = EBoxAct::Skip;
+                if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+                    ImGui::SetTooltip("%s", due                               ? T("Skips this turn: it isn't sent.")
+                                            : aBox.State == EState::Waiting ? T("Skips the next turn: it isn't sent.")
+                                                                             : T("Skips this day: the box waits for the next one."));
+                ImGui::SameLine();
+            }
+            ImGui::SetCursorScreenPos(ImVec2(std::floor(left + width - cancelW), row.y));
+            if (ChainStepButton(T("Cancel"), !aBox.Busy, 2) && counts) act = EBoxAct::Cancel;
+            if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup))
+                ImGui::SetTooltip("%s", T("Closes the box and turns its schedule off, for every day.\n"
+                                          "Open it again from the library or the quick menu."));
+
+            // The menu, anywhere on the box, for a right-click that also began on it.
+            const ImVec2 press = ImGui::GetIO().MouseClickedPos[ImGuiMouseButton_Right];
+            if (ImGui::IsMouseReleased(ImGuiMouseButton_Right) && ImGui::IsWindowHovered() &&
+                OnScreenButtons::PressStartedIn({press.x, press.y}, {win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}))
+                ImGui::OpenPopup("##boxctx");
+            if (const EBoxAct menu = DrawBoxContext(aBox); menu != EBoxAct::None) act = menu;
+            // Its first place is kept too, so it stays put when another box closes.
+            if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen) || (!hidden && !aBox.Place.Valid && !w.Dragging))
+                s_Boxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
+            w.Size = {win->Size.x, win->Size.y};
+        }
+        ImGui::End();
+        if (hidden)
+        {
+            ImGui::PopStyleVar();
+            w.Appearing--;
+            act = EBoxAct::None;
+        }
+        ImGui::PopStyleVar(3);
+
+        // It became ready or due and can be seen now: the pulse, and the sound (on the writer thread:
+        // Windows may have to read it from the disk).
+        if (!hidden && aBox.Alert)
+        {
+            bw.PulseUntil = now + ScheduleBoxes::kPulseSec;
+            s_Boxes.ClearAlert(aBox.Id);
+            if (s_BoxSound) Storage::Post([] { MessageBeep(MB_OK); });
+        }
+        return act;
+    }
+
+    // What was clicked, once no box is being drawn. aLook: the box as it was drawn; if its time moved on
+    // between the last look at the clock and the click, the click was for what's gone and does nothing.
+    void ApplyBoxAct(uint64_t aId, EBoxAct aAct, uint64_t aLook)
+    {
+        const ScheduleBoxes::Now now = BoxNow();
+        if (aAct == EBoxAct::Send || aAct == EBoxAct::Skip) s_Boxes.Tick(now);
+        const ScheduleBoxes::Box* b = s_Boxes.Find(aId);
+        const auto w = s_BoxWins.find(aId);
+        if (!b || w == s_BoxWins.end() || !w->second.Item) return;
+        const Node& n = *w->second.Item;
+        if ((aAct == EBoxAct::Send || aAct == EBoxAct::Skip) && BoxLook(*b, false, false) != aLook) return;
+        switch (aAct)
+        {
+        case EBoxAct::None: break;
+        case EBoxAct::Send:
+            if (ScheduleBoxes::CanSend(*b) && !IsBlocked(n))
+            {
+                const ESendFrom from = b->State == ScheduleBoxes::EState::Ready ? ESendFrom::BoxStart : ESendFrom::Box;
+                if (SendMacro(n, from)) s_Boxes.SendStarted(aId, now); // started or held: PollSender says when it was sent
+            }
+            break;
+        case EBoxAct::Skip:          s_Boxes.Skip(aId, now); break;
+        case EBoxAct::Cancel:        s_Boxes.Cancel(aId, ScheduleBoxes::EWhy::ByUser, now); break;
+        case EBoxAct::HideUntilDue:
+            s_Boxes.SetHideUntilDue(aId, true);
+            w->second.Revealed = false;
+            break;
+        case EBoxAct::ShowAlways:    s_Boxes.SetHideUntilDue(aId, false); break;
+        case EBoxAct::Lock:          s_Boxes.SetLocked(aId, true); break;
+        case EBoxAct::Unlock:        s_Boxes.SetLocked(aId, false); break;
+        case EBoxAct::OpenInLibrary: s_OpenInLibraryId = aId; break;
+        }
+    }
+
+    // Every open box. Not in gameplay, or hidden with the on-screen buttons: nothing is drawn, and
+    // their time goes on (StepBoxes).
+    void DrawBoxes()
+    {
+        if (s_Boxes.Empty()) return;
+        const bool shown = s_ButtonsAllShown && InGameplay();
+        const Here here = WhereAmI();
+        uint64_t id   = 0;
+        EBoxAct  act  = EBoxAct::None;
+        uint64_t look = 0;
+        for (const ScheduleBoxes::Box& b : s_Boxes.Boxes())
+        {
+            BoxWin& w = s_BoxWins[b.Id];
+            if (ScheduleBoxes::ShowsNow(b)) w.Revealed = false; // it shows by itself now, and hides again after
+            if (!shown || !w.Item || s_BoxItemsGen != s_TreeGen || (!w.Revealed && !ScheduleBoxes::ShowsNow(b)))
+            {
+                if (w.Win.Dragging) // hidden mid-drag: it stays where it was let go of
+                {
+                    w.Win.Dragging = false;
+                    s_Boxes.SetPlace(b.Id, QuickWindow::SpotFor(w.Win.Pos, ScreenSize()));
+                }
+                continue;
+            }
+            const EBoxAct a = DrawBox(b, w, here);
+            if (a == EBoxAct::None) continue;
+            id   = b.Id;
+            act  = a;
+            look = BoxLook(b, false, false);
+        }
+        if (act != EBoxAct::None) ApplyBoxAct(id, act, look);
+    }
+
+    // A button's or a box's "Open in the library": selects it and opens the folders down to it. Run before the
     // library is drawn, never while the tree is.
     void ApplyOpenInLibrary()
     {
@@ -9966,6 +10814,7 @@ namespace
         RunSearch(p.Query, Search::Where{}, p.Found, true); // the chains too
         ButtonPicker::Build(s_Tree.Root(), p.Found, p.Rows);
         ButtonPicker::AddChains(s_Tree.Chains(), p.Found, p.Rows);
+        ButtonPicker::AddScheduled(s_Tree.Scheduled(), p.Found, p.Rows);
     }
 
     // A pick in the picker (after the list is drawn: never while drawing it).
@@ -9973,6 +10822,12 @@ namespace
     {
         const Node* n = s_Tree.Find(aId);
         if (!n) return;
+        if (InScheduled(*n)) // no button: its box is opened, which never sends
+        {
+            OpenBox(*n, T("Picked a scheduled macro under New > Button"));
+            s_OpenInLibraryId = aId;
+            return;
+        }
         switch (ButtonPicker::Decide(s_Buttons.IsShown(aId), s_ButtonsAllShown))
         {
         case ButtonPicker::EPick::Tick:    SetScreenButton(*n, true, T("Picked a macro or folder under New > Button")); break;
@@ -10031,12 +10886,12 @@ namespace
             for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i)
             {
                 const ButtonPicker::Row& r = rows[static_cast<size_t>(i)];
-                if (r.Heading) // "Chains": not a pick
+                if (r.Heading) // "Chains" or "Scheduled": not a pick
                 {
-                    ImGui::TextColored(kChainsColor, "%s", T("Chains"));
+                    ImGui::TextColored(r.Scheduled ? kScheduledColor : kChainsColor, "%s", r.Scheduled ? T("Scheduled") : T("Chains"));
                     continue;
                 }
-                if (!r.Pickable) // a folder of chains: it only groups them
+                if (!r.Pickable) // a folder of chains or scheduled macros: it only groups them
                 {
                     const float in = Px(16.0f) * static_cast<float>(r.Depth);
                     if (in > 0.0f) ImGui::Indent(in);
@@ -10046,7 +10901,7 @@ namespace
                     if (in > 0.0f) ImGui::Unindent(in);
                     continue;
                 }
-                const bool has = s_Buttons.IsShown(r.Id);
+                const bool has = r.Scheduled ? s_Boxes.Find(r.Id) != nullptr : s_Buttons.IsShown(r.Id);
                 ImGui::PushID(i);
                 const float indent = Px(16.0f) * static_cast<float>(r.Depth);
                 if (indent > 0.0f) ImGui::Indent(indent);
@@ -10054,7 +10909,10 @@ namespace
                 const ImVec2 at = ImGui::GetCursorPos();
                 if (ImGui::Selectable("##row", false)) picked = r.Id;
                 if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip("%s", has ? (s_ButtonsAllShown ? T("It has a button on the screen already. Picking it selects it in the library.")
+                    ImGui::SetTooltip("%s", r.Scheduled ? (has ? T("Its box is open. Picking it points the box out and selects the macro.")
+                                                               : T("Opens this macro's box on the screen, as its Open box button does,\n"
+                                                                   "and selects it. Nothing is sent."))
+                                                : has ? (s_ButtonsAllShown ? T("It has a button on the screen already. Picking it selects it in the library.")
                                                                      : T("It has a button already. Picking it shows the on-screen buttons again\n"
                                                                          "and selects it in the library."))
                                                 : r.Chain ? T("Puts this chain's window on the screen, as its\n"
@@ -10084,7 +10942,7 @@ namespace
                 if (has)
                 {
                     ImGui::SameLine(0.0f, st.ItemSpacing.x * 2.0f);
-                    ImGui::TextDisabled("(%s)", hasButton);
+                    ImGui::TextDisabled("(%s)", r.Scheduled ? T("box open") : hasButton);
                 }
                 if (indent > 0.0f) ImGui::Unindent(indent);
                 ImGui::PopID();
@@ -10418,6 +11276,7 @@ namespace
         DrawDeletePopup();
         DrawRestorePopup();
         DrawPurgePopup();
+        DrawCancelBoxesPopup();
         HandleExamplesRequest();
         DrawExamplesReplacePopup();
         DrawExamplesAgainPopup();
@@ -10452,6 +11311,17 @@ namespace
             s_ChatWaitGen    = s_TreeGen;
             s_ChatWaitExists = s_Tree.Find(s_ChatWait.MacroId()) != nullptr; // not the trash bin
         }
+        // Clicked in a scheduled macro's box, and that box was closed (Cancel all) or its schedule
+        // changed since: the click was for a turn that's gone, so it doesn't go out.
+        if (s_ChatWaitBox && s_ChatWaitExists)
+        {
+            const ScheduleBoxes::Box* b = s_Boxes.Find(s_ChatWait.MacroId());
+            if (!b || !b->Busy)
+            {
+                ChatWaitDropped(s_ChatWait.Drop(ChatWait::EDrop::Cancelled, now), false);
+                return;
+            }
+        }
         ChatWait::Facts f;
         f.ChatOpen    = ChatOpen();
         f.GameFocused = s_Mumble && s_Mumble->Context.IsGameFocused;
@@ -10466,11 +11336,7 @@ namespace
         case ChatWait::EAction::Drop: ChatWaitDropped(r, true); break;
         case ChatWait::EAction::Send:
             if (const Node* m = s_Tree.Find(r.MacroId))
-                SendMacro(*m,
-                          r.Source == ChatWait::ESource::QuickMenu ? ESendFrom::Menu
-                          : r.Source == ChatWait::ESource::Button  ? ESendFrom::Button
-                                                                   : ESendFrom::Window,
-                          r.WaitedSec);
+                SendMacro(*m, WaitedFrom(r.Source), r.WaitedSec); // refused now: a box's turn stays (StepBoxes)
             else
             {
                 ChatWait::Result gone = r;
@@ -12095,7 +12961,7 @@ namespace
         }
         HelpMarker(T("On: a macro you send with Send now, the quick menu or an on-screen button while the game's chat "
                      "box is open waits "
-                     "instead, and goes out once you've closed chat and the delay below has passed. A small box shows "
+                     "instead (so does a click in a scheduled macro's box), and goes out once you've closed chat and the delay below has passed. A small box shows "
                      "it, with Cancel. It isn't sent if you change map, or if chat stays open for 60 seconds. Hotkeys "
                      "never wait: while you type, their keys are letters. Off: such a macro isn't sent, and you're "
                      "told why. The game only tells addons that one of its text boxes is open, so typing in another "
@@ -12120,6 +12986,18 @@ namespace
         ImGui::SameLine();
         ImGui::TextUnformatted(T("seconds (2 to 10)"));
         if (!s_WaitForChat) ImGui::PopStyleVar();
+    }
+
+    // "Scheduled macros": the sound when a box becomes ready or due.
+    void DrawScheduledSoundOption()
+    {
+        if (ImGui::Checkbox(T("Play a sound when a scheduled macro is due"), &s_BoxSound))
+        {
+            if (!Storage::SaveSetting(ScheduleBoxes::kSoundSetting, s_BoxSound))
+                LogF(LOGL_WARNING, "The scheduled macros' sound setting couldn't be saved.");
+        }
+        HelpMarker(T("Windows' default sound, once, when a scheduled macro's box is ready to start or due. Its border "
+                     "pulses for a few seconds either way. The game's own volume doesn't change it; Windows' volume mixer does."));
     }
 
     // The General tab's Advanced section: clearing a clipboard the paste can't put back
@@ -13316,6 +14194,9 @@ namespace
 
             SettingsHeading(T("Sending macros"));
             DrawChatWaitOption();
+
+            SettingsHeading(T("Scheduled macros"));
+            DrawScheduledSoundOption();
             DrawGeneralAdvanced();
             EndSettingsPage();
             ImGui::EndTabItem();
@@ -13560,6 +14441,7 @@ namespace
         s_MenuSpot       = QuickWindow::SpotFromSettings(aSettings);
         s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(aSettings); // on by default
         if (const auto b = aSettings.find(OnScreenButtons::kSetting); b != aSettings.end()) s_Buttons.FromJson(*b);
+        s_BoxSound        = ScheduleBoxes::SoundFromSettings(aSettings); // off by default; the open boxes: LoadBoxes
         s_ChainPos = ChainSteps::Positions{};
         if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
         s_ChainSyncGen = ~0ull; // checked against the library at the next frame
@@ -13726,6 +14608,7 @@ namespace
         const nlohmann::json settings = ScreenshotMode::SettingsOver(Storage::LoadSettings(), demo.Settings);
         Storage::SaveSettings(settings);
         const LoadedSettings loaded = ReadUiSettings(settings);
+        LoadBoxes(settings);
         UiFont::Init();
         s_ManualSort = loaded.Sort.Manual;
         s_SortKeeper.Clear();
@@ -13876,6 +14759,7 @@ void Ui::Init()
     s_SortedGen = ~0ull;
     s_SortAsk   = ESortAsk::None;
     s_SortNote  = false;
+    LoadBoxes(settings); // the scheduled macros' boxes open last time, now that the library is there
     s_ManualSort = sortSetting.Manual;
     s_SortBackup = static_cast<int>(ESortBackup::None);
     // A library that couldn't be read as it is (renamed aside, the .bak used, or empty) isn't
@@ -14129,6 +15013,10 @@ void Ui::Shutdown()
     s_ChainSyncGen = ~0ull;
     s_ChainSyncSeen.clear();
     s_MenuChainSearch = ChainSearch{};
+    s_MenuScheduledSearch = ScheduledSearch{};
+    FlushBoxes(); // a click in the last frame is saved; Storage writes the settings after this
+    ResetBoxes();
+    s_BoxSound = false;
     s_FolderWin = FolderWin{};
     s_QuickMenuToggleRequest = false;
     s_MenuSent = false;
@@ -14186,7 +15074,9 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Windows);
         KeepLibrarySorted();  // after a library change, before anything is drawn (unless arranged by hand)
         SyncChainPositions(); // after a library change: a chain whose current macro left it moves on
+        StepBoxes();          // the scheduled macros' boxes: their turns, the send log, what's saved
         DrawScreenButtons();
+        DrawBoxes();
         ApplyOpenInLibrary(); // a button's "Open in the library", before the tree is drawn
     }
     if (s_ShowMainWindow)
@@ -14277,7 +15167,7 @@ void Ui::RenderQuickAccessMenu()
     ImGui::Separator();
     if (ImGui::MenuItem(T("Settings"))) OpenSettingsWindow(true); // our Settings window, in front
     if (ImGui::MenuItem(T("Send log"))) OpenSendLog();
-    if (s_Buttons.CountShown() > 0 && ImGui::MenuItem(s_ButtonsAllShown ? T("Hide on-screen buttons") : T("Show on-screen buttons")))
+    if ((s_Buttons.CountShown() > 0 || !s_Boxes.Empty()) && ImGui::MenuItem(s_ButtonsAllShown ? T("Hide on-screen buttons") : T("Show on-screen buttons")))
         s_ButtonsToggleRequest = true; // the same as its keybind, on the next frame
 #ifdef CHATMSG_PERF_RECORDER
     if (s_AdvancedOn) // the test checklists: local builds only, behind Advanced options

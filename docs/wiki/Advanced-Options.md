@@ -57,8 +57,9 @@ Your own language files used to be behind this box too. They now have their own 
 the Language dropdown, so you can use a language file without the other advanced features (see
 [Languages](Languages#more-languages)).
 
-Features added later that fit here (for example timed or scheduled lines) will be behind the
-checkbox too, and listed here when they're built.
+[Scheduled macros](Scheduled-Macros) and [chains](Chained-Macros) aren't behind the box: they work the
+same with it on or off. Features added later that fit here will be behind the checkbox too, and listed
+here when they're built.
 
 ## Clearing the clipboard
 
@@ -71,7 +72,7 @@ my clipboard to send a pasted line** at the bottom of the settings' **General** 
 default. While it's ticked:
 
 - the clipboard is cleared right before the paste, without asking, however you start the macro
-  (hotkey, **Send now**, the quick menu, an on-screen button). **What was on it is lost and can't be
+  (hotkey, **Send now**, the quick menu, an on-screen button, a scheduled macro's box). **What was on it is lost and can't be
   brought back**, also if the line then can't be sent. A copied file is only taken off the
   clipboard: the file itself isn't touched;
 - text is always put back, as before. When the clipboard holds text together with something else

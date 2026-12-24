@@ -134,6 +134,37 @@ static void TestChains()
     CHECK(rows.size() == 1 && !rows[0].Heading);
 }
 
+// The scheduled macros: a heading, folders (not pickable) and macros (picking one opens its box).
+static void TestScheduled()
+{
+    Tree t;
+    t.AddMacro(nullptr, "Hello");
+    Node* guild = t.AddFolder(&t.Scheduled(), "Guild").Target;
+    Node* empty = t.AddFolder(&t.Scheduled(), "Empty folder").Target;
+    Node* rally = t.AddMacro(guild, "Rally").Target;
+    Node* advert = t.AddMacro(&t.Scheduled(), "Advert").Target;
+    CHECK(guild && empty && rally && advert);
+
+    Search::Result r; // no search: everything shows
+    std::vector<ButtonPicker::Row> rows;
+    ButtonPicker::Build(t.Root(), r, rows);
+    ButtonPicker::AddChains(t.Chains(), r, rows);
+    ButtonPicker::AddScheduled(t.Scheduled(), r, rows);
+    CHECK(rows.size() == 5); // Hello, the heading, Guild, Rally, Advert
+    if (rows.size() == 5)
+    {
+        CHECK(rows[1].Heading && rows[1].Scheduled && rows[1].Id == 0 && !rows[1].Pickable);
+        CHECK(rows[2].Id == guild->Id && rows[2].Folder && !rows[2].Pickable && rows[2].Depth == 1);
+        CHECK(rows[3].Id == rally->Id && rows[3].Scheduled && rows[3].Pickable && !rows[3].Folder && rows[3].Depth == 2);
+        CHECK(rows[4].Id == advert->Id && rows[4].Pickable);
+    }
+    // Nothing there: no heading.
+    Tree none;
+    rows.clear();
+    ButtonPicker::AddScheduled(none.Scheduled(), r, rows);
+    CHECK(rows.empty());
+}
+
 static void TestDecide()
 {
     using ButtonPicker::EPick;
@@ -150,4 +181,5 @@ void RunButtonPickerTests()
     TestBuildLeavesOutTrash();
     TestDecide();
     TestChains();
+    TestScheduled();
 }

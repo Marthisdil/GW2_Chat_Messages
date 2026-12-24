@@ -2,7 +2,8 @@
 #pragma once
 
 // Waiting for chat (docs/design.md, "Waiting for chat"): with the setting on, a macro started from
-// Send now or the quick menu while the game's chat box is open is held here and sent once the
+// Send now, the quick menu, an on-screen button or a scheduled macro's box while the game's chat box
+// is open is held here and sent once the
 // player has finished typing: the chat box closed, the game in front and in gameplay, for the
 // whole delay (2-10 s). One macro at a time. Dropped on a map change, after 60 s still waiting,
 // or when the macro is gone. Hotkeys are never held (Ui.cpp). The render thread calls Tick once
@@ -31,7 +32,14 @@ namespace ChatWait
     int  DelayFromSettings(const nlohmann::json& aSettings);
 
     // Where the held macro was started (it's sent with that place's rules).
-    enum class ESource { Library, QuickMenu, Button }; // Button: an on-screen button or its folder window
+    enum class ESource
+    {
+        Library,
+        QuickMenu,
+        Button,   // an on-screen button or its folder window
+        Box,      // a scheduled macro's box
+        BoxStart, // its Start
+    };
 
     // Why a held macro wasn't sent.
     enum class EDrop

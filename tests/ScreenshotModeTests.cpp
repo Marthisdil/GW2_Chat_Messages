@@ -22,6 +22,7 @@
 #include "OnScreenButtons.h"
 #include "QuickLists.h"
 #include "QuickWindow.h"
+#include "ScheduleBoxes.h"
 #include "ScreenshotMode.h"
 #include "TestCheck.h"
 #include "Welcome.h"
@@ -290,6 +291,20 @@ static void TestGroupLibraries()
         CHECK(menu.Library.Find(e.Id) != nullptr);
         CHECK(e.Place.Valid && e.Place.X < 1920 && e.Place.Y < 1000);
     }
+    // The three scheduled macros' boxes are open, as just opened, whatever the date.
+    for (const int64_t now : {static_cast<int64_t>(kNow), static_cast<int64_t>(kNow) + 3 * 86400 + 40000})
+    {
+        ScheduleBoxes::List boxes([](int64_t) { return int64_t{3600}; });
+        boxes.FromJson(menu.Settings[ScheduleBoxes::kSetting], [&](uint64_t aId) -> const Schedule::Setting* {
+            const Node* n = menu.Library.Find(aId);
+            return n && MacroTree::InScheduled(*n) ? &n->Schedule : nullptr;
+        }, {now, 0.0});
+        CHECK(boxes.Boxes().size() == 3);
+        for (const ScheduleBoxes::Box& b : boxes.Boxes())
+            CHECK(b.Place.Valid && b.Place.X < 1920 * 0.6f && b.Place.Y < 1000 && !b.Begun && !b.Busy);
+        CHECK(boxes.TakeEvents().empty());
+    }
+    CHECK(lib.Settings[ScheduleBoxes::kSetting].empty());
     QuickLists::Recent recent;
     recent.FromJson(menu.Settings["recently_sent"]);
     CHECK(recent.Ids().size() == 3);

@@ -79,7 +79,8 @@ fields, new 2026-12-12) is **Before** too: it's the one place the addon stops a 
 passed with `44fe326` (2026-12-13). **AT** (the special character window, new 2026-12-23) is
 **Before** as well: it changes the message box every player types in and adds a font to Nexus'.
 It passed with `81c6e37` (2026-12-24). **AU** (scheduled macros in the library, new 2026-12-24) is
-**Before** for the release that ships scheduled macros: it changes how the library is saved.
+**Before** for the release that ships scheduled macros: it changes how the library is saved. So is **AV**
+(their boxes, new 2026-12-24): a box must never send without a click.
 
 **Release 2026.12.24.1435:** the owner decided on 2026-12-24 that the checks still open don't hold it up.
 The last two sessions marked **Before** moved to **Can wait**: **Y** (Y5, Y7, Y10, Y11) and **AR**
@@ -129,6 +130,7 @@ current build.
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Before |
+| 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. All new (2026-12-24). | Not run yet | Before |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -846,10 +848,9 @@ Set the keys back to none afterwards if you like.
 
 All new (2026-12-24). The library side of scheduled macros (`docs/design.md`, "Scheduled macros"): a
 **Scheduled** node between **Chains** and the Trash bin, and a **Schedule** section in the editor.
-The boxes on the screen, **Open box**, the quick menu's Scheduled entry and the sound come with the
-next change, so in this session **nothing opens or reminds you, and nothing is ever sent by
-itself**: if anything is, that's a fail of the worst kind. Start with **Advanced options** off; AU17
-runs it on.
+The boxes on the screen, the quick menu's Scheduled row and the sound are in session AV: leave the boxes
+closed here. **Nothing is ever sent by itself**: if anything is, that's a fail of the worst kind.
+Start with **Advanced options** off; AU17 runs it on.
 
 **AU1. A backup first.** With the game closed, copy the whole
 `<GW2>\addons\GW2_Chat_Messages` folder somewhere safe (or, in the game, gear > Backups > **Back up
@@ -860,8 +861,8 @@ now**). Do this before anything else: as soon as something is in **Scheduled**, 
 green. Hover it: a tooltip says what it is. Click it: the details pane explains scheduled macros,
 says "Contains 0 scheduled macro(s)" and has **New scheduled macro** and **New folder**, but no
 Rename or Delete. It can't be dragged. Right-click it: **New scheduled macro**, **New folder**,
-**Expand all inside** and **Collapse all inside** only (and **Sort contents A-Z** with **Arrange the
-library by hand** ticked).
+**Expand all inside**, **Collapse all inside** and a greyed **Cancel all...** only (and **Sort contents
+A-Z** with **Arrange the library by hand** ticked).
 
 **AU3. Making them.** **New** > **Scheduled macro** with nothing selected: the pop-up says "New
 scheduled macro title:"; name it `Advert`: it's in **Scheduled**, which is now **Scheduled (1)**, open,
@@ -915,15 +916,15 @@ tooltip, and nothing moves. Folders in **Scheduled** go at most 6 deep.
 **AU9. Never a hotkey, favourite, pin or button.** `Rally`'s editor has a grey line "In Scheduled: no
 hotkey, cooldown, favourite or on-screen button." and no **Hotkey and favourite** section; its
 right-click menu and that of `Guild` have no **Favourite**; `Guild`'s details have no **Favourite**,
-**Pin to Favourites** or **Show a button on the screen**. **New** > **Button** and the quick menu's
-folders and search don't list scheduled macros.
+**Pin to Favourites** or **Show a button on the screen**. In the quick menu they're only in its own
+**Scheduled** row, never among the library's folders (AV16).
 
 **AU10. Sending and preview.** **Send now** on `Rally` sends its line and **Preview** shows it, as for
 any macro; its schedule doesn't change. The quick menu's **Recently sent** lists it as
 `Rally  (Scheduled > Guild)`: a click sends it, and right-clicking it there doesn't offer **Pin to
 Favourites** (nor for a chain's macro). Move AD's macro with **Send one line at random** into
 **Scheduled**: it keeps the box, and one line goes each time. Leave the game running for 20 minutes
-with `Advert` on every 15 minutes: **nothing is sent and nothing opens**.
+with `Advert` on every 15 minutes and its box closed: **nothing is sent and nothing opens**.
 
 **AU11. Search and filters.** Type `Rally` in the library's search box: **Scheduled** and `Guild` open
 with it marked; a word from its line or note finds it too. Give `Guild` a filter (WvW only): in PvE
@@ -970,6 +971,120 @@ section's rows wrap and nothing is cut off, also in German; the pop-ups and the 
 window fit. Set Windows to a 24-hour clock (Settings > Time & language > Language & region > Regional
 format) and reload the addon: times show as `19:30` in the section, the tree and the import preview.
 Set it back.
+
+### AV. Scheduled macros: the boxes
+
+All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
+Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
+Start or Send**. If anything goes out by itself, stop and report it: that's a fail of the worst kind.
+Start with **Advanced options** off; AV19 runs it on.
+
+**Waiting time:** use short schedules. AV2 to AV9, AV12 and AV13 need 1 to 3 minutes each with **Every 1
+minute**; AV10 about 5 minutes; AV5 one 35 minute wait, in the background while you do other checks. A turn
+over midnight or a clock change isn't needed in game: the unit tests cover them.
+
+**Setup:** in **Scheduled**, `Advert`: one line to `/party` (or `/squad`), **Repeating**, **Every** 1
+minute, nothing else ticked. `Rally`: a line to `/party` and a note, **At a set time**.
+
+**AV1. Opening a box.** Select `Advert`: its editor's header has **Open box**, and so has its
+right-click menu. Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
+"Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
+pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
+tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
+
+**AV2. Start, the countdown and Send.** Click **Start**: the line is in chat once, and the box is
+small and says "next in 0:5x", counting down each second. At 0:00: its border pulses gold for about 5 seconds
+and stays gold, and there's a big gold **Send**. **Wait 10 seconds: nothing is sent.** Click **Send**: the line goes out
+once, and the box counts down to the next minute as counted from **Start**, not from your click.
+
+**AV3. Clicks that must not send.** With `Advert` due:
+- hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
+  **Send**, and let go: nothing is sent;
+- press on **Send**, move off it, let go: nothing is sent;
+- put the pointer where the button will be while the box is still counting down, and click fast and
+  without stopping as it turns due: a click in the first half second does nothing;
+- walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
+  every key as usual, and the box does nothing.
+
+**AV4. Skip.** While it counts down, **Skip**: the countdown jumps to the next turn after, and
+nothing is sent. When it's due, **Skip**: nothing is sent and it counts down. On `Rally` (**Every
+day**, a time an hour away) open the box: **Skip** moves it to "tomorrow". Set it to **Once**: no **Skip** before its time.
+
+**AV5. A turn you don't answer.** Leave `Advert` due for 3 minutes: it stays due with the newest time,
+nothing is sent, and the send log has one entry `Advert`, "Missed x2" or so, counting up. Set `Rally` to a
+time 2 minutes away, **Once**, open its box and don't answer (go on with other checks): 30 minutes after its time the box closes by itself, with one
+**Missed** entry and nothing sent.
+
+**AV6. A send that doesn't go out uses nothing up.** With **Stop after** 3 times on `Advert`, click
+**Start** ("1/3"). When it's due ("2/3"): open the game's chat, type a letter and click **Send**: refused as for an on-screen
+button (an alert), and the box is still due with "2/3". Close chat, click **Send**: sent, and
+"3/3" next. After the third: "Done: 3 of 3" and **Start** again, which starts at 1/3.
+
+**AV7. Waiting for chat.** Tick **Wait until I've finished typing in chat**. With `Advert` due and
+chat open, click **Send**: the waiting box shows and the scheduled box's buttons are faded. Close chat:
+it's sent, and only then the box counts down. Again, and click **Cancel** in the waiting box: nothing is
+sent and the box is still due. Once more, and with chat still open use **Cancel all...** (AV14): the waiting box
+goes too, and nothing is sent when chat closes.
+
+**AV8. Hours.** Set `Advert` to **Only between**, from 2 minutes from now for an hour, **Every day**. Open its box:
+"Starts ..." with a greyed **Start**. When the hours begin: it pulses and **Start** can be clicked;
+nothing is sent. Click **Start**: sent, then turns come on whole minutes. Set the hours to have ended an hour ago: "tomorrow".
+
+**AV9. A set time.** `Rally` 2 minutes from now, **Every day**: its box says "At ..." with a greyed
+**Send**. At the time: gold, **Send**; click it: sent, and the box says "tomorrow".
+
+**AV10. Restart.** `Advert` with the hours of AV8 and started, `Rally` waiting, and a third macro due
+or waiting without hours. Close the game and start it again: the three boxes are where they were;
+`Advert` goes on counting (no **Start** needed), the one without hours is back at **Start**, and **nothing is
+sent** at the start, on the character select or after a map change. A **Once** whose time passed while the game was closed is
+gone, with one **Missed** entry.
+
+**AV11. The right-click menu and hiding.** Right-click a box: **Hide until due**, **Lock**, **Open in the library**.
+**Lock**: the grip is gone and it can't be dragged; **Unlock**. **Hide until due** on a started `Advert`: it
+goes, comes back gold when it's due, and goes again after **Send**. While it's hidden, **Open box**
+shows it. **Show/hide on-screen buttons** (its key): all boxes go with the buttons; wait past a turn, show
+them again: it's due, and nothing was sent. During a loading screen no box shows.
+
+**AV12. The sound.** gear > **General** > **Scheduled macros**: **Play a sound when a scheduled macro
+is due**, unticked. Tick it: when `Advert` is due, Windows' default sound plays once, also with the boxes
+hidden (once they're shown). **Open box** itself is silent. Untick it: silent.
+
+**AV13. Not set for this map.** Give `Advert` a filter for a mode you're not in. Its box says **Not
+set for this map** in yellow, with **Force Start**, then **Force Send**: both send here, once each. **Send now** in the library works as before. Clear the filter: the box
+says **Start** or **Send** again.
+
+**AV14. Cancel and Cancel all.** **Cancel** on a box: it's gone at once, with one **Cancelled** entry in the send log. With
+two boxes open, right-click **Scheduled** in the library > **Cancel all...**: it asks, **Cancel** keeps
+them, and the other button closes both. With none open it's greyed.
+
+**AV15. Changing the macro.** With `Advert` started: change its name, its line and its note: the box
+and its tooltip follow, and it goes on counting. Change its schedule: the box is back at **Start** with the new times, and the log
+says **Cancelled**. Delete it: the box closes; **Restore**: no box. Move `Rally` out of Scheduled with its box
+open: the box closes, and nothing is sent.
+
+**AV16. The quick menu and New > Button.** The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
+row after **Chains**, with folders and each macro's schedule; an open one shows a tick and "next in ...". **A click opens
+its box and sends nothing**; on an open one the border pulses. Type `Adv` in the
+search box: it's under **Scheduled**; press Enter and the arrow keys: nothing is sent, opened or picked there. **New** > **Button** lists them:
+a pick opens the box and selects the macro.
+
+**AV17. The send log.** After the checks above: **Scheduled box, Start** and **Scheduled box** as the
+source of what you sent, and **Skipped**, **Missed** and **Cancelled** entries with the time they were due.
+
+**AV18. On-screen buttons and chains as before.** A button and a chain window still drag by the grip, lock,
+send on a click and don't send after a camera drag that ends over them (AN and AQ in short: their
+window code is now shared with the boxes).
+
+**AV19. Advanced options on.** Tick **Advanced options**: AV1 and AV2 work the same. Link `Advert` to a text file
+(session K) with its box open and untick the box: a click is refused with the reason, and the turn isn't used
+up. Tick it again and unlink it.
+
+**AV20. Looks.** Boxes in all states (Ready, waiting, due, not set for this map, done, a long name) at the smallest and the biggest
+text size, in German and French, with a 24-hour clock, and with Pie UI's colours if you have it: every text
+and button fits, **Send** is easy to read on gold, and the box doesn't jump sideways when its state changes.
+
+**AV21. Frame rate.** Three open boxes over the game, one due: no stutter each second, and the frame
+rate is the same as with the boxes closed.
 
 ### P. Search box
 
@@ -1811,6 +1926,7 @@ AO5
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21:
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Y5  Y7  Y10  Y11

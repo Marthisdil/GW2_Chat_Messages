@@ -24,7 +24,7 @@ The library's toolbar has an **Import and export** menu with **Import...**, **Ex
   `Chat Messages library.json`.
 - **Export some...** (in the **Import and export** menu) opens the **Export** window, to pick several
   folders and macros for one file. See [Export a selection](#export-a-selection) below.
-- **Right-click a folder, chain or macro > Export** for just that item:
+- **Right-click a folder, chain or macro (scheduled ones too) > Export** for just that item:
   - **Copy share code**: the item as one line of text to paste into Discord. See
     [Share codes](Share-Codes).
   - **Save as a .json file**: the folder with everything inside it, or the macro, with its lines,
@@ -175,6 +175,16 @@ Exports carry [chains](Chained-Macros) and folders of chains: the **Export** win
 the top of the **Chains** node, never into a chain you already have: a taken name gets " (2)". A
 macro imported into a chain loses its hotkey. Importing a whole library puts its chains in a
 folder of the same name under Chains. Blish HUD imports make no chains.
+
+## Scheduled macros
+
+Exports carry [scheduled macros](Scheduled-Macros) and their folders, each with its schedule: the
+**Export** window and the import preview list them under a **Scheduled** heading, the preview with
+their times. Times are **your local time**: a rally at 7:30 pm stays at 7:30 pm for a reader in another time zone.
+Imported ones go to the top of **Scheduled**: a taken name gets " (2)", and a folder's contents
+are never merged into yours. Importing never opens a box and never sends anything. Importing a whole
+library puts its scheduled macros in a folder of the same name under Scheduled. A version of the addon
+that's older than this feature can't read such a file.
 
 ## Importing from Blish HUD
 

@@ -177,7 +177,8 @@ The menu you open with its **key** is a window:
 
 What the window lists is the same as the right-click menu: Favourites (pinned first), Recently
 sent, the search box, the folders and, after them, a light blue **Chains** row (see
-[Chains in the quick menu](#chains-in-the-quick-menu)).
+[Chains in the quick menu](#chains-in-the-quick-menu)) and a pale green **Scheduled** row (see
+[Scheduled macros in the quick menu](#scheduled-macros-in-the-quick-menu)).
 
 **When it closes.** Two settings in the settings' **Library** tab, under **Quick menu**, decide:
 
@@ -226,7 +227,7 @@ Above the folders, the quick menu lists:
     Favourites** is greyed out. A pinned item inside a favourite folder is listed on its own too,
     and a pinned one that isn't active where you are is faded like any favourite.
 - **Recently sent:** the macros you sent last, newest first, from anywhere (a hotkey, the quick
-  menu, an on-screen button or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
+  menu, an on-screen button, a scheduled macro's box or Send now). A favourite isn't listed here again. It shows 5 by default; set 0 to 10, or
   **Clear the list**, in the settings' **Library** tab, under **Quick menu** (**Recently sent in the quick
   menu**). The list is kept when you restart the game.
 
@@ -258,7 +259,8 @@ go to the box, never to the game.
 **Chains found by search:** the search also finds your [chains](Chained-Macros) by their **name
 only**. They're listed under a **Chains** heading after the matching macros. **Enter never sends a
 chain** and the arrow keys skip them: click the chain to send its current step. (It's too easy to
-press Enter out of habit at the end of a search.)
+press Enter out of habit at the end of a search.) [Scheduled macros](Scheduled-Macros) are found the
+same way, under a **Scheduled** heading: click one to open its box, which sends nothing.
 
 ### Chains in the quick menu
 
@@ -270,6 +272,13 @@ chain**: use its on-screen window's **Next** for that. Hover a row to see the li
 and the chain's list of steps. Only chains with a step active where you are are listed; when the
 current step isn't set for this map, the row is faded and does nothing. See
 [Chained macros](Chained-Macros#the-quick-menu).
+
+### Scheduled macros in the quick menu
+
+After **Chains**, a **Scheduled** row opens your [scheduled macros](Scheduled-Macros) with their
+folders. Each row shows its schedule or, while its box is open, what the box shows ("next in 4:12") and
+a tick. All of them are listed, on every map; one that isn't set for where you are is faded. **A click only opens the box
+on the screen**, and never sends (one without a schedule is greyed).
 
 ## On-screen buttons
 
@@ -343,6 +352,10 @@ sending. It's moved, locked and hidden like any on-screen button, and a click on
 starts on the button. Every button and mouse-over of it is described in
 [Chained macros](Chained-Macros#the-chain-window-on-the-screen).
 
+**A scheduled macro's box** is another small window: it reminds you when the macro is due, with a
+button to send it. It can be moved, locked and hidden like an on-screen button, and counts toward the
+50. See [Scheduled macros](Scheduled-Macros#the-box-on-the-screen).
+
 On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
 **Advanced options** on or off. Exports leave them out.
 
@@ -364,7 +377,8 @@ addon tells you "A text box is open in game". With **Wait until I've finished ty
 ticked (settings, **General** tab, **Sending macros**; off by default), it waits instead and goes
 out once you're done:
 
-- It's for **Send now**, the **quick menu**, and **on-screen buttons** (chain windows too).
+- It's for **Send now**, the **quick menu**, and **on-screen buttons** (chain windows and
+  scheduled macros' boxes too).
   **Hotkeys never wait**: while you type, their
   keys are letters going into chat, so they're ignored as before.
 - The wait starts when you **close chat**. The macro goes out after the delay you set next to
@@ -400,7 +414,8 @@ newest first. Open it with **Send log** in the library's toolbar, in the Quick A
 (right-click the chat bubble icon), or in the error window after a macro couldn't be sent.
 
 Each row has the time, the macro, how you started it (**Send now**, **Hotkey** with its key,
-**Quick menu** or **On-screen button**), its channels and what happened:
+**Quick menu**, **On-screen button**, or **Scheduled box** and **Scheduled box, Start** for a
+[scheduled macro's box](Scheduled-Macros)), its channels and what happened:
 
 - **Sent** (green): every line went out (for a macro that sends one line at random: which line,
   like "Sent line 3 of 5").
@@ -414,6 +429,9 @@ Each row has the time, the macro, how you started it (**Send now**, **Hotkey** w
 - **Waiting for chat** (grey): held until you've finished typing; it changes to **Sent**,
   **Failed** or **Not sent** (yellow, with the reason: you cancelled it, changed map, chat was
   open too long...).
+- **Skipped** (grey), **Missed** (yellow) and **Cancelled** (grey): a [scheduled macro](Scheduled-Macros#send-log)
+  that wasn't sent, because you clicked **Skip**, didn't answer in time, or closed its box, with the
+  time it was due. A macro's missed turns in a row show once, as "Missed x3".
 
 A hotkey pressed while a text box is open (chat, or a box in the addon) goes to that box, so it
 isn't listed.
