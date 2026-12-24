@@ -166,6 +166,7 @@ namespace
         Lib l;
         Result r = l.t.CopyToScheduled(*l.ready, nullptr);
         CHECK(r.Ok && r.Target && r.Target->Parent == &l.t.Scheduled() && r.Note.empty() && Clean(l.t));
+        if (!r.Target) return;
         CHECK(r.Target->Id != l.ready->Id && r.Target->RandomLine && r.Target->LinkFile.empty() && r.Target->Note == "Before each boss");
         CHECK(r.Target->Schedule.Kind == EKind::Every);
         CHECK(!l.ready->Hotkey.Empty() && l.ready->Favourite && l.t.IsPinned(l.ready->Id) && l.ready->Schedule.Kind == EKind::NotSet);
