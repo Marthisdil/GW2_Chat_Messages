@@ -21,16 +21,16 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Five releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Six releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
-fix) and 2026.12.17.1920 (the latest). The addon has been listed in Raidcore's library since about
-2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed 2026-12-23, owner).
+fix), 2026.12.17.1920 and 2026.12.24.1435 (the latest, 2026-12-24). The addon has been listed in
+Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
+2026-12-23, owner).
 
-**Now (2026-12-23):** the next release is planned as a full (Rel) release (approved by the owner
-2026-12-23), with no target date: it goes out when the security scans (areas A, B and D; C skipped)
-and the in-game round are done. Scheduled macros (section 7, item x), planned to come after it, were
-built on 2026-12-24.
+**Now (2026-12-25):** the next release has no date. Before it goes out it needs the full security
+audit from commit `11a9624`, because scheduled macros (section 7, item x), built after
+2026.12.24.1435, added new untrusted inputs.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -217,64 +217,6 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
-### e) Chain packs in German, French and Spanish; a folder per language; facts files out of the repo (added 2026-12-24, owner)
-
-**The owner's words:** "new feature - translate the chain macro packs to Spanish, german, French,
-saved as their own files in the packs folder. can we also move the -facts files out from the repo
-and store them elsewhere locally? that way, less chance of confusion of users downloading the
-wrong file(s). let's also put the packs into sub-folders under packs based on their language."
-
-**Status:**
-- **PR 1 merged (#339, 2026-12-25 UTC):** the move and the scripts. The English packs are in
-  `packs/en/`, their sources in `tools/meta_pack/src/en/`, the facts files in
-  `private/meta_pack_facts/` (local only, not in git), and the scripts take de, fr and es. How it's
-  built: `docs/design.md`, "Chain packs in four languages".
-- **Still open:** PR 2, the 36 translated packs.
-
-**Decided (owner, 2026-12-24):**
-- **One item, all at once:** it doesn't wait for the review of the English packs or the AS
-  in-game checks (section 1a, item b), so a later English fix is made in all four languages. This
-  replaces that item's decision 2 (one todo item per language, after a successful pilot).
-- **Folders:** `packs/en/`, `packs/de/`, `packs/fr/`, `packs/es/`, holding only files a player
-  imports.
-- **File names:** a language suffix for the translations (`heart-of-thorns_de.json`); English
-  keeps `heart-of-thorns.json`, so files in one `imports` folder don't overwrite each other.
-- **Facts files:** to `private/meta_pack_facts/` (local, never committed; git history keeps the
-  old ones). A check for game updates writes a new fetch to a temporary file and compares it
-  with the stored copy (pages, waypoints, start times), since `git diff` can't any more. Works
-  in sessions on the owner's PC (a worktree reads the main checkout's `private/`), not in cloud
-  sessions.
-- **Sources:** `packs/src/` moves to `tools/meta_pack/src/`.
-- **Names:** boss, map and event names are the game's official ones in that language (GW2 API
-  `?lang=` and that language's wiki), never translated by us (ArenaNet's terms prohibit
-  translating their content). Only our own wording is translated.
-- **Accents:** real accented letters (ä, é, ñ, ¿).
-- **Review:** published as machine-translated, after a second model pass and the automatic
-  checks; the wiki says so and asks players to report mistakes.
-
-**Work it involves** (Claude's calls, change any):
-- Translated: messages, folder, chain and step names, and the chain's note. `<<wp:...>>` tokens
-  keep the English waypoint names (the chat code is the same in every language). Channels, maps
-  and ids follow the English pack.
-- `Build-MetaPack.ps1`: allow the three languages' letters (now plain ASCII only, in lines,
-  names and notes); every letter must be in code page 1252. The limits stay
-  (199 characters a line; names 100 bytes, notes 1000 bytes, where an accent takes two): a
-  longer translation is reworded or split into another line.
-- `Get-MetaFacts.ps1`: also read the official names per language; the new facts path and the
-  compare step.
-- Paths: `tests/PackTests.cpp` (all language folders), `tests/ShareCodeTests.cpp`,
-  `tools/check_schema.ps1`, `tools/meta_pack/README.md`.
-- On a PC whose code page lacks an accented letter, the line is **not** pasted (the letters aren't
-  on `PasteRules`' list): it's refused, with the offer to replace the letter with a space
-  (`docs/design.md`, "Accented letters on other PCs").
-- Docs: the wiki's `Chain-Packs` (a table per language, new links, no more "don't import" table,
-  the machine-translation note, credits for the language wikis), README and CHANGELOG. Old
-  links to `packs/<name>.json` stop working once the files move.
-- A translations task: Sonnet (CLAUDE.md, "Which model for which task"); the script and test
-  changes are outside the input path.
-
-**Advanced option?** **No:** files to download and import, nothing new in the addon.
-
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
@@ -326,6 +268,8 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
 - **Owner's decisions (2026-12-19):**
   1. Scope: world bosses + HoT and later; HoT is the pilot.
   2. English first. After a successful pilot each other language (de, fr, es) becomes its own todo item, one per language.
+     (Replaced 2026-12-24, owner: all three at once, without waiting for the review of the English
+     packs. Built: section 7, item y. A later English fix is made in all four languages.)
   3. Map chat for the formup step, squad for the calls, no broadcast by default.
   4. Short lines written from scratch; more or longer messages per step are fine when needed; no `{time}` countdowns; the UTC schedule goes in the chain's note.
   5. Waypoint chat links in the messages.
@@ -714,8 +658,8 @@ each needs (a translator, or AI with a native speaker to check).
 2. **Native speaker's review:** waits on step 1 and on the owner finding a reviewer. Without one it
    stays a draft.
 3. **Built in,** as the fifth language: waits on step 2.
-4. **Chain packs** in Portuguese, in their own PR: waits on step 3 and on "Chain packs in German,
-   French and Spanish" (section 1).
+4. **Chain packs** in Portuguese, in their own PR: waits on step 3. The German, French and Spanish
+   packs it follows are built (section 7, item y).
 
 **Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
 `привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
@@ -1689,6 +1633,13 @@ or the tooltips. In-game checks B3b and B7; screenshot #29. Advanced options: no
 Details: `docs/design.md`, "Scheduled macros". PR #331 is the library side (the Scheduled section, saving,
 import and export), PR #333 the boxes (timing, the quick menu, the send log). Nothing is sent without the
 player's click. In-game sessions AU and AV; screenshots #106 to #113. Advanced options: no.
+
+### y) ~~Chain packs in German, French and Spanish; a folder per language; facts files out of the repo~~ (added 2026-12-24, owner; built 2026-12-25 UTC, [PR #339](https://github.com/Marthisdil/GW2_Chat_Messages/pull/339) and [PR #341](https://github.com/Marthisdil/GW2_Chat_Messages/pull/341); was 1e)
+
+Details: `docs/design.md`, "Chain packs in four languages". PR #339 is the move and the scripts, PR
+#341 the 36 translated packs. **Still owed:** in-game check AS7 hasn't been run, no native speaker has
+read the texts, and the names that stayed English are listed in PR #341's description. Advanced
+options: no (files to download and import).
 
 ## 8. Removed
 
