@@ -209,7 +209,8 @@ reviewing code, read the area's rule file yourself if it isn't loaded.
   release).
 - `resources.md`: icons, the `.rc`, the licences built into the DLL.
 - `ci-release.md`: the Build and Release workflows, the VirusTotal scan.
-- `chain-packs.md`: `packs/` and the scripts that make them.
+- `chain-packs.md`: `packs/`, the scripts that make them, and `tools/pack_check/` (the macro pack
+  library's check).
 
 A new source file gets its entry in its area's rule file and a match in that file's `paths:`, in the
 same PR. A rule that must always hold, above all "Input safety", stays in this file.

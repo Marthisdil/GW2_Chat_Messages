@@ -62,10 +62,16 @@ try {
 
     # The unit tests: the same flags as tools\run_tests.ps1 (src, tests and json includes, /utf-8,
     # CHATMSG_UNIT_TESTS).
-    $testArgs = $common + @("/utf-8", "/DCHATMSG_UNIT_TESTS", "/I$root\src", "/I$root\tests", "/I$root\vendor\json\single_include")
+    $testArgs = $common + @("/utf-8", "/DCHATMSG_UNIT_TESTS", "/I$root\src", "/I$root\tests", "/I$root\tools\pack_check", "/I$root\vendor\json\single_include")
     foreach ($m in [regex]::Matches((Get-Content -Raw $tests), '"(tests\\[^"]+\.cpp)"')) {
         $file = Join-Path $root $m.Groups[1].Value
         if (-not $entries.Contains($file)) { $entries[$file] = $testArgs + @("/c", $file) }
+    }
+
+    # The macro pack library's check (tools\pack_check\build.ps1): the tests' flags, which include
+    # its folder. Its program (main.cpp) isn't a test, so the folder is listed, not run_tests.ps1.
+    foreach ($f in Get-ChildItem (Join-Path $root "tools\pack_check") -Filter *.cpp) {
+        $entries[$f.FullName] = $testArgs + @("/c", $f.FullName)
     }
 
     $list = foreach ($k in $entries.Keys) { [ordered]@{ directory = $root; file = $k; arguments = $entries[$k] } }

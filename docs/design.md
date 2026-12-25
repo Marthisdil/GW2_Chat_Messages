@@ -3683,7 +3683,7 @@ The plans for part 1: `docs/superpowers/plans/2026-12-25-pack-check.md` (this re
 message for its session).
 
 1. **The library.** (Opus: the check and workflows; Sonnet: the texts.) In this repository, one PR:
-   `tools/pack_check/` and its tests. In the new one: everything above but the rating form and its
+   `tools/pack_check/` and its tests (built 2026-12-25). In the new one: everything above but the rating form and its
    script; the forms to share a pack and to report one are both in it. Then our packs
    move (a second PR here). Tried with a good, a broken and a hostile submission before it's
    announced. No addon release.

@@ -6,7 +6,7 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
 
 ## Scope
 
-- **Scan:** `src/`, `tests/`, `tools/` (PowerShell), `.github/workflows/`.
+- **Scan:** `src/`, `tests/`, `tools/` (PowerShell, and the C++ in `tools/pack_check/`), `.github/workflows/`.
 - **Don't scan:** `vendor/` (pinned third-party submodules: Nexus and Mumble headers, ImGui
   v1.80, nlohmann json; never edited in place, and ImGui is never bumped), `build/`, `docs/`.
   Do report it when *our* code misuses a vendor API.
@@ -146,6 +146,12 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    with files this build can't read, isn't used or written to; and that nothing in a demo run can
    write the player's own `macros.json` or `settings.json` (`MayWrite`; the renames and deletes in
    `Storage.cpp` only use names inside `AddonDir()`, the demo folder then).
+11. **Packs sent to the macro pack library** (`tools/pack_check/`, since 2026-12-25; its own program, never
+    in the DLL): a file from a stranger, read by `Exchange` in the packs repository's workflow, in a
+    job with a read-only token and no secrets. Check that nothing it refuses leaves a `pack.json`, that
+    hotkeys, link files and unknown fields never reach the written pack, that a crash or an exception
+    is exit code 2 and not "passed", the caps on errors and points, and that the pack's name never
+    becomes a path or a command line.
 
 ## Bug classes that matter here
 

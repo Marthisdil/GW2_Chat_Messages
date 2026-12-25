@@ -69,6 +69,13 @@ jobs:
         shell: pwsh
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_tests.ps1 -RequireSchemaCheck
 
+      # The macro pack library's check (tools/pack_check): that repository builds it from a commit of
+      # main with this script.
+      - name: PackCheck
+        if: matrix.configuration == 'Debug'
+        shell: pwsh
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\pack_check\build.ps1 -Test
+
       - uses: actions/upload-artifact@v7
         if: matrix.configuration == 'Release'
         with:
