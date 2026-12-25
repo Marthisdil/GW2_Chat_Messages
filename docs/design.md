@@ -1189,7 +1189,7 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Fonts:** Nexus' fonts cover Latin with accents. Other scripts need fonts of their own
   (todo).
 
-## Brazilian Portuguese (designed 2026-12-24, waiting for approval, not built)
+## Brazilian Portuguese (approved 2026-12-24, not built)
 
 `docs/todo.md`, "Brainstorm: more languages that need no new fonts". The pilot for a fifth language:
 the addon in Brazilian Portuguese, checked by a native speaker before it's built in, and the meta
