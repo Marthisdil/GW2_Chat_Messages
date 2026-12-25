@@ -4,7 +4,10 @@
 # Kept and extended in place for future packs; never rewritten from scratch (owner, 2026-12-19).
 #
 # Usage (from the repository root):
-#   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Get-MetaFacts.ps1 -Source packs/src/heart-of-thorns.json -Out packs/heart-of-thorns.facts.json
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Get-MetaFacts.ps1 -Source tools/meta_pack/src/en/heart-of-thorns.json -Out private/meta_pack_facts/heart-of-thorns.facts.json
+#   ... -NamesOnly   reads only the official names again, into the stored -Out (nothing else in it changes)
+#   ... -Compare     writes the new facts into the cache folder and lists what differs from the stored
+#                    -Out, which stays as it is (exit code 2 when something differs)
 #
 # What it does (README.md next to this file has more):
 # - the schedule from the wiki's Widget:Event_timer/data.json (minutes from 00:00 UTC): a map's
@@ -14,7 +17,10 @@
 # - each meta page's revision id and event names; each listed NPC's location;
 # - every waypoint of each map from the GW2 API (name, id, chat_link, position), its chat code
 #   computed from the id, and the wiki sub-area page that lists it with the same id;
-# - the waypoint nearest to each listed area (by GW2 API positions: a guess, flagged as one).
+# - the waypoint nearest to each listed area (by GW2 API positions: a guess, flagged as one);
+# - "names": the official German, French and Spanish names of the maps, areas, waypoints, events, pages,
+#   NPCs and the source's own "names" (GW2 API first, then the wiki's language links). A name that isn't
+#   found is null, and stays English in a translated pack (docs/design.md).
 # It stops (exit 1) on any mismatch: a computed code that differs from the API's chat_link, a wiki
 # id that differs from the API's, a schedule chat link that isn't a waypoint of its map, or a code in
 # src/Examples.cpp that isn't one of the waypoints read.
@@ -25,18 +31,27 @@ param(
     [Parameter(Mandatory = $true)][string]$Source,
     [Parameter(Mandatory = $true)][string]$Out,
     [string]$Cache = "build/meta_pack_cache",  # raw wikitext, for writing the messages (not committed)
-    [int]$DelayMs = 700                        # between wiki requests, to be polite
+    [int]$DelayMs = 700,                       # between wiki requests, to be polite
+    [switch]$NamesOnly,
+    [switch]$Compare,
+    [string]$WikiApi = "https://wiki.guildwars2.com/api.php" # another one only on this PC, to test a refusal
 )
 $ErrorActionPreference = "Stop"
 Set-StrictMode -Version 2.0
 
 $ToolVersion = "1.0"
 $UserAgent   = "GW2ChatMessages-MetaPackTool/$ToolVersion (+https://github.com/Marthisdil/GW2_Chat_Messages; builds chat macro packs from wiki facts)"
-$WikiApi     = "https://wiki.guildwars2.com/api.php"
 $Gw2Api      = "https://api.guildwars2.com/v2"
 $MaxBytes    = 2MB      # one response
 $MaxWikitext = 400000   # characters of one page's wikitext
 $root        = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+
+. (Join-Path $PSScriptRoot "MetaCommon.ps1")
+
+if ($WikiApi -cne "https://wiki.guildwars2.com/api.php" -and $WikiApi -notmatch '^http://localhost:\d{1,5}/') { Write-Host "PROBLEM: '$WikiApi' isn't the wiki's address" -ForegroundColor Red; exit 1 }
+if ($NamesOnly -and $Compare) { Write-Host "PROBLEM: -NamesOnly or -Compare, not both" -ForegroundColor Red; exit 1 }
+$stored = $null
+if ($NamesOnly -or $Compare) { $stored = Read-JsonFile $Out }
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $script:problems = New-Object System.Collections.Generic.List[string]
@@ -53,10 +68,49 @@ function Get-Text([string]$Url) {
 
 function Get-Json([string]$Url) { return (Get-Text $Url | ConvertFrom-Json) }
 
+# Several GW2 API addresses, six at a time (never the wiki): address -> its JSON, or $null when it failed.
+function Get-ManyJson([string[]]$Urls) {
+    Add-Type -AssemblyName System.Net.Http
+    $client = New-Object Net.Http.HttpClient
+    $client.Timeout = [TimeSpan]::FromSeconds(60)
+    $client.MaxResponseContentBufferSize = $MaxBytes
+    $client.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", $UserAgent) | Out-Null
+    $result = @{}
+    try {
+        for ($i = 0; $i -lt $Urls.Count; $i += 6) {
+            $tasks = [ordered]@{}
+            foreach ($u in $Urls[$i..([Math]::Min($i + 5, $Urls.Count - 1))]) { $tasks[$u] = $client.GetByteArrayAsync($u) }
+            foreach ($u in $tasks.Keys) {
+                try { $result[$u] = [Text.Encoding]::UTF8.GetString($tasks[$u].GetAwaiter().GetResult()) | ConvertFrom-Json }
+                catch { $result[$u] = $null }
+            }
+        }
+    } finally { $client.Dispose() }
+    return $result
+}
+
+# One wiki request at a time on this PC, also when several packs are read at once, with a pause before
+# each. A refusal ends the run: the facts are only written at the very end.
+$wikiGate = New-Object Threading.Mutex($false, "Local\GW2ChatMessagesMetaPackWiki")
+function Get-WikiJson([string]$Url) {
+    $answer = $null; $refused = $null
+    try { $wikiGate.WaitOne() | Out-Null } catch [Threading.AbandonedMutexException] { } # another run was stopped: it's ours now
+    try { Start-Sleep -Milliseconds $DelayMs; $answer = Get-Json $Url }
+    catch {
+        $refused = $_.Exception.Message
+        if ($_.Exception -is [Net.WebException] -and $_.Exception.Response) { $refused = "$([int]$_.Exception.Response.StatusCode) $($_.Exception.Response.StatusCode)" }
+    }
+    finally { $wikiGate.ReleaseMutex() }
+    if ($refused) {
+        Write-Host "PROBLEM: The wiki refused the request ($refused): nothing was written. Try again later." -ForegroundColor Red
+        exit 1
+    }
+    return $answer
+}
+
 function Get-WikiPage([string]$Title) {
-    Start-Sleep -Milliseconds $DelayMs
     $u = "$WikiApi`?action=parse&format=json&formatversion=2&redirects=1&prop=wikitext%7Crevid&page=" + [Uri]::EscapeDataString($Title)
-    $j = Get-Json $u
+    $j = Get-WikiJson $u
     if ($j.PSObject.Properties.Name -contains "error") { return $null }
     $w = [string]$j.parse.wikitext
     if ($w.Length -gt $MaxWikitext) { throw "Wikitext too long ($($w.Length)): $Title" }
@@ -67,9 +121,8 @@ function Get-WikiPage([string]$Title) {
 }
 
 function Get-WikiRaw([string]$Title) {
-    Start-Sleep -Milliseconds $DelayMs
     $u = "$WikiApi`?action=query&format=json&formatversion=2&prop=revisions&rvprop=content%7Cids&rvslots=main&titles=" + [Uri]::EscapeDataString($Title)
-    $j = Get-Json $u
+    $j = Get-WikiJson $u
     $rev = $j.query.pages[0].revisions[0]
     return [pscustomobject]@{ title = $Title; revid = [int64]$rev.revid; content = [string]$rev.slots.main.content }
 }
@@ -128,11 +181,142 @@ function Get-Schedule($Event) {
     return $segments
 }
 
+# The address of a map's floor data (its areas and waypoints).
+function Get-DirectFloorUrl($Info) { return "$Gw2Api/continents/$($Info.continent_id)/floors/$($Info.default_floor)/regions/$($Info.region_id)/maps/$($Info.id)" }
+function Find-MapFloorUrl($Info) {
+    $id = [int]$Info.id
+    $url = Get-DirectFloorUrl $Info
+    try { Get-Json $url | Out-Null; return $url } catch { }
+    # The API's region_id is sometimes wrong (Mount Maelstrom), and its default_floor sometimes
+    # lacks the map (Path of Fire): look through the regions of the default floor, then of the
+    # map's other floors.
+    foreach ($fl in @($Info.default_floor) + @($Info.floors)) {
+        $floorBase = "$Gw2Api/continents/$($Info.continent_id)/floors/$fl/regions"
+        try { $regions = @(Get-Json $floorBase) } catch { continue }
+        foreach ($rid in $regions) {
+            if (@(Get-Json "$floorBase/$rid/maps") -contains $id) {
+                Warn "Map $($Info.name): the GW2 API says region $($Info.region_id) on floor $($Info.default_floor), the floor data has it in region $rid of floor $fl"
+                return "$floorBase/$rid/maps/$id"
+            }
+        }
+    }
+    throw "Map $id isn't in any region of its floors"
+}
+
+# v1/event_details.json in the four languages, kept in the cache folder for a day (1.4 MB each).
+function Get-EventIndex {
+    $events = @{}
+    foreach ($l in @("en", "de", "fr", "es")) {
+        $file = Join-Path $cacheDir "event_details_$l.json"
+        if (-not (Test-Path -LiteralPath $file) -or (Get-Item -LiteralPath $file).LastWriteTimeUtc -lt [DateTime]::UtcNow.AddHours(-24)) {
+            [IO.File]::WriteAllText($file, (Get-Text "https://api.guildwars2.com/v1/event_details.json?lang=$l"), (New-Object Text.UTF8Encoding($false)))
+        }
+        $events[$l] = ([IO.File]::ReadAllText($file, [Text.Encoding]::UTF8) | ConvertFrom-Json).events
+    }
+    return New-EventIndex $events
+}
+
+# The official names of everything the facts name: a list of { kind, map, en, de, fr, es, source }.
+function Get-OfficialNames($Maps, $Extra) {
+    Write-Host "Reading the official names..."
+    $list = New-Object System.Collections.Generic.List[object]
+    $seen = @{}
+    function Add-Name([string]$Kind, $MapName, [string]$English, $Found, $From) {
+        $key = "$Kind|$MapName|$English"
+        if ($seen.ContainsKey($key)) { return }
+        $seen[$key] = $true
+        $list.Add([pscustomobject]@{ kind = $Kind; map = $MapName; en = $English; de = $Found.de; fr = $Found.fr; es = $Found.es; source = $From })
+    }
+    $mapIds = @($Maps | ForEach-Object { [int]$_.map_id })
+    $langs = @("de", "fr", "es")
+    $infos = @{}
+    foreach ($x in @(Get-Json "$Gw2Api/maps?ids=$(@($mapIds | Select-Object -Unique) -join ',')")) { foreach ($y in $x) { $infos[[int]$y.id] = $y } }
+    $direct = Get-ManyJson @($infos.Values | ForEach-Object { $u = Get-DirectFloorUrl $_; $langs | ForEach-Object { "$u`?lang=$_" } })
+    foreach ($m in $Maps) {
+        $info = $infos[[int]$m.map_id]
+        if (-not $info) { throw "The GW2 API has no map $($m.map_id)" }
+        $url = Get-DirectFloorUrl $info
+        $floors = @{}
+        foreach ($l in $langs) { $floors[$l] = $direct["$url`?lang=$l"] }
+        if (@($langs | Where-Object { -not $floors[$_] }).Count) {
+            $url = Find-MapFloorUrl $info
+            foreach ($l in $langs) { $floors[$l] = Get-Json "$url`?lang=$l" }
+        }
+        $found = @{}; foreach ($l in $floors.Keys) { $found[$l] = Get-CleanName ([string]$floors[$l].name) }
+        Add-Name "map" $null $m.name $found "api"
+        foreach ($part in @(@("sector", "sectors"), @("waypoint", "points_of_interest"))) {
+            foreach ($x in @($m.($part[0] + "s"))) {
+                if (-not $x) { continue }
+                $found = @{}
+                foreach ($l in $floors.Keys) { $found[$l] = Get-CleanName ([string](Get-Field (Get-Field $floors[$l].($part[1]) ([string]$x.id)) "name")) }
+                Add-Name $part[0] $m.name $x.name $found "api"
+            }
+        }
+    }
+
+    # Events, pages, NPCs and the source's own names: the event list first, then the wiki.
+    $index = Get-EventIndex
+    $wanted = @()
+    foreach ($m in $Maps) {
+        foreach ($p in @($m.pages)) {
+            if (-not $p) { continue }
+            $wanted += ,@("page", [string]$p.title)
+            foreach ($e in @($p.events)) { if ($e) { $wanted += ,@("event", [string]$e) } }
+        }
+        foreach ($n in @($m.npcs)) { if ($n) { $wanted += ,@("extra", [string]$n.name) } }
+    }
+    foreach ($n in @($Extra)) { if ($n) { $wanted += ,@("extra", [string]$n) } }
+    $fromApi = @{}; $ask = New-Object System.Collections.Generic.List[string]
+    foreach ($x in $wanted) {
+        if ($fromApi.ContainsKey($x[1])) { continue }
+        $f = Find-EventNames $x[1] $index $mapIds
+        if ($f.warning) { Warn $f.warning }
+        $fromApi[$x[1]] = $f
+        # A title with one of these can't be a page (and | would ask for two).
+        if (-not ($f.de -and $f.fr -and $f.es) -and $x[1] -notmatch '[|#<>\[\]{}]' -and $x[1].Length -le 200) { $ask.Add($x[1]) }
+    }
+    $fromWiki = @{}
+    for ($i = 0; $i -lt $ask.Count; $i += 50) {
+        $titles = @($ask.GetRange($i, [Math]::Min(50, $ask.Count - $i)))
+        $answer = Get-WikiJson ("$WikiApi`?action=query&format=json&formatversion=2&redirects=1&prop=langlinks&lllimit=max&titles=" + [Uri]::EscapeDataString($titles -join "|"))
+        if ((Get-Field $answer "error") -or (Get-Field $answer "continue")) { throw "The wiki's answer to $($titles.Count) titles is an error or incomplete: nothing was written." }
+        $got = Get-WikiNames $answer $titles
+        foreach ($t in $got.Keys) { $fromWiki[$t] = $got[$t] }
+    }
+    foreach ($x in $wanted) {
+        $found = @{}; $from = @()
+        foreach ($l in @("de", "fr", "es")) {
+            $found[$l] = $fromApi[$x[1]].$l
+            if ($found[$l]) { $from += "api event" }
+            elseif ($fromWiki.ContainsKey($x[1]) -and $fromWiki[$x[1]].$l) { $found[$l] = $fromWiki[$x[1]].$l; $from += "wiki" }
+        }
+        Add-Name $x[0] $null $x[1] $found $(if ($from.Count) { ($from | Select-Object -Unique) -join ", " } else { $null })
+    }
+    return ,$list.ToArray()
+}
+
+function Write-NamesSummary($Names) {
+    foreach ($l in @("de", "fr", "es")) { Write-Host "Names in $l`: $(@($Names | Where-Object { $_.$l }).Count) of $($Names.Count)" }
+    foreach ($n in $Names) {
+        $none = @(@("de", "fr", "es") | Where-Object { -not $n.$_ })
+        if ($none.Count) { Write-Host "  no $($none -join ', '): $($n.kind) '$($n.en)'" }
+    }
+}
+
 # --- Read the source -------------------------------------------------------------------------
-$srcPath = Join-Path $root $Source
-$src = [IO.File]::ReadAllText($srcPath, [Text.Encoding]::UTF8) | ConvertFrom-Json
-$cacheDir = Join-Path $root $Cache
+$src = Read-JsonFile $Source
+$cacheDir = Resolve-RepoPath $Cache
 New-Item -ItemType Directory -Force -Path $cacheDir | Out-Null
+
+if ($NamesOnly) {
+    $names = Get-OfficialNames @($stored.maps) (Get-Field $src "names")
+    $stored | Add-Member -Force names $names
+    $stored | Add-Member -Force names_read_utc ((Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'"))
+    Write-JsonFile $Out $stored
+    Write-NamesSummary $names
+    Write-Host "Wrote the names into $Out."
+    exit 0
+}
 
 Write-Host "Reading the wiki's event timer data..."
 $timerRaw = Get-WikiRaw "Widget:Event_timer/data.json"
@@ -143,23 +327,7 @@ $allCodes = New-Object "System.Collections.Generic.Dictionary[string,string]" # 
 foreach ($m in $src.maps) {
     Write-Host "Map $($m.map_id) ($($m.key))..."
     $info = Get-Json "$Gw2Api/maps/$($m.map_id)"
-    $floorBase = "$Gw2Api/continents/$($info.continent_id)/floors/$($info.default_floor)/regions"
-    try { $floor = Get-Json "$floorBase/$($info.region_id)/maps/$($m.map_id)" }
-    catch {
-        # The API's region_id is sometimes wrong (Mount Maelstrom), and its default_floor sometimes
-        # lacks the map (Path of Fire): look through the regions of the default floor, then of the
-        # map's other floors.
-        $region = $null
-        foreach ($fl in @($info.default_floor) + @($info.floors)) {
-            $floorBase = "$Gw2Api/continents/$($info.continent_id)/floors/$fl/regions"
-            try { $regions = @(Get-Json $floorBase) } catch { continue }
-            foreach ($rid in $regions) { if (@(Get-Json "$floorBase/$rid/maps") -contains [int]$m.map_id) { $region = $rid; break } }
-            if ($null -ne $region) { break }
-        }
-        if ($null -eq $region) { throw "Map $($m.map_id) isn't in any region of its floors" }
-        Warn "Map $($info.name): the GW2 API says region $($info.region_id) on floor $($info.default_floor), the floor data has it in region $region of floor $fl"
-        $floor = Get-Json "$floorBase/$region/maps/$($m.map_id)"
-    }
+    $floor = Get-Json (Find-MapFloorUrl $info)
     if ([string]$floor.name -ne [string]$info.name) { Fail "Map $($m.map_id): the floor data's name '$($floor.name)' isn't '$($info.name)'" }
 
     $sectors = @()
@@ -290,6 +458,8 @@ foreach ($mm in [Regex]::Matches($examples, '\[&[A-Za-z0-9+/=]+\]')) {
     else { Fail "src/Examples.cpp has $c, which isn't one of the waypoints read" }
 }
 
+$names = Get-OfficialNames $maps (Get-Field $src "names")
+
 $facts = [pscustomobject]@{
     tool = "tools/meta_pack/Get-MetaFacts.ps1"; tool_version = $ToolVersion
     read_utc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")
@@ -297,14 +467,21 @@ $facts = [pscustomobject]@{
     credit = "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com, GNU FDL 1.3) and the GW2 API; no wiki text copied."
     timer_data = [pscustomobject]@{ title = $timerRaw.title; revid = $timerRaw.revid }
     maps = $maps
+    names = $names
+    names_read_utc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")
     warnings = @($script:warnings)
 }
-$json = $facts | ConvertTo-Json -Depth 12
-# PowerShell 5.1 writes ' < > & as \u0027 etc.: put them back (still valid JSON).
-$json = $json -replace '\\u0027', "'" -replace '\\u003c', '<' -replace '\\u003e', '>' -replace '\\u0026', '&'
 if ($script:problems.Count) {
     Write-Host "`n$($script:problems.Count) problem(s): the facts file was NOT written." -ForegroundColor Red
     exit 1
 }
-[IO.File]::WriteAllText((Join-Path $root $Out), $json + "`n", (New-Object Text.UTF8Encoding($false)))
-Write-Host "`nWrote $Out ($($maps.Count) maps, $($script:warnings.Count) warning(s))."
+$target = $(if ($Compare) { Join-Path $cacheDir (Split-Path -Leaf $Out) } else { Resolve-RepoPath $Out })
+New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
+Write-JsonFile $target $facts
+Write-NamesSummary $names
+Write-Host "`nWrote $target ($($maps.Count) maps, $($script:warnings.Count) warning(s))."
+if ($Compare) {
+    Write-Host "What differs from ${Out}:"
+    & (Join-Path $PSScriptRoot "Compare-MetaFacts.ps1") -Old $Out -New $target
+    exit $LASTEXITCODE
+}

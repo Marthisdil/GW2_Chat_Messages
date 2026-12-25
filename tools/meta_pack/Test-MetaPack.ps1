@@ -122,6 +122,106 @@ Check "a step split into two lines builds" ($r.Code -eq 0 -and $r.Written) $r.Sa
 $r = Invoke-Case { $case.Facts = (Join-Path $root "$samples/sample.facts.json"); $case.Out = "$dir/out/sample_de.json" }
 Check "a full path to the facts works" ($r.Code -eq 0 -and $r.Written) $r.Said
 
+# --- Official names --------------------------------------------------------------------------
+. (Join-Path $PSScriptRoot "MetaCommon.ps1")
+function Same($A, $B) { return ([string]$A -ceq [string]$B) -and (($null -eq $A) -eq ($null -eq $B)) }
+
+Check "a name is trimmed" (Same (Get-CleanName "  Tequatl ") "Tequatl")
+Check "an empty name is none" ($null -eq (Get-CleanName "  "))
+Check "a name with a line break is none" ($null -eq (Get-CleanName "Teq`nuatl"))
+Check "a name of 200 characters is kept" ((Get-CleanName ("a" * 200)).Length -eq 200)
+Check "a name of 201 characters is none" ($null -eq (Get-CleanName ("a" * 201)))
+
+function New-Events($Rows, [int]$Column) {
+    $o = New-Object PSObject
+    foreach ($row in $Rows) { $o | Add-Member $row[0] ([pscustomobject]@{ name = $row[$Column]; map_id = $row[1] }) }
+    return $o
+}
+$rows = @(
+    @("e1", 1, "Defeat the beast.",  "Besiegt das Biest.",    "Vaincre la bete.",   "Derrota a la bestia."),
+    @("e2", 1, "Hold the gate.",     "Haltet das Tor.",       "Tenir la porte.",    "Defiende la puerta."),
+    @("e3", 2, "Hold the gate.",     "Verteidigt das Portal.", "Garder le portail.", "Protege el portal."),
+    @("e4", 1, "Escort the troops.", "Eskortiert die Truppe.", "Escorter la troupe.", "Escolta a la tropa."),
+    @("e5", 1, "Escort the troops.", "Geleitet die Truppe.",  "Escorter la troupe.", "Escolta a la tropa."),
+    @("e6", 3, "Break the wall.",    "Brecht die Mauer.",     "Briser le mur.",     "Rompe el muro."),
+    @("e7", 4, "Break the wall.",    "Brecht die Mauer.",     "Briser le mur.",     "Rompe el muro."))
+$index = New-EventIndex @{ en = (New-Events $rows 2); de = (New-Events $rows 3); fr = (New-Events $rows 4); es = (New-Events $rows 5) }
+$n = Find-EventNames "defeat the BEAST" $index @(1)
+Check "an event is found without case and full stop" ((Same $n.de "Besiegt das Biest") -and (Same $n.fr "Vaincre la bete") -and (Same $n.es "Derrota a la bestia") -and $n.source -eq "api event")
+$n = Find-EventNames "Defeat the beast (meta event)" $index @(1)
+Check "an event is found without '(meta event)'" (Same $n.de "Besiegt das Biest")
+$n = Find-EventNames "Hold the gate" $index @(1)
+Check "an event on the pack's map comes first" ((Same $n.de "Haltet das Tor") -and -not $n.warning) $n.de
+$n = Find-EventNames "Escort the troops" $index @(1)
+Check "different translations give no name" ($null -eq $n.de) $n.de
+Check "different translations give a warning" ($n.warning -match "Escort the troops.*de")
+Check "the languages that agree keep theirs" ((Same $n.fr "Escorter la troupe") -and (Same $n.es "Escolta a la tropa"))
+$n = Find-EventNames "Break the wall" $index @(1)
+Check "events of other maps count when they agree" ((Same $n.de "Brecht die Mauer") -and -not $n.warning)
+$n = Find-EventNames "No such event" $index @(1)
+Check "an unknown event has no name and no warning" ($null -eq $n.de -and $null -eq $n.source -and -not $n.warning)
+
+$answer = @"
+{"query":{"normalized":[{"from":"the_Beast","to":"The Beast"}],
+ "redirects":[{"from":"Small Beast","to":"List of beasts"},{"from":"the old gate","to":"The Old Gate"}],
+ "pages":[
+  {"title":"The Beast","langlinks":[{"lang":"de","title":"Das Biest"},{"lang":"fr","title":"La B\u00eate (m\u00e9ta)"},{"lang":"pl","title":"Bestia"}]},
+  {"title":"List of beasts","langlinks":[{"lang":"de","title":"Liste der Biester"}]},
+  {"title":"The Old Gate","langlinks":[{"lang":"de","title":"Das alte Tor"},{"lang":"es","title":"Puertas#Vieja"}]},
+  {"title":"Nowhere","missing":true}]}}
+"@ | ConvertFrom-Json
+$w = Get-WikiNames $answer @("the_Beast", "Small Beast", "the old gate", "Nowhere")
+Check "a wiki name through a normalized title" (Same $w["the_Beast"].de "Das Biest")
+Check "a wiki name without what's in brackets" (Same $w["the_Beast"].fr ("La B" + [char]0xEA + "te"))
+Check "a language without a link has no name" ($null -eq $w["the_Beast"].es)
+Check "a redirect to another page gives no name" ($null -eq $w["Small Beast"].de) $w["Small Beast"].de
+Check "a redirect that only changes case counts" (Same $w["the old gate"].de "Das alte Tor")
+Check "a link to part of a page gives no name" ($null -eq $w["the old gate"].es)
+Check "a missing page has no name" ($null -eq $w["Nowhere"].de)
+
+# --- Comparing two facts files ------------------------------------------------------------------
+$comparer = Join-Path $PSScriptRoot "Compare-MetaFacts.ps1"
+function Invoke-Compare([scriptblock]$Change) {
+    $factData = Read-Text "$samples/sample.facts.json" | ConvertFrom-Json
+    . $Change
+    Save-Json "$work/compare/new.facts.json" $factData
+    $global:LASTEXITCODE = 0
+    try { $said = @(& $comparer -Old "$samples/sample.facts.json" -New "$work/compare/new.facts.json"); $code = $LASTEXITCODE }
+    catch { $said = @($_.Exception.Message); $code = 1 }
+    return [pscustomobject]@{ Code = $code; Said = ($said -join "|") }
+}
+$r = Invoke-Compare { $factData.read_utc = "2026-02-02 02:02 UTC"; $factData.names = @() }
+Check "the same facts: nothing to say" ($r.Code -eq 0 -and $r.Said -eq "") "exit $($r.Code), $($r.Said)"
+$r = Invoke-Compare {
+    $m2 = $factData.maps[0] | ConvertTo-Json -Depth 20 | ConvertFrom-Json; $m2.key = "m2"
+    $m = $factData.maps[0]
+    $m.pages[0].revid = 2; $m.pages[0].events = @("Defeat the test", "Hold the test")
+    $m.schedule[0].starts_utc = @("01:00")
+    $m.waypoints = @($m.waypoints[0]); $m.waypoints[0].name = "Northern Waypoint"
+    $m.npcs = @([pscustomobject]@{ name = "Tester"; location = "Test area"; revid = 1 })
+    $factData.maps = @($m, $m2)
+}
+$want = @("m1: page 'Test page' revision 1 -> 2", "m1: page 'Test page' has the new event 'Hold the test'",
+    "m1: schedule 'test' segment 1 starts 01:00 03:00 -> 01:00", "m1: waypoint 11 'North Waypoint' -> 'Northern Waypoint'",
+    "m1: waypoint 12 'South Waypoint' is gone", "m1: new NPC 'Tester'", "m2: new map") -join "|"
+Check "every difference is listed" ($r.Code -eq 2 -and $r.Said -ceq $want) "exit $($r.Code), $($r.Said)"
+$r = Invoke-Compare { $factData.maps = @() }
+Check "a map that's gone" ($r.Code -eq 2 -and $r.Said -ceq "m1: map is gone") "exit $($r.Code), $($r.Said)"
+
+# --- Get-MetaFacts.ps1, only what it does before reading anything -------------------------------
+$getter = Join-Path $PSScriptRoot "Get-MetaFacts.ps1"
+function Invoke-Getter($Arguments) {
+    $global:LASTEXITCODE = 0
+    try { $said = (& $getter @Arguments 6>&1 | Out-String); $code = $LASTEXITCODE } catch { $said = $_.Exception.Message; $code = 1 }
+    return [pscustomobject]@{ Code = $code; Said = ($said -replace '\s+', ' ') }
+}
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none.facts.json"; NamesOnly = $true }
+Check "names only needs the stored facts" ($r.Code -eq 1 -and $r.Said -match "Not found: .*none\.facts\.json") $r.Said
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none.facts.json"; WikiApi = "https://example.com/api.php" }
+Check "only the wiki's own address" ($r.Code -eq 1 -and $r.Said -match "isn't the wiki's address") $r.Said
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none.facts.json"; NamesOnly = $true; Compare = $true }
+Check "names only and compare don't go together" ($r.Code -eq 1 -and $r.Said -match "not both") $r.Said
+
 Write-Host "Meta pack scripts: $($script:checks) checks, $($script:failures) failures"
 if ($script:failures) { exit 1 }
 exit 0

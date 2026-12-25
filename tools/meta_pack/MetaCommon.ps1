@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: LGPL-3.0-only
-# What the meta pack scripts share: paths, and reading and writing their JSON files.
+# What the meta pack scripts share: paths, reading and writing their JSON files, and finding a name's
+# official translation in what the GW2 API and the wiki answered (nothing here reads the network).
 # Dot-source it after setting $root (the repository root).
 
 # A full path as it is (a worktree reads the main checkout's private\), anything else below $root.
@@ -28,4 +29,76 @@ function Write-JsonFile([string]$Path, $Value) {
 function Get-Field($Object, [string]$Name) {
     if ($null -ne $Object -and $Object.PSObject.Properties.Name -contains $Name) { return $Object.$Name }
     return $null
+}
+
+# A name read from outside, trimmed; $null when it can't be one (empty, too long, control characters).
+function Get-CleanName([string]$Name) {
+    $t = $Name.Trim()
+    if ($t.Length -eq 0 -or $t.Length -gt 200) { return $null }
+    foreach ($ch in $t.ToCharArray()) { if ([char]::IsControl($ch)) { return $null } }
+    return $t
+}
+
+# Without "(meta event)" or another bracket at the end, and without a final full stop.
+function Get-PlainTitle([string]$Title) { return ($Title.Trim() -replace '\s*\([^()]*\)$', '').TrimEnd('.').Trim() }
+
+# The events of v1/event_details.json, ready to look up: $Events is language -> its "events" object.
+function New-EventIndex($Events) {
+    $byName = @{}   # the plain English name in lower case -> event ids
+    foreach ($e in $Events["en"].PSObject.Properties) {
+        $key = (Get-PlainTitle ([string]$e.Value.name)).ToLowerInvariant()
+        if (-not $byName.ContainsKey($key)) { $byName[$key] = New-Object System.Collections.Generic.List[string] }
+        $byName[$key].Add($e.Name)
+    }
+    $names = @{}    # language -> event id -> name
+    $mapOf = @{}
+    foreach ($l in @("de", "fr", "es")) {
+        $names[$l] = @{}
+        foreach ($e in $Events[$l].PSObject.Properties) { $names[$l][$e.Name] = [string]$e.Value.name }
+    }
+    foreach ($e in $Events["en"].PSObject.Properties) { $mapOf[$e.Name] = [int]$e.Value.map_id }
+    return @{ ByName = $byName; Names = $names; MapOf = $mapOf }
+}
+
+# An event's official names. Several events can share an English name: those on $MapIds come first,
+# and a language in which they still differ has no name and a warning (never the first one found).
+function Find-EventNames([string]$English, $Index, [int[]]$MapIds) {
+    $r = [pscustomobject]@{ de = $null; fr = $null; es = $null; source = $null; warning = $null }
+    $key = (Get-PlainTitle $English).ToLowerInvariant()
+    if (-not $Index.ByName.ContainsKey($key)) { return $r }
+    $ids = @($Index.ByName[$key])
+    $here = @($ids | Where-Object { $MapIds -contains $Index.MapOf[$_] })
+    if ($here.Count) { $ids = $here }
+    $differ = @()
+    foreach ($l in @("de", "fr", "es")) {
+        $found = @($ids | ForEach-Object { $Index.Names[$l][$_] } | Where-Object { $_ } | ForEach-Object { Get-CleanName ($_.Trim().TrimEnd('.')) } | Where-Object { $_ } | Select-Object -Unique)
+        if ($found.Count -eq 1) { $r.$l = $found[0]; $r.source = "api event" }
+        elseif ($found.Count -gt 1) { $differ += $l }
+    }
+    if ($differ.Count) { $r.warning = "Events called '$English' have different names in $($differ -join ', '): none used" }
+    return $r
+}
+
+# The wiki's language links (action=query&prop=langlinks&redirects=1, formatversion=2) for the titles
+# asked for: title -> { de, fr, es }. A redirect to a page with another name gives nothing: that page
+# is about something else. Neither does a link to a part of a page ("Page#Part").
+function Get-WikiNames($Answer, [string[]]$Titles) {
+    $query = Get-Field $Answer "query"
+    $to = New-Object "System.Collections.Generic.Dictionary[string,string]"
+    foreach ($n in @(Get-Field $query "normalized") + @(Get-Field $query "redirects")) { if ($n) { $to[[string]$n.from] = [string]$n.to } }
+    $pages = New-Object "System.Collections.Generic.Dictionary[string,object]"
+    foreach ($p in @(Get-Field $query "pages")) { if ($p) { $pages[[string]$p.title] = $p } }
+    $result = @{}
+    foreach ($t in $Titles) {
+        $r = [pscustomobject]@{ de = $null; fr = $null; es = $null }
+        $result[$t] = $r
+        $title = $t
+        for ($i = 0; $i -lt 4 -and $to.ContainsKey($title); $i++) { $title = $to[$title] }
+        if ((Get-PlainTitle $title) -ne (Get-PlainTitle ($t -replace '_', ' ')) -or -not $pages.ContainsKey($title)) { continue }
+        foreach ($link in @(Get-Field $pages[$title] "langlinks")) {
+            if (-not $link -or @("de", "fr", "es") -cnotcontains $link.lang -or ([string]$link.title).Contains("#")) { continue }
+            $r.($link.lang) = Get-CleanName (Get-PlainTitle ([string]$link.title))
+        }
+    }
+    return $result
 }
