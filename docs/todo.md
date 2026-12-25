@@ -29,7 +29,8 @@ fix) and 2026.12.17.1920 (the latest). The addon has been listed in Raidcore's l
 
 **Now (2026-12-23):** the next release is planned as a full (Rel) release (approved by the owner
 2026-12-23), with no target date: it goes out when the security scans (areas A, B and D; C skipped)
-and the in-game round are done. Scheduled macros (section 4, item e, parts 1 and 2) come after it.
+and the in-game round are done. Scheduled macros (section 7, item x), planned to come after it, were
+built on 2026-12-24.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -689,30 +690,13 @@ away) and asks that each macro is a single action you start again. A countdown i
 press sending chat lines once, but it runs on its own for several seconds, so decide with
 care (and say so when registering with Raidcore).
 
-### e) Scheduled macros (added 2026-11-24 as "Scheduled and repeating macros", split 2026-12-23, owner; was "Reminder box for a macro") (was 4f; was 4j; was 4i)
-
-**Status:** designed with the owner (2026-12-23), not built yet. The full design is in
-`docs/design.md`, "Scheduled macros".
-
-A section of the library, **Scheduled**, holds macros with times. When one comes, a small box on
-the screen offers a big **Send** button: nothing is ever sent without the player's click. The
-sends that happen by themselves are section 6, "Re-explore repeating macros that send by
-themselves".
-
-**Built in two parts** (two PRs, with no release between them):
-1. The Scheduled section, saving, import and export.
-2. Timing, the boxes, the quick menu and the send log.
-
-**Advanced option?** **No** (owner, 2026-12-23, replacing the yes of 2026-11-25, which was about
-macros that send by themselves).
-
-### f) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4g; was 4k; was 4j)
+### e) Brainstorm: more languages that need no new fonts (added 2026-11-23) (moved from section 4 to section 3, 2026-12-14, owner) (was 4f; was 4g; was 4k; was 4j)
 
 Brainstorm a list of languages we could add easily because Nexus' fonts already cover their
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
 each needs (a translator, or AI with a native speaker to check).
 
-### g) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4h; was 4k)
+### f) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4g; was 4h; was 4k)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
@@ -747,7 +731,7 @@ merge** (they show `?` today too), so Russian and Greek players are served as we
 - **Advanced options:** suggested **no**: it's about reading your own text, for every player on
   such a PC, and changes no behaviour.
 
-### h) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4i; was 4l)
+### g) Brainstorm: themes for the library, windows and buttons (added 2026-12-16, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3g; was 4h; was 4i; was 4l)
 
 **The owner's request (2026-12-16, verbatim):**
 
@@ -799,7 +783,7 @@ Points for the brainstorm (nothing is decided; the first job is to answer "is it
 - **Whole-UI changes:** in-game checks and screenshots for every window in each built-in theme,
   with the box off and on; the welcome tour and error window must stay readable in all of them.
 
-### i) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4j; was 4q)
+### h) Keep `macros.json` somewhere else, shared between computers (added 2026-12-21, owner; designed 2026-12-22, not scheduled) (moved from section 1 to section 4, 2026-12-22, owner; was 1l; was 4i; was 4j; was 4q)
 
 The goal: put the library in, for example, a Dropbox folder, so several computers use the same
 macros at the same time, with **only one able to change them**. Designed, but the owner set no
@@ -865,7 +849,7 @@ build date and no release for it.
 **Advanced option?** Yes (owner): a rare need with surprising behaviour. Wiki: yes, when built.
 CHANGELOG: when built.
 
-### j) Brainstorm: translate the special character picker's names (added 2026-12-23, owner)
+### i) Brainstorm: translate the special character picker's names (added 2026-12-23, owner) (was 4j)
 
 The picker is built (section 7, "Special character picker"); its names are English only at
 first. That's about 700 short names in German, French and Spanish. The tests require those languages
@@ -1154,8 +1138,8 @@ macros sit among the old ones.
 ### m) Snooze a due box (added 2026-12-23, owner)
 
 A **Snooze** choice on a scheduled macro's due box ("remind me in 5 minutes"), for a player who's
-in the middle of something and doesn't want to skip the turn. Needs scheduled macros first
-(section 4, "Scheduled macros").
+in the middle of something and doesn't want to skip the turn. Scheduled macros are built (section 7,
+item x).
 - Points to settle: fixed or chosen delays, and what happens when the next turn comes first.
 
 **Advanced option?** No (proposed): one more button on the box, and nothing is sent without a
@@ -1163,8 +1147,8 @@ click.
 
 ### n) Scheduled chains (added 2026-12-23, owner)
 
-A chain in the Scheduled section: each turn's **Send** sends the chain's next step. Needs
-scheduled macros first (section 4, "Scheduled macros").
+A chain in the Scheduled section: each turn's **Send** sends the chain's next step. Scheduled
+macros are built (section 7, item x).
 - Points to settle: what happens after the last step, whether a skipped or missed turn moves the
   chain on, and going back a step from the box.
 
@@ -1173,8 +1157,7 @@ scheduled macros first (section 4, "Scheduled macros").
 ### o) Schedules in UTC (added 2026-12-23, owner)
 
 A schedule's times given in UTC, so an event time doesn't shift when the player's clocks change
-(summer time, a change of time zone). Needs scheduled macros first (section 4, "Scheduled
-macros").
+(summer time, a change of time zone). Scheduled macros are built (section 7, item x).
 - Points to settle: a choice per schedule or one for all, and how the box and the library show a
   UTC time beside the local one. It changes what's saved.
 
@@ -1183,8 +1166,8 @@ easy to get wrong.
 
 ### p) Event presets for a schedule (added 2026-12-23, owner)
 
-Pick a meta event from a list and its times are filled in. Needs scheduled macros first (section
-4, "Scheduled macros").
+Pick a meta event from a list and its times are filled in. Scheduled macros are built (section 7,
+item x).
 - Points to settle: where the times come from and who keeps them up to date (built into the addon,
   so no new download), and whether it needs "Schedules in UTC" first, as event times are set in
   UTC.
@@ -1194,8 +1177,8 @@ Pick a meta event from a list and its times are filled in. Needs scheduled macro
 ### q) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6m)
 
 **Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
-"Scheduled and repeating macros"; the version that sends only on a click is section 4,
-"Scheduled macros".
+"Scheduled and repeating macros"; the version that sends only on a click is built (section 7,
+item x, "Scheduled macros").
 
 **Findings (2026-12-23):** ArenaNet's macro policy (read again 2026-12-23; page last updated
 2025-03-27) prohibits unattended macros and asks that each macro be a single action needing the
@@ -1663,6 +1646,12 @@ options: no.
 Details: `docs/design.md`, "Preview in the chat look"; the colours: `docs/reference/gw2-chat-look.md`.
 The player is always "You", and only Preview has the look for now (owner), not the editor's line rows
 or the tooltips. In-game checks B3b and B7; screenshot #29. Advanced options: no.
+
+### x) ~~Scheduled macros~~ (added 2026-11-24 as "Scheduled and repeating macros", split 2026-12-23, owner; built 2026-12-24, [PR #331](https://github.com/Marthisdil/GW2_Chat_Messages/pull/331) and [PR #333](https://github.com/Marthisdil/GW2_Chat_Messages/pull/333); was 4e)
+
+Details: `docs/design.md`, "Scheduled macros". PR #331 is the library side (the Scheduled section, saving,
+import and export), PR #333 the boxes (timing, the quick menu, the send log). Nothing is sent without the
+player's click. In-game sessions AU and AV; screenshots #106 to #113. Advanced options: no.
 
 ## 8. Removed
 
