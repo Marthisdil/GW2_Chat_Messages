@@ -18,7 +18,7 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 $exe = Join-Path $out "PackCheck.exe"
 if (Test-Path $exe) { Remove-Item $exe } # a failed build must not leave an older one behind
 
-$sources = @("tools\pack_check\main.cpp", "tools\pack_check\PackCheck.cpp") + @(
+$sources = @("tools\pack_check\main.cpp", "tools\pack_check\PackCheck.cpp", "tools\pack_check\OfficialPacks.cpp") + @(
     "Exchange", "MacroTree", "ChatLine", "SendPlan", "Placeholders", "Advanced", "PasteRules", "CodePage", "Schedule",
     "FolderColours", "Hotkey", "Cooldown", "Localization", "PathText", "ShareCode", "ChatShorts", "LiteDb" |
     ForEach-Object { "src\$_.cpp" })
@@ -68,6 +68,27 @@ Test-Case "good" $good "End of Dragons" 0
 Test-Case "other_language" $good $other 0
 Test-Case "not_an_export" "$work\empty.json" "End of Dragons" 1
 Test-Case "missing_file" "$work\no-such-file.json" "End of Dragons" 2
+
+# Our own packs' rules, on a folder laid out like the packs repository.
+function Test-Official([string]$Name, [int]$Want)
+{
+    $script:cases++
+    $p = Start-Process $exe -ArgumentList "official", "`"$work\$Name`"" -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$work\$Name.txt" -RedirectStandardError "$work\$Name.err.txt"
+    if ($p.ExitCode -ne $Want) { Write-Host "FAIL PackCheck official, ${Name}: exit code $($p.ExitCode), not $Want" } else { $script:passed++ }
+}
+function Add-Pack([string]$Folder, [string]$Id, [string]$Lang, [string]$From)
+{
+    New-Item -ItemType Directory -Force -Path "$work\$Folder\$Id" | Out-Null
+    Copy-Item (Join-Path $root $From) "$work\$Folder\$Id\pack.json"
+    [IO.File]::WriteAllText("$work\$Folder\$Id\info.json", (@{ official = $true; language = $Lang } | ConvertTo-Json), $utf8)
+}
+New-Item -ItemType Directory -Force -Path "$work\no_packs" | Out-Null
+Add-Pack "own_packs" "heart-of-thorns" "en" "packs\en\heart-of-thorns.json"
+Add-Pack "own_packs" "heart-of-thorns-de" "de" "packs\de\heart-of-thorns_de.json"
+Add-Pack "no_english" "heart-of-thorns-de" "de" "packs\de\heart-of-thorns_de.json"
+Test-Official "own_packs" 0
+Test-Official "no_english" 1
+Test-Official "no_packs" 2
 Write-Host "PackCheck: $script:passed of $script:cases as expected"
 if ($script:passed -ne $script:cases) { exit 1 }
 exit 0
