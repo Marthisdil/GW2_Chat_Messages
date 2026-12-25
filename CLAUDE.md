@@ -116,7 +116,7 @@ to the todo list", add it there (don't start building it). Move agreed items int
 To make the usage limits last, a task runs on the cheapest model that does it well. The owner
 switches the model in the app. Claude can't do it unasked.
 - **Opus:**
-  - the input path (`Sender`, `SendPlan`, `Hotkeys`, `Placeholders`, `ChatLine`);
+  - the input path (the files listed in `docs/security-audit.md`, "When to run what");
   - code reviews and security reviews or scans;
   - new features or bigger changes in `Ui.cpp`;
   - design decisions and anything about saved-file formats.
@@ -683,7 +683,8 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
   follow the same order. Screenshots are grouped by area and setup (one sitting per group), in
-  the order to take them; the `#` is a fixed id (next: 67).
+  the order to take them; the `#` is a fixed id (`docs/screenshots.md` says the last one
+  given).
 - **Done sections (owner, 2026-11-25):** both lists show only what's still to do at the top.
   An in-game check that passes (or fails, is fixed and passes its re-check) moves, text and
   Progress row, to "Done (passed checks)" at the bottom of `docs/in-game-tests.md`. A captured
@@ -724,11 +725,12 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   Never give a setting a new meaning under the same name.
 - Do not commit build output (`.dll`, `.pdb`, `.obj`, `.exe`, ...).
 - **Code review (owner, 2026-11-24):** on a PR that changes code, after the build and
-  `run_tests.ps1` pass, run `/code-review` on the branch: **medium**, or **high** when it
-  changes the input path (`Sender`, `SendPlan`, `Hotkeys`, `Placeholders`). Never `max` or
-  `ultra` unless the owner asks (ultra is billed). Check every finding before acting on it, fix
-  the real ones on the same branch, and put the result in the PR body ("Code review (medium):
-  2 findings fixed" or "none"), next to the audit line. Docs-only PRs get neither.
+  `run_tests.ps1` pass, ask as described under "Security reviews"; if the owner picks a review,
+  run `/code-review` on the branch: **medium**, or **high** when it changes the input path (the
+  files listed in `docs/security-audit.md`, "When to run what"). Never `max` or `ultra` unless
+  the owner asks (ultra is billed). Check every finding before acting on it, fix the real ones on
+  the same branch, and put the result in the PR body ("Code review (medium): 2 findings fixed" or
+  "none"), next to the audit line. Docs-only PRs get neither.
 - **Wait for CI (owner, 2026-11-25):** never ask whether a PR is merged while its CI is still
   running or failing. All green: ask. Still running (normal runs take 7-12 minutes): say so and
   check again when the user asks. Failing: fix it on the branch first. CI runs once per PR
@@ -741,12 +743,13 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   itself after 30 minutes (`timeout-minutes` in `.github/workflows/build.yml`); a run that hit
   it or hangs is re-run (`gh run rerun`) or cancelled only on the user's OK.
 - **`/simplify`:** not on the existing code, and not on every PR. Only on a larger feature PR,
-  before `/code-review`, and never on `Sender`, `SendPlan`, `Hotkeys`, `Placeholders` or
-  `vendor/` without the owner's OK (it may "simplify" a safety rule away). Its edits go in their
-  own commit and must keep behaviour the same: no change to `T("...")` texts, popup IDs, JSON
-  keys, the Signature, or the render-thread `Action` queue. Then the build, the tests and, for
-  `Ui.cpp`, the in-game checks of the screens it touched (named in the PR). The `Ui.cpp`
-  cleanup PR waits until the in-game testing is finished (`docs/todo.md`).
+  before `/code-review`, and never on the input path (the files listed in
+  `docs/security-audit.md`, "When to run what") or `vendor/` without the owner's OK (it
+  may "simplify" a safety rule away). Its edits go in their own commit and must keep behaviour
+  the same: no change to `T("...")` texts, popup IDs, JSON keys, the Signature, or the
+  render-thread `Action` queue. Then the build, the tests and, for `Ui.cpp`, the in-game checks
+  of the screens it touched (named in the PR). Pass 2 of the `Ui.cpp` cleanup waits until the
+  in-game testing is finished (`docs/todo.md`).
 - **Private test notes:** `docs/testing results.txt` stays untracked. A PreToolUse hook
   (`.claude/settings.json`, `.claude/hooks/guard_testing_results.py`) blocks any git command
   that names it, a `git add` of everything (`-A`, `.`, `docs`, ...), and a commit while it's
