@@ -235,9 +235,10 @@ pack for an event, raid, whatever."
 - **Plans for part 1:** `docs/superpowers/plans/2026-12-25-pack-check.md` and
   `docs/superpowers/plans/2026-12-25-macro-pack-library-repo.md`.
 - **Where it stands (2026-12-25),** in the design's build order:
-  1. **The library.** PackCheck (`tools/pack_check/`) is built ([PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346),
-     merged 2026-12-25). In progress: the library repository. Still open: moving our 48 packs
-     there (a second PR here, once the library's website shows them).
+  1. **The library: done.** PackCheck (`tools/pack_check/`) is built ([PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346),
+     merged 2026-12-25). The library is open at https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/
+     with our 48 packs, which were moved out of this repository in
+     [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348) (2026-12-25).
   2. **The addon's Get packs window:** open.
   3. **Ratings and sharing from the game:** open.
 - **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
@@ -273,6 +274,9 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   8. Record the wiki page revision each chain was built from; re-run the script after game updates to flag changed pages; the chain's note carries the date/time it was last updated.
   9. Shipped as a download, not in the addon (only the Tarir example stays built in).
   10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
+- **The packs have moved (2026-12-25,** [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348)**):**
+  they're now in the macro pack library (item a) and no longer in `packs/` here, so the
+  `packs/en/...` paths below are where they used to be.
 - **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
   and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
   The HoT pack is `packs/en/heart-of-thorns.json` (messages in
