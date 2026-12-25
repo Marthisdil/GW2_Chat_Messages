@@ -3435,6 +3435,7 @@ there is checked before others download it.
 | `packs/<id>/pack.json` | The pack: a cleaned export ("Import / export" above) |
 | `packs/<id>/info.json` | What the submitter wrote, and what the check worked out |
 | `packs/<id>/contents.md` | Every message in plain text, written by the check, for reviewers and the website |
+| `packs/retired.json` | Ids of packs taken down, with the date. An id is never used again: old votes and installed copies point at it |
 | `site/` | The website: one page, no outside scripts, fonts or trackers |
 | `scripts/`, `.github/` | The check, publishing, rating and form files |
 | `README.md`, `REVIEWING.md`, `CLAUDE.md` | For players, for helpers, for Claude sessions |
@@ -3472,19 +3473,22 @@ there is checked before others download it.
 
 **A new version** must come from the same GitHub account (by its number, so a renamed account still
 counts) or the owner. **Taking down:** the author or the owner asks; the folder and the pack's
-releases are deleted. Copies already imported stay with the players.
+releases are deleted, and the id goes into `packs/retired.json`. Copies already imported stay with
+the players; the window shows them as **No longer in the library**.
 
 **What the check does.** It's a small program, `PackCheck.exe`, built from this repository
 (`tools/pack_check/`) with the addon's own `Exchange`, `MacroTree`, `ChatLine`, `SendPlan`,
-`Placeholders` and `Advanced`. The packs repository builds it from a **fixed commit**, the newest
-Rel release's, changed by a pull request after each Rel release: so a pack that passes imports in
-the addon players have.
+`Placeholders` and `Advanced`. The packs repository builds it from a **fixed commit** of `main`: at
+first the one that adds the tool (the last release doesn't have it), then the newest Rel release's,
+changed by a pull request after each Rel release. A setting next to it holds the newest export format
+the released addon reads (2 now: `main` already writes 3, for scheduled macros), so a pack that
+passes imports in the addon players have.
 
 | Refused | Cleaned | Shown to the reviewer |
 |---|---|---|
 | Not an export of ours; over 1 MB; a format newer than the released addon's | Hotkeys, link files, favourites, unknown fields | Notes (they're published) |
 | Anything the import would warn about, or an empty pack | Item ids (new ones) | Web addresses, and words like `Name.1234` (an account name) |
-| Over 1,000 macros, or too deep | `saved_by`, open folders | Messages that start with `/` (a chat command) |
+| Over 1,000 macros, too deep, or over 32 KB of names in the list (our biggest pack has 6 KB) | `saved_by`, open folders | Messages that start with `/` (a chat command) |
 | A message over the chat limit, an unknown channel, `{txt}` or `{json}` | | Squad broadcasts |
 | A whisper to a written-out name (a placeholder is fine) | | Characters some PCs can't type; what needs Advanced options |
 
@@ -3512,8 +3516,12 @@ are refused by the reviewer; `REVIEWING.md` has the list and says to refuse when
 | The addon's repository | yes | no | no |
 
 - `main` takes only pull requests with one approval, the pack check and the **reviewer check**
-  passed. The reviewer check is a small workflow that runs on a review: it fails when the only
-  approval is the submitter's own (unless that's the owner).
+  passed. The reviewer check is a small workflow that runs on a review: it wants the approval of
+  the owner, or of a helper who isn't the submitter. A bot's approval never counts.
+- **Publishing checks again**, with the scripts on `main`: the pack check on the merged files, and
+  that such a person approved the pull request. If not, nothing is published and an issue tells the
+  owner. This matters because a helper can run a workflow of their own from another branch, which
+  could post a passed check or approve as the bot.
 - `CODEOWNERS` names the owner for everything except `packs/`.
 - The owner may bypass the rules, on pull requests only: GitHub doesn't let anyone approve a pull
   request they opened, and the owner's own script changes are such.
@@ -3531,11 +3539,13 @@ them again from the packs, the releases and the rating issues, so there's no tal
 
 - **`packs.json`:** `format` (1), `updated`, `packs`: each with `info.json`'s fields (no account
   number), `size`, `sha256`, `export_format`, `needs_advanced`, game modes, map ids with their
-  English names, counts, and the tree of folder, chain and macro names. No message text. Measured on
+  English names, counts, and the tree of folder, chain and macro names (at most 32 KB a pack). No
+  message text. Publishing stops with an error at 4 MB, before the addon's own limit. Measured on
   our 48 packs: 44 KB, under 1 KB a pack. With every word of the messages it would be 175 KB, so
   messages aren't searched.
 - **`ratings.json`:** `format` (1), `updated`, and per id: `votes`, `average` (one decimal), `score`
-  (for sorting), `comments`, `downloads` (all versions of the pack together).
+  (for sorting), `comments` (how many, never their text), `downloads` (all versions of the pack
+  together). It's there from part 1, with only the downloads until part 3.
 - **When:** after a pack is published, after a rating, and once a day for the download counts.
   GitHub stops a daily run after 60 days with no activity in the repository; it's switched on again
   under Actions (in `README.md`).
@@ -3555,6 +3565,9 @@ as text, never as HTML.
   strangers' text never reaches an AI as something to act on.
 - **Best rated** uses `score`: the average pulled towards the average of all packs, as if everyone
   started with 5 such votes, so a single 5 doesn't beat a 4.6 from 40 players.
+- **Comments are read on GitHub only:** the addon and the website show their number, and **Read
+  comments** opens the pack's rating issues in the browser. So nobody's unchecked text gets into the
+  addon. The owner and helpers can hide or delete a bad one there.
 - Ratings stay with a pack over its versions. No dislikes, no votes for comments.
 
 ### The Get packs window
@@ -3591,35 +3604,49 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
 - **Marks:** Official, New, **Machine-translated**, **Uses Advanced options**, **Needs a newer
   addon** (can't be fetched), **Added**, **Newer version**.
 - **Get this pack** downloads it, checks its size, SHA-256 and contents, and opens the import
-  preview. Nothing is added before **Import**.
+  preview. Nothing is added before **Import**. It always goes into **new folders** at the top level
+  (of the library, Chains and Scheduled, as needed): never merged into a folder that's there, and no
+  target to pick, unlike an ordinary import. A taken name gets " (2)", and the window says so (someone who
+  imported our packs by hand has unmarked folders).
+- **Read comments** and the stars come with part 3 and aren't shown before. **Report a problem**
+  opens the packs repository's own form (part 1) with the pack's id filled in.
 - **When it goes online:** the first time the window is opened in a session, on **Refresh**, and on
   **Get this pack**. Never at start, never by itself. GitHub Pages lets copies be kept for
-  10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without internet the window says why and offers
+  10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without
+  internet the window says why and offers
   **Try again**.
 
-**Updates.** The imported folder remembers its pack and version. **Newer version** offers
-**Update...**: the preview of the new one, and on **Import** the old folder goes to the trash bin with
-the player's changes in it. With the trash bin off it asks: keep the old one beside it, or delete it.
+**Updates.** Each of the pack's top folders (up to three) remembers its pack and version. **Newer
+version** offers **Update...**: the preview of the new one, and on **Import** those folders go to the
+trash bin whole, with the player's changes in them, and the new ones take their places. The preview
+lists the macros in them that the new version doesn't have, the player's own among them, and offers
+**Keep the old one beside
+it** instead. With the trash bin off, that's the only way: an update never deletes for good.
 Hotkeys, favourites and on-screen buttons the player set are carried over to items with the same
 name in the same place (Claude's call), and the preview says how many. **Undo import** takes all of
-it back. The addon never updates by itself.
+it back: today it restores only the library, so it also has to keep and restore the on-screen buttons
+in `settings.json`. The addon never updates by itself.
 
 **Rules**
 - The addresses are built in: the website's two files, and
   `https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/<id>-v<version>/<id>.json`
   from an id and a version that were checked. An address in the list is never used.
-- `packs.json` and `ratings.json`: at most 2 MB each, at most 2,000 packs; every text's length is
+- `packs.json` and `ratings.json`: at most 8 MB each, at most 5,000 packs; every text's length is
   capped and control, direction-changing and invisible characters are dropped; a bad entry is left
   out, not the whole list. A list with a newer `format` is refused with "update the addon".
 - A pack goes through the same reading, preview and rules as a file from a stranger, whatever the
   library's check said.
 - **Render-thread budget:** downloads and parsing on a worker thread; the search runs again only
   when the text, a filter or the list changes; closed, it costs nothing.
-- **Saved files, additive:** `"pack": { "id", "version" }` on the imported top folder (left out of
-  exports and share codes), and in `settings.json` the filters, the sorting and the player's own
-  ratings. `docs/macros.schema.json` gets the field.
-- The note line of an import (`SourceNoteLine`) gets a sentence for the library with the pack's name
-  and author, as CC BY asks for credit.
+- **Saved files, additive:** `"pack": { "id", "version", "name", "author" }` on each imported top
+  folder, and in `settings.json` the filters, the sorting and the player's own ratings.
+  `docs/macros.schema.json` gets the field.
+- **Credit, as CC BY asks:** the folder's details show "From the macro pack library: End of Dragons by
+  Chat Messages, version 1 (CC BY 4.0)". Exports keep the field, so the credit goes along when a
+  folder is passed on (share codes leave it out, for room); the check removes it from a submission
+  and shows the reviewer whose pack it came from. It's untrusted text like any other, and a false one
+  can only lead to the approved pack of that id. The note line of an import (`SourceNoteLine`) gets a
+  fixed sentence for the library, without the names, because it's recognised by its exact words.
 - **Advanced options:** no. It goes online only when the player opens it, everything is previewed,
   and nothing is sent. A macro in a pack that needs Advanced options stays blocked while the box is
   off, as always. The window works the same with the box off and on.
@@ -3647,7 +3674,8 @@ is published right away, because old links stop working.
 ### Building it
 
 1. **The library.** (Opus: the check and workflows; Sonnet: the texts.) In this repository, one PR:
-   `tools/pack_check/` and its tests. In the new one: everything above but ratings. Then our packs
+   `tools/pack_check/` and its tests. In the new one: everything above but the rating form and its
+   script; the forms to share a pack and to report one are both in it. Then our packs
    move (a second PR here). Tried with a good, a broken and a hostile submission before it's
    announced. No addon release.
 2. **The window.** (Opus.) `src/PackLibrary.*` (the list, search, sorting and updates: no Nexus or
@@ -3698,9 +3726,11 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
 ### Checks
 
 - `tests/`: `PackCheck` on good, broken and hostile files; the list reader with bad entries, wrong
-  sizes and hashes, newer formats; search, sorting and updates; that `pack` is never exported.
+  sizes and hashes, newer formats; search, sorting and updates; undo with on-screen buttons; that
+  share codes leave `pack` out.
 - In the packs repository: the scripts on made-up issues (a wrong id, `5; rm`, a second vote, the
-  submitter's own vote, an attachment from another address, HTML in a name).
+  submitter's own vote, an attachment from another address, HTML in a name, a retired id), and that
+  publishing refuses a pack approved only by its submitter or by the bot.
 - In game (part 2 on): search and filters, get, import and undo, update with changed macros and the
   bin on and off, no internet, and the frame rate with the window open.
 
