@@ -58,6 +58,7 @@ void RunChatShortsTests();
 void RunPerfSampleTests();
 void RunTextQueueTests();
 void RunPackTests();
+void RunPackCheckTests();
 void RunSchemaTests();
 void RunShareCodeTests();
 void RunLicencesTests();
@@ -122,6 +123,7 @@ int main()
     RunPerfSampleTests();
     RunTextQueueTests();
     RunPackTests();
+    RunPackCheckTests();
     RunSchemaTests();
     RunShareCodeTests();
     RunLicencesTests();
