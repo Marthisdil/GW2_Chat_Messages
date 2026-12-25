@@ -1,6 +1,23 @@
 {
   "pack": "janthir-wilds",
   "folder": "Janthir Wilds",
+  "names": [
+    "Decima",
+    "Greer",
+    "Yagon",
+    "Manikaz",
+    "Priory Scholar Ciana",
+    "Livia",
+    "Lextalion the Merciless",
+    "Saevus Saxum",
+    "Warclaw",
+    "Spectral Agony",
+    "Titan",
+    "Mursaat",
+    "Kodan",
+    "White Mantle",
+    "Mistburned"
+  ],
   "maps": [
     {
       "key": "ls",

@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-// The meta chain packs in packs/ (docs/todo.md, section 1a, item b; built by tools/meta_pack/):
+// The meta chain packs in packs/<language>/ (docs/design.md, "Chain packs in four languages";
+// built by tools/meta_pack/), which hold nothing but packs a player imports:
 // each one is read by the addon's own import (Exchange::FromPath), previewed (BuildPlan) and
 // applied into an empty library, and every line goes through SendPlan::Build as a send would.
 // A pack must be a format 2 export with one folder of chains at the top of Chains and nothing in
 // the library part; map chat for the first step (the formup), squad without broadcast after.
+// A translated pack has the English pack's chains, maps and steps, and its folder says its language.
 
 #include <ctime>
 #include <filesystem>
+#include <map>
+#include <set>
 #include <string>
 
 #include "Exchange.h"
@@ -19,15 +23,40 @@ namespace fs = std::filesystem;
 
 namespace
 {
-    bool IsPackFile(const fs::path& aPath)
+    bool EndsWith(const std::string& aText, const std::string& aEnd)
     {
-        const std::string name = aPath.filename().string();
-        const std::string facts = ".facts.json";
-        return aPath.extension() == ".json" &&
-               !(name.size() > facts.size() && name.compare(name.size() - facts.size(), facts.size(), facts) == 0);
+        return aText.size() > aEnd.size() && aText.compare(aText.size() - aEnd.size(), aEnd.size(), aEnd) == 0;
     }
 
-    void CheckPack(const fs::path& aPath)
+    // The languages, and how a pack's folder in the library is marked (English isn't).
+    const std::map<std::string, std::string> kMarks = {{"en", ""}, {"de", " (DE)"}, {"fr", " (FR)"}, {"es", " (ES)"}};
+
+    // "heart-of-thorns" from packs/en/heart-of-thorns.json and packs/de/heart-of-thorns_de.json; empty
+    // when the file isn't named for its language.
+    std::string PackName(const fs::path& aPath, const std::string& aLang)
+    {
+        const std::string stem = aPath.stem().string();
+        if (aLang == "en") return stem.find_first_of("_.") == std::string::npos ? stem : "";
+        const std::string end = "_" + aLang;
+        return EndsWith(stem, end) ? stem.substr(0, stem.size() - end.size()) : "";
+    }
+
+    // The same chains as the English pack, in the same order: their maps and numbers of steps.
+    void CheckLikeEnglish(const Node& aFolder, const std::string& aPack)
+    {
+        const Exchange::Package p = Exchange::FromPath(fs::path("packs") / "en" / (aPack + ".json"));
+        CHECK(p.Ok() && p.Items.Chains().Children.size() == 1);
+        if (!p.Ok() || p.Items.Chains().Children.size() != 1) return;
+        const auto& english = p.Items.Chains().Children[0]->Children;
+        CHECK(aFolder.Children.size() == english.size());
+        for (size_t i = 0; i < english.size() && i < aFolder.Children.size(); i++)
+        {
+            CHECK(aFolder.Children[i]->MapIds == english[i]->MapIds);
+            CHECK(aFolder.Children[i]->Children.size() == english[i]->Children.size());
+        }
+    }
+
+    void CheckPack(const fs::path& aPath, const std::string& aLang)
     {
         Exchange::Package p = Exchange::FromPath(aPath);
         CHECK(p.Ok() && !p.NotOurFormat);
@@ -38,6 +67,9 @@ namespace
         const Node& folder = *p.Items.Chains().Children[0];
         CHECK(folder.IsFolder() && !folder.IsChain() && !folder.Name.empty());
         CHECK(!folder.Children.empty());
+        for (const auto& [lang, mark] : kMarks)
+            if (!mark.empty()) CHECK(EndsWith(folder.Name, mark) == (lang == aLang));
+        if (aLang != "en") CheckLikeEnglish(folder, PackName(aPath, aLang));
 
         size_t macros = 0;
         for (const auto& chain : folder.Children)
@@ -55,9 +87,11 @@ namespace
                     CHECK(l.Channel == (i == 0 ? EChannel::Map : EChannel::Squad));
                     CHECK(!l.SquadBroadcast && l.UnknownChannel.empty());
                 }
-                // As a send checks it, on two code pages: plain text, typed (never pasted).
+                // As a send checks it: typed, never pasted. English is plain text, on any code page;
+                // the accented letters are on Western European PCs (1252).
                 for (unsigned cp : {1252u, 1251u})
                 {
+                    if (cp == 1251u && aLang != "en") continue;
                     const SendPlan::Plan plan = SendPlan::Build(m.Lines, false, {}, cp);
                     CHECK(plan.Error.empty() && plan.LinesToSend == m.Lines.size() && plan.LinesPasted == 0);
                 }
@@ -89,13 +123,31 @@ namespace
 void RunPackTests()
 {
     // Run from the repository root (tools\run_tests.ps1).
-    const fs::path dir = "packs";
-    size_t packs = 0;
-    for (const auto& e : fs::directory_iterator(dir))
-        if (e.is_regular_file() && IsPackFile(e.path()))
+    std::map<std::string, std::set<std::string>> packs; // language -> pack names
+    Tree everything; // every pack of every language in one library
+    size_t files = 0;
+    for (const auto& dir : fs::directory_iterator("packs"))
+    {
+        const std::string lang = dir.path().filename().string();
+        CHECK(dir.is_directory() && kMarks.count(lang) == 1); // only language folders in packs/
+        if (!dir.is_directory() || kMarks.count(lang) != 1) continue;
+        for (const auto& e : fs::directory_iterator(dir.path()))
         {
-            CheckPack(e.path());
-            packs++;
+            const std::string name = PackName(e.path(), lang);
+            CHECK(e.is_regular_file() && e.path().extension() == ".json" && !name.empty()); // only packs in there
+            if (!e.is_regular_file() || name.empty()) continue;
+            packs[lang].insert(name);
+            files++;
+            CheckPack(e.path(), lang);
+
+            const Exchange::Package p = Exchange::FromPath(e.path());
+            const Exchange::Options o;
+            const Exchange::Plan plan = Exchange::BuildPlan(everything, everything.Root(), p.Items, o);
+            CHECK(plan.Conflicts == 0); // no two packs share a folder's name
+            Exchange::Apply(everything, everything.Root(), plan, o);
         }
-    CHECK(packs >= 1);
+    }
+    CHECK(packs["en"].size() == 12);
+    for (const auto& [lang, names] : packs) CHECK(names == packs["en"]);
+    CHECK(everything.Chains().Children.size() == files);
 }

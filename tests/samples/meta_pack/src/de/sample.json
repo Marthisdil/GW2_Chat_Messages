@@ -1,0 +1,49 @@
+{
+  "language": "de",
+  "pack": "sample",
+  "folder": "Sample (DE)",
+  "chains": [
+    {
+      "map": "m1",
+      "name": "Prüfkette",
+      "pages": [
+        "Test page"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginnt"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Das Test-Meta beginnt gleich, wir treffen uns bei <<wp:North Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Aufteilen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Süden <<wp:South Waypoint>>, Norden <<wp:North Waypoint>>: Teilt euch in zwei größere Gruppen auf."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schön, dass ihr dabei wart!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -218,7 +218,7 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   `docs/macros.schema.json` is the format's JSON Schema: a new field, channel, folder colour or
   limit goes into it in the same PR (`tests/SchemaTests.cpp` fails otherwise, through
   `SavedFields`); `tools\check_schema.ps1`, run last by `run_tests.ps1`, validates the samples and
-  `packs/` with `check-jsonschema` (says SKIPPED without it; CI requires it).
+  the packs in `packs/` with `check-jsonschema` (says SKIPPED without it; CI requires it).
   Chains (`docs/design.md`, "Chained macros"): a chain is a folder-type node with `Node::Chain`,
   only in the second tree `Tree::Chains()` (top node id `kChainsNodeId`, saved as the top-level
   `"chains"`); `InChains`, `ChainOf`, `StripForChain`, `AddChain`, `CopyToChain`,
@@ -249,6 +249,11 @@ from their Content Terms of Use; re-check it when a new expansion is named.
   `DragButtonWindow` with the on-screen buttons), steps them (`StepBoxes`) and acts on a click
   (`ApplyBoxAct`: the only place that may use `ESendFrom::Box` and `BoxStart`); opening one always goes
   through `OpenBox`, which never sends.
+- `packs/<lang>/` and `tools/meta_pack/`: the meta chain packs players download (`docs/design.md`, "Chain
+  packs in four languages") and the scripts that make them: read `tools/meta_pack/README.md` first,
+  extend the scripts in place. `packs/` holds only packs to import (`tests/PackTests.cpp` fails
+  otherwise); the sources are in `tools/meta_pack/src/<lang>/`, the facts in `private/meta_pack_facts/`
+  (never committed). An English fix is made in every language there is.
 - `src/ChainSteps.*`: chained macros' sending side (`docs/design.md`, "Chained macros"): a chain's
   current step (`Resolve`, `At`, Prev/Next/Start over: `HasPrev`, `HasNext`, `AtLast`, the counter),
   the `"chain_positions"` setting (`Positions`: chain id -> macro id and step), which chain the

@@ -6,31 +6,23 @@ aren't built into the addon. The messages are in English.
 
 ## What to import
 
-**One file per pack: `<name>.json`. That's all you need.**
-
-The `packs` folder on GitHub also holds files you **don't** import:
-
-| Don't import | What it is |
-|---|---|
-| `<name>.facts.json` | The game facts the pack was built from, kept so the pack can be checked and rebuilt. It isn't a macro file: the Import window says it isn't a Chat Messages export. |
-| the `src` folder | The source the packs are built from. |
-
-Take any packs you like. None of them needs another.
+**One file per pack: `<name>.json`. That's all you need.** Take any packs you like. None of them
+needs another.
 
 | Pack | File to import | Chains | Macros |
 |---|---|---|---|
-| World bosses | [world-bosses.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/world-bosses.json) | 13 | 59 |
-| Core Tyria | [core-tyria.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/core-tyria.json) | 44 | 173 |
-| Living World Season 2 | [living-world-season-2.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/living-world-season-2.json) | 2 | 11 |
-| Heart of Thorns | [heart-of-thorns.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/heart-of-thorns.json) | 4 | 25 |
-| Living World Season 3 | [living-world-season-3.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/living-world-season-3.json) | 7 | 30 |
-| Path of Fire | [path-of-fire.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/path-of-fire.json) | 7 | 32 |
-| Living World Season 4 | [living-world-season-4.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/living-world-season-4.json) | 10 | 50 |
-| The Icebrood Saga | [icebrood-saga.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/icebrood-saga.json) | 8 | 41 |
-| End of Dragons | [end-of-dragons.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/end-of-dragons.json) | 7 | 37 |
-| Secrets of the Obscure | [secrets-of-the-obscure.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/secrets-of-the-obscure.json) | 5 | 26 |
-| Janthir Wilds | [janthir-wilds.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/janthir-wilds.json) | 6 | 30 |
-| Visions of Eternity | [visions-of-eternity.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/visions-of-eternity.json) | 4 | 21 |
+| World bosses | [world-bosses.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/world-bosses.json) | 13 | 59 |
+| Core Tyria | [core-tyria.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/core-tyria.json) | 44 | 173 |
+| Living World Season 2 | [living-world-season-2.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/living-world-season-2.json) | 2 | 11 |
+| Heart of Thorns | [heart-of-thorns.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/heart-of-thorns.json) | 4 | 25 |
+| Living World Season 3 | [living-world-season-3.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/living-world-season-3.json) | 7 | 30 |
+| Path of Fire | [path-of-fire.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/path-of-fire.json) | 7 | 32 |
+| Living World Season 4 | [living-world-season-4.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/living-world-season-4.json) | 10 | 50 |
+| The Icebrood Saga | [icebrood-saga.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/icebrood-saga.json) | 8 | 41 |
+| End of Dragons | [end-of-dragons.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/end-of-dragons.json) | 7 | 37 |
+| Secrets of the Obscure | [secrets-of-the-obscure.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/secrets-of-the-obscure.json) | 5 | 26 |
+| Janthir Wilds | [janthir-wilds.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/janthir-wilds.json) | 6 | 30 |
+| Visions of Eternity | [visions-of-eternity.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/visions-of-eternity.json) | 4 | 21 |
 
 You need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
 shows from version 2026.12.24.1435 on.

@@ -43,6 +43,10 @@ if ($code -ne 0) { exit $code }
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "check_doc_places.ps1") -SelfTest
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+# The meta pack scripts, on a made-up pack (its two results are checked by the schema check below).
+& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "meta_pack\Test-MetaPack.ps1")
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 # localization\en.json and template.json must list exactly the texts in the code.
 & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "localization.ps1")
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,6 +1,27 @@
 {
   "pack": "living-world-season-3",
   "folder": "Living World Season 3",
+  "names": [
+    "Unbound Guardian",
+    "Bloodstone Elemental",
+    "Ehrin",
+    "Nyle",
+    "Alari Doubleblade",
+    "Zealot",
+    "White Mantle",
+    "Josa",
+    "Lloyd",
+    "Svanir",
+    "Jormag",
+    "Sons of Svanir",
+    "Koda",
+    "Koda's Flame",
+    "Saidra",
+    "Noran",
+    "Orrian Shrine",
+    "Risen",
+    "Jade Construct"
+  ],
   "maps": [
     {
       "key": "bf",

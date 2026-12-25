@@ -3272,6 +3272,116 @@ folder**.)*
   preview lists them under a **Chains** heading and they always go to the top of Chains, never
   merged (see "Chained macros").
 
+## Chain packs in four languages (PR 1, the move and the scripts, built 2026-12-24)
+
+`docs/todo.md`, section 1, item e. The meta chain packs (12 packs, 117 chains, 535 macros, 538
+messages) in German, French and Spanish too, for commanders who lead in those languages. Files to
+download and import: nothing changes in the addon. How the packs are made:
+`tools/meta_pack/README.md`.
+
+**Goals:** a folder per language that holds only files a player imports; game names that are the
+game's own; the same steps, channels and waypoints in every language.
+**Not goals:** choosing a pack from inside the addon (todo 1a, item a), more languages, any change
+to the sending code, waiting for the review of the English packs.
+
+### Decisions (owner, 2026-12-24)
+
+1. All three languages in one go. A later English fix is made in all four languages.
+2. `packs/en/`, `packs/de/`, `packs/fr/`, `packs/es/`. The translations' files end in the language
+   (`packs/de/heart-of-thorns_de.json`); English keeps `heart-of-thorns.json`.
+3. The facts files move to `private/meta_pack_facts/` (the owner's PC only, never committed).
+4. Boss, map and event names are the game's official ones, never translated by us. **A name with no
+   official translation to be found stays English**, and is listed for the owner to check in game.
+5. The imported folder says its language: **Heart of Thorns (DE)**, `(FR)`, `(ES)`. Expansion names
+   are the same in every language, so without it an import would merge two languages into one
+   folder. English stays **Heart of Thorns**.
+6. The messages speak to the whole squad: "ihr" in German, "vous" in French, and **neutral Spanish**
+   that uses neither "vosotros" nor "ustedes" ("Hay que dividirse en cuatro grupos").
+7. Real accented letters. Published as machine-translated, after a second model's check; the wiki
+   says so and asks for corrections.
+8. Not behind Advanced options.
+
+### Approaches (owner, 2026-12-24: A)
+
+- **A. A full copy of the source per language (chosen).** Simplest: the builder treats a language
+  as one more pack. What it costs: an English text changed later isn't noticed in the copies, so
+  decision 1 is a rule to follow, not something a check enforces.
+- **B. A translation file with the English beside each text.** The build would stop on an outdated
+  translation. More work in the script, and every English text is written again per language.
+- **C. All four languages in one source file.** One place to look, but files four times as long,
+  and an outdated text isn't noticed either.
+
+### Files
+
+| What | Now | Then |
+|---|---|---|
+| Packs to import | `packs/<pack>.json` | `packs/en/<pack>.json`, `packs/<lang>/<pack>_<lang>.json` |
+| Sources | `packs/src/<pack>.json` | `tools/meta_pack/src/<lang>/<pack>.json` |
+| Facts | `packs/<pack>.facts.json` | `private/meta_pack_facts/<pack>.facts.json` |
+
+The English packs are moved, not rebuilt: same bytes, same ids. A translated source has a
+`"language"` and everything the English one has except `"maps"`, which only the facts script
+reads. `<<wp:...>>` keeps the English waypoint name: the chat code is the same everywhere, and the
+game shows each reader the name in their own language.
+
+### The scripts (extended in place, never rewritten)
+
+**`Get-MetaFacts.ps1`**
+- **Official names** per language, added to the stored facts without reading the rest again (so the
+  English facts and wiki revisions stay as they are): maps, areas and waypoints from the GW2 API
+  (`?lang=`); events from its `v1/event_details.json`, matched by event id; what's left from the
+  wiki's language links.
+- **What was found (2026-12-24):** of the 3328 names in the eight packs up to The Icebrood Saga,
+  96% have an official German, 95% a French and 96% a Spanish name. Of the 591 in End of Dragons,
+  Secrets of the Obscure, Janthir Wilds and Visions of Eternity it's 54%, 51% and 74%, because the
+  event list has nothing after The Icebrood Saga. Every map has its name in all three.
+- The wiki refuses addresses over about 2000 characters (403), so many titles are split over several
+  requests, one at a time with a pause. If it refuses one, the script stops, says so and writes
+  nothing; nothing tries to get around it.
+- **Compare:** a check after a game update writes to a temporary file and lists what differs from
+  the stored facts (pages, waypoints, start times). The stored copy changes only when asked.
+- A facts path may be a full path, so a worktree can use the main checkout's `private/`.
+
+**`Build-MetaPack.ps1`**
+- The language decides the letters allowed: plain ASCII, plus the letters in `languages.json`:
+  the language's own and those the game's official names use (é and ñ in German, ö and ñ in French). All are in code page 1252. Plain quotes,
+  apostrophes and spaces only.
+- The chain's note is in the pack's language, with the map's official name.
+- The limits stay: 199 characters a message, 100 bytes a name, 1000 bytes and 10 lines a note. A
+  translation that's too long is reworded or split into another line of the same step.
+- **Claude's call:** a translated pack must match the English source in its chains and steps (number
+  and order), maps, pages, schedule segments, channels and each step's waypoints, or it isn't
+  written. This catches a forgotten step or a wrong waypoint. It doesn't notice a reworded text.
+
+### Accented letters on other PCs
+
+A message is typed in the PC's code page. German, French and Spanish letters are in 1252, which
+Western European Windows uses. On a PC without a letter (for example ñ on a Polish one) the line
+isn't pasted, as the todo item assumed: accented letters aren't on `PasteRules`' list. It's
+refused, with the offer to replace the letter with a space. That stays; the wiki mentions it.
+
+### Checks
+
+- `tests/PackTests.cpp`: every file in the four folders, and nothing else in `packs/`; each file's
+  name and folder name fit its language; the same number of chains and steps as the English pack;
+  every message typed on 1252 (English on 1251 too); all four languages imported into one library
+  without a conflict. `tests/ShareCodeTests.cpp` and `tools/check_schema.ps1` get the new paths,
+  and the schema check must find files in each language folder.
+- A second model reads every translation against the English for meaning, names and form of address.
+- In game: AS1, AS3 and AS5 get the new paths (same files, so no re-test). A new AS7 imports one
+  pack per language and sends one message with accents.
+
+### Building it: two PRs
+
+1. **The move and the scripts** (Opus): the folders, the facts out of the repository, both scripts,
+   the tests, and the wiki's `Chain-Packs` without its "don't import" table. Old links to
+   `packs/<name>.json` stop working, so the wiki is published right after the merge.
+2. **The translations** (written on Sonnet, checked on Opus): 36 packs, a table per language on the
+   wiki with the machine-translated note and credits for the language wikis, README and CHANGELOG.
+   The PR lists the names that stayed English.
+
+The packs are downloads, so players get them at the merge, without a new release.
+
 ## Saving off the render thread (2026-11-27)
 
 *(From the frame-rate review. `src/WorkQueue.*`, tested by `tests/WorkQueueTests.cpp`; used by

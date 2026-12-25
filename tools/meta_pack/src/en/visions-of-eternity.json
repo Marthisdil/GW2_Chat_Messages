@@ -1,6 +1,20 @@
 {
   "pack": "visions-of-eternity",
   "folder": "Visions of Eternity",
+  "names": [
+    "Excavator",
+    "Seneschal",
+    "Gwyllian",
+    "Seer",
+    "Inquest",
+    "Kuda",
+    "Canach",
+    "Jessica",
+    "Jimmy",
+    "Subject Gamma",
+    "Hammerhart",
+    "Mursaat"
+  ],
   "maps": [
     {
       "key": "ss",

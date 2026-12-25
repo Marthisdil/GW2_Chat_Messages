@@ -275,7 +275,7 @@ namespace
     // The sizes the design counts on: most of the pack's chains fit one Discord message.
     void TestPackSizes()
     {
-        const Exchange::Package pack = Exchange::FromPath("packs\\heart-of-thorns.json");
+        const Exchange::Package pack = Exchange::FromPath("packs\\en\\heart-of-thorns.json");
         CHECK(pack.Ok() && !pack.Items.Chains().Children.empty());
         if (!pack.Ok() || pack.Items.Chains().Children.empty()) return;
         size_t fit = 0;

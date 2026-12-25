@@ -1,6 +1,27 @@
 {
   "pack": "icebrood-saga",
   "folder": "The Icebrood Saga",
+  "names": [
+    "Drakkar",
+    "Claw of Jormag",
+    "Jormag",
+    "Ruinbringer",
+    "Pyrotorrick",
+    "Weibe",
+    "Jhavi Jorasdottir",
+    "Doomlore's Bane",
+    "Murakai",
+    "Ox",
+    "Wolverine",
+    "Metal Legion",
+    "Dragonstorm",
+    "Icebrood Construct",
+    "Primordus",
+    "Braham Eirsson",
+    "Dominion",
+    "Frost Legion",
+    "Crazed Fan"
+  ],
   "maps": [
     {
       "key": "gv",
