@@ -32,8 +32,9 @@ function Get-Field($Object, [string]$Name) {
 }
 
 # A name read from outside, trimmed; $null when it can't be one (empty, too long, control characters).
+# No-break spaces, curly apostrophes and the API's <br> become plain: a pack has none of them.
 function Get-CleanName([string]$Name) {
-    $t = $Name.Trim()
+    $t = ($Name -replace '<br>', ' ').Replace([char]0xA0, ' ').Replace([char]0x202F, ' ').Replace([char]0x2019, "'").Trim()
     if ($t.Length -eq 0 -or $t.Length -gt 200) { return $null }
     foreach ($ch in $t.ToCharArray()) { if ([char]::IsControl($ch)) { return $null } }
     return $t

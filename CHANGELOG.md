@@ -32,6 +32,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - The **send log** has three new results, **Skipped**, **Missed** and **Cancelled**, for scheduled
   macros.
+- The **meta chain packs** moved to `packs/en` on GitHub, so old links to a pack's file no longer
+  work. The files are the same: there's nothing to import again.
 
 ## [2026.12.24.1435] - 2026-12-24 (Rel)
 

@@ -87,11 +87,11 @@ function Expect-Problem([string]$Name, [scriptblock]$Change, [string]$Pattern) {
 }
 
 $where = "Chain 'Pr${ue}fkette', step 'Danke'"
-Expect-Problem "a letter of another language" { $de.chains[0].steps[2].lines[0].text = "Ma" + [char]0xF1 + "ana" } $where
+Expect-Problem "a letter of another language" { $de.chains[0].steps[2].lines[0].text = "Cos" + [char]0xEC } $where
 Expect-Problem "a letter with a separate accent" { $de.chains[0].steps[2].lines[0].text = "Scho" + [char]0x308 + "n" } $where
 Expect-Problem "a curly apostrophe" { $de.chains[0].steps[2].lines[0].text = "Los geht" + [char]0x2019 + "s" } $where
 Expect-Problem "a no-break space" { $de.chains[0].steps[2].lines[0].text = "Los" + [char]0xA0 + "jetzt" } $where
-Expect-Problem "a wrong letter in a name" { $de.chains[0].steps[2].name = "Ma" + [char]0xF1 + "ana" } "name"
+Expect-Problem "a wrong letter in a name" { $de.chains[0].steps[2].name = "Cos" + [char]0xEC } "name"
 Expect-Problem "a line over the limit" { $de.chains[0].steps[2].lines[0].text = [string][char]0xE4 * 200 } "200 characters"
 Expect-Problem "a folder without its language" { $de.folder = "Sample" } "\(DE\)"
 Expect-Problem "a file name without its language" { $case.Out = "$dir/out/sample.json" } "sample_de\.json"
@@ -131,6 +131,15 @@ Check "an empty name is none" ($null -eq (Get-CleanName "  "))
 Check "a name with a line break is none" ($null -eq (Get-CleanName "Teq`nuatl"))
 Check "a name of 200 characters is kept" ((Get-CleanName ("a" * 200)).Length -eq 200)
 Check "a name of 201 characters is none" ($null -eq (Get-CleanName ("a" * 201)))
+
+Check "a name's no-break spaces, curly apostrophe and line break tag become plain" (Same (Get-CleanName ("L" + [char]0x2019 + "Or" + [char]0xA0 + ":" + [char]0x202F + "A<br>B")) "L'Or : A B")
+$languages = Read-JsonFile "tools/meta_pack/languages.json"
+$western = [Text.Encoding]::GetEncoding(1252, (New-Object Text.EncoderExceptionFallback), (New-Object Text.DecoderExceptionFallback))
+foreach ($l in @("de", "fr", "es")) {
+    try { $western.GetBytes([string]$languages.$l.letters) | Out-Null; $ok = $true } catch { $ok = $false }
+    Check "$l`: every letter is in code page 1252" $ok
+}
+Check "fr: the letters of 'Mont Maelstr.m', an official map name" ($languages.fr.letters.IndexOf([char]0xF6) -ge 0)
 
 function New-Events($Rows, [int]$Column) {
     $o = New-Object PSObject

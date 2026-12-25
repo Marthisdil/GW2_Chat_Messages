@@ -10,7 +10,7 @@
   },
   "de": {
     "mark": " (DE)",
-    "letters": "ÄÖÜäöüß",
+    "letters": "ÄÖÜäöüßéñ",
     "header": "Paket {0}: {1} ({2}, Karte {3}).",
     "credit": "Fakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.",
     "revisions": "Wiki-Versionen: {0}.",
@@ -19,7 +19,7 @@
   },
   "fr": {
     "mark": " (FR)",
-    "letters": "ÀÂÆÇÈÉÊËÎÏÔŒÙÛÜàâæçèéêëîïôœùûü",
+    "letters": "ÀÂÆÇÈÉÊËÎÏÔŒÙÛÜàâæçèéêëîïôœùûüöñ",
     "header": "Pack {0} : {1} ({2}, carte {3}).",
     "credit": "Faits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.",
     "revisions": "Révisions du wiki : {0}.",

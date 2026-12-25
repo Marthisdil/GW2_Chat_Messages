@@ -3152,7 +3152,7 @@ folder**.)*
   preview lists them under a **Chains** heading and they always go to the top of Chains, never
   merged (see "Chained macros").
 
-## Chain packs in four languages (approved 2026-12-24, not built)
+## Chain packs in four languages (PR 1, the move and the scripts, built 2026-12-24)
 
 `docs/todo.md`, section 1, item e. The meta chain packs (12 packs, 117 chains, 535 macros, 538
 messages) in German, French and Spanish too, for commanders who lead in those languages. Files to
@@ -3211,19 +3211,20 @@ game shows each reader the name in their own language.
   English facts and wiki revisions stay as they are): maps, areas and waypoints from the GW2 API
   (`?lang=`); events from its `v1/event_details.json`, matched by event id; what's left from the
   wiki's language links.
-- **What to expect (measured 2026-12-24):** that event list has about 80% of the names in the
-  packs up to The Icebrood Saga and none from End of Dragons, Secrets of the Obscure, Janthir Wilds
-  or Visions of Eternity (22 chains). Of 170 meta pages, 129 link to a German page, 119 to a French
-  and 160 to a Spanish one. The wiki answered a quick check with "403 Forbidden" after a few
-  requests: the script keeps its pauses and asks for up to 50 pages at once. If it's refused, it
-  stops and says so; nothing tries to get around it.
+- **What was found (2026-12-24):** of the 3328 names in the eight packs up to The Icebrood Saga,
+  96% have an official German, 95% a French and 96% a Spanish name. Of the 591 in End of Dragons,
+  Secrets of the Obscure, Janthir Wilds and Visions of Eternity it's 54%, 51% and 74%, because the
+  event list has nothing after The Icebrood Saga. Every map has its name in all three.
+- The wiki refuses addresses over about 2000 characters (403), so many titles are split over several
+  requests, one at a time with a pause. If it refuses one, the script stops, says so and writes
+  nothing; nothing tries to get around it.
 - **Compare:** a check after a game update writes to a temporary file and lists what differs from
   the stored facts (pages, waypoints, start times). The stored copy changes only when asked.
 - A facts path may be a full path, so a worktree can use the main checkout's `private/`.
 
 **`Build-MetaPack.ps1`**
-- The language decides the letters allowed: plain ASCII, plus `ÄÖÜäöüß` (de), the French accented
-  letters with `Çç Œœ Ææ` (fr), `ÁÉÍÑÓÚÜáéíñóúü¿¡` (es). All are in code page 1252. Plain quotes,
+- The language decides the letters allowed: plain ASCII, plus the letters in `languages.json`:
+  the language's own and those the game's official names use (é and ñ in German, ö and ñ in French). All are in code page 1252. Plain quotes,
   apostrophes and spaces only.
 - The chain's note is in the pack's language, with the map's official name.
 - The limits stay: 199 characters a message, 100 bytes a name, 1000 bytes and 10 lines a note. A
