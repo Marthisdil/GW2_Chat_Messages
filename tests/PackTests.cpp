@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-// The meta chain packs in packs/<language>/ (docs/design.md, "Chain packs in four languages";
-// built by tools/meta_pack/), which hold nothing but packs a player imports. The rules for a pack
-// are in tools/pack_check/OfficialPacks.*, which the macro pack library uses too: here they're run on
-// every pack, and tried on packs broken on purpose.
+// The rules for our own meta chain packs (tools/pack_check/OfficialPacks.*), tried on two real packs
+// and on copies of them broken on purpose. The packs themselves are in the macro pack library
+// (docs/design.md, "Macro pack library"), which runs these rules on every change to one.
 
 #include <filesystem>
 #include <fstream>
 #include <functional>
-#include <map>
-#include <set>
 #include <string>
 #include <vector>
 
@@ -23,19 +20,8 @@ using OfficialPacks::File;
 
 namespace
 {
-    // "heart-of-thorns" from packs/en/heart-of-thorns.json and packs/de/heart-of-thorns_de.json; empty
-    // when the file isn't named for its language.
-    std::string PackName(const fs::path& aPath, const std::string& aLang)
-    {
-        const std::string stem = aPath.stem().string();
-        if (aLang == "en") return stem.find_first_of("_.") == std::string::npos ? stem : "";
-        const std::string end = "_" + aLang;
-        return stem.size() > end.size() && stem.compare(stem.size() - end.size(), end.size(), end) == 0
-                   ? stem.substr(0, stem.size() - end.size()) : "";
-    }
-
-    const fs::path kEnglish = fs::path("packs") / "en" / "heart-of-thorns.json";
-    const fs::path kGerman  = fs::path("packs") / "de" / "heart-of-thorns_de.json";
+    const fs::path kEnglish = fs::path("tests") / "samples" / "official" / "en" / "heart-of-thorns.json";
+    const fs::path kGerman  = fs::path("tests") / "samples" / "official" / "de" / "heart-of-thorns_de.json";
 
     // A copy of a pack with a change made to its folder of chains.
     fs::path Changed(const fs::path& aFrom, const std::string& aName, const std::function<void(json&)>& aChange)
@@ -95,7 +81,7 @@ namespace
         CHECK(Problem({german}, kGerman, "no English pack"));
         CHECK(Problem({{kEnglish, "heart-of-thorns", "xx"}}, kEnglish, "language"));
         // A language that has some of the packs has all of them.
-        const File world{fs::path("packs") / "en" / "world-bosses.json", "world-bosses", "en"};
+        const File world{Changed(kEnglish, "world", [](json& f) { f["name"] = "World bosses"; }), "world-bosses", "en"};
         CHECK(Problem({english, world, german}, world.Path, "no \"de\" version"));
 
         // Two packs with the same folder, and files that aren't packs.
@@ -110,28 +96,5 @@ namespace
 void RunPackTests()
 {
     // Run from the repository root (tools\run_tests.ps1).
-    std::map<std::string, std::set<std::string>> packs; // language -> pack names
-    std::vector<File> files;
-    for (const auto& dir : fs::directory_iterator("packs"))
-    {
-        const std::string lang = dir.path().filename().string();
-        CHECK(dir.is_directory()); // only language folders in packs/ (OfficialPacks knows which)
-        if (!dir.is_directory()) continue;
-        for (const auto& e : fs::directory_iterator(dir.path()))
-        {
-            const std::string name = PackName(e.path(), lang);
-            CHECK(e.is_regular_file() && e.path().extension() == ".json" && !name.empty()); // only packs in there
-            if (!e.is_regular_file() || name.empty()) continue;
-            packs[lang].insert(name);
-            files.push_back({e.path(), name, lang});
-        }
-    }
-    CHECK(packs.size() == 4 && packs["en"].size() == 12);
-    for (const auto& [lang, names] : packs) CHECK(names == packs["en"]);
-    for (const std::string& problem : OfficialPacks::Check(files))
-    {
-        std::printf("%s\n", problem.c_str());
-        CHECK(!"a pack breaks a rule (above)");
-    }
     TestBrokenPacks();
 }

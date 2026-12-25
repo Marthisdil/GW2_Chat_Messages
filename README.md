@@ -23,8 +23,9 @@ chat for you, from a hotkey, a menu or a button.
   copy them, or make a chain from a folder. A small on-screen window shows the current step:
   one button sends it, and Prev and Next move along the chain. Ready-made
   [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
-  game's meta events and world bosses are in the wiki, to download and import, in English,
-  German, French or Spanish (the last three machine-translated).
+  game's meta events and world bosses are in the
+  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), to download and
+  import, in English, German, French or Spanish (the last three machine-translated).
 - **Scheduled macros:** give a macro times, like every 15 minutes between 7:30 and 10:00 pm, or
   Thursdays at 7:15 pm. When one comes, a small box on the screen reminds you, and your click sends
   the macro. Nothing is ever sent by itself.

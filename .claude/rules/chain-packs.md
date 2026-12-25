@@ -1,6 +1,6 @@
 ---
 paths:
-  - "packs/**"
+  - "tests/samples/official/**"
   - "tools/meta_pack/**"
   - "tests/samples/meta_pack/**"
   - "tests/PackTests.cpp"
@@ -10,11 +10,13 @@ paths:
 
 # Chain packs and the macro pack library's check
 
-- `packs/<lang>/` and `tools/meta_pack/`: the meta chain packs players download (`docs/design.md`, "Chain
-  packs in four languages") and the scripts that make them: read `tools/meta_pack/README.md` first,
-  extend the scripts in place. `packs/` holds only packs to import (`tests/PackTests.cpp` fails
-  otherwise); the sources are in `tools/meta_pack/src/<lang>/`, the facts in `private/meta_pack_facts/`
-  (never committed). An English fix is made in every language there is.
+- `tools/meta_pack/`: the scripts that make the meta chain packs players download (`docs/design.md`,
+  "Chain packs in four languages"): read its `README.md` first, extend the scripts in place. The packs
+  themselves are in the macro pack library (below), not here. The sources are in
+  `tools/meta_pack/src/<lang>/`, the facts in `private/meta_pack_facts/` (never committed). An English
+  fix is made in every language there is.
+- `tests/samples/official/<lang>/`: two of those packs (Heart of Thorns, English and German), for the
+  tests only. They needn't follow every change to the real ones.
 - `tools/pack_check/`: `PackCheck.exe`, which checks packs sent to the macro pack library (`docs/design.md`,
   "Macro pack library"; the library is the repository `GW2_Chat_Messages_Macro_Packs`, which builds it
   from a fixed commit of `main` with `build.ps1`). The file it reads is an **untrusted input**. No
@@ -22,8 +24,8 @@ paths:
   - `PackCheck.*`: `Run` refuses, cleans and shapes a pack and lists the reviewer's points. The same
     input always gives the same file, and checking a pack again changes nothing: publishing compares
     bytes. Tested by `tests/PackCheckTests.cpp`.
-  - `OfficialPacks.*`: the rules for our own packs, used by `tests/PackTests.cpp` on `packs/` and by the
-    library. A new rule needs a broken pack in `PackTests.cpp`.
+  - `OfficialPacks.*`: the rules for our own packs, run by the library on every change to one, and by
+    `tests/PackTests.cpp` on the two samples. A new rule needs a broken pack in `PackTests.cpp`.
   - `main.cpp`: the commands `check` and `official`, their files and exit codes (0 passed, 1 refused, 2
     couldn't run). The library's scripts rely on them. Tested by `build.ps1 -Test` (CI runs it).
   - A source file these need goes into `build.ps1` (and `tools/run_tests.ps1` if it's new there). A new

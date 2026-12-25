@@ -142,7 +142,7 @@ current build.
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
 | 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. | Can wait |
-| 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `packs/en/heart-of-thorns.json` and `packs/en/world-bosses.json` from the branch or `main`, Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22); AS5 and AS6 (the other ten packs) new (2026-12-23). AS7: the `packs/de`, `fr` and `es` Heart of Thorns packs, map chat only, a Western European PC (new, 2026-12-24). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 to AS7 not run yet. | Can wait |
+| 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `heart-of-thorns.json` and `world-bosses.json` from the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22); AS5 and AS6 (the other ten packs) new (2026-12-23). AS7: the German, French and Spanish Heart of Thorns packs, map chat only, a Western European PC (new, 2026-12-24). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 to AS7 not run yet. | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
 | 35 | N. The error window | 3 | A3. N4: a web browser, and a GitHub account to see the form. N5 (new; its Send log button added 2026-12-02): your Chat key noted (it's cleared and put back). | N1 to N3 and N5 passed (`2ca43dd`, in Done). N4 re-test (2026-12-23: the form in the game). | Can wait |
 | 36 | K. Text file links | 3 | A3, Advanced options on. K8: a text editor for `macros.json` with the game closed. | Not run yet. K8 and K9 new (2026-12-15, SEC-048 and SEC-062). | Can wait |
@@ -1474,19 +1474,20 @@ imported.
 
 ### AS. Meta chain packs (Heart of Thorns, world bosses)
 
-*AS2 is done (see [Done](#done-passed-checks)).* The chain packs in `packs/` are made from the GW2
+*AS2 is done (see [Done](#done-passed-checks)).* The chain packs are made from the GW2
 wiki's facts (`docs/todo.md`, section 1a, item b). They aren't built into the addon: they're files you import.
+Download them from the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) (**Download** on the pack's page).
 Advanced options off (nothing in them needs the box).
 
 **AS1. Import the Heart of Thorns pack.** *(re-test, 2026-12-22: the note is now the chain's, not the
-Formup step's)* Copy `packs/en/heart-of-thorns.json` into `<addon>\imports\` and open the Import
+Formup step's)* Put the library's `heart-of-thorns.json` into `<addon>\imports\` and open the Import
 window: the preview lists it under a **Chains** heading as the folder **Heart of Thorns** with four
 chains and 25 macros, all new, with no warnings or flags. Import it: the folder is at the top of
 **Chains**, and each chain's steps are in order, the first one called **Formup**. Select a chain:
 its **Note** has the pack and map, the UTC start times, the wiki credit, the wiki revisions and the
 build time, all readable and not cut. A step's note has only the "Imported ... from" line.
 
-**AS3. Import the world boss pack.** The same with `packs/en/world-bosses.json`: the folder **World
+**AS3. Import the world boss pack.** The same with `world-bosses.json`: the folder **World
 bosses** with 13 chains and 59 macros, all new, no warnings. Each chain's note is readable and not
 cut (look at **Bloodtide Coast: Triple Trouble**, the longest). Away from a chain's map, its
 window is dimmed.
@@ -1496,7 +1497,7 @@ its map and step through it. Check that the waypoint link in **Formup** is the o
 links are the wiki's event timer's), that no step is wrong for the fight, and that no step comes at
 the wrong time.
 
-**AS5. Import the other packs.** Copy these from `packs/en/` into `<addon>\imports\` and import each: the preview
+**AS5. Import the other packs.** Download these into `<addon>\imports\` and import each: the preview
 shows one folder of chains, all new, with no warnings, and the counts match.
 
 | File | Folder | Chains | Macros |
@@ -1517,9 +1518,9 @@ chains at its meta as in AS4: the **Formup** waypoint is the one you'd use (many
 waypoint's name, not named by the wiki: the pack PR lists them), no step is wrong for the fight, and
 the steps come in the right order. Note the pack and chain for each.
 
-**AS7. Import one pack per language and send an accented message.** Copy
-`packs/de/heart-of-thorns_de.json`, `packs/fr/heart-of-thorns_fr.json` and
-`packs/es/heart-of-thorns_es.json` into `<addon>\imports\` and import each: under **Chains** are the
+**AS7. Import one pack per language and send an accented message.** Download
+`heart-of-thorns-de.json`, `heart-of-thorns-fr.json` and
+`heart-of-thorns-es.json` into `<addon>\imports\` and import each: under **Chains** are the
 folders **Heart of Thorns (DE)**, **(FR)** and **(ES)**, four chains and 25 macros each, no
 warnings, none with "(2)" (keep the English **Heart of Thorns** there). Then, on a Western European
 PC, send the first step of the Auric Basin (Tarir) chain of each to map chat: **Sammeln** in

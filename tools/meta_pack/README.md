@@ -9,7 +9,7 @@ Spanish (`docs/design.md`, "Chain packs in four languages"). **Keep them and ext
 | `tools/meta_pack/src/en/<pack>.json` | The English source: the maps to read (`maps`), names to look up (`names`) and the chains with their messages (`chains`). Written by hand. |
 | `tools/meta_pack/src/<lang>/<pack>.json` | The same pack in German (`de`), French (`fr`) or Spanish (`es`): see [Translated packs](#translated-packs). |
 | `private/meta_pack_facts/<pack>.facts.json` | The facts, written by `Get-MetaFacts.ps1`. **Only on the owner's PC, never committed**, so nobody downloads them by mistake. |
-| `packs/en/<pack>.json`, `packs/<lang>/<pack>_<lang>.json` | The packs players import, written by `Build-MetaPack.ps1`. Nothing else goes into `packs/`. |
+| `build/meta_packs/en/<pack>.json`, `build/meta_packs/<lang>/<pack>_<lang>.json` | The packs, written by `Build-MetaPack.ps1` (not committed). Players get them from the [macro pack library](#into-the-macro-pack-library). |
 | `tools/meta_pack/languages.json` | Per language: the letters allowed, the folder's mark and the note's sentences. |
 | `tools/meta_pack/MetaCommon.ps1` | What the scripts share. |
 | `tools/meta_pack/Test-MetaPack.ps1` | The scripts' tests, on the made-up pack in `tests/samples/meta_pack/` (no network, no `private/`). `tools\run_tests.ps1` runs them. |
@@ -24,11 +24,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Get-MetaFact
 ```
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Build-MetaPack.ps1 -Source tools/meta_pack/src/en/heart-of-thorns.json -Facts private/meta_pack_facts/heart-of-thorns.facts.json -Out packs/en/heart-of-thorns.json
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Build-MetaPack.ps1 -Source tools/meta_pack/src/en/heart-of-thorns.json -Facts private/meta_pack_facts/heart-of-thorns.facts.json -Out build/meta_packs/en/heart-of-thorns.json
 ```
 
-Then run `tools\run_tests.ps1`: `tests/PackTests.cpp` loads every pack in `packs/` through the
-addon's own import and import preview.
+### Into the macro pack library
+
+The packs players download are in the repository
+[GW2_Chat_Messages_Macro_Packs](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs). In a clone
+of it, on a branch, with a `PackCheck.exe` from `tools\pack_check\build.ps1`:
+
+```powershell
+py scripts/import_official.py <this repository>\build\meta_packs --exe <PackCheck.exe>
+```
+
+It takes over every pack in that folder, checks all our packs with the addon's own import and import
+preview, and gives a changed one its next version. **Have only the packs you mean to update in the
+folder:** the build time in the notes changes with every build, so each pack in there counts as
+changed. A new pack also needs its description and tags in that script (`ABOUT`).
 
 In a worktree there's no `private/` folder: pass the full path of the main checkout's facts file.
 
