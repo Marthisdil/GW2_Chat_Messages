@@ -1,0 +1,139 @@
+{
+  "pack": "living-world-season-2",
+  "language": "es",
+  "folder": "Living World Season 2 (ES)",
+  "chains": [
+    {
+      "map": "dt",
+      "name": "Cima Seca: lugar del accidente y tormenta de arena",
+      "pages": [
+        "Crash Site (meta event)",
+        "Sandstorm!"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Lugar del accidente"
+        },
+        {
+          "segment": 1,
+          "label": "Tormenta de arena"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cima Seca, lugar del accidente: ¡al escuadrón! Hay que ayudar a los Cefiritas a subir su Bono antes de la tormenta. Reunión en Prosperidad <<wp:Prosperity Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bono",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hacer los eventos de Cima Seca: cada éxito sube el Bono de los Cefiritas (hasta nivel 6) antes de la tormenta."
+            }
+          ]
+        },
+        {
+          "name": "Tormenta de arena",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Una tormenta de arena! Escoltar a Haze, volar los escombros del derrumbe, frenar a los skritt y matar a los campeones raros."
+            }
+          ]
+        },
+        {
+          "name": "Cofres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La tormenta destapa cofres cerrados: se abren con ganzúas cefiritas."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La tormenta de arena ha terminado. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Los Páramos Argentos: la Brecha y Furienredadera",
+      "pages": [
+        "Foothold",
+        "The Breach",
+        "Mordrem Vinewrath",
+        "Time Out (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Tren de los Páramos Argentos! Al escuadrón, punto de ruta Campamento Determinación <<wp:Camp Resolve Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fuertes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tomar los cuatro fuertes (Roca roja, Índigo, Oasis Azul, Ámbar) y escoltar suministros. Defenderlos y reparar muros para llenar el medidor del Pacto."
+            }
+          ]
+        },
+        {
+          "name": "La Brecha",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Brecha: cinco campeones, ¡5 minutos! Saltar por los agujeros de los fuertes: Cobre, Hierro, Plata y Oro, Platino."
+            }
+          ]
+        },
+        {
+          "name": "Furienredadera",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Furienredadera: tres carriles repartidos por igual y proteger los portaasedios y las cajas de munición. El carril abierto (puerta roja) cae primero."
+            }
+          ]
+        },
+        {
+          "name": "Tiempo muerto",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tiempo muerto: 18 minutos de pausa. Matar campeones y abrir capullos de pesadilla en el Laberinto enredado."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Gracias a todos por subir al tren!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

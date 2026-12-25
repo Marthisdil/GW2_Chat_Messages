@@ -1,0 +1,459 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "84a0b5ad19c815b3",
+                                        "name":  "Living World Season 3 (FR)",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "7cc024b253ecb7ff",
+                                                             "name":  "Marais de la pierre de sang : Gouffre de la pierre de sang",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1165
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : Gouffre de la pierre de sang (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Bloodstone Maw (meta event) 2912632, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "039556edce14bb77",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Gouffre de la pierre de sang au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage des Profondeurs du Gouffre [&BD8JAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "2397243700044e43",
+                                                                                  "name":  "Sentinelles",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tuez les Sentinelles de jade avant qu'elles ne drainent la pierre de sang (quatre lieux).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "524fa5f48a22b85c",
+                                                                                  "name":  "Gardien",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Dispersez le Gardien délié au fond du gouffre. Si tous les boss de jade tombent, un légendaire apparaît dans la Cavern of Unseen Lights.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "126c11bdaac22928",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Terminé. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "681d4ac9d5ea935a",
+                                                             "name":  "Marais de la pierre de sang : Étendues fragmentées",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1165
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : Étendues fragmentées (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Fragmented Wastes (meta event) 2921980, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9138ec3374e09089",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Failles des Étendues fragmentées au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Niveau zéro [&BEEJAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c5614fd3a79aa1b4",
+                                                                                  "name":  "Failles",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Fermez les huit failles : tuez les bêtes qui sortent des failles ardentes, glaciales et grondantes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c5cc754c89786f78",
+                                                                                  "name":  "Élémentaire",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Toutes les failles fermées : tuez l'énorme élémentaire de pierre de sang à Bloodstone's Shell !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "2acc44a89a3e6d8b",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "5aa613e02d6137d5",
+                                                             "name":  "Marais de la pierre de sang : esprits des canyons",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1165
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : esprits des canyons (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The spirits mostly come out at night. Mostly... 3066807, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f6b3ccd73a85cffb",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Esprits des Canyons hantés au Marais de la pierre de sang (méta de nuit) : rejoignez l'escouade ! Point de passage Belvédère du zélote [&BE4JAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "4bfac62c9d445f29",
+                                                                                  "name":  "Exorcisme",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La nuit : exorcisez les esprits en colère dans les canyons.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d9f611bbb36ecdea",
+                                                                                  "name":  "Esprits",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Battez les esprits en colère tour à tour : Ehrin, Nyle, Josa et Lloyd, puis escortez Alari Doubletranchant.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c482ad16aed760ea",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Les canyons sont calmes. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "093a24c5c6652575",
+                                                             "name":  "Confins de Givramer : Beacons of Koda",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1178
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Confins de Givramer : Beacons of Koda (Confins de Givramer, carte 1178).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Beacons of Koda 2395196, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "7021f93e2183fa7a",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Beacons of Koda aux Confins de Givramer ! Rejoignez l'escouade, point de passage de l'Accueil de Koda [&BIEJAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "82e10f890df55226",
+                                                                                  "name":  "Allumer",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Allumez les neuf braseros de Koda avant la tempête et gardez-les allumés.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "da191b95cd2b9a4d",
+                                                                                  "name":  "Blizzard",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Blizzard de Jormag : séparez-vous, défendez et rallumez les braseros.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a415d8e8eb87a2b4",
+                                                                                  "name":  "Champions",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tuez les neuf champions de Jormag et gardez les braseros allumés !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9dfe2844e4475c1d",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Koda's Flame brûle : cherchez avec elle les trésors dans la glace. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "cf0a42016c5f9e80",
+                                                             "name":  "Lac Doric : contrôle du Blanc-Manteau",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1185
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Lac Doric : contrôle du Blanc-Manteau (Lac Doric, carte 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nSylveglèbe-la-Neuve (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Lake Doric White Mantle Control 3175913, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a42246a51d575be1",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Combats des colonies du Lac Doric : rejoignez l'escouade ! La cible est annoncée 5 minutes avant. Débarcadère de Doric [&BK0JAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "378dc8717adbb844",
+                                                                                  "name":  "Colonies",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Refuge de Saidra [&BK0JAAA=] Sylveglèbe-la-Neuve [&BLQJAAA=] Noran's Homestead [&BK8JAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d7ca8f8b4041bba3",
+                                                                                  "name":  "Combat",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Défendez ou reprenez la colonie annoncée. Tous sur place !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ef105af5ffaea5fa",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Bien combattu. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "f4a75d6162501420",
+                                                             "name":  "Plage des sirènes : réseau des sanctuaires",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1203
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Plage des sirènes : réseau des sanctuaires (Plage des sirènes, carte 1203).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Orrian Shrine Power Grid 2648853, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "626ada050657fca8",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Réseau énergétique orrien des sanctuaires à la Plage des sirènes ! Rejoignez l'escouade, point de passage Camp Reconquête [&BO8JAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ec0171878f7b2572",
+                                                                                  "name":  "Énergie",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Séparez-vous en quatre : alimentez les sanctuaires nord-est, nord-ouest, sud-est et sud-ouest.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "cac6c89cfaadd6a4",
+                                                                                  "name":  "Défense",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Défendez les quatre sanctuaires et gardez le réseau alimenté.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f0ce9a6b2472b17f",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Le réseau est rétabli. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "efe9d6841eb3bdfc",
+                                                             "name":  "Mont Draconis : massacrer les destructeurs",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1195
+                                                                         ],
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Mont Draconis : massacrer les destructeurs (Mont Draconis, carte 1195).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cull the destroyers 3180962, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "298a03c27aeb9cd5",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Massacrer les destructeurs au Mont Draconis ! Rejoignez l'escouade, point de passage du Débarcadère du marin [&BL0JAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9b552c717d62b6cd",
+                                                                                  "name":  "Amas",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Décimez les destructeurs qui se rassemblent (sept groupes).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f500548c2035277d",
+                                                                                  "name":  "Terriers",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Détruisez les grappes de terriers et les champions qui les gardent (quatre).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c858885dff668ed0",
+                                                                                  "name":  "Lieutenants",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tuez les deux lieutenants destructeurs de la Boiling Sea, ouest et est.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f928a8c9cd17fbc7",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Les destructeurs sont massacrés. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

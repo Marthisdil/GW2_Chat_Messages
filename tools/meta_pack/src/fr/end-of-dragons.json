@@ -1,0 +1,440 @@
+{
+  "pack": "end-of-dragons",
+  "language": "fr",
+  "folder": "End of Dragons (FR)",
+  "chains": [
+    {
+      "map": "sp",
+      "name": "Province de Seitung : Assaut étherlame",
+      "pages": [
+        "Aetherblade Assault"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Assaut étherlame bientôt à la Province de Seitung ! Rejoignez l'escouade, point de passage Quartier Daigo <<wp:Daigo Ward Waypoint>> Le canon de jade au nord-ouest vous envoie au combat."
+            }
+          ]
+        },
+        {
+          "name": "Trois fronts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous : Rivage de Shinota, Plaines de Haiju et Lagon de Haiju. Stoppez le pillage, détruisez les canons sur le site du crash, puis tuez le chef."
+            }
+          ]
+        },
+        {
+          "name": "Renyak",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tous à la planque des étherlames : battez Renyak en moins de 10 minutes !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les étherlames sont vaincus. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "nkc",
+      "name": "Néo-Kaineng : Panne totale à Kaineng",
+      "pages": [
+        "Kaineng Blackout"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Panne totale à Kaineng bientôt ! Rejoignez l'escouade, point de passage Quartier des ministères <<wp:Ministry Ward Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Zones électriques",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "10 minutes pour stabiliser les 7 zones électriques : dispersez-vous et faites les événements de chaque quartier."
+            }
+          ]
+        },
+        {
+          "name": "Labos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous entre les deux labos : défendez les techniciens au nord, empêchez le vol de batteries au sud."
+            }
+          ]
+        },
+        {
+          "name": "Disjoncteurs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Yao et Mizuki poussent la corruption vers les sous-stations : séparez-vous, escortez-les, prenez et tenez les disjoncteurs (16 minutes)."
+            }
+          ]
+        },
+        {
+          "name": "Centrale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Purgez la corruption à la centrale avant qu'elle s'échappe (15 minutes) !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le courant est revenu en ville. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ew",
+      "name": "Terres sauvages d'Echovald : guerre des gangs",
+      "pages": [
+        "The Gang War of Echovald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Guerre des gangs d'Echovald bientôt ! Rejoignez l'escouade, point de passage Kropa <<wp:Kropa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Avant-postes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Libérez Kropa Village, puis séparez-vous vers Teleri, Karstadt et Goa. Tous les avant-postes en 20 minutes."
+            }
+          ]
+        },
+        {
+          "name": "Décharge",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tous à la Décharge de Xunlai Jade : empêchez les deux gangs de la prendre et tuez leurs lieutenants."
+            }
+          ]
+        },
+        {
+          "name": "Prototype XJ-1",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez le Prototype XJ-1 (15 minutes). Avant son claquement de mains, cachez-vous derrière un tas de ferraille : le claquement tue."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Echovald est en paix pour l'instant. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ew",
+      "name": "Terres sauvages d'Echovald : Trembleforêt",
+      "pages": [
+        "Use the siege turtles to destroy the shield generators as you fight through the fort"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Trembleforêt bientôt (au début de la nuit de Cantha) ! Rejoignez l'escouade, point de passage de la Porte de jade <<wp:Jade Gate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Siege Turtles",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Traversez le fort avec les Siege Turtles : trois paires de générateurs de boucliers, 15 minutes avant l'arrêt d'urgence."
+            }
+          ]
+        },
+        {
+          "name": "Extérieur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Détruisez les deux générateurs extérieurs."
+            }
+          ]
+        },
+        {
+          "name": "Cour et intérieur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Puis les deux générateurs de la cour, puis les deux de l'intérieur."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Trembleforêt est terminé. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "de",
+      "name": "Trépas du dragon : La Bataille de la Mer de Jade",
+      "pages": [
+        "Preparations: North",
+        "The Battle for the Jade Sea"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Préparatifs"
+        },
+        {
+          "segment": 3,
+          "label": "Mer de Jade"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Mer de Jade bientôt au Trépas du dragon ! Rejoignez l'escouade et faites les événements de préparation Nord, Centre et Sud : chacun donne une charge pour les coffres."
+            }
+          ]
+        },
+        {
+          "name": "Rendez-vous",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rendez-vous à la Carrière de Jade <<wp:Jade Quarry Waypoint>> Équipes : Est, Centre, Ouest (au moins 5 par chef). Apportez alacrity, might et quickness."
+            }
+          ]
+        },
+        {
+          "name": "Escortes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escortez votre équipe à son avant-poste, tuez le Void et le dragon saltspray, détruisez les boucliers du Void (les Siege Turtles aident). Brisez la défiance !"
+            }
+          ]
+        },
+        {
+          "name": "Éruptions",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Purifiez les éruptions du Void : est et ouest se séparent, puis tous à Branded Rise. Jetez la magie du Void dans les cristaux prismatiques."
+            }
+          ]
+        },
+        {
+          "name": "Cristaux",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rechargez les cinq cristaux du Temple des moissons à moins d'une minute d'intervalle. En haut on attrape, en bas on tue et on lance."
+            }
+          ]
+        },
+        {
+          "name": "Dragon des abîmes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montez le Temple des moissons à la tyrolienne et affrontez le Dragon des abîmes. Bonne chance !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Mer de Jade est en paix. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gd",
+      "name": "Fosse de Gyala : La crise du jade",
+      "pages": [
+        "The Jade Crisis"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "La crise du jade dans la Fosse de Gyala ! Rejoignez l'escouade pour entendre la demande de Chul-Moo, point de passage de la Position du pilier de jade <<wp:Jadepillar Point Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Pilier de jade",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Prenez la base de la Position du pilier de jade et battez le capitaine enragé."
+            }
+          ]
+        },
+        {
+          "name": "Grottes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous : escortez Yao (Mal-Chin) et escortez Rama et Gorrik pour prendre le Ravin du béhémoth."
+            }
+          ]
+        },
+        {
+          "name": "Bassins de jade",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez l'oni blasphémateur, escortez Rama et prenez le Terminus luxon."
+            }
+          ]
+        },
+        {
+          "name": "L'abîme",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Enfoncez-vous dans la mine et tuez le vagabond vorace !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nettoyez les dernières menaces de L'abîme avant la fermeture de la carte. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ar",
+      "name": "Pierre Arborea : Club Canach",
+      "pages": [
+        "Club Canach (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Jeux du Club Canach à Pierre Arborea ! Rejoignez l'escouade, point de passage Club Canach <<wp:Club Canach Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Course de moas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Devinez quel mini moa gagnera, puis encouragez-le !"
+            }
+          ]
+        },
+        {
+          "name": "Pièces",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ramassez un maximum de pièces avant la fin du temps !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bien joué ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

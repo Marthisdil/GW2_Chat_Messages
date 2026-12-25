@@ -1,0 +1,448 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "8a1ebc964103c0dc",
+                                        "name":  "Janthir Wilds (FR)",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "c35f9fc0b338c131",
+                                                             "name":  "Côte des basses terres : Sleuth Brawlfields",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1550
+                                                                         ],
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Côte des basses terres : Sleuth Brawlfields (Côte des basses terres, carte 1550).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Sleuth Brawlfields 2906827, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "16ee786d7cccd9b9",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Sleuth Brawlfields à la Côte des basses terres : venez regarder et combattre dans l'arène kodan ! Rejoignez l'escouade."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "368f69a0d9067028",
+                                                                                  "name":  "Matchs",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Entrez dans l'arène pour combattre. Les combats d'entraînement et l'entraînement des oursons alternent, toutes les 3 à 5 minutes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "283ae30fd91d189a",
+                                                                                  "name":  "Encouragements",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Asseyez-vous ou parlez à Brushing Branches pour les compétences d'encouragement.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "74a5ee3f90b19f46",
+                                                                                  "name":  "Final",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Barbed Vale entre dans l'arène : prouvez votre valeur !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a499bb66ab1f3320",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Beaux combats ! Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "c1e7f1a5550f400c",
+                                                             "name":  "Syntri de Janthir : Of Mists and Monsters",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1554
+                                                                         ],
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Syntri de Janthir : Of Mists and Monsters (Syntri de Janthir, carte 1554).\nDébut (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Of Mists and Monsters 3210976, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "149e1f1d80f0a578",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Of Mists and Monsters bientôt à Syntri de Janthir ! Rejoignez l'escouade, point de passage Plaines affligées [&BCoPAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "db6adc993f3e692e",
+                                                                                  "name":  "Séparation",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Séparez-vous à parts égales : nord vers Decima (Kindle Barrens), sud vers Greer (Infested Quag). Les deux titans doivent mourir à moins de 30 secondes d'écart.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f19b0bb1829aae8b",
+                                                                                  "name":  "Mécaniques",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Decima : au moins 3 joueurs dans la ligne verte vers les conduits. Greer : 3 sur chaque cercle vert. Évitez le rouge et le violet ; apportez les purifications au sud.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a204c1bc96fc1d86",
+                                                                                  "name":  "Phase razziafelis",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "À 75% et 25% : brisez la barre de défiance, puis faites le tour du boss à dos de razziafelis, sens antihoraire, par les portes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ae613d18299627e5",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Les titans sont privés de leur festin. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "5ec5cd99ddf427d9",
+                                                             "name":  "Landes de Feu-de-Brume : Vallée de l'agonie",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1575
+                                                                         ],
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Vallée de l'agonie (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: Into the Valley of Agony 2947880, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f8670c33a2a4f6e9",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Survey: Into the Valley of Agony (voie nord, Landes de Feu-de-Brume) ! Rejoignez l'escouade : Base opérationnelle de l'alliance [&BFAPAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "6c2087315c9b7fa9",
+                                                                                  "name":  "Escorte",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Récupérez l'énergie des Brumes des ennemis vaincus, jetez-la dans la sentinelle de jade, puis escortez-la dans la vallée.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9ad5a2315748e3eb",
+                                                                                  "name":  "Final",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Selon la chaîne : surchargez la sentinelle, gardez-la en vie face aux titans, ou battez Yagon et la sentinelle capturée.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "dbcee545b0fc340b",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Spectral Agony est passée pour l'instant. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "1a2de5bbab801524",
+                                                             "name":  "Landes de Feu-de-Brume : Wraith's Pass",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1575
+                                                                         ],
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Wraith's Pass (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: Wraith's Pass 3037218, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "b75e4724863b35e4",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Survey: Wraith's Pass (voie centrale, Landes de Feu-de-Brume) ! Rejoignez l'escouade : Base opérationnelle de l'alliance [&BFAPAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c28c33dc3d87caea",
+                                                                                  "name":  "Préparatifs",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Aidez d'abord l'équipe d'étude : fabriquez arcs et tranquillisants, ou programmez les golems et amenez-les à l'entrée des ruines.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ff94f5c4f98bed76",
+                                                                                  "name":  "Marche",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Trouvez et détruisez la source de l'odeur du ruissellement des Brumes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0218d88136f39bb3",
+                                                                                  "name":  "Étude",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Dernière étape : endormez les créatures pour la recherche, ou dégagez la zone pendant que les golems prennent des échantillons.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ca3f463fe116bbd6",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Étude terminée ! Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "84927d5e0ecd8423",
+                                                             "name":  "Landes de Feu-de-Brume : Blood Phenom's Corridor",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1575
+                                                                         ],
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Blood Phenom's Corridor (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: The Blood Phenom's Corridor 2950408, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "34970bd9b35613f1",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Survey: The Blood Phenom's Corridor (voie sud, Landes de Feu-de-Brume) ! Rejoignez l'escouade : Base opérationnelle de l'alliance [&BFAPAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "bc9ef2bac8f5e4d0",
+                                                                                  "name":  "Escorte",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Escortez l'érudite Ciana du Prieuré jusqu'aux ruines du sud.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d88fa3014551792b",
+                                                                                  "name":  "Milieu",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Ensuite, flairez les échantillons de pierre de sang avec votre razziafelis et gardez Ciana, ou protégez les scanners des abeilles et apaisez les fantômes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "7b8bbf30dd447125",
+                                                                                  "name":  "Manikaz",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Empêchez Manikaz de finir son rituel !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "64e2766c0adf1d59",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "L'équipe du sud s'est installée au laboratoire. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "b5d94f09b9d48ee8",
+                                                             "name":  "Bava Nisos : A Titanic Voyage",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1574
+                                                                         ],
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Bava Nisos : A Titanic Voyage (Bava Nisos, carte 1574).\nDébut (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Titanic Voyage 3158862, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e825494c6e9cb2f0",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "A Titanic Voyage bientôt à Bava Nisos ! Rejoignez l'escouade, point de passage Arrivage du Manteau [&BGEPAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "db5d9608912cc8f9",
+                                                                                  "name":  "Livia",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Nourrissez le sort de Livia en énergie de titanspawn, puis poursuivez-la dans le titan et battez Lextalion the Merciless.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e13f80a96044f2f8",
+                                                                                  "name":  "Organes",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Séparez-vous nord, centre et sud et dites que vous êtes prêts à votre contact : l'alliance attaque les organes quand les trois sont prêts.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "995b5acb4f87fa4f",
+                                                                                  "name":  "Barrières",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Percez les membranes : dégâts de siège en turtle ou skyscale, ou faites tomber les débris avec la chaîne de votre razziafelis.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "2166dac3f265daca",
+                                                                                  "name":  "Attaque",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Attaquez le North Lung, le cœur titanesque et le South Lung avant que la Spectral Agony inonde le corps.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "96046f6ceebf8183",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Saevus Saxum est grièvement blessé ! Rendez-vous au Réseau du péricarde. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

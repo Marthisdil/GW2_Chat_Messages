@@ -1,0 +1,256 @@
+{
+  "pack": "visions-of-eternity",
+  "language": "fr",
+  "folder": "Visions of Eternity (FR)",
+  "chains": [
+    {
+      "map": "ss",
+      "name": "Rive aux épaves : Bagarre des Cerf-marteau",
+      "pages": [
+        "Hammerhart Rumble!"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bagarre des Cerf-marteau bientôt aux Vallons sinueux ! Rejoignez l'escouade au Pub Canach <<wp:Pub Canach Waypoint>> Le téléporteur \"Found\" dans la réserve du pub vous y mène vite."
+            }
+          ]
+        },
+        {
+          "name": "Polarité",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jessica et Jimmy partagent une barre de vie. Vérifiez votre charge magnétique (plus ou moins) et prenez le bon téléporteur : la mauvaise charge ne fait aucun dégât."
+            }
+          ]
+        },
+        {
+          "name": "Échanges",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Votre charge change tous les 25% : changez d'arène et brisez les barres de défiance des deux dômes à conduits du milieu."
+            }
+          ]
+        },
+        {
+          "name": "Dernier combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "À 25% les deux boss reviennent dans l'arène centrale. Surveillez le minuteur : à zéro, sautez à l'eau avant que la machine explose."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les Cerf-marteau sont vaincus ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Bois étoilé : Secrets du Bois",
+      "pages": [
+        "Secrets of the Weald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Secrets du Bois bientôt au Cloître des étoiles ! Rejoignez l'escouade à l'expédition du Prieuré <<wp:Priory Expedition Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Excavators",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Répartissez-vous sur les Excavators nord, est et sud. Restez dans le champ bleu tournant pour les toucher. Défiance à 50%, tuez les golems à 75% et 25%."
+            }
+          ]
+        },
+        {
+          "name": "Timing des Excavators",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les trois Excavators doivent mourir à moins de 30 secondes du premier, sinon ils se réparent. Gardez-les bas et finissez ensemble."
+            }
+          ]
+        },
+        {
+          "name": "Seneschal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllian : si vous devenez un lapin, sautez pour ramasser les orbes, puis brisez sa barre de défiance."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Secrets du Bois terminé ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "eg",
+      "name": "Jardin de l'éternité : Shackles of the Ancients",
+      "pages": [
+        "Shackles of the Ancients"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Shackles of the Ancients bientôt au Jardin de l'éternité ! Rejoignez l'escouade, rassemblement à Repos du pèlerin <<wp:Pilgrim's Rest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "La forge",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Répartissez-vous entre les chambres ouest, nord et est : prenez et tenez les trois, puis tuez les champions de l'Enqueste."
+            }
+          ]
+        },
+        {
+          "name": "Réparations",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Réparez les conduits ouest, sud et est, puis rassemblez-vous au milieu de la forge et détruisez les chaînes de l'All Seer."
+            }
+          ]
+        },
+        {
+          "name": "L'All Seer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Libérez les âmes des reliquaires et tuez les créatures renforcées pour rompre les six chaînes."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "L'All Seer est maîtrisé. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lh",
+      "name": "Crevasses aux sources des lignes de force : Depths of Cruelty",
+      "pages": [
+        "Depths of Cruelty"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Depths of Cruelty bientôt aux Crevasses aux sources des lignes de force ! Rejoignez l'escouade au Hall d'assemblée <<wp:Hall of Assemblage Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Failles",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "En 3 : Adyton du doyen <<wp:Doyen's Adytum Waypoint>>, Auguratorium et Défluent des lignes de force. Prenez les trois zones de votre site."
+            }
+          ]
+        },
+        {
+          "name": "Golem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tenez votre faille pendant que les autres combattent le golem au Noyau du Navarium. Il vide l'arène à 75% et 50% : relayez-vous. Tous à 25%."
+            }
+          ]
+        },
+        {
+          "name": "Expériences",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "En 2 pour les plateformes centrales : Project 5388 et Subject Gamma. Puis sauvez les captifs."
+            }
+          ]
+        },
+        {
+          "name": "Kuda",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montez à la plateforme supérieure pour Kuda et sa création !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kuda est vaincue ! La carte ferme bientôt : ramassez et partez. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

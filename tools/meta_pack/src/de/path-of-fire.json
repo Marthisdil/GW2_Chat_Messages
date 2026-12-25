@@ -1,0 +1,404 @@
+{
+  "pack": "path-of-fire",
+  "language": "de",
+  "folder": "Path of Fire (DE)",
+  "chains": [
+    {
+      "map": "co",
+      "name": "Kristalloase: Kasino-Blitz",
+      "pages": [
+        "Casino Blitz"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Kasino-Blitz um Amnoon! Kommt in den Trupp, Wegmarke Amnoon <<wp:Amnoon Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Münzen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drei Runden, 20 Minuten: Sammelt so viele Kasinomünzen wie möglich und schlagt die Unruhestifter, um gestohlene Münzen zurückzuholen."
+            }
+          ]
+        },
+        {
+          "name": "Pinata",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Choya Pinata auf, bevor sie entkommt! Sie landet bei Amnoon."
+            }
+          ]
+        },
+        {
+          "name": "Kassierer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tauscht eure Münzen bei einem Belohnungs-Kassierer im Grand Sahil Casino ein."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gut gespielt. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dh",
+      "name": "Wüsten-Hochland: Vergrabener Schatz",
+      "pages": [
+        "The Search for Buried Treasure"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald vergrabener Schatz im Wüsten-Hochland! Kommt in den Trupp, Wegmarke Makali-Außenposten <<wp:Makali Outpost Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Graben",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Macht die Events für Treasure Hunting Kits, dann sucht mit den Kits Kisten. 20 Minuten."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schatz gefunden. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "er",
+      "name": "Elon-Flusslande: Der Pfad zum Aufstieg",
+      "pages": [
+        "The Path to Ascension"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Fels der Weissagung"
+        },
+        {
+          "segment": 2,
+          "label": "Doppelgänger"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald der Pfad zum Aufstieg in den Elon-Flusslanden! Kommt in den Trupp, Wegmarke Schatten der Weissagung <<wp:Augury's Shadow Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kaidenna",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Helft Kaidenna, die Magie der Vergessenen zu holen, haltet Second Camp gegen die Gebrandmarkten und bringt die Magie zum Weissagungs-Teleporter."
+            }
+          ]
+        },
+        {
+          "name": "Josso",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Gebrandmarkten Josso Essher in der Kammer des Aufstiegs, um den Fels der Weissagung zu öffnen."
+            }
+          ]
+        },
+        {
+          "name": "Wilde Magie",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstreut die wilde Magie, die aus dem Fels der Weissagung entweicht."
+            }
+          ]
+        },
+        {
+          "name": "Doppelgänger",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Versetzt euch jenseits der Realität, um den verrückten Doppelgänger zu bekämpfen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Fels der Weissagung ist wieder ruhig. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "Das Ödland: Schlünde der Qual",
+      "pages": [
+        "Maws of Torment"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Schlünde der Qual! Kommt in den Trupp, Wegmarke Die Dunkellande <<wp:The Darklands Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Schwächen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schwächt die Verteidigung des West-, Nord- und Ost-Schlunds."
+            }
+          ]
+        },
+        {
+          "name": "Sprengmeister",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert alle drei gleichzeitig: Sola zum Westportal, Afia zum Norden, Folke zum Osten. Teilt euch in drei Gruppen."
+            }
+          ]
+        },
+        {
+          "name": "Demolierer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Legende Geschmiedeter Demolierer vor Torment's Watch!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Portale sind geschlossen. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "Das Ödland: Aufstand der Junundu",
+      "pages": [
+        "Junundu Rising"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Aufstand der Junundu! Kommt in den Trupp, Wegmarke Höhle der Vergessenen <<wp:Lair of the Forgotten Waypoint>> dann hört den Plan der Geister bei Wayward Watch."
+            }
+          ]
+        },
+        {
+          "name": "Kristalle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt Schwefelkristalle für die Junundu-Köder von Chessa, Kane und Larano."
+            }
+          ]
+        },
+        {
+          "name": "Würmer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reitet die Junundu, um die Trébuchets der Erweckten und die Kanonen der Geschmiedeten zu zerstören. Beschützt den letzten Wurm."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Wayward Watch ist sicher. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Domäne Vaabi: Im Feuer geschmiedet",
+      "pages": [
+        "Forged with Fire"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Im Feuer geschmiedet in der Gießerei! Kommt in den Trupp, Wegmarke Vehjin-Palast <<wp:Vehjin Palace Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kanonaden",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Priester des Balthasar, die die Kanonaden speisen, dann zerstört die Kanonaden."
+            }
+          ]
+        },
+        {
+          "name": "Kommandeur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Geschmiedeten Kommandeur (Champion)."
+            }
+          ]
+        },
+        {
+          "name": "Hunde",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die legendären Hunde Temar und Tegon!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Gießerei gehört vorerst uns. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Domäne Vaabi: Zorn der Schlangen",
+      "pages": [
+        "Serpents' Ire"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Zorn der Schlangen im Brand! Kommt in den Trupp, Wegmarke Marktruinen <<wp:Market Ruins Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Eiferer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Veteran- und höhere Gebrandmarkte, um die fünf Eiferer herauszulocken (30 Minuten). Dann besiegt alle am Großen Hof von Sebelkeh. CC ist wichtig."
+            }
+          ]
+        },
+        {
+          "name": "Bosse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zuerst Ysshi Hessani (belebt Pek Rakt Grag wieder). Wechselt Nah-/Fernkampf, wenn sie dagegen resistent ist; tötet die Funken, wenn sie unverwundbar ist."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Brand ist ruhig. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

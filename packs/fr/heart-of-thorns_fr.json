@@ -1,0 +1,381 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "2695d8794b38c2b4",
+                                        "name":  "Heart of Thorns (FR)",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "b7a6c69b602f6adb",
+                                                             "name":  "Orée d'émeraude : boss de nuit",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1052
+                                                                         ],
+                                                             "chain_note":  "Pack Heart of Thorns (FR) : Orée d'émeraude : boss de nuit (Orée d'émeraude, carte 1052).\nDébut de la nuit (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nBoss de la canopée (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Night and the Enemy 3066917, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:49 UTC avec tools/meta_pack (faits lus le 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0e6e9898e92f0d6a",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Méta de nuit (Orée d'émeraude) bientôt ! Rejoignez l'escouade, rendez-vous au Campement du Pacte [&BAgIAAA=]."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "b3032c56e9487bf4",
+                                                                                  "name":  "Nuit : points de ralliement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La nuit tombe : dispersez-vous en petits groupes. Tenez et renforcez les points, escortez les soldats, apportez les provisions du Pacte et reprenez ceux perdus aux Mordrem.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "1dba0d00805c3f3e",
+                                                                                  "name":  "Boss : séparation",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Les hélicos sont prêts ! Séparez-vous, un groupe par boss de la canopée. Prenez le Pact Chopper à un point de ralliement tenu.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d43fa41ca2029112",
+                                                                                  "name":  "Boss : points",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Gwyllion : Envol de Faren [&BO8HAAA=] | Cotoni et Huetzi : Jaka Itzel [&BOAHAAA=] | Tétrade : Bravoure de Mellaggan [&BNUHAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Matriarche vouivre : Campement du Pacte [&BAgIAAA=] | Patriarche vouivre : Pic de l'épave [&BN4HAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "73cae8288de25d24",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tous les boss de la canopée sont morts ! Restez sur la carte jusqu'au lever du jour pour les récompenses. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "7702ee79cc1d7d69",
+                                                             "name":  "Bassin aurique : Tarir",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1043
+                                                                         ],
+                                                             "chain_note":  "Pack Heart of Thorns (FR) : Bassin aurique : Tarir (Bassin aurique, carte 1043).\nDébut des pylônes (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nOctoliane (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Defending Tarir 3221794, Battle in Tarir 3221790, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:49 UTC avec tools/meta_pack (faits lus le 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0641db579130ccd0",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Méta du Bassin aurique (Tarir) bientôt ! Rejoignez l'escouade, rendez-vous à la Cité des Oubliés [&BMYHAAA=]."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e8dc6b3c9fb7f254",
+                                                                                  "name":  "Pylônes : avant-postes",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Pylônes : dispersez-vous et aidez les quatre avant-postes à alimenter leurs pylônes. N [&BN0HAAA=] E [&BGwIAAA=] S [&BAIIAAA=] O [&BAYIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "35ed2e3e5b413c88",
+                                                                                  "name":  "Épreuves",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Pylônes terminés ! Faites les épreuves de l'armure enchantée aux avant-postes, puis allez à votre porte.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c2310b5fdb2332ea",
+                                                                                  "name":  "Octoliane : portes",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Octoliane : choisissez une porte et restez-y. N [&BN0HAAA=] E [&BGwIAAA=] S [&BAIIAAA=] O [&BAYIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "90c81baf08daf6e4",
+                                                                                  "name":  "Octoliane : conseils",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Nord : pulvérisateurs d'herbicide et tourelles. Est : planez et lâchez les Exalted Bombs. Sud : déplacez les Exalted Explosives (recul, projection, traction). Ouest : devenez un Sporeling.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5804805b9b424988",
+                                                                                  "name":  "Limite de temps",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Première Octoliane abattue ! Les trois autres doivent mourir en 2 minutes, sinon elles se soignent.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "dc9b84e48d84304e",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tarir est sauvé ! Merci à tous d'être venus.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "1a996c39a567e314",
+                                                             "name":  "Profondeurs verdoyantes : Régent chak",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1045
+                                                                         ],
+                                                             "chain_note":  "Pack Heart of Thorns (FR) : Profondeurs verdoyantes : Régent chak (Profondeurs verdoyantes, carte 1045).\nRégent chak (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : King of the Jungle 3208196, Rata Novus Lane 3200389, Nuhoch Lane 2973300, Ogre Lane 2556488, SCAR Lane 2584298, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:49 UTC avec tools/meta_pack (faits lus le 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "31c26db9f34d57a8",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Régent chak des Profondeurs verdoyantes bientôt ! Rejoignez l'escouade : quatre voies (Rata Novus, Nuhochs, Ogres, B.R.U.T.A.L.), environ 15 par voie."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "4bd959ac222b8663",
+                                                                                  "name":  "Voies : séparation",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Répartissez-vous dans les quatre voies, environ 15 chacune. Point central : Confluence des lignes de force [&BPUHAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Voies : Rata Novus [&BAMIAAA=] Nuhochs [&BAwIAAA=] Ogres [&BMwHAAA=] B.R.U.T.A.L. [&BAAIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a595009c6b2acde2",
+                                                                                  "name":  "Attirer le régent",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Attirez le régent : Ogres, cassez les œufs ; Nuhochs, écrasez les nodules ; Rata Novus, alimentez les golems ; B.R.U.T.A.L., défendez la mégatourelle. Quelques-uns par voie bloquent les Chak.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "373cf788a87804bf",
+                                                                                  "name":  "Burst",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Le régent est là pendant 3 minutes : envoyez tous les dégâts ! Attention aux reculs et restez hors des nuages violets.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f9bb9977668f52d8",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Régent chak abattu ! Le portail vers le Repli du dragon près de la Confluence des lignes de force reste ouvert un moment. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "bd9422652ec85fc5",
+                                                             "name":  "Repli du dragon",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1041
+                                                                         ],
+                                                             "chain_note":  "Pack Heart of Thorns (FR) : Repli du dragon (Repli du dragon, carte 1041).\nDébut (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Advancing on the Blighting Towers 3066822, Dragon's Stand (meta event) 3206342, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:49 UTC avec tools/meta_pack (faits lus le 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e9fe58b2e1052546",
+                                                                                  "name":  "Rassemblement",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Méta du Repli du dragon bientôt ! Rejoignez l'escouade au Campement de base du Pacte [&BBAIAAA=]. Trois voies, au moins 5 joueurs par voie pour démarrer."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "cc11477eaa12af00",
+                                                                                  "name":  "Voies : séparation",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "3 voies, au moins 5 par tacticien : Nord Jazmei, Centre Dutch, Sud Ranara. Faites les événements d'aide, puis escortez les troupes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Nord : Campement de base du Pacte [&BBAIAAA=] Centre et Sud : Campement de base du Pacte (sud) [&BHoIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "3c89c273f727b9d5",
+                                                                                  "name":  "Voies : escorte",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Escortez les troupes au camp suivant et tuez le crachefeu mordrem. Quand le commandant de la voie arrive, tuez-le avant qu'il atteigne les troupes.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "7e5af5c19b186a14",
+                                                                                  "name":  "Tours",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Aux Tours viciées : un petit groupe sur le boss, les autres tournent autour et gardent les 3 Ley Energy Collectors détruits. Le boss est immunisé si l'un d'eux est debout.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "6540399e62a07bce",
+                                                                                  "name":  "Gueule : îlots",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Gueule de Mordremoth ! Répartissez-vous sur les îlots : cassez les cosses de perturbation et la végétation, frappez la tête et le corps.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c41688c9ec265744",
+                                                                                  "name":  "Gueule : mortiers",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Elle mord une plateforme ! Un groupe l'étourdit, les autres prennent les mortiers de l'hélico écrasé et la bombardent d'en haut.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "b19481ac24fbc4c4",
+                                                                                  "name":  "Gueule : anneaux",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Deux îlots sont enroulés ! Tuez vite les champions à l'intérieur, ils se renforcent si on les laisse.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "336470146f46c282",
+                                                                                  "name":  "Merci",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Gueule de Mordremoth est vaincue ! Prenez les coffres, la carte ferme dans 25 minutes. Merci à tous !",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

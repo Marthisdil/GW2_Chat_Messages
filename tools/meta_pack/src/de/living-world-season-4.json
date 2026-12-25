@@ -1,0 +1,585 @@
+{
+  "pack": "living-world-season-4",
+  "language": "de",
+  "folder": "Living World Season 4 (DE)",
+  "chains": [
+    {
+      "map": "di",
+      "name": "Istan: Palawadan",
+      "pages": [
+        "Palawadan, Jewel of Istan (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Palawadan in Istan! Kommt in den Trupp, Wegmarke Chalon-Docks <<wp:Chalon Docks Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bresche",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Jokos Champions, um den Weg nach Palawadan zu öffnen."
+            }
+          ]
+        },
+        {
+          "name": "Ansturm",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Räumt die Erweckten im Norden und Süden, tötet die Anführer der Getreuen und reißt Jokos Statue ein."
+            }
+          ]
+        },
+        {
+          "name": "Docks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Versenkt die Schiffe mit Korsaren-Verstärkung."
+            }
+          ]
+        },
+        {
+          "name": "Iberu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Erweckten Archon Iberu!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Holt euch Vorräte, solange es geht. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "di",
+      "name": "Istan: Sonnenspeer-Aufstand",
+      "pages": [
+        "Sunspear Uprising"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sonnenspeer-Aufstand in Istan: Kommt in den Trupp! Fangt die Leichenkarawanen ab und bekämpft Jokos Truppen. Champions Erwachen <<wp:Champion's Dawn Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tor",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Große Halle: Brecht durchs Haupttor, räumt den Hof und tötet den Hauptmann der Mondsicheln (15 Minuten)."
+            }
+          ]
+        },
+        {
+          "name": "Wärterin",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört Jokos hypnotisierende Brunnen und besiegt Wärterin Amala!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Plündert die Vorratslager. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "si",
+      "name": "Sandgepeitschte Inseln: Aufziehende Stürme",
+      "pages": [
+        "Gathering Storms"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Aufziehende Stürme auf den Sandgepeitschten Inseln! Kommt in den Trupp, Wegmarke Anniogel-Lager <<wp:Anniogel Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Elementare",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Elementare und zerstört die Sturmrufer-Echos."
+            }
+          ]
+        },
+        {
+          "name": "Rhona",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Helft der Ältesten Rhona, den Ursprung des Sturms zu finden."
+            }
+          ]
+        },
+        {
+          "name": "Zohaqan",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Besiegt Zohaqan in seiner Bucht!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Wetter ist ruhig. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "si",
+      "name": "Sandgepeitschte Inseln: Versuchsobjekt-Kammer",
+      "pages": [
+        "The Specimen Chamber"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Die Versuchsobjekt-Kammer auf den Sandgepeitschten Inseln! Kommt in den Trupp, Wegmarke Atholma <<wp:Atholma Waypoint>> Hinein geht es über Tunnel Access Epsilon."
+            }
+          ]
+        },
+        {
+          "name": "Verteidigung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Portale um Rata Primus: Haltet die Tresortür, bis den Lasern der Strom ausgeht (7 Minuten)."
+            }
+          ]
+        },
+        {
+          "name": "Simulakren",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drinnen: Besiegt nacheinander zwei zufällige Simulakrum-Bosse (15 Minuten)."
+            }
+          ]
+        },
+        {
+          "name": "Beide",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beide Bosse kommen gemeinsam zurück: Sie teilen die Lebensenergie, es ist egal, welchen ihr angreift."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Versuchsobjekte sind besiegt. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dk",
+      "name": "Domäne Kourna: Skarabäen-Seuche",
+      "pages": [
+        "Containing the Scarab Plague"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Die Eindämmung der Skarabäen-Seuche in Kourna! Kommt in den Trupp, Wegmarke Lager der Verbündeten <<wp:Allied Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vorbereiten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt Ersatzteile von den Erweckten und der Inquestur und zerstört die Kontrollpylonen im Norden, Südosten und Südwesten."
+            }
+          ]
+        },
+        {
+          "name": "Kanonen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bewacht die Saboteure, sichert die West-, Nord- und Ostkanone und programmiert sie um, sodass sie auf die Anlage schießen."
+            }
+          ]
+        },
+        {
+          "name": "Experimente",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beendet die Seuchen-Experimente, bevor das nekrotische Feld zurückkehrt."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gut gemacht. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "jb",
+      "name": "Jahai-Klippen: Todesgebrandmarkter Zerschmetterer",
+      "pages": [
+        "Dangerous Prey"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Eskorten"
+        },
+        {
+          "segment": 2,
+          "label": "Zerschmetterer"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Todesgebrandmarkter Zerschmetterer auf den Jahai-Klippen! Kommt in den Trupp, Wegmarke Rache der Seele <<wp:Soul's Vendetta Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vorbereiten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Versorgt die Erweckten aus der Garnison, beschützt den Junundu und eskortiert die DERV zu den Gräben des Zerschmetterers."
+            }
+          ]
+        },
+        {
+          "name": "Zerschmetterer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vernichtet den Todesgebrandmarkten Zerschmetterer! Venta-Pass <<wp:Venta Pass Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Zerschmetterer ist tot. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "jb",
+      "name": "Jahai-Klippen: Jagt den Jäger",
+      "pages": [
+        "Hunt the Hunter"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Jagt den Jäger auf den Jahai-Klippen! Kommt in den Trupp, Wegmarke Yatendi-Dorf <<wp:Yatendi Village Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vorräte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bringt verlorene Vorräte zu den Zweiten Speeren Koja und Nimani."
+            }
+          ]
+        },
+        {
+          "name": "Köder",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt Dolyak-Fleisch als Köder für die Gebrandmarkte Hydra."
+            }
+          ]
+        },
+        {
+          "name": "Hydra",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Champion-Hydra der Gebrandmarkten!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Versorgungswege sind sicher. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tp",
+      "name": "Donnerkopf-Gipfel: Feste Donnerkopf",
+      "pages": [
+        "Thunderhead Keep (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald die Feste Donnerkopf! Kommt in den Trupp, Wegmarke Ende der Geschichte <<wp:History's End Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Säubern",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vertreibt die Gebrandmarkten aus der Feste, dann repariert die Verteidigung und legt Minen."
+            }
+          ]
+        },
+        {
+          "name": "Kristall",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Angreifer bei den ladenden Kristallen, um den Resonanzkristall zu füllen. Tötet die Risspirscher im Westen und Osten."
+            }
+          ]
+        },
+        {
+          "name": "Zornbringer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Zornbringer, bevor der Brandsturm kommt (20 Minuten)!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zurück zur Schmiede! Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tp",
+      "name": "Donnerkopf-Gipfel: Öl auf dem Eis",
+      "pages": [
+        "The Oil Floes"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Öl auf dem Eis auf den Donnerkopf-Gipfeln! Kommt in den Trupp, Wegmarke Herz der Revolution <<wp:Revolution's Heart Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bohrer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beschützt Bergarbeiter Michail und die Ölbohrer."
+            }
+          ]
+        },
+        {
+          "name": "Öllachen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reinigt die drei Öllachen mit den Aufbereitungspumpen."
+            }
+          ]
+        },
+        {
+          "name": "Sulypix",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Sulypix, bevor es das zurückgewonnene Öl absaugt (15 Minuten)."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Bohrer laufen. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "df",
+      "name": "Drachensturz: Den Kristalldrachen überwinden",
+      "pages": [
+        "The Battle of Dragonfall",
+        "Olmakhan Camp Operations",
+        "Crystal Bloom Camp Operations",
+        "Mist Warden Camp Operations",
+        "Break the Crystal Dragon"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drachensturz-Meta! Kommt in den Trupp, Wegmarke Kommando des Pakts <<wp:Pact Command Waypoint>> Alle drei Lager müssen Stufe 4 erreichen."
+            }
+          ]
+        },
+        {
+          "name": "Lager",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert zu einem Lager: Nebelwächter (Südosten), Olmakhan (Südwesten, Unterwelt) oder Kristallblüte (Nordwesten, Brennender Wald)."
+            }
+          ]
+        },
+        {
+          "name": "Einfluss",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Steigert den Einfluss eures Lagers: Macht Events in der Nähe und belebt gefallene Verbündete wieder. Höhere Stufen bringen Sammel- und Feldtest-Events."
+            }
+          ]
+        },
+        {
+          "name": "Ley-Linien",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle Lager Stufe 4: Schützt die Ley-Reflektor-Ingenieure in allen drei Gebieten und baut die Brandsturm-Unterbrecher."
+            }
+          ]
+        },
+        {
+          "name": "Kralkatorrik",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Sturm fällt: Angriff auf Kralkatorrik!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gut gekämpft. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

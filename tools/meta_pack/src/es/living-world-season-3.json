@@ -1,0 +1,360 @@
+{
+  "pack": "living-world-season-3",
+  "language": "es",
+  "folder": "Living World Season 3 (ES)",
+  "chains": [
+    {
+      "map": "bf",
+      "name": "Pantano de la Hematites: Fauces de la Hematites",
+      "pages": [
+        "Bloodstone Maw (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Fauces de la Hematites en el Pantano de la Hematites! Al escuadrón, punto de ruta Profundidades de las Fauces <<wp:Depths of the Maw Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Constructos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar los Ensamblajes de jade antes de que drenen la hematites (cuatro puntos)."
+            }
+          ]
+        },
+        {
+          "name": "Guardián",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dispersar al guardián liberado en el fondo de las fauces. Si caen todos los jefes de jade, sale uno legendario en la Cavern of Unseen Lights."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hecho. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Pantano de la Hematites: Erial Fragmentado",
+      "pages": [
+        "Fragmented Wastes (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Grietas del Erial Fragmentado en el Pantano de la Hematites! Al escuadrón, punto de ruta Zona de Impacto <<wp:Ground Zero Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Grietas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cerrar las ocho grietas: matar las bestias que salen de las grietas ardientes, gélidas y estruendosas."
+            }
+          ]
+        },
+        {
+          "name": "Elemental",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Todas las grietas cerradas: ¡matar al enorme elemental de hematites en Bloodstone's Shell!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Pantano de la Hematites: espíritus de los cañones",
+      "pages": [
+        "The spirits mostly come out at night. Mostly..."
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Espíritus de los Cañones Encantados en el Pantano de la Hematites (meta nocturna): ¡al escuadrón! Punto de ruta Mirador del Zelote <<wp:Zealot's Overlook Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Exorcizar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "De noche: exorcizar a los espíritus airados de los cañones."
+            }
+          ]
+        },
+        {
+          "name": "Espíritus",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vencer a los espíritus furiosos uno tras otro: Ehrin, Nyle, Josa y Lloyd, y escoltar a Alari Doblehoja."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Los cañones están en calma. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bt",
+      "name": "Frontera de Escarchamarga: Balizas de Koda",
+      "pages": [
+        "Beacons of Koda"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Balizas de Koda en la Frontera de Escarchamarga! Al escuadrón, punto de ruta Bienvenida de Koda <<wp:Koda's Welcome Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Encender",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Encender los nueve braseros de Koda antes de la tormenta y mantenerlos encendidos."
+            }
+          ]
+        },
+        {
+          "name": "Ventisca",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ventisca de Jormag: hay que dividirse, seguir defendiendo y reencendiendo los braseros."
+            }
+          ]
+        },
+        {
+          "name": "Campeones",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Matar a los nueve campeones de Jormag y mantener los braseros encendidos!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Llama de Koda arde con fuerza: sirve para hallar tesoros en el hielo. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ld",
+      "name": "Lago Doric: control del Manto Blanco",
+      "pages": [
+        "Lake Doric White Mantle Control"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Saidra"
+        },
+        {
+          "segment": 2,
+          "label": "Nueva Loamhurst"
+        },
+        {
+          "segment": 3,
+          "label": "Noran"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Peleas de asentamientos en el Lago Doric: ¡al escuadrón! El objetivo se anuncia 5 minutos antes. Desembarco de Doric <<wp:Doric's Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Asentamientos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Refugio de Saidra <<wp:Doric's Landing Waypoint>> Nueva Loamhurst <<wp:Lakeside Bazaar Waypoint>> Noran's Homestead <<wp:Red Leaf Retreat Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defender o recuperar el asentamiento anunciado. ¡Todos allí!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Buena pelea. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sl",
+      "name": "Desembarco de la Sirena: red de santuarios",
+      "pages": [
+        "Orrian Shrine Power Grid"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Red de energía del Santuario Orriano en el Desembarco de la Sirena! Al escuadrón: Campamento Reclamación <<wp:Camp Reclamation Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Energía",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividirse en cuatro grupos: dar energía a los santuarios del noreste, noroeste, sureste y suroeste."
+            }
+          ]
+        },
+        {
+          "name": "Defensa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defender los cuatro santuarios y mantener la red con energía."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La red está restaurada. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dr",
+      "name": "Draconis Mons: Extermina a los destructores",
+      "pages": [
+        "Cull the destroyers"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Extermina a los destructores en Draconis Mons! Al escuadrón, punto de ruta Desembarco del Marinero <<wp:Mariner Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Hordas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reducir el número de destructores que se están agrupando (siete grupos)."
+            }
+          ]
+        },
+        {
+          "name": "Madrigueras",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruir los grupos de madrigueras y los campeones que las guardan (cuatro)."
+            }
+          ]
+        },
+        {
+          "name": "Tenientes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar a los dos tenientes destructores del Boiling Sea, oeste y este."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destructores eliminados. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

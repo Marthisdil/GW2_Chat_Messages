@@ -1,0 +1,2007 @@
+{
+  "pack": "core-tyria",
+  "language": "de",
+  "folder": "Core Tyria (DE)",
+  "chains": [
+    {
+      "map": "br",
+      "name": "Flammenkamm-Steppe: Der Ogerangriff",
+      "pages": [
+        "The Ogre Assault"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Der Ogerangriff: Kommt in den Trupp, Treffpunkt beim Splitterkamm-Fort <<wp:Splintercrest Fort Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Forts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt das Splitterkamm-Fort oder erobert es zurück, dann verteidigt das Feindwacht-Lager."
+            }
+          ]
+        },
+        {
+          "name": "Rußpfannen-Kral",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Helft Fynn und Kor, den Rußpfannen-Kral anzugreifen und den Oger-Bestienmeister herauszulocken."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "br",
+      "name": "Flammenkamm-Steppe: Die Stahlaugen-Spanne",
+      "pages": [
+        "The Steeleye Span"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Die Stahlaugen-Spanne: Kommt in den Trupp, Treffpunkt bei der Stahlaugen-Spanne <<wp:Steeleye Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Mauern",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt die Nord- und Südmauer der Stahlaugen-Spanne."
+            }
+          ]
+        },
+        {
+          "name": "Tribun",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beschützt Tribun Stahlgriff; wenn die Spanne fällt, erobert sie zurück."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dp",
+      "name": "Diessa-Plateau: Ein Fest des Fleisches",
+      "pages": [
+        "A Celebration of Meat"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Ein Fest des Fleisches: Kommt in den Trupp, Treffpunkt beim Schlachterblock <<wp:Butcher's Block Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fest",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Helft beim Fleischoberfest: Rinder, Wurm-Eier, der Ebenenwurm und die Feuerwerkswerfer."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dp",
+      "name": "Diessa-Plateau: Kämpfe der Flammen-Legion",
+      "pages": [
+        "Flame Legion Battles"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Kämpfe der Flammen-Legion: Kommt in den Trupp, Treffpunkt bei Incendio Templum <<wp:Incendio Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Einnehmen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert das Blutklingen-Sägewerk und die anderen Punkte zurück, dann Incendio Templum."
+            }
+          ]
+        },
+        {
+          "name": "Bildnisse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört die Bildnisse und haltet den Tempel: Das öffnet den Weg in Rhands Brunnen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dp",
+      "name": "Diessa-Plateau: Der Ansturm der Schaufler",
+      "pages": [
+        "The Dredge Assault"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Der Ansturm der Schaufler: Kommt in den Trupp, Treffpunkt beim Blutklippen-Steinbruch <<wp:Bloodcliff Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Steinbruch",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vertreibt die Schaufler aus dem Blutklippen-Steinbruch und verhindert, dass sie Ausrüstung stehlen."
+            }
+          ]
+        },
+        {
+          "name": "Barrikade",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Barrikade an den Höhlen von Mauldau auf oder zerstört sie und holt die Ausrüstung zurück."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fr",
+      "name": "Felder der Verwüstung: Oger-Kriege",
+      "pages": [
+        "Ogre Wars"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Oger-Kriege: Kommt in den Trupp, Treffpunkt bei der Front an der Blutschluchtwacht <<wp:Fangfury Watch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Wachten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert die Blutschluchtwacht und die Pioniersenke von den Ogern."
+            }
+          ]
+        },
+        {
+          "name": "Kral",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sprecht in der Blutschluchtwacht mit Maybri Schattenpirscher, um den Faulbär-Kral anzugreifen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Feuerherzhügel: Angriff auf Atrox",
+      "pages": [
+        "Assault on Atrox: Uniting the Grawl"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Angriff auf Atrox: Kommt in den Trupp, Treffpunkt an der Front vor Atrox Castrum <<wp:Apostate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Grawl",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rekrutiert die drei Grawl-Stämme (Harpyien, Gottes Schädel, Glutschlund)."
+            }
+          ]
+        },
+        {
+          "name": "Atrox",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Zenturio und nehmt Atrox Castrum ein; Schwertschmetter und Blutschwert müssen am Leben bleiben."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Feuerherzhügel: Buloh-Kreuzung",
+      "pages": [
+        "The Battle for Buloh Crossing"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Buloh-Kreuzung: Kommt in den Trupp, Treffpunkt bei Vidius Castrum <<wp:Vidius Castrum Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Belagerung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beschützt die Ingenieure bei der Belagerung und holt die Flammen-Legion von den Kanonen."
+            }
+          ]
+        },
+        {
+          "name": "Tribun",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Tribun der Flammen-Legion in Vidius Castrum."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Feuerherzhügel: Zitadelle der Flamme",
+      "pages": [
+        "The Battle for the Flame Citadel and Senecus Castrum"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Zitadelle der Flamme: Kommt in den Trupp, Treffpunkt bei Senecus Castrum <<wp:Senecus Castrum Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Castrum",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stoppt den Versorgungskarren, helft dann Sancia Sprengfeuer bei der Sabotage und nehmt Senecus Castrum ein."
+            }
+          ]
+        },
+        {
+          "name": "Tore",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Feuerschalen gelöscht und eskortiert Razen den Räuber zu den Toren der Flamme."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fh",
+      "name": "Feuerherzhügel: Paktfeldzug",
+      "pages": [
+        "The Pact Campaign Against the Flame Legion"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Paktfeldzug: Kommt in den Trupp, Treffpunkt beim Schneegrat-Lager <<wp:Snow Ridge Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kerne",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt Eiskerne und bewacht dann die Elementare des Pakts, während sie die Türme angreifen."
+            }
+          ]
+        },
+        {
+          "name": "Vorgas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört das Tor der Vorgas-Festung und stoßt vor."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "im",
+      "name": "Eisenmark: Den Brand verschlingen",
+      "pages": [
+        "Devouring the Brand"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Den Brand verschlingen: Kommt in den Trupp, Treffpunkt beim Brandwacht-Lager <<wp:Brandwatch Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Verbündeter",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beschützt Schildwächter Peitschenschweif beim Zähmen eines Belagerungsverschlingers."
+            }
+          ]
+        },
+        {
+          "name": "Marsch",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bahnt einen Weg über den Desolann-See, befreit Schildwachen aus Kristallen und zerstört Verschlinger-Nester."
+            }
+          ]
+        },
+        {
+          "name": "Königin",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Gebrandmarkte Verschlinger-Königin!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "pa",
+      "name": "Ebenen von Aschfurt: Schlacht im Gewölbe",
+      "pages": [
+        "Battle in the Vault"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Schlacht im Gewölbe: Kommt in den Trupp, Treffpunkt beim Anwesen des alten Herzogs (Barradin's Vaults) <<wp:Langmar Estate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Gewölbe",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Besiegt Ivor Blattschuss, Pitney und Farrah Cappo, dann Horace."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "pa",
+      "name": "Ebenen von Aschfurt: Schlacht um die Stadt Ascalon",
+      "pages": [
+        "The Battle for Ascalon City"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Schlacht um die Stadt Ascalon: Kommt in den Trupp, Treffpunkt bei der Stadt Ascalon <<wp:Ascalon City Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Statuen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört die zwei geisterhaften Trébuchets und die Soldaten- und Gelehrtenstatuen."
+            }
+          ]
+        },
+        {
+          "name": "Lormar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Belagerungsmeister Lormar!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gf",
+      "name": "Gendarran-Felder: Siedlung Ascalon",
+      "pages": [
+        "Assault on Ascalon Settlement"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Siedlung Ascalon: Kommt in den Trupp, Treffpunkt bei der Siedlung Ascalon <<wp:Ascalon Settlement Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Halten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt die Nebo-Terrasse gegen die Zentauren, eskortiert die Waffenlieferung und befreit Gefangene."
+            }
+          ]
+        },
+        {
+          "name": "Verbündete",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Events gegen Felshunde und Tamini-Mogule schwächen die Angriffe."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "hh",
+      "name": "Harathi-Hinterland: Donnerfels",
+      "pages": [
+        "Assault on Thunder Rock"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Donnerfels: Kommt in den Trupp, Treffpunkt bei Grau-Grittas Posten <<wp:Grey Gritta's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Sabotage",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Legt Sprengsätze im Barrikadenlager und zerstört Vorräte im Erholungslager."
+            }
+          ]
+        },
+        {
+          "name": "Oberherr",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stürmt das Überwacht-Lager, zerstört die Trébuchets und tötet den Modniir-Oberherrn."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "kh",
+      "name": "Kessex-Hügel: Nordosten",
+      "pages": [
+        "The Battle for Northeast Kessex Hills"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Nordöstliche Kessex-Hügel: Kommt in den Trupp, Treffpunkt bei den Schanzen <<wp:Earthworks Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Schanzen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Schanzen, stoppt die Holzfäller und erobert alle drei Abschnitte."
+            }
+          ]
+        },
+        {
+          "name": "Höhlengriff",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert und haltet das Höhlengrifflager."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "kh",
+      "name": "Kessex-Hügel: Schlacht um Fort Salma",
+      "pages": [
+        "The Battle of Fort Salma"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Schlacht um Fort Salma: Kommt in den Trupp, Treffpunkt bei Fort Salma <<wp:Fort Salma Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Belagerung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Durchbrecht die Zentauren-Belagerung von Fort Salma."
+            }
+          ]
+        },
+        {
+          "name": "Lager",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nehmt das Grauhuflager und das Wallwächterlager ein."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "qd",
+      "name": "Königintal: Schlacht um Beetletun",
+      "pages": [
+        "The Battle for Beetletun"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Schlacht um Beetletun: Kommt in den Trupp, Treffpunkt bei Beetletun <<wp:Beetletun Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bauern",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hindert die Zentauren daran, Bauern zu verschleppen, rettet Gefangene und zerstört die Waffenlager im Holdland-Lager."
+            }
+          ]
+        },
+        {
+          "name": "Rückeroberung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert die Tunwacht-Schanze und den Hof zurück und bringt Clarence Sprinklerteile."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bw",
+      "name": "Brisban-Wildnis: Skrittsburg-Zentrum",
+      "pages": [
+        "Skrittsburgh Center (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Skrittsburg-Zentrum: Kommt in den Trupp, Treffpunkt bei den Skritt-Tunneln <<wp:Hillstead Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "König",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beschützt den Skritt-König vor Banditen, Inquestur-Spionen, dem Zerstörer-Krebs und dem Albtraumhof."
+            }
+          ]
+        },
+        {
+          "name": "Tore",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stirbt der König: Sichert Ostend, Hügelstatt und die Tunnel."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cf",
+      "name": "Caledon-Wald: Champion der Sonne",
+      "pages": [
+        "Champion of the Sun"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Champion der Sonne: Kommt in den Trupp, Treffpunkt bei den vier Bestien <<wp:Hamlet of Annwen Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bestien",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Besiegt Meztli (Krebse), Xiuhcoatl (Drachen), Pisti (Moas) und Michin (Quallen) in beliebiger Reihenfolge."
+            }
+          ]
+        },
+        {
+          "name": "Xolotl",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bezwingt Xolotl!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mp",
+      "name": "Provinz Metrica: Überwältigende Energie",
+      "pages": [
+        "Power Overwhelming (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Überwältigende Energie: Kommt in den Trupp, Treffpunkt beim Kraftwerk <<wp:Muridian Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Golems",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vertreibt die Inquestur, holt die gestohlenen Golems zurück und tötet den Luft-Elementar."
+            }
+          ]
+        },
+        {
+          "name": "Saboteure",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fangt die Saboteure ab, bevor sie das Kraftwerk erreichen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mahlstromgipfel: Von der Winde verweht",
+      "pages": [
+        "Toil for the Coil"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Von der Winde verweht: Kommt in den Trupp, Treffpunkt bei Gallant's Folly und der Ewigkeitswinde <<wp:Gauntlet Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Trolle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Höhlentrolle, die Gallant's Folly angreifen."
+            }
+          ]
+        },
+        {
+          "name": "Winde",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Brecht in die Ewigkeitswinde ein und erobert die Zhaitan- und Zerstörer-Labore."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Funkenschwärmersumpf: Fort Gleichschritt",
+      "pages": [
+        "Assault on Fort Cadence"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Fort Gleichschritt: Kommt in den Trupp, Treffpunkt bei Fort Gleichschritt <<wp:Fort Cadence Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Strand",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Versenkt die Ash Horizon und erobert das Strandlager zurück."
+            }
+          ]
+        },
+        {
+          "name": "Fort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt den Südeingang, die nördlichen Ruinen und die Mitte."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Funkenschwärmersumpf: Sagenumwobener Djannor",
+      "pages": [
+        "Danger at Fabled Djannor"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Sagenumwobener Djannor: Kommt in den Trupp, Treffpunkt beim Sagenumwobenen Djannor <<wp:Splintered Coast Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Verteidigen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bewacht die Vorräte der United Arcanist und den Drosselrankenschlund und eskortiert die Quaggan."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Funkenschwärmersumpf: Zintl-Heiligtum",
+      "pages": [
+        "Protecting the Zintl Holy Grounds"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Zintl-Heiligtum: Kommt in den Trupp, Treffpunkt beim Zintl-Heiligtum <<wp:Zintl Holy Grounds Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Außenposten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt Swampwatch, Shorewatch und den Südstrand oder erobert sie zurück."
+            }
+          ]
+        },
+        {
+          "name": "Heiligtum",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Tore und sichert das Heiligtum."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Fluchküste: Tore von Arah",
+      "pages": [
+        "Gates of Arah"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Tore von Arah: Kommt in den Trupp, Treffpunkt beim Wichtigtuergipfel <<wp:Meddler's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Marsch",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert Kriegsmeister Chan zum Schaft-Ankerplatz und sichert das Aufmarschgebiet."
+            }
+          ]
+        },
+        {
+          "name": "Vorbereiten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt Schrott für Dexa, ruft per Signal Verstärkung und eskortiert Gelehrte Didi."
+            }
+          ]
+        },
+        {
+          "name": "Verteidigen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert die Tore von Arah und haltet sie gegen die Auferstandenen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Fluchküste: Südlicher Vormarsch",
+      "pages": [
+        "Pact Operation Southern Advancement"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Südlicher Vormarsch: Kommt in den Trupp, Treffpunkt beim Bußfertigen Lager <<wp:Penitent Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lager",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert Almonia, baut das Bußfertige Lager wieder auf, haltet es und räumt den Tunnel."
+            }
+          ]
+        },
+        {
+          "name": "Zuflucht",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sichert und verteidigt das Zufluchtstor, dann stoßt zu Jofasts Lager und zum Wichtigtuergipfel vor."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Fluchküste: Tempel des Grenth",
+      "pages": [
+        "Temple of Grenth"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Tempel des Grenth: Kommt in den Trupp, Treffpunkt beim Marsch zum Tempel des Grenth <<wp:Verdance Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Marsch",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert den Einsatztrupp zur Todesblick-Fackel und beschützt die Kanone von Taktikerin Footi."
+            }
+          ]
+        },
+        {
+          "name": "Tempel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert Hüter Jonez Totenlauf zum Tempel und erobert ihn."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cs",
+      "name": "Fluchküste: Tempel der Melandru",
+      "pages": [
+        "Temple of Melandru"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Tempel der Melandru: Kommt in den Trupp, Treffpunkt bei Gavbeorns Anlegestelle <<wp:Gavbeorn's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Anlegestelle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert Gavbeorns Anlegestelle zurück und haltet sie."
+            }
+          ]
+        },
+        {
+          "name": "Leuchtfeuer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert Magister Izzmek und entzündet die Schiffssignalfeuer."
+            }
+          ]
+        },
+        {
+          "name": "Tempel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Priester der Melandru und bewacht dann den Unterbrecher, während er den Tempel reinigt."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchors Sprung: Bauxit-Alchemikalien",
+      "pages": [
+        "Bashing Bauxite Alchemicals"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Bauxit-Alchemikalien: Kommt in den Trupp, Treffpunkt bei der Absturzstelle der Gerüchte <<wp:Waste Hollows Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Eingang",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sprecht mit dem Leitenden Agenten Bodd, eskortiert den Einsatztrupp und beschützt Technikagent Frazz an der Tür."
+            }
+          ]
+        },
+        {
+          "name": "Golem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört den Golem Typ V und flieht durch das Inquestur-Tor, bevor die Selbstzerstörung greift."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchors Sprung: Kathedrale des Ewigen Leuchtens",
+      "pages": [
+        "Cathedral of Eternal Radiance (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Kathedrale des Ewigen Leuchtens: Kommt in den Trupp, Treffpunkt bei der Kathedrale der Lyssa <<wp:Lyssa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Siegel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert und deaktiviert die drei Siegel der Lyssa: teilt euch auf."
+            }
+          ]
+        },
+        {
+          "name": "Priesterin",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Verdorbene Hohepriesterin der Lyssa und haltet dann die Kathedrale."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchors Sprung: Kathedrale der Zephyre",
+      "pages": [
+        "Cathedral of Zephyrs (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Kathedrale der Zephyre: Kommt in den Trupp, Treffpunkt beim Altar der Gezeiten <<wp:Tempest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vermoth",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert Historiker Vermoth zum Altar und brecht das Siegel auf der Dwayna-Statue."
+            }
+          ]
+        },
+        {
+          "name": "Malchor",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert Malchor, damit er den Schutz der Statue bricht, dann haltet die Kathedrale."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchors Sprung: Truppen des Pakts, vorwärts!",
+      "pages": [
+        "Pact troops, move out!"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Truppen des Pakts, vorwärts! Kommt in den Trupp, Treffpunkt beim Östlichen Säulengang <<wp:Colonnade Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lager",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert die Truppen zum Östlichen Säulengang und zu den Hoffnungsfällen und verteidigt beide Lager."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchors Sprung: Der Pfad nach Arah",
+      "pages": [
+        "The Path to Arah"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Der Pfad nach Arah: Kommt in den Trupp, Treffpunkt bei den Karstebenen <<wp:Doric's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Pfad",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Baut die Trébuchets wieder auf, eskortiert die Truppen zur Gefolgebrücke und brecht die Belagerung bei Bayt Ibadah."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ml",
+      "name": "Malchors Sprung: Der Weg in den Untergang",
+      "pages": [
+        "The Road to Ruin"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Der Weg in den Untergang: Kommt in den Trupp, Treffpunkt bei Wren <<wp:Wren Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Straße",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert die Truppen zum Wren-Lager und zur Gefolgebrücke; räumt das Aufmarschgebiet des Pakts."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sd",
+      "name": "Meerenge der Verwüstung: Tempel des Balthasar",
+      "pages": [
+        "Central Invasion of Orr",
+        "Northern Invasion of Orr",
+        "Southern Invasion of Orr",
+        "Temple of Balthazar"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Tempel des Balthasar: Kommt in den Trupp, Treffpunkt beim Fort der Dreifaltigkeit <<wp:Fort Trinity Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Invasionen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drei Angriffswege: Nord (Stentor-Kanonade), Mitte (Megalaser), Süd (Thunderhead Battery). Teilt euch auf!"
+            }
+          ]
+        },
+        {
+          "name": "Sammelpunkt",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert den Trupp jedes Wegs zum Sammelpunkt am Paradeplatz. Mehr Wege dort machen es leichter."
+            }
+          ]
+        },
+        {
+          "name": "Altar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nehmt den Ring am Altar des Verrats ein, dann tötet den Priester des Balthasar. AoE auf die Adds, raus aus roten Kreisen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dc",
+      "name": "Schauflerschreck-Klippen: Auf der Jagd nach Wissen",
+      "pages": [
+        "In Pursuit of Knowledge"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Auf der Jagd nach Wissen: Kommt in den Trupp, Treffpunkt bei den Lagern in der Mitte <<wp:Kenning Testing Ground Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lager",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Fridgardr-Hütte und die Feuerbasis Maulek gegen die Schaufler."
+            }
+          ]
+        },
+        {
+          "name": "Belagerung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Setzt der Belagerung der Mantelet-Zuflucht durch die Schaufler ein Ende."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Eisklamm-Sund: Das Eis brechen",
+      "pages": [
+        "Breaking the Ice"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Das Eis brechen: Kommt in den Trupp, Treffpunkt bei der Windewacht <<wp:Watchful Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Windewacht",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vertreibt die Söhne Svanirs aus der Windewacht und haltet sie."
+            }
+          ]
+        },
+        {
+          "name": "Grabhügelheim",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert den Sprengstoff zum Grabhügelheim und hebt die Macht des Totems auf."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Eisklamm-Sund: Unterstützung für die Revolution",
+      "pages": [
+        "Abetting a Revolution"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Unterstützung für die Revolution: Kommt in den Trupp, Treffpunkt bei der Bohrterrasse <<wp:Earthshake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Generäle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vier Schaufler-Generäle zugleich (Artillerie, Resonator, Disaggregator, Ausgrabung): teilt euch auf!"
+            }
+          ]
+        },
+        {
+          "name": "Kommissar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Kommissar, der an die Oberfläche kommt, und verteidigt die Träger der Rebellen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lp",
+      "name": "Lornars Pass: Ein untypischer Pirat",
+      "pages": [
+        "An Unlikely Pirate"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Ein untypischer Pirat: Kommt in den Trupp, Treffpunkt bei Jetsam Isle <<wp:False Lake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Besatzungsmeister",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die vier Besatzungsmeister zugleich: Chanterlay, Dreggs, Drothan und Plageschuss."
+            }
+          ]
+        },
+        {
+          "name": "Treibgut",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Käpt'n Treibgut!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lp",
+      "name": "Lornars Pass: Dampf-Aufstand",
+      "pages": [
+        "Steam Insurgence"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Dampf-Aufstand: Kommt in den Trupp, Treffpunkt bei Afgar's Steading <<wp:Afgar's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört die Dampfportale und hindert die Fabrikatoren daran, den Außenposten zu bauen."
+            }
+          ]
+        },
+        {
+          "name": "Verteidigen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rettet die Forscher der Abtei, stoppt den Kommandotrupp und haltet Afgar's Steading."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sn",
+      "name": "Schneekuhlenhöhen: Die Kodan-Klaue",
+      "pages": [
+        "The Kodan Claw"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Die Kodan-Klaue: Kommt in den Trupp, Treffpunkt beim Lied des Letzten Exils <<wp:Exile Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Gesandter",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert den Quaggan-Gesandten zum Lager der Kodan."
+            }
+          ]
+        },
+        {
+          "name": "Klaue",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beschützt Eisharke vor dem Largos-Assassinen; fällt die Klaue, helft beim Turnier."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tf",
+      "name": "Baumgrenzen-Fälle: Nonmoa-See",
+      "pages": [
+        "Nonmoa Lake (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Nonmoa-See: Kommt in den Trupp, Treffpunkt beim Nonmoa-See <<wp:Nonmoa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "See",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt Häuptling Eztlitl und die Quaggan, tötet die Krait-Hexe und den Riesenhai."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "wf",
+      "name": "Wanderer-Hügel: Angriff auf den Svanir-Dom",
+      "pages": [
+        "Assault on Svanir's Dome"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Meta Angriff auf den Svanir-Dom: Kommt in den Trupp, Treffpunkt beim Svanir-Dom <<wp:Dawnrise Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Türme",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert den Ost- und den Westturm."
+            }
+          ]
+        },
+        {
+          "name": "Dom",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nehmt die Mitte des Doms ein, dann tötet den Anführer der Söhne Svanirs."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke an alle fürs Mitmachen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

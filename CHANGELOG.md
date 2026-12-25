@@ -28,6 +28,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - The quick menu has a **Scheduled** row, its search finds them, and **New** > **Button** lists them. A
     click there opens the box and never sends.
   - Exports and share codes carry the times. An import never opens a box and never sends anything.
+- **The meta chain packs in German, French and Spanish.** All 12 packs, with the official boss, map
+  and event names where they exist and English names where they don't. They're machine-translated,
+  so tell me if a callout reads wrong. Download them from the
+  [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs): they're files you
+  import, not part of the addon.
 
 ### Changed
 - The **send log** has three new results, **Skipped**, **Missed** and **Cancelled**, for scheduled

@@ -1,0 +1,761 @@
+{
+  "pack": "world-bosses",
+  "language": "de",
+  "folder": "Weltbosse (DE)",
+  "chains": [
+    {
+      "map": "qd",
+      "name": "Königintal: Schatten-Behemoth",
+      "pages": [
+        "Shadow Behemoth",
+        "Defeat the shadow behemoth"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 8,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Schatten-Behemoth im Königintal! Kommt in den Trupp im Gottlosen Sumpf, Wegmarke Sumpf-Freistatt <<wp:Swamplost Haven Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Solange seine Unterwelt-Portale stehen, ist er unverwundbar: Zerstört alle. Sie kommen zu Beginn und erneut bei 75, 50 und 25% Leben, jedes Mal mehr."
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jetzt draufhauen! Fernkampf hilft, wenn er sich aufrichtet. Raus aus den Giftfeldern und dem lila Nebel an seinem Fuß."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Schatten-Behemoth ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mp",
+      "name": "Provinz Metrica: Feuer-Elementar",
+      "pages": [
+        "Fire Elemental",
+        "Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 4,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Feuer-Elementar in der Provinz Metrica! Kommt in den Trupp am Thaumanova-Reaktor, Wegmarke Muridianisches Hochland <<wp:Muridian Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bleibt in Bewegung: Meteore werfen euch um. Springt über die Feuer-Schockwellen und bleibt außerhalb des gelben Kreises an seinem Fuß."
+            }
+          ]
+        },
+        {
+          "name": "Glut",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Glut beim Erscheinen, damit sie sich nicht sammelt. Belebt Niedergeschlagene, aber lauft nicht für die Toten in die Flammen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Feuer-Elementar ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cf",
+      "name": "Caledon-Wald: Großer Dschungelwurm",
+      "pages": [
+        "Great Jungle Wurm",
+        "Defeat the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 6,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Großer Dschungelwurm im Caledon-Wald! Kommt in den Trupp im Bergsuhlensumpf, Wegmarke Zwielichtgarten <<wp:Twilight Arbor Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Husks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stoppt die Ritual Husks: Der Wurm frisst sie, um sich zu heilen. Tötet Husks von Nord, Süd, Ost und West, bevor sie ihn erreichen."
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Greift den Wurm an. Achtet auf seinen Biss-Rückstoß, die Giftwolken und die Furcht, wenn er sich aufrichtet und brüllt."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Große Dschungelwurm ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "wf",
+      "name": "Wanderer-Hügel: Schamanenoberhaupt der Svanir",
+      "pages": [
+        "Champion Svanir Shaman Chief",
+        "Kill the Svanir shaman chief to break his control over the ice elemental"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Schamanenoberhaupt der Svanir in den Wanderer-Hügeln! Kommt in den Trupp, Wegmarke Krennaks Gehöft <<wp:Krennak's Homestead Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Weicht dem Froststrahl und fallenden Eiszapfen aus und bleibt den Eisstürmen fern. Er stürmt herum, also folgt ihm."
+            }
+          ]
+        },
+        {
+          "name": "Goliath",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Unter 50% wird er zum Eisbrut-Goliath mit harten Nahkampftreffern: ausweichen oder blocken, und vorsichtig beim Wiederbeleben nahe den Stürmen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Schamanenoberhaupt ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "hh",
+      "name": "Harathi-Hinterland: Modniir Ulgoth",
+      "pages": [
+        "Modniir Ulgoth",
+        "Defeat Ulgoth the Modniir and his minions"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 7,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Modniir Ulgoth im Harathi-Hinterland! Kommt in den Trupp, Wegmarke Knotenpunkt-Lager <<wp:Junction Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bestien und Hände",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die drei Kriegsbestien und die zwei Earth Elemental Hands: Jede Gruppe nimmt 25% seines Lebens, und er ist erst verwundbar, wenn die Hände weg sind."
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteilt euch und raus aus den Feuerfeldern; Brennen stapelt sich schnell. Meidet die Winde, die euch umwerfen, und blendet oder unterbrecht ihn."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ulgoth ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Blutstrom-Küste: Taidha Covington",
+      "pages": [
+        "Admiral Taidha Covington",
+        "Kill Admiral Taidha Covington"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Admiral Taidha Covington an der Blutstrom-Küste! Kommt in den Trupp auf der Lachmöwen-Insel <<wp:Laughing Gull Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Piraten und Geschütze um sie herum. Achtet auf ihren Kanonenschlag, der euch umwirft, und steht nicht in ihrem Schwarzpulver."
+            }
+          ]
+        },
+        {
+          "name": "Heranziehen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Wenn sie Spieler heranzieht, reflektiert sie Projektile: Fernkampf zurückhalten, bis es vorbei ist."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Taidha ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bs",
+      "name": "Flammenkamm-Steppe: Der Zerschmetterer",
+      "pages": [
+        "The Shatterer",
+        "Slay the Shatterer"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 5,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald der Zerschmetterer in der Flammenkamm-Steppe! Kommt in den Trupp beim Tiefland-Brand <<wp:Lowland Burns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Geschütze",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Geschütze und Mörser sind frei nutzbar: bombardiert und heilt damit. Mit Gleiter könnt ihr über die Startplattformen Bomben von oben abwerfen."
+            }
+          ]
+        },
+        {
+          "name": "Trotzleiste",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Wenn die Trotzleiste türkis wird, brecht sie schnell, sonst fliegt der Drache hoch und lässt Feuer und Blitze regnen."
+            }
+          ]
+        },
+        {
+          "name": "Kristalle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ab 50% Leben ruft er 5 Kristalle, die ihn heilen: Leisten brechen und alle fünf zerstören. Solange sie stehen, ist er unverwundbar."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Zerschmetterer ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mahlstromgipfel: Mega-Zerstörer",
+      "pages": [
+        "Megadestroyer",
+        "Kill the megadestroyer before it blows everyone up"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 3,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Mega-Zerstörer am Mahlstromgipfel! Kommt in den Trupp, Wegmarke Mahlstrom <<wp:Maelstrom's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Weicht den Lavabrocken aus, wenn er springt, sie sind langsam. Ihr habt 15 Minuten, bis er explodiert, also weiter draufhauen."
+            }
+          ]
+        },
+        {
+          "name": "Lava-Adds",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bei 75% taucht er in die Lava: Tötet die 3 Veteran-Zerstörer-Krebse. Bei 50% taucht er wieder ab: Tötet die 3 Veteran-Zerstörer-Harpyien."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Mega-Zerstörer ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mahlstromgipfel: Golem Typ II",
+      "pages": [
+        "Inquest Golem Mark II",
+        "Defeat the Inquest's golem Mark II"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 10,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Inquestur-Golem Typ II am Mahlstromgipfel! Kommt in den Trupp, Wegmarke Alter Hammergrund <<wp:Old Sledge Site Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Achtet auf die Plattform: Die Elektrofelder töten schnell. Raus da, oder blockt, falls ihr erwischt werdet."
+            }
+          ]
+        },
+        {
+          "name": "Bisse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Er beißt links, rechts und Mitte und schleudert euch: nicht vorne drängen. Nach einem Biss zur Seite treten."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Golem ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Eisklamm-Sund: Klaue von Jormag",
+      "pages": [
+        "Claw of Jormag",
+        "Defeat the Claw of Jormag"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 9,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Klaue von Jormag im Eisklamm-Sund! Kommt in den Trupp, Wegmarke Erdbeben <<wp:Earthshake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Phase 1: Eiswand",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört die Eiswand, dann trefft den Drachen während der kurzen Betäubung. Abstand zum gefrorenen Boden; Fernwaffen oder die Pakt-Bazooka nutzen."
+            }
+          ]
+        },
+        {
+          "name": "Phase 2: Golems",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Unter 50% stürzt er ab. Schützt die Pact Bomb Golems, damit sie die Klaue betäuben, dann während der Betäubung draufhauen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Klaue von Jormag ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Blutstrom-Küste: Dreifacher Ärger",
+      "pages": [
+        "Triple Trouble",
+        "Defeat the amber head of the great jungle wurm",
+        "Defeat the cobalt head of the great jungle wurm",
+        "Defeat the crimson head of the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Dreifacher Ärger (drei Würmer) an der Blutstrom-Küste! Kommt in den Trupp, Wegmarke Wachsame der Fördenmündung <<wp:Firthside Vigil Waypoint>> Braucht eine große, organisierte Gruppe."
+            }
+          ]
+        },
+        {
+          "name": "Eskorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert die Kreuzritter zu eurem Wurm: Yipp zu Purpur, Zepp zu Bernstein, Xutt zu Kobalt. Zerstört unterwegs Eier, bevor sie schlüpfen."
+            }
+          ]
+        },
+        {
+          "name": "Purpur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Purpur: Lauft durch die roten, gelben und blauen Wolken, stellt euch auf den passenden Extraktor, um alle drei zu füllen, dann brennt den Wurm nieder."
+            }
+          ]
+        },
+        {
+          "name": "Bernstein",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bernstein: Tötet die Missgeburt, steht im weißen Kreis, lauft zum Wurm, um gefressen zu werden, und harpuniert innen das Pylorische Ventil."
+            }
+          ]
+        },
+        {
+          "name": "Kobalt",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kobalt: Bringt 20 Pulverfässer vom markierten Fassplatz zum Wurm. Nicht zu früh ablegen, sie verschwinden."
+            }
+          ]
+        },
+        {
+          "name": "Gleichzeitig",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle drei Köpfe innerhalb derselben Minute abschlagen. Wartet auf das Kommando vor eurer letzten Mechanik!"
+            }
+          ]
+        },
+        {
+          "name": "Köpfe",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Köpfe sind da: Tötet euren in 2 Minuten, dann durchs Portal zu den Wachsamen der Fördenmündung für eure Kiste."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle drei Würmer sind tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Funkenschwärmersumpf: Tequatl der Sonnenlose",
+      "pages": [
+        "Tequatl the Sunless",
+        "Defeat Tequatl the Sunless"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 3,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Tequatl der Sonnenlose im Funkenschwärmersumpf! Kommt in den Trupp, Wegmarke Splitterküste <<wp:Splintered Coast Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt euch an einem Vorderbein und springt über die Stampfwellen. Tötet die Auferstandenen bei den Hylek Turrets; Turm-Spieler entfernen Gehärtete Schuppen."
+            }
+          ]
+        },
+        {
+          "name": "Knochenwand",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Knochenwand steht: Zerstört sie, bevor ihr Tequatl wieder schaden könnt."
+            }
+          ]
+        },
+        {
+          "name": "Verteidigung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Er ist in der Luft! Aufteilen für den Megalaser und die Batterien Ost, West und Nord, und 2 Minuten halten. Die Startplattformen nutzen."
+            }
+          ]
+        },
+        {
+          "name": "Schaden",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Laser abgefeuert: Er ist betäubt und nimmt viel mehr Schaden, jetzt alles rein!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tequatl ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sc",
+      "name": "Südlicht-Bucht: Karka-Königin",
+      "pages": [
+        "Legendary Karka Queen",
+        "Defeat the Karka Queen threatening the settlements"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Karka-Königin in der Südlicht-Bucht! Kommt in den Trupp, Wegmarke Perlen-Inselchen <<wp:Pearl Islet Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Siedlungen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Räumt zuerst die vier Siedlungen: Die Königin erscheint erst, wenn die Löwengarde alle hält."
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hebt Karka-Eier auf und werft sie auf sie, um ihren Panzer zu brechen, dann angreifen. Weicht ihrem Stampfen und Rollangriff aus."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Karka-Königin ist tot! Holt euch eure Kiste. Danke an alle!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
