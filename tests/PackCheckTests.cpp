@@ -10,6 +10,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "ChatLine.h"
 #include "Exchange.h"
 #include "MacroTree.h"
 #include "PackCheck.h"
@@ -128,8 +129,27 @@ namespace
         CHECK(Refused(Run(File(One(Folder(kName, One(Macro("Hello", json::array()))))), kName, 2), "nothing to send"));
 
         CHECK(Refused(Run(WithLine(Whisper("Some Name")), kName, 2), "whisper"));
+        for (const char* to : {"Some Name {map}", "{map}Some Name", "{map} {nonsense}"}) // text beside a placeholder
+            CHECK(Refused(Run(WithLine(Whisper(to)), kName, 2), "whisper"));
         CHECK(Run(WithLine(Whisper("{map}")), kName, 2).Ok());
+        CHECK(Run(WithLine(Whisper("{map} {random 5}")), kName, 2).Ok());
         CHECK(Run(WithLine(Whisper("")), kName, 2).Ok());
+
+        // An error that quotes the file is cut, between two characters.
+        json key = Hello();
+        std::string longKey = "x";
+        for (int i = 0; i < 100000; i++) longKey += "\xE2\x98\x85";
+        for (int shift = 0; shift < 3; shift++, longKey += "x")
+        {
+            key["hotkey"] = longKey.substr(0, 1) + std::string(static_cast<size_t>(shift), 'x') + longKey.substr(1);
+            const Checked cut = Run(File(One(Folder(kName, One(key)))), kName, 2);
+            CHECK(Refused(cut, "hotkey") && cut.Errors.size() == 1);
+            for (std::string e : cut.Errors)
+            {
+                CHECK(e.size() <= PackCheck::kMaxErrorBytes + 3 && e.compare(e.size() - 3, 3, "...") == 0);
+                CHECK(!ChatLine::RepairUtf8(e));
+            }
+        }
 
         // Where it is, and every bad line at once, up to the limit.
         json two = json::array({Say("ok"), Say(std::string(300, 'a')), Whisper("Some Name")});

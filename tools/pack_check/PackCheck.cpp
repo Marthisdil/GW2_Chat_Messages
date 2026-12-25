@@ -26,14 +26,22 @@ namespace
     constexpr unsigned kUtf8 = 65001;
     constexpr unsigned kWestern = 1252; // Western Europe and the Americas
 
-    // Errors for the submitter, at most kMaxErrors; the rest is only counted.
+    // Errors for the submitter, at most kMaxErrors of at most kMaxErrorBytes; the rest is only
+    // counted. They go into a comment on GitHub, which has a limit.
     class ErrorList
     {
     public:
         void Add(std::string aText)
         {
-            if (m_Items.size() < PackCheck::kMaxErrors) m_Items.push_back(std::move(aText));
-            else m_More++;
+            if (m_Items.size() >= PackCheck::kMaxErrors) { m_More++; return; }
+            if (aText.size() > PackCheck::kMaxErrorBytes)
+            {
+                size_t cut = PackCheck::kMaxErrorBytes;
+                while (cut > 0 && (static_cast<unsigned char>(aText[cut]) & 0xC0) == 0x80) cut--; // not inside a character
+                aText.resize(cut);
+                aText += "...";
+            }
+            m_Items.push_back(std::move(aText));
         }
         bool Empty() const { return m_Items.empty(); }
         std::vector<std::string> Take()
@@ -80,6 +88,19 @@ namespace
             aErrors.Add("The pack's name is empty or has spaces around it.");
     }
 
+    // Whether a whisper's recipient has any text of its own, beside what placeholders fill in: a name.
+    bool HasWrittenName(const std::string& aRecipient)
+    {
+        Placeholders::Context any;
+        any.Random  = [](long long aMin, long long) { return aMin; };
+        any.MapName = [](std::string& aName, std::string&) { aName = "X"; return true; };
+        const Placeholders::Result r = Placeholders::Expand(aRecipient, any);
+        if (!r.Error.empty()) return true; // it can't be sent either
+        for (size_t i = 0; i < r.Text.size(); i++)
+            if (!r.FromValue[i] && r.Text[i] != ' ') return true;
+        return false;
+    }
+
     void CheckMacro(const Node& aMacro, const std::string& aPath, ErrorList& aErrors)
     {
         if (aMacro.Schedule.Kind == Schedule::EKind::Unknown)
@@ -100,7 +121,7 @@ namespace
                 aErrors.Add(where + "{txt} and {json} aren't available any more.");
                 continue;
             }
-            if (whisper && !line.WhisperTo.empty() && !Placeholders::HasPlaceholders(line.WhisperTo))
+            if (whisper && HasWrittenName(line.WhisperTo))
                 aErrors.Add(where + "it's a whisper to a name. Leave the name empty, so each player fills in their own.");
             if (line.Message.empty()) continue;
             anyText = true;

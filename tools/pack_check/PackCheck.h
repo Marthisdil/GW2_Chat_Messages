@@ -18,6 +18,7 @@ namespace PackCheck
     constexpr size_t kMaxFileBytes = 1024 * 1024; // the file as it was sent, and the pack as written
     constexpr size_t kMaxMacros    = 1000;
     constexpr size_t kMaxErrors    = 50;  // then "...and N more."
+    constexpr size_t kMaxErrorBytes = 1000; // of one error (some quote the file), then "..."
     constexpr size_t kMaxPoints    = 500; // the same
 
     // Something for the reviewer to look at.
