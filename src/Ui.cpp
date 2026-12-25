@@ -3714,13 +3714,13 @@ namespace
     // What the Chains and the Scheduled node don't share: their names, colour and count.
     struct SectionNode
     {
-        const char* Id;     // ImGui IDs: the row's, the tree node's and the right-click menu's
-        const char* NodeId;
-        const char* MenuId;
+        const char* Id     = nullptr; // ImGui IDs: the row's, the tree node's and the right-click menu's
+        const char* NodeId = nullptr;
+        const char* MenuId = nullptr;
         ImVec4      Colour;
-        const char* Label;  // with a %zu for Count
-        size_t      Count;
-        const char* Hint;   // the tooltip
+        const char* Label  = nullptr; // with a %zu for Count
+        size_t      Count  = 0;
+        const char* Hint   = nullptr; // the tooltip
     };
 
     // Draws aTop, the top of Chains or Scheduled, with what's in it. aMenu draws its right-click menu's items.
