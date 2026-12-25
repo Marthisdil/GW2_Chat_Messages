@@ -696,12 +696,35 @@ Brainstorm a list of languages we could add easily because Nexus' fonts already 
 letters (Latin with accents), for example which ones GW2 players are likely to want, and what
 each needs (a translator, or AI with a native speaker to check).
 
+**Brainstormed and designed (2026-12-24, owner):** Brazilian Portuguese is the approved pilot,
+**not built yet**. The design is in `docs/design.md`, "Brazilian Portuguese"; its four steps:
+
+1. **Draft file:** `localization/pt-br.json`, marked unchecked, in the repository but not the DLL.
+   Waits on nothing.
+2. **Native speaker's review:** waits on step 1 and on the owner finding a reviewer. Without one it
+   stays a draft.
+3. **Built in,** as the fifth language: waits on step 2.
+4. **Chain packs** in Portuguese, in their own PR: waits on step 3 and on "Chain packs in German,
+   French and Spanish" (section 1).
+
+**Idea left over, not decided:** a button that rewrites a message in Latin letters (Russian
+`привет` to `privet`). **Advanced options:** suggested **yes**, a rare need that changes what's
+sent.
+
 ### f) Show every letter a player can type, in our own windows (added 2026-12-09, from B6; with "Fonts for other scripts", added 2026-11-21) (moved from section 3 to section 4, 2026-12-19, owner; was 3d; was 4g; was 4h; was 4k)
 
 Nexus' fonts cover Latin with accents, so other letters show as `?`. This item also holds the
 older "Fonts for other scripts" idea (2026-11-21: load a font of our own with the missing glyph
 ranges). **Model:** Opus for the code (font loading in `UiFont`/`entry.cpp`, a resource in the
 `.rc`, `Ui.cpp`); the measuring step is small and comes first.
+
+**On hold (2026-12-24, owner):** until the next Nexus release, whose code (not released yet) finds
+missing letters in Windows' own fonts. Then, before any font work, do the in-game check in
+`docs/design.md`, "Fonts on hold": do `č ł ж 中 한` show in the library, the editor and the quick
+menu at every text size, and what does the frame rate do when new letters appear? If they show,
+this item is done or nearly so. Also, before any work on Polish, Czech, Hungarian or Turkish: paste
+lines P40 to P47 of `docs/reference/paste-test.txt` in game chat at the smallest text size (they
+were only tried at the largest).
 
 Found in in-game check B6: `č` shows as `?` in the macro editor, so Nexus' font has Western
 accents (Latin-1) but not the Central European letters (Latin Extended-A: č ě ł ő ś ž ...).
@@ -882,6 +905,10 @@ store it (embedded as a resource, since the updater ships only the DLL, or downl
 addon folder), and how it's loaded (`Fonts_AddFromMemory`, glyph ranges; see "Show every letter a
 player can type, in our own windows" in section 4, which covers Latin Extended-A, Greek and
 Cyrillic).
+
+**On hold (2026-12-24, owner):** like that item, until the next Nexus release. Which languages show
+where (our windows now and with the next Nexus, and game chat) is in
+`docs/reference/gw2-languages.md`, "Which letters show".
 
 ### c) Signed language files (added 2026-11-21)
 
