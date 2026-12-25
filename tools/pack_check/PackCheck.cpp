@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #include "PackCheck.h"
 
-#include <functional>
+#include <memory>
+#include <utility>
 
 #include <nlohmann/json.hpp>
 
+#include "Advanced.h"
 #include "ChatLine.h"
+#include "CodePage.h"
 #include "Exchange.h"
 #include "MacroTree.h"
+#include "PasteRules.h"
 #include "Placeholders.h"
 #include "Schedule.h"
 #include "SendPlan.h"
@@ -20,6 +24,7 @@ namespace
     // Windows' number for UTF-8: SendPlan finds no character missing from it, so what it still
     // refuses is wrong on every PC.
     constexpr unsigned kUtf8 = 65001;
+    constexpr unsigned kWestern = 1252; // Western Europe and the Americas
 
     // Errors for the submitter, at most kMaxErrors; the rest is only counted.
     class ErrorList
@@ -111,13 +116,123 @@ namespace
         if (!anyText) aErrors.Add(aPath + ": it has nothing to send.");
     }
 
-    // The top items of every section as an export.
+    // "1 hotkey was", "3 hotkeys were".
+    std::string CountText(size_t aCount, const std::string& aThing)
+    {
+        return std::to_string(aCount) + " " + aThing + (aCount == 1 ? " was" : "s were");
+    }
+
+    // Takes out what a pack never brings: hotkeys, favourite marks, colours this version doesn't
+    // know and fields of a newer version. (Link files went while it was read, and ExportAll leaves
+    // out ids and saved_by.)
+    void Clean(Tree& aTree, std::vector<std::string>& aCleaned)
+    {
+        size_t hotkeys = 0, favourites = 0, colours = 0, details = 0;
+        const auto drop = [&details](Extra& aExtra) {
+            if (!aExtra) return;
+            details += aExtra->size();
+            aExtra.reset();
+        };
+        ForEachItem(aTree, [&](Node& aItem, const std::string&) {
+            if (!aItem.Hotkey.Empty()) hotkeys++;
+            aItem.Hotkey = {};
+            if (aItem.Favourite) favourites++;
+            aItem.Favourite = false;
+            if (HasUnknownColour(aItem)) { colours++; aItem.Colour.clear(); }
+            drop(aItem.Extra);
+            drop(aItem.Schedule.Extra);
+            for (Line& l : aItem.Lines) drop(l.Extra);
+        });
+        if (hotkeys > 0) aCleaned.push_back(CountText(hotkeys, "hotkey") + " taken out: players choose their own.");
+        if (favourites > 0) aCleaned.push_back(CountText(favourites, "favourite mark") + " taken out.");
+        if (colours > 0) aCleaned.push_back(CountText(colours, "folder colour") + " taken out: this version doesn't know it.");
+        if (details > 0) aCleaned.push_back(CountText(details, "detail") + " this version doesn't know taken out.");
+    }
+
+    // Gives a section its one folder with the pack's name: a single folder is renamed, anything else
+    // goes into a new one. False when that would nest folders too deep.
+    bool Shape(Tree& aTree, ESection aSection, const std::string& aName, std::vector<std::string>& aCleaned)
+    {
+        Node& top = aTree.Top(aSection);
+        if (top.Children.empty()) return true;
+        if (Node& only = *top.Children.front(); top.Children.size() == 1 && only.IsFolder() && !only.IsChain())
+        {
+            if (only.Name == aName) return true;
+            aCleaned.push_back("The folder \"" + only.Name + "\" was renamed to the pack's name.");
+            only.Name = aName; // nothing beside it, so the name is free
+            return true;
+        }
+        for (const auto& c : top.Children)
+            if (Tree::FolderHeight(*c) >= kMaxFolderDepth) return false;
+        // Taken out first, so the new folder's name can't clash with one of them.
+        std::vector<std::unique_ptr<Node>> items = std::move(top.Children);
+        top.Children.clear();
+        Node* folder = aTree.AddFolder(&top, aName).Target;
+        if (!folder) return false;
+        for (auto& item : items)
+        {
+            item->Parent = folder;
+            folder->Children.push_back(std::move(item));
+        }
+        aCleaned.push_back("Everything in it was put into one folder with the pack's name.");
+        return true;
+    }
+
+    // The top items of every section as an export, without what the import fills in by itself: so
+    // the same pack is always the same file.
     json ExportAll(const Tree& aTree)
     {
         std::vector<const Node*> all;
         for (const ESection s : kSections)
             for (const auto& c : aTree.Top(s).Children) all.push_back(c.get());
-        return Exchange::ExportJson(all);
+        json out = Exchange::ExportJson(all);
+        out.erase("saved_by");
+        std::vector<json*> stack;
+        const auto push = [&stack](json& aHolder) {
+            if (const auto children = aHolder.find("children"); children != aHolder.end())
+                for (json& c : *children) stack.push_back(&c);
+        };
+        for (const char* section : {"root", "chains", "scheduled"})
+            if (const auto part = out.find(section); part != out.end()) push(*part);
+        while (!stack.empty())
+        {
+            json& item = *stack.back();
+            stack.pop_back();
+            item.erase("id");
+            item.erase("expanded");
+            push(item);
+        }
+        return out;
+    }
+
+    // What a reviewer should know that takes the addon's rules to see.
+    std::vector<PackCheck::Point> Points(const Tree& aTree)
+    {
+        std::vector<PackCheck::Point> out;
+        size_t more = 0;
+        const auto add = [&](const char* aKind, const std::string& aWhere, const std::string& aText) {
+            if (out.size() < PackCheck::kMaxPoints) out.push_back({aKind, aWhere, aText});
+            else more++;
+        };
+        ForEachItem(aTree, [&](const Node& aItem, const std::string& aPath) {
+            if (!aItem.IsMacro()) return;
+            if (Advanced::HasCooldown(aItem)) add("advanced", aPath, "It has a hotkey cooldown, which needs Advanced options.");
+            for (size_t i = 0; i < aItem.Lines.size(); i++)
+            {
+                const Line& l = aItem.Lines[i];
+                const std::string where = aPath + ", line " + std::to_string(i + 1);
+                if (l.Channel == EChannel::Whisper && l.WhisperTo.empty())
+                    add("recipient", where, "The whisper has no name: each player fills it in.");
+                // On a Western PC. Others differ, but these are the ones most players can't type.
+                const PasteRules::Sorted missing = PasteRules::Sort(CodePage::Missing(l.Message, kWestern));
+                if (!missing.Refused.empty())
+                    add("characters", where, "Can't be sent from a Western PC: " + CodePage::Describe(missing.Refused));
+                else if (!missing.Pasted.empty())
+                    add("characters", where, "Pasted instead of typed on a Western PC: " + CodePage::Describe(missing.Pasted));
+            }
+        });
+        if (more > 0) out.push_back({"more", "", "...and " + std::to_string(more) + " more."});
+        return out;
     }
 }
 
@@ -156,6 +271,15 @@ PackCheck::Result PackCheck::Run(const std::string& aJson, const std::string& aN
     if (macros > kMaxMacros)
         errors.Add("It has " + std::to_string(macros) + " macros. A pack can have at most " + std::to_string(kMaxMacros) + " macros.");
     if (refused()) return result;
+
+    // From here on it's the pack as it will be published.
+    Clean(pack.Items, result.Cleaned);
+    for (const ESection s : kSections)
+        if (!Shape(pack.Items, s, aName, result.Cleaned))
+            errors.Add("Its folders are nested too deep: with the pack's own folder around them there would be more than " +
+                       std::to_string(kMaxFolderDepth) + " levels.");
+    if (refused()) return result;
+    result.Points = Points(pack.Items);
 
     const json out = ExportAll(pack.Items);
     if (const int format = out["format"].get<int>(); format > aMaxFormat)

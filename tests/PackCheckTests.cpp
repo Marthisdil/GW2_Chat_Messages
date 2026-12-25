@@ -2,8 +2,9 @@
 // PackCheck (tools/pack_check/): what a pack sent to the macro pack library is refused for, how
 // it's cleaned and shaped, and what a reviewer is shown (docs/design.md, "Macro pack library").
 
-#include <functional>
-#include <set>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -150,6 +151,145 @@ namespace
         CHECK(Run(good, std::string(100, 'a'), 2).Ok());
         CHECK(Refused(Run(good, "Raids \xFF", 2), "name")); // not UTF-8
     }
+
+    // The names at the top of a section of the pack ("root", "chains", "scheduled").
+    std::vector<std::string> TopNames(const Checked& aResult, const char* aSection = "root")
+    {
+        std::vector<std::string> out;
+        const json j = json::parse(aResult.PackJson, nullptr, false);
+        if (!j.is_object() || !j.contains(aSection)) return out;
+        for (const json& c : j[aSection]["children"]) out.push_back(c["name"].get<std::string>());
+        return out;
+    }
+
+    bool HasPoint(const Checked& aResult, const std::string& aKind, const std::string& aWhere)
+    {
+        for (const PackCheck::Point& p : aResult.Points)
+            if (p.Kind == aKind && p.Where == aWhere && !p.Text.empty()) return true;
+        return false;
+    }
+
+    // One folder per section, named like the pack.
+    void TestShape()
+    {
+        using Names = std::vector<std::string>;
+        const Names mine{kName};
+        const std::string raids = File(One(Folder("Raids", One(Hello()))));
+        const Checked renamed = Run(raids, kName, 2);
+        CHECK(TopNames(renamed) == mine && Holds(renamed.Cleaned, "\"Raids\" was renamed"));
+        CHECK(json::parse(renamed.PackJson)["root"]["children"][0]["children"][0]["name"] == "Hello");
+        CHECK(Run(raids, "Raids", 2).Cleaned.empty());
+
+        // More than one item, a macro on its own, a chain on its own: put into one folder.
+        const Checked two = Run(File(json::array({Folder("A", One(Hello())), Folder("B", One(Hello()))})), kName, 2);
+        CHECK(TopNames(two) == mine && Holds(two.Cleaned, "one folder"));
+        CHECK(json::parse(two.PackJson)["root"]["children"][0]["children"].size() == 2);
+        CHECK(TopNames(Run(File(One(Hello())), kName, 2)) == mine);
+        const Checked chain = Run(File(json::array(), One(Chain("Meta"))), kName, 2);
+        CHECK(TopNames(chain, "chains") == mine && TopNames(chain).empty());
+        CHECK(json::parse(chain.PackJson)["chains"]["children"][0]["type"] == "folder");
+        // An item inside with the pack's own name is no problem.
+        CHECK(TopNames(Run(File(json::array({Folder(kName, One(Hello())), Hello()})), kName, 2)) == mine);
+
+        const Checked both = Run(File(One(Hello()), One(Folder("Metas", One(Chain("Meta"))))), kName, 2);
+        CHECK(TopNames(both) == mine && TopNames(both, "chains") == mine);
+
+        // Six levels are fine as one folder, and too many once they need a folder around them.
+        CHECK(Run(File(One(Deep(6))), kName, 2).Ok());
+        CHECK(Refused(Run(File(json::array({Deep(6), Hello()})), kName, 2), "nested"));
+        CHECK(Run(File(json::array({Deep(5), Hello()})), kName, 2).Ok());
+    }
+
+    // What's taken out, what stays, and that checking a pack again changes nothing.
+    void TestCleaning()
+    {
+        json macro = Hello();
+        macro["id"]          = "9f33b64b24e23a7c";
+        macro["hotkey"]      = "Ctrl+Alt+K";
+        macro["favourite"]   = true;
+        macro["link_file"]   = "C:\\Users\\Me\\secret.txt";
+        macro["from_macro"]  = "x";
+        macro["note"]        = "What it's for";
+        macro["cooldown_sec"] = 5;
+        macro["random_line"] = true;
+        macro["map_ids"]     = {1422};
+        macro["lines"][0]["from_line"] = "x";
+        json folder = Folder("Test pack", One(macro));
+        folder["expanded"]    = false;
+        folder["colour"]      = "blue";
+        folder["game_modes"]  = {"wvw"};
+        folder["from_folder"] = {{"deep", 1}};
+        json inner = Folder("Inner", One(Hello()));
+        inner["colour"] = "no-such-colour";
+        folder["children"].push_back(inner);
+        json due = Hello();
+        due["schedule"] = {{"kind", "every"}, {"every_min", 20}, {"from_schedule", "x"}};
+        json chain = Chain("Meta");
+        chain["chain_note"] = "A chain's note";
+        json all = json::parse(File(One(folder), One(Folder(kName, One(chain))), One(Folder(kName, One(due)))));
+        all["from_file"] = "x";
+        all["root"]["from_root"] = "x";
+
+        const Checked once = Run(Text(all), kName, 3);
+        CHECK(once.Ok());
+        for (const char* gone : {"\"id\"", "\"hotkey\"", "\"favourite\"", "\"expanded\"", "\"saved_by\"", "link_file", "secret",
+                                 "from_", "no-such-colour"})
+            CHECK(once.PackJson.find(gone) == std::string::npos);
+        for (const char* kept : {"What it's for", "A chain's note", "\"cooldown_sec\": 5", "\"random_line\": true", "1422",
+                                 "\"blue\"", "\"wvw\"", "\"every_min\": 20", "\"kind\": \"export\""})
+            CHECK(once.PackJson.find(kept) != std::string::npos);
+        CHECK(Holds(once.Cleaned, "1 hotkey was") && Holds(once.Cleaned, "1 favourite mark was"));
+        CHECK(Holds(once.Cleaned, "4 details") && Holds(once.Cleaned, "1 folder colour was"));
+
+        CHECK(!once.PackJson.empty() && once.PackJson.back() == '\n');
+        const Checked again = Run(once.PackJson, kName, 3);
+        CHECK(again.PackJson == once.PackJson && again.Cleaned.empty());
+        // The addon's import takes it without a warning, and ids don't matter.
+        CHECK(Exchange::FromJsonText(once.PackJson).Warnings.empty());
+        CHECK(Run(Text(all), kName, 3).PackJson == once.PackJson);
+    }
+
+    void TestPoints()
+    {
+        const Checked star = Run(File(One(Folder("Raids", One(Macro("Pull", json::array({Say("ok"), Say("\xE2\x98\x85")})))))), kName, 2);
+        CHECK(star.Ok() && star.Points.size() == 1 && HasPoint(star, "characters", "Test pack > Pull, line 2"));
+        CHECK(star.Points.size() == 1 && star.Points[0].Text.find("U+2605") != std::string::npos);
+        CHECK(Run(WithLine(Say("d\xC3\xA9j\xC3\xA0 vu")), kName, 2).Points.empty()); // on a Western PC's code page
+        // Chinese text: only a Chinese PC can type it, but it's no reason to refuse a pack.
+        CHECK(HasPoint(Run(WithLine(Say("\xE4\xBD\xA0")), kName, 2), "characters", "Test pack > Hello, line 1"));
+
+        json slow = Hello();
+        slow["cooldown_sec"] = 5;
+        CHECK(HasPoint(Run(File(One(Folder(kName, One(slow)))), kName, 2), "advanced", "Test pack > Hello"));
+        CHECK(HasPoint(Run(WithLine(Whisper("")), kName, 2), "recipient", "Test pack > Hello, line 1"));
+
+        json many = json::array();
+        for (int i = 0; i < 510; i++) many.push_back(Macro("Macro " + std::to_string(i), One(Whisper(""))));
+        const Checked capped = Run(File(One(Folder(kName, many))), kName, 2);
+        CHECK(capped.Points.size() == PackCheck::kMaxPoints + 1);
+        CHECK(!capped.Points.empty() && capped.Points.back().Kind == "more" && capped.Points.back().Text.find("10 more") != std::string::npos);
+    }
+
+    // Our own packs pass, and checking one twice gives the same bytes: publishing relies on it.
+    void TestOwnPacks()
+    {
+        size_t files = 0;
+        for (const auto& e : std::filesystem::recursive_directory_iterator("packs"))
+        {
+            if (!e.is_regular_file()) continue;
+            files++;
+            std::ifstream in(e.path(), std::ios::binary);
+            const std::string text((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            const Exchange::Package pack = Exchange::FromPath(e.path());
+            CHECK(pack.Ok() && pack.Items.Chains().Children.size() == 1);
+            if (!pack.Ok() || pack.Items.Chains().Children.size() != 1) continue;
+            const std::string name = pack.Items.Chains().Children[0]->Name;
+            const Checked once = Run(text, name, 2);
+            CHECK(once.Ok() && once.Cleaned.empty() && once.Points.empty());
+            CHECK(Run(once.PackJson, name, 2).PackJson == once.PackJson);
+        }
+        CHECK(files > 0);
+    }
 }
 
 void RunPackCheckTests()
@@ -158,4 +298,8 @@ void RunPackCheckTests()
     TestFormats();
     TestLines();
     TestNames();
+    TestShape();
+    TestCleaning();
+    TestPoints();
+    TestOwnPacks();
 }
