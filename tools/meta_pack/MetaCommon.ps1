@@ -22,7 +22,9 @@ function Write-JsonFile([string]$Path, $Value) {
     $json = ConvertTo-Json -InputObject $Value -Depth 20
     # PowerShell 5.1 writes ' < > & as \u0027 etc.: put them back (still valid JSON).
     $json = $json -replace '\\u0027', "'" -replace '\\u003c', '<' -replace '\\u003e', '>' -replace '\\u0026', '&'
-    [IO.File]::WriteAllText((Resolve-RepoPath $Path), $json + "`n", (New-Object Text.UTF8Encoding($false)))
+    $full = Resolve-RepoPath $Path
+    New-Item -ItemType Directory -Force -Path (Split-Path -Parent $full) | Out-Null
+    [IO.File]::WriteAllText($full, $json + "`n", (New-Object Text.UTF8Encoding($false)))
 }
 
 # A property's value, or $null when the object doesn't have it (strict mode stops on those).
@@ -62,10 +64,11 @@ function New-EventIndex($Events) {
 }
 
 # An event's official names. Several events can share an English name: those on $MapIds come first,
-# and a language in which they still differ has no name and a warning (never the first one found).
+# and a language in which they still differ has no name and a warning (never the first one found): the
+# names that differ are in "candidates", for Merge-Names. A bracket at the end ("(Rank I)") is no difference.
 function Find-EventNames([string]$English, $Index, [int[]]$MapIds) {
-    $r = [pscustomobject]@{ de = $null; fr = $null; es = $null; source = $null; warning = $null }
-    $key = (Get-PlainTitle $English).ToLowerInvariant()
+    $r = [pscustomobject]@{ de = $null; fr = $null; es = $null; source = $null; warning = $null; candidates = @{ de = @(); fr = @(); es = @() } }
+    $key = (Get-PlainTitle $English.TrimStart('[')).ToLowerInvariant() # some wiki events are written "[Kill the ..."
     if (-not $Index.ByName.ContainsKey($key)) { return $r }
     $ids = @($Index.ByName[$key])
     $here = @($ids | Where-Object { $MapIds -contains $Index.MapOf[$_] })
@@ -73,10 +76,29 @@ function Find-EventNames([string]$English, $Index, [int[]]$MapIds) {
     $differ = @()
     foreach ($l in @("de", "fr", "es")) {
         $found = @($ids | ForEach-Object { $Index.Names[$l][$_] } | Where-Object { $_ } | ForEach-Object { Get-CleanName ($_.Trim().TrimEnd('.')) } | Where-Object { $_ } | Select-Object -Unique)
+        if ($found.Count -gt 1) {
+            $plain = @($found | ForEach-Object { Get-PlainTitle $_ } | Where-Object { $_ } | Select-Object -Unique)
+            if ($plain.Count -eq 1) { $found = $plain }
+        }
         if ($found.Count -eq 1) { $r.$l = $found[0]; $r.source = "api event" }
-        elseif ($found.Count -gt 1) { $differ += $l }
+        elseif ($found.Count -gt 1) { $differ += $l; $r.candidates[$l] = $found }
     }
-    if ($differ.Count) { $r.warning = "Events called '$English' have different names in $($differ -join ', '): none used" }
+    if ($differ.Count) { $r.warning = "Events called '$English' have different names in $($differ -join ', '): one is used only if the wiki names the same" }
+    return $r
+}
+
+# What Find-EventNames found, with the gaps filled from the wiki's names ($null when it wasn't asked). Where
+# the event list has several names, the wiki's counts only if it's one of them: players write those pages.
+function Merge-Names($FromApi, $FromWiki) {
+    $r = [pscustomobject]@{ de = $null; fr = $null; es = $null; source = $null }
+    $from = @()
+    foreach ($l in @("de", "fr", "es")) {
+        $wiki = Get-Field $FromWiki $l
+        $known = @($FromApi.candidates[$l])
+        if ($FromApi.$l) { $r.$l = $FromApi.$l; $from += "api event" }
+        elseif ($wiki -and ($known.Count -eq 0 -or $known -ccontains $wiki)) { $r.$l = $wiki; $from += "wiki" }
+    }
+    if ($from.Count) { $r.source = @($from | Select-Object -Unique) -join ", " }
     return $r
 }
 

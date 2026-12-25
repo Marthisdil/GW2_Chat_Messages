@@ -63,8 +63,9 @@ note's build time and revisions update.
 - **Official names** (`names`): each map, area, waypoint, event, page, NPC and entry of the source's
   `names` in German, French and Spanish. Maps, areas and waypoints come from the GW2 API by id.
   Events come from its `v1/event_details.json` (nothing after The Icebrood Saga is in it), the rest
-  from the wiki's language links. Events with one English name but different translations have none,
-  and neither does a page that redirects to one with another name. A name that isn't found is `null`.
+  from the wiki's language links. Where events with one English name have different translations,
+  the wiki's name counts only if it's one of them. A page that redirects to one with another name
+  has none. A name that isn't found is `null`.
 
 The wiki is read through its `api.php` with an honest User-Agent naming this tool, with a pause
 between requests, one at a time on this PC even when several packs are read at once. When it refuses a

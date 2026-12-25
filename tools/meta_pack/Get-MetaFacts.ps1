@@ -50,6 +50,10 @@ $root        = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 if ($WikiApi -cne "https://wiki.guildwars2.com/api.php" -and $WikiApi -notmatch '^http://localhost:\d{1,5}/') { Write-Host "PROBLEM: '$WikiApi' isn't the wiki's address" -ForegroundColor Red; exit 1 }
 if ($NamesOnly -and $Compare) { Write-Host "PROBLEM: -NamesOnly or -Compare, not both" -ForegroundColor Red; exit 1 }
+$src = Read-JsonFile $Source
+if (Get-Field $src "language") { Write-Host "PROBLEM: $Source is a translation: the facts are read from the English source, in tools/meta_pack/src/en/" -ForegroundColor Red; exit 1 }
+$own = "$($src.pack).facts.json"; $given = Split-Path -Leaf $Out
+if ($given -ne $own) { Write-Host "PROBLEM: the facts of $Source go into $own, not $given" -ForegroundColor Red; exit 1 }
 $stored = $null
 if ($NamesOnly -or $Compare) { $stored = Read-JsonFile $Out }
 
@@ -295,13 +299,8 @@ function Get-OfficialNames($Maps, $Extra) {
         foreach ($t in $got.Keys) { $fromWiki[$t] = $got[$t] }
     }
     foreach ($x in $wanted) {
-        $found = @{}; $from = @()
-        foreach ($l in @("de", "fr", "es")) {
-            $found[$l] = $fromApi[$x[1]].$l
-            if ($found[$l]) { $from += "api event" }
-            elseif ($fromWiki.ContainsKey($x[1]) -and $fromWiki[$x[1]].$l) { $found[$l] = $fromWiki[$x[1]].$l; $from += "wiki" }
-        }
-        Add-Name $x[0] $null $x[1] $found $(if ($from.Count) { ($from | Select-Object -Unique) -join ", " } else { $null })
+        $found = Merge-Names $fromApi[$x[1]] $fromWiki[$x[1]]
+        Add-Name $x[0] $null $x[1] $found $found.source
     }
     return ,$list.ToArray()
 }
@@ -314,8 +313,7 @@ function Write-NamesSummary($Names) {
     }
 }
 
-# --- Read the source -------------------------------------------------------------------------
-$src = Read-JsonFile $Source
+# --- Read the facts --------------------------------------------------------------------------
 $cacheDir = Resolve-RepoPath $Cache
 New-Item -ItemType Directory -Force -Path $cacheDir | Out-Null
 

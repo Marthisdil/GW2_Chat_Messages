@@ -170,6 +170,21 @@ Check "events of other maps count when they agree" ((Same $n.de "Brecht die Maue
 $n = Find-EventNames "No such event" $index @(1)
 Check "an unknown event has no name and no warning" ($null -eq $n.de -and $null -eq $n.source -and -not $n.warning)
 
+Check "the names that differ are kept to check the wiki's against" (($n = Find-EventNames "Escort the troops" $index @(1)) -and (@($n.candidates.de) -join "|") -ceq "Eskortiert die Truppe|Geleitet die Truppe")
+$none = [pscustomobject]@{ de = $null; fr = $null; es = $null }
+$m = Merge-Names $n ([pscustomobject]@{ de = "Geleitet die Truppe"; fr = "Autre"; es = $null })
+Check "the wiki may pick one of the event list's names" ((Same $m.de "Geleitet die Truppe") -and (Same $m.fr "Escorter la troupe") -and $m.source -ceq "wiki, api event") "$($m.de), $($m.fr), $($m.source)"
+$m = Merge-Names $n ([pscustomobject]@{ de = "Begleitet die Truppen"; fr = $null; es = $null })
+Check "a wiki name the event list doesn't have isn't official" ($null -eq $m.de) $m.de
+$m = Merge-Names (Find-EventNames "No such event" $index @(1)) ([pscustomobject]@{ de = "Nur im Wiki"; fr = $null; es = $null })
+Check "the wiki's name counts when the event list has none" ((Same $m.de "Nur im Wiki") -and $null -eq $m.fr -and $m.source -ceq "wiki")
+$m = Merge-Names (Find-EventNames "No such event" $index @(1)) $none
+Check "no name anywhere has no source" ($null -eq $m.de -and $null -eq $m.source)
+Check "an event is found with the wiki's bracket in front" (Same (Find-EventNames "[Defeat the beast" $index @(1)).de "Besiegt das Biest")
+$ranks = New-EventIndex @{ en = (New-Events @(@("r1", 1, "Open pods.", "Oeffnet Kapseln (Rang I)."), @("r2", 1, "Open pods.", "Oeffnet Kapseln (Rang II).")) 2)
+    de = (New-Events @(@("r1", 1, "", "Oeffnet Kapseln (Rang I)."), @("r2", 1, "", "Oeffnet Kapseln (Rang II).")) 3); fr = (New-Object PSObject -Property @{ x = @{ name = "" } }); es = (New-Object PSObject -Property @{ x = @{ name = "" } }) }
+Check "names that differ only in brackets are one name" (Same (Find-EventNames "Open pods" $ranks @(1)).de "Oeffnet Kapseln")
+
 $answer = @"
 {"query":{"normalized":[{"from":"the_Beast","to":"The Beast"}],
  "redirects":[{"from":"Small Beast","to":"List of beasts"},{"from":"the old gate","to":"The Old Gate"}],
@@ -224,6 +239,14 @@ $want = @("m1: page 'Test page' revision 1 -> 2", "m1: page 'Test page' has the 
     "m1: schedule 'test' segment 1 starts 01:00 03:00 -> 01:00", "m1: waypoint 11 'North Waypoint' -> 'Northern Waypoint'",
     "m1: waypoint 12 'South Waypoint' is gone", "m1: new NPC 'Tester'", "m2: new map") -join "|"
 Check "every difference is listed" ($r.Code -eq 2 -and $r.Said -ceq $want) "exit $($r.Code), $($r.Said)"
+$r = Invoke-Compare {
+    $x = $factData.maps[0].schedule[0]
+    $x.name = "Test two"; $x.chatlink = "[&BAwAAAA=]"; $x.duration_min = 20
+}
+$want = "m1: schedule 'test' segment 1 is called 'Test' -> 'Test two'|m1: schedule 'test' segment 1 lasts 15 -> 20 minutes|m1: schedule 'test' segment 1 links to '' -> '[&BAwAAAA=]'"
+Check "a moved meeting point is listed" ($r.Code -eq 2 -and $r.Said -ceq $want) "exit $($r.Code), $($r.Said)"
+$r = Invoke-Compare { $factData.maps[0].schedule[0].PSObject.Properties.Remove("timer"); $factData.maps[0].schedule[0].starts_utc = @("01:00") }
+Check "older facts without a timer still match" ($r.Code -eq 2 -and $r.Said -ceq "m1: schedule segment 1 starts 01:00 03:00 -> 01:00") "exit $($r.Code), $($r.Said)"
 $r = Invoke-Compare { $factData.maps = @() }
 Check "a map that's gone" ($r.Code -eq 2 -and $r.Said -ceq "m1: map is gone") "exit $($r.Code), $($r.Said)"
 
@@ -234,12 +257,21 @@ function Invoke-Getter($Arguments) {
     try { $said = (& $getter @Arguments 6>&1 | Out-String); $code = $LASTEXITCODE } catch { $said = $_.Exception.Message; $code = 1 }
     return [pscustomobject]@{ Code = $code; Said = ($said -replace '\s+', ' ') }
 }
-$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none.facts.json"; NamesOnly = $true }
-Check "names only needs the stored facts" ($r.Code -eq 1 -and $r.Said -match "Not found: .*none\.facts\.json") $r.Said
-$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none.facts.json"; WikiApi = "https://example.com/api.php" }
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none/sample.facts.json"; NamesOnly = $true }
+Check "names only needs the stored facts" ($r.Code -eq 1 -and $r.Said -match "Not found: .*none.sample\.facts\.json") $r.Said
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none/sample.facts.json"; WikiApi = "https://example.com/api.php" }
 Check "only the wiki's own address" ($r.Code -eq 1 -and $r.Said -match "isn't the wiki's address") $r.Said
-$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none.facts.json"; NamesOnly = $true; Compare = $true }
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/none/sample.facts.json"; NamesOnly = $true; Compare = $true }
 Check "names only and compare don't go together" ($r.Code -eq 1 -and $r.Said -match "not both") $r.Said
+
+$r = Invoke-Getter @{ Source = "$samples/src/de/sample.json"; Out = "$samples/sample.facts.json"; NamesOnly = $true; WikiApi = "http://localhost:9/" }
+Check "the facts are read from the English source only" ($r.Code -eq 1 -and $r.Said -match "English source") $r.Said
+$r = Invoke-Getter @{ Source = "$samples/src/en/sample.json"; Out = "$work/other.facts.json"; NamesOnly = $true; WikiApi = "http://localhost:9/" }
+Check "the facts file must be the source's own" ($r.Code -eq 1 -and $r.Said -match "sample\.facts\.json, not other\.facts\.json") $r.Said
+
+$new = "$work/new$([Guid]::NewGuid().ToString('N'))/deeper/x.json"
+try { Write-JsonFile $new @{ a = 1 }; $ok = Test-Path (Join-Path $root $new) } catch { $ok = $false }
+Check "a file goes into a folder that doesn't exist yet" $ok
 
 Write-Host "Meta pack scripts: $($script:checks) checks, $($script:failures) failures"
 if ($script:failures) { exit 1 }

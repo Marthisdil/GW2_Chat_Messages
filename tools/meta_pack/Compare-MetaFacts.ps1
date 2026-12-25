@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: LGPL-3.0-only
-# Lists what differs between two facts files of one pack: what to look at after a game update. Not
-# compared: official names, when the facts were read, and headings.
+# Lists what differs between two facts files of one pack: what to look at after a game update. Compared:
+# the maps, their pages (revision, events), schedules (name, start times, length, waypoint link),
+# waypoints (id, name) and NPCs (location). Not compared: official names, areas and which waypoint is
+# near them, positions, headings, and the revisions of NPC pages and of the timer data.
 #
 # Usage (from the repository root; Get-MetaFacts.ps1 -Compare runs it on a fresh copy):
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Compare-MetaFacts.ps1 -Old private/meta_pack_facts/heart-of-thorns.facts.json -New build/meta_pack_cache/heart-of-thorns.facts.json
@@ -38,9 +40,16 @@ foreach ($m in @(Join-Lists $before.maps $after.maps { param($x) [string]$x.key 
         foreach ($e in @($p.New.events | Where-Object { @($p.Old.events) -cnotcontains $_ })) { $lines.Add("$what has the new event '$e'") }
         foreach ($e in @($p.Old.events | Where-Object { @($p.New.events) -cnotcontains $_ })) { $lines.Add("$what no longer has the event '$e'") }
     }
-    foreach ($s in @(Join-Lists $m.Old.schedule $m.New.schedule { param($x) "schedule '$(Get-Field $x 'timer')' segment $($x.segment)" })) {
+    # Older facts have no timer: then a segment is found by its number alone.
+    $noTimer = @(@($m.Old.schedule) + @($m.New.schedule) | Where-Object { $_ -and -not (Get-Field $_ "timer") }).Count -gt 0
+    foreach ($s in @(Join-Lists $m.Old.schedule $m.New.schedule { param($x) $(if ($noTimer) { "schedule segment $($x.segment)" } else { "schedule '$($x.timer)' segment $($x.segment)" }) })) {
         if (-not $s.New) { $lines.Add("$($m.Key): $($s.Key) is gone"); continue }
         if (-not $s.Old) { $lines.Add("$($m.Key): new $($s.Key)"); continue }
+        if ($s.Old.name -cne $s.New.name) { $lines.Add("$($m.Key): $($s.Key) is called '$($s.Old.name)' -> '$($s.New.name)'") }
+        $x = Get-Field $s.Old "duration_min"; $y = Get-Field $s.New "duration_min"
+        if ($x -ne $y) { $lines.Add("$($m.Key): $($s.Key) lasts $x -> $y minutes") }
+        $x = [string](Get-Field $s.Old "chatlink"); $y = [string](Get-Field $s.New "chatlink")
+        if ($x -cne $y) { $lines.Add("$($m.Key): $($s.Key) links to '$x' -> '$y'") }
         $x = @($s.Old.starts_utc) -join " "; $y = @($s.New.starts_utc) -join " "
         if ($x -cne $y) { $lines.Add("$($m.Key): $($s.Key) starts $x -> $y") }
     }
