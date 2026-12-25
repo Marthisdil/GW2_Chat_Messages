@@ -3452,13 +3452,15 @@ there is checked before others download it.
   Guild, Roleplay, Fun and greetings, Other. One per pack. Saved as fixed keys; the addon translates
   the names and shows a key it doesn't know as Other.
 - **A pack is one folder** named like the pack (one in the library, one under Chains, one under
-  Scheduled, only those it needs). The check wraps a file that isn't built like that. It may be at
+  Scheduled, only those it needs). The check renames a single top folder to the pack's name and wraps
+  anything else into a new one. It may be at
   most 5 folder levels deep inside, so it still fits the 6 levels.
 
 ### From submission to published
 
 1. **Share a pack** is an issue form: name, description, type, language, tags, name to credit, "is
-   this a new version of a pack? its id", the file (GitHub's `upload` field, `.json` only), and
+   this a new version of a pack? its id", machine-translated or not, the file
+   (GitHub's `upload` field, `.json` only), and
    required ticks: I made this or may share it; CC BY 4.0; it follows ArenaNet's policies and holds
    no other player's name. The form says that the upload is public at once.
 2. **The check** runs when the issue is opened or edited, and answers in one comment that it keeps
@@ -3476,7 +3478,9 @@ counts) or the owner. **Taking down:** the author or the owner asks; the folder 
 releases are deleted, and the id goes into `packs/retired.json`. Copies already imported stay with
 the players; the window shows them as **No longer in the library**.
 
-**What the check does.** It's a small program, `PackCheck.exe`, built from this repository
+**What the check does.** Scripts in the packs repository read the form and look for what a reviewer
+should see. What needs the addon's own rules is done by a small program, `PackCheck.exe`, built from
+this repository
 (`tools/pack_check/`) with the addon's own `Exchange`, `MacroTree`, `ChatLine`, `SendPlan`,
 `Placeholders` and `Advanced`. The packs repository builds it from a **fixed commit** of `main`: at
 first the one that adds the tool (the last release doesn't have it), then the newest Rel release's,
@@ -3487,7 +3491,7 @@ passes imports in the addon players have.
 | Refused | Cleaned | Shown to the reviewer |
 |---|---|---|
 | Not an export of ours; over 1 MB; a format newer than the released addon's | Hotkeys, link files, favourites, unknown fields | Notes (they're published) |
-| Anything the import would warn about, or an empty pack | Item ids (new ones) | Web addresses, and words like `Name.1234` (an account name) |
+| Anything the import would warn about, or an empty pack | Item ids (left out: the import gives new ones) | Web addresses, and words like `Name.1234` (an account name) |
 | Over 1,000 macros, too deep, or over 32 KB of names in the list (our biggest pack has 6 KB) | `saved_by`, open folders | Messages that start with `/` (a chat command) |
 | A message over the chat limit, an unknown channel, `{txt}` or `{json}` | | Squad broadcasts |
 | A whisper to a written-out name (a placeholder is fine) | | Characters some PCs can't type; what needs Advanced options |
@@ -3522,7 +3526,8 @@ are refused by the reviewer; `REVIEWING.md` has the list and says to refuse when
   that such a person approved the pull request. If not, nothing is published and an issue tells the
   owner. This matters because a helper can run a workflow of their own from another branch, which
   could post a passed check or approve as the bot.
-- `CODEOWNERS` names the owner for everything except `packs/`.
+- `CODEOWNERS` names the owner for everything except `packs/`, and for `packs/retired.json`, so only the
+  owner takes a pack down.
 - The owner may bypass the rules, on pull requests only: GitHub doesn't let anyone approve a pull
   request they opened, and the owner's own script changes are such.
 - **What a helper could still do:** on a personal repository, a collaborator can edit releases, so
@@ -3673,6 +3678,10 @@ is published right away, because old links stop working.
 
 ### Building it
 
+The plans for part 1: `docs/superpowers/plans/2026-12-25-pack-check.md` (this repository) and
+`docs/superpowers/plans/2026-12-25-macro-pack-library-repo.md` (the packs repository, with the start
+message for its session).
+
 1. **The library.** (Opus: the check and workflows; Sonnet: the texts.) In this repository, one PR:
    `tools/pack_check/` and its tests. In the new one: everything above but the rating form and its
    script; the forms to share a pack and to report one are both in it. Then our packs
@@ -3712,7 +3721,8 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
    - **Target branches > Add target > Include default branch**.
    - Tick **Restrict deletions** and **Block force pushes**.
    - Tick **Require a pull request before merging**: 1 approval, **Dismiss stale pull request
-     approvals when new commits are pushed**, **Require review from Code Owners**.
+     approvals when new commits are pushed**, **Require review from Code Owners**, **Require
+     approval of the most recent reviewable push** (who changed a submission can't approve it).
    - Tick **Require status checks to pass** and add the two checks the session names.
    - **Create**.
 6. **Test it.** Submit a small pack with the form and follow it to the website. The session has a
