@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # The clang part of the security audit (docs/security-audit.md): clang-tidy (checks in
-# .clang-tidy) and clangd --check on our own sources, using build\compile_commands.json.
+# .clang-tidy) and clangd --check on our own sources (src\ and tools\pack_check\), using build\compile_commands.json.
 # Reports go to build\audit\ (ignored by git); a summary is printed at the end.
 #
 # Usage:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_audit.ps1            # all of src\
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_audit.ps1            # all of them
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\run_audit.ps1 -Changed   # files changed vs main
 #   ... -Base <ref>   compare with another branch, tag or commit instead of main
 #   ... -Tests        also audit tests\*.cpp
@@ -28,7 +28,7 @@ if (-not (Test-Path (Join-Path $root "build\obj\Release\gen\BuildStampGen.h"))) 
 }
 
 # Which files.
-$dirs = @("src") + $(if ($Tests) { @("tests") } else { @() })
+$dirs = @("src", "tools/pack_check") + $(if ($Tests) { @("tests") } else { @() })
 if ($Changed) {
     # A failed git call (a mistyped or unfetched -Base) must not read as "nothing changed" (SEC-057).
     $ErrorActionPreference = "Continue"
