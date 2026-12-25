@@ -124,7 +124,8 @@ problems.
 
 ## Code
 
-- Read [CLAUDE.md](CLAUDE.md) (the project rules: input safety comes first) and
+- Read [CLAUDE.md](CLAUDE.md) (the project rules: input safety comes first), the file for your area
+  in [.claude/rules](.claude/rules) (what each source file does, and its rules) and
   [docs/design.md](docs/design.md) (decisions and data model) before starting on a feature.
   Open an issue first for anything big, so we can agree on the approach.
 - Building: see [Building from source](README.md#building-from-source). Run

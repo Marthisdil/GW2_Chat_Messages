@@ -1,0 +1,71 @@
+---
+paths:
+  - "src/{MacroTree,LibraryOrder,FolderColours,Search,Examples}.*"
+  - "tests/{MacroTree,Filter,Trash,Format,Schema,LibraryOrder,Search,Examples}Tests.cpp"
+  - "src/Ui.cpp"
+  - "tests/samples/macros_*.json"
+  - "docs/macros.schema.json"
+  - "tools/check_schema.ps1"
+---
+
+# The library
+
+- `src/MacroTree.*`: the library data model (`Tree`, `Node` folder/macro, `Line`, channels) with the
+  rules (6-folder depth, unique sibling names, move checks) and JSON (de)serialization. No Nexus or
+  ImGui dependency. Tested by `tests/MacroTreeTests.cpp`; run `tools/run_tests.ps1` (CI runs it too).
+  It also holds the filter rules (`GameModeOfMapType`, `ReachOf`, `IsActive`, `NeverActive`,
+  `FiltersOverlap`; a folder's filter adds to everything inside it), tested by
+  `tests/FilterTests.cpp`, and the trash bin (`MoveToTrash`, `Restore`, saved under `"trash"`),
+  tested by `tests/TrashTests.cpp`. A macro's note (`Node::Note`, never sent, cleaned by
+  `Tree::CleanNote`: 10 lines, 1000 bytes) and `Tree::Duplicate` (no hotkey, favourite or link
+  file) are tested in `tests/MacroTreeTests.cpp`, and so is `TreeCopier` (a tree copied a slice
+  at a time, for saves and backups off the render thread).
+  Every tree rule change needs a test. The saved-file rules (`docs/design.md`, "Saved files"):
+  `kFormatVersion`, fields from a newer version kept (`Extra`, size-limited), an unknown channel
+  kept and never sent (`Line::UnknownChannel`), a newer file read-only (`FromNewerVersion`),
+  tested by `tests/FormatTests.cpp` with a sample file per format in `tests/samples/`.
+  `docs/macros.schema.json` is the format's JSON Schema: a new field, channel, folder colour or
+  limit goes into it in the same PR (`tests/SchemaTests.cpp` fails otherwise, through
+  `SavedFields`); `tools\check_schema.ps1`, run last by `run_tests.ps1`, validates the samples and
+  the packs in `packs/` with `check-jsonschema` (says SKIPPED without it; CI requires it).
+  Chains (`docs/design.md`, "Chained macros"): a chain is a folder-type node with `Node::Chain`,
+  only in the second tree `Tree::Chains()` (top node id `kChainsNodeId`, saved as the top-level
+  `"chains"`); `InChains`, `ChainOf`, `StripForChain`, `AddChain`, `CopyToChain`,
+  `MakeChainFromFolder`. Hotkeys, the quick menu, favourites and on-screen buttons walk `Root()`
+  only. A library or export with chains is saved as format 2 (`kFormatWithChains`), without as
+  format 1 (`Tree::Format`). Tested by `tests/ChainTests.cpp` (sample `tests/samples/macros_format2.json`).
+  Scheduled macros (`docs/design.md`, "Scheduled macros"): the third tree `Tree::Scheduled()` (top node id
+  `kScheduledNodeId`, saved as the top-level `"scheduled"`; format 3, `kFormatWithScheduled`, while
+  there's anything in it or its part of the bin), with folders and macros that have a
+  `Node::Schedule`. `SectionOf` says which tree a node is in, and `Tree::Top` gives a tree's top node.
+  **Every route into a tree drops what isn't allowed there** (`FitSection` for moves, restores and
+  imports, `StripForChain` and `StripForScheduled` when reading a file; a schedule outside
+  Scheduled): a new route must too. `CopyToScheduled`. Tested by
+  `tests/ScheduledTests.cpp` (sample `tests/samples/macros_format3.json`).
+- `src/LibraryOrder.*`: the library's A-Z order (`docs/design.md`, "Library order"): folders,
+  then chains, then macros, by folded name with numbers in number order (`CompareKeys`), never
+  inside a chain (`Sortable`); `IsSorted`, `Sort`, the first-start decision (`FirstStartManual`),
+  the `"manual_sorting"` setting and `Keeper` (keys cached by node id). No Nexus or ImGui
+  dependency. Tested by `tests/LibraryOrderTests.cpp`. `Ui.cpp` keeps the tree itself sorted
+  (`KeepLibrarySorted`, once a frame before anything is drawn, only after a change) unless
+  "Arrange the library by hand" is ticked, and draws the **Sort A-Z?** window
+  (`DrawSortAskWindow`).
+- `src/FolderColours.*`: the folder colour palette (eight keys saved in `macros.json` as a folder's
+  `"colour"`, `TX` labels, RGB for dark themes; `Find`). Never rename or reuse a key. The field is
+  `Node::Colour` (`MacroTree::ValidColourKey`; an unknown key is kept). No Nexus or ImGui
+  dependency. Tested by `tests/MacroTreeTests.cpp` and `tests/FormatTests.cpp`
+  (`docs/design.md`, "Folder colours").
+- `src/Search.*`: the library's search box: what matches (names, line text, whisper recipients,
+  hotkeys, notes; case and accents ignored) and which tree nodes show, plus the "only active here" filter (`Where`), also used by the
+  quick menu search, and `FoldCache` (folded text kept per node, folded again only when its
+  texts' fingerprint changed; with `SetGen`, an unchanged library checks one node in
+  `kCheckEvery` per search; `Warm` fills it ahead of the first search, a few nodes a frame from
+  `Ui.cpp`'s `WarmSearch`). No Nexus or ImGui dependency.
+  Tested by `tests/SearchTests.cpp`.
+- `src/Examples.*`: the starter library (the Examples folder added on the first run and by
+  "Add the example macros"); its names and lines are `TR` texts. With it comes an example chain
+  (`AddChain`: "Example: Battle in Tarir", Auric Basin's meta with waypoint chat links), added only
+  when no chain of that name is at the top of Chains. Its top folder has the reserved
+  id `MacroTree::kReservedExamplesId`, which nothing else may ever get: never hand it out
+  except through `Tree::ClaimReservedId`. No Nexus or ImGui dependency. Tested by
+  `tests/ExamplesTests.cpp`.
