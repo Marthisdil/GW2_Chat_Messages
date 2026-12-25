@@ -2,7 +2,7 @@
 # Checks docs\macros.schema.json (the format of macros.json and exports) with check-jsonschema:
 #  - the schema itself is valid;
 #  - these pass: tests\samples\macros_format*.json, tests\samples\schema\good\*.json, the packs
-#    (packs\*.json, not *.facts.json) and build\tests\schema\*.json (written by the unit tests);
+#    (packs\en\*.json) and build\tests\schema\*.json (written by the unit tests);
 #  - every file in tests\samples\schema\bad\ fails, with one error, at the path in its own
 #    "must_fail_at" field (a field the schema doesn't know, so allowed).
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools\check_schema.ps1 [-Require]
@@ -37,9 +37,9 @@ try
 
     # Every pattern must find something: a moved folder must not turn the check into nothing.
     $good = @()
-    foreach ($pattern in @("tests\samples\macros_format*.json", "tests\samples\schema\good\*.json", "packs\*.json", "build\tests\schema\*.json"))
+    foreach ($pattern in @("tests\samples\macros_format*.json", "tests\samples\schema\good\*.json", "packs\en\*.json", "build\tests\schema\*.json"))
     {
-        $found = @(Get-ChildItem $pattern -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -notlike "*.facts.json" })
+        $found = @(Get-ChildItem $pattern -File -ErrorAction SilentlyContinue)
         if ($found.Count -eq 0) { Write-Host "FAIL schema check: no files match $pattern (run tools\run_tests.ps1 for build\)"; exit 1 }
         $good += $found | ForEach-Object { $_.FullName }
     }
