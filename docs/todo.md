@@ -224,28 +224,23 @@ chain packs that fill it.
 
 ### a) Chain packs: a separate repository to share chained macros (added 2026-12-13, owner) (moved from section 3 to section 4, 2026-12-19, owner; was 3h) (moved from section 4 to section 1, 2026-12-22, owner; was 4m) (moved from section 1, 2026-12-23, owner; was 1e)
 
-(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) **Chain packs: a separate repository to share them (added 2026-12-13, owner).** The owner's words:
+(Split from "Chained macros" when that was built, 2026-12-16: the rest of that item is in section 7, item g, and `docs/design.md`, "Chained macros".) The owner's words:
 "setting up a separate repo for chained macro packs - where users can submit them, they get
 reviewed/checked/scanned, then posted - where users can open the macro library and grab a macro
 pack for an event, raid, whatever."
-- **The pack repository:** a separate GitHub repository. Players submit a pack through an issue or
-  PR form. Each pack is reviewed and checked before it's published: validated against the export
-  format, channel and placeholder checks, size limits, and no text that breaks ArenaNet's macro
-  policy.
-- **Browsing in the addon:** the player opens a list of packs (an event, a raid, ...) from the
-  library and picks one.
-  - It's fetched only from an address built into the addon, never one written in a macro
-    (CLAUDE.md's rule), through `Http` on a worker thread, never the render thread.
-  - It goes through the existing import preview (`Exchange::BuildPlan`), so nothing is added
-    unseen.
-  - A downloaded pack is an untrusted input: `docs/security-review.md` gets it added when it's
-    built, with an area C/A scan.
-- **Advanced option?** Proposed **no** for picking a reviewed pack through the import preview: the
-  player sees everything before it's added, and nothing sends by itself. The chained parts inside
-  a pack follow whatever chained macros decide (also no); a pack with a feature that is behind
-  Advanced options is blocked while the box is off, like any macro.
-- **To settle before a release:** who reviews packs; the licence for submitted packs; how packs
-  are versioned and updated (and what happens to a pack the player already imported).
+- **Agreed and designed 2026-12-25** ([PR #345](https://github.com/Marthisdil/GW2_Chat_Messages/pull/345)):
+  the details are in `docs/design.md`, "Macro pack library" (chain packs and macro packs). The
+  library is its own repository, https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs.
+  Advanced options: no.
+- **Plans for part 1:** `docs/superpowers/plans/2026-12-25-pack-check.md` and
+  `docs/superpowers/plans/2026-12-25-macro-pack-library-repo.md`.
+- **Where it stands (2026-12-25),** in the design's build order:
+  1. **The library.** PackCheck (`tools/pack_check/`) is built ([PR #346](https://github.com/Marthisdil/GW2_Chat_Messages/pull/346),
+     merged 2026-12-25). In progress: the library repository. Still open: moving our 48 packs
+     there (a second PR here, once the library's website shows them).
+  2. **The addon's Get packs window:** open.
+  3. **Ratings and sharing from the game:** open.
+- **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
 
 ### b) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
 
