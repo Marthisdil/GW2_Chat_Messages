@@ -224,6 +224,13 @@ saved as their own files in the packs folder. can we also move the -facts files 
 and store them elsewhere locally? that way, less chance of confusion of users downloading the
 wrong file(s). let's also put the packs into sub-folders under packs based on their language."
 
+**Status:**
+- **PR 1 merged (#339, 2026-12-25 UTC):** the move and the scripts. The English packs are in
+  `packs/en/`, their sources in `tools/meta_pack/src/en/`, the facts files in
+  `private/meta_pack_facts/` (local only, not in git), and the scripts take de, fr and es. How it's
+  built: `docs/design.md`, "Chain packs in four languages".
+- **Still open:** PR 2, the 36 translated packs.
+
 **Decided (owner, 2026-12-24):**
 - **One item, all at once:** it doesn't wait for the review of the English packs or the AS
   in-game checks (section 1a, item b), so a later English fix is made in all four languages. This
@@ -250,14 +257,16 @@ wrong file(s). let's also put the packs into sub-folders under packs based on th
   keep the English waypoint names (the chat code is the same in every language). Channels, maps
   and ids follow the English pack.
 - `Build-MetaPack.ps1`: allow the three languages' letters (now plain ASCII only, in lines,
-  names and notes); every character must be one the addon can type or paste. The limits stay
+  names and notes); every letter must be in code page 1252. The limits stay
   (199 characters a line; names 100 bytes, notes 1000 bytes, where an accent takes two): a
   longer translation is reworded or split into another line.
 - `Get-MetaFacts.ps1`: also read the official names per language; the new facts path and the
   compare step.
-- Paths: `tests/PackTests.cpp` (all language folders; on a code page without a letter, a pasted
-  line is expected), `tests/ShareCodeTests.cpp`, `tools/check_schema.ps1`,
-  `tools/meta_pack/README.md`.
+- Paths: `tests/PackTests.cpp` (all language folders), `tests/ShareCodeTests.cpp`,
+  `tools/check_schema.ps1`, `tools/meta_pack/README.md`.
+- On a PC whose code page lacks an accented letter, the line is **not** pasted (the letters aren't
+  on `PasteRules`' list): it's refused, with the offer to replace the letter with a space
+  (`docs/design.md`, "Accented letters on other PCs").
 - Docs: the wiki's `Chain-Packs` (a table per language, new links, no more "don't import" table,
   the machine-translation note, credits for the language wikis), README and CHANGELOG. Old
   links to `packs/<name>.json` stop working once the files move.
@@ -327,13 +336,14 @@ Heart of Thorns** (Verdant Brink, Auric Basin, Tangled Depths, Dragon's Stand), 
   10. Advanced options: **no** (import goes through the preview, nothing sends by itself, chains already decided no).
 - **Pilot built (2026-12-19):** the scripts are `tools/meta_pack/Get-MetaFacts.ps1` (the facts)
   and `tools/meta_pack/Build-MetaPack.ps1` (the pack); how to run them: `tools/meta_pack/README.md`.
-  The HoT pack is `packs/heart-of-thorns.json` (messages in `packs/src/heart-of-thorns.json`,
-  facts in `packs/heart-of-thorns.facts.json`), checked by `tests/PackTests.cpp`. In-game check:
-  session AS.
-- **World bosses built (2026-12-22):** `packs/world-bosses.json` (13 chains, the bosses on the
+  The HoT pack is `packs/en/heart-of-thorns.json` (messages in
+  `tools/meta_pack/src/en/heart-of-thorns.json`, facts in
+  `private/meta_pack_facts/heart-of-thorns.facts.json`, local only, not in git), checked by
+  `tests/PackTests.cpp`. In-game check: session AS.
+- **World bosses built (2026-12-22):** `packs/en/world-bosses.json` (13 chains, the bosses on the
   wiki's main timer; Drakkar, Dragonstorm and the like belong to their expansions' packs). Pack
   notes are now the chain's own note.
-- **Other expansions and releases built (2026-12-23):** 10 packs, 100 chains, in `packs/`
+- **Other expansions and releases built (2026-12-23):** 10 packs, 100 chains, in `packs/en/`
   (core Tyria, Living World Seasons 2 to 4, Path of Fire, The Icebrood Saga, End of Dragons,
   Secrets of the Obscure, Janthir Wilds, Visions of Eternity). Metas run as one train are one chain
   (Silverwastes, Dry Top, Dragonfall, Drizzlewood north and south, the Jade Sea preparations, the
