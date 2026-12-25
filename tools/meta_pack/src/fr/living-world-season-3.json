@@ -1,0 +1,360 @@
+{
+  "pack": "living-world-season-3",
+  "language": "fr",
+  "folder": "Living World Season 3 (FR)",
+  "chains": [
+    {
+      "map": "bf",
+      "name": "Marais de la pierre de sang : Bloodstone Maw",
+      "pages": [
+        "Bloodstone Maw (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bloodstone Maw au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Sentinelles",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les Sentinelles de jade avant qu'elles ne drainent la pierre de sang (quatre lieux)."
+            }
+          ]
+        },
+        {
+          "name": "Gardien",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Disperser le Gardien délié au fond de la gueule. Si tous les boss de jade tombent, un légendaire apparaît dans la Cavern of Unseen Lights."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Terminé. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Marais de la pierre de sang : Étendues fragmentées",
+      "pages": [
+        "Fragmented Wastes (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Failles des Étendues fragmentées au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Ground Zero <<wp:Ground Zero Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Failles",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fermez les huit failles : tuez les bêtes qui sortent des failles ardentes, glaciales et grondantes."
+            }
+          ]
+        },
+        {
+          "name": "Élémentaire",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Toutes les failles fermées : tuez l'énorme élémentaire de pierre de sang à Bloodstone's Shell !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Marais de la pierre de sang : esprits des canyons",
+      "pages": [
+        "The spirits mostly come out at night. Mostly..."
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Esprits des Haunted Canyons au Marais de la pierre de sang (méta de nuit) : rejoignez l'escouade ! Point de passage Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Exorcisme",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La nuit : exorcisez les esprits en colère dans les canyons."
+            }
+          ]
+        },
+        {
+          "name": "Esprits",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Battez les esprits en colère tour à tour : Ehrin, Nyle, Josa et Lloyd, puis escortez Alari Doubletranchant."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les canyons sont calmes. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bt",
+      "name": "Givramer : Beacons of Koda",
+      "pages": [
+        "Beacons of Koda"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Beacons of Koda aux Confins de Givramer ! Rejoignez l'escouade, point de passage Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lumière",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Allumez les neuf braseros de Koda avant la tempête et gardez-les allumés."
+            }
+          ]
+        },
+        {
+          "name": "Blizzard",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Blizzard de Jormag : séparez-vous, défendez et rallumez les braseros."
+            }
+          ]
+        },
+        {
+          "name": "Champions",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les neuf champions de Jormag et gardez les braseros allumés !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Koda's Flame brûle : cherchez avec elle les trésors dans la glace. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ld",
+      "name": "Lac Doric : contrôle du Blanc-Manteau",
+      "pages": [
+        "Lake Doric White Mantle Control"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Saidra"
+        },
+        {
+          "segment": 2,
+          "label": "Loamhurst"
+        },
+        {
+          "segment": 3,
+          "label": "Noran"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Combats des colonies du Lac Doric : rejoignez l'escouade ! La cible est annoncée 5 minutes avant. Débarcadère de Doric <<wp:Doric's Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Colonies",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Refuge de Saidra <<wp:Doric's Landing Waypoint>> Sylveglèbe-la-Neuve <<wp:Lakeside Bazaar Waypoint>> Noran's Homestead <<wp:Red Leaf Retreat Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Défendez ou reprenez la colonie annoncée. Tous sur place !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bien combattu. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sl",
+      "name": "Plage des sirènes : réseau des sanctuaires",
+      "pages": [
+        "Orrian Shrine Power Grid"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Réseau énergétique orrien des sanctuaires à la Plage des sirènes ! Rejoignez l'escouade, point de passage Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Énergie",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous en quatre : alimentez les sanctuaires nord-est, nord-ouest, sud-est et sud-ouest."
+            }
+          ]
+        },
+        {
+          "name": "Défense",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Défendez les quatre sanctuaires et gardez le réseau alimenté."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le réseau est rétabli. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dr",
+      "name": "Mont Draconis : massacrer les destructeurs",
+      "pages": [
+        "Cull the destroyers"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Massacrer les destructeurs au Mont Draconis ! Rejoignez l'escouade, point de passage Mariner Landing <<wp:Mariner Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Amas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Décimer les destructeurs qui se rassemblent (sept groupes)."
+            }
+          ]
+        },
+        {
+          "name": "Terriers",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Détruisez les grappes de terriers et les champions qui les gardent (quatre)."
+            }
+          ]
+        },
+        {
+          "name": "Lieutenants",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les deux lieutenants destructeurs de la Boiling Sea, ouest et est."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les destructeurs sont massacrés. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

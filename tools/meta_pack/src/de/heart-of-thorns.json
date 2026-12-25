@@ -1,0 +1,318 @@
+{
+  "pack": "heart-of-thorns",
+  "language": "de",
+  "folder": "Heart of Thorns (DE)",
+  "chains": [
+    {
+      "map": "vb",
+      "name": "Grasgrüne Schwelle: Nachtbosse",
+      "pages": [
+        "Night and the Enemy"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Nachtbeginn"
+        },
+        {
+          "segment": 2,
+          "label": "Kronendach-Bosse"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Nacht-Meta (Grasgrüne Schwelle)! Kommt in den Trupp, Treffpunkt Pact Encampment <<wp:Pact Encampment Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Nacht: Sammelpunkte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Es ist Nacht: Verteilt euch in kleinen Gruppen. Sammelpunkte halten und ausbauen, Soldaten eskortieren, Pact Supplies bringen und verlorene Punkte von den Mordrem zurückholen."
+            }
+          ]
+        },
+        {
+          "name": "Bosse: aufteilen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Helikopter sind bereit! Teilt euch auf, eine Gruppe pro Kronendach-Boss. Nehmt den Pact Chopper an einem Sammelpunkt, den wir halten."
+            }
+          ]
+        },
+        {
+          "name": "Bosse: Wegmarken",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllion: Faren's Flyer <<wp:Faren's Flyer Waypoint>> | Cotoni und Huetzi: Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tetrad: Mellaggan's Valor <<wp:Mellaggan's Valor Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Wyvern Matriarch: Pact Encampment <<wp:Pact Encampment Waypoint>> | Wyvern Patriarch: Shipwreck Peak <<wp:Shipwreck Peak Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle Kronendach-Bosse sind tot! Bleibt bis Tagesanbruch auf der Karte für die Belohnung. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ab",
+      "name": "Güldener Talkessel: Tarir",
+      "pages": [
+        "Defending Tarir",
+        "Battle in Tarir"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Pylonen beginnen"
+        },
+        {
+          "segment": 2,
+          "label": "Rankenkraken"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Meta (Güldener Talkessel, Tarir)! Kommt in den Trupp, Treffpunkt Forgotten City <<wp:Forgotten City Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Pylonen: Außenposten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pylonen: Helft an allen vier Außenposten, die Pylonen aufzuladen. Nord <<wp:Northwatch Waypoint>> Ost <<wp:Eastwatch Waypoint>> Süd <<wp:Southwatch Waypoint>> West <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Prüfungen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pylonen fertig! Macht die Prüfungen der Verzauberten Rüstung an den Außenposten, dann geht zu eurem Tor."
+            }
+          ]
+        },
+        {
+          "name": "Rankenkraken: Tore",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Rankenkraken: Wählt ein Tor und bleibt dort. Nord <<wp:Northwatch Waypoint>> Ost <<wp:Eastwatch Waypoint>> Süd <<wp:Southwatch Waypoint>> West <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Rankenkraken: Tor-Tipps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nord: Herbizid-Sprüher und Geschütze. Ost: gleiten und Exalted Bombs abwerfen. Süd: Exalted Explosives mit Rückstoß, Schleudern oder Heranziehen bewegen. West: werdet Sporling."
+            }
+          ]
+        },
+        {
+          "name": "Zeitlimit",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der erste Rankenkraken ist tot! Die anderen drei müssen in 2 Minuten sterben, sonst heilen sie sich wieder."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tarir ist sicher! Danke fürs Mitmachen, alle zusammen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "Verschlungene Tiefen: Chak Gerent",
+      "pages": [
+        "Against the Chak Gerent",
+        "Rata Novus Lane",
+        "Nuhoch Lane",
+        "Ogre Lane",
+        "SCAR Lane"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Chak Gerent"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Chak Gerent in den Verschlungenen Tiefen! Kommt in den Trupp: vier Lanes (Rata Novus, Nuhoch, Ogre, SCAR), je etwa 15 Leute."
+            }
+          ]
+        },
+        {
+          "name": "Lanes: aufteilen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf die vier Lanes auf, je etwa 15. Zentrale Wegmarke: Zusammenfluss der Ley-Linien <<wp:Ley-Line Confluence Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Lanes: Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogre <<wp:Ogre Camp Waypoint>> SCAR <<wp:SCAR Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Gerent anlocken",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Lockt den Gerent heraus: Ogre zerbrechen Eier, Nuhoch zertreten Knoten, Rata Novus laden die Golems, SCAR verteidigen den Megathumper. Ein paar je Lane halten die Chak von der Kanone fern."
+            }
+          ]
+        },
+        {
+          "name": "Schaden",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Gerent ist 3 Minuten oben: alles an Schaden auf ihn! Achtet auf die Rückstöße und bleibt aus den lila Wolken."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Chak Gerent ist tot! Das Portal zum Widerstand des Drachen nahe dem Zusammenfluss der Ley-Linien ist eine Weile offen. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ds",
+      "name": "Widerstand des Drachen",
+      "pages": [
+        "Advancing on the Blighting Towers",
+        "Dragon's Stand (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Meta (Widerstand des Drachen)! Kommt in den Trupp am Basislager des Pakts <<wp:Pact Base Camp Waypoint>>. Drei Lanes brauchen je 5+ Leute zum Start."
+            }
+          ]
+        },
+        {
+          "name": "Lanes: aufteilen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf 3 Lanes auf, je 5+ pro Taktiker: Nord Jazmei, Mitte Dutch, Süd Ranara. Macht die Helfer-Events, dann eskortiert die Truppen."
+            },
+            {
+              "channel": "squad",
+              "text": "Nord: Basislager des Pakts <<wp:Pact Base Camp Waypoint>> Mitte und Süd: Pact Base Camp Southern <<wp:Pact Base Camp Southern Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Lanes: Eskorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert die Truppen zum nächsten Lager und tötet den Mordrem Spitfire dort. Wenn der Lane-Kommandant kommt, tötet ihn, bevor er die Truppen erreicht."
+            }
+          ]
+        },
+        {
+          "name": "Türme",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "An den Blighting Towers: kleine Gruppe auf den Boss, der Rest umrundet den Turm und hält alle 3 Ley-Linien-Energiesammler zerstört. Solange einer steht, ist der Boss immun."
+            }
+          ]
+        },
+        {
+          "name": "Schlund: Inseln",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mouth of Mordremoth! Verteilt euch auf die Inseln: Zerstört die Disruption Pods und das Rankenwachstum, trefft Kopf und Körper."
+            }
+          ]
+        },
+        {
+          "name": "Schlund: Mörser",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Er beißt in eine Plattform! Eine Gruppe betäubt ihn, der Rest holt Mörser aus dem abgestürzten Helikopter und bombardiert ihn von oben."
+            }
+          ]
+        },
+        {
+          "name": "Schlund: Schlingen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zwei Inseln sind umschlungen! Tötet die Champions darin schnell, allein gelassen werden sie stärker."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Mouth of Mordremoth ist tot! Holt die Kisten, die Karte schließt in 25 Minuten. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "pack": "world-bosses",
+  "language": "es",
+  "folder": "Jefes de mundo (ES)",
+  "chains": [
+    {
+      "map": "qd",
+      "name": "Valle de la Reina: Behemot de las sombras",
+      "pages": [
+        "Shadow Behemoth",
+        "Defeat the shadow behemoth"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 8,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Behemot de las sombras pronto en Valle de la Reina! Al escuadrón en el Pantano Perdido de los Dioses, punto de ruta Swamplost Haven <<wp:Swamplost Haven Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portales",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Es inmune mientras haya portales del Underworld: hay que destruirlos. Salen al inicio y al 75, 50 y 25% de vida, más cada vez."
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Todo el daño! A distancia ayuda cuando se alza. Hay que salir de los charcos de veneno y la niebla morada de su base."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El Behemot de las sombras ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mp",
+      "name": "Provincia de Métrica: Elemental de fuego",
+      "pages": [
+        "Fire Elemental",
+        "Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 4,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Elemental de fuego pronto en la Provincia de Métrica! Al escuadrón en el Reactor Taumanova, punto de ruta Muridian <<wp:Muridian Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "No parar quieto: los meteoros derriban. Saltar las ondas de fuego y quedarse fuera del círculo amarillo de su base."
+            }
+          ]
+        },
+        {
+          "name": "Brasas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar las brasas al aparecer para que no se acumulen. Reanimar a los caídos, sin meterse en las llamas por los muertos."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El Elemental de fuego ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cf",
+      "name": "Bosque de Caledon: Gran sierpe de la selva",
+      "pages": [
+        "Great Jungle Wurm",
+        "Defeat the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 6,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Gran sierpe de la selva pronto en el Bosque de Caledon! Al escuadrón en el Pantano Wychmire, punto de ruta Twilight Arbor <<wp:Twilight Arbor Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Husks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Detener los Ritual Husks: la sierpe los come para curarse. Matar los husks del norte, sur, este y oeste antes de que lleguen."
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Atacar a la sierpe. Ojo al mordisco que empuja, a las nubes de veneno y al miedo cuando se alza y ruge."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡La Gran sierpe de la selva ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "wf",
+      "name": "Colinas del Caminante: Svanir Shaman Chief",
+      "pages": [
+        "Champion Svanir Shaman Chief",
+        "Kill the Svanir shaman chief to break his control over the ice elemental"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 2,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Svanir Shaman Chief pronto en las Colinas del Caminante! Al escuadrón, punto de ruta Krennak's Homestead <<wp:Krennak's Homestead Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Esquivar el chorro de escarcha y las estacas de hielo, y salir de las tormentas de hielo. Carga por ahí, hay que seguirlo."
+            }
+          ]
+        },
+        {
+          "name": "Goliat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bajo el 50% es un goliat de hielo que golpea fuerte: esquivar o bloquear, y cuidado al reanimar junto a las tormentas."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El Shaman Chief ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "hh",
+      "name": "Interior Harathi: Ulgoth modniir",
+      "pages": [
+        "Modniir Ulgoth",
+        "Defeat Ulgoth the Modniir and his minions"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 7,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Ulgoth modniir pronto en el Interior Harathi! Al escuadrón, punto de ruta Junction Camp <<wp:Junction Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bestias y manos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar las tres bestias de guerra y las dos Earth Elemental Hands: cada tanda le quita un 25% de vida, y es inmune hasta que caigan las manos."
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Separarse y salir de los campos de fuego; las quemaduras se acumulan rápido. Evitar los vientos que derriban, y cegarlo o interrumpirlo."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Ulgoth ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Costa Mareasangrienta: Taidha Covington",
+      "pages": [
+        "Admiral Taidha Covington",
+        "Kill Admiral Taidha Covington"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Almirante Taidha Covington pronto en la Costa Mareasangrienta! Al escuadrón en Isla Gaviota Sonriente <<wp:Laughing Gull Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar a los piratas y torretas de su alrededor. Ojo con su cañonazo que derriba, y no quedarse en su pólvora negra."
+            }
+          ]
+        },
+        {
+          "name": "Tirón",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cuando arrastra jugadores, refleja proyectiles: a distancia, esperar a que acabe."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Taidha ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bs",
+      "name": "Estepas Crestafulgurante: El Asolador",
+      "pages": [
+        "The Shatterer",
+        "Slay the Shatterer"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 5,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡El Asolador pronto en las Estepas Crestafulgurante! Al escuadrón en Arroyo de la Vega <<wp:Lowland Burns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Torretas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Torretas y morteros son libres: bombardear y curar desde ellos. Planeando, las plataformas de salto permiten soltar bombas desde arriba."
+            }
+          ]
+        },
+        {
+          "name": "Barra de desafío",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cuando la barra de desafío se ponga turquesa, hay que romperla rápido o el dragón vuela y llueve fuego y rayos."
+            }
+          ]
+        },
+        {
+          "name": "Cristales",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Desde el 50% de vida llama 5 cristales que lo curan: romper sus barras y destruir los cinco. Es inmune hasta entonces."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El Asolador ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Monte Vorágine: Megadestructor",
+      "pages": [
+        "Megadestroyer",
+        "Kill the megadestroyer before it blows everyone up"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 3,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Megadestructor pronto en Monte Vorágine! Al escuadrón, punto de ruta Maelstrom's <<wp:Maelstrom's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Esquivar las rocas de lava cuando salta, son lentas. Hay 15 minutos antes de que explote, así que a golpear sin parar."
+            }
+          ]
+        },
+        {
+          "name": "Refuerzos de lava",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Al 75% se esconde en la lava: matar los 3 Destroyer Crabs veteranos. Al 50% vuelve a esconderse: matar las 3 Destroyer Harpies veteranas."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El Megadestructor ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Monte Vorágine: Golem Mark II",
+      "pages": [
+        "Inquest Golem Mark II",
+        "Defeat the Inquest's golem Mark II"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 10,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Gólem de la Inquisa serie II pronto en Monte Vorágine! Al escuadrón, punto de ruta Old Sledge Site <<wp:Old Sledge Site Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ojo a la plataforma: las zonas eléctricas matan rápido. Salir de ellas, o bloquear si atrapan a alguien."
+            }
+          ]
+        },
+        {
+          "name": "Mordiscos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Muerde a izquierda, derecha y centro y lanza por los aires: no agolparse delante. Apartarse tras un mordisco."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El gólem ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Estrecho de Gorjaescarcha: Garra de Jormag",
+      "pages": [
+        "Claw of Jormag",
+        "Defeat the Claw of Jormag"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 9,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Garra de Jormag pronto en el Estrecho de Gorjaescarcha! Al escuadrón, punto de ruta Earthshake <<wp:Earthshake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Fase 1: muro de hielo",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruir el muro de hielo y golpear al dragón durante el breve aturdimiento. Lejos del suelo helado; armas de largo alcance o la bazuca del Pacto."
+            }
+          ]
+        },
+        {
+          "name": "Fase 2: gólems",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bajo el 50% se estrella. Proteger a los Pact Bomb Golems para que aturdan a la Garra y golpear fuerte mientras esté aturdida."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡La Garra de Jormag ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Costa Mareasangrienta: Problema x3",
+      "pages": [
+        "Triple Trouble",
+        "Defeat the amber head of the great jungle wurm",
+        "Defeat the cobalt head of the great jungle wurm",
+        "Defeat the crimson head of the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Problema x3 (tres sierpes) pronto en la Costa Mareasangrienta! Al escuadrón en Vigilia Estuario <<wp:Firthside Vigil Waypoint>> Hace falta un grupo grande y organizado."
+            }
+          ]
+        },
+        {
+          "name": "Escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltar a los cruzados hasta cada sierpe: Yipp a Crimson, Zepp a Amber, Xutt a Cobalt. Matar huevos por el camino antes de que eclosionen."
+            }
+          ]
+        },
+        {
+          "name": "Carmesí",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Crimson: cruzar las nubes roja, amarilla y azul, ponerse en el extractor a juego para llenar las tres y quemar la sierpe."
+            }
+          ]
+        },
+        {
+          "name": "Ámbar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Amber: matar la abominación, quedarse en el círculo blanco, correr a la sierpe para ser engullido y arponear la Válvula pilórica por dentro."
+            }
+          ]
+        },
+        {
+          "name": "Cobalto",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cobalt: llevar 20 barriles de pólvora del punto marcado a la sierpe. No soltarlos antes de tiempo, desaparecen."
+            }
+          ]
+        },
+        {
+          "name": "Sincronía",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Decapitar las tres cabezas en el mismo minuto. ¡Esperar la señal antes de la última mecánica!"
+            }
+          ]
+        },
+        {
+          "name": "Cabezas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Salen las cabezas: matar la propia en 2 minutos y tomar el portal a Vigilia Estuario para el cofre."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Las tres sierpes han caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Pantano de las Centellas: Tequatl el Sombrío",
+      "pages": [
+        "Tequatl the Sunless",
+        "Defeat Tequatl the Sunless"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 3,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Tequatl el Sombrío pronto en el Pantano de las Centellas! Al escuadrón, punto de ruta Costa Astillada <<wp:Splintered Coast Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Juntarse en una pata delantera y saltar las ondas del pisotón. Matar a los resurgidos de las Hylek Turrets; quien use torreta quita las Hardened Scales."
+            }
+          ]
+        },
+        {
+          "name": "Muro de hueso",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Muro de hueso: destruirlo antes de poder dañar otra vez a Tequatl."
+            }
+          ]
+        },
+        {
+          "name": "Defensa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Vuela! Dividirse para el Megalaser y las baterías este, oeste y norte, y aguantar 2 minutos. Usar las plataformas de salto."
+            }
+          ]
+        },
+        {
+          "name": "Daño",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Láser disparado! Está aturdido y recibe mucho más daño, ¡todo ahora!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Tequatl ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sc",
+      "name": "Cala del Sol Austral: Karka Queen",
+      "pages": [
+        "Legendary Karka Queen",
+        "Defeat the Karka Queen threatening the settlements"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 2,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Karka Queen pronto en la Cala del Sol Austral! Al escuadrón, punto de ruta Islote Perlado <<wp:Pearl Islet Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Asentamientos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Despejar primero los cuatro asentamientos: la reina solo aparece cuando la Guardia del León los tenga todos."
+            }
+          ]
+        },
+        {
+          "name": "Combate",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Recoger Karka Eggs y lanzárselos para quitarle la armadura, y atacar. Apartarse de su pisotón y su carga rodante."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡La Karka Queen ha caído! A por el cofre. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

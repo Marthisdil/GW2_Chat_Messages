@@ -1,0 +1,347 @@
+{
+  "pack": "janthir-wilds",
+  "language": "de",
+  "folder": "Janthir Wilds (DE)",
+  "chains": [
+    {
+      "map": "ls",
+      "name": "Tiefland-Küste: Sleuth Brawlfields",
+      "pages": [
+        "Sleuth Brawlfields"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sleuth Brawlfields an der Tiefland-Küste: Kommt zum Zuschauen und Kämpfen in die Kodan-Arena! Kommt in den Trupp."
+            }
+          ]
+        },
+        {
+          "name": "Kämpfe",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tretet in die Arena zum Kämpfen. Übungskämpfe und Jungtier-Training wechseln sich ab, alle 3 bis 5 Minuten."
+            }
+          ]
+        },
+        {
+          "name": "Anfeuern",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Setzt euch auf einen Platz oder sprecht mit Brushing Branches für Anfeuerungs-Fertigkeiten."
+            }
+          ]
+        },
+        {
+          "name": "Finale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Barbed Vale betritt den Ring: Zeigt euer Können!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gute Kämpfe! Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "js",
+      "name": "Janthir Syntri: Of Mists and Monsters",
+      "pages": [
+        "Of Mists and Monsters"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Of Mists and Monsters in Janthir Syntri! Kommt in den Trupp, Wegmarke Geplagte Ebene <<wp:Stricken Plains Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Aufteilen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gleichmäßig aufteilen: Nord zu Decima (Kindle Barrens), Süd zu Greer (Infested Quag). Beide Titanen müssen innerhalb von 30 Sekunden sterben."
+            }
+          ]
+        },
+        {
+          "name": "Mechaniken",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Decima: mind. 3 Spieler in die grüne Linie zu den Leitern. Greer: 3 auf jeden grünen Kreis. Rot und Lila meiden; Reinigungen in den Süden bringen."
+            }
+          ]
+        },
+        {
+          "name": "Kriegsklaue-Phase",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bei 75% und 25%: Trotzleiste brechen, dann mit der Kriegsklaue gegen den Uhrzeigersinn um den Boss durch die Tore reiten."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Den Titanen bleibt das Festmahl verwehrt. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Nebelbrand-Ödland: Tal der Qual",
+      "pages": [
+        "Survey: Into the Valley of Agony"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Into the Valley of Agony (Nord-Lane, Nebelbrand-Ödland)! Kommt in den Trupp, Wegmarke Sammelpunkt der Allianz <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Eskorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt Nebel-Energie von gefallenen Gegnern, werft sie in das Jade-Konstrukt und eskortiert es durch das Tal."
+            }
+          ]
+        },
+        {
+          "name": "Finale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Je nach Verlauf: Konstrukt überladen, es gegen die Titanen am Leben halten oder Yagon und das gefangene Konstrukt besiegen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Geisterqual ist vorerst vorbei. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Nebelbrand-Ödland: Wraith's Pass",
+      "pages": [
+        "Survey: Wraith's Pass"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Wraith's Pass (mittlere Lane, Nebelbrand-Ödland)! Kommt in den Trupp, Wegmarke Sammelpunkt der Allianz <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Vorbereiten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Helft zuerst dem Vermessungsteam: Bögen und Betäubungsmittel bauen oder die Golems programmieren und zum Ruineneingang bringen."
+            }
+          ]
+        },
+        {
+          "name": "Marsch",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Findet und zerstört die Quelle des Geruchs aus dem Nebel-Abfluss."
+            }
+          ]
+        },
+        {
+          "name": "Vermessung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Letzter Schritt: Die Kreaturen für die Forschung betäuben oder das Gebiet räumen, während die Golems Proben nehmen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vermessung geschafft! Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Nebelbrand-Ödland: Blood Phenom's Corridor",
+      "pages": [
+        "Survey: The Blood Phenom's Corridor"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: The Blood Phenom's Corridor (Süd-Lane, Nebelbrand-Ödland)! Kommt in den Trupp, Wegmarke Sammelpunkt der Allianz <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Eskorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert die Priory Scholar Ciana zu den südlichen Ruinen."
+            }
+          ]
+        },
+        {
+          "name": "Mitte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dann entweder mit der Kriegsklaue Blutsteinproben erschnüffeln und Ciana bewachen oder die Scanner vor Bienen schützen und die Geister zur Ruhe bringen."
+            }
+          ]
+        },
+        {
+          "name": "Manikaz",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet Manikaz davon ab, sein Ritual zu vollenden!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Südteam hat sich im Labor eingerichtet. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bn",
+      "name": "Bava Nisos: A Titanic Voyage",
+      "pages": [
+        "A Titanic Voyage"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald A Titanic Voyage in Bava Nisos! Kommt in den Trupp, Wegmarke Mantels Ankunft <<wp:Mantle's Arrival Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Livia",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Speist Titanenbrut-Energie in Livias Zauber, dann verfolgt sie in den Titanen und besiegt Lextalion the Merciless."
+            }
+          ]
+        },
+        {
+          "name": "Organe",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf Nord, Mitte, Süd auf und meldet euch bei eurem Kontakt bereit: Die Allianz greift die Organkammern an, sobald alle drei bereit sind."
+            }
+          ]
+        },
+        {
+          "name": "Barrieren",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Brecht die Membranen: Turtle- oder Skyscale-Belagerungsschaden, oder reißt mit der Kette eurer Kriegsklaue Trümmer herunter."
+            }
+          ]
+        },
+        {
+          "name": "Angriff",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Greift North Lung, das Titanenherz und South Lung an, bevor Spectral Agony den Körper flutet."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saevus Saxum ist schwer verwundet! Treffpunkt im Perikard-Nexus. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

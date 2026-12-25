@@ -1,0 +1,404 @@
+{
+  "pack": "path-of-fire",
+  "language": "es",
+  "folder": "Path of Fire (ES)",
+  "chains": [
+    {
+      "map": "co",
+      "name": "Oasis de Cristal: Carrera del casino",
+      "pages": [
+        "Casino Blitz"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Carrera del casino pronto alrededor de Amnoon! Al escuadrón, punto de ruta Amnoon <<wp:Amnoon Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Monedas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tres rondas, 20 minutos: reunir todas las Monedas de casino posibles y vencer a los alborotadores para recuperar las robadas."
+            }
+          ]
+        },
+        {
+          "name": "Pinata",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Hay que detener la Choya Pinata antes de que escape! Cae junto a Amnoon."
+            }
+          ]
+        },
+        {
+          "name": "Cajero",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Canjear las monedas con un cajero de premios del Grand Sahil Casino."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Buena partida. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dh",
+      "name": "Tierras Altas del Desierto: tesoro enterrado",
+      "pages": [
+        "The Search for Buried Treasure"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Tesoro enterrado pronto en Tierras Altas del Desierto! Al escuadrón, punto de ruta Makali Outpost <<wp:Makali Outpost Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Cavar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hacer los eventos para los Treasure Hunting Kits y usarlos para encontrar cofres. 20 minutos."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tesoro encontrado. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "er",
+      "name": "La Ribera del Elon: Path to Ascension",
+      "pages": [
+        "The Path to Ascension"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Roca del Augurio"
+        },
+        {
+          "segment": 2,
+          "label": "Álter ego"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Path to Ascension pronto en La Ribera del Elon! Al escuadrón, punto de ruta Augury's Shadow <<wp:Augury's Shadow Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kaidenna",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ayudar a Kaidenna a lograr magia de los Olvidados, mantener Second Camp contra los Marcados y llevar la magia al teletransporte del Augurio."
+            }
+          ]
+        },
+        {
+          "name": "Josso",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar al Josso Essher marcado en la Ascension Chamber para abrir la Roca del Augurio."
+            }
+          ]
+        },
+        {
+          "name": "Magia salvaje",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dispersar la magia salvaje que escapa de la Roca del Augurio."
+            }
+          ]
+        },
+        {
+          "name": "Álter ego",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Desplazarse fuera de la realidad para luchar contra el álter ego enloquecido."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Roca del Augurio vuelve a estar en calma. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "La Desolación: Fauces de Tormento",
+      "pages": [
+        "Maws of Torment"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Fauces de Tormento pronto! Al escuadrón, punto de ruta Tierras Oscuras <<wp:The Darklands Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Debilitar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Debilitar las defensas de las Fauces oeste, norte y este."
+            }
+          ]
+        },
+        {
+          "name": "Demoledores",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltar a los tres a la vez: Sola al portal oeste, Afia al norte, Folke al este. Hay que dividirse en tres grupos."
+            }
+          ]
+        },
+        {
+          "name": "Demoledor",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Matar al Legendary Forged Demolisher fuera de Torment's Watch!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Los portales están cerrados. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "La Desolación: Alzamiento de junundu",
+      "pages": [
+        "Junundu Rising"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Alzamiento de junundu pronto! Al escuadrón: Guarida de los Olvidados <<wp:Lair of the Forgotten Waypoint>> y a oír el plan de los fantasmas en Wayward Watch."
+            }
+          ]
+        },
+        {
+          "name": "Cristales",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Recoger cristales de azufre para los cebos de junundu de Chessa, Kane y Larano."
+            }
+          ]
+        },
+        {
+          "name": "Sierpes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montar en los junundu y destruir los trabuquetes de los Despertados y los cañones Forjados. Proteger a la última sierpe."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Wayward Watch está a salvo. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Dominio de Vabbi: Forjado con fuego",
+      "pages": [
+        "Forged with Fire"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Forjado con fuego pronto en La Fundición! Al escuadrón, punto de ruta Palacio de Vehjin <<wp:Vehjin Palace Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Cañonazos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar a los sacerdotes de Balthazar que alimentan las baterías de cañones y destruirlas."
+            }
+          ]
+        },
+        {
+          "name": "Comandante",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar al campeón Forged Commander."
+            }
+          ]
+        },
+        {
+          "name": "Sabuesos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Matar a los sabuesos legendarios Temar y Tegon!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Fundición es nuestra por ahora. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dv",
+      "name": "Dominio de Vabbi: La ira de la serpiente",
+      "pages": [
+        "Serpents' Ire"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡La ira de la serpiente pronto en la Marca! Al escuadrón, punto de ruta Market Ruins <<wp:Market Ruins Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Zelotes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar Marcados veteranos o superiores para hacer salir a los cinco zelotes (30 minutos). Luego vencerlos en la Gran Corte de Sebelkeh. El CC importa."
+            }
+          ]
+        },
+        {
+          "name": "Jefes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Primero Ysshi Hessani (revive a Pek Rakt Grag). Cambiar cuerpo a cuerpo y distancia cuando resista; matar las chispas cuando sea invulnerable."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Marca está en calma. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

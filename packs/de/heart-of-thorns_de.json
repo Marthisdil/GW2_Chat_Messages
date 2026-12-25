@@ -1,0 +1,381 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "771dc14af09421ef",
+                                        "name":  "Heart of Thorns (DE)",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "4df658a00b5cda1d",
+                                                             "name":  "Grasgrüne Schwelle: Nachtbosse",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1052
+                                                                         ],
+                                                             "chain_note":  "Paket Heart of Thorns (DE): Grasgrüne Schwelle: Nachtbosse (Grasgrüne Schwelle, Karte 1052).\nNachtbeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nKronendach-Bosse (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Night and the Enemy 3066917, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "1d0a0a1750801e82",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Nacht-Meta (Grasgrüne Schwelle)! Kommt in den Trupp, Treffpunkt Pact Encampment [&BAgIAAA=]."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0298ceb7d7ffcefb",
+                                                                                  "name":  "Nacht: Sammelpunkte",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Es ist Nacht: Verteilt euch in kleinen Gruppen. Sammelpunkte halten und ausbauen, Soldaten eskortieren, Pact Supplies bringen und verlorene Punkte von den Mordrem zurückholen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ff871070921cc223",
+                                                                                  "name":  "Bosse: aufteilen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Die Helikopter sind bereit! Teilt euch auf, eine Gruppe pro Kronendach-Boss. Nehmt den Pact Chopper an einem Sammelpunkt, den wir halten.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "1cb53a1295e26d85",
+                                                                                  "name":  "Bosse: Wegmarken",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Gwyllion: Faren's Flyer [&BO8HAAA=] | Cotoni und Huetzi: Jaka Itzel [&BOAHAAA=] | Tetrad: Mellaggan's Valor [&BNUHAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Wyvern Matriarch: Pact Encampment [&BAgIAAA=] | Wyvern Patriarch: Shipwreck Peak [&BN4HAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "479dfdc05e0addcb",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Alle Kronendach-Bosse sind tot! Bleibt bis Tagesanbruch auf der Karte für die Belohnung. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "7b00fa0010c9f731",
+                                                             "name":  "Güldener Talkessel: Tarir",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1043
+                                                                         ],
+                                                             "chain_note":  "Paket Heart of Thorns (DE): Güldener Talkessel: Tarir (Güldener Talkessel, Karte 1043).\nPylonen beginnen (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nRankenkraken (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Defending Tarir 3221794, Battle in Tarir 3221790, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "896523e6a0437e43",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Meta (Güldener Talkessel, Tarir)! Kommt in den Trupp, Treffpunkt Forgotten City [&BMYHAAA=]."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "de277e734549266e",
+                                                                                  "name":  "Pylonen: Außenposten",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Pylonen: Helft an allen vier Außenposten, die Pylonen aufzuladen. Nord [&BN0HAAA=] Ost [&BGwIAAA=] Süd [&BAIIAAA=] West [&BAYIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5e8d056ab7f6599b",
+                                                                                  "name":  "Prüfungen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Pylonen fertig! Macht die Prüfungen der Verzauberten Rüstung an den Außenposten, dann geht zu eurem Tor.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "83dd1699830a6ef2",
+                                                                                  "name":  "Rankenkraken: Tore",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Rankenkraken: Wählt ein Tor und bleibt dort. Nord [&BN0HAAA=] Ost [&BGwIAAA=] Süd [&BAIIAAA=] West [&BAYIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "199ba44451beac0f",
+                                                                                  "name":  "Rankenkraken: Tor-Tipps",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Nord: Herbizid-Sprüher und Geschütze. Ost: gleiten und Exalted Bombs abwerfen. Süd: Exalted Explosives mit Rückstoß, Schleudern oder Heranziehen bewegen. West: werdet Sporling.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "aabb759a9caef7c9",
+                                                                                  "name":  "Zeitlimit",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Der erste Rankenkraken ist tot! Die anderen drei müssen in 2 Minuten sterben, sonst heilen sie sich wieder.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "b63b8d4e005e1a24",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tarir ist sicher! Danke fürs Mitmachen, alle zusammen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "02a1c2414b96ce86",
+                                                             "name":  "Verschlungene Tiefen: Chak Gerent",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1045
+                                                                         ],
+                                                             "chain_note":  "Paket Heart of Thorns (DE): Verschlungene Tiefen: Chak Gerent (Verschlungene Tiefen, Karte 1045).\nChak Gerent (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: King of the Jungle 3208196, Rata Novus Lane 3200389, Nuhoch Lane 2973300, Ogre Lane 2556488, SCAR Lane 2584298, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "2cf8941b81059f1b",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Chak Gerent in den Verschlungenen Tiefen! Kommt in den Trupp: vier Lanes (Rata Novus, Nuhoch, Ogre, SCAR), je etwa 15 Leute."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ce77339fed061037",
+                                                                                  "name":  "Lanes: aufteilen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Teilt euch auf die vier Lanes auf, je etwa 15. Zentrale Wegmarke: Zusammenfluss der Ley-Linien [&BPUHAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Lanes: Rata Novus [&BAMIAAA=] Nuhoch [&BAwIAAA=] Ogre [&BMwHAAA=] SCAR [&BAAIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a6dd12195aa3e6ed",
+                                                                                  "name":  "Gerent anlocken",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Lockt den Gerent heraus: Ogre zerbrechen Eier, Nuhoch zertreten Knoten, Rata Novus laden die Golems, SCAR verteidigen den Megathumper. Ein paar je Lane halten die Chak von der Kanone fern.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "70207cf669766369",
+                                                                                  "name":  "Schaden",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Der Gerent ist 3 Minuten oben: alles an Schaden auf ihn! Achtet auf die Rückstöße und bleibt aus den lila Wolken.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "49950cf974e4ed42",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Chak Gerent ist tot! Das Portal zum Widerstand des Drachen nahe dem Zusammenfluss der Ley-Linien ist eine Weile offen. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "dde91cc54530e8dd",
+                                                             "name":  "Widerstand des Drachen",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1041
+                                                                         ],
+                                                             "chain_note":  "Paket Heart of Thorns (DE): Widerstand des Drachen (Widerstand des Drachen, Karte 1041).\nBeginn (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Advancing on the Blighting Towers 3066822, Dragon's Stand (meta event) 3206342, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-19 20:00 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "af566af02d994809",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Meta (Widerstand des Drachen)! Kommt in den Trupp am Basislager des Pakts [&BBAIAAA=]. Drei Lanes brauchen je 5+ Leute zum Start."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9c102193a1e821c2",
+                                                                                  "name":  "Lanes: aufteilen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Teilt euch auf 3 Lanes auf, je 5+ pro Taktiker: Nord Jazmei, Mitte Dutch, Süd Ranara. Macht die Helfer-Events, dann eskortiert die Truppen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Nord: Basislager des Pakts [&BBAIAAA=] Mitte und Süd: Pact Base Camp Southern [&BHoIAAA=]",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "afb9b363db9fa09b",
+                                                                                  "name":  "Lanes: Eskorte",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Eskortiert die Truppen zum nächsten Lager und tötet den Mordrem Spitfire dort. Wenn der Lane-Kommandant kommt, tötet ihn, bevor er die Truppen erreicht.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "3e1fb94ba4a38860",
+                                                                                  "name":  "Türme",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "An den Blighting Towers: kleine Gruppe auf den Boss, der Rest umrundet den Turm und hält alle 3 Ley-Linien-Energiesammler zerstört. Solange einer steht, ist der Boss immun.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "35379eac3fde9d74",
+                                                                                  "name":  "Schlund: Inseln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Mouth of Mordremoth! Verteilt euch auf die Inseln: Zerstört die Disruption Pods und das Rankenwachstum, trefft Kopf und Körper.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "55a904aa0c6146d4",
+                                                                                  "name":  "Schlund: Mörser",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Er beißt in eine Plattform! Eine Gruppe betäubt ihn, der Rest holt Mörser aus dem abgestürzten Helikopter und bombardiert ihn von oben.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "47c68a009d7038c9",
+                                                                                  "name":  "Schlund: Schlingen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Zwei Inseln sind umschlungen! Tötet die Champions darin schnell, allein gelassen werden sie stärker.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c2ff4d433957de6f",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Der Mouth of Mordremoth ist tot! Holt die Kisten, die Karte schließt in 25 Minuten. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

@@ -77,8 +77,8 @@ them into chat for you, from a hotkey, a menu or a button.
 - **Ready-made packs:** 12
   [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) with 117
   chains for the game's meta events and world bosses, from core Tyria to Visions of Eternity,
-  with callouts and waypoint links. They're in English, and they're files you download and
-  import.
+  with callouts and waypoint links. They're in English, German, French and
+  Spanish, and they're files you download and import.
 
 ### Scheduled macros
 

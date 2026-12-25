@@ -1,0 +1,497 @@
+{
+  "pack": "icebrood-saga",
+  "language": "fr",
+  "folder": "The Icebrood Saga (FR)",
+  "chains": [
+    {
+      "map": "gv",
+      "name": "Vallée de Grothmar : Cérémonie de la flamme sacrée",
+      "pages": [
+        "Ceremony of the Sacred Flame"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cérémonie de la flamme sacrée bientôt en Vallée de Grothmar ! Rejoignez l'escouade à l'effigie du Camp de la Légion de la Flamme, point de passage Forêt de Dalada <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Élémentaire",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Blessez l'élémentaire de feu champion pour que la Légion de la Flamme draine son pouvoir. Un gros CC au début (saut du springer) aide."
+            }
+          ]
+        },
+        {
+          "name": "Torches",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Portez la flamme : allumez la torche au brasero et lancez-la devant avant qu'elle s'éteigne ; le joueur suivant l'allume dans le feu."
+            }
+          ]
+        },
+        {
+          "name": "Effigie",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Allumez l'effigie avant le lever du soleil !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "L'effigie brûle. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Vallée de Grothmar : Sanctuaire de la légende funeste",
+      "pages": [
+        "The Haunting of Doomlore Shrine"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sanctuaire de la légende funeste bientôt en Vallée de Grothmar ! Rejoignez l'escouade, point de passage Forêt de Dalada <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Escorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escortez le chamane au Sanctuaire de la légende funeste."
+            }
+          ]
+        },
+        {
+          "name": "Invocation",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Défendez le chamane de la Légion de la Flamme pendant qu'il invoque Murakai, Doomlore's Bane."
+            }
+          ]
+        },
+        {
+          "name": "Murakai",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez Murakai !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le sanctuaire est sûr pour le moment. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Vallée de Grothmar : Ooze Pit Trials",
+      "pages": [
+        "The Ooze Pit Trials"
+      ],
+      "schedule": [
+        {
+          "segment": 3,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ooze Pit Trials bientôt ! Rejoignez l'escouade, point de passage Wardowns <<wp:Wardowns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Serment",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Engagez-vous sur une voie (Cendre, Sang ou Fer) auprès de son capitaine ou soldat à l'entrée de la voie."
+            }
+          ]
+        },
+        {
+          "name": "Épreuves",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Finissez les deux épreuves de votre voie : points de contrôle et puits de poison, remplir la conduite d'huile ou nettoyer les limons et les obstacles."
+            }
+          ]
+        },
+        {
+          "name": "Champion",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez le grand champion limon (un autre ennemi apparaît si une légion a échoué)."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Épreuves terminées. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Vallée de Grothmar : Un concert qui restera dans les annales",
+      "pages": [
+        "A Concert for the Ages"
+      ],
+      "schedule": [
+        {
+          "segment": 4,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Un concert qui restera dans les annales bientôt au Roc, à l'est de Wardowns <<wp:Wardowns Waypoint>> Rejoignez l'escouade et profitez du spectacle !"
+            }
+          ]
+        },
+        {
+          "name": "Mini-événements",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gardez le public sur le spectacle : faites les mini-événements dès qu'ils apparaissent et tuez les Crazed Fans avant qu'ils n'abattent le groupe."
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stoppez le final devenu fou et occupez-vous de Pyrotorrick !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Quel spectacle ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Frontière de Bjora : Champion du dragon des glaces",
+      "pages": [
+        "Champion of the Ice Dragon"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Drakkar bientôt à la Frontière de Bjora ! Rejoignez l'escouade, point de passage Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Repaire",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Suivez Jhavi dans le repaire de Drakkar."
+            }
+          ]
+        },
+        {
+          "name": "Drakkar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Affrontez Drakkar et tuez les champions Eagle, Ox et Wolverine. Limite de 35 minutes."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les murmures se sont tus. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Frontière de Bjora : Tempêtes hivernales",
+      "pages": [
+        "Storms of Winter"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Fort de Jora"
+        },
+        {
+          "segment": 3,
+          "label": "Éclats"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Tempêtes hivernales bientôt au Fort de Jora ! Rejoignez l'escouade, point de passage Fort de Jora <<wp:Jora's Keep Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Préparatifs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montez les défenses du fort : les feux de joie ôtent les charges de gel et les charrettes à flèches touchent les ennemis."
+            }
+          ]
+        },
+        {
+          "name": "Sanctuaires",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Écartez les ennemis des sanctuaires de Raven pour que Weibe charge. Tuez les capteurs, fermez les portails, ignorez les bombardiers."
+            }
+          ]
+        },
+        {
+          "name": "Éclats",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous nord, sud et ouest : détruisez les trois éclats corrompus et les neuf balistes svanir."
+            }
+          ]
+        },
+        {
+          "name": "Construction",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ralentissez la construction de glace sur la route, tirez les chaînes et tuez les champions."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le blizzard est passé, Raven protège le fort. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Côte de Bruinebois : sud (Cri de guerre)",
+      "pages": [
+        "Battle Cry",
+        "Vloxen Mine (meta event)",
+        "Fort Defiance (meta event)",
+        "Leadfoot Village (meta event)",
+        "Petraj Overlook (meta event)",
+        "Port Cascadia (meta event)",
+        "Lighthouse Point (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sud de Bruinebois (Cri de guerre) ! Rejoignez l'escouade et choisissez un côté, Ouest (Mine de Vlox) ou Est (Belvédère de Petraj). Base Camp <<wp:Base Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Ouest",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ouest : Mine de Vlox, puis Fort Défiance, puis Village Piedplombé. Montez le moral des troupes avec des événements, puis attaquez."
+            }
+          ]
+        },
+        {
+          "name": "Est",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Est : Belvédère de Petraj, puis Port de Cascadia, puis Pointe du phare. Montez le moral des troupes, puis attaquez."
+            }
+          ]
+        },
+        {
+          "name": "Défense",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les bases tenues sont assiégées : défendez-les jusqu'au repli de l'Empire vers la Croisée du Loup."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les deux côtés se rejoignent au pont de la Croisée du Loup : foncez ! Merci à tous."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Côte de Bruinebois : nord",
+      "pages": [
+        "Alluring Sabotage",
+        "Assault on the Frost Citadel"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Nord de Bruinebois ! Rejoignez l'escouade, point de passage Forward Camp <<wp:Forward Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tribuns",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Passez la Croisée du Loup, puis faites sortir et tuez les quatre tribuns de l'Empire pour prendre leurs régions."
+            }
+          ]
+        },
+        {
+          "name": "Citadelle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Citadelle du givre : prenez les zones d'atterrissage, construisez les engins de siège, ouvrez la porte au canon."
+            }
+          ]
+        },
+        {
+          "name": "Hangar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Détruisez Porteruine dans le hangar, puis les machines de la salle de conversion."
+            }
+          ]
+        },
+        {
+          "name": "Fuite",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Aidez vos alliés à fuir avant que la citadelle s'écroule !"
+            }
+          ]
+        },
+        {
+          "name": "Griffe de Jormag",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Griffe de Jormag : 20 minutes pour la chasser de la flèche, puis achevez-la dans le canyon."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Griffe est abattue. Prenez vos récompenses avant la tempête. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

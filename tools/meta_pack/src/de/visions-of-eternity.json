@@ -1,0 +1,256 @@
+{
+  "pack": "visions-of-eternity",
+  "language": "de",
+  "folder": "Visions of Eternity (DE)",
+  "chains": [
+    {
+      "map": "ss",
+      "name": "Strand der Wracks: Hammerhart Rumble",
+      "pages": [
+        "Hammerhart Rumble!"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Hammerhart Rumble in der Drallsenke! Kommt in den Trupp bei Pub Canach <<wp:Pub Canach Waypoint>> Der \"Found\"-Teleporter im Lagerraum des Pubs bringt euch schnell hin."
+            }
+          ]
+        },
+        {
+          "name": "Polarität",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jessica und Jimmy teilen eine Lebensleiste. Prüft eure Magnetladung (Plus oder Minus) und nehmt den passenden Teleporter: Die falsche Ladung macht keinen Schaden."
+            }
+          ]
+        },
+        {
+          "name": "Wechsel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eure Ladung wechselt alle 25%: Arenen tauschen und die Trotzleisten der zwei Leiterkuppeln in der Mitte brechen."
+            }
+          ]
+        },
+        {
+          "name": "Letztes Gefecht",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bei 25% kommen beide Bosse zurück in die mittlere Arena. Achtet auf den Timer: Läuft er ab, ins Wasser springen, bevor die Maschine explodiert."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Hammerharts sind besiegt! Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Sternenlicht-Gehölz: Secrets of the Weald",
+      "pages": [
+        "Secrets of the Weald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Secrets of the Weald am Kloster der Sterne! Kommt in den Trupp bei Priory Expedition <<wp:Priory Expedition Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Excavators",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf den Nord-, Ost- und Süd-Excavator auf. Steht im rotierenden blauen Feld, um sie zu treffen. Trotzleiste bei 50% brechen, Golems bei 75% und 25% töten."
+            }
+          ]
+        },
+        {
+          "name": "Excavator-Timing",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle drei Excavators müssen innerhalb von 30 Sekunden nach dem ersten sterben, sonst reparieren sie sich. Bei wenig Leben halten und gemeinsam fertig machen."
+            }
+          ]
+        },
+        {
+          "name": "Seneschal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllian: Wer zum Hasen wird, springt und sammelt die schwebenden Kugeln, dann brecht ihre Trotzleiste."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Secrets of the Weald geschafft! Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "eg",
+      "name": "Ewigkeitsgarten: Shackles of the Ancients",
+      "pages": [
+        "Shackles of the Ancients"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Shackles of the Ancients in Ewigkeitsgarten! Kommt in den Trupp, wir sammeln uns in Pilgersruh <<wp:Pilgrim's Rest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Schmiede",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf die West-, Nord- und Ostkammer auf: Erobert und haltet alle drei, dann tötet die Inquestur-Champions."
+            }
+          ]
+        },
+        {
+          "name": "Reparaturen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Repariert die West-, Süd- und Ost-Leitung, dann versammelt euch in der Mitte der Schmiede und zerstört die Ketten des All Seer."
+            }
+          ]
+        },
+        {
+          "name": "Der All Seer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Befreit Seelen aus den Reliquienschreinen und tötet die verstärkten Kreaturen, um die sechs Ketten zu durchtrennen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der All Seer ist bezwungen. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lh",
+      "name": "Leyquellen-Senke: Depths of Cruelty",
+      "pages": [
+        "Depths of Cruelty"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Depths of Cruelty in der Leyquellen-Senke! Kommt in den Trupp bei der Halle des Zusammenbaus <<wp:Hall of Assemblage Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Risse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Drei Gruppen: Adyton des Altmeisters <<wp:Doyen's Adytum Waypoint>>, Auguratorium und Ley-Hauptverteiler. Erobert an eurem Ort die drei Zonen."
+            }
+          ]
+        },
+        {
+          "name": "Golem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet euren Riss, während die anderen den Golem im Navarium-Kern bekämpfen. Er wirft die Arena bei 75% und 50% raus: nachrücken. Bei 25% kommen alle."
+            }
+          ]
+        },
+        {
+          "name": "Experimente",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "In 2 Gruppen für die mittleren Plattformen: Project 5388 und Subject Gamma. Dann befreit die Gefangenen."
+            }
+          ]
+        },
+        {
+          "name": "Kuda",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Auf zur oberen Plattform zu Kuda und ihrer Schöpfung!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kuda ist besiegt! Die Karte schließt bald: Beute holen und gehen. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

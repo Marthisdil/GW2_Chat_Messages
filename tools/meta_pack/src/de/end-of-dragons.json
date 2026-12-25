@@ -1,0 +1,440 @@
+{
+  "pack": "end-of-dragons",
+  "language": "de",
+  "folder": "End of Dragons (DE)",
+  "chains": [
+    {
+      "map": "sp",
+      "name": "Provinz Seitung: Ätherklingen-Angriff",
+      "pages": [
+        "Aetherblade Assault"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Ätherklingen-Angriff in der Provinz Seitung! Kommt in den Trupp, Wegmarke Daigo-Bezirk <<wp:Daigo Ward Waypoint>> Die Jade-Kanone nordwestlich davon bringt euch zu den Kämpfen."
+            }
+          ]
+        },
+        {
+          "name": "Drei Fronten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf: Shinota-Küste, Haiju-Ebene und Haiju-Lagune. Stoppt die Plünderer, zerstört die Kanonen an der Absturzstelle, dann tötet den Anführer."
+            }
+          ]
+        },
+        {
+          "name": "Renyak",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle zum Aetherblade-Versteck: Besiegt Renyak in 10 Minuten!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Aetherblade sind geschlagen. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "nkc",
+      "name": "Stadt Neu-Kaineng: Kaineng-Energieausfall",
+      "pages": [
+        "Kaineng Blackout"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Kaineng-Energieausfall! Kommt in den Trupp, Wegmarke Ministeriumsviertel <<wp:Ministry Ward Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Stromzonen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "10 Minuten, um alle 7 Stromzonen zu stabilisieren: Verteilt euch und macht die Events in jedem Bezirk."
+            }
+          ]
+        },
+        {
+          "name": "Labore",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf die zwei Labore auf: Im Norden die Techniker verteidigen, im Süden den Batteriediebstahl stoppen."
+            }
+          ]
+        },
+        {
+          "name": "Sicherungen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Yao und Mizuki drängen die Verderbnis zu den Umspannwerken: aufteilen, sie eskortieren, die Sicherungskästen erobern und halten (16 Minuten)."
+            }
+          ]
+        },
+        {
+          "name": "Kraftwerk",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reinigt das Kraftwerk von der Verderbnis, bevor sie entkommt (15 Minuten)!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Stadt hat wieder Strom. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ew",
+      "name": "Die Echowald-Wildnis: Bandenkrieg",
+      "pages": [
+        "The Gang War of Echovald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Bandenkrieg von Echovald! Kommt in den Trupp, Wegmarke Kropa <<wp:Kropa Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Außenposten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Befreit Kropa Village, dann teilt euch auf Teleri, Karstadt und Goa auf. Alle Außenposten in 20 Minuten."
+            }
+          ]
+        },
+        {
+          "name": "Schrottplatz",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle zum Xunlai-Jade-Schrottplatz: Haltet beide Banden davon ab, ihn zu erobern, und tötet ihre Leutnants."
+            }
+          ]
+        },
+        {
+          "name": "Prototyp XJ-1",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Prototyp XJ-1 (15 Minuten). Vor seinem Händeklatschen hinter einen Schrotthaufen: Das Klatschen tötet."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Echovald hat vorerst Frieden. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ew",
+      "name": "Die Echowald-Wildnis: Aspenwood",
+      "pages": [
+        "Use the siege turtles to destroy the shield generators as you fight through the fort"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Aspenwood (zu Beginn der Nacht in Cantha)! Kommt in den Trupp, Wegmarke Jade Gate <<wp:Jade Gate Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Belagerungsschildkröten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Kämpft euch mit den Siege Turtles durch das Fort: drei Paare Schildgeneratoren, 15 Minuten bis zum Not-Aus."
+            }
+          ]
+        },
+        {
+          "name": "Außen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört beide Generatoren draußen."
+            }
+          ]
+        },
+        {
+          "name": "Hof und Inneres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dann beide Generatoren im Hof, dann beide drinnen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Aspenwood ist geschafft. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "de",
+      "name": "Drachen-Ende: Die Schlacht ums Jademeer",
+      "pages": [
+        "Preparations: North",
+        "The Battle for the Jade Sea"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Vorbereitung"
+        },
+        {
+          "segment": 3,
+          "label": "Jademeer"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Jademeer im Drachen-Ende! Jetzt in den Trupp und Vorbereitungs-Events in Nord, Mitte und Süd machen: Jedes gibt einen Stapel für die Schlusskisten."
+            }
+          ]
+        },
+        {
+          "name": "Treffen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Treffpunkt Jade Quarry <<wp:Jade Quarry Waypoint>> Feuertrupps: Ost, Mitte, West (mind. 5 je Leiter). Bringt Alacrity, Might und Quickness mit."
+            }
+          ]
+        },
+        {
+          "name": "Eskorten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert euer Team zum Außenposten, tötet den Void und den Salzgischt-Drachen und zerstört die Void-Schilde (Siege Turtles helfen). Trotzleisten brechen!"
+            }
+          ]
+        },
+        {
+          "name": "Ausbrüche",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reinigt die Void-Ausbrüche: Ost und West aufteilen, dann alle nach Branded Rise. Werft die Void-Magie in die prismatischen Kristalle."
+            }
+          ]
+        },
+        {
+          "name": "Kristalle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ladet alle fünf Kristalle am Erntetempel innerhalb einer Minute auf. Obere Plattform fängt, untere tötet und wirft."
+            }
+          ]
+        },
+        {
+          "name": "Soo-Won",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Per Seilrutsche den Erntetempel hinauf und gegen Soo-Won kämpfen. Viel Glück!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Jademeer hat Frieden. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gd",
+      "name": "Gyala-Senke: Die Jadekrise",
+      "pages": [
+        "The Jade Crisis"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Die Jadekrise in der Gyala-Senke! Kommt in den Trupp und hört Chul-Moos Bitte, Wegmarke Jadepillar Point <<wp:Jadepillar Point Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Jadesäulen-Punkt",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nehmt die Basis am Jadesäulen-Punkt ein und besiegt den erzürnten Hauptmann."
+            }
+          ]
+        },
+        {
+          "name": "Höhlen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf: Yao eskortieren (Mal-Chin) und Rama und Gorrik eskortieren, um Behemoth's Gap zu erobern."
+            }
+          ]
+        },
+        {
+          "name": "Jadebecken",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Oni-Lästerer, eskortiert Rama und erobert Luxon Terminus."
+            }
+          ]
+        },
+        {
+          "name": "Die Tiefe",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Geht tiefer in die Mine und tötet den gierigen Wanderer!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Räumt die letzten Gefahren in der Tiefe, bevor die Karte schließt. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ar",
+      "name": "Arborstein: Club Canach",
+      "pages": [
+        "Club Canach (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Spiele im Club Canach in Arborstein! Kommt in den Trupp, Wegmarke Club Canach <<wp:Club Canach Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Moa-Rennen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ratet, welcher Mini-Moa gewinnt, und feuert ihn an!"
+            }
+          ]
+        },
+        {
+          "name": "Münzen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sammelt so viele Münzen wie möglich, bevor die Zeit abläuft!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gut gespielt! Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

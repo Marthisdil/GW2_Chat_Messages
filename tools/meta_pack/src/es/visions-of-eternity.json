@@ -1,0 +1,256 @@
+{
+  "pack": "visions-of-eternity",
+  "language": "es",
+  "folder": "Visions of Eternity (ES)",
+  "chains": [
+    {
+      "map": "ss",
+      "name": "Litoral del Naufragio: Hammerhart Rumble",
+      "pages": [
+        "Hammerhart Rumble!"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Hammerhart Rumble pronto en Hondonadas Retorcidas! Al escuadrón en Pub Canach <<wp:Pub Canach Waypoint>> El teletransporte \"Found\" del almacén del pub lleva rápido."
+            }
+          ]
+        },
+        {
+          "name": "Polaridad",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jessica y Jimmy comparten una barra de vida. Hay que mirar la carga magnética (más o menos) y tomar el teletransporte correcto: la carga errónea no hace daño."
+            }
+          ]
+        },
+        {
+          "name": "Cambios",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La carga cambia cada 25%: cambiar de arena y romper las barras de desafío de las dos cúpulas de conductos del centro."
+            }
+          ]
+        },
+        {
+          "name": "Último asalto",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Al 25% los dos jefes vuelven a la arena central. Vigilar el cronómetro: al llegar a cero, saltar al agua antes de que la máquina explote."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Los Hammerharts han caído! ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Bosquezuelo Estelar: Secretos del bosquezuelo",
+      "pages": [
+        "Secrets of the Weald"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Secretos del bosquezuelo pronto en el Claustro de las Estrellas! Al escuadrón en Priory Expedition <<wp:Priory Expedition Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Excavators",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Repartirse entre los Excavators norte, este y sur. Ponerse en el campo azul giratorio para dañarlos. Romper desafío al 50%, matar gólems al 75% y 25%."
+            }
+          ]
+        },
+        {
+          "name": "Tiempo de los Excavators",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Los tres Excavators deben morir en los 30 segundos tras el primero, o se reparan. Dejarlos con poca vida y rematar a la vez."
+            }
+          ]
+        },
+        {
+          "name": "Senescal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllian: quien se convierta en conejo, que salte a por los orbes flotantes; luego, romper su barra de desafío."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Secretos del bosquezuelo completado! ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "eg",
+      "name": "Jardín de la Eternidad: Cadenas ancestrales",
+      "pages": [
+        "Shackles of the Ancients"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Cadenas ancestrales pronto en el Jardín de la Eternidad! Al escuadrón, reunión en Descanso del Peregrino <<wp:Pilgrim's Rest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "La Forja",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Repartirse entre las cámaras oeste, norte y este: capturar y mantener las tres y matar a los campeones de la Inquisa."
+            }
+          ]
+        },
+        {
+          "name": "Reparaciones",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Reparar los conductos oeste, sur y este, reunirse en el centro de la forja y destruir las cadenas del All Seer."
+            }
+          ]
+        },
+        {
+          "name": "El All Seer",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Liberar almas de los relicarios y matar a las criaturas mejoradas para cortar las seis cadenas."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "El All Seer está sometido. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "lh",
+      "name": "Hondonadas del Manantial de Ley: Profundidades de la crueldad",
+      "pages": [
+        "Depths of Cruelty"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Profundidades de la crueldad pronto en Hondonadas del Manantial de Ley! Al escuadrón en la Sala de Asamblea <<wp:Hall of Assemblage Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Grietas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "En 3: Adytum del Decano <<wp:Doyen's Adytum Waypoint>>, Auguratorium y Distribuidor de Ley. Capturar las tres zonas de cada lugar."
+            }
+          ]
+        },
+        {
+          "name": "Gólem",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mantener la grieta mientras otros luchan con el gólem en el Núcleo Navarium. Expulsa la arena al 75% y 50%: hay que relevarse. Todos al 25%."
+            }
+          ]
+        },
+        {
+          "name": "Experimentos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "En 2 para las plataformas centrales: Project 5388 y Sujeto gamma. Luego rescatar a los cautivos."
+            }
+          ]
+        },
+        {
+          "name": "Kuda",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡A la plataforma superior a por Kuda y su creación!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Kuda ha caído! El mapa se cierra pronto: recoger el botín y salir. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,483 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "e43ca0a6c308f2b4",
+                                        "name":  "Path of Fire (ES)",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "c49e9adbc1cb17a1",
+                                                             "name":  "Oasis de Cristal: Carrera del casino",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1210
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): Oasis de Cristal: Carrera del casino (Oasis de Cristal, mapa 1210).\nInicio (UTC): 00:05 02:05 04:05 06:05 08:05 10:05 12:05 14:05 16:05 18:05 20:05 22:05\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Casino Blitz 3066785, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5a792caef3525d09",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡Carrera del casino pronto alrededor de Amnoon! Al escuadrón, punto de ruta Amnoon [&BLsKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "33d87b89d84ee664",
+                                                                                  "name":  "Monedas",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tres rondas, 20 minutos: reunir todas las Monedas de casino posibles y vencer a los alborotadores para recuperar las robadas.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "b1960bebe8fe99fb",
+                                                                                  "name":  "Pinata",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "¡Hay que detener la Choya Pinata antes de que escape! Cae junto a Amnoon.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "57b10c5fd674dde3",
+                                                                                  "name":  "Cajero",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Canjear las monedas con un cajero de premios del Grand Sahil Casino.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "690a1b85bb5506ad",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Buena partida. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "122422bf74c2d674",
+                                                             "name":  "Tierras Altas del Desierto: tesoro enterrado",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1211
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): Tierras Altas del Desierto: tesoro enterrado (Tierras Altas del Desierto, mapa 1211).\nInicio (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Search for Buried Treasure 3066800, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "c6a218fcebca93bb",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡Tesoro enterrado pronto en Tierras Altas del Desierto! Al escuadrón, punto de ruta Makali Outpost [&BGsKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a4259ae9c925f915",
+                                                                                  "name":  "Cavar",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Hacer los eventos para los Treasure Hunting Kits y usarlos para encontrar cofres. 20 minutos.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9991800e7d10855d",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tesoro encontrado. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "009db4955a947187",
+                                                             "name":  "La Ribera del Elon: Path to Ascension",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1228
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): La Ribera del Elon: Path to Ascension (La Ribera del Elon, mapa 1228).\nRoca del Augurio (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nÁlter ego (UTC): 01:55 03:55 05:55 07:55 09:55 11:55 13:55 15:55 17:55 19:55 21:55 23:55\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Path to Ascension 3066838, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "6cc4e1cd0bb0dabe",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡Path to Ascension pronto en La Ribera del Elon! Al escuadrón, punto de ruta Augury's Shadow [&BFMKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ec4d248a7cc11e46",
+                                                                                  "name":  "Kaidenna",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Ayudar a Kaidenna a lograr magia de los Olvidados, mantener Second Camp contra los Marcados y llevar la magia al teletransporte del Augurio.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "46d64526389eb4b9",
+                                                                                  "name":  "Josso",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Matar al Josso Essher marcado en la Ascension Chamber para abrir la Roca del Augurio.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "7c1f29ea72accc92",
+                                                                                  "name":  "Magia salvaje",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Dispersar la magia salvaje que escapa de la Roca del Augurio.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "aa3cd611cfac3bdb",
+                                                                                  "name":  "Álter ego",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Desplazarse fuera de la realidad para luchar contra el álter ego enloquecido.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "2665df91a3caafef",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Roca del Augurio vuelve a estar en calma. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "c49c5eb26d04486c",
+                                                             "name":  "La Desolación: Fauces de Tormento",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1226
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): La Desolación: Fauces de Tormento (La Desolación, mapa 1226).\nInicio (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Maws of Torment 3227783, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0b46148e32abdfe4",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡Fauces de Tormento pronto! Al escuadrón, punto de ruta Tierras Oscuras [&BKMKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "51ea0d7d606fe418",
+                                                                                  "name":  "Debilitar",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Debilitar las defensas de las Fauces oeste, norte y este.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d89cdac9ef52ac03",
+                                                                                  "name":  "Demoledores",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Escoltar a los tres a la vez: Sola al portal oeste, Afia al norte, Folke al este. Hay que dividirse en tres grupos.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "44782cafc28c8e2c",
+                                                                                  "name":  "Demoledor",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "¡Matar al Legendary Forged Demolisher fuera de Torment's Watch!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "53a49c81e8b9a7f5",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Los portales están cerrados. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "1d5c06f5b2578906",
+                                                             "name":  "La Desolación: Alzamiento de junundu",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1226
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): La Desolación: Alzamiento de junundu (La Desolación, mapa 1226).\nInicio (UTC): 00:30 01:30 02:30 03:30 04:30 05:30 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 17:30 18:30 19:30 20:30 21:30 22:30 23:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Junundu Rising 3221805, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0ac920b5872f0fb0",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡Alzamiento de junundu pronto! Al escuadrón: Guarida de los Olvidados [&BMEKAAA=] y a oír el plan de los fantasmas en Wayward Watch."
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "bfb35a6b3bf74f5d",
+                                                                                  "name":  "Cristales",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Recoger cristales de azufre para los cebos de junundu de Chessa, Kane y Larano.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "20891ab79c475ea5",
+                                                                                  "name":  "Sierpes",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Montar en los junundu y destruir los trabuquetes de los Despertados y los cañones Forjados. Proteger a la última sierpe.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "65589055fbd455db",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Wayward Watch está a salvo. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "dd18c255d5df44eb",
+                                                             "name":  "Dominio de Vabbi: Forjado con fuego",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1248
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): Dominio de Vabbi: Forjado con fuego (Dominio de Vabbi, mapa 1248).\nInicio (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Forged with Fire 3119657, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "76071f87a9e10a87",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡Forjado con fuego pronto en La Fundición! Al escuadrón, punto de ruta Palacio de Vehjin [&BO0KAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "49d0bd94735e4250",
+                                                                                  "name":  "Cañonazos",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Matar a los sacerdotes de Balthazar que alimentan las baterías de cañones y destruirlas.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e8bcf1e7b3dac4aa",
+                                                                                  "name":  "Comandante",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Matar al campeón Forged Commander.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "af4d7beb0051dfa3",
+                                                                                  "name":  "Sabuesos",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "¡Matar a los sabuesos legendarios Temar y Tegon!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "55c8ddf99648b2a0",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Fundición es nuestra por ahora. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "abb0273fc44c86e1",
+                                                             "name":  "Dominio de Vabbi: La ira de la serpiente",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1248
+                                                                         ],
+                                                             "chain_note":  "Paquete Path of Fire (ES): Dominio de Vabbi: La ira de la serpiente (Dominio de Vabbi, mapa 1248).\nInicio (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Serpents' Ire 3187821, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:08 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "76b7d29b712cea40",
+                                                                                  "name":  "Reunión",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "¡La ira de la serpiente pronto en la Marca! Al escuadrón, punto de ruta Market Ruins [&BHQKAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0153b6cac220520e",
+                                                                                  "name":  "Zelotes",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Matar Marcados veteranos o superiores para hacer salir a los cinco zelotes (30 minutos). Luego vencerlos en la Gran Corte de Sebelkeh. El CC importa.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f51a0a02290a5e4e",
+                                                                                  "name":  "Jefes",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Primero Ysshi Hessani (revive a Pek Rakt Grag). Cambiar cuerpo a cuerpo y distancia cuando resista; matar las chispas cuando sea invulnerable.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "d233546c264a086a",
+                                                                                  "name":  "Gracias",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "La Marca está en calma. ¡Gracias a todos!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

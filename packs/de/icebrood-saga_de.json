@@ -1,0 +1,602 @@
+{
+    "format":  2,
+    "saved_by":  "meta_pack 1.0",
+    "kind":  "export",
+    "root":  {
+                 "children":  [
+
+                              ]
+             },
+    "chains":  {
+                   "children":  [
+                                    {
+                                        "type":  "folder",
+                                        "id":  "4a093dbf140b4cfb",
+                                        "name":  "The Icebrood Saga (DE)",
+                                        "expanded":  true,
+                                        "children":  [
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "74c877bee91d20d6",
+                                                             "name":  "Grothmar-Tal: Zeremonie der Heiligen Flamme",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1330
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Zeremonie der Heiligen Flamme (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Ceremony of the Sacred Flame 3221792, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "47de47b4484cf364",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Zeremonie der Heiligen Flamme im Grothmar-Tal! Kommt in den Trupp am Bildnis im Lager der Flammen-Legion, Wegmarke Dalada-Wald [&BA4MAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "04a916a74b9e09ff",
+                                                                                  "name":  "Elementar",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Schadet dem Champion-Feuer-Elementar, damit die Flammen-Legion seine Kraft abzapfen kann. Ein großer CC-Treffer zu Beginn (Springer-Abstieg) hilft.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "636ef6ec1ab3134c",
+                                                                                  "name":  "Fackeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tragt die Flamme: Entzündet eure Fackel an der Feuerschale und werft sie voraus, bevor sie ausgeht; der Nächste entzündet sie im Feuer.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "45f0ecf4f990a22f",
+                                                                                  "name":  "Bildnis",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Entzündet das Bildnis vor Sonnenaufgang!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "34e8f3036beeba60",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Das Bildnis brennt. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "99a19b2f779f6e14",
+                                                             "name":  "Grothmar-Tal: Spuk am Schrein des Schicksalswissens",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1330
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Spuk am Schrein des Schicksalswissens (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Haunting of Doomlore Shrine 3221801, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "513e278f91cfeae6",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald am Schrein des Schicksalswissens im Grothmar-Tal! Kommt in den Trupp, Wegmarke Dalada-Wald [&BA4MAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "4861167b8794c288",
+                                                                                  "name":  "Eskorte",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Eskortiert den Schamanen zum Schrein des Schicksalswissens.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "498c6c141adfec7b",
+                                                                                  "name":  "Beschwörung",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Verteidigt den Schamanen der Flammen-Legion, während er Murakai, Doomlore's Bane, beschwört.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ac56d18645edd084",
+                                                                                  "name":  "Murakai",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tötet Murakai!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "a36af552a95cad15",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Der Schrein ist vorerst sicher. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "f72694b642cbe7ca",
+                                                             "name":  "Grothmar-Tal: Ooze Pit Trials",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1330
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Ooze Pit Trials (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Ooze Pit Trials 3221802, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "86b9f83adbb613fa",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Ooze Pit Trials! Kommt in den Trupp, Wegmarke Wardowns [&BPgLAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ceb6d25cb3ce5ae1",
+                                                                                  "name":  "Schwur",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Schwört euch auf eine Lane ein (Asche, Blut oder Eisen), bei dem Hauptmann oder Soldaten am Lane-Eingang.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8925a5101f4dd320",
+                                                                                  "name":  "Prüfungen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Schließt beide Prüfungen eurer Lane ab: Kontrollpunkte und Giftbrunnen, den Schacht mit Öl füllen oder Schlick und Hindernisse räumen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "5059b0343f346f2e",
+                                                                                  "name":  "Champion",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Tötet den Großchampion-Schlick (scheitert eine Legion, taucht ein anderer Gegner auf).",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "61dd522a6722dbe6",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Prüfungen geschafft. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "2cfcb24fa293d5c8",
+                                                             "name":  "Grothmar-Tal: Ein Konzert für die Ewigkeit",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1330
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Ein Konzert für die Ewigkeit (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: A Concert for the Ages 3221789, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "02e18937322aeb8f",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Ein Konzert für die Ewigkeit in der Felsspitze, östlich von Wardowns [&BPgLAAA=] Kommt in den Trupp und genießt die Show!"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e61af41abe23910f",
+                                                                                  "name":  "Mini-Events",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Haltet die Menge bei der Show: Macht die Mini-Events, sobald sie auftauchen, und tötet die Crazed Fans, bevor sie die Band erledigen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "af960c1c01c4bb56",
+                                                                                  "name":  "Finale",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Stoppt das außer Kontrolle geratene Finale und kümmert euch um Pyrotorrick!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9c8e4abc6c7de78a",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Was für eine Show! Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "cb460cd79210c224",
+                                                             "name":  "Bjora-Sümpfe: Champion des Eisdrachen",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1343
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Bjora-Sümpfe: Champion des Eisdrachen (Bjora-Sümpfe, Karte 1343).\nBeginn (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Champion of the Ice Dragon 3181481, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "06140522adf328ca",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Drakkar in den Bjora-Sümpfen! Kommt in den Trupp, Wegmarke Still Waters Speaking [&BDkMAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e266edc33fa1c0ff",
+                                                                                  "name":  "Unterschlupf",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Folgt Jhavi in Drakkars Unterschlupf.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "1c207e58fd29666b",
+                                                                                  "name":  "Drakkar",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Bekämpft Drakkar und tötet die Champions von Büffel, Eagle und Wolverine. Zeitlimit 35 Minuten.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "3eb446f9d93ff688",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Das Flüstern ist verstummt. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "29ad9c55cd19fb39",
+                                                             "name":  "Bjora-Sümpfe: Stürme des Winters",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1343
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Bjora-Sümpfe: Stürme des Winters (Bjora-Sümpfe, Karte 1343).\nJoras Feste (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nScherben (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Storms of Winter 3221799, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "0e3c57215465ab51",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Bald Stürme des Winters an Joras Feste! Kommt in den Trupp, Wegmarke Joras Feste [&BCcMAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f5517cdd51b93e41",
+                                                                                  "name":  "Vorbereiten",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Baut die Verteidigung der Feste auf: Freudenfeuer entfernen Frost-Stapel, Pfeilkarren treffen Gegner.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "ece0f4ee6e464736",
+                                                                                  "name":  "Schreine",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Haltet die Gegner von den Raven-Schreinen fern, damit Weibe laden kann. Tötet die Eroberer, schließt die Portale, ignoriert die Bomber.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "e0b4ee60927e3096",
+                                                                                  "name":  "Scherben",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Teilt euch auf Nord, Süd und West auf: Zerstört die drei verderbten Scherben und alle neun Svanir-Ballisten.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "54970a1084274931",
+                                                                                  "name":  "Konstrukt",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Bremst das Eisbrut-Konstrukt auf der Straße, zieht die Ketten und tötet die Champions.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "2dd7f09361afc6ad",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Der Schneesturm ist vorbei, Raven schützt die Feste. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "7b9503b50b074088",
+                                                             "name":  "Nieselwald-Küste: Süden (Battle Cry)",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1371
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Nieselwald-Küste: Süden (Battle Cry) (Nieselwald-Küste, Karte 1371).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "897f2c03dedbd8a5",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Nieselwald-Süden (Battle Cry)! Kommt in den Trupp und wählt eine Seite: West (Vloxen-Mine) oder Ost (Petraj-Aussichtspunkt). Base Camp [&BGQMAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9c3063785c02481e",
+                                                                                  "name":  "West",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "West: Vloxen-Mine, dann Fort Trotz, dann Bleifuß-Dorf. Hebt mit Events die Truppenmoral, dann angreifen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8d253bfbe824c5c8",
+                                                                                  "name":  "Ost",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Ost: Petraj-Aussichtspunkt, dann Kaskadia-Hafen, dann Leuchtturm-Punkt. Hebt die Truppenmoral, dann angreifen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "bf46514a22e4ce30",
+                                                                                  "name":  "Verteidigen",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Gehaltene Basen werden belagert: Verteidigt sie, bis die Oberherrschaft zur Wolfskreuzung zurückweicht.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "dc22c739386db883",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Beide Seiten treffen sich an der Brücke der Wolfskreuzung: Rüber! Danke, alle zusammen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         },
+                                                         {
+                                                             "type":  "chain",
+                                                             "id":  "1c0831dc10510b51",
+                                                             "name":  "Nieselwald-Küste: Norden",
+                                                             "expanded":  false,
+                                                             "map_ids":  [
+                                                                             1371
+                                                                         ],
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Nieselwald-Küste: Norden (Nieselwald-Küste, Karte 1371).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "children":  [
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "84801b03ec430b41",
+                                                                                  "name":  "Sammeln",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "map",
+                                                                                                    "message":  "Nieselwald-Norden! Kommt in den Trupp, Wegmarke Forward Camp [&BHIMAAA=]"
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "9a41ea3644a31937",
+                                                                                  "name":  "Tribune",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Stoßt über die Wolfskreuzung, dann lockt die vier Tribunen der Oberherrschaft heraus und tötet sie, um ihre Regionen zu erobern.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "6bea5510c3097b8f",
+                                                                                  "name":  "Zitadelle",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Frostzitadelle: Landeplätze erobern, die Belagerungsmaschinen bauen, das Tor aufschießen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "8220c672c02dfae7",
+                                                                                  "name":  "Hangar",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Zerstört den Todbringer im Hangar, dann die Maschinen in der Umwandlungskammer.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "f194bd5dfe27da13",
+                                                                                  "name":  "Flucht",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Helft euren Verbündeten zu fliehen, bevor die Zitadelle einstürzt!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "165a3da6da138f50",
+                                                                                  "name":  "Klaue von Jormag",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Klaue von Jormag: 20 Minuten, um sie vom Turm zu vertreiben, dann im Canyon erledigen.",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              },
+                                                                              {
+                                                                                  "type":  "macro",
+                                                                                  "id":  "33211e53ccbc00a7",
+                                                                                  "name":  "Danke",
+                                                                                  "lines":  [
+                                                                                                {
+                                                                                                    "channel":  "squad",
+                                                                                                    "message":  "Die Klaue ist tot. Holt eure Belohnungen vor dem Sturm. Danke, alle zusammen!",
+                                                                                                    "squad_broadcast":  false
+                                                                                                }
+                                                                                            ]
+                                                                              }
+                                                                          ]
+                                                         }
+                                                     ]
+                                    }
+                                ]
+               }
+}

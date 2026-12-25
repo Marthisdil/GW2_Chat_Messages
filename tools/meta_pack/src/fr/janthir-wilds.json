@@ -1,0 +1,347 @@
+{
+  "pack": "janthir-wilds",
+  "language": "fr",
+  "folder": "Janthir Wilds (FR)",
+  "chains": [
+    {
+      "map": "ls",
+      "name": "Côte des basses terres : Sleuth Brawlfields",
+      "pages": [
+        "Sleuth Brawlfields"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Sleuth Brawlfields à la Côte des basses terres : venez regarder et combattre dans l'arène kodan ! Rejoignez l'escouade."
+            }
+          ]
+        },
+        {
+          "name": "Matchs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Entrez dans l'arène pour combattre. Les combats d'entraînement et l'entraînement des oursons alternent, toutes les 3 à 5 minutes."
+            }
+          ]
+        },
+        {
+          "name": "Encouragements",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Asseyez-vous ou parlez à Brushing Branches pour les compétences d'encouragement."
+            }
+          ]
+        },
+        {
+          "name": "Finale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Barbed Vale entre dans l'arène : prouvez votre valeur !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beaux combats ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "js",
+      "name": "Syntri de Janthir : Of Mists and Monsters",
+      "pages": [
+        "Of Mists and Monsters"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Of Mists and Monsters bientôt à Syntri de Janthir ! Rejoignez l'escouade, point de passage Plaines affligées <<wp:Stricken Plains Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Séparation",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous à parts égales : nord vers Decima (Kindle Barrens), sud vers Greer (Infested Quag). Les deux titans doivent mourir à moins de 30 secondes d'écart."
+            }
+          ]
+        },
+        {
+          "name": "Mécaniques",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Decima : au moins 3 joueurs dans la ligne verte vers les conduits. Greer : 3 sur chaque cercle vert. Évitez le rouge et le violet ; apportez les purifications au sud."
+            }
+          ]
+        },
+        {
+          "name": "Phase razziafelis",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "À 75% et 25% : brisez la barre de défiance, puis faites le tour du boss à dos de razziafelis, sens antihoraire, par les portes."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les titans sont privés de leur festin. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Landes de Feu-de-Brume : Vallée de l'agonie",
+      "pages": [
+        "Survey: Into the Valley of Agony"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Into the Valley of Agony (voie nord, Landes de Feu-de-Brume) ! Rejoignez l'escouade : Base opérationnelle de l'alliance <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Escorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Récupérez l'énergie des Brumes des ennemis vaincus, jetez-la dans la construction de jade, puis escortez-la dans la vallée."
+            }
+          ]
+        },
+        {
+          "name": "Final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Selon la chaîne : surchargez la construction, gardez-la en vie face aux titans, ou battez Yagon et la construction capturée."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "L'agonie spectrale est passée pour l'instant. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Landes de Feu-de-Brume : Wraith's Pass",
+      "pages": [
+        "Survey: Wraith's Pass"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: Wraith's Pass (voie centrale, Landes de Feu-de-Brume) ! Rejoignez l'escouade : Base opérationnelle de l'alliance <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Préparatifs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Aidez d'abord l'équipe d'étude : fabriquez arcs et tranquillisants, ou programmez les golems et amenez-les à l'entrée des ruines."
+            }
+          ]
+        },
+        {
+          "name": "Traque",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Trouvez et détruisez la source de l'odeur du ruissellement des Brumes."
+            }
+          ]
+        },
+        {
+          "name": "Étude",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dernière étape : endormez les créatures pour la recherche, ou dégagez la zone pendant que les golems prennent des échantillons."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Étude terminée ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mb",
+      "name": "Landes de Feu-de-Brume : Blood Phenom's Corridor",
+      "pages": [
+        "Survey: The Blood Phenom's Corridor"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Survey: The Blood Phenom's Corridor (voie sud, Landes de Feu-de-Brume) ! Rejoignez l'escouade : Base opérationnelle de l'alliance <<wp:Alliance Staging Ground>>"
+            }
+          ]
+        },
+        {
+          "name": "Escorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escortez la Priory Scholar Ciana jusqu'aux ruines du sud."
+            }
+          ]
+        },
+        {
+          "name": "Milieu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ensuite, flairez les échantillons de pierre de sang avec votre razziafelis et gardez Ciana, ou protégez les scanners des abeilles et apaisez les fantômes."
+            }
+          ]
+        },
+        {
+          "name": "Manikaz",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Empêchez Manikaz de finir son rituel !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "L'équipe du sud s'est installée au laboratoire. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bn",
+      "name": "Bava Nisos : A Titanic Voyage",
+      "pages": [
+        "A Titanic Voyage"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "A Titanic Voyage bientôt à Bava Nisos ! Rejoignez l'escouade, point de passage Arrivage du Manteau <<wp:Mantle's Arrival Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Livia",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nourrissez le sort de Livia en énergie de titanspawn, puis poursuivez-la dans le titan et battez Lextalion the Merciless."
+            }
+          ]
+        },
+        {
+          "name": "Organes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Séparez-vous nord, centre et sud et dites que vous êtes prêts à votre contact : l'alliance attaque les organes quand les trois sont prêts."
+            }
+          ]
+        },
+        {
+          "name": "Barrières",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Percez les membranes : dégâts de siège en turtle ou skyscale, ou faites tomber les débris avec la chaîne de votre razziafelis."
+            }
+          ]
+        },
+        {
+          "name": "Attaque",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Attaquez le North Lung, le cœur titanesque et le South Lung avant que la Spectral Agony inonde le corps."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saevus Saxum est grièvement blessé ! Rendez-vous au Réseau du péricarde. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "pack": "living-world-season-2",
+  "language": "fr",
+  "folder": "Living World Season 2 (FR)",
+  "chains": [
+    {
+      "map": "dt",
+      "name": "Cimesèche : site du crash et tempête de sable",
+      "pages": [
+        "Crash Site (meta event)",
+        "Sandstorm!"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Site du crash"
+        },
+        {
+          "segment": 1,
+          "label": "Tempête de sable"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Cimesèche, site du crash : rejoignez l'escouade ! Aidez les Zéphyrites à monter leur faveur avant la tempête de sable. Rendez-vous à Prosperity <<wp:Prosperity Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Faveur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Faites les événements de Cimesèche : chaque succès monte le Niveau de faveur Zéphyrite (jusqu'au rang 6) avant la tempête."
+            }
+          ]
+        },
+        {
+          "name": "Tempête de sable",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tempête de sable ! Escortez Haze, faites sauter les débris, arrêtez les skritts et tuez les champions rares."
+            }
+          ]
+        },
+        {
+          "name": "Coffres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La tempête déterre des coffres verrouillés : utilisez les crochets zéphyrites."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La tempête de sable est passée. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Les Contrées sauvages d'argent : Brèche et Vinewrath",
+      "pages": [
+        "Foothold",
+        "The Breach",
+        "Mordrem Vinewrath",
+        "Time Out (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Train des Contrées d'argent ! Rejoignez l'escouade, point de passage Camp de la détermination <<wp:Camp Resolve Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Forts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Prenez les quatre forts (Pierre rouge, Indigo, Oasis bleue, Ambre) et escortez les vivres. Défendez-les et réparez les murs pour remplir la jauge du Pacte."
+            }
+          ]
+        },
+        {
+          "name": "Brèche",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Brèche : cinq champions, 5 minutes ! Sautez dans les trous des forts : Cuivre, Fer, Argent et Or, Platine."
+            }
+          ]
+        },
+        {
+          "name": "Vinewrath",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vinewrath : trois voies égales, protégez les porte-sièges et les caisses de munitions. La voie ouverte (porte rouge) cède en premier."
+            }
+          ]
+        },
+        {
+          "name": "Temps mort",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Temps mort : 18 minutes de pause. Tuez les champions et ouvrez les cocons de cauchemar dans le Labyrinthe de ronces."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Merci à tous d'avoir pris le train !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

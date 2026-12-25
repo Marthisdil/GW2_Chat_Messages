@@ -1,0 +1,318 @@
+{
+  "pack": "heart-of-thorns",
+  "language": "es",
+  "folder": "Heart of Thorns (ES)",
+  "chains": [
+    {
+      "map": "vb",
+      "name": "Umbral Verdeante: jefes nocturnos",
+      "pages": [
+        "Night and the Enemy"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Empieza la noche"
+        },
+        {
+          "segment": 2,
+          "label": "Jefes del dosel"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Meta nocturna de Umbral Verdeante pronto! Al escuadrón. Punto de reunión: Pact Encampment <<wp:Pact Encampment Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Noche: puntos de unión",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ya es de noche: repartirse en grupos pequeños. Mantener y mejorar los puntos, escoltar soldados, traer Pact Supplies y recuperar los que tomen los Mordrem."
+            }
+          ]
+        },
+        {
+          "name": "Jefes: dividirse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Los helicópteros están listos! Hay que dividirse, un grupo por jefe del dosel. Se toma el Helicóptero del Pacto en un punto que controlemos."
+            }
+          ]
+        },
+        {
+          "name": "Jefes: rutas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllion: Faren's Flyer <<wp:Faren's Flyer Waypoint>> | Cotoni y Huetzi: Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tetrad: Mellaggan's Valor <<wp:Mellaggan's Valor Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Matriarca de los guivernos: Pact Encampment <<wp:Pact Encampment Waypoint>> | Patriarca guiverno: Shipwreck Peak <<wp:Shipwreck Peak Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Todos los jefes del dosel han caído! Hay que quedarse en el mapa hasta el amanecer para las recompensas. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ab",
+      "name": "Valle Áurico: Tarir",
+      "pages": [
+        "Defending Tarir",
+        "Battle in Tarir"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Empiezan los pilones"
+        },
+        {
+          "segment": 2,
+          "label": "Octohiedra"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Meta del Valle Áurico (Tarir) pronto! Al escuadrón. Punto de reunión: Forgotten City <<wp:Forgotten City Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Pilones: avanzadillas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pilones: repartirse y ayudar a las cuatro avanzadillas a cargar sus pilones. N <<wp:Northwatch Waypoint>> E <<wp:Eastwatch Waypoint>> S <<wp:Southwatch Waypoint>> O <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Desafíos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Pilones listos! Hacer los desafíos de la Armadura encantada en las avanzadillas y después ir a la puerta elegida."
+            }
+          ]
+        },
+        {
+          "name": "Octohiedra: puertas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Octohiedra: elegir una puerta y quedarse en ella. N <<wp:Northwatch Waypoint>> E <<wp:Eastwatch Waypoint>> S <<wp:Southwatch Waypoint>> O <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Octohiedra: consejos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Norte: rociadores de herbicida y torretas. Este: planear y soltar Exalted Bombs. Sur: mover los Exalted Explosives (empujes, lanzamientos o tirones). Oeste: ser Esporofito."
+            }
+          ]
+        },
+        {
+          "name": "Límite de tiempo",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Primera Octohiedra abatida! Las otras tres deben morir en 2 minutos o se curan."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Tarir está a salvo! Gracias a todos por venir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "Profundidades Enredadas: Chak Gerent",
+      "pages": [
+        "Against the Chak Gerent",
+        "Rata Novus Lane",
+        "Nuhoch Lane",
+        "Ogre Lane",
+        "SCAR Lane"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Chak Gerent"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Chak Gerent de Profundidades Enredadas pronto! Al escuadrón: cuatro carriles (Rata Novus, Nuhoch, Ogre, SCAR), unas 15 personas cada uno."
+            }
+          ]
+        },
+        {
+          "name": "Carriles: dividirse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Repartirse en los cuatro carriles, unos 15 cada uno. Punto central: Confluencia de Líneas Ley <<wp:Ley-Line Confluence Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Carriles: Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogre <<wp:Ogre Camp Waypoint>> SCAR <<wp:SCAR Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Atraer al Gerent",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hacer salir al Gerent: Ogre rompe huevos, Nuhoch pisa nódulos, Rata Novus alimenta los gólems, SCAR defiende el Megathumper. Unos pocos por carril paran a los Chak del cañón."
+            }
+          ]
+        },
+        {
+          "name": "Daño",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "El Gerent sale 3 minutos: ¡todo el daño sobre él! Cuidado con los empujes y hay que evitar las nubes moradas."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Chak Gerent abatido! El portal a Defensa del Dragón cerca de la Confluencia de Líneas Ley se abre un rato. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ds",
+      "name": "Defensa del Dragón",
+      "pages": [
+        "Advancing on the Blighting Towers",
+        "Dragon's Stand (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Meta de Defensa del Dragón pronto! Al escuadrón en el Campamento Base del Pacto <<wp:Pact Base Camp Waypoint>>. Tres carriles, 5+ personas cada uno para empezar."
+            }
+          ]
+        },
+        {
+          "name": "Carriles: dividirse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "3 carriles, 5+ por táctico: Norte Jazmei, Centro Dutch, Sur Ranara. Hacer los eventos de ayuda y después escoltar a las tropas."
+            },
+            {
+              "channel": "squad",
+              "text": "Norte: Campamento Base del Pacto <<wp:Pact Base Camp Waypoint>> Centro y Sur: Pact Base Camp Southern <<wp:Pact Base Camp Southern Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Carriles: escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escoltar las tropas al siguiente campamento y matar al Mordrem Spitfire. Si llega el comandante del carril, matarlo antes de que alcance a las tropas."
+            }
+          ]
+        },
+        {
+          "name": "Torres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "En las Blighting Towers: un grupo pequeño al jefe, el resto rodea la torre y mantiene derribados los 3 Ley Energy Collectors. Mientras haya uno, el jefe es inmune."
+            }
+          ]
+        },
+        {
+          "name": "Fauces: islas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Mouth of Mordremoth! Hay que repartirse por las islas: romper las Disruption Pods y la maleza, golpear cabeza y cuerpo."
+            }
+          ]
+        },
+        {
+          "name": "Fauces: morteros",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Muerde una plataforma! Un grupo lo aturde, el resto toma morteros del helicóptero estrellado y lo bombardea desde arriba."
+            }
+          ]
+        },
+        {
+          "name": "Fauces: anillos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Dos islas envueltas! Matar rápido a los campeones de dentro, se fortalecen si se les deja."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡El Mouth of Mordremoth ha caído! A por los cofres, el mapa se cierra en 25 minutos. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

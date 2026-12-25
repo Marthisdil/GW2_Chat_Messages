@@ -1,0 +1,139 @@
+{
+  "pack": "living-world-season-2",
+  "language": "de",
+  "folder": "Living World Season 2 (DE)",
+  "chains": [
+    {
+      "map": "dt",
+      "name": "Trockenkuppe: Absturzstelle und Sandsturm",
+      "pages": [
+        "Crash Site (meta event)",
+        "Sandstorm!"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Absturzstelle"
+        },
+        {
+          "segment": 1,
+          "label": "Sandsturm"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Trockenkuppe, Absturzstelle: Kommt in den Trupp! Helft den Zephyriten, ihr Favor vor dem Sandsturm zu steigern. Treffpunkt Prosperity <<wp:Prosperity Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Favor",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Macht die Events rund um die Trockenkuppe: Jeder Erfolg steigert das Favor of the Zephyrites (bis Stufe 6), bevor der Sturm kommt."
+            }
+          ]
+        },
+        {
+          "name": "Sandsturm",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sandsturm! Eskortiert Haze, sprengt die Einsturztrümmer weg, stoppt die Skritt und tötet die seltenen Champions."
+            }
+          ]
+        },
+        {
+          "name": "Kisten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Sturm legt vergrabene verschlossene Kisten frei: Nutzt Zephyriten-Dietriche."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Sandsturm ist vorbei. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sw",
+      "name": "Die Silberwüste: Bresche und Vinewrath",
+      "pages": [
+        "Foothold",
+        "The Breach",
+        "Mordrem Vinewrath",
+        "Time Out (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Silberwüsten-Zug! Kommt in den Trupp, Wegmarke Lager der Standhaftigkeit <<wp:Camp Resolve Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Forts",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Erobert alle vier Forts (Roter Felsen, Indigo, Blaue Oase, Bernstein) und eskortiert Vorräte. Verteidigt sie und repariert die Mauern, um die Paktanzeige zu füllen."
+            }
+          ]
+        },
+        {
+          "name": "Bresche",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Bresche: fünf Champions, 5 Minuten! Springt in die Löcher in den Forts: Kupfer, Eisen, Silber und Gold, Platin."
+            }
+          ]
+        },
+        {
+          "name": "Vinewrath",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vinewrath: Gleichmäßig auf drei Lanes und die Belagerungsträger und Munitionslager schützen. Die offene Lane (rotes Tor) bricht zuerst durch."
+            }
+          ]
+        },
+        {
+          "name": "Auszeit",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Auszeit: 18 Minuten Pause. Tötet die Champions und öffnet Albtraum-Kokons im Verschlungenen Labyrinth."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke, dass ihr mit dem Zug gefahren seid!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

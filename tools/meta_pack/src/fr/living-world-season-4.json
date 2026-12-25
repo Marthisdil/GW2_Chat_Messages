@@ -1,0 +1,585 @@
+{
+  "pack": "living-world-season-4",
+  "language": "fr",
+  "folder": "Living World Season 4 (FR)",
+  "chains": [
+    {
+      "map": "di",
+      "name": "Istan : Palawadan",
+      "pages": [
+        "Palawadan, Jewel of Istan (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Palawadan bientôt à Istan ! Rejoignez l'escouade, point de passage Quais de Chalon <<wp:Chalon Docks Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Brèche",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les champions de Joko pour ouvrir la voie vers Palawadan."
+            }
+          ]
+        },
+        {
+          "name": "Raid",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Éliminez les Eveillés au nord et au sud, tuez les chefs loyalistes et abattez la statue de Joko."
+            }
+          ]
+        },
+        {
+          "name": "Quais",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Coulez les navires des renforts corsaires."
+            }
+          ]
+        },
+        {
+          "name": "Iberu",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez Awakened Archon Iberu !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Prenez les vivres tant qu'il est temps. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "di",
+      "name": "Istan : Soulèvement des Lanciers du Soleil",
+      "pages": [
+        "Sunspear Uprising"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Soulèvement des Lanciers du Soleil à Istan : rejoignez l'escouade ! Interceptez les convois de cadavres et combattez Joko. Aube du Champion <<wp:Champion's Dawn Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Porte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Great Hall : forcez la porte principale, nettoyez la cour et tuez le capitaine du Croissant Mordant (15 minutes)."
+            }
+          ]
+        },
+        {
+          "name": "Gardienne",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Détruisez les fontaines hypnotiques de Joko et battez la Gardienne Amala !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Prenez les caches de vivres. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "si",
+      "name": "Îles de Ventesable : Tempêtes imminentes",
+      "pages": [
+        "Gathering Storms"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Tempêtes imminentes aux Îles de Ventesable ! Rejoignez l'escouade, point de passage Anniogel Encampment <<wp:Anniogel Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Élémentaires",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les élémentaires et détruisez les échos de l'Invoque-tempête."
+            }
+          ]
+        },
+        {
+          "name": "Rhona",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Aidez l'Ancienne Rhona à traquer la source de la tempête."
+            }
+          ]
+        },
+        {
+          "name": "Zohaqan",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Vaincre Zohaqan dans sa crique !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le temps est calme. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "si",
+      "name": "Îles de Ventesable : La salle des spécimens",
+      "pages": [
+        "The Specimen Chamber"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "La salle des spécimens aux Îles de Ventesable ! Rejoignez l'escouade, point de passage Atholma <<wp:Atholma Waypoint>> On entre par Tunnel Access Epsilon."
+            }
+          ]
+        },
+        {
+          "name": "Défense",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Portails autour de Rata Primus : tenez la porte du coffre jusqu'à l'épuisement des lasers (7 minutes)."
+            }
+          ]
+        },
+        {
+          "name": "Simulacres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "À l'intérieur : battez deux boss simulacres au hasard l'un après l'autre (15 minutes)."
+            }
+          ]
+        },
+        {
+          "name": "Les deux",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les deux boss reviennent ensemble : vie partagée, frappez l'un ou l'autre."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les sujets d'expérience sont vaincus. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dk",
+      "name": "Domaine de Kourna : Fléau des scarabées",
+      "pages": [
+        "Containing the Scarab Plague"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Enrayer le Fléau des scarabées à Kourna ! Rejoignez l'escouade, point de passage Campement allié <<wp:Allied Encampment Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Préparatifs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ramassez les pièces des Eveillés et de l'Enqueste et détruisez les pylônes de contrôle nord, sud-est et sud-ouest."
+            }
+          ]
+        },
+        {
+          "name": "Canons",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gardez les saboteurs, prenez les canons ouest, nord et est, puis reprogrammez-les pour tirer sur l'installation."
+            }
+          ]
+        },
+        {
+          "name": "Expériences",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mettre un terme aux expériences du Fléau avant le retour du champ nécrotique."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bien joué. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "jb",
+      "name": "Promontoire de Jahai : Destructeur stigmatisé par la mort",
+      "pages": [
+        "Dangerous Prey"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Escortes"
+        },
+        {
+          "segment": 2,
+          "label": "Destructeur"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Destructeur stigmatisé par la mort bientôt au Promontoire de Jahai ! Rejoignez l'escouade, point de passage Soul's Vendetta <<wp:Soul's Vendetta Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Préparatifs",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ravitaillez les Eveillés de la garnison, protégez le junundu et escortez les VRAD aux tranchées du Destructeur."
+            }
+          ]
+        },
+        {
+          "name": "Destructeur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Détruire le Destructeur stigmatisé par la mort ! Passage de Venta <<wp:Venta Pass Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Destructeur est abattu. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "jb",
+      "name": "Promontoire de Jahai : Chasser le chasseur",
+      "pages": [
+        "Hunt the Hunter"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Chasser le chasseur au Promontoire de Jahai ! Rejoignez l'escouade, point de passage Village de Yatendi <<wp:Yatendi Village Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vivres",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Apportez les vivres perdus aux Second Spears Koja et Nimani."
+            }
+          ]
+        },
+        {
+          "name": "Appât",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ramassez de la viande de dolyak pour appâter l'hydre stigmatisée."
+            }
+          ]
+        },
+        {
+          "name": "Hydre",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez l'hydre champion stigmatisée !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les routes de ravitaillement sont sûres. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tp",
+      "name": "Pics de Chef-Tonnerre : Donjon de Chef-Tonnerre",
+      "pages": [
+        "Thunderhead Keep (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Donjon de Chef-Tonnerre bientôt ! Rejoignez l'escouade, point de passage History's End <<wp:History's End Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Nettoyage",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Éliminer les créatures stigmatisées du donjon, puis réparez les défenses et posez des mines."
+            }
+          ]
+        },
+        {
+          "name": "Cristal",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les envahisseurs près des cristaux en charge pour remplir le cristal de résonance. Tuez les traqueurs de failles ouest et est."
+            }
+          ]
+        },
+        {
+          "name": "Héraut du courroux",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez le Héraut du courroux avant le Brandstorm (20 minutes) !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Retour à la Forge ! Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "tp",
+      "name": "Pics de Chef-Tonnerre : Les flaques d'huiles",
+      "pages": [
+        "The Oil Floes"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Les flaques d'huiles bientôt aux Pics de Chef-Tonnerre ! Rejoignez l'escouade, point de passage Revolution's Heart <<wp:Revolution's Heart Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Forages",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Protégez Miner Mikhail et les foreuses à pétrole."
+            }
+          ]
+        },
+        {
+          "name": "Fuites",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nettoyez les trois nappes avec les pompes de récupération."
+            }
+          ]
+        },
+        {
+          "name": "Sulypix",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez Sulypix avant qu'il aspire le pétrole récupéré (15 minutes)."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les foreuses tournent. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "df",
+      "name": "Chute draconique : Briser le dragon de cristal",
+      "pages": [
+        "The Battle of Dragonfall",
+        "Olmakhan Camp Operations",
+        "Crystal Bloom Camp Operations",
+        "Mist Warden Camp Operations",
+        "Break the Crystal Dragon"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Méta de Chute draconique ! Rejoignez l'escouade, point de passage Haut commandement du Pacte <<wp:Pact Command Waypoint>> Les trois camps doivent atteindre le rang 4."
+            }
+          ]
+        },
+        {
+          "name": "Camps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escortez vers un camp : Mist Wardens (sud-est), Olmakhan (sud-ouest, Underworld) ou Crystal Bloom (nord-ouest, Burning Forest)."
+            }
+          ]
+        },
+        {
+          "name": "Influence",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montez l'influence du camp : faites les événements proches et relevez les alliés tombés. Les rangs supérieurs donnent des événements de collecte et de test."
+            }
+          ]
+        },
+        {
+          "name": "Lignes de force",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tous les camps au rang 4 : protégez les ingénieurs des réflecteurs de ligne dans les trois zones et construisez les brouilleurs de Brandstorm."
+            }
+          ]
+        },
+        {
+          "name": "Kralkatorrik",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La tempête tombe : attaquer Kralkatorrik !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bien combattu. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

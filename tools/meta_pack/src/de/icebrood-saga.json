@@ -1,0 +1,497 @@
+{
+  "pack": "icebrood-saga",
+  "language": "de",
+  "folder": "The Icebrood Saga (DE)",
+  "chains": [
+    {
+      "map": "gv",
+      "name": "Grothmar-Tal: Zeremonie der Heiligen Flamme",
+      "pages": [
+        "Ceremony of the Sacred Flame"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Zeremonie der Heiligen Flamme im Grothmar-Tal! Kommt in den Trupp am Bildnis im Lager der Flammen-Legion, Wegmarke Dalada-Wald <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Elementar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schadet dem Champion-Feuer-Elementar, damit die Flammen-Legion seine Kraft abzapfen kann. Ein großer CC-Treffer zu Beginn (Springer-Abstieg) hilft."
+            }
+          ]
+        },
+        {
+          "name": "Fackeln",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tragt die Flamme: Entzündet eure Fackel an der Feuerschale und werft sie voraus, bevor sie ausgeht; der Nächste entzündet sie im Feuer."
+            }
+          ]
+        },
+        {
+          "name": "Bildnis",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Entzündet das Bildnis vor Sonnenaufgang!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Bildnis brennt. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar-Tal: Spuk am Schrein des Schicksalswissens",
+      "pages": [
+        "The Haunting of Doomlore Shrine"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald am Schrein des Schicksalswissens im Grothmar-Tal! Kommt in den Trupp, Wegmarke Dalada-Wald <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Eskorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Eskortiert den Schamanen zum Schrein des Schicksalswissens."
+            }
+          ]
+        },
+        {
+          "name": "Beschwörung",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt den Schamanen der Flammen-Legion, während er Murakai, Doomlore's Bane, beschwört."
+            }
+          ]
+        },
+        {
+          "name": "Murakai",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Murakai!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Schrein ist vorerst sicher. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar-Tal: Ooze Pit Trials",
+      "pages": [
+        "The Ooze Pit Trials"
+      ],
+      "schedule": [
+        {
+          "segment": 3,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Ooze Pit Trials! Kommt in den Trupp, Wegmarke Wardowns <<wp:Wardowns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Schwur",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schwört euch auf eine Lane ein (Asche, Blut oder Eisen), bei dem Hauptmann oder Soldaten am Lane-Eingang."
+            }
+          ]
+        },
+        {
+          "name": "Prüfungen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schließt beide Prüfungen eurer Lane ab: Kontrollpunkte und Giftbrunnen, den Schacht mit Öl füllen oder Schlick und Hindernisse räumen."
+            }
+          ]
+        },
+        {
+          "name": "Champion",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet den Großchampion-Schlick (scheitert eine Legion, taucht ein anderer Gegner auf)."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Prüfungen geschafft. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Grothmar-Tal: Ein Konzert für die Ewigkeit",
+      "pages": [
+        "A Concert for the Ages"
+      ],
+      "schedule": [
+        {
+          "segment": 4,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Ein Konzert für die Ewigkeit in der Felsspitze, östlich von Wardowns <<wp:Wardowns Waypoint>> Kommt in den Trupp und genießt die Show!"
+            }
+          ]
+        },
+        {
+          "name": "Mini-Events",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Menge bei der Show: Macht die Mini-Events, sobald sie auftauchen, und tötet die Crazed Fans, bevor sie die Band erledigen."
+            }
+          ]
+        },
+        {
+          "name": "Finale",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stoppt das außer Kontrolle geratene Finale und kümmert euch um Pyrotorrick!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Was für eine Show! Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Bjora-Sümpfe: Champion des Eisdrachen",
+      "pages": [
+        "Champion of the Ice Dragon"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Beginn"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Drakkar in den Bjora-Sümpfen! Kommt in den Trupp, Wegmarke Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Unterschlupf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Folgt Jhavi in Drakkars Unterschlupf."
+            }
+          ]
+        },
+        {
+          "name": "Drakkar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bekämpft Drakkar und tötet die Champions von Büffel, Eagle und Wolverine. Zeitlimit 35 Minuten."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Flüstern ist verstummt. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Bjora-Sümpfe: Stürme des Winters",
+      "pages": [
+        "Storms of Winter"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Joras Feste"
+        },
+        {
+          "segment": 3,
+          "label": "Scherben"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bald Stürme des Winters an Joras Feste! Kommt in den Trupp, Wegmarke Joras Feste <<wp:Jora's Keep Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Vorbereiten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Baut die Verteidigung der Feste auf: Freudenfeuer entfernen Frost-Stapel, Pfeilkarren treffen Gegner."
+            }
+          ]
+        },
+        {
+          "name": "Schreine",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Haltet die Gegner von den Raven-Schreinen fern, damit Weibe laden kann. Tötet die Eroberer, schließt die Portale, ignoriert die Bomber."
+            }
+          ]
+        },
+        {
+          "name": "Scherben",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch auf Nord, Süd und West auf: Zerstört die drei verderbten Scherben und alle neun Svanir-Ballisten."
+            }
+          ]
+        },
+        {
+          "name": "Konstrukt",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bremst das Eisbrut-Konstrukt auf der Straße, zieht die Ketten und tötet die Champions."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Der Schneesturm ist vorbei, Raven schützt die Feste. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Nieselwald-Küste: Süden (Battle Cry)",
+      "pages": [
+        "Battle Cry",
+        "Vloxen Mine (meta event)",
+        "Fort Defiance (meta event)",
+        "Leadfoot Village (meta event)",
+        "Petraj Overlook (meta event)",
+        "Port Cascadia (meta event)",
+        "Lighthouse Point (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Nieselwald-Süden (Battle Cry)! Kommt in den Trupp und wählt eine Seite: West (Vloxen-Mine) oder Ost (Petraj-Aussichtspunkt). Base Camp <<wp:Base Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "West",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "West: Vloxen-Mine, dann Fort Trotz, dann Bleifuß-Dorf. Hebt mit Events die Truppenmoral, dann angreifen."
+            }
+          ]
+        },
+        {
+          "name": "Ost",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ost: Petraj-Aussichtspunkt, dann Kaskadia-Hafen, dann Leuchtturm-Punkt. Hebt die Truppenmoral, dann angreifen."
+            }
+          ]
+        },
+        {
+          "name": "Verteidigen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gehaltene Basen werden belagert: Verteidigt sie, bis die Oberherrschaft zur Wolfskreuzung zurückweicht."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Beide Seiten treffen sich an der Brücke der Wolfskreuzung: Rüber! Danke, alle zusammen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Nieselwald-Küste: Norden",
+      "pages": [
+        "Alluring Sabotage",
+        "Assault on the Frost Citadel"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Nieselwald-Norden! Kommt in den Trupp, Wegmarke Forward Camp <<wp:Forward Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tribune",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Stoßt über die Wolfskreuzung, dann lockt die vier Tribunen der Oberherrschaft heraus und tötet sie, um ihre Regionen zu erobern."
+            }
+          ]
+        },
+        {
+          "name": "Zitadelle",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Frostzitadelle: Landeplätze erobern, die Belagerungsmaschinen bauen, das Tor aufschießen."
+            }
+          ]
+        },
+        {
+          "name": "Hangar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört den Todbringer im Hangar, dann die Maschinen in der Umwandlungskammer."
+            }
+          ]
+        },
+        {
+          "name": "Flucht",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Helft euren Verbündeten zu fliehen, bevor die Zitadelle einstürzt!"
+            }
+          ]
+        },
+        {
+          "name": "Klaue von Jormag",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Klaue von Jormag: 20 Minuten, um sie vom Turm zu vertreiben, dann im Canyon erledigen."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Klaue ist tot. Holt eure Belohnungen vor dem Sturm. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

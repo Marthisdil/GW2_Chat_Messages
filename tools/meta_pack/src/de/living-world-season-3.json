@@ -1,0 +1,360 @@
+{
+  "pack": "living-world-season-3",
+  "language": "de",
+  "folder": "Living World Season 3 (DE)",
+  "chains": [
+    {
+      "map": "bf",
+      "name": "Blutsteinsumpf: Bloodstone Maw",
+      "pages": [
+        "Bloodstone Maw (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Bloodstone Maw im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Konstrukte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet die Jade-Konstrukte, bevor sie den Blutstein leersaugen (vier Orte)."
+            }
+          ]
+        },
+        {
+          "name": "Wächter",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Entfernt den Entfesselten Wächter am Grund des Schlundes. Fallen alle Jade-Bosse, erscheint ein legendärer in der Cavern of Unseen Lights."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Fertig. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Blutsteinsumpf: Fragmentierte Einöde",
+      "pages": [
+        "Fragmented Wastes (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Risse in der Fragmentierten Einöde im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Ground Zero <<wp:Ground Zero Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Risse",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Schließt alle acht Risse: Tötet die Bestien, die aus den lodernden, eisigen und grollenden Rissen kommen."
+            }
+          ]
+        },
+        {
+          "name": "Elementar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alle Risse zu: Tötet den riesigen Blutstein-Elementar an Bloodstone's Shell!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bf",
+      "name": "Blutsteinsumpf: Geister der Schluchten",
+      "pages": [
+        "The spirits mostly come out at night. Mostly..."
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Geister der Haunted Canyons im Blutsteinsumpf (Nacht-Meta): Kommt in den Trupp! Wegmarke Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Austreiben",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nachts: Treibt die zornigen Geister in den Schluchten aus."
+            }
+          ]
+        },
+        {
+          "name": "Geister",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Besiegt der Reihe nach die wütenden Geister: Ehrin, Nyle, Josa und Lloyd, dann eskortiert Alari Doppelklinge."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Schluchten sind still. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bt",
+      "name": "Bitterfrost: Beacons of Koda",
+      "pages": [
+        "Beacons of Koda"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Beacons of Koda im Bitterfrost-Grenzland! Kommt in den Trupp, Wegmarke Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Entzünden",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Entzündet die neun Feuerschalen von Koda, bevor der Sturm kommt, und haltet sie am Brennen."
+            }
+          ]
+        },
+        {
+          "name": "Schneesturm",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jormags Schneesturm: Teilt euch auf, verteidigt und entzündet die Feuerschalen weiter."
+            }
+          ]
+        },
+        {
+          "name": "Champions",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet Jormags neun Champions und haltet die Feuerschalen am Brennen!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Flamme des Koda brennt hell: Sucht mit ihr Schätze im Eis. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ld",
+      "name": "Doric-See: Weißer Mantel",
+      "pages": [
+        "Lake Doric White Mantle Control"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Saidra"
+        },
+        {
+          "segment": 2,
+          "label": "Loamhurst"
+        },
+        {
+          "segment": 3,
+          "label": "Noran"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Siedlungskämpfe am Doric-See: Kommt in den Trupp! Das Ziel wird 5 Minuten vor Beginn angesagt. Doric-Anlegestelle <<wp:Doric's Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Siedlungen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Saidras Hafen <<wp:Doric's Landing Waypoint>> Neulehmwald <<wp:Lakeside Bazaar Waypoint>> Noran's Homestead <<wp:Red Leaf Retreat Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Kampf",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt die angesagte Siedlung oder erobert sie zurück. Alle dorthin!"
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gut gekämpft. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sl",
+      "name": "Zaubersängerlände: Schrein-Stromnetz",
+      "pages": [
+        "Orrian Shrine Power Grid"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Orrianisches Schrein-Stromnetz in den Zaubersängerländen! Kommt in den Trupp, Wegmarke Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Strom",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Teilt euch in vier Gruppen: Aktiviert die Schreine im Nordosten, Nordwesten, Südosten und Südwesten."
+            }
+          ]
+        },
+        {
+          "name": "Verteidigen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Verteidigt die vier Schreine und haltet das Netz unter Strom."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Das Netz steht wieder. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dr",
+      "name": "Draconis Mons: Erledigt die Zerstörer",
+      "pages": [
+        "Cull the destroyers"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Sammeln",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Erledigt die Zerstörer im Draconis Mons! Kommt in den Trupp, Wegmarke Mariner Landing <<wp:Mariner Landing Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Ansammlungen",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dünnt die Zerstörer aus, die sich zusammenrotten (sieben Gruppen)."
+            }
+          ]
+        },
+        {
+          "name": "Bauten",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Zerstört die Bau-Ansammlungen und die Champions, die sie bewachen (vier)."
+            }
+          ]
+        },
+        {
+          "name": "Leutnants",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tötet beide Zerstörer-Leutnants im Boiling Sea, West und Ost."
+            }
+          ]
+        },
+        {
+          "name": "Danke",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Die Zerstörer sind dezimiert. Danke, alle zusammen!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "pack": "icebrood-saga",
+  "language": "es",
+  "folder": "The Icebrood Saga (ES)",
+  "chains": [
+    {
+      "map": "gv",
+      "name": "Valle de Grothmar: Ceremonia de la llama sagrada",
+      "pages": [
+        "Ceremony of the Sacred Flame"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Ceremonia de la llama sagrada pronto en el Valle de Grothmar! Al escuadrón en la efigie del Campamento de la Legión de la Llama: Bosque de Dalada <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Elemental",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dañar al elemental de fuego campeón para que la Legión de la Llama drene su poder. Un gran CC al principio (desmontar del springer) ayuda."
+            }
+          ]
+        },
+        {
+          "name": "Antorchas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Llevar la llama: encender la antorcha en el brasero y lanzarla antes de que se apague; el siguiente la enciende en el fuego."
+            }
+          ]
+        },
+        {
+          "name": "Efigie",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Hay que encender la efigie antes del amanecer!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La efigie arde. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Valle de Grothmar: Santuario Maldito",
+      "pages": [
+        "The Haunting of Doomlore Shrine"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Santuario Maldito pronto en el Valle de Grothmar! Al escuadrón, punto de ruta Bosque de Dalada <<wp:Dalada Forest Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Escolta",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escolta al chamán hasta el Santuario Maldito."
+            }
+          ]
+        },
+        {
+          "name": "Invocación",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Defender al chamán de la Legión de la Llama mientras invoca a Murakai, Doomlore's Bane."
+            }
+          ]
+        },
+        {
+          "name": "Murakai",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Matar a Murakai!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "El santuario está a salvo por ahora. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Valle de Grothmar: Ooze Pit Trials",
+      "pages": [
+        "The Ooze Pit Trials"
+      ],
+      "schedule": [
+        {
+          "segment": 3,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Ooze Pit Trials pronto! Al escuadrón, punto de ruta Wardowns <<wp:Wardowns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Juramento",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Jurar un carril (Ceniza, Sangre o Hierro) con su capitán o soldado en la entrada del carril."
+            }
+          ]
+        },
+        {
+          "name": "Pruebas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Completar las dos pruebas del carril: puntos de control y pozos de veneno, llenar el respiradero de aceite o limpiar cienos y obstáculos."
+            }
+          ]
+        },
+        {
+          "name": "Campeón",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Matar al gran cieno campeón (aparece otro enemigo si una legión falló)."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pruebas superadas. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "gv",
+      "name": "Valle de Grothmar: Un concierto para la historia",
+      "pages": [
+        "A Concert for the Ages"
+      ],
+      "schedule": [
+        {
+          "segment": 4,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Un concierto para la historia pronto en El Peñasco, al este de Wardowns <<wp:Wardowns Waypoint>>! Al escuadrón y a disfrutar."
+            }
+          ]
+        },
+        {
+          "name": "Minieventos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "El público, atento al concierto: hacer los minieventos según salgan y matar a los Crazed Fans antes de que acaben con la banda."
+            }
+          ]
+        },
+        {
+          "name": "Gran final",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Hay que detener el final descontrolado y ocuparse de Pyrotorrick!"
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Qué espectáculo! ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Marca de Bjora: Campeón del dragón de hielo",
+      "pages": [
+        "Champion of the Ice Dragon"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Inicio"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Drakkar pronto en la Marca de Bjora! Al escuadrón, punto de ruta Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Guarida",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sigue a Jhavi hasta la guarida de Drakkar."
+            }
+          ]
+        },
+        {
+          "name": "Drakkar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Hay que luchar contra Drakkar y matar a los campeones Eagle, Buey y Wolverine. Límite de 35 minutos."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Los susurros se han callado. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bm",
+      "name": "Marca de Bjora: Tormentas invernales",
+      "pages": [
+        "Storms of Winter"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Fortaleza de Jora"
+        },
+        {
+          "segment": 3,
+          "label": "Esquirlas"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Tormentas invernales pronto en la Fortaleza de Jora! Al escuadrón, punto de ruta Fortaleza de Jora <<wp:Jora's Keep Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Preparar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Montar las defensas: las hogueras quitan las acumulaciones de frío y los carros de flechas golpean enemigos."
+            }
+          ]
+        },
+        {
+          "name": "Santuarios",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Alejar a los enemigos de los santuarios de Raven para que Weibe cargue. Matar a los que capturan, cerrar portales y dejar a los bombarderos."
+            }
+          ]
+        },
+        {
+          "name": "Esquirlas",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dividirse norte, sur y oeste: destruir las tres esquirlas corruptas y las nueve balistas Svanir."
+            }
+          ]
+        },
+        {
+          "name": "Ensamblaje",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Frenar al Ensamblaje de la progelie en el camino, tirar de las cadenas y matar a los campeones."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La ventisca se ha ido y Raven protege la fortaleza. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Costa de Bosquellovizna: sur (Grito de batalla)",
+      "pages": [
+        "Battle Cry",
+        "Vloxen Mine (meta event)",
+        "Fort Defiance (meta event)",
+        "Leadfoot Village (meta event)",
+        "Petraj Overlook (meta event)",
+        "Port Cascadia (meta event)",
+        "Lighthouse Point (meta event)"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Sur de Bosquellovizna (Grito de batalla)! Al escuadrón y elegir bando, oeste (Mina de Vloxen) o este (Mirador de Petraj). Base Camp <<wp:Base Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Oeste",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Oeste: Mina de Vloxen, Fuerte Desafío y Aldea de Atodogás. Subir la moral de las tropas con eventos y asaltar."
+            }
+          ]
+        },
+        {
+          "name": "Este",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Este: Mirador de Petraj, Puerto de Cascadia y Punta del Faro. Subir la moral de las tropas y asaltar."
+            }
+          ]
+        },
+        {
+          "name": "Defensa",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Las bases tomadas sufren asedios: defenderlas hasta que el Dominio se repliegue al Cruce del Lobo."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ambos bandos se juntan en el puente del Cruce del Lobo: ¡a cruzar! Gracias a todos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "dz",
+      "name": "Costa de Bosquellovizna: norte",
+      "pages": [
+        "Alluring Sabotage",
+        "Assault on the Frost Citadel"
+      ],
+      "schedule": [],
+      "steps": [
+        {
+          "name": "Reunión",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "¡Norte de Bosquellovizna! Al escuadrón, punto de ruta Forward Camp <<wp:Forward Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tribunos",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cruzar el Cruce del Lobo y sacar y matar a los cuatro tribunos del Dominio para tomar sus regiones."
+            }
+          ]
+        },
+        {
+          "name": "Ciudadela",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ciudadela de la Escarcha: capturar las zonas de aterrizaje, construir las armas de asedio y reventar la puerta a tiros."
+            }
+          ]
+        },
+        {
+          "name": "Hangar",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Destruir el Portarruina en el hangar y luego las máquinas de la cámara de conversión."
+            }
+          ]
+        },
+        {
+          "name": "Huida",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "¡Ayudar a los aliados a escapar antes de que la ciudadela se derrumbe!"
+            }
+          ]
+        },
+        {
+          "name": "Garra de Jormag",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Garra de Jormag: 20 minutos para echarla de la aguja y rematarla en el cañón."
+            }
+          ]
+        },
+        {
+          "name": "Gracias",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Garra ha caído. Recoger las recompensas antes de la tormenta. ¡Gracias a todos!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "pack": "world-bosses",
+  "language": "fr",
+  "folder": "Boss mondiaux (FR)",
+  "chains": [
+    {
+      "map": "qd",
+      "name": "La Vallée de la reine : Béhémoth des ombres",
+      "pages": [
+        "Shadow Behemoth",
+        "Defeat the shadow behemoth"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 8,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Béhémoth des ombres bientôt à La Vallée de la reine ! Rejoignez l'escouade au Marais d'Anathema, point de passage Swamplost Haven <<wp:Swamplost Haven Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Portails",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tant que ses portails de l'Underworld sont ouverts, il est invincible : détruisez-les. Ils arrivent au début puis à 75, 50 et 25% de vie, plus à chaque fois."
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tous les dégâts ! Les armes à distance aident quand il se dresse. Sortez des champs de poison et de la brume violette à sa base."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Béhémoth des ombres est mort ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mp",
+      "name": "Province de Metrica : Elémentaire de feu",
+      "pages": [
+        "Fire Elemental",
+        "Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 4,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Elémentaire de feu bientôt à la Province de Metrica ! Rejoignez l'escouade au Réacteur de Thaumanova, point de passage Muridian <<wp:Muridian Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Bougez : les météores vous mettent à terre. Sautez les ondes de feu et restez hors du cercle jaune à sa base."
+            }
+          ]
+        },
+        {
+          "name": "Braises",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les braises à leur apparition pour qu'elles ne s'accumulent pas. Relevez les joueurs au sol, sans aller dans les flammes pour les morts."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "L'Elémentaire de feu est mort ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "cf",
+      "name": "Forêt de Caledon : Grande guivre de la jungle",
+      "pages": [
+        "Great Jungle Wurm",
+        "Defeat the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 6,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Grande guivre de la jungle bientôt à la Forêt de Caledon ! Rejoignez l'escouade au Marais de Wychmire, point de passage Twilight Arbor <<wp:Twilight Arbor Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Husks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Arrêtez les Ritual Husks : la guivre les mange pour se soigner. Tuez les husks venant du nord, sud, est et ouest avant qu'ils l'atteignent."
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Attaquez la guivre. Attention à sa morsure qui repousse, ses nuages de poison et la peur quand elle se dresse et rugit."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Grande guivre de la jungle est morte ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "wf",
+      "name": "Contreforts du voyageur : Svanir Shaman Chief",
+      "pages": [
+        "Champion Svanir Shaman Chief",
+        "Kill the Svanir shaman chief to break his control over the ice elemental"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 2,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Svanir Shaman Chief bientôt aux Contreforts du voyageur ! Rejoignez l'escouade, point de passage Krennak's Homestead <<wp:Krennak's Homestead Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Esquivez le jet de givre et les pics de glace, et restez hors des tempêtes de glace. Il charge partout, suivez-le."
+            }
+          ]
+        },
+        {
+          "name": "Goliath",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sous 50% il devient un goliath de givre aux coups violents : esquivez ou parez, et prudence pour relever près des tempêtes."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Shaman Chief est mort ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "hh",
+      "name": "Hinterlands harathis : Ulgoth le Modniir",
+      "pages": [
+        "Modniir Ulgoth",
+        "Defeat Ulgoth the Modniir and his minions"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 7,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Ulgoth le Modniir bientôt aux Hinterlands harathis ! Rejoignez l'escouade, point de passage Junction Camp <<wp:Junction Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Bêtes et mains",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les trois bêtes de guerre et les deux Earth Elemental Hands : chaque groupe retire 25% de sa vie, et il est invincible tant que les mains sont là."
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dispersez-vous hors des zones de feu ; les brûlures s'accumulent vite. Évitez les vents qui renversent, et aveuglez-le ou interrompez-le."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ulgoth est mort ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Côte de la marée sanglante : Taidha Covington",
+      "pages": [
+        "Admiral Taidha Covington",
+        "Kill Admiral Taidha Covington"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Amiral Taidha Covington bientôt à la Côte de la marée sanglante ! Rejoignez l'escouade à l'Ile de la Mouette rieuse <<wp:Laughing Gull Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tuez les pirates et les tourelles autour d'elle. Attention à son boulet qui renverse, et ne restez pas dans sa poudre noire."
+            }
+          ]
+        },
+        {
+          "name": "Rappel",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Quand elle ramène les joueurs, elle renvoie les projectiles : retenez vos tirs à distance jusqu'à la fin."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Taidha est morte ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bs",
+      "name": "Les Steppes de la strie flamboyante : Le Destructeur",
+      "pages": [
+        "The Shatterer",
+        "Slay the Shatterer"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 5,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Le Destructeur bientôt aux Steppes de la strie flamboyante ! Rejoignez l'escouade aux Basses Terres Calcinées <<wp:Lowland Burns Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Tourelles",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tourelles et mortiers sont libres : bombardez et soignez avec. En planant, les plateformes de saut permettent de larguer des bombes d'en haut."
+            }
+          ]
+        },
+        {
+          "name": "Barre de défiance",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Quand la barre de défiance devient turquoise, brisez-la vite ou le dragon s'envole et fait pleuvoir feu et foudre."
+            }
+          ]
+        },
+        {
+          "name": "Cristaux",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Dès 50% de vie il appelle 5 cristaux qui le soignent : brisez leurs barres et détruisez les cinq. Il est invincible tant qu'ils restent."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Destructeur est abattu ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mont Maelström : Mégadestructeur",
+      "pages": [
+        "Megadestroyer",
+        "Kill the megadestroyer before it blows everyone up"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 3,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Mégadestructeur bientôt au Mont Maelström ! Rejoignez l'escouade, point de passage Maelstrom's <<wp:Maelstrom's Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Esquivez les rochers de lave quand il saute, ils sont lents. Il explose dans 15 minutes, continuez à frapper."
+            }
+          ]
+        },
+        {
+          "name": "Renforts de lave",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "À 75% il plonge dans la lave : tuez les 3 crabes destructeurs vétérans. À 50% il replonge : tuez les 3 Destroyer Harpies vétérans."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Mégadestructeur est abattu ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "mm",
+      "name": "Mont Maelström : Golem Mark II",
+      "pages": [
+        "Inquest Golem Mark II",
+        "Defeat the Inquest's golem Mark II"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 10,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Golem de l'Enqueste Marque II bientôt au Mont Maelström ! Rejoignez l'escouade, point de passage Old Sledge Site <<wp:Old Sledge Site Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Attention à la plateforme : les zones électriques tuent vite. Sortez-en, ou parez si vous êtes pris."
+            }
+          ]
+        },
+        {
+          "name": "Morsures",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Il mord à gauche, à droite et au centre et vous projette : ne vous entassez pas devant. Écartez-vous après une morsure."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le golem est abattu ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "fs",
+      "name": "Détroit des gorges glacées : Griffe de Jormag",
+      "pages": [
+        "Claw of Jormag",
+        "Defeat the Claw of Jormag"
+      ],
+      "schedule": [
+        {
+          "timer": "core-wb",
+          "segment": 9,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Griffe de Jormag bientôt au Détroit des gorges glacées ! Rejoignez l'escouade, point de passage Earthshake <<wp:Earthshake Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Phase 1 : mur de glace",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Détruisez le mur de glace, puis frappez le dragon pendant son bref étourdissement. Restez loin du sol gelé ; armes à distance ou bazooka du Pacte."
+            }
+          ]
+        },
+        {
+          "name": "Phase 2 : golems",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Sous 50% il s'écrase. Protégez les Pact Bomb Golems pour qu'ils étourdissent la Griffe, puis frappez fort pendant l'étourdissement."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Griffe de Jormag est abattue ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "bc",
+      "name": "Côte de la marée sanglante : Triple terreur",
+      "pages": [
+        "Triple Trouble",
+        "Defeat the amber head of the great jungle wurm",
+        "Defeat the cobalt head of the great jungle wurm",
+        "Defeat the crimson head of the great jungle wurm"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Triple terreur (trois guivres) bientôt à la Côte de la marée sanglante ! Rejoignez l'escouade à Poste de surveillance de l'Estuaire <<wp:Firthside Vigil Waypoint>> Grand groupe organisé requis."
+            }
+          ]
+        },
+        {
+          "name": "Escorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escortez les croisés à votre guivre : Yipp à Crimson, Zepp à Amber, Xutt à Cobalt. Détruisez les œufs en route avant leur éclosion."
+            }
+          ]
+        },
+        {
+          "name": "Pourpre",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Crimson : traversez les nuages rouge, jaune et bleu, tenez-vous sur l'extracteur correspondant pour remplir les trois, puis brûlez la guivre."
+            }
+          ]
+        },
+        {
+          "name": "Ambre",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Amber : tuez l'abomination, restez dans le cercle blanc, courez vers la guivre pour être avalé, puis harponnez la Valve pylorique à l'intérieur."
+            }
+          ]
+        },
+        {
+          "name": "Cobalt",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Cobalt : portez 20 barils de poudre du point marqué jusqu'à la guivre. Ne les posez pas trop tôt, ils disparaissent."
+            }
+          ]
+        },
+        {
+          "name": "Synchro",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Décapitez les trois têtes dans la même minute. Attendez l'appel avant votre dernière mécanique !"
+            }
+          ]
+        },
+        {
+          "name": "Têtes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les têtes sont là : tuez la vôtre en 2 minutes, puis prenez le portail vers le Poste de surveillance de l'Estuaire pour votre coffre."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les trois guivres sont mortes ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sf",
+      "name": "Marais de Lumillule : Tequatl le Sans-soleil",
+      "pages": [
+        "Tequatl the Sunless",
+        "Defeat Tequatl the Sunless"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 3,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Tequatl le Sans-soleil bientôt au Marais de Lumillule ! Rejoignez l'escouade, point de passage Côte effilochée <<wp:Splintered Coast Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Regroupez-vous à une patte avant et sautez les ondes de choc. Tuez les Trépassés sur les Hylek Turrets ; les joueurs sur tourelle retirent les Hardened Scales."
+            }
+          ]
+        },
+        {
+          "name": "Mur d'os",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mur d'os levé : détruisez-le avant de pouvoir blesser Tequatl à nouveau."
+            }
+          ]
+        },
+        {
+          "name": "Défense",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Il s'envole ! Séparez-vous pour le Megalaser et les batteries Est, Ouest et Nord, et tenez-les 2 minutes. Utilisez les plateformes de saut."
+            }
+          ]
+        },
+        {
+          "name": "Burst",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Laser tiré : il est étourdi et prend bien plus de dégâts, tout maintenant !"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tequatl est mort ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "sc",
+      "name": "Crique de Sud-Soleil : Karka Queen",
+      "pages": [
+        "Legendary Karka Queen",
+        "Defeat the Karka Queen threatening the settlements"
+      ],
+      "schedule": [
+        {
+          "timer": "core-hwb",
+          "segment": 2,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Karka Queen bientôt à la Crique de Sud-Soleil ! Rejoignez l'escouade, point de passage Îlot de perles <<wp:Pearl Islet Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Colonies",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Libérez d'abord les quatre colonies : la reine n'apparaît que quand la Lionguard les tient toutes."
+            }
+          ]
+        },
+        {
+          "name": "Combat",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Ramassez les Karka Eggs et lancez-les sur elle pour briser sa carapace, puis attaquez. Évitez son piétinement et sa charge roulante."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La Karka Queen est morte ! Prenez votre coffre. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

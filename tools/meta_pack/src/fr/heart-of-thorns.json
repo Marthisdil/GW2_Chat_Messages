@@ -1,0 +1,318 @@
+{
+  "pack": "heart-of-thorns",
+  "language": "fr",
+  "folder": "Heart of Thorns (FR)",
+  "chains": [
+    {
+      "map": "vb",
+      "name": "Orée d'émeraude : boss de nuit",
+      "pages": [
+        "Night and the Enemy"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début de la nuit"
+        },
+        {
+          "segment": 2,
+          "label": "Boss de la canopée"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Méta de nuit (Orée d'émeraude) bientôt ! Rejoignez l'escouade, rendez-vous à Pact Encampment <<wp:Pact Encampment Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Nuit : points de ralliement",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "La nuit tombe : dispersez-vous en petits groupes. Tenez et renforcez les points, escortez les soldats, apportez les Pact Supplies et reprenez ceux perdus aux Mordrem."
+            }
+          ]
+        },
+        {
+          "name": "Boss : séparation",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Les hélicos sont prêts ! Séparez-vous, un groupe par boss de la canopée. Prenez le Pact Chopper à un point de ralliement tenu."
+            }
+          ]
+        },
+        {
+          "name": "Boss : points",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Gwyllion : Faren's Flyer <<wp:Faren's Flyer Waypoint>> | Cotoni et Huetzi : Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tetrad : Mellaggan's Valor <<wp:Mellaggan's Valor Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Wyvern Matriarch : Pact Encampment <<wp:Pact Encampment Waypoint>> | Wyvern Patriarch : Shipwreck Peak <<wp:Shipwreck Peak Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tous les boss de la canopée sont morts ! Restez sur la carte jusqu'au lever du jour pour les récompenses. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ab",
+      "name": "Bassin aurique : Tarir",
+      "pages": [
+        "Defending Tarir",
+        "Battle in Tarir"
+      ],
+      "schedule": [
+        {
+          "segment": 0,
+          "label": "Début des pylônes"
+        },
+        {
+          "segment": 2,
+          "label": "Octoliane"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Méta du Bassin aurique (Tarir) bientôt ! Rejoignez l'escouade, rendez-vous à Forgotten City <<wp:Forgotten City Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Pylônes : avant-postes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pylônes : dispersez-vous et aidez les quatre avant-postes à alimenter leurs pylônes. N <<wp:Northwatch Waypoint>> E <<wp:Eastwatch Waypoint>> S <<wp:Southwatch Waypoint>> O <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Épreuves",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Pylônes terminés ! Faites les épreuves de l'Enchanted Armor aux avant-postes, puis allez à votre porte."
+            }
+          ]
+        },
+        {
+          "name": "Octoliane : portes",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Octoliane : choisissez une porte et restez-y. N <<wp:Northwatch Waypoint>> E <<wp:Eastwatch Waypoint>> S <<wp:Southwatch Waypoint>> O <<wp:Westwatch Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Octoliane : conseils",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Nord : pulvérisateurs d'herbicide et tourelles. Est : planez et lâchez les Exalted Bombs. Sud : déplacez les Exalted Explosives (recul, projection, traction). Ouest : devenez un Sporeling."
+            }
+          ]
+        },
+        {
+          "name": "Limite de temps",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Première Octoliane abattue ! Les trois autres doivent mourir en 2 minutes, sinon elles se soignent."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Tarir est sauvé ! Merci à tous d'être venus."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "td",
+      "name": "Profondeurs verdoyantes : Chak Gerent",
+      "pages": [
+        "Against the Chak Gerent",
+        "Rata Novus Lane",
+        "Nuhoch Lane",
+        "Ogre Lane",
+        "SCAR Lane"
+      ],
+      "schedule": [
+        {
+          "segment": 2,
+          "label": "Chak Gerent"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Chak Gerent des Profondeurs verdoyantes bientôt ! Rejoignez l'escouade : quatre voies (Rata Novus, Nuhoch, Ogre, SCAR), environ 15 par voie."
+            }
+          ]
+        },
+        {
+          "name": "Voies : séparation",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Répartissez-vous dans les quatre voies, environ 15 chacune. Point central : Confluence des lignes de force <<wp:Ley-Line Confluence Waypoint>>"
+            },
+            {
+              "channel": "squad",
+              "text": "Voies : Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogre <<wp:Ogre Camp Waypoint>> SCAR <<wp:SCAR Camp Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Attirer le Gerent",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Faites sortir le Gerent : Ogre casse les œufs, Nuhoch écrase les nodules, Rata Novus alimente les golems, SCAR défend le Megathumper. Quelques-uns par voie bloquent les Chak du canon."
+            }
+          ]
+        },
+        {
+          "name": "Burst",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Gerent est là pendant 3 minutes : tous les dégâts sur lui ! Attention aux reculs et restez hors des nuages violets."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Chak Gerent abattu ! Le portail vers le Repli du dragon près de la Confluence des lignes de force reste ouvert un moment. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "map": "ds",
+      "name": "Repli du dragon",
+      "pages": [
+        "Advancing on the Blighting Towers",
+        "Dragon's Stand (meta event)"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Début"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Rassemblement",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "Méta du Repli du dragon bientôt ! Rejoignez l'escouade au Campement de base du Pacte <<wp:Pact Base Camp Waypoint>>. Trois voies, au moins 5 joueurs par voie pour démarrer."
+            }
+          ]
+        },
+        {
+          "name": "Voies : séparation",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "3 voies, au moins 5 par tacticien : Nord Jazmei, Centre Dutch, Sud Ranara. Faites les événements d'aide, puis escortez les troupes."
+            },
+            {
+              "channel": "squad",
+              "text": "Nord : Campement de base du Pacte <<wp:Pact Base Camp Waypoint>> Centre et Sud : Pact Base Camp Southern <<wp:Pact Base Camp Southern Waypoint>>"
+            }
+          ]
+        },
+        {
+          "name": "Voies : escorte",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Escortez les troupes au camp suivant et tuez le Mordrem Spitfire. Quand le commandant de la voie arrive, tuez-le avant qu'il atteigne les troupes."
+            }
+          ]
+        },
+        {
+          "name": "Tours",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Aux Blighting Towers : un petit groupe sur le boss, les autres tournent autour et gardent les 3 Ley Energy Collectors détruits. Le boss est immunisé si l'un d'eux est debout."
+            }
+          ]
+        },
+        {
+          "name": "Gueule : îlots",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Mouth of Mordremoth ! Répartissez-vous sur les îlots : cassez les Disruption Pods et la végétation, frappez la tête et le corps."
+            }
+          ]
+        },
+        {
+          "name": "Gueule : mortiers",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Il mord une plateforme ! Un groupe l'étourdit, les autres prennent les mortiers de l'hélico écrasé et le bombardent d'en haut."
+            }
+          ]
+        },
+        {
+          "name": "Gueule : anneaux",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Deux îlots sont enroulés ! Tuez vite les champions à l'intérieur, ils se renforcent si on les laisse."
+            }
+          ]
+        },
+        {
+          "name": "Merci",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Le Mouth of Mordremoth est abattu ! Prenez les coffres, la carte ferme dans 25 minutes. Merci à tous !"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
