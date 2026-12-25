@@ -53,6 +53,7 @@ if ($NamesOnly -and $Compare) { Write-Host "PROBLEM: -NamesOnly or -Compare, not
 $stored = $null
 if ($NamesOnly -or $Compare) { $stored = Read-JsonFile $Out }
 
+[Net.ServicePointManager]::DefaultConnectionLimit = 6 # .NET's own limit is 2 per address
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $script:problems = New-Object System.Collections.Generic.List[string]
 $script:warnings = New-Object System.Collections.Generic.List[string]
@@ -188,13 +189,23 @@ function Find-MapFloorUrl($Info) {
     $url = Get-DirectFloorUrl $Info
     try { Get-Json $url | Out-Null; return $url } catch { }
     # The API's region_id is sometimes wrong (Mount Maelstrom), and its default_floor sometimes
-    # lacks the map (Path of Fire): look through the regions of the default floor, then of the
+    # lacks the map (Path of Fire): try the same region on the map's other floors, then look through the regions of the default floor, then of the
     # map's other floors.
+    $others = @(@($Info.floors) | Where-Object { $_ -ne $Info.default_floor })
+    if ($others.Count) {
+        $byFloor = Get-ManyJson @($others | ForEach-Object { "$Gw2Api/continents/$($Info.continent_id)/floors/$_/regions/$($Info.region_id)/maps/$id" })
+        foreach ($fl in $others) {
+            $url = "$Gw2Api/continents/$($Info.continent_id)/floors/$fl/regions/$($Info.region_id)/maps/$id"
+            if ($byFloor[$url]) { Warn "Map $($Info.name): the GW2 API says floor $($Info.default_floor), the floor data has it on floor $fl"; return $url }
+        }
+    }
     foreach ($fl in @($Info.default_floor) + @($Info.floors)) {
         $floorBase = "$Gw2Api/continents/$($Info.continent_id)/floors/$fl/regions"
         try { $regions = @(Get-Json $floorBase) } catch { continue }
+        $regions = @($regions | ForEach-Object { $_ })
+        $lists = Get-ManyJson @($regions | ForEach-Object { "$floorBase/$_/maps" })
         foreach ($rid in $regions) {
-            if (@(Get-Json "$floorBase/$rid/maps") -contains $id) {
+            if (@($lists["$floorBase/$rid/maps"] | ForEach-Object { $_ }) -contains $id) {
                 Warn "Map $($Info.name): the GW2 API says region $($Info.region_id) on floor $($Info.default_floor), the floor data has it in region $rid of floor $fl"
                 return "$floorBase/$rid/maps/$id"
             }
@@ -276,8 +287,8 @@ function Get-OfficialNames($Maps, $Extra) {
         if (-not ($f.de -and $f.fr -and $f.es) -and $x[1] -notmatch '[|#<>\[\]{}]' -and $x[1].Length -le 200) { $ask.Add($x[1]) }
     }
     $fromWiki = @{}
-    for ($i = 0; $i -lt $ask.Count; $i += 50) {
-        $titles = @($ask.GetRange($i, [Math]::Min(50, $ask.Count - $i)))
+    # The wiki refused addresses over about 2000 characters (403, seen 2026-12-24).
+    foreach ($titles in @(Split-Titles $ask.ToArray() 1700)) {
         $answer = Get-WikiJson ("$WikiApi`?action=query&format=json&formatversion=2&redirects=1&prop=langlinks&lllimit=max&titles=" + [Uri]::EscapeDataString($titles -join "|"))
         if ((Get-Field $answer "error") -or (Get-Field $answer "continue")) { throw "The wiki's answer to $($titles.Count) titles is an error or incomplete: nothing was written." }
         $got = Get-WikiNames $answer $titles

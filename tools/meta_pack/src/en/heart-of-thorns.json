@@ -1,6 +1,31 @@
 {
   "pack": "heart-of-thorns",
   "folder": "Heart of Thorns",
+  "names": [
+    "Gwyllion",
+    "Cotoni",
+    "Huetzi",
+    "Tetrad",
+    "Wyvern Matriarch",
+    "Wyvern Patriarch",
+    "Octovine",
+    "Enchanted Armor",
+    "Chak Gerent",
+    "Chak",
+    "Megathumper",
+    "Mordrem",
+    "Mordrem Spitfire",
+    "Mouth of Mordremoth",
+    "Mordremoth",
+    "Sporeling",
+    "Exalted",
+    "Exalted Bomb",
+    "Pact Chopper",
+    "Pact Supplies",
+    "Ley Energy Collector",
+    "Disruption Pod",
+    "Blighting Tower"
+  ],
   "maps": [
     {
       "key": "vb",

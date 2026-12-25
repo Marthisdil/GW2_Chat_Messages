@@ -1,6 +1,19 @@
 {
   "pack": "living-world-season-2",
   "folder": "Living World Season 2",
+  "names": [
+    "Zephyrite",
+    "Zephyrites",
+    "Vinewrath",
+    "The Vinewrath",
+    "Mordrem",
+    "Red Rock",
+    "Indigo Cavern",
+    "Blue Oasis",
+    "Amber Sandfall",
+    "Favor of the Zephyrites",
+    "Pact"
+  ],
   "maps": [
     {
       "key": "dt",

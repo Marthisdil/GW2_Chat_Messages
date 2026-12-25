@@ -79,6 +79,18 @@ function Find-EventNames([string]$English, $Index, [int[]]$MapIds) {
     return $r
 }
 
+# Titles in groups for one wiki request each: at most 50 (its limit), and at most $MaxLength characters
+# once they're in the address.
+function Split-Titles([string[]]$Titles, [int]$MaxLength) {
+    $group = @(); $length = 0
+    foreach ($t in $Titles) {
+        $add = [Uri]::EscapeDataString("|$t").Length
+        if ($group.Count -and ($group.Count -ge 50 -or $length + $add -gt $MaxLength)) { ,$group; $group = @(); $length = 0 }
+        $group += $t; $length += $add
+    }
+    if ($group.Count) { ,$group }
+}
+
 # The wiki's language links (action=query&prop=langlinks&redirects=1, formatversion=2) for the titles
 # asked for: title -> { de, fr, es }. A redirect to a page with another name gives nothing: that page
 # is about something else. Neither does a link to a part of a page ("Page#Part").

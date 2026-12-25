@@ -1,6 +1,29 @@
 {
   "pack": "end-of-dragons",
   "folder": "End of Dragons",
+  "names": [
+    "Renyak",
+    "Soo-Won",
+    "The Void",
+    "Yao",
+    "Mizuki",
+    "Chul-Moo",
+    "Mal-Chin",
+    "Rama",
+    "Gorrik",
+    "Teleri",
+    "Karstadt",
+    "Goa",
+    "Prototype XJ-1",
+    "Aetherblade",
+    "Jade Brotherhood",
+    "Speakers",
+    "Purists",
+    "Siege turtle",
+    "Kurzick",
+    "Luxon",
+    "Harvest Temple"
+  ],
   "maps": [
     {
       "key": "sp",

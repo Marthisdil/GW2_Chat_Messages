@@ -179,6 +179,16 @@ Check "a redirect that only changes case counts" (Same $w["the old gate"].de "Da
 Check "a link to part of a page gives no name" ($null -eq $w["the old gate"].es)
 Check "a missing page has no name" ($null -eq $w["Nowhere"].de)
 
+$long = @(1..30 | ForEach-Object { "Defend the camp's {0:D2} long and winding road {1}" -f $_, ("x" * 60) })
+$parts = @(Split-Titles $long 1800)
+Check "titles are split by the address' length" ($parts.Count -gt 1 -and -not @($parts | Where-Object { [Uri]::EscapeDataString(($_ -join "|")).Length -gt 1800 }).Count) "$($parts.Count) parts"
+Check "no title is lost or moved" ((@($parts | ForEach-Object { $_ }) -join "|") -ceq ($long -join "|"))
+$parts = @(Split-Titles @(1..120 | ForEach-Object { "T$_" }) 1800)
+Check "at most 50 titles a request" ($parts.Count -eq 3 -and $parts[0].Count -eq 50 -and $parts[2].Count -eq 20)
+$parts = @(Split-Titles @("Only one") 1800)
+Check "one title is one request" ($parts.Count -eq 1 -and $parts[0].Count -eq 1 -and $parts[0][0] -ceq "Only one")
+Check "no titles, no request" (@(Split-Titles @() 1800).Count -eq 0)
+
 # --- Comparing two facts files ------------------------------------------------------------------
 $comparer = Join-Path $PSScriptRoot "Compare-MetaFacts.ps1"
 function Invoke-Compare([scriptblock]$Change) {
