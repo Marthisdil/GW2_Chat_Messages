@@ -1,0 +1,38 @@
+{
+  "en": {
+    "mark": "",
+    "letters": "",
+    "header": "{0} pack: {1} ({2}, map {3}).",
+    "credit": "Facts from the Guild Wars 2 Wiki (wiki.guildwars2.com) and the GW2 API; texts written for this pack, not copied.",
+    "revisions": "Wiki revisions: {0}.",
+    "timer": "event timer data {0}",
+    "built": "Built {0} with tools/meta_pack (facts read {1})."
+  },
+  "de": {
+    "mark": " (DE)",
+    "letters": "ÄÖÜäöüß",
+    "header": "Paket {0}: {1} ({2}, Karte {3}).",
+    "credit": "Fakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.",
+    "revisions": "Wiki-Versionen: {0}.",
+    "timer": "Event-Timer-Daten {0}",
+    "built": "Erstellt am {0} mit tools/meta_pack (Fakten gelesen am {1})."
+  },
+  "fr": {
+    "mark": " (FR)",
+    "letters": "ÀÂÆÇÈÉÊËÎÏÔŒÙÛÜàâæçèéêëîïôœùûü",
+    "header": "Pack {0} : {1} ({2}, carte {3}).",
+    "credit": "Faits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.",
+    "revisions": "Révisions du wiki : {0}.",
+    "timer": "données du minuteur d'événements {0}",
+    "built": "Créé le {0} avec tools/meta_pack (faits lus le {1})."
+  },
+  "es": {
+    "mark": " (ES)",
+    "letters": "ÁÉÍÑÓÚÜáéíñóúü¿¡",
+    "header": "Paquete {0}: {1} ({2}, mapa {3}).",
+    "credit": "Datos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.",
+    "revisions": "Revisiones de la wiki: {0}.",
+    "timer": "datos del temporizador de eventos {0}",
+    "built": "Creado el {0} con tools/meta_pack (datos leídos el {1})."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "pack": "sample",
+  "folder": "Sample",
+  "maps": [
+    {
+      "key": "m1",
+      "map_id": 1,
+      "timer": "test",
+      "pages": [
+        "Test page"
+      ],
+      "npcs": [],
+      "near": []
+    }
+  ],
+  "chains": [
+    {
+      "map": "m1",
+      "name": "Test chain",
+      "pages": [
+        "Test page"
+      ],
+      "schedule": [
+        {
+          "segment": 1,
+          "label": "Starts"
+        }
+      ],
+      "steps": [
+        {
+          "name": "Formup",
+          "lines": [
+            {
+              "channel": "map",
+              "text": "The test meta starts soon, meet at <<wp:North Waypoint>>."
+            }
+          ]
+        },
+        {
+          "name": "Split up",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "North <<wp:North Waypoint>> and south <<wp:South Waypoint>>: split into two groups."
+            }
+          ]
+        },
+        {
+          "name": "Thanks",
+          "lines": [
+            {
+              "channel": "squad",
+              "text": "Thanks for coming, everyone!"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

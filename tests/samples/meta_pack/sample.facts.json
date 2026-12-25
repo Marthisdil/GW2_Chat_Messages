@@ -1,0 +1,102 @@
+{
+  "tool": "made up for the tests",
+  "tool_version": "1.0",
+  "read_utc": "2026-01-02 03:04 UTC",
+  "source": "sample.json",
+  "credit": "made up",
+  "timer_data": {
+    "title": "Test timer",
+    "revid": 7
+  },
+  "maps": [
+    {
+      "key": "m1",
+      "map_id": 1,
+      "name": "Test Map",
+      "timer": "test",
+      "schedule": [
+        {
+          "segment": 1,
+          "name": "Test",
+          "wiki_link": null,
+          "duration_min": 15,
+          "starts_utc": [
+            "01:00",
+            "03:00"
+          ],
+          "chatlink": null,
+          "timer": "test"
+        }
+      ],
+      "pages": [
+        {
+          "requested": "Test page",
+          "title": "Test page",
+          "revid": 1,
+          "headings": [
+            "Walkthrough"
+          ],
+          "events": [
+            "Defeat the test"
+          ],
+          "waypoints_named": []
+        }
+      ],
+      "npcs": [],
+      "near": [],
+      "waypoints": [
+        {
+          "name": "North Waypoint",
+          "id": 11,
+          "chat_link": "[&BAsAAAA=]",
+          "coord": [
+            1.5,
+            2.5
+          ],
+          "wiki_page": "Test area",
+          "wiki_revid": 5
+        },
+        {
+          "name": "South Waypoint",
+          "id": 12,
+          "chat_link": "[&BAwAAAA=]",
+          "coord": [
+            1.5,
+            2.5
+          ],
+          "wiki_page": "Test area",
+          "wiki_revid": 5
+        }
+      ],
+      "sectors": [
+        {
+          "id": 21,
+          "name": "Test area",
+          "coord": [
+            1.5,
+            2.5
+          ]
+        }
+      ]
+    }
+  ],
+  "names": [
+    {
+      "kind": "map",
+      "en": "Test Map",
+      "de": "Prüfkarte",
+      "fr": "Carte d'essai",
+      "es": "Mapa de prueba",
+      "source": "api"
+    },
+    {
+      "kind": "waypoint",
+      "en": "North Waypoint",
+      "de": "Wegmarke Nord",
+      "fr": null,
+      "es": null,
+      "source": "api"
+    }
+  ],
+  "warnings": []
+}
