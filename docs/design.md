@@ -1189,6 +1189,126 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Fonts:** Nexus' fonts cover Latin with accents. Other scripts need fonts of their own
   (todo).
 
+## Brazilian Portuguese (designed 2026-12-24, waiting for approval, not built)
+
+`docs/todo.md`, "Brainstorm: more languages that need no new fonts". The pilot for a fifth language:
+the addon in Brazilian Portuguese, checked by a native speaker before it's built in, and the meta
+chain packs after that. The research behind it: `docs/reference/gw2-languages.md`.
+
+**Why this language:** after English it has the most Steam reviews of the game among the languages we
+have counts for, more than Spanish or German; the game itself will not be translated into it; and
+every letter it needs already shows in our windows, can be typed on a Western PC and shows in the
+game's chat.
+
+**Goals:** a Brazilian player reads the whole addon in their language, in words a Brazilian would use;
+a way of adding a language that the next one can follow.
+**Not goals:** other languages, European Portuguese, fonts of our own, writing other alphabets in
+Latin letters, translating a player's own macros or chat, any change to the sending code.
+**It has failed if** a translation nobody has checked is built in, or if the fifth language holds up
+releases.
+
+### Decisions (owner, 2026-12-24)
+
+1. Brazilian Portuguese first, for the addon; the chain packs later.
+2. Claude writes the translation. It's built in only after a native speaker has checked it.
+3. No fonts of our own for now ("Fonts on hold" below).
+
+### Approaches (owner, 2026-12-24: A)
+
+- **A. A Brazilian Portuguese pilot (chosen).** Helps the most players we can count, and nothing
+  technical stands in the way. Costs a fifth translation of every later text, and needs a reviewer.
+- **B. Our own fonts first,** so Polish, Russian and others can read their macros. Players get it
+  sooner than by waiting for Nexus, but it makes the DLL bigger and may be needless soon.
+- **C. A button that rewrites a message in Latin letters** (`привет` to `privet`). Useful for
+  Russian, but no help for reading the addon. Kept as an idea.
+
+### Step 1: a draft anyone can try
+
+`localization/pt-br.json` goes into the repository but not into the DLL. The addon can already load
+it: the player ticks **Use language files from the localization folder** and puts the file there
+(wiki, `Languages`). So a reviewer needs only the released addon, not a build from us.
+**Claude's call:** the unchecked draft is public, clearly marked, because that's the easiest way to
+find and equip a reviewer. Decision 2 is about what's built in.
+
+- `"Identifier": "pt-br"` and `"DisplayName": "Português Brasileiro"`, as Nexus has them, so **Follow
+  Nexus** picks it.
+- `"About"` and the wiki say it's a machine translation that hasn't been checked. The wiki and
+  `CONTRIBUTING.md` ask for a reviewer.
+- All 1,842 texts are translated. While it's a draft, `tools\localization.ps1 -Write` keeps its list
+  of texts in step, but new texts may stay empty (shown in English) and the tests don't require it to
+  be complete.
+- Written on Sonnet, then checked on Opus against the English, as for the chain packs.
+
+**Wording (Claude's calls; the reviewer may change any of them):**
+- "você", with short instructions ("Clique em", "Escolha").
+- **What the player sees on the game's own screen stays as the game writes it:** channel names (Squad,
+  Map, Party), game modes and the names of settings. The game has no Portuguese, so a translated name
+  couldn't be found there. Our own words (macro, folder, chain, trash bin) are translated.
+- One word list at the top of the work, so the same English word is always the same Portuguese one.
+- The rules in `CONTRIBUTING.md` (%-codes, line breaks, names) apply as for every language.
+
+### Step 2: the review
+
+The owner finds the reviewer; Claude writes the text asking for one, and the owner posts it. The
+reviewer is a native Brazilian Portuguese speaker who plays the game.
+
+- **What has to be checked (Claude's call):** the library, the macro editor, the quick menu, the
+  on-screen buttons, the settings, the welcome and tour, and the send and import messages: used in
+  game with the file, and their texts read. The rest is welcome but not required, because 16,500
+  words is a lot to ask of a volunteer.
+- To make that possible, Claude makes a review sheet (a spreadsheet, sent to the reviewer, not
+  committed): English, Portuguese and where the text shows, with the required ones first. The
+  changes are carried back into `pt-br.json`, which stays the only source.
+- Corrections come in as a pull request or an issue and are treated as untrusted input (`docs/issues.md`):
+  read as a diff, and the file must pass the addon's own checks with nothing skipped.
+- The reviewer is credited by the name they choose, if they want that.
+- **No reviewer found:** it stays a draft file. It's never built in unchecked, and nothing waits for it.
+
+### Step 3: built in
+
+- `pt-br.json` becomes the fifth `LOCALE` resource: `src/resource.h`, the `.rc`, the `.vcxproj` and
+  `LoadBuiltIn` in `src/Languages.cpp`. The DLL grows by about 240 KB, like for each other language.
+- `tests/LocalizationTests.cpp` then requires it complete, and new tests check that `pt-br` gives
+  English map names (`MapCatalog::ApiLang`) and that every letter in the file is one Nexus' font has
+  (basic Latin and Latin-1; checked 2026-12-24: it has all of Portuguese).
+- Nothing else in the code changes. The chat commands stay as they are, because no client has
+  Portuguese ones, and `{map}` types the English name, because the API has no Portuguese ones.
+- A player who has the draft in their folder keeps using that file, since a file replaces a built-in
+  language. The release notes say to delete it.
+- **Later texts:** a PR that adds or changes a text translates it into all four languages, as now for
+  three. New Portuguese texts since the last check are listed for the reviewer before each release for
+  players, but the release doesn't wait.
+- The documents that list the languages: README, `CONTRIBUTING.md`, the wiki's `Languages` and `Home`,
+  `docs/nexus-library-listing.md` with its HTML copy, `CLAUDE.md`, and `CHANGELOG.md`. The rows in
+  `docs/screenshots.md` that show the language dropdown change with it.
+
+### Step 4: the chain packs
+
+Its own PR, after "Chain packs in four languages" is merged and after step 3, following that design:
+`packs/pt-br/`, files ending in `_pt-br`, folders marked **(PT-BR)**. All boss, map and event names
+stay English, as the game has no Portuguese ones. The packs carry the same "machine-translated" note
+unless the reviewer has read them too.
+
+### Fonts on hold
+
+The next Nexus should draw nearly every missing letter by itself, with Windows' own fonts. So "Show
+every letter a player can type" and "languages that need other fonts" (`docs/todo.md`) wait for that
+release. Then, in game: does `č ł ж 中 한` show in the library, the editor and the quick menu, at every
+text size, and what does the frame rate do when new letters appear? If they show, both items are done
+or nearly so, and Russian is the next language to look at. If the release drops this or is long in
+coming, we decide again.
+
+### Checks
+
+- **In game, step 1:** the draft loads from the folder without a refused text; the library, the editor,
+  the quick menu and the settings at the smallest and the largest text size, with **Advanced options**
+  off and on: nothing cut off (Portuguese runs longer than English); a macro with `ã ç õ é` is typed
+  and shows in chat.
+- **In game, step 3:** the same without a file, picked by hand and through **Follow Nexus**; the
+  keybind names in Nexus are Portuguese.
+- **Saved files:** no change. **Render-thread budget:** no change. **Advanced options:** no; like the
+  other languages, it's about reading the addon.
+
 ## Trash bin
 
 *(Built 2026-11-21 from the todo item; rules in `MacroTree` (`MoveToTrash`, `Restore`,
