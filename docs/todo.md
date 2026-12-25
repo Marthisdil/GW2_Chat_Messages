@@ -135,6 +135,55 @@ paste path and the quick menu, where seeing the game react matters. Open: which 
 (many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
 and the channel's name and owner.
 
+### d) Chain packs in German, French and Spanish; a folder per language; facts files out of the repo (added 2026-12-24, owner)
+
+**The owner's words:** "new feature - translate the chain macro packs to Spanish, german, French,
+saved as their own files in the packs folder. can we also move the -facts files out from the repo
+and store them elsewhere locally? that way, less chance of confusion of users downloading the
+wrong file(s). let's also put the packs into sub-folders under packs based on their language."
+
+**Decided (owner, 2026-12-24):**
+- **One item, all at once:** it doesn't wait for the review of the English packs or the AS
+  in-game checks (section 1a, item b), so a later English fix is made in all four languages. This
+  replaces that item's decision 2 (one todo item per language, after a successful pilot).
+- **Folders:** `packs/en/`, `packs/de/`, `packs/fr/`, `packs/es/`, holding only files a player
+  imports.
+- **File names:** a language suffix for the translations (`heart-of-thorns_de.json`); English
+  keeps `heart-of-thorns.json`, so files in one `imports` folder don't overwrite each other.
+- **Facts files:** to `private/meta_pack_facts/` (local, never committed; git history keeps the
+  old ones). A check for game updates writes a new fetch to a temporary file and compares it
+  with the stored copy (pages, waypoints, start times), since `git diff` can't any more. Works
+  in sessions on the owner's PC (a worktree reads the main checkout's `private/`), not in cloud
+  sessions.
+- **Sources:** `packs/src/` moves to `tools/meta_pack/src/`.
+- **Names:** boss, map and event names are the game's official ones in that language (GW2 API
+  `?lang=` and that language's wiki), never translated by us (ArenaNet's terms prohibit
+  translating their content). Only our own wording is translated.
+- **Accents:** real accented letters (ä, é, ñ, ¿).
+- **Review:** published as machine-translated, after a second model pass and the automatic
+  checks; the wiki says so and asks players to report mistakes.
+
+**Work it involves** (Claude's calls, change any):
+- Translated: messages, folder, chain and step names, and the chain's note. `<<wp:...>>` tokens
+  keep the English waypoint names (the chat code is the same in every language). Channels, maps
+  and ids follow the English pack.
+- `Build-MetaPack.ps1`: allow the three languages' letters (now plain ASCII only, in lines,
+  names and notes); every character must be one the addon can type or paste. The limits stay
+  (199 characters a line; names 100 bytes, notes 1000 bytes, where an accent takes two): a
+  longer translation is reworded or split into another line.
+- `Get-MetaFacts.ps1`: also read the official names per language; the new facts path and the
+  compare step.
+- Paths: `tests/PackTests.cpp` (all language folders; on a code page without a letter, a pasted
+  line is expected), `tests/ShareCodeTests.cpp`, `tools/check_schema.ps1`,
+  `tools/meta_pack/README.md`.
+- Docs: the wiki's `Chain-Packs` (a table per language, new links, no more "don't import" table,
+  the machine-translation note, credits for the language wikis), README and CHANGELOG. Old
+  links to `packs/<name>.json` stop working once the files move.
+- A translations task: Sonnet (CLAUDE.md, "Which model for which task"); the script and test
+  changes are outside the input path.
+
+**Advanced option?** **No:** files to download and import, nothing new in the addon.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
