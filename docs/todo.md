@@ -41,20 +41,39 @@ its "Progress" table (not repeated here, so it can't go stale).
 One thing to look into from AJ4 (2026-12-13): the error text for a clipboard that holds a picture
 or a file shows on screen but may be cut off at smaller resolutions.
 
-### b) Cleanup PR for `Ui.cpp` after the in-game testing (added 2026-11-24)
+### b) Cleanup of `Ui.cpp`, in two passes (added 2026-11-24; split in two 2026-12-24, owner)
 
-**Reminder (owner), still held (2026-12-23: sessions in the Progress table are still open):** once every session in `docs/in-game-tests.md` has been run and passed,
-make one cleanup PR for `src/Ui.cpp` alone (about 8,900 lines at 2026-12-14, no unit tests): run `/simplify`
-on it, with no feature changes in the same PR. Rules from `CLAUDE.md` ("`/simplify`"): behaviour
-stays the same (texts, popup IDs, JSON keys, the `Action` queue), the input path is left out,
-then the build, the tests, `/code-review`, and the in-game checks of every screen it touched,
-named in the PR. Not before the in-game testing, so a break can't be mixed up with a feature
-bug.
+**Pass 1: done 2026-12-24, PR #334** (`src/Ui.cpp` only, behaviour unchanged). It covered the
+screens that were still to test in game, so those tests run once, on the cleaned code: on-screen
+buttons and the folder window (session AN), chains (AP, AQ), scheduled macros (AU, AV), filters (H),
+favourites (AL) and text file links (K). Languages (Q6, Q7, Q9), folder colours and Pie UI's colours
+(AA3, AA4) were looked at and needed nothing.
 
-**Discuss first (added 2026-12-22, owner):** before starting this task, talk further about
-whether to use ultracode (a multi-agent workflow) for it. So far the advice is to leave
-ultracode off for the project (it works against the Pro plan's usage limits), with planning
-this cleanup as one place where a single workflow, asked for by name, could be worth it.
+**Pass 2: open. Reminder (owner), held** until every session in `docs/in-game-tests.md` has been run
+and passed. One PR for `src/Ui.cpp` alone, with no feature changes in it. Its areas are the screens
+pass 1 left out: the library tree and toolbar, the macro editor, the quick menu, import and export,
+backups and restore, the trash bin, the settings, the character picker, Preview, the tour and the
+report form. Rules from `CLAUDE.md` ("`/simplify`"): behaviour stays the same (texts, popup IDs, JSON
+keys, the `Action` queue), the input path is left out, then the build, the tests, `/code-review`, and
+the in-game checks of every screen it touched, named in the PR.
+
+What pass 1 found and left for pass 2:
+- `AskNewName` and `AskExpandAll` can replace the same lines in the tree's right-click menu
+  (`DrawContextMenu`) and the toolbar.
+- `DrawContextMenu` (159 lines) could be split: the items for chains and for Scheduled on their own.
+- `DrawQuickMenuItems` and `DrawFavouriteFolderItems` do nearly the same, and so do `FolderRow` and
+  `ChainsFolderRow`.
+- `DrawQuickLists` walks the library every frame while a quick menu is open (`QuickLists::Build`):
+  look at a cache.
+- The quick menu window and the on-screen folder window repeat the same "clicked outside" test, and
+  some comments by the quick menu window still call the on-screen buttons a later feature.
+- Moving a `T("...")` text above its first use reorders every language file. Put a new function after
+  the code it came from, with a forward declaration.
+
+**Ultracode (added 2026-12-22, settled 2026-12-24, owner):** left off. Pass 1 used one workflow
+instead: 4 agents that only read, one per group of areas, and the session made every edit itself. It
+took about 4 minutes and 900,000 tokens. It suggested 27 cleanups, of which about 20 were used. The
+same shape would do for pass 2, asked for by name.
 
 ### c) Walk-through videos of the features (added 2026-12-13, owner; a brainstorm)
 
@@ -135,7 +154,69 @@ paste path and the quick menu, where seeing the game react matters. Open: which 
 (many are still "Needed" in `docs/screenshots.md`; the clips wait on them or use placeholders),
 and the channel's name and owner.
 
-### d) Chain packs in German, French and Spanish; a folder per language; facts files out of the repo (added 2026-12-24, owner)
+### d) Split `Ui.cpp` into several files (added 2026-12-24, owner; a reminder, not decided)
+
+**Reminder (owner):** decide on this at pass 2 of the cleanup (item b), after the in-game testing.
+
+**Why:** `src/Ui.cpp` holds nearly every window: 15,243 lines after pass 1 (2026-12-24), against
+8,923 on 2026-12-14. Any two features that touch the UI conflict, so they have to be built one at a
+time, and a review or a search has to work through one very large file. It has about 490 functions,
+22 of them over 100 lines (24 before pass 1).
+
+**Advice so far:** worth doing, as a change of its own: moves only, with no clean-up or feature in
+the same PR, so the diff can be checked as "the same code in another place".
+
+**What makes it hard:**
+- The windows share a lot of state in one anonymous namespace (about 350 `s_...` variables). Each has
+  to stay private to one file or move to a shared internal header.
+- The order in which things start, are drawn and shut down matters (`Ui::Init`, `Ui::Render`,
+  `Ui::Shutdown`). Each frame it's `KeepLibrarySorted`, `SyncChainPositions`, `StepBoxes`,
+  `DrawScreenButtons`, `DrawBoxes`, `ApplyOpenInLibrary`, then the library window. `Ui::Shutdown`
+  resets the state by name, so each new file needs a reset function of its own.
+- Popups open at the main window's ID level, and tree changes go through one `Action` queue
+  (`s_Pending`), which the tree, the menus, the details, the trash bin and Move to all write. Both
+  must work the same across files.
+- `tools\localization.ps1` lists the texts in the order they're first used, `entry.cpp` and `Ui.cpp`
+  first. Moving a text to another file reorders every language file, unless the new files are added
+  to the script's `$first` list.
+- `Ui.cpp` has no unit tests, so a mistake only shows in game.
+
+**What belongs together** (from pass 1):
+- On-screen buttons, chain windows and the scheduled macros' boxes share their window code
+  (`ButtonWin`, `DragButtonWindow`, `ScreenFaceWidth`, `FitTitle`, `ButtonTipLines`): move them
+  together.
+- The on-screen folder window draws its list with the quick menu's code and variables (`FolderList`,
+  `s_MenuInWindow`, `s_MenuFrom`, `s_MenuSent`, `s_ShownPinned`), and the SEC-071 press rule reads
+  `s_MenuInWindow`: give them one shared context first.
+- For the shared header: where the player is (`Here`, `WhereAmI`, `ActiveHere`), `TreeValue` and
+  `kCacheRefreshSec`, the colours, `s_12Hours`, and `Action` with `AskNewName` and `AskExpandAll`.
+- Easy first moves: a chain's current step, the Schedule section, text file links, the filter editor,
+  Pie UI's colours, the languages part of the settings.
+
+**Before starting:**
+- Pass 1 and pass 2 of item b are merged, and every session in `docs/in-game-tests.md` has passed.
+- No other branch or session is changing `Ui.cpp`: a split conflicts with all of them.
+- A "before" DLL is kept, to compare with.
+
+**To decide:**
+- Split at all, or only take out the parts that stand alone?
+- One PR, or one per file? (Advice: one per file or small group, the most separate parts first.)
+- Which files? A first idea: the settings with backups and languages, the test checklists and the
+  screenshot mode (local builds only), import and export, the report form, the character picker,
+  the quick menu, on-screen buttons with chains and boxes, Scheduled, the macro editor, the library
+  tree. Sending and hotkeys last, or left where they are.
+- Shared state: one internal header (`UiInternal.h`), a state struct per window, or both?
+- File names, and a `src/ui/` folder or not?
+- How much in-game testing after each PR: a short round of every window, or only the moved ones?
+- Which release it goes into, and what security scan it needs: moved code shows up as changed in
+  a changes-only scan.
+
+**When it's built:** new files go into the `.vcxproj`, `CLAUDE.md`'s Layout section names them, and
+the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
+`tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
+Model: Opus, effort high.
+
+### e) Chain packs in German, French and Spanish; a folder per language; facts files out of the repo (added 2026-12-24, owner)
 
 **The owner's words:** "new feature - translate the chain macro packs to Spanish, german, French,
 saved as their own files in the packs folder. can we also move the -facts files out from the repo
