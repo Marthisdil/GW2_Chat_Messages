@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Matar al Awakened Archon Iberu!"
+              "text": "¡Matar al arconte Iberu despertado!"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Great Hall: romper la puerta principal, despejar el patio y matar al capitán del Creciente Acerado (15 minutos)."
+              "text": "Gran Salón: romper la puerta principal, despejar el patio y matar al capitán del Creciente Acerado (15 minutos)."
             }
           ]
         },
@@ -131,7 +131,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Tormentas inminentes en las Islas Arenosas! Al escuadrón, punto de ruta Anniogel Encampment <<wp:Anniogel Encampment Waypoint>>"
+              "text": "¡Tormentas inminentes en las Islas Arenosas! Al escuadrón, punto de ruta Campamento de Anniogel <<wp:Anniogel Encampment Waypoint>>"
             }
           ]
         },
@@ -149,7 +149,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Ayuda a la anciana Rhona a localizar el origen de la tormenta!"
+              "text": "¡Ayudar a la anciana Rhona a localizar el origen de la tormenta!"
             }
           ]
         },
@@ -158,7 +158,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Derrota a Zohaqan en su cala!"
+              "text": "¡Derrotar a Zohaqan en su cala!"
             }
           ]
         },
@@ -268,7 +268,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Pon fin a los experimentos de la plaga antes de que vuelva el campo necrótico."
+              "text": "Poner fin a los experimentos de la plaga antes de que vuelva el campo necrótico."
             }
           ]
         },
@@ -305,7 +305,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Asolador marcado por la muerte pronto en los Acantilados de Jahai! Al escuadrón: Soul's Vendetta <<wp:Soul's Vendetta Waypoint>>"
+              "text": "¡Asolador marcado por la muerte pronto en los Acantilados de Jahai! Al escuadrón: Venganza de las Almas <<wp:Soul's Vendetta Waypoint>>"
             }
           ]
         },
@@ -323,7 +323,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Destruye al Asolador marcado por la muerte! Paso de Venta <<wp:Venta Pass Waypoint>>"
+              "text": "¡Destruir al Asolador marcado por la muerte! Paso de Venta <<wp:Venta Pass Waypoint>>"
             }
           ]
         },
@@ -360,7 +360,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Llevar los suministros perdidos a Second Spears Koja y Nimani."
+              "text": "Llevar los suministros perdidos a los lanceros de segunda Koja y Nimani."
             }
           ]
         },
@@ -411,7 +411,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Torre del Trueno pronto! Al escuadrón, punto de ruta History's End <<wp:History's End Waypoint>>"
+              "text": "¡Torre del Trueno pronto! Al escuadrón, punto de ruta Fin de la Historia <<wp:History's End Waypoint>>"
             }
           ]
         },
@@ -429,7 +429,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar invasores junto a los cristales en carga para llenar el cristal de resonancia. Matar los acechagrietas oeste y este."
+              "text": "Matar invasores junto a los cristales en carga para llenar el cristal de resonancia. Matar a los acechagrietas oeste y este."
             }
           ]
         },
@@ -438,7 +438,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Matar al Heraldo de ira antes de que llegue la Brandstorm (20 minutos)!"
+              "text": "¡Matar al Heraldo de ira antes de que llegue la tormenta de la Marca (20 minutos)!"
             }
           ]
         },
@@ -471,7 +471,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Los témpanos de petróleo pronto en los Picos del Trueno! Al escuadrón, punto de ruta Revolution's Heart <<wp:Revolution's Heart Waypoint>>"
+              "text": "¡Los témpanos de petróleo pronto en los Picos del Trueno! Al escuadrón, punto de ruta Corazón de la Revolución <<wp:Revolution's Heart Waypoint>>"
             }
           ]
         },
@@ -480,7 +480,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Proteger al Minero Mikhail y las perforadoras de petróleo."
+              "text": "Proteger al minero Mikhail y las perforadoras de petróleo."
             }
           ]
         },
@@ -498,7 +498,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar a Sulypix antes de que se beba el petróleo recuperado (15 minutos)."
+              "text": "Matar a Sulypix antes de que drene el petróleo recuperado (15 minutos)."
             }
           ]
         },
@@ -539,7 +539,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escoltar a un campamento: Mist Wardens (sureste), Olmakhan (suroeste, Underworld) o Crystal Bloom (noroeste, Burning Forest)."
+              "text": "Escoltar a un campamento: Guardanieblas (sureste), Olmakhan (suroeste, Inframundo) o Floración de Cristal (noroeste, Bosque Ardiente)."
             }
           ]
         },
@@ -557,7 +557,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Todos los campamentos al nivel 4: proteger a los ingenieros de reflectores ley en las tres zonas y construir los disruptores de Brandstorm."
+              "text": "Todos los campamentos al nivel 4: proteger a los ingenieros de reflectores ley en las tres zonas y construir los disruptores de tormentas de la Marca."
             }
           ]
         },
@@ -566,7 +566,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "La tormenta cae: ¡Ataca a Kralkatorrik!"
+              "text": "La tormenta cae: ¡atacar a Kralkatorrik!"
             }
           ]
         },

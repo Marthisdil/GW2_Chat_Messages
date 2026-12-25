@@ -23,7 +23,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Béhémoth des ombres bientôt à La Vallée de la reine ! Rejoignez l'escouade au Marais d'Anathema, point de passage Swamplost Haven <<wp:Swamplost Haven Waypoint>>"
+              "text": "Béhémoth des ombres bientôt dans la Vallée de la reine ! Rejoignez l'escouade au Marais d'Anathema, point de passage du Refuge des Marais de la Perdition <<wp:Swamplost Haven Waypoint>>"
             }
           ]
         },
@@ -32,7 +32,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tant que ses portails de l'Underworld sont ouverts, il est invincible : détruisez-les. Ils arrivent au début puis à 75, 50 et 25% de vie, plus à chaque fois."
+              "text": "Tant que ses portails de l'Outre-monde sont ouverts, il est invincible : détruisez-les tous. Ils arrivent au début puis à 75, 50 et 25% de vie, plus à chaque fois."
             }
           ]
         },
@@ -41,7 +41,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tous les dégâts ! Les armes à distance aident quand il se dresse. Sortez des champs de poison et de la brume violette à sa base."
+              "text": "Envoyez les dégâts ! Les armes à distance aident quand il se dresse. Sortez des champs de poison et de la brume violette à sa base."
             }
           ]
         },
@@ -76,7 +76,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Elémentaire de feu bientôt à la Province de Metrica ! Rejoignez l'escouade au Réacteur de Thaumanova, point de passage Muridian <<wp:Muridian Waypoint>>"
+              "text": "Elémentaire de feu bientôt dans la Province de Metrica ! Rejoignez l'escouade au Réacteur de Thaumanova, point de passage muridienne <<wp:Muridian Waypoint>>"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Bougez : les météores vous mettent à terre. Sautez les ondes de feu et restez hors du cercle jaune à sa base."
+              "text": "Bougez : les météores vous mettent à terre. Sautez par-dessus les ondes de feu et restez hors du cercle jaune à sa base."
             }
           ]
         },
@@ -129,7 +129,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Grande guivre de la jungle bientôt à la Forêt de Caledon ! Rejoignez l'escouade au Marais de Wychmire, point de passage Twilight Arbor <<wp:Twilight Arbor Waypoint>>"
+              "text": "Grande guivre de la jungle bientôt dans la Forêt de Caledon ! Rejoignez l'escouade au Marais de Wychmire, point de passage de la Tonnelle du crépuscule <<wp:Twilight Arbor Waypoint>>"
             }
           ]
         },
@@ -164,7 +164,7 @@
     },
     {
       "map": "wf",
-      "name": "Contreforts du voyageur : Svanir Shaman Chief",
+      "name": "Contreforts du voyageur : Chef chamane de Svanir",
       "pages": [
         "Champion Svanir Shaman Chief",
         "Kill the Svanir shaman chief to break his control over the ice elemental"
@@ -182,7 +182,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Svanir Shaman Chief bientôt aux Contreforts du voyageur ! Rejoignez l'escouade, point de passage Krennak's Homestead <<wp:Krennak's Homestead Waypoint>>"
+              "text": "Chef chamane de Svanir bientôt dans les Contreforts du voyageur ! Rejoignez l'escouade, point de passage de la Colonie de Krennak <<wp:Krennak's Homestead Waypoint>>"
             }
           ]
         },
@@ -209,7 +209,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Le Shaman Chief est mort ! Prenez votre coffre. Merci à tous !"
+              "text": "Le Chef chamane est mort ! Prenez votre coffre. Merci à tous !"
             }
           ]
         }
@@ -235,7 +235,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Ulgoth le Modniir bientôt aux Hinterlands harathis ! Rejoignez l'escouade, point de passage Junction Camp <<wp:Junction Camp Waypoint>>"
+              "text": "Ulgoth le Modniir bientôt dans les Hinterlands harathis ! Rejoignez l'escouade, point de passage du Camp de la jonction <<wp:Junction Camp Waypoint>>"
             }
           ]
         },
@@ -253,7 +253,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Dispersez-vous hors des zones de feu ; les brûlures s'accumulent vite. Évitez les vents qui renversent, et aveuglez-le ou interrompez-le."
+              "text": "Dispersez-vous et sortez des zones de feu ; les brûlures s'accumulent vite. Évitez les vents qui renversent, et aveuglez-le ou interrompez-le."
             }
           ]
         },
@@ -288,7 +288,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Amiral Taidha Covington bientôt à la Côte de la marée sanglante ! Rejoignez l'escouade à l'Ile de la Mouette rieuse <<wp:Laughing Gull Waypoint>>"
+              "text": "Amiral Taidha Covington bientôt sur la Côte de la marée sanglante ! Rejoignez l'escouade sur l'Ile de la Mouette rieuse <<wp:Laughing Gull Waypoint>>"
             }
           ]
         },
@@ -297,7 +297,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez les pirates et les tourelles autour d'elle. Attention à son boulet qui renverse, et ne restez pas dans sa poudre noire."
+              "text": "Tuez les pirates et les tourelles autour d'elle. Attention à son tir de canon qui renverse, et ne restez pas dans sa poudre noire."
             }
           ]
         },
@@ -306,7 +306,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Quand elle ramène les joueurs, elle renvoie les projectiles : retenez vos tirs à distance jusqu'à la fin."
+              "text": "Quand elle attire les joueurs à elle, elle renvoie les projectiles : retenez vos tirs à distance jusqu'à la fin."
             }
           ]
         },
@@ -341,7 +341,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Le Destructeur bientôt aux Steppes de la strie flamboyante ! Rejoignez l'escouade aux Basses Terres Calcinées <<wp:Lowland Burns Waypoint>>"
+              "text": "Le Destructeur bientôt dans les Steppes de la strie flamboyante ! Rejoignez l'escouade aux Basses Terres Calcinées <<wp:Lowland Burns Waypoint>>"
             }
           ]
         },
@@ -350,7 +350,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tourelles et mortiers sont libres : bombardez et soignez avec. En planant, les plateformes de saut permettent de larguer des bombes d'en haut."
+              "text": "Tourelles et mortiers sont libres : bombardez et soignez avec. Avec le deltaplane, les plateformes de saut permettent de larguer des bombes d'en haut."
             }
           ]
         },
@@ -403,7 +403,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Mégadestructeur bientôt au Mont Maelström ! Rejoignez l'escouade, point de passage Maelstrom's <<wp:Maelstrom's Waypoint>>"
+              "text": "Mégadestructeur bientôt au Mont Maelström ! Rejoignez l'escouade, point de passage de Maelström <<wp:Maelstrom's Waypoint>>"
             }
           ]
         },
@@ -412,7 +412,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Esquivez les rochers de lave quand il saute, ils sont lents. Il explose dans 15 minutes, continuez à frapper."
+              "text": "Esquivez les rochers de lave quand il saute, ils sont lents. Il reste 15 minutes avant l'explosion, continuez à frapper."
             }
           ]
         },
@@ -438,7 +438,7 @@
     },
     {
       "map": "mm",
-      "name": "Mont Maelström : Golem Mark II",
+      "name": "Mont Maelström : Golem Marque II",
       "pages": [
         "Inquest Golem Mark II",
         "Defeat the Inquest's golem Mark II"
@@ -456,7 +456,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Golem de l'Enqueste Marque II bientôt au Mont Maelström ! Rejoignez l'escouade, point de passage Old Sledge Site <<wp:Old Sledge Site Waypoint>>"
+              "text": "Golem de l'Enqueste Marque II bientôt au Mont Maelström ! Rejoignez l'escouade, point de passage du Site du Vieux traîneau <<wp:Old Sledge Site Waypoint>>"
             }
           ]
         },
@@ -509,7 +509,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Griffe de Jormag bientôt au Détroit des gorges glacées ! Rejoignez l'escouade, point de passage Earthshake <<wp:Earthshake Waypoint>>"
+              "text": "Griffe de Jormag bientôt dans le Détroit des gorges glacées ! Rejoignez l'escouade, point de passage de Trembleterre <<wp:Earthshake Waypoint>>"
             }
           ]
         },
@@ -564,7 +564,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Triple terreur (trois guivres) bientôt à la Côte de la marée sanglante ! Rejoignez l'escouade à Poste de surveillance de l'Estuaire <<wp:Firthside Vigil Waypoint>> Grand groupe organisé requis."
+              "text": "Triple terreur (trois guivres) bientôt sur la Côte de la marée sanglante ! Rejoignez l'escouade au Poste de surveillance de l'Estuaire <<wp:Firthside Vigil Waypoint>> Grand groupe organisé requis."
             }
           ]
         },
@@ -573,16 +573,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez les croisés à votre guivre : Yipp à Crimson, Zepp à Amber, Xutt à Cobalt. Détruisez les œufs en route avant leur éclosion."
+              "text": "Escortez les croisés à votre guivre : Yipp à la cramoisie, Zepp à l'ambre, Xutt à la cobalt. Détruisez les œufs en route avant leur éclosion."
             }
           ]
         },
         {
-          "name": "Pourpre",
+          "name": "Cramoisie",
           "lines": [
             {
               "channel": "squad",
-              "text": "Crimson : traversez les nuages rouge, jaune et bleu, tenez-vous sur l'extracteur correspondant pour remplir les trois, puis brûlez la guivre."
+              "text": "Cramoisie : traversez les nuages rouge, jaune et bleu, tenez-vous sur l'extracteur correspondant pour remplir les trois, puis brûlez la guivre."
             }
           ]
         },
@@ -591,7 +591,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Amber : tuez l'abomination, restez dans le cercle blanc, courez vers la guivre pour être avalé, puis harponnez la Valve pylorique à l'intérieur."
+              "text": "Ambre : tuez l'abomination, restez dans le cercle blanc, courez vers la guivre pour être avalé, puis harponnez la Valve pylorique à l'intérieur."
             }
           ]
         },
@@ -609,7 +609,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Décapitez les trois têtes dans la même minute. Attendez l'appel avant votre dernière mécanique !"
+              "text": "Décapitez les trois têtes dans la même minute. Attendez le signal avant votre dernière mécanique !"
             }
           ]
         },
@@ -653,7 +653,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Tequatl le Sans-soleil bientôt au Marais de Lumillule ! Rejoignez l'escouade, point de passage Côte effilochée <<wp:Splintered Coast Waypoint>>"
+              "text": "Tequatl le Sans-soleil bientôt dans le Marais de Lumillule ! Rejoignez l'escouade, point de passage Côte effilochée <<wp:Splintered Coast Waypoint>>"
             }
           ]
         },
@@ -662,7 +662,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Regroupez-vous à une patte avant et sautez les ondes de choc. Tuez les Trépassés sur les Hylek Turrets ; les joueurs sur tourelle retirent les Hardened Scales."
+              "text": "Regroupez-vous à une patte avant et sautez par-dessus les ondes de choc. Tuez les Trépassés sur les Hylek Turrets ; les joueurs sur tourelle retirent les Hardened Scales."
             }
           ]
         },
@@ -680,7 +680,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Il s'envole ! Séparez-vous pour le Megalaser et les batteries Est, Ouest et Nord, et tenez-les 2 minutes. Utilisez les plateformes de saut."
+              "text": "Il s'envole ! Séparez-vous pour le mégalaser et les batteries Est, Ouest et Nord, et tenez-les 2 minutes. Utilisez les plateformes de saut."
             }
           ]
         },
@@ -689,7 +689,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Laser tiré : il est étourdi et prend bien plus de dégâts, tout maintenant !"
+              "text": "Laser tiré : il est étourdi et prend bien plus de dégâts, envoyez tout maintenant !"
             }
           ]
         },
@@ -706,7 +706,7 @@
     },
     {
       "map": "sc",
-      "name": "Crique de Sud-Soleil : Karka Queen",
+      "name": "Crique de Sud-Soleil : Reine karka",
       "pages": [
         "Legendary Karka Queen",
         "Defeat the Karka Queen threatening the settlements"
@@ -724,7 +724,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Karka Queen bientôt à la Crique de Sud-Soleil ! Rejoignez l'escouade, point de passage Îlot de perles <<wp:Pearl Islet Waypoint>>"
+              "text": "Reine karka bientôt dans la Crique de Sud-Soleil ! Rejoignez l'escouade, point de passage Îlot de perles <<wp:Pearl Islet Waypoint>>"
             }
           ]
         },
@@ -733,7 +733,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Libérez d'abord les quatre colonies : la reine n'apparaît que quand la Lionguard les tient toutes."
+              "text": "Libérez d'abord les quatre colonies : la reine n'apparaît que quand la Garde du Lion les tient toutes."
             }
           ]
         },
@@ -751,7 +751,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "La Karka Queen est morte ! Prenez votre coffre. Merci à tous !"
+              "text": "La Reine karka est morte ! Prenez votre coffre. Merci à tous !"
             }
           ]
         }

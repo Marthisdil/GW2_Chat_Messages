@@ -43,7 +43,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Barbed Vale betritt den Ring: Zeigt euer Können!"
+              "text": "Barbed Vale betritt den Ring: Zeigt, was ihr könnt!"
             }
           ]
         },
@@ -52,7 +52,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gute Kämpfe! Danke, alle zusammen!"
+              "text": "Gute Kämpfe! Danke an alle!"
             }
           ]
         }
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Decima: mind. 3 Spieler in die grüne Linie zu den Leitern. Greer: 3 auf jeden grünen Kreis. Rot und Lila meiden; Reinigungen in den Süden bringen."
+              "text": "Decima: mind. 3 Spieler in die grüne Linie zu den Leitungen. Greer: 3 auf jeden grünen Kreis. Rot und Lila meiden; Reinigungen in den Süden bringen."
             }
           ]
         },
@@ -112,7 +112,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Den Titanen bleibt das Festmahl verwehrt. Danke, alle zusammen!"
+              "text": "Den Titanen bleibt das Festmahl verwehrt. Danke an alle!"
             }
           ]
         }
@@ -158,7 +158,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Geisterqual ist vorerst vorbei. Danke, alle zusammen!"
+              "text": "Die Spectral Agony ist vorerst vorbei. Danke an alle!"
             }
           ]
         }
@@ -213,7 +213,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Vermessung geschafft! Danke, alle zusammen!"
+              "text": "Vermessung geschafft! Danke an alle!"
             }
           ]
         }
@@ -241,7 +241,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Eskortiert die Priory Scholar Ciana zu den südlichen Ruinen."
+              "text": "Eskortiert Gelehrte Ciana von der Abtei zu den südlichen Ruinen."
             }
           ]
         },
@@ -268,7 +268,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Das Südteam hat sich im Labor eingerichtet. Danke, alle zusammen!"
+              "text": "Das Südteam hat sich im Labor eingerichtet. Danke an alle!"
             }
           ]
         }
@@ -301,7 +301,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Speist Titanenbrut-Energie in Livias Zauber, dann verfolgt sie in den Titanen und besiegt Lextalion the Merciless."
+              "text": "Speist Titanspawn-Energie in Livias Zauber, dann verfolgt sie in den Titanen und besiegt Lextalion the Merciless."
             }
           ]
         },
@@ -337,7 +337,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Saevus Saxum ist schwer verwundet! Treffpunkt im Perikard-Nexus. Danke, alle zusammen!"
+              "text": "Saevus Saxum ist schwer verwundet! Treffpunkt im Perikard-Nexus. Danke an alle!"
             }
           ]
         }

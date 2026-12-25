@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Zeremonie der Heiligen Flamme (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Ceremony of the Sacred Flame 3221792, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Zeremonie der Heiligen Flamme (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Ceremony of the Sacred Flame 3221792, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Das Bildnis brennt. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Bildnis brennt. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Spuk am Schrein des Schicksalswissens (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Haunting of Doomlore Shrine 3221801, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Spuk am Schrein des Schicksalswissens (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Haunting of Doomlore Shrine 3221801, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -103,7 +103,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald am Schrein des Schicksalswissens im Grothmar-Tal! Kommt in den Trupp, Wegmarke Dalada-Wald [&BA4MAAA=]"
+                                                                                                    "message":  "Bald Spuk am Schrein des Schicksalswissens im Grothmar-Tal! Kommt in den Trupp, Wegmarke Dalada-Wald [&BA4MAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Verteidigt den Schamanen der Flammen-Legion, während er Murakai, Doomlore's Bane, beschwört.",
+                                                                                                    "message":  "Verteidigt den Schamanen der Flammen-Legion, während er Murakai, Schrecken des Schicksalswissens, beschwört.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Schrein ist vorerst sicher. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Schrein ist vorerst sicher. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -159,28 +159,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "f72694b642cbe7ca",
-                                                             "name":  "Grothmar-Tal: Ooze Pit Trials",
+                                                             "id":  "debe69fba35d6a5a",
+                                                             "name":  "Grothmar-Tal: Schleimgruben-Prüfungen",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Ooze Pit Trials (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Ooze Pit Trials 3221802, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Schleimgruben-Prüfungen (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Ooze Pit Trials 3221802, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "86b9f83adbb613fa",
+                                                                                  "id":  "23b5e6e18f08e159",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Ooze Pit Trials! Kommt in den Trupp, Wegmarke Wardowns [&BPgLAAA=]"
+                                                                                                    "message":  "Bald Schleimgruben-Prüfungen! Kommt in den Trupp, Wegmarke Kriegshügel [&BPgLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ceb6d25cb3ce5ae1",
+                                                                                  "id":  "600384ac110be0f1",
                                                                                   "name":  "Schwur",
                                                                                   "lines":  [
                                                                                                 {
@@ -192,7 +192,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8925a5101f4dd320",
+                                                                                  "id":  "a698f247c8a9f76a",
                                                                                   "name":  "Prüfungen",
                                                                                   "lines":  [
                                                                                                 {
@@ -204,7 +204,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "5059b0343f346f2e",
+                                                                                  "id":  "a3bb46ae69586a97",
                                                                                   "name":  "Champion",
                                                                                   "lines":  [
                                                                                                 {
@@ -216,12 +216,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "61dd522a6722dbe6",
+                                                                                  "id":  "6f3063b9ec5f98d1",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Prüfungen geschafft. Danke, alle zusammen!",
+                                                                                                    "message":  "Prüfungen geschafft. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Ein Konzert für die Ewigkeit (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: A Concert for the Ages 3221789, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Grothmar-Tal: Ein Konzert für die Ewigkeit (Grothmar-Tal, Karte 1330).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: A Concert for the Ages 3221789, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -245,7 +245,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Ein Konzert für die Ewigkeit in der Felsspitze, östlich von Wardowns [&BPgLAAA=] Kommt in den Trupp und genießt die Show!"
+                                                                                                    "message":  "Bald ein Konzert für die Ewigkeit in der Felsspitze, östlich der Kriegshügel [&BPgLAAA=] Kommt in den Trupp und genießt die Show!"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -280,7 +280,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Was für eine Show! Danke, alle zusammen!",
+                                                                                                    "message":  "Was für eine Show! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -295,7 +295,7 @@
                                                              "map_ids":  [
                                                                              1343
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Bjora-Sümpfe: Champion des Eisdrachen (Bjora-Sümpfe, Karte 1343).\nBeginn (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Champion of the Ice Dragon 3181481, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Bjora-Sümpfe: Champion des Eisdrachen (Bjora-Sümpfe, Karte 1343).\nBeginn (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Champion of the Ice Dragon 3181481, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -304,7 +304,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Drakkar in den Bjora-Sümpfen! Kommt in den Trupp, Wegmarke Still Waters Speaking [&BDkMAAA=]"
+                                                                                                    "message":  "Bald Drakkar in den Bjora-Sümpfen! Kommt in den Trupp, Wegmarke Sprechen Stiller Wasser [&BDkMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -327,7 +327,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Bekämpft Drakkar und tötet die Champions von Büffel, Eagle und Wolverine. Zeitlimit 35 Minuten.",
+                                                                                                    "message":  "Bekämpft Drakkar und tötet die Champions von Adler, Ochse und Vielfraß. Zeitlimit 35 Minuten.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -339,7 +339,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Das Flüstern ist verstummt. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Flüstern ist verstummt. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -354,7 +354,7 @@
                                                              "map_ids":  [
                                                                              1343
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Bjora-Sümpfe: Stürme des Winters (Bjora-Sümpfe, Karte 1343).\nJoras Feste (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nScherben (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Storms of Winter 3221799, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Bjora-Sümpfe: Stürme des Winters (Bjora-Sümpfe, Karte 1343).\nJoras Feste (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nScherben (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Storms of Winter 3221799, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -386,7 +386,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Haltet die Gegner von den Raven-Schreinen fern, damit Weibe laden kann. Tötet die Eroberer, schließt die Portale, ignoriert die Bomber.",
+                                                                                                    "message":  "Haltet die Gegner von den Raben-Schreinen fern, damit Wiebe laden kann. Tötet die Eroberer, schließt die Portale, ignoriert die Bomber.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -422,7 +422,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Schneesturm ist vorbei, Raven schützt die Feste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Schneesturm ist vorbei, der Rabe schützt die Feste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -437,7 +437,7 @@
                                                              "map_ids":  [
                                                                              1371
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Nieselwald-Küste: Süden (Battle Cry) (Nieselwald-Küste, Karte 1371).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Nieselwald-Küste: Süden (Battle Cry) (Nieselwald-Küste, Karte 1371).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -446,7 +446,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Nieselwald-Süden (Battle Cry)! Kommt in den Trupp und wählt eine Seite: West (Vloxen-Mine) oder Ost (Petraj-Aussichtspunkt). Base Camp [&BGQMAAA=]"
+                                                                                                    "message":  "Nieselwald-Süden (Battle Cry)! Kommt in den Trupp und wählt eine Seite: West (Vloxen-Mine) oder Ost (Petraj-Aussichtspunkt). Basislager [&BGQMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -493,7 +493,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Beide Seiten treffen sich an der Brücke der Wolfskreuzung: Rüber! Danke, alle zusammen.",
+                                                                                                    "message":  "Beide Seiten treffen sich an der Brücke der Wolfskreuzung: Rüber! Danke an alle.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -508,7 +508,7 @@
                                                              "map_ids":  [
                                                                              1371
                                                                          ],
-                                                             "chain_note":  "Paket The Icebrood Saga (DE): Nieselwald-Küste: Norden (Nieselwald-Küste, Karte 1371).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paket The Icebrood Saga (DE): Nieselwald-Küste: Norden (Nieselwald-Küste, Karte 1371).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -517,14 +517,14 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Nieselwald-Norden! Kommt in den Trupp, Wegmarke Forward Camp [&BHIMAAA=]"
+                                                                                                    "message":  "Nieselwald-Norden! Kommt in den Trupp, Wegmarke Vorstoßlager [&BHIMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9a41ea3644a31937",
-                                                                                  "name":  "Tribune",
+                                                                                  "id":  "ba9e2565bc0dffbc",
+                                                                                  "name":  "Tribunen",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -588,7 +588,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Klaue ist tot. Holt eure Belohnungen vor dem Sturm. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Klaue ist tot. Holt eure Belohnungen vor dem Sturm. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

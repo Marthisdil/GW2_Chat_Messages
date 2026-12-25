@@ -5,7 +5,7 @@
   "chains": [
     {
       "map": "ss",
-      "name": "Strand der Wracks: Hammerhart Rumble",
+      "name": "Strand der Wracks: Hammerhart-Krawall",
       "pages": [
         "Hammerhart Rumble!"
       ],
@@ -21,7 +21,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Hammerhart Rumble in der Drallsenke! Kommt in den Trupp bei Pub Canach <<wp:Pub Canach Waypoint>> Der \"Found\"-Teleporter im Lagerraum des Pubs bringt euch schnell hin."
+              "text": "Bald Hammerhart-Krawall in der Drallsenke! Kommt in den Trupp bei Canachs Kaschemme <<wp:Pub Canach Waypoint>> Der \"Found\"-Teleporter im Lagerraum des Pubs bringt euch schnell hin."
             }
           ]
         },
@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Hammerharts sind besiegt! Danke, alle zusammen!"
+              "text": "Die Hammerharts sind besiegt! Danke an alle!"
             }
           ]
         }
@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Secrets of the Weald am Kloster der Sterne! Kommt in den Trupp bei Priory Expedition <<wp:Priory Expedition Waypoint>>"
+              "text": "Bald Secrets of the Weald am Kloster der Sterne! Kommt in den Trupp bei der Abtei-Expedition <<wp:Priory Expedition Waypoint>>"
             }
           ]
         },
@@ -117,7 +117,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Secrets of the Weald geschafft! Danke, alle zusammen!"
+              "text": "Secrets of the Weald geschafft! Danke an alle!"
             }
           ]
         }
@@ -141,7 +141,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Shackles of the Ancients in Ewigkeitsgarten! Kommt in den Trupp, wir sammeln uns in Pilgersruh <<wp:Pilgrim's Rest Waypoint>>"
+              "text": "Bald Shackles of the Ancients im Ewigkeitsgarten! Kommt in den Trupp, wir sammeln uns in Pilgersruh <<wp:Pilgrim's Rest Waypoint>>"
             }
           ]
         },
@@ -177,7 +177,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der All Seer ist bezwungen. Danke, alle zusammen!"
+              "text": "Der All Seer ist bezwungen. Danke an alle!"
             }
           ]
         }
@@ -219,7 +219,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Haltet euren Riss, während die anderen den Golem im Navarium-Kern bekämpfen. Er wirft die Arena bei 75% und 50% raus: nachrücken. Bei 25% kommen alle."
+              "text": "Haltet euren Riss, während die anderen den Golem im Navarium-Kern bekämpfen. Bei 75% und 50% wirft er alle aus der Arena: Wechselt euch ab. Bei 25% kommen alle."
             }
           ]
         },
@@ -246,7 +246,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Kuda ist besiegt! Die Karte schließt bald: Beute holen und gehen. Danke, alle zusammen!"
+              "text": "Kuda ist besiegt! Die Karte schließt bald: Beute holen und gehen. Danke an alle!"
             }
           ]
         }

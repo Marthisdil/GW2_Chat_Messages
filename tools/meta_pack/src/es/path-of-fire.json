@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Tesoro enterrado pronto en Tierras Altas del Desierto! Al escuadrón, punto de ruta Makali Outpost <<wp:Makali Outpost Waypoint>>"
+              "text": "¡Tesoro enterrado pronto en Tierras Altas del Desierto! Al escuadrón, punto de ruta Puesto Avanzado de Makali <<wp:Makali Outpost Waypoint>>"
             }
           ]
         },
@@ -107,7 +107,7 @@
     },
     {
       "map": "er",
-      "name": "La Ribera del Elon: Path to Ascension",
+      "name": "La Ribera del Elon: El camino a la Ascensión",
       "pages": [
         "The Path to Ascension"
       ],
@@ -127,7 +127,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Path to Ascension pronto en La Ribera del Elon! Al escuadrón, punto de ruta Augury's Shadow <<wp:Augury's Shadow Waypoint>>"
+              "text": "¡El camino a la Ascensión pronto en La Ribera del Elon! Al escuadrón, punto de ruta Sombra del Augurio <<wp:Augury's Shadow Waypoint>>"
             }
           ]
         },
@@ -136,7 +136,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Ayudar a Kaidenna a lograr magia de los Olvidados, mantener Second Camp contra los Marcados y llevar la magia al teletransporte del Augurio."
+              "text": "Ayudar a Kaidenna a conseguir magia de los Olvidados, mantener Second Camp contra los Marcados y llevar la magia al teletransportador del Augurio."
             }
           ]
         },
@@ -145,7 +145,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar al Josso Essher marcado en la Ascension Chamber para abrir la Roca del Augurio."
+              "text": "Matar al Josso Essher marcado en la cámara de la Ascensión para abrir la Roca del Augurio."
             }
           ]
         },
@@ -163,7 +163,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Desplazarse fuera de la realidad para luchar contra el álter ego enloquecido."
+              "text": "Ir más allá de la realidad para luchar contra el álter ego perturbado."
             }
           ]
         },
@@ -223,7 +223,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Matar al Legendary Forged Demolisher fuera de Torment's Watch!"
+              "text": "¡Matar al demoledor forjado legendario fuera de Torment's Watch!"
             }
           ]
         },
@@ -274,7 +274,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Montar en los junundu y destruir los trabuquetes de los Despertados y los cañones Forjados. Proteger a la última sierpe."
+              "text": "Montar en los junundu y destruir los trabuquetes de los Despertados y los cañones de los Forjados. Proteger a la última sierpe."
             }
           ]
         },
@@ -325,7 +325,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar al campeón Forged Commander."
+              "text": "Matar al comandante forjado campeón."
             }
           ]
         },
@@ -367,7 +367,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡La ira de la serpiente pronto en la Marca! Al escuadrón, punto de ruta Market Ruins <<wp:Market Ruins Waypoint>>"
+              "text": "¡La ira de la serpiente pronto en la Marca! Al escuadrón, punto de ruta Ruinas del Mercado <<wp:Market Ruins Waypoint>>"
             }
           ]
         },

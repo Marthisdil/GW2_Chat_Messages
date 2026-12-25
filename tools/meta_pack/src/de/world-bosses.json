@@ -23,7 +23,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Schatten-Behemoth im Königintal! Kommt in den Trupp am Gottlosen Sumpf, Wegmarke Swamplost Haven <<wp:Swamplost Haven Waypoint>>"
+              "text": "Bald Schatten-Behemoth im Königintal! Kommt in den Trupp im Gottlosen Sumpf, Wegmarke Sumpf-Freistatt <<wp:Swamplost Haven Waypoint>>"
             }
           ]
         },
@@ -32,7 +32,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Solange seine Underworld-Portale stehen, ist er unverwundbar: Zerstört alle. Sie kommen zu Beginn und erneut bei 75, 50 und 25% Leben, jedes Mal mehr."
+              "text": "Solange seine Unterwelt-Portale stehen, ist er unverwundbar: Zerstört alle. Sie kommen zu Beginn und erneut bei 75, 50 und 25% Leben, jedes Mal mehr."
             }
           ]
         },
@@ -41,7 +41,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Jetzt draufhauen! Fernkampf hilft, wenn er sich aufrichtet. Bleibt aus den Giftfeldern und dem lila Nebel an seinem Fuß."
+              "text": "Jetzt draufhauen! Fernkampf hilft, wenn er sich aufrichtet. Raus aus den Giftfeldern und dem lila Nebel an seinem Fuß."
             }
           ]
         },
@@ -50,7 +50,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Schatten-Behemoth ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Der Schatten-Behemoth ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -76,7 +76,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Feuer-Elementar in der Provinz Metrica! Kommt in den Trupp am Thaumanova-Reaktor, Wegmarke Muridian <<wp:Muridian Waypoint>>"
+              "text": "Bald Feuer-Elementar in der Provinz Metrica! Kommt in den Trupp am Thaumanova-Reaktor, Wegmarke Muridianisches Hochland <<wp:Muridian Waypoint>>"
             }
           ]
         },
@@ -103,7 +103,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Feuer-Elementar ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Der Feuer-Elementar ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -129,12 +129,12 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Großer Dschungelwurm im Caledon-Wald! Kommt in den Trupp am Bergsuhlensumpf, Wegmarke Twilight Arbor <<wp:Twilight Arbor Waypoint>>"
+              "text": "Bald Großer Dschungelwurm im Caledon-Wald! Kommt in den Trupp im Bergsuhlensumpf, Wegmarke Zwielichtgarten <<wp:Twilight Arbor Waypoint>>"
             }
           ]
         },
         {
-          "name": "Hülsen",
+          "name": "Husks",
           "lines": [
             {
               "channel": "squad",
@@ -156,7 +156,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Große Dschungelwurm ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Der Große Dschungelwurm ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -164,7 +164,7 @@
     },
     {
       "map": "wf",
-      "name": "Wanderer-Hügel: Svanir Shaman Chief",
+      "name": "Wanderer-Hügel: Schamanenoberhaupt der Svanir",
       "pages": [
         "Champion Svanir Shaman Chief",
         "Kill the Svanir shaman chief to break his control over the ice elemental"
@@ -182,7 +182,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Svanir Shaman Chief in den Wanderer-Hügeln! Kommt in den Trupp, Wegmarke Krennak's Homestead <<wp:Krennak's Homestead Waypoint>>"
+              "text": "Bald Schamanenoberhaupt der Svanir in den Wanderer-Hügeln! Kommt in den Trupp, Wegmarke Krennaks Gehöft <<wp:Krennak's Homestead Waypoint>>"
             }
           ]
         },
@@ -191,7 +191,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Weicht dem Froststrahl und fallenden Eiszapfen aus und bleibt aus den Eisstürmen. Er stürmt herum, also folgt ihm."
+              "text": "Weicht dem Froststrahl und fallenden Eiszapfen aus und bleibt den Eisstürmen fern. Er stürmt herum, also folgt ihm."
             }
           ]
         },
@@ -209,7 +209,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Shaman Chief ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Das Schamanenoberhaupt ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -235,7 +235,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Modniir Ulgoth im Harathi-Hinterland! Kommt in den Trupp, Wegmarke Junction Camp <<wp:Junction Camp Waypoint>>"
+              "text": "Bald Modniir Ulgoth im Harathi-Hinterland! Kommt in den Trupp, Wegmarke Knotenpunkt-Lager <<wp:Junction Camp Waypoint>>"
             }
           ]
         },
@@ -262,7 +262,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Ulgoth ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Ulgoth ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -297,16 +297,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet die Piraten und Geschütze um sie herum. Achtet auf ihren Kanonen-Niederschlag und steht nicht in ihrem Schwarzpulver."
+              "text": "Tötet die Piraten und Geschütze um sie herum. Achtet auf ihren Kanonenschlag, der euch umwirft, und steht nicht in ihrem Schwarzpulver."
             }
           ]
         },
         {
-          "name": "Einholen",
+          "name": "Heranziehen",
           "lines": [
             {
               "channel": "squad",
-              "text": "Wenn sie Spieler einholt, reflektiert sie Projektile: Fernkampf zurückhalten, bis es vorbei ist."
+              "text": "Wenn sie Spieler heranzieht, reflektiert sie Projektile: Fernkampf zurückhalten, bis es vorbei ist."
             }
           ]
         },
@@ -315,7 +315,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Taidha ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Taidha ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -341,7 +341,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Der Zerschmetterer in der Flammenkamm-Steppe! Kommt in den Trupp beim Tiefland-Brand <<wp:Lowland Burns Waypoint>>"
+              "text": "Bald der Zerschmetterer in der Flammenkamm-Steppe! Kommt in den Trupp beim Tiefland-Brand <<wp:Lowland Burns Waypoint>>"
             }
           ]
         },
@@ -377,7 +377,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Zerschmetterer ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Der Zerschmetterer ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -403,7 +403,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Mega-Zerstörer im Mahlstromgipfel! Kommt in den Trupp, Wegmarke Maelstrom's <<wp:Maelstrom's Waypoint>>"
+              "text": "Bald Mega-Zerstörer am Mahlstromgipfel! Kommt in den Trupp, Wegmarke Mahlstrom <<wp:Maelstrom's Waypoint>>"
             }
           ]
         },
@@ -412,7 +412,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Weicht den Lavabrocken aus, wenn er springt, sie sind langsam. 15 Minuten, bis er explodiert, also weiter draufhauen."
+              "text": "Weicht den Lavabrocken aus, wenn er springt, sie sind langsam. Ihr habt 15 Minuten, bis er explodiert, also weiter draufhauen."
             }
           ]
         },
@@ -430,7 +430,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Mega-Zerstörer ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Der Mega-Zerstörer ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -456,7 +456,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Inquestur-Golem Typ II im Mahlstromgipfel! Kommt in den Trupp, Wegmarke Old Sledge Site <<wp:Old Sledge Site Waypoint>>"
+              "text": "Bald Inquestur-Golem Typ II am Mahlstromgipfel! Kommt in den Trupp, Wegmarke Alter Hammergrund <<wp:Old Sledge Site Waypoint>>"
             }
           ]
         },
@@ -483,7 +483,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Golem ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Der Golem ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -509,7 +509,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Klaue von Jormag im Eisklamm-Sund! Kommt in den Trupp, Wegmarke Earthshake <<wp:Earthshake Waypoint>>"
+              "text": "Bald Klaue von Jormag im Eisklamm-Sund! Kommt in den Trupp, Wegmarke Erdbeben <<wp:Earthshake Waypoint>>"
             }
           ]
         },
@@ -536,7 +536,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Klaue von Jormag ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Die Klaue von Jormag ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -564,7 +564,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Dreifacher Ärger (drei Würmer) an der Blutstrom-Küste! Kommt in den Trupp bei Firthside Vigil <<wp:Firthside Vigil Waypoint>> Braucht eine große, organisierte Gruppe."
+              "text": "Bald Dreifacher Ärger (drei Würmer) an der Blutstrom-Küste! Kommt in den Trupp, Wegmarke Wachsame der Fördenmündung <<wp:Firthside Vigil Waypoint>> Braucht eine große, organisierte Gruppe."
             }
           ]
         },
@@ -573,7 +573,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Eskortiert die Kreuzritter zu eurem Wurm: Yipp zu Crimson, Zepp zu Amber, Xutt zu Cobalt. Zerstört unterwegs Eier, bevor sie schlüpfen."
+              "text": "Eskortiert die Kreuzritter zu eurem Wurm: Yipp zu Purpur, Zepp zu Bernstein, Xutt zu Kobalt. Zerstört unterwegs Eier, bevor sie schlüpfen."
             }
           ]
         },
@@ -582,7 +582,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Crimson: Lauft durch die roten, gelben und blauen Wolken, stellt euch auf den passenden Extraktor, um alle drei zu füllen, dann brennt den Wurm nieder."
+              "text": "Purpur: Lauft durch die roten, gelben und blauen Wolken, stellt euch auf den passenden Extraktor, um alle drei zu füllen, dann brennt den Wurm nieder."
             }
           ]
         },
@@ -591,7 +591,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Amber: Tötet die Missgeburt, steht im weißen Kreis, lauft zum Wurm, um gefressen zu werden, und harpuniert innen das Pylorische Ventil."
+              "text": "Bernstein: Tötet die Missgeburt, steht im weißen Kreis, lauft zum Wurm, um gefressen zu werden, und harpuniert innen das Pylorische Ventil."
             }
           ]
         },
@@ -600,7 +600,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Cobalt: Bringt 20 Pulverfässer vom markierten Fassplatz zum Wurm. Nicht zu früh ablegen, sie verschwinden."
+              "text": "Kobalt: Bringt 20 Pulverfässer vom markierten Fassplatz zum Wurm. Nicht zu früh ablegen, sie verschwinden."
             }
           ]
         },
@@ -609,7 +609,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Alle drei Köpfe innerhalb derselben Minute abschlagen. Wartet auf den Ruf vor eurer letzten Mechanik!"
+              "text": "Alle drei Köpfe innerhalb derselben Minute abschlagen. Wartet auf das Kommando vor eurer letzten Mechanik!"
             }
           ]
         },
@@ -618,7 +618,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Köpfe sind oben: Tötet euren Kopf in 2 Minuten, dann durchs Portal nach Firthside Vigil zur Kiste."
+              "text": "Die Köpfe sind da: Tötet euren in 2 Minuten, dann durchs Portal zu den Wachsamen der Fördenmündung für eure Kiste."
             }
           ]
         },
@@ -627,7 +627,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Alle drei Würmer sind tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Alle drei Würmer sind tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -689,7 +689,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Laser gefeuert: Er ist betäubt und nimmt viel mehr Schaden, jetzt alles rein!"
+              "text": "Laser abgefeuert: Er ist betäubt und nimmt viel mehr Schaden, jetzt alles rein!"
             }
           ]
         },
@@ -698,7 +698,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tequatl ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Tequatl ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }
@@ -706,7 +706,7 @@
     },
     {
       "map": "sc",
-      "name": "Südlicht-Bucht: Karka Queen",
+      "name": "Südlicht-Bucht: Karka-Königin",
       "pages": [
         "Legendary Karka Queen",
         "Defeat the Karka Queen threatening the settlements"
@@ -724,7 +724,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Karka Queen in der Südlicht-Bucht! Kommt in den Trupp, Wegmarke Perlen-Inselchen <<wp:Pearl Islet Waypoint>>"
+              "text": "Bald Karka-Königin in der Südlicht-Bucht! Kommt in den Trupp, Wegmarke Perlen-Inselchen <<wp:Pearl Islet Waypoint>>"
             }
           ]
         },
@@ -733,7 +733,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Räumt zuerst die vier Siedlungen: Die Königin erscheint erst, wenn die Lionguard alle hält."
+              "text": "Räumt zuerst die vier Siedlungen: Die Königin erscheint erst, wenn die Löwengarde alle hält."
             }
           ]
         },
@@ -751,7 +751,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Karka Queen ist tot! Holt eure Kiste. Danke, alle zusammen!"
+              "text": "Die Karka-Königin ist tot! Holt euch eure Kiste. Danke an alle!"
             }
           ]
         }

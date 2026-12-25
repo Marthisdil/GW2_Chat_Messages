@@ -16,7 +16,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bloodstone Maw im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+              "text": "Bloodstone Maw im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Schlundtiefen <<wp:Depths of the Maw Waypoint>>"
             }
           ]
         },
@@ -34,7 +34,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Entfernt den Entfesselten Wächter am Grund des Schlundes. Fallen alle Jade-Bosse, erscheint ein legendärer in der Cavern of Unseen Lights."
+              "text": "Zerstreut den Entfesselten Wächter am Grund des Schlundes. Fallen alle Jade-Bosse, erscheint ein legendärer in der Cavern of Unseen Lights."
             }
           ]
         },
@@ -43,7 +43,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Fertig. Danke, alle zusammen!"
+              "text": "Fertig. Danke an alle!"
             }
           ]
         }
@@ -62,7 +62,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Risse in der Fragmentierten Einöde im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Ground Zero <<wp:Ground Zero Waypoint>>"
+              "text": "Risse in der Fragmentierten Einöde im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Explosionsort <<wp:Ground Zero Waypoint>>"
             }
           ]
         },
@@ -89,7 +89,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Danke, alle zusammen!"
+              "text": "Danke an alle!"
             }
           ]
         }
@@ -108,7 +108,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Geister der Haunted Canyons im Blutsteinsumpf (Nacht-Meta): Kommt in den Trupp! Wegmarke Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+              "text": "Geister der Verwunschenen Schluchten im Blutsteinsumpf (Nacht-Meta): Kommt in den Trupp! Wegmarke Aussichtspunkt des Eiferers <<wp:Zealot's Overlook Waypoint>>"
             }
           ]
         },
@@ -135,7 +135,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Schluchten sind still. Danke, alle zusammen!"
+              "text": "Die Schluchten sind still. Danke an alle!"
             }
           ]
         }
@@ -143,7 +143,7 @@
     },
     {
       "map": "bt",
-      "name": "Bitterfrost: Beacons of Koda",
+      "name": "Bitterfrost-Grenzland: Beacons of Koda",
       "pages": [
         "Beacons of Koda"
       ],
@@ -154,7 +154,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Beacons of Koda im Bitterfrost-Grenzland! Kommt in den Trupp, Wegmarke Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+              "text": "Beacons of Koda im Bitterfrost-Grenzland! Kommt in den Trupp, Wegmarke Willkommensgruß des Koda <<wp:Koda's Welcome Waypoint>>"
             }
           ]
         },
@@ -190,7 +190,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Flamme des Koda brennt hell: Sucht mit ihr Schätze im Eis. Danke, alle zusammen!"
+              "text": "Die Flamme des Koda brennt hell: Sucht mit ihr Schätze im Eis. Danke an alle!"
             }
           ]
         }
@@ -198,7 +198,7 @@
     },
     {
       "map": "ld",
-      "name": "Doric-See: Weißer Mantel",
+      "name": "Doric-See: Kontrolle des Weißen Mantels",
       "pages": [
         "Lake Doric White Mantle Control"
       ],
@@ -209,7 +209,7 @@
         },
         {
           "segment": 2,
-          "label": "Loamhurst"
+          "label": "Neulehmwald"
         },
         {
           "segment": 3,
@@ -249,7 +249,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gut gekämpft. Danke, alle zusammen!"
+              "text": "Gut gekämpft. Danke an alle!"
             }
           ]
         }
@@ -268,7 +268,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Orrianisches Schrein-Stromnetz in den Zaubersängerländen! Kommt in den Trupp, Wegmarke Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+              "text": "Orrianisches Schrein-Stromnetz an der Zaubersängerlände! Kommt in den Trupp, Wegmarke Lager der Rückgewinnung <<wp:Camp Reclamation Waypoint>>"
             }
           ]
         },
@@ -295,7 +295,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Das Netz steht wieder. Danke, alle zusammen!"
+              "text": "Das Netz steht wieder. Danke an alle!"
             }
           ]
         }
@@ -314,7 +314,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Erledigt die Zerstörer im Draconis Mons! Kommt in den Trupp, Wegmarke Mariner Landing <<wp:Mariner Landing Waypoint>>"
+              "text": "Erledigt die Zerstörer im Draconis Mons! Kommt in den Trupp, Wegmarke Seemanns Anlegestelle <<wp:Mariner Landing Waypoint>>"
             }
           ]
         },
@@ -341,7 +341,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet beide Zerstörer-Leutnants im Boiling Sea, West und Ost."
+              "text": "Tötet beide Zerstörer-Leutnants in der Boiling Sea, im Westen und Osten."
             }
           ]
         },
@@ -350,7 +350,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Zerstörer sind dezimiert. Danke, alle zusammen!"
+              "text": "Die Zerstörer sind dezimiert. Danke an alle!"
             }
           ]
         }

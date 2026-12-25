@@ -39,7 +39,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Todos al escondite de los Aetherblade: ¡hay que derrotar a Renyak en 10 minutos!"
+              "text": "Todos al escondite de los Filoetéreos: ¡hay que derrotar a Renyak en 10 minutos!"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Los Aetherblade han caído. ¡Gracias a todos!"
+              "text": "Los Filoetéreos han caído. ¡Gracias a todos!"
             }
           ]
         }
@@ -201,7 +201,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Aspenwood pronto (al empezar la noche de Cantha)! Al escuadrón, punto de ruta Jade Gate <<wp:Jade Gate Waypoint>>"
+              "text": "¡Aspenwood pronto (al empezar la noche de Cantha)! Al escuadrón, punto de ruta Puerta de Jade <<wp:Jade Gate Waypoint>>"
             }
           ]
         },
@@ -210,7 +210,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Hay que abrirse paso por el fuerte con las Siege Turtles: tres pares de generadores de escudo, 15 minutos hasta el interruptor de emergencia."
+              "text": "Hay que abrirse paso por el fuerte con las tortugas de asedio: tres pares de generadores de escudo, 15 minutos hasta el interruptor de emergencia."
             }
           ]
         },
@@ -275,7 +275,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Reunión en Jade Quarry <<wp:Jade Quarry Waypoint>> Equipos: Este, Centro y Oeste (mín. 5 por líder). Conviene llevar alacrity, might y quickness."
+              "text": "Reunión en la Cantera de Jade <<wp:Jade Quarry Waypoint>> Equipos: Este, Centro y Oeste (mín. 5 por líder). Conviene llevar alacrity, might y quickness."
             }
           ]
         },
@@ -284,7 +284,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escoltar al equipo a su avanzadilla, matar al Void y al dragón salsal y destruir los escudos del Void (ayudan las Siege Turtles). ¡A romper la barra de desafío!"
+              "text": "Escoltar al equipo a su avanzadilla, matar al Vacío y al dragón saltspray y destruir los escudos del Vacío (ayudan las tortugas). ¡A romper la barra de desafío!"
             }
           ]
         },
@@ -293,7 +293,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Limpiar los brotes del Void: este y oeste se dividen y luego todos a Branded Rise. La magia del Void, a los cristales prismáticos."
+              "text": "Limpiar los brotes del Vacío: este y oeste se dividen y luego todos a Branded Rise. La magia del Vacío, a los cristales prismáticos."
             }
           ]
         },
@@ -302,16 +302,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Recargar los cinco cristales del Templo de la Cosecha en menos de un minuto. Arriba se recoge, abajo se mata y se lanza."
+              "text": "Recargar los cinco cristales del Templo de la Cosecha con menos de un minuto de diferencia. Arriba se recoge, abajo se mata y se lanza."
             }
           ]
         },
         {
-          "name": "Dragón del mar profundo",
+          "name": "Soo-Won",
           "lines": [
             {
               "channel": "squad",
-              "text": "Subir al Templo de la Cosecha por la tirolina y luchar contra el Dragón del mar profundo. ¡Suerte!"
+              "text": "Subir al Templo de la Cosecha por la tirolina y luchar contra Soo-Won. ¡Suerte!"
             }
           ]
         },
@@ -339,16 +339,16 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡La crisis del jade en la Hondonada de Gyala! Al escuadrón para oír la petición de Chul-Moo, punto de ruta Jadepillar Point <<wp:Jadepillar Point Waypoint>>"
+              "text": "¡La crisis del jade en la Hondonada de Gyala! Al escuadrón para oír la petición de Chul-Moo, punto de ruta Punta de Pilar de Jade <<wp:Jadepillar Point Waypoint>>"
             }
           ]
         },
         {
-          "name": "Jadepillar",
+          "name": "Pilar de Jade",
           "lines": [
             {
               "channel": "squad",
-              "text": "Capturar la base de Jadepillar Point y derrotar al capitán enfurecido."
+              "text": "Capturar la base de Punta de Pilar de Jade y derrotar al capitán enfurecido."
             }
           ]
         },
@@ -357,7 +357,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Dividirse: escoltar a Yao (Mal-Chin) y escoltar a Rama y Gorrik para capturar Behemoth's Gap."
+              "text": "Dividirse: escoltar a Yao (Mal-Chin) y escoltar a Rama y Gorrik para capturar el Hueco del Behemot."
             }
           ]
         },
@@ -366,7 +366,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar al oni blasfemo, escoltar a Rama y capturar Luxon Terminus."
+              "text": "Matar al oni blasfemo, escoltar a Rama y capturar la Terminal de los Luxon."
             }
           ]
         },

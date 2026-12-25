@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1550
                                                                          ],
-                                                             "chain_note":  "Paket Janthir Wilds (DE): Tiefland-Küste: Sleuth Brawlfields (Tiefland-Küste, Karte 1550).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Sleuth Brawlfields 2906827, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paket Janthir Wilds (DE): Tiefland-Küste: Sleuth Brawlfields (Tiefland-Küste, Karte 1550).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Sleuth Brawlfields 2906827, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -67,7 +67,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Barbed Vale betritt den Ring: Zeigt euer Können!",
+                                                                                                    "message":  "Barbed Vale betritt den Ring: Zeigt, was ihr könnt!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gute Kämpfe! Danke, alle zusammen!",
+                                                                                                    "message":  "Gute Kämpfe! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1554
                                                                          ],
-                                                             "chain_note":  "Paket Janthir Wilds (DE): Janthir Syntri: Of Mists and Monsters (Janthir Syntri, Karte 1554).\nBeginn (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Of Mists and Monsters 3210976, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paket Janthir Wilds (DE): Janthir Syntri: Of Mists and Monsters (Janthir Syntri, Karte 1554).\nBeginn (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Of Mists and Monsters 3210976, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Decima: mind. 3 Spieler in die grüne Linie zu den Leitern. Greer: 3 auf jeden grünen Kreis. Rot und Lila meiden; Reinigungen in den Süden bringen.",
+                                                                                                    "message":  "Decima: mind. 3 Spieler in die grüne Linie zu den Leitungen. Greer: 3 auf jeden grünen Kreis. Rot und Lila meiden; Reinigungen in den Süden bringen.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Den Titanen bleibt das Festmahl verwehrt. Danke, alle zusammen!",
+                                                                                                    "message":  "Den Titanen bleibt das Festmahl verwehrt. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Paket Janthir Wilds (DE): Nebelbrand-Ödland: Tal der Qual (Nebelbrand-Ödland, Karte 1575).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Survey: Into the Valley of Agony 2947880, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paket Janthir Wilds (DE): Nebelbrand-Ödland: Tal der Qual (Nebelbrand-Ödland, Karte 1575).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Survey: Into the Valley of Agony 2947880, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -209,7 +209,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Geisterqual ist vorerst vorbei. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Spectral Agony ist vorerst vorbei. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -224,7 +224,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Paket Janthir Wilds (DE): Nebelbrand-Ödland: Wraith's Pass (Nebelbrand-Ödland, Karte 1575).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Survey: Wraith's Pass 3037218, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paket Janthir Wilds (DE): Nebelbrand-Ödland: Wraith's Pass (Nebelbrand-Ödland, Karte 1575).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Survey: Wraith's Pass 3037218, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -280,7 +280,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Vermessung geschafft! Danke, alle zusammen!",
+                                                                                                    "message":  "Vermessung geschafft! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -295,7 +295,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Paket Janthir Wilds (DE): Nebelbrand-Ödland: Blood Phenom's Corridor (Nebelbrand-Ödland, Karte 1575).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Survey: The Blood Phenom's Corridor 2950408, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paket Janthir Wilds (DE): Nebelbrand-Ödland: Blood Phenom's Corridor (Nebelbrand-Ödland, Karte 1575).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Survey: The Blood Phenom's Corridor 2950408, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -315,7 +315,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Eskortiert die Priory Scholar Ciana zu den südlichen Ruinen.",
+                                                                                                    "message":  "Eskortiert Gelehrte Ciana von der Abtei zu den südlichen Ruinen.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -351,7 +351,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Das Südteam hat sich im Labor eingerichtet. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Südteam hat sich im Labor eingerichtet. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -366,7 +366,7 @@
                                                              "map_ids":  [
                                                                              1574
                                                                          ],
-                                                             "chain_note":  "Paket Janthir Wilds (DE): Bava Nisos: A Titanic Voyage (Bava Nisos, Karte 1574).\nBeginn (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: A Titanic Voyage 3158862, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paket Janthir Wilds (DE): Bava Nisos: A Titanic Voyage (Bava Nisos, Karte 1574).\nBeginn (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: A Titanic Voyage 3158862, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -386,7 +386,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Speist Titanenbrut-Energie in Livias Zauber, dann verfolgt sie in den Titanen und besiegt Lextalion the Merciless.",
+                                                                                                    "message":  "Speist Titanspawn-Energie in Livias Zauber, dann verfolgt sie in den Titanen und besiegt Lextalion the Merciless.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -434,7 +434,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Saevus Saxum ist schwer verwundet! Treffpunkt im Perikard-Nexus. Danke, alle zusammen!",
+                                                                                                    "message":  "Saevus Saxum ist schwer verwundet! Treffpunkt im Perikard-Nexus. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

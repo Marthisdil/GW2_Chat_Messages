@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez Awakened Archon Iberu !"
+              "text": "Tuez l'archonte Iberu éveillé !"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Great Hall : forcez la porte principale, nettoyez la cour et tuez le capitaine du Croissant Mordant (15 minutes)."
+              "text": "Grand-salle : forcez la porte principale, nettoyez la cour et tuez le capitaine du Croissant Mordant (15 minutes)."
             }
           ]
         },
@@ -131,7 +131,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Tempêtes imminentes aux Îles de Ventesable ! Rejoignez l'escouade, point de passage Anniogel Encampment <<wp:Anniogel Encampment Waypoint>>"
+              "text": "Tempêtes imminentes aux Îles de Ventesable ! Rejoignez l'escouade, point de passage du campement d'Anniogel <<wp:Anniogel Encampment Waypoint>>"
             }
           ]
         },
@@ -158,7 +158,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Vaincre Zohaqan dans sa crique !"
+              "text": "Battez Zohaqan dans sa crique !"
             }
           ]
         },
@@ -241,7 +241,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Enrayer le Fléau des scarabées à Kourna ! Rejoignez l'escouade, point de passage Campement allié <<wp:Allied Encampment Waypoint>>"
+              "text": "Enrayons le Fléau des scarabées à Kourna ! Rejoignez l'escouade, point de passage Campement allié <<wp:Allied Encampment Waypoint>>"
             }
           ]
         },
@@ -268,7 +268,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Mettre un terme aux expériences du Fléau avant le retour du champ nécrotique."
+              "text": "Mettez un terme aux expériences du Fléau avant le retour du champ nécrotique."
             }
           ]
         },
@@ -305,7 +305,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Destructeur stigmatisé par la mort bientôt au Promontoire de Jahai ! Rejoignez l'escouade, point de passage Soul's Vendetta <<wp:Soul's Vendetta Waypoint>>"
+              "text": "Destructeur stigmatisé par la mort bientôt au Promontoire de Jahai ! Rejoignez l'escouade, point de passage de la Vendetta de l'âme <<wp:Soul's Vendetta Waypoint>>"
             }
           ]
         },
@@ -323,7 +323,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Détruire le Destructeur stigmatisé par la mort ! Passage de Venta <<wp:Venta Pass Waypoint>>"
+              "text": "Détruisez le Destructeur stigmatisé par la mort ! Passage de Venta <<wp:Venta Pass Waypoint>>"
             }
           ]
         },
@@ -360,7 +360,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Apportez les vivres perdus aux Second Spears Koja et Nimani."
+              "text": "Apportez les vivres perdus aux seconds lanciers Koja et Nimani."
             }
           ]
         },
@@ -411,7 +411,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Donjon de Chef-Tonnerre bientôt ! Rejoignez l'escouade, point de passage History's End <<wp:History's End Waypoint>>"
+              "text": "Donjon de Chef-Tonnerre bientôt ! Rejoignez l'escouade, point de passage de la Fin de l'histoire <<wp:History's End Waypoint>>"
             }
           ]
         },
@@ -420,7 +420,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Éliminer les créatures stigmatisées du donjon, puis réparez les défenses et posez des mines."
+              "text": "Éliminez les créatures stigmatisées du donjon, puis réparez les défenses et posez des mines."
             }
           ]
         },
@@ -438,7 +438,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez le Héraut du courroux avant le Brandstorm (20 minutes) !"
+              "text": "Tuez le Héraut du courroux avant la Stigmatempête (20 minutes) !"
             }
           ]
         },
@@ -471,7 +471,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Les flaques d'huiles bientôt aux Pics de Chef-Tonnerre ! Rejoignez l'escouade, point de passage Revolution's Heart <<wp:Revolution's Heart Waypoint>>"
+              "text": "Les flaques d'huiles bientôt aux Pics de Chef-Tonnerre ! Rejoignez l'escouade, point de passage du Cœur de la révolution <<wp:Revolution's Heart Waypoint>>"
             }
           ]
         },
@@ -480,12 +480,12 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Protégez Miner Mikhail et les foreuses à pétrole."
+              "text": "Protégez le mineur Mikhail et les foreuses à pétrole."
             }
           ]
         },
         {
-          "name": "Fuites",
+          "name": "Nappes",
           "lines": [
             {
               "channel": "squad",
@@ -539,7 +539,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez vers un camp : Mist Wardens (sud-est), Olmakhan (sud-ouest, Underworld) ou Crystal Bloom (nord-ouest, Burning Forest)."
+              "text": "Escortez vers un camp : Veilleurs des Brumes (sud-est), Olmakhan (sud-ouest, Outre-monde) ou Fleur de cristal (nord-ouest, forêt en feu)."
             }
           ]
         },
@@ -557,7 +557,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tous les camps au rang 4 : protégez les ingénieurs des réflecteurs de ligne dans les trois zones et construisez les brouilleurs de Brandstorm."
+              "text": "Tous les camps au rang 4 : protégez les ingénieurs des réflecteurs de ligne dans les trois zones et construisez les perturbateurs de Stigmatempêtes."
             }
           ]
         },
@@ -566,7 +566,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "La tempête tombe : attaquer Kralkatorrik !"
+              "text": "La tempête tombe : attaquez Kralkatorrik !"
             }
           ]
         },

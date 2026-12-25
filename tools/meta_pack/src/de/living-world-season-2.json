@@ -26,7 +26,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Trockenkuppe, Absturzstelle: Kommt in den Trupp! Helft den Zephyriten, ihr Favor vor dem Sandsturm zu steigern. Treffpunkt Prosperity <<wp:Prosperity Waypoint>>"
+              "text": "Trockenkuppe, Absturzstelle: Kommt in den Trupp! Helft den Zephyriten, vor dem Sandsturm Favor zu sammeln. Treffpunkt Wohlstand <<wp:Prosperity Waypoint>>"
             }
           ]
         },
@@ -35,7 +35,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Macht die Events rund um die Trockenkuppe: Jeder Erfolg steigert das Favor of the Zephyrites (bis Stufe 6), bevor der Sturm kommt."
+              "text": "Macht die Events rund um die Trockenkuppe: Jeder Erfolg steigert Favor of the Zephyrites (bis Stufe 6), bevor der Sturm kommt."
             }
           ]
         },
@@ -62,7 +62,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Sandsturm ist vorbei. Danke, alle zusammen!"
+              "text": "Der Sandsturm ist vorbei. Danke an alle!"
             }
           ]
         }
@@ -70,7 +70,7 @@
     },
     {
       "map": "sw",
-      "name": "Die Silberwüste: Bresche und Vinewrath",
+      "name": "Die Silberwüste: Bresche und Rankenzorn",
       "pages": [
         "Foothold",
         "The Breach",
@@ -107,11 +107,11 @@
           ]
         },
         {
-          "name": "Vinewrath",
+          "name": "Rankenzorn",
           "lines": [
             {
               "channel": "squad",
-              "text": "Vinewrath: Gleichmäßig auf drei Lanes und die Belagerungsträger und Munitionslager schützen. Die offene Lane (rotes Tor) bricht zuerst durch."
+              "text": "Rankenzorn: Teilt euch gleichmäßig auf drei Lanes auf und schützt die Belagerungsträger und Munitionslager. Die offene Lane (rotes Tor) bricht zuerst durch."
             }
           ]
         },
@@ -129,7 +129,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Danke, dass ihr mit dem Zug gefahren seid!"
+              "text": "Danke an alle, dass ihr mit dem Zug gefahren seid!"
             }
           ]
         }

@@ -5,7 +5,7 @@
   "chains": [
     {
       "map": "ss",
-      "name": "Rive aux épaves : Hammerhart Rumble",
+      "name": "Rive aux épaves : Bagarre des Cerf-marteau",
       "pages": [
         "Hammerhart Rumble!"
       ],
@@ -21,7 +21,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Hammerhart Rumble bientôt aux Vallons sinueux ! Rejoignez l'escouade à Pub Canach <<wp:Pub Canach Waypoint>> Le téléporteur \"Found\" dans la réserve du pub vous y mène vite."
+              "text": "Bagarre des Cerf-marteau bientôt aux Vallons sinueux ! Rejoignez l'escouade au Pub Canach <<wp:Pub Canach Waypoint>> Le téléporteur \"Found\" dans la réserve du pub vous y mène vite."
             }
           ]
         },
@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Les Hammerharts sont vaincus ! Merci à tous !"
+              "text": "Les Cerf-marteau sont vaincus ! Merci à tous !"
             }
           ]
         }
@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Secrets du Bois bientôt au Cloître des étoiles ! Rejoignez l'escouade à Priory Expedition <<wp:Priory Expedition Waypoint>>"
+              "text": "Secrets du Bois bientôt au Cloître des étoiles ! Rejoignez l'escouade à l'expédition du Prieuré <<wp:Priory Expedition Waypoint>>"
             }
           ]
         },

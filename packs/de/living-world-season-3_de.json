@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Blutsteinsumpf: Bloodstone Maw (Blutsteinsumpf, Karte 1165).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Bloodstone Maw (meta event) 2912632, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Blutsteinsumpf: Bloodstone Maw (Blutsteinsumpf, Karte 1165).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Bloodstone Maw (meta event) 2912632, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -32,7 +32,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bloodstone Maw im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Depths of the Maw [&BD8JAAA=]"
+                                                                                                    "message":  "Bloodstone Maw im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Schlundtiefen [&BD8JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -55,7 +55,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Entfernt den Entfesselten Wächter am Grund des Schlundes. Fallen alle Jade-Bosse, erscheint ein legendärer in der Cavern of Unseen Lights.",
+                                                                                                    "message":  "Zerstreut den Entfesselten Wächter am Grund des Schlundes. Fallen alle Jade-Bosse, erscheint ein legendärer in der Cavern of Unseen Lights.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -67,7 +67,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Fertig. Danke, alle zusammen!",
+                                                                                                    "message":  "Fertig. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -82,7 +82,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Blutsteinsumpf: Fragmentierte Einöde (Blutsteinsumpf, Karte 1165).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Fragmented Wastes (meta event) 2921980, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Blutsteinsumpf: Fragmentierte Einöde (Blutsteinsumpf, Karte 1165).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Fragmented Wastes (meta event) 2921980, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -91,7 +91,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Risse in der Fragmentierten Einöde im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Ground Zero [&BEEJAAA=]"
+                                                                                                    "message":  "Risse in der Fragmentierten Einöde im Blutsteinsumpf! Kommt in den Trupp, Wegmarke Explosionsort [&BEEJAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Danke, alle zusammen!",
+                                                                                                    "message":  "Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -141,7 +141,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Blutsteinsumpf: Geister der Schluchten (Blutsteinsumpf, Karte 1165).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The spirits mostly come out at night. Mostly... 3066807, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Blutsteinsumpf: Geister der Schluchten (Blutsteinsumpf, Karte 1165).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The spirits mostly come out at night. Mostly... 3066807, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Geister der Haunted Canyons im Blutsteinsumpf (Nacht-Meta): Kommt in den Trupp! Wegmarke Zealot's Overlook [&BE4JAAA=]"
+                                                                                                    "message":  "Geister der Verwunschenen Schluchten im Blutsteinsumpf (Nacht-Meta): Kommt in den Trupp! Wegmarke Aussichtspunkt des Eiferers [&BE4JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -185,7 +185,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Schluchten sind still. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Schluchten sind still. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -194,28 +194,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "b9d99de4443f3947",
-                                                             "name":  "Bitterfrost: Beacons of Koda",
+                                                             "id":  "8d5bf68a1982ecd2",
+                                                             "name":  "Bitterfrost-Grenzland: Beacons of Koda",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1178
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Bitterfrost: Beacons of Koda (Bitterfrost-Grenzland, Karte 1178).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Beacons of Koda 2395196, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Bitterfrost-Grenzland: Beacons of Koda (Bitterfrost-Grenzland, Karte 1178).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Beacons of Koda 2395196, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0f3a0a47b54fc069",
+                                                                                  "id":  "554ad498d53d1f35",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Beacons of Koda im Bitterfrost-Grenzland! Kommt in den Trupp, Wegmarke Koda's Welcome [&BIEJAAA=]"
+                                                                                                    "message":  "Beacons of Koda im Bitterfrost-Grenzland! Kommt in den Trupp, Wegmarke Willkommensgruß des Koda [&BIEJAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "d2ae617df6e01277",
+                                                                                  "id":  "3cb53321cb7c93ff",
                                                                                   "name":  "Entzünden",
                                                                                   "lines":  [
                                                                                                 {
@@ -227,7 +227,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "609ec2fc0ef5c8af",
+                                                                                  "id":  "2db01438c8976465",
                                                                                   "name":  "Schneesturm",
                                                                                   "lines":  [
                                                                                                 {
@@ -239,7 +239,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "5fdfd518c0a6ba57",
+                                                                                  "id":  "026152360106a363",
                                                                                   "name":  "Champions",
                                                                                   "lines":  [
                                                                                                 {
@@ -251,12 +251,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "dc130aae0dccd0c6",
+                                                                                  "id":  "c16c31a63aab6af7",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Flamme des Koda brennt hell: Sucht mit ihr Schätze im Eis. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Flamme des Koda brennt hell: Sucht mit ihr Schätze im Eis. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -265,17 +265,17 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "a3d805769f7a3a5b",
-                                                             "name":  "Doric-See: Weißer Mantel",
+                                                             "id":  "fa56acc751a9955f",
+                                                             "name":  "Doric-See: Kontrolle des Weißen Mantels",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1185
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Doric-See: Weißer Mantel (Doric-See, Karte 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nLoamhurst (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Lake Doric White Mantle Control 3175913, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Doric-See: Kontrolle des Weißen Mantels (Doric-See, Karte 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nNeulehmwald (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Lake Doric White Mantle Control 3175913, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "79a5651bb7a9acf9",
+                                                                                  "id":  "f7b66e8357b4ccee",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
@@ -286,7 +286,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "538d7c99dfdf3e59",
+                                                                                  "id":  "d9d98bde3bde1a82",
                                                                                   "name":  "Siedlungen",
                                                                                   "lines":  [
                                                                                                 {
@@ -298,7 +298,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "3a27565d8e58866e",
+                                                                                  "id":  "e6b5dfe586be31c7",
                                                                                   "name":  "Kampf",
                                                                                   "lines":  [
                                                                                                 {
@@ -310,12 +310,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "354e8cd1fda61247",
+                                                                                  "id":  "56024ddd690f541c",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gut gekämpft. Danke, alle zusammen!",
+                                                                                                    "message":  "Gut gekämpft. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -330,7 +330,7 @@
                                                              "map_ids":  [
                                                                              1203
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Zaubersängerlände: Schrein-Stromnetz (Zaubersängerlände, Karte 1203).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Orrian Shrine Power Grid 2648853, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Zaubersängerlände: Schrein-Stromnetz (Zaubersängerlände, Karte 1203).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Orrian Shrine Power Grid 2648853, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -339,7 +339,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Orrianisches Schrein-Stromnetz in den Zaubersängerländen! Kommt in den Trupp, Wegmarke Camp Reclamation [&BO8JAAA=]"
+                                                                                                    "message":  "Orrianisches Schrein-Stromnetz an der Zaubersängerlände! Kommt in den Trupp, Wegmarke Lager der Rückgewinnung [&BO8JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -374,7 +374,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Das Netz steht wieder. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Netz steht wieder. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -389,7 +389,7 @@
                                                              "map_ids":  [
                                                                              1195
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 3 (DE): Draconis Mons: Erledigt die Zerstörer (Draconis Mons, Karte 1195).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Cull the destroyers 3180962, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paket Living World Season 3 (DE): Draconis Mons: Erledigt die Zerstörer (Draconis Mons, Karte 1195).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Cull the destroyers 3180962, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -398,7 +398,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Erledigt die Zerstörer im Draconis Mons! Kommt in den Trupp, Wegmarke Mariner Landing [&BL0JAAA=]"
+                                                                                                    "message":  "Erledigt die Zerstörer im Draconis Mons! Kommt in den Trupp, Wegmarke Seemanns Anlegestelle [&BL0JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -433,7 +433,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet beide Zerstörer-Leutnants im Boiling Sea, West und Ost.",
+                                                                                                    "message":  "Tötet beide Zerstörer-Leutnants in der Boiling Sea, im Westen und Osten.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -445,7 +445,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Zerstörer sind dezimiert. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Zerstörer sind dezimiert. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

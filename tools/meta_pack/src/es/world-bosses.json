@@ -23,7 +23,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Behemot de las sombras pronto en Valle de la Reina! Al escuadrón en el Pantano Perdido de los Dioses, punto de ruta Swamplost Haven <<wp:Swamplost Haven Waypoint>>"
+              "text": "¡Behemot de las sombras pronto en Valle de la Reina! Al escuadrón en el Pantano Perdido de los Dioses, punto de ruta Refugio de Pantanoperdido <<wp:Swamplost Haven Waypoint>>"
             }
           ]
         },
@@ -32,7 +32,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Es inmune mientras haya portales del Underworld: hay que destruirlos. Salen al inicio y al 75, 50 y 25% de vida, más cada vez."
+              "text": "Es inmune mientras haya portales del Inframundo: hay que destruirlos todos. Salen al inicio y al 75, 50 y 25% de vida, más cada vez."
             }
           ]
         },
@@ -41,7 +41,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Todo el daño! A distancia ayuda cuando se alza. Hay que salir de los charcos de veneno y la niebla morada de su base."
+              "text": "¡Todo el daño! Las armas a distancia ayudan cuando se alza. Hay que salir de los charcos de veneno y la niebla morada de su base."
             }
           ]
         },
@@ -76,7 +76,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Elemental de fuego pronto en la Provincia de Métrica! Al escuadrón en el Reactor Taumanova, punto de ruta Muridian <<wp:Muridian Waypoint>>"
+              "text": "¡Elemental de fuego pronto en la Provincia de Métrica! Al escuadrón en el Reactor Taumanova, punto de ruta Muridiano <<wp:Muridian Waypoint>>"
             }
           ]
         },
@@ -85,7 +85,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "No parar quieto: los meteoros derriban. Saltar las ondas de fuego y quedarse fuera del círculo amarillo de su base."
+              "text": "No quedarse quieto: los meteoros derriban. Saltar las ondas de fuego y quedarse fuera del círculo amarillo de su base."
             }
           ]
         },
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar las brasas al aparecer para que no se acumulen. Reanimar a los caídos, sin meterse en las llamas por los muertos."
+              "text": "Matar las brasas al aparecer para que no se acumulen. Reanimar a los derribados, sin meterse en las llamas por los muertos."
             }
           ]
         },
@@ -129,7 +129,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Gran sierpe de la selva pronto en el Bosque de Caledon! Al escuadrón en el Pantano Wychmire, punto de ruta Twilight Arbor <<wp:Twilight Arbor Waypoint>>"
+              "text": "¡Gran sierpe de la selva pronto en el Bosque de Caledon! Al escuadrón en el Pantano Wychmire, punto de ruta Pérgola del Crepúsculo <<wp:Twilight Arbor Waypoint>>"
             }
           ]
         },
@@ -138,7 +138,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Detener los Ritual Husks: la sierpe los come para curarse. Matar los husks del norte, sur, este y oeste antes de que lleguen."
+              "text": "Detener los Ritual Husks: la sierpe se los come para curarse. Matar los husks del norte, sur, este y oeste antes de que lleguen."
             }
           ]
         },
@@ -164,7 +164,7 @@
     },
     {
       "map": "wf",
-      "name": "Colinas del Caminante: Svanir Shaman Chief",
+      "name": "Colinas del Caminante: Jefe chamán Svanir",
       "pages": [
         "Champion Svanir Shaman Chief",
         "Kill the Svanir shaman chief to break his control over the ice elemental"
@@ -182,7 +182,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Svanir Shaman Chief pronto en las Colinas del Caminante! Al escuadrón, punto de ruta Krennak's Homestead <<wp:Krennak's Homestead Waypoint>>"
+              "text": "¡Jefe chamán Svanir pronto en las Colinas del Caminante! Al escuadrón, punto de ruta Heredad de Krennak <<wp:Krennak's Homestead Waypoint>>"
             }
           ]
         },
@@ -209,7 +209,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡El Shaman Chief ha caído! A por el cofre. ¡Gracias a todos!"
+              "text": "¡El Jefe chamán ha caído! A por el cofre. ¡Gracias a todos!"
             }
           ]
         }
@@ -235,7 +235,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Ulgoth modniir pronto en el Interior Harathi! Al escuadrón, punto de ruta Junction Camp <<wp:Junction Camp Waypoint>>"
+              "text": "¡Ulgoth modniir pronto en el Interior Harathi! Al escuadrón, punto de ruta Campamento de la Intersección <<wp:Junction Camp Waypoint>>"
             }
           ]
         },
@@ -359,7 +359,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Cuando la barra de desafío se ponga turquesa, hay que romperla rápido o el dragón vuela y llueve fuego y rayos."
+              "text": "Cuando la barra de desafío se ponga turquesa, hay que romperla rápido o el dragón echa a volar y hace llover fuego y rayos."
             }
           ]
         },
@@ -368,7 +368,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Desde el 50% de vida llama 5 cristales que lo curan: romper sus barras y destruir los cinco. Es inmune hasta entonces."
+              "text": "Desde el 50% de vida llama a 5 cristales que lo curan: romper sus barras y destruir los cinco. Es inmune hasta entonces."
             }
           ]
         },
@@ -403,7 +403,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Megadestructor pronto en Monte Vorágine! Al escuadrón, punto de ruta Maelstrom's <<wp:Maelstrom's Waypoint>>"
+              "text": "¡Megadestructor pronto en Monte Vorágine! Al escuadrón, punto de ruta Vorágine <<wp:Maelstrom's Waypoint>>"
             }
           ]
         },
@@ -438,7 +438,7 @@
     },
     {
       "map": "mm",
-      "name": "Monte Vorágine: Golem Mark II",
+      "name": "Monte Vorágine: Gólem serie II",
       "pages": [
         "Inquest Golem Mark II",
         "Defeat the Inquest's golem Mark II"
@@ -456,7 +456,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Gólem de la Inquisa serie II pronto en Monte Vorágine! Al escuadrón, punto de ruta Old Sledge Site <<wp:Old Sledge Site Waypoint>>"
+              "text": "¡Gólem de la Inquisa serie II pronto en Monte Vorágine! Al escuadrón, punto de ruta Antigua Zona de Trineos <<wp:Old Sledge Site Waypoint>>"
             }
           ]
         },
@@ -465,7 +465,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Ojo a la plataforma: las zonas eléctricas matan rápido. Salir de ellas, o bloquear si atrapan a alguien."
+              "text": "Ojo a la plataforma: las zonas eléctricas matan rápido. Salir de ellas, o bloquear si no da tiempo."
             }
           ]
         },
@@ -509,7 +509,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Garra de Jormag pronto en el Estrecho de Gorjaescarcha! Al escuadrón, punto de ruta Earthshake <<wp:Earthshake Waypoint>>"
+              "text": "¡Garra de Jormag pronto en el Estrecho de Gorjaescarcha! Al escuadrón, punto de ruta Tiemblatierra <<wp:Earthshake Waypoint>>"
             }
           ]
         },
@@ -573,7 +573,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escoltar a los cruzados hasta cada sierpe: Yipp a Crimson, Zepp a Amber, Xutt a Cobalt. Matar huevos por el camino antes de que eclosionen."
+              "text": "Escoltar a los cruzados hasta cada sierpe: Yipp a la carmesí, Zepp a la ámbar, Xutt a la cobalto. Matar huevos por el camino antes de que eclosionen."
             }
           ]
         },
@@ -582,7 +582,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Crimson: cruzar las nubes roja, amarilla y azul, ponerse en el extractor a juego para llenar las tres y quemar la sierpe."
+              "text": "Carmesí: cruzar las nubes roja, amarilla y azul, ponerse en el extractor a juego para llenar los tres y quemar la sierpe."
             }
           ]
         },
@@ -591,7 +591,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Amber: matar la abominación, quedarse en el círculo blanco, correr a la sierpe para ser engullido y arponear la Válvula pilórica por dentro."
+              "text": "Ámbar: matar la abominación, quedarse en el círculo blanco, correr a la sierpe para ser engullido y arponear la Válvula pilórica por dentro."
             }
           ]
         },
@@ -600,7 +600,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Cobalt: llevar 20 barriles de pólvora del punto marcado a la sierpe. No soltarlos antes de tiempo, desaparecen."
+              "text": "Cobalto: llevar 20 barriles de pólvora del punto marcado a la sierpe. No soltarlos antes de tiempo, desaparecen."
             }
           ]
         },
@@ -680,7 +680,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Vuela! Dividirse para el Megalaser y las baterías este, oeste y norte, y aguantar 2 minutos. Usar las plataformas de salto."
+              "text": "¡Vuela! Dividirse para el megaláser y las baterías este, oeste y norte, y aguantar 2 minutos. Usar las plataformas de salto."
             }
           ]
         },
@@ -706,7 +706,7 @@
     },
     {
       "map": "sc",
-      "name": "Cala del Sol Austral: Karka Queen",
+      "name": "Cala del Sol Austral: Reina karka",
       "pages": [
         "Legendary Karka Queen",
         "Defeat the Karka Queen threatening the settlements"
@@ -724,7 +724,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Karka Queen pronto en la Cala del Sol Austral! Al escuadrón, punto de ruta Islote Perlado <<wp:Pearl Islet Waypoint>>"
+              "text": "¡Reina karka pronto en la Cala del Sol Austral! Al escuadrón, punto de ruta Islote Perlado <<wp:Pearl Islet Waypoint>>"
             }
           ]
         },
@@ -742,7 +742,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Recoger Karka Eggs y lanzárselos para quitarle la armadura, y atacar. Apartarse de su pisotón y su carga rodante."
+              "text": "Recoger Karka Eggs y lanzárselos a la reina para quitarle la armadura, y atacar. Apartarse de su pisotón y su carga rodante."
             }
           ]
         },
@@ -751,7 +751,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡La Karka Queen ha caído! A por el cofre. ¡Gracias a todos!"
+              "text": "¡La Reina karka ha caído! A por el cofre. ¡Gracias a todos!"
             }
           ]
         }

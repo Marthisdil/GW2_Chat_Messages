@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Cérémonie de la flamme sacrée (Vallée de Grothmar, carte 1330).\nDébut (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Ceremony of the Sacred Flame 3221792, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Cérémonie de la flamme sacrée (Vallée de Grothmar, carte 1330).\nDébut (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Ceremony of the Sacred Flame 3221792, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -88,17 +88,17 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "a0ecd8012dbbd3ca",
-                                                             "name":  "Vallée de Grothmar : Sanctuaire de la légende funeste",
+                                                             "id":  "a0209fc50531c74b",
+                                                             "name":  "Vallée de Grothmar : L'apparition du Sanctuaire de la légende funeste",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Sanctuaire de la légende funeste (Vallée de Grothmar, carte 1330).\nDébut (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Haunting of Doomlore Shrine 3221801, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : L'apparition du Sanctuaire de la légende funeste (Vallée de Grothmar, carte 1330).\nDébut (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Haunting of Doomlore Shrine 3221801, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "64c73e229aaa5337",
+                                                                                  "id":  "adddb2a5a9f4048b",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
@@ -109,7 +109,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "81f89323b66adac8",
+                                                                                  "id":  "82be6990dca2e8ab",
                                                                                   "name":  "Escorte",
                                                                                   "lines":  [
                                                                                                 {
@@ -121,19 +121,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9ed606f6d62c2833",
+                                                                                  "id":  "a4d1529d854f0570",
                                                                                   "name":  "Invocation",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Défendez le chamane de la Légion de la Flamme pendant qu'il invoque Murakai, Doomlore's Bane.",
+                                                                                                    "message":  "Défendez le chamane de la Légion de la Flamme pendant qu'il invoque Murakai, Fléau de la légende funeste.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "4f71a7a3b51df5ee",
+                                                                                  "id":  "0943bedfa61bc371",
                                                                                   "name":  "Murakai",
                                                                                   "lines":  [
                                                                                                 {
@@ -145,7 +145,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "f7845dff5e1ef57c",
+                                                                                  "id":  "0d76ce0c65cb533a",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -159,28 +159,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "23dc0d4a6adc30e4",
-                                                             "name":  "Vallée de Grothmar : Ooze Pit Trials",
+                                                             "id":  "f5c53438312f72d8",
+                                                             "name":  "Vallée de Grothmar : Épreuves de la Fosse à limons",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Ooze Pit Trials (Vallée de Grothmar, carte 1330).\nDébut (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Ooze Pit Trials 3221802, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Épreuves de la Fosse à limons (Vallée de Grothmar, carte 1330).\nDébut (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Ooze Pit Trials 3221802, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b0e599d227b35e7b",
+                                                                                  "id":  "d3fc7a4206dbbdf9",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Ooze Pit Trials bientôt ! Rejoignez l'escouade, point de passage Wardowns [&BPgLAAA=]"
+                                                                                                    "message":  "Épreuves de la Fosse à limons bientôt ! Rejoignez l'escouade, point de passage du Sentier de la guerre [&BPgLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c2a1b80170f766be",
+                                                                                  "id":  "947b249da105a7b6",
                                                                                   "name":  "Serment",
                                                                                   "lines":  [
                                                                                                 {
@@ -192,7 +192,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "2b9b54187bc6fc92",
+                                                                                  "id":  "16c6bb3ee3827aa2",
                                                                                   "name":  "Épreuves",
                                                                                   "lines":  [
                                                                                                 {
@@ -204,7 +204,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "73f258939758afdc",
+                                                                                  "id":  "7e6ea6168c037d78",
                                                                                   "name":  "Champion",
                                                                                   "lines":  [
                                                                                                 {
@@ -216,7 +216,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ac65faa189884b49",
+                                                                                  "id":  "6343c44121120e70",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Un concert qui restera dans les annales (Vallée de Grothmar, carte 1330).\nDébut (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Concert for the Ages 3221789, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Vallée de Grothmar : Un concert qui restera dans les annales (Vallée de Grothmar, carte 1330).\nDébut (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Concert for the Ages 3221789, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -245,7 +245,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Un concert qui restera dans les annales bientôt au Roc, à l'est de Wardowns [&BPgLAAA=] Rejoignez l'escouade et profitez du spectacle !"
+                                                                                                    "message":  "Un concert qui restera dans les annales bientôt au Roc, à l'est du Sentier de la guerre [&BPgLAAA=] Rejoignez l'escouade et profitez du spectacle !"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -295,7 +295,7 @@
                                                              "map_ids":  [
                                                                              1343
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Frontière de Bjora : Champion du dragon des glaces (Frontière de Bjora, carte 1343).\nDébut (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Champion of the Ice Dragon 3181481, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Frontière de Bjora : Champion du dragon des glaces (Frontière de Bjora, carte 1343).\nDébut (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Champion of the Ice Dragon 3181481, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -304,7 +304,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Drakkar bientôt à la Frontière de Bjora ! Rejoignez l'escouade, point de passage Still Waters Speaking [&BDkMAAA=]"
+                                                                                                    "message":  "Drakkar bientôt à la Frontière de Bjora ! Rejoignez l'escouade, point de passage des Eaux calmes [&BDkMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -327,7 +327,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Affrontez Drakkar et tuez les champions Eagle, Ox et Wolverine. Limite de 35 minutes.",
+                                                                                                    "message":  "Affrontez Drakkar et tuez les champions de l'Aigle, du Taureau et du Carcajou. Limite de 35 minutes.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -354,7 +354,7 @@
                                                              "map_ids":  [
                                                                              1343
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Frontière de Bjora : Tempêtes hivernales (Frontière de Bjora, carte 1343).\nFort de Jora (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nÉclats (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Storms of Winter 3221799, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Frontière de Bjora : Tempêtes hivernales (Frontière de Bjora, carte 1343).\nFort de Jora (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nÉclats (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Storms of Winter 3221799, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -386,7 +386,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Écartez les ennemis des sanctuaires de Raven pour que Weibe charge. Tuez les capteurs, fermez les portails, ignorez les bombardiers.",
+                                                                                                    "message":  "Écartez les ennemis des sanctuaires du Corbeau pour que Weibe charge. Tuez ceux qui capturent, fermez les portails, ignorez les bombardiers.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -405,12 +405,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "30d6093686971ed5",
-                                                                                  "name":  "Construction",
+                                                                                  "id":  "5b7d25104a7437dd",
+                                                                                  "name":  "Sentinelle",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Ralentissez la construction de glace sur la route, tirez les chaînes et tuez les champions.",
+                                                                                                    "message":  "Ralentissez la sentinelle couvegivre sur la route, tirez les chaînes et tuez les champions.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -422,7 +422,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Le blizzard est passé, Raven protège le fort. Merci à tous !",
+                                                                                                    "message":  "Le blizzard est passé, le Corbeau protège le fort. Merci à tous !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -437,7 +437,7 @@
                                                              "map_ids":  [
                                                                              1371
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Côte de Bruinebois : sud (Cri de guerre) (Côte de Bruinebois, carte 1371).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Côte de Bruinebois : sud (Cri de guerre) (Côte de Bruinebois, carte 1371).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -446,7 +446,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Sud de Bruinebois (Cri de guerre) ! Rejoignez l'escouade et choisissez un côté, Ouest (Mine de Vlox) ou Est (Belvédère de Petraj). Base Camp [&BGQMAAA=]"
+                                                                                                    "message":  "Sud de Bruinebois (Cri de guerre) ! Rejoignez l'escouade et choisissez un côté, Ouest (Mine de Vlox) ou Est (Belvédère de Petraj). Camp de base [&BGQMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -508,7 +508,7 @@
                                                              "map_ids":  [
                                                                              1371
                                                                          ],
-                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Côte de Bruinebois : nord (Côte de Bruinebois, carte 1371).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Pack The Icebrood Saga (FR) : Côte de Bruinebois : nord (Côte de Bruinebois, carte 1371).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -517,7 +517,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Nord de Bruinebois ! Rejoignez l'escouade, point de passage Forward Camp [&BHIMAAA=]"
+                                                                                                    "message":  "Nord de Bruinebois ! Rejoignez l'escouade, point de passage du Camp avant [&BHIMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },

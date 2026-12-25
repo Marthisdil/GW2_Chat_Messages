@@ -16,7 +16,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta L'assaut des Ogres : rejoignez l'escouade, rendez-vous près de Splintercrest Fort <<wp:Splintercrest Fort Waypoint>>"
+              "text": "Méta L'assaut des Ogres : rejoignez l'escouade, rendez-vous près du Fort de Crête-Fendue <<wp:Splintercrest Fort Waypoint>>"
             }
           ]
         },
@@ -25,16 +25,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Défendez ou reprenez Splintercrest Fort, puis défendez le campement de Garde-Nuisible."
+              "text": "Défendez ou reprenez le Fort de Crête-Fendue, puis défendez le Campement de Garde-Nuisible."
             }
           ]
         },
         {
-          "name": "Sootpan Kraal",
+          "name": "Kraal de la Trouée-de-Suie",
           "lines": [
             {
               "channel": "squad",
-              "text": "Aidez Fynn et Kor à attaquer Sootpan Kraal et à faire sortir le maître des bêtes ogre."
+              "text": "Aidez Fynn et Kor à attaquer le Kraal de la Trouée-de-Suie et à faire sortir le maître des bêtes ogre."
             }
           ]
         },
@@ -51,7 +51,7 @@
     },
     {
       "map": "br",
-      "name": "Les Steppes de la strie flamboyante : The Steeleye Span",
+      "name": "Les Steppes de la strie flamboyante : La Travée de l'Œil-d'acier",
       "pages": [
         "The Steeleye Span"
       ],
@@ -62,7 +62,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta The Steeleye Span : rejoignez l'escouade, rendez-vous près de la Travée de l'Œil-d'acier <<wp:Steeleye Waypoint>>"
+              "text": "Méta La Travée de l'Œil-d'acier : rejoignez l'escouade, rendez-vous près de la Travée de l'Œil-d'acier <<wp:Steeleye Waypoint>>"
             }
           ]
         },
@@ -108,7 +108,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta La Fête de la viande : rejoignez l'escouade, rendez-vous près de Butcher's Block <<wp:Butcher's Block Waypoint>>"
+              "text": "Méta La Fête de la viande : rejoignez l'escouade, rendez-vous près du Bloc du boucher <<wp:Butcher's Block Waypoint>>"
             }
           ]
         },
@@ -154,7 +154,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Reprenez Bloodsaw Mill et les autres points, puis le Temple d'Incendio."
+              "text": "Reprenez la Scierie de Mortesciée et les autres points, puis le Temple d'Incendio."
             }
           ]
         },
@@ -163,7 +163,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Abattez les effigies et tenez le temple : cela ouvre la voie vers Font of Rhand."
+              "text": "Abattez les effigies et tenez le temple : cela ouvre la voie vers la Fontaine de Rhand."
             }
           ]
         },
@@ -237,7 +237,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Guerre contre les Ogres : rejoignez l'escouade près du front de Bloodgorge Watch <<wp:Fangfury Watch Waypoint>>"
+              "text": "Méta Guerre contre les Ogres : rejoignez l'escouade près du front du Guet de Gorgesang <<wp:Fangfury Watch Waypoint>>"
             }
           ]
         },
@@ -246,7 +246,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Prenez Bloodgorge Watch et Sapper's Delve aux ogres."
+              "text": "Prenez le Guet de Gorgesang et le site de fouilles de Sapper aux Ogres."
             }
           ]
         },
@@ -255,7 +255,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Parlez à Maybri Shadowstalker à Bloodgorge Watch pour attaquer Foulbear Kraal."
+              "text": "Parlez à Maybri Shadowstalker au Guet de Gorgesang pour attaquer le Kraal d'Oursefol."
             }
           ]
         },
@@ -272,7 +272,7 @@
     },
     {
       "map": "fh",
-      "name": "Montée de Flambecœur : Assault on Atrox",
+      "name": "Montée de Flambecœur : Assaut sur Atrox",
       "pages": [
         "Assault on Atrox: Uniting the Grawl"
       ],
@@ -283,7 +283,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Assault on Atrox : rejoignez l'escouade près du front d'Atrox Castrum <<wp:Apostate Waypoint>>"
+              "text": "Méta Assaut sur Atrox : rejoignez l'escouade près du front du Camp fortifié d'Atrox <<wp:Apostate Waypoint>>"
             }
           ]
         },
@@ -292,7 +292,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Recrutez les trois tribus grawls (harpies, God's Skull, Scaldmaw)."
+              "text": "Recrutez les trois tribus grawls (harpies, Crâne de Dieu, Brûlegueule)."
             }
           ]
         },
@@ -301,7 +301,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez le centurion et prenez Atrox Castrum, en gardant Swordshatter et Bloodsword en vie."
+              "text": "Tuez le centurion et prenez le Camp fortifié d'Atrox, en gardant Eclatefer et Lamedesang en vie."
             }
           ]
         },
@@ -329,7 +329,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Croisée de Buloh : rejoignez l'escouade, rendez-vous près de Vidius Castrum <<wp:Vidius Castrum Waypoint>>"
+              "text": "Méta Croisée de Buloh : rejoignez l'escouade, rendez-vous près du Camp fortifié de Vidius <<wp:Vidius Castrum Waypoint>>"
             }
           ]
         },
@@ -347,7 +347,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez le tribun de la Légion de la Flamme à Vidius Castrum."
+              "text": "Tuez le tribun de la Légion de la Flamme au Camp fortifié de Vidius."
             }
           ]
         },
@@ -364,7 +364,7 @@
     },
     {
       "map": "fh",
-      "name": "Montée de Flambecœur : Citadel of Flame",
+      "name": "Montée de Flambecœur : Citadelle de la Flamme",
       "pages": [
         "The Battle for the Flame Citadel and Senecus Castrum"
       ],
@@ -375,16 +375,16 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Citadel of Flame : rejoignez l'escouade, rendez-vous près de Senecus Castrum <<wp:Senecus Castrum Waypoint>>"
+              "text": "Méta Citadelle de la Flamme : rejoignez l'escouade, rendez-vous près du Camp fortifié de Sénécus <<wp:Senecus Castrum Waypoint>>"
             }
           ]
         },
         {
-          "name": "Castrum",
+          "name": "Camp fortifié",
           "lines": [
             {
               "channel": "squad",
-              "text": "Arrêtez le chariot de ravitaillement, puis aidez Sancia Blastfire à saboter et prenez Senecus Castrum."
+              "text": "Arrêtez le chariot de ravitaillement, puis aidez Sancia Boutefeu à saboter et prenez le Camp fortifié de Sénécus."
             }
           ]
         },
@@ -410,7 +410,7 @@
     },
     {
       "map": "fh",
-      "name": "Montée de Flambecœur : Pact Campaign",
+      "name": "Montée de Flambecœur : Campagne du Pacte",
       "pages": [
         "The Pact Campaign Against the Flame Legion"
       ],
@@ -421,7 +421,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Pact Campaign : rejoignez l'escouade, rendez-vous près de Snow Ridge Camp <<wp:Snow Ridge Camp Waypoint>>"
+              "text": "Méta Campagne du Pacte : rejoignez l'escouade, rendez-vous près du Camp de la Crête de neige <<wp:Snow Ridge Camp Waypoint>>"
             }
           ]
         },
@@ -439,7 +439,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Détruisez la porte de la Vorgas Garrison et avancez."
+              "text": "Détruisez la porte de la Garnison de Vorgas et avancez."
             }
           ]
         },
@@ -467,7 +467,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Dévorer le Stigmate : rejoignez l'escouade près de Brandwatch Encampment <<wp:Brandwatch Encampment Waypoint>>"
+              "text": "Méta Dévorer le Stigmate : rejoignez l'escouade près du Campement du Guet du stigmate <<wp:Brandwatch Encampment Waypoint>>"
             }
           ]
         },
@@ -531,7 +531,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Battez Ivor Trueshot, Pitney et Farrah Cappo, puis Horace."
+              "text": "Battez Ivor Vérifrappe, Pitney et Farrah Cappo, puis Horace."
             }
           ]
         },
@@ -548,7 +548,7 @@
     },
     {
       "map": "pa",
-      "name": "Plaines d'Ashford : Battle for Ascalon City",
+      "name": "Plaines d'Ashford : La bataille de la Cité d'Ascalon",
       "pages": [
         "The Battle for Ascalon City"
       ],
@@ -559,7 +559,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Battle for Ascalon City : rejoignez l'escouade, rendez-vous près d'Ascalon City <<wp:Ascalon City Waypoint>>"
+              "text": "Méta La bataille de la Cité d'Ascalon : rejoignez l'escouade, rendez-vous près de la Cité d'Ascalon <<wp:Ascalon City Waypoint>>"
             }
           ]
         },
@@ -577,7 +577,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuer le maître de siège Lormar !"
+              "text": "Tuez le maître de siège Lormar !"
             }
           ]
         },
@@ -651,7 +651,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Roche du tonnerre : rejoignez l'escouade, rendez-vous près de Grey Gritta's Post <<wp:Grey Gritta's Waypoint>>"
+              "text": "Méta Roche du tonnerre : rejoignez l'escouade, rendez-vous près de Grey Gritta <<wp:Grey Gritta's Waypoint>>"
             }
           ]
         },
@@ -660,16 +660,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Posez des explosifs dans Barricade Camp et détruisez les vivres de Recovery Camp."
+              "text": "Posez des explosifs dans le Camp de la barricade et détruisez les vivres du Camp de Récupération."
             }
           ]
         },
         {
-          "name": "Suzerain",
+          "name": "Seigneur",
           "lines": [
             {
               "channel": "squad",
-              "text": "Attaquez Overwatch Camp, détruisez les trébuchets et tuez le suzerain modniir."
+              "text": "Attaquez le Camp du belvédère, détruisez les trébuchets et tuez le seigneur modniir."
             }
           ]
         },
@@ -715,7 +715,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Emparez-vous de Cavernhold Camp et tenez-le."
+              "text": "Emparez-vous du Camp de Cavernhold et tenez-le."
             }
           ]
         },
@@ -752,7 +752,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Lever le siège des Centaures à Fort Salma."
+              "text": "Levez le siège des Centaures à Fort Salma."
             }
           ]
         },
@@ -761,7 +761,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Prenez les camps Greyhoof et Wallwatcher."
+              "text": "Prenez le Camp de Sabogris et le Camp du Gardemur."
             }
           ]
         },
@@ -778,7 +778,7 @@
     },
     {
       "map": "qd",
-      "name": "La Vallée de la reine : Battle for Beetletun",
+      "name": "La Vallée de la reine : La Bataille de Beetletun",
       "pages": [
         "The Battle for Beetletun"
       ],
@@ -789,7 +789,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Battle for Beetletun : rejoignez l'escouade, rendez-vous près de Beetletun <<wp:Beetletun Waypoint>>"
+              "text": "Méta La Bataille de Beetletun : rejoignez l'escouade, rendez-vous près de Beetletun <<wp:Beetletun Waypoint>>"
             }
           ]
         },
@@ -798,7 +798,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Empêchez les centaures de capturer les fermiers, sauvez les captifs et détruisez les caches d'armes de Holdland Camp."
+              "text": "Empêchez les centaures de capturer les fermiers, sauvez les captifs et détruisez les caches d'armes du Camp de la forge."
             }
           ]
         },
@@ -853,7 +853,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Si le roi meurt : sécurisez East End, Hillstead et les tunnels."
+              "text": "Si le roi meurt : sécurisez l'Extrémité Est, la Colline et les tunnels."
             }
           ]
         },
@@ -899,7 +899,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Vaincre Xolotl !"
+              "text": "Battez Xolotl !"
             }
           ]
         },
@@ -941,7 +941,7 @@
           ]
         },
         {
-          "name": "Poseur de bombe",
+          "name": "Saboteurs",
           "lines": [
             {
               "channel": "squad",
@@ -973,7 +973,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Toil for the Coil : rejoignez l'escouade près de Gallant's Folly et d'Infinite Coil <<wp:Gauntlet Waypoint>>"
+              "text": "Méta Toil for the Coil : rejoignez l'escouade près de Gallant's Folly et de la Bobine d'infinité <<wp:Gauntlet Waypoint>>"
             }
           ]
         },
@@ -1091,7 +1091,7 @@
     },
     {
       "map": "sf",
-      "name": "Marais de Lumillule : Zintl Holy Grounds",
+      "name": "Marais de Lumillule : Terres sacrées de Zintl",
       "pages": [
         "Protecting the Zintl Holy Grounds"
       ],
@@ -1102,7 +1102,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Zintl Holy Grounds : rejoignez l'escouade près des Zintl Holy Grounds <<wp:Zintl Holy Grounds Waypoint>>"
+              "text": "Méta Terres sacrées de Zintl : rejoignez l'escouade près des Terres sacrées de Zintl <<wp:Zintl Holy Grounds Waypoint>>"
             }
           ]
         },
@@ -1148,7 +1148,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Portes d'Arah : rejoignez l'escouade, rendez-vous près de Meddler's Summit <<wp:Meddler's Waypoint>>"
+              "text": "Méta Portes d'Arah : rejoignez l'escouade, rendez-vous près de la Crête indiscrète <<wp:Meddler's Waypoint>>"
             }
           ]
         },
@@ -1157,7 +1157,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez le Maître de guerre Chan jusqu'à Shank Anchorage et sécurisez la zone de rassemblement."
+              "text": "Escortez le Maître de guerre Chan jusqu'au Mouillage de Shank et sécurisez la zone de déploiement."
             }
           ]
         },
@@ -1203,7 +1203,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Southern Advancement : rejoignez l'escouade, rendez-vous près de Penitent Camp <<wp:Penitent Waypoint>>"
+              "text": "Méta Southern Advancement : rejoignez l'escouade, rendez-vous près du Camp du pénitent <<wp:Penitent Waypoint>>"
             }
           ]
         },
@@ -1212,16 +1212,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez Almonia, reconstruisez et tenez Penitent Camp et dégagez le tunnel."
+              "text": "Escortez Almonia, reconstruisez et tenez le Camp du pénitent et dégagez le tunnel."
             }
           ]
         },
         {
-          "name": "Refuge",
+          "name": "Abri",
           "lines": [
             {
               "channel": "squad",
-              "text": "Sécurisez et défendez Shelter's Gate, puis avancez vers Jofast's Camp et Meddler's Summit."
+              "text": "Sécurisez et défendez le Portail de l'Abri, puis avancez vers le camp de Jofast et la Crête indiscrète."
             }
           ]
         },
@@ -1258,7 +1258,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez l'équipe d'assaut jusqu'à Death's Gaze Torch et protégez le canon de la Tacticienne Footi."
+              "text": "Escortez l'unité d'élite jusqu'à la Torche du Regard de la Mort et protégez le canon de la Tacticienne Footi."
             }
           ]
         },
@@ -1284,7 +1284,7 @@
     },
     {
       "map": "cs",
-      "name": "Rivage maudit : Temple of Melandru",
+      "name": "Rivage maudit : Temple de Melandru",
       "pages": [
         "Temple of Melandru"
       ],
@@ -1295,16 +1295,16 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Temple of Melandru : rejoignez l'escouade, rendez-vous près de Gavbeorn's Landing <<wp:Gavbeorn's Waypoint>>"
+              "text": "Méta Temple de Melandru : rejoignez l'escouade, rendez-vous près de la Plage de Gavbeorn <<wp:Gavbeorn's Waypoint>>"
             }
           ]
         },
         {
-          "name": "Débarcadère",
+          "name": "Plage",
           "lines": [
             {
               "channel": "squad",
-              "text": "Reprenez et tenez Gavbeorn's Landing."
+              "text": "Reprenez et tenez la Plage de Gavbeorn."
             }
           ]
         },
@@ -1313,7 +1313,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez Magister Izzmek et allumez les balises des navires."
+              "text": "Escortez le Magistrat Izzmek et allumez les balises des navires."
             }
           ]
         },
@@ -1322,7 +1322,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez le Priest of Melandru, puis gardez l'interrupteur pendant qu'il purifie le temple."
+              "text": "Tuez le prêtre de Melandru, puis gardez l'interrupteur pendant qu'il purifie le temple."
             }
           ]
         },
@@ -1339,7 +1339,7 @@
     },
     {
       "map": "ml",
-      "name": "Saut de Malchor : Bauxite Alchemicals",
+      "name": "Saut de Malchor : Produits alchimiques de bauxite",
       "pages": [
         "Bashing Bauxite Alchemicals"
       ],
@@ -1350,7 +1350,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Bauxite Alchemicals : rejoignez l'escouade près du site du crash des Whispers <<wp:Waste Hollows Waypoint>>"
+              "text": "Méta Produits alchimiques de bauxite : rejoignez l'escouade près du site du crash des Soupirs <<wp:Waste Hollows Waypoint>>"
             }
           ]
         },
@@ -1359,7 +1359,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Parlez à Senior Agent Bodd, escortez l'équipe d'assaut et protégez l'Agent technicien Frazz à la porte."
+              "text": "Parlez à Senior Agent Bodd, escortez l'unité d'élite et protégez l'Agent technicien Frazz à la porte."
             }
           ]
         },
@@ -1368,7 +1368,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Détruisez le golem Mark V, puis fuyez par la porte de l'Enqueste avant l'autodestruction."
+              "text": "Détruisez le golem Marque V, puis fuyez par la porte de l'Enqueste avant l'autodestruction."
             }
           ]
         },
@@ -1442,7 +1442,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Cathédrale des zéphyrs : rejoignez l'escouade près de l'Altar of Tempests <<wp:Tempest Waypoint>>"
+              "text": "Méta Cathédrale des zéphyrs : rejoignez l'escouade près de l'Autel des tempêtes <<wp:Tempest Waypoint>>"
             }
           ]
         },
@@ -1451,7 +1451,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez Historian Vermoth jusqu'à l'autel et brisez le sceau de la statue de Dwayna."
+              "text": "Escortez l'Historien Vermoth jusqu'à l'autel et brisez le sceau de la statue de Dwayna."
             }
           ]
         },
@@ -1488,7 +1488,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta Pact Troops, Move Out : rejoignez l'escouade, rendez-vous près d'Eastern Colonnade <<wp:Colonnade Waypoint>>"
+              "text": "Méta Pact Troops, Move Out : rejoignez l'escouade, rendez-vous près de la Colonnade est <<wp:Colonnade Waypoint>>"
             }
           ]
         },
@@ -1497,7 +1497,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez les troupes jusqu'à Eastern Colonnade et Hope Falls, et défendez les deux camps."
+              "text": "Escortez les troupes jusqu'à la Colonnade est et aux Chutes de l'Espoir, et défendez les deux camps."
             }
           ]
         },
@@ -1562,7 +1562,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta The Road to Ruin : rejoignez l'escouade, rendez-vous près du Village of Wren <<wp:Wren Waypoint>>"
+              "text": "Méta The Road to Ruin : rejoignez l'escouade, rendez-vous près de Wren <<wp:Wren Waypoint>>"
             }
           ]
         },
@@ -1571,7 +1571,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez les troupes au camp de Wren et au Pont du familier ; dégagez la zone de rassemblement du Pacte."
+              "text": "Escortez les troupes au camp de Wren et au Pont du familier ; dégagez la zone de déploiement du Pacte."
             }
           ]
         },
@@ -1611,7 +1611,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Trois axes : Nord (Stentor Cannonade), Centre (mégalasers), Sud (Thunderhead Battery). Séparez-vous !"
+              "text": "Trois axes : Nord (Canonnade du Stentor), Centre (mégalasers), Sud (Thunderhead Battery). Séparez-vous !"
             }
           ]
         },
@@ -1629,7 +1629,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Prenez l'anneau de l'Altar of Betrayal, puis tuez le Priest of Balthazar. AoE sur les adds, hors des cercles rouges."
+              "text": "Prenez l'anneau de l'Autel de la trahison, puis tuez le prêtre de Balthazar. AoE sur les adds, hors des cercles rouges."
             }
           ]
         },
@@ -1666,7 +1666,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tenez Fridgardr Lodge et Firebase Molek contre les Draguerres."
+              "text": "Tenez le Pavillon de Fridgardr et la Base de tir de Taupek contre les Draguerres."
             }
           ]
         },
@@ -1675,7 +1675,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Briser le siège des Draguerres au Refuge du mantelet."
+              "text": "Brisez le siège des Draguerres au Refuge du mantelet."
             }
           ]
         },
@@ -1717,11 +1717,11 @@
           ]
         },
         {
-          "name": "Barrowstead",
+          "name": "Barostède",
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez les explosifs jusqu'à Barrowstead et annulez le pouvoir du totem."
+              "text": "Escortez les explosifs jusqu'au Barostède et annulez le pouvoir du totem."
             }
           ]
         },
@@ -1758,7 +1758,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Quatre généraux draguerres à la fois (artillerie, résonateur, désagrégation, excavation) : séparez-vous !"
+              "text": "Quatre généraux draguerres à la fois (artillerie, résonateur, atomiseur, excavation) : séparez-vous !"
             }
           ]
         },
@@ -1800,11 +1800,11 @@
           ]
         },
         {
-          "name": "Chefs d'équipage",
+          "name": "Maîtres d'équipage",
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez les quatre chefs d'équipage à la fois : Chanterlay, Dreggs, Drothan et Plagueshot."
+              "text": "Tuez les quatre maîtres d'équipage à la fois : Chanterlay, Dreggs, Drothan et Tirpeste."
             }
           ]
         },
@@ -1813,7 +1813,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez Captain Jetsam !"
+              "text": "Tuez le capitaine Jetsam !"
             }
           ]
         },
@@ -1859,7 +1859,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Sauvez les chercheurs du Priory, arrêtez l'escouade de commandement et tenez Afgar's Steading."
+              "text": "Sauvez les chercheurs du Prieuré, arrêtez l'escouade de commandement et tenez Afgar's Steading."
             }
           ]
         },
@@ -1905,7 +1905,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Protégez Ice Raking de l'assassin largos ; si la Griffe tombe, aidez au tournoi."
+              "text": "Protégez Griffe-glace de l'assassin largos ; si la Griffe tombe, aidez au tournoi."
             }
           ]
         },
@@ -1942,7 +1942,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Défendez Chief Eztlitl et les quaggans, tuez la sorcière krait et le requin géant."
+              "text": "Défendez le Chef Eztlitl et les quaggans, tuez la sorcière krait et le requin géant."
             }
           ]
         },

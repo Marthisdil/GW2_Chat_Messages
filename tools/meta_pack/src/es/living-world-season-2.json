@@ -26,7 +26,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Cima Seca, lugar del accidente: ¡al escuadrón! Hay que ayudar a los Cefiritas a subir su Bono antes de la tormenta. Reunión en Prosperity <<wp:Prosperity Waypoint>>"
+              "text": "Cima Seca, lugar del accidente: ¡al escuadrón! Hay que ayudar a los Cefiritas a subir su Bono antes de la tormenta. Reunión en Prosperidad <<wp:Prosperity Waypoint>>"
             }
           ]
         },
@@ -70,7 +70,7 @@
     },
     {
       "map": "sw",
-      "name": "Los Páramos Argentos: la Brecha y Vinewrath",
+      "name": "Los Páramos Argentos: la Brecha y Furienredadera",
       "pages": [
         "Foothold",
         "The Breach",
@@ -107,11 +107,11 @@
           ]
         },
         {
-          "name": "Vinewrath",
+          "name": "Furienredadera",
           "lines": [
             {
               "channel": "squad",
-              "text": "Vinewrath: tres carriles repartidos por igual y proteger los portaasedios y las cajas de munición. El carril abierto (puerta roja) cae primero."
+              "text": "Furienredadera: tres carriles repartidos por igual y proteger los portaasedios y las cajas de munición. El carril abierto (puerta roja) cae primero."
             }
           ]
         },

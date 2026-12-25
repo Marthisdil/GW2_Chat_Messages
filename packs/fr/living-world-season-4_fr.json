@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1263
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Istan : Palawadan (Domaine d'Istan, carte 1263).\nDébut (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Palawadan, Jewel of Istan (meta event) 3087509, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Istan : Palawadan (Domaine d'Istan, carte 1263).\nDébut (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Palawadan, Jewel of Istan (meta event) 3087509, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez Awakened Archon Iberu !",
+                                                                                                    "message":  "Tuez l'archonte Iberu éveillé !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -106,7 +106,7 @@
                                                              "map_ids":  [
                                                                              1263
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Istan : Soulèvement des Lanciers du Soleil (Domaine d'Istan, carte 1263).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Sunspear Uprising 3052698, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Istan : Soulèvement des Lanciers du Soleil (Domaine d'Istan, carte 1263).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Sunspear Uprising 3052698, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Great Hall : forcez la porte principale, nettoyez la cour et tuez le capitaine du Croissant Mordant (15 minutes).",
+                                                                                                    "message":  "Grand-salle : forcez la porte principale, nettoyez la cour et tuez le capitaine du Croissant Mordant (15 minutes).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1271
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Îles de Ventesable : Tempêtes imminentes (Îles de Ventesable, carte 1271).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Gathering Storms 3036147, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Îles de Ventesable : Tempêtes imminentes (Îles de Ventesable, carte 1271).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Gathering Storms 3036147, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -174,7 +174,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Tempêtes imminentes aux Îles de Ventesable ! Rejoignez l'escouade, point de passage Anniogel Encampment [&BCULAAA=]"
+                                                                                                    "message":  "Tempêtes imminentes aux Îles de Ventesable ! Rejoignez l'escouade, point de passage du campement d'Anniogel [&BCULAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -209,7 +209,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Vaincre Zohaqan dans sa crique !",
+                                                                                                    "message":  "Battez Zohaqan dans sa crique !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1271
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Îles de Ventesable : La salle des spécimens (Îles de Ventesable, carte 1271).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Specimen Chamber 3003001, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Îles de Ventesable : La salle des spécimens (Îles de Ventesable, carte 1271).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Specimen Chamber 3003001, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -307,7 +307,7 @@
                                                              "map_ids":  [
                                                                              1288
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Domaine de Kourna : Fléau des scarabées (Domaine de Kourna, carte 1288).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Containing the Scarab Plague 3070116, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Domaine de Kourna : Fléau des scarabées (Domaine de Kourna, carte 1288).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Containing the Scarab Plague 3070116, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -316,7 +316,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Enrayer le Fléau des scarabées à Kourna ! Rejoignez l'escouade, point de passage Campement allié [&BFcLAAA=]"
+                                                                                                    "message":  "Enrayons le Fléau des scarabées à Kourna ! Rejoignez l'escouade, point de passage Campement allié [&BFcLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -351,7 +351,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Mettre un terme aux expériences du Fléau avant le retour du champ nécrotique.",
+                                                                                                    "message":  "Mettez un terme aux expériences du Fléau avant le retour du champ nécrotique.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -378,7 +378,7 @@
                                                              "map_ids":  [
                                                                              1301
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Promontoire de Jahai : Destructeur stigmatisé par la mort (Promontoire de Jahai, carte 1301).\nEscortes (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nDestructeur (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Dangerous Prey 3203295, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Promontoire de Jahai : Destructeur stigmatisé par la mort (Promontoire de Jahai, carte 1301).\nEscortes (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nDestructeur (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Dangerous Prey 3203295, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -387,7 +387,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Destructeur stigmatisé par la mort bientôt au Promontoire de Jahai ! Rejoignez l'escouade, point de passage Soul's Vendetta [&BIMLAAA=]"
+                                                                                                    "message":  "Destructeur stigmatisé par la mort bientôt au Promontoire de Jahai ! Rejoignez l'escouade, point de passage de la Vendetta de l'âme [&BIMLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -410,7 +410,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Détruire le Destructeur stigmatisé par la mort ! Passage de Venta [&BJMLAAA=]",
+                                                                                                    "message":  "Détruisez le Destructeur stigmatisé par la mort ! Passage de Venta [&BJMLAAA=]",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -437,7 +437,7 @@
                                                              "map_ids":  [
                                                                              1301
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Promontoire de Jahai : Chasser le chasseur (Promontoire de Jahai, carte 1301).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Hunt the Hunter 2712610, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Promontoire de Jahai : Chasser le chasseur (Promontoire de Jahai, carte 1301).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Hunt the Hunter 2712610, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -457,7 +457,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Apportez les vivres perdus aux Second Spears Koja et Nimani.",
+                                                                                                    "message":  "Apportez les vivres perdus aux seconds lanciers Koja et Nimani.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -508,7 +508,7 @@
                                                              "map_ids":  [
                                                                              1310
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Pics de Chef-Tonnerre : Donjon de Chef-Tonnerre (Pics de Chef-Tonnerre, carte 1310).\nDébut (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Thunderhead Keep (meta event) 3175199, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Pics de Chef-Tonnerre : Donjon de Chef-Tonnerre (Pics de Chef-Tonnerre, carte 1310).\nDébut (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Thunderhead Keep (meta event) 3175199, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -517,7 +517,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Donjon de Chef-Tonnerre bientôt ! Rejoignez l'escouade, point de passage History's End [&BLsLAAA=]"
+                                                                                                    "message":  "Donjon de Chef-Tonnerre bientôt ! Rejoignez l'escouade, point de passage de la Fin de l'histoire [&BLsLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -528,7 +528,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Éliminer les créatures stigmatisées du donjon, puis réparez les défenses et posez des mines.",
+                                                                                                    "message":  "Éliminez les créatures stigmatisées du donjon, puis réparez les défenses et posez des mines.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -552,7 +552,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez le Héraut du courroux avant le Brandstorm (20 minutes) !",
+                                                                                                    "message":  "Tuez le Héraut du courroux avant la Stigmatempête (20 minutes) !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -579,7 +579,7 @@
                                                              "map_ids":  [
                                                                              1310
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Pics de Chef-Tonnerre : Les flaques d'huiles (Pics de Chef-Tonnerre, carte 1310).\nDébut (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Oil Floes 3066913, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Pics de Chef-Tonnerre : Les flaques d'huiles (Pics de Chef-Tonnerre, carte 1310).\nDébut (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Oil Floes 3066913, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -588,7 +588,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Les flaques d'huiles bientôt aux Pics de Chef-Tonnerre ! Rejoignez l'escouade, point de passage Revolution's Heart [&BKYLAAA=]"
+                                                                                                    "message":  "Les flaques d'huiles bientôt aux Pics de Chef-Tonnerre ! Rejoignez l'escouade, point de passage du Cœur de la révolution [&BKYLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -599,15 +599,15 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Protégez Miner Mikhail et les foreuses à pétrole.",
+                                                                                                    "message":  "Protégez le mineur Mikhail et les foreuses à pétrole.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b5fe9cdd4ace6f05",
-                                                                                  "name":  "Fuites",
+                                                                                  "id":  "0b00dda864840ae3",
+                                                                                  "name":  "Nappes",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -650,7 +650,7 @@
                                                              "map_ids":  [
                                                                              1317
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 4 (FR) : Chute draconique : Briser le dragon de cristal (Chute draconique, carte 1317).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Pack Living World Season 4 (FR) : Chute draconique : Briser le dragon de cristal (Chute draconique, carte 1317).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -670,7 +670,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez vers un camp : Mist Wardens (sud-est), Olmakhan (sud-ouest, Underworld) ou Crystal Bloom (nord-ouest, Burning Forest).",
+                                                                                                    "message":  "Escortez vers un camp : Veilleurs des Brumes (sud-est), Olmakhan (sud-ouest, Outre-monde) ou Fleur de cristal (nord-ouest, forêt en feu).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -694,7 +694,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tous les camps au rang 4 : protégez les ingénieurs des réflecteurs de ligne dans les trois zones et construisez les brouilleurs de Brandstorm.",
+                                                                                                    "message":  "Tous les camps au rang 4 : protégez les ingénieurs des réflecteurs de ligne dans les trois zones et construisez les perturbateurs de Stigmatempêtes.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -706,7 +706,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "La tempête tombe : attaquer Kralkatorrik !",
+                                                                                                    "message":  "La tempête tombe : attaquez Kralkatorrik !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

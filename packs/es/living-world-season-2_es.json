@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              988
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 2 (ES): Cima Seca: lugar del accidente y tormenta de arena (Cima Seca, mapa 988).\nLugar del accidente (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nTormenta de arena (UTC): 00:40 01:40 02:40 03:40 04:40 05:40 06:40 07:40 08:40 09:40 10:40 11:40 12:40 13:40 14:40 15:40 16:40 17:40 18:40 19:40 20:40 21:40 22:40 23:40\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Crash Site (meta event) 3221804, Sandstorm! 3221806, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:57 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 2 (ES): Cima Seca: lugar del accidente y tormenta de arena (Cima Seca, mapa 988).\nLugar del accidente (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nTormenta de arena (UTC): 00:40 01:40 02:40 03:40 04:40 05:40 06:40 07:40 08:40 09:40 10:40 11:40 12:40 13:40 14:40 15:40 16:40 17:40 18:40 19:40 20:40 21:40 22:40 23:40\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Crash Site (meta event) 3221804, Sandstorm! 3221806, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:57 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -32,7 +32,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Cima Seca, lugar del accidente: ¡al escuadrón! Hay que ayudar a los Cefiritas a subir su Bono antes de la tormenta. Reunión en Prosperity [&BHoHAAA=]"
+                                                                                                    "message":  "Cima Seca, lugar del accidente: ¡al escuadrón! Hay que ayudar a los Cefiritas a subir su Bono antes de la tormenta. Reunión en Prosperidad [&BHoHAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -88,17 +88,17 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "8b6b85e14a313206",
-                                                             "name":  "Los Páramos Argentos: la Brecha y Vinewrath",
+                                                             "id":  "6cedc05e80451ebc",
+                                                             "name":  "Los Páramos Argentos: la Brecha y Furienredadera",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1015
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 2 (ES): Los Páramos Argentos: la Brecha y Vinewrath (Los Páramos Argentos, mapa 1015).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Foothold 2972114, The Breach 3011000, Mordrem Vinewrath 3123444, Time Out (meta event) 3127720, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:57 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 2 (ES): Los Páramos Argentos: la Brecha y Furienredadera (Los Páramos Argentos, mapa 1015).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Foothold 2972114, The Breach 3011000, Mordrem Vinewrath 3123444, Time Out (meta event) 3127720, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:57 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8b416983675135be",
+                                                                                  "id":  "7d36f41b4c9f3777",
                                                                                   "name":  "Reunión",
                                                                                   "lines":  [
                                                                                                 {
@@ -109,7 +109,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b890869ff78abd99",
+                                                                                  "id":  "8b56e301db588349",
                                                                                   "name":  "Fuertes",
                                                                                   "lines":  [
                                                                                                 {
@@ -121,7 +121,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c3a34e3d9fe0bd4c",
+                                                                                  "id":  "fdbffb023d655e2c",
                                                                                   "name":  "La Brecha",
                                                                                   "lines":  [
                                                                                                 {
@@ -133,19 +133,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "2c8bb1e0a2f4c017",
-                                                                                  "name":  "Vinewrath",
+                                                                                  "id":  "e11589e8c94fbd99",
+                                                                                  "name":  "Furienredadera",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Vinewrath: tres carriles repartidos por igual y proteger los portaasedios y las cajas de munición. El carril abierto (puerta roja) cae primero.",
+                                                                                                    "message":  "Furienredadera: tres carriles repartidos por igual y proteger los portaasedios y las cajas de munición. El carril abierto (puerta roja) cae primero.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "817a999892103d53",
+                                                                                  "id":  "6c5bb5c553ce1c4b",
                                                                                   "name":  "Tiempo muerto",
                                                                                   "lines":  [
                                                                                                 {
@@ -157,7 +157,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "db056ad087147c21",
+                                                                                  "id":  "c163166fce6ea375",
                                                                                   "name":  "Gracias",
                                                                                   "lines":  [
                                                                                                 {

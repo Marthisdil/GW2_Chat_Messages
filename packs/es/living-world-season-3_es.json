@@ -17,28 +17,28 @@
                                         "children":  [
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "d9ea2a7d947c8eee",
-                                                             "name":  "Pantano de la Hematites: Bloodstone Maw",
+                                                             "id":  "92496f92e641af70",
+                                                             "name":  "Pantano de la Hematites: Fauces de la Hematites",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Pantano de la Hematites: Bloodstone Maw (Pantano de la Hematites, mapa 1165).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Bloodstone Maw (meta event) 2912632, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Pantano de la Hematites: Fauces de la Hematites (Pantano de la Hematites, mapa 1165).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Bloodstone Maw (meta event) 2912632, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "f90024e1a34c814b",
+                                                                                  "id":  "a9dc7ba60ea12185",
                                                                                   "name":  "Reunión",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Bloodstone Maw en el Pantano de la Hematites! Al escuadrón, punto de ruta Depths of the Maw [&BD8JAAA=]"
+                                                                                                    "message":  "¡Fauces de la Hematites en el Pantano de la Hematites! Al escuadrón, punto de ruta Profundidades de las Fauces [&BD8JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "22c3450653770af0",
+                                                                                  "id":  "64b01692aad5fc78",
                                                                                   "name":  "Constructos",
                                                                                   "lines":  [
                                                                                                 {
@@ -50,19 +50,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8b22bf0eef91f079",
+                                                                                  "id":  "06db1a75bc107759",
                                                                                   "name":  "Guardián",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Dispersar al guardián liberado en el fondo del cráter. Si caen todos los jefes de jade, sale uno legendario en la Cavern of Unseen Lights.",
+                                                                                                    "message":  "Dispersar al guardián liberado en el fondo de las fauces. Si caen todos los jefes de jade, sale uno legendario en la Cavern of Unseen Lights.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "beeb44223cc0645c",
+                                                                                  "id":  "166acbc63011fbd6",
                                                                                   "name":  "Gracias",
                                                                                   "lines":  [
                                                                                                 {
@@ -82,7 +82,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Pantano de la Hematites: Erial Fragmentado (Pantano de la Hematites, mapa 1165).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Fragmented Wastes (meta event) 2921980, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Pantano de la Hematites: Erial Fragmentado (Pantano de la Hematites, mapa 1165).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Fragmented Wastes (meta event) 2921980, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -91,7 +91,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Grietas del Erial Fragmentado en el Pantano de la Hematites! Al escuadrón, punto de ruta Ground Zero [&BEEJAAA=]"
+                                                                                                    "message":  "¡Grietas del Erial Fragmentado en el Pantano de la Hematites! Al escuadrón, punto de ruta Zona de Impacto [&BEEJAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -141,7 +141,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Pantano de la Hematites: espíritus de los cañones (Pantano de la Hematites, mapa 1165).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The spirits mostly come out at night. Mostly... 3066807, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Pantano de la Hematites: espíritus de los cañones (Pantano de la Hematites, mapa 1165).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The spirits mostly come out at night. Mostly... 3066807, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Espíritus de Haunted Canyons en el Pantano de la Hematites (meta nocturna): ¡al escuadrón! Punto de ruta Zealot's Overlook [&BE4JAAA=]"
+                                                                                                    "message":  "Espíritus de los Cañones Encantados en el Pantano de la Hematites (meta nocturna): ¡al escuadrón! Punto de ruta Mirador del Zelote [&BE4JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -173,7 +173,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Vencer a los espíritus furiosos por turnos: Ehrin, Nyle, Josa y Lloyd, y escoltar a Alari Doblehoja.",
+                                                                                                    "message":  "Vencer a los espíritus furiosos uno tras otro: Ehrin, Nyle, Josa y Lloyd, y escoltar a Alari Doblehoja.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -194,28 +194,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "7de0363e42b2e7d0",
-                                                             "name":  "Bitterfrost: Balizas de Koda",
+                                                             "id":  "6c6f46231194d37f",
+                                                             "name":  "Frontera de Escarchamarga: Balizas de Koda",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1178
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Bitterfrost: Balizas de Koda (Frontera de Escarchamarga, mapa 1178).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Beacons of Koda 2395196, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Frontera de Escarchamarga: Balizas de Koda (Frontera de Escarchamarga, mapa 1178).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Beacons of Koda 2395196, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a3ac06c00aee3b0f",
+                                                                                  "id":  "d299beacee3cb9e0",
                                                                                   "name":  "Reunión",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Balizas de Koda en la Frontera de Escarchamarga! Al escuadrón, punto de ruta Koda's Welcome [&BIEJAAA=]"
+                                                                                                    "message":  "¡Balizas de Koda en la Frontera de Escarchamarga! Al escuadrón, punto de ruta Bienvenida de Koda [&BIEJAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "f64df1e4a8005892",
+                                                                                  "id":  "ac04391e7623dc6e",
                                                                                   "name":  "Encender",
                                                                                   "lines":  [
                                                                                                 {
@@ -227,7 +227,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ea37fff29d48795f",
+                                                                                  "id":  "2036c98b6f853857",
                                                                                   "name":  "Ventisca",
                                                                                   "lines":  [
                                                                                                 {
@@ -239,7 +239,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b5773aa325445a18",
+                                                                                  "id":  "c213879b05605910",
                                                                                   "name":  "Campeones",
                                                                                   "lines":  [
                                                                                                 {
@@ -251,7 +251,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "47c4099d9b70700e",
+                                                                                  "id":  "f93d755749882eba",
                                                                                   "name":  "Gracias",
                                                                                   "lines":  [
                                                                                                 {
@@ -271,7 +271,7 @@
                                                              "map_ids":  [
                                                                              1185
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Lago Doric: control del Manto Blanco (Lago Doric, mapa 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nLoamhurst (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Lake Doric White Mantle Control 3175913, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Lago Doric: control del Manto Blanco (Lago Doric, mapa 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nNueva Loamhurst (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Lake Doric White Mantle Control 3175913, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -330,7 +330,7 @@
                                                              "map_ids":  [
                                                                              1203
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Desembarco de la Sirena: red de santuarios (Desembarco de la Sirena, mapa 1203).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Orrian Shrine Power Grid 2648853, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Desembarco de la Sirena: red de santuarios (Desembarco de la Sirena, mapa 1203).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Orrian Shrine Power Grid 2648853, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -339,7 +339,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Red de energía del Santuario Orriano en el Desembarco de la Sirena! Al escuadrón: Camp Reclamation [&BO8JAAA=]"
+                                                                                                    "message":  "¡Red de energía del Santuario Orriano en el Desembarco de la Sirena! Al escuadrón: Campamento Reclamación [&BO8JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -389,7 +389,7 @@
                                                              "map_ids":  [
                                                                              1195
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 3 (ES): Draconis Mons: Extermina a los destructores (Draconis Mons, mapa 1195).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Cull the destroyers 3180962, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 3 (ES): Draconis Mons: Extermina a los destructores (Draconis Mons, mapa 1195).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Cull the destroyers 3180962, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -398,7 +398,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Extermina a los destructores en Draconis Mons! Al escuadrón, punto de ruta Mariner Landing [&BL0JAAA=]"
+                                                                                                    "message":  "¡Extermina a los destructores en Draconis Mons! Al escuadrón, punto de ruta Desembarco del Marinero [&BL0JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -428,12 +428,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "afffc5f24de22819",
-                                                                                  "name":  "Lugartenientes",
+                                                                                  "id":  "ca241871e384dcfc",
+                                                                                  "name":  "Tenientes",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Matar a los dos lugartenientes destructores del Boiling Sea, oeste y este.",
+                                                                                                    "message":  "Matar a los dos tenientes destructores del Boiling Sea, oeste y este.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

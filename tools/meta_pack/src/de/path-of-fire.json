@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gut gespielt. Danke, alle zusammen!"
+              "text": "Gut gespielt. Danke an alle!"
             }
           ]
         }
@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald vergrabener Schatz im Wüsten-Hochland! Kommt in den Trupp, Wegmarke Makali Outpost <<wp:Makali Outpost Waypoint>>"
+              "text": "Bald vergrabener Schatz im Wüsten-Hochland! Kommt in den Trupp, Wegmarke Makali-Außenposten <<wp:Makali Outpost Waypoint>>"
             }
           ]
         },
@@ -99,7 +99,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Schatz gefunden. Danke, alle zusammen!"
+              "text": "Schatz gefunden. Danke an alle!"
             }
           ]
         }
@@ -107,7 +107,7 @@
     },
     {
       "map": "er",
-      "name": "Elon-Flusslande: Path to Ascension",
+      "name": "Elon-Flusslande: Der Pfad zum Aufstieg",
       "pages": [
         "The Path to Ascension"
       ],
@@ -118,7 +118,7 @@
         },
         {
           "segment": 2,
-          "label": "Doppelganger"
+          "label": "Doppelgänger"
         }
       ],
       "steps": [
@@ -127,7 +127,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Path to Ascension in den Elon-Flusslanden! Kommt in den Trupp, Wegmarke Augury's Shadow <<wp:Augury's Shadow Waypoint>>"
+              "text": "Bald der Pfad zum Aufstieg in den Elon-Flusslanden! Kommt in den Trupp, Wegmarke Schatten der Weissagung <<wp:Augury's Shadow Waypoint>>"
             }
           ]
         },
@@ -145,7 +145,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet den Gebrandmarkten Josso Essher in der Ascension Chamber, um den Fels der Weissagung zu öffnen."
+              "text": "Tötet den Gebrandmarkten Josso Essher in der Kammer des Aufstiegs, um den Fels der Weissagung zu öffnen."
             }
           ]
         },
@@ -159,11 +159,11 @@
           ]
         },
         {
-          "name": "Doppelganger",
+          "name": "Doppelgänger",
           "lines": [
             {
               "channel": "squad",
-              "text": "Verschiebt euch aus der Realität, um den wahnsinnigen Doppelganger zu bekämpfen."
+              "text": "Versetzt euch jenseits der Realität, um den verrückten Doppelgänger zu bekämpfen."
             }
           ]
         },
@@ -172,7 +172,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Fels der Weissagung ist wieder ruhig. Danke, alle zusammen!"
+              "text": "Der Fels der Weissagung ist wieder ruhig. Danke an alle!"
             }
           ]
         }
@@ -232,7 +232,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Portale sind geschlossen. Danke, alle zusammen!"
+              "text": "Die Portale sind geschlossen. Danke an alle!"
             }
           ]
         }
@@ -274,7 +274,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Reitet die Junundu, um die Trébuchets der Erweckten und die Geschmiedeten-Kanonen zu zerstören. Beschützt den letzten Wurm."
+              "text": "Reitet die Junundu, um die Trébuchets der Erweckten und die Kanonen der Geschmiedeten zu zerstören. Beschützt den letzten Wurm."
             }
           ]
         },
@@ -283,7 +283,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Wayward Watch ist sicher. Danke, alle zusammen!"
+              "text": "Wayward Watch ist sicher. Danke an alle!"
             }
           ]
         }
@@ -321,11 +321,11 @@
           ]
         },
         {
-          "name": "Kommandant",
+          "name": "Kommandeur",
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet den Champion Forged Commander."
+              "text": "Tötet den Geschmiedeten Kommandeur (Champion)."
             }
           ]
         },
@@ -343,7 +343,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Gießerei gehört vorerst uns. Danke, alle zusammen!"
+              "text": "Die Gießerei gehört vorerst uns. Danke an alle!"
             }
           ]
         }
@@ -367,16 +367,16 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Zorn der Schlangen im Brand! Kommt in den Trupp, Wegmarke Market Ruins <<wp:Market Ruins Waypoint>>"
+              "text": "Bald Zorn der Schlangen im Brand! Kommt in den Trupp, Wegmarke Marktruinen <<wp:Market Ruins Waypoint>>"
             }
           ]
         },
         {
-          "name": "Zealots",
+          "name": "Eiferer",
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet Veteran- und höhere Gebrandmarkte, um die fünf Zealots herauszulocken (30 Minuten). Dann besiegt alle am Großen Hof von Sebelkeh. CC ist wichtig."
+              "text": "Tötet Veteran- und höhere Gebrandmarkte, um die fünf Eiferer herauszulocken (30 Minuten). Dann besiegt alle am Großen Hof von Sebelkeh. CC ist wichtig."
             }
           ]
         },
@@ -394,7 +394,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Brand ist ruhig. Danke, alle zusammen!"
+              "text": "Der Brand ist ruhig. Danke an alle!"
             }
           ]
         }

@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1442
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Provinz Seitung: Ätherklingen-Angriff (Provinz Seitung, Karte 1442).\nBeginn (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Aetherblade Assault 3066905, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Provinz Seitung: Ätherklingen-Angriff (Provinz Seitung, Karte 1442).\nBeginn (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Aetherblade Assault 3066905, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -55,7 +55,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Alle zum Aetherblade-Versteck: Besiegt Renyak in 10 Minuten!",
+                                                                                                    "message":  "Alle zum Ätherklingen-Versteck: Besiegt Renyak in 10 Minuten!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -67,7 +67,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Aetherblade sind geschlagen. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Ätherklingen sind geschlagen. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -82,7 +82,7 @@
                                                              "map_ids":  [
                                                                              1438
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Stadt Neu-Kaineng: Kaineng-Energieausfall (Stadt Neu-Kaineng, Karte 1438).\nBeginn (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Kaineng Blackout 3140144, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Stadt Neu-Kaineng: Kaineng-Energieausfall (Stadt Neu-Kaineng, Karte 1438).\nBeginn (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Kaineng Blackout 3140144, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Stadt hat wieder Strom. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Stadt hat wieder Strom. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1452
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Die Echowald-Wildnis: Bandenkrieg (Die Echowald-Wildnis, Karte 1452).\nBeginn (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Gang War of Echovald 3106374, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Die Echowald-Wildnis: Bandenkrieg (Die Echowald-Wildnis, Karte 1452).\nBeginn (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Gang War of Echovald 3106374, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -221,7 +221,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Echovald hat vorerst Frieden. Danke, alle zusammen!",
+                                                                                                    "message":  "Echovald hat vorerst Frieden. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -230,29 +230,29 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "f07e1e0a148716c8",
-                                                             "name":  "Die Echowald-Wildnis: Aspenwood",
+                                                             "id":  "7a8a63861c265e8d",
+                                                             "name":  "Die Echowald-Wildnis: Espenwald",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1452
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Die Echowald-Wildnis: Aspenwood (Die Echowald-Wildnis, Karte 1452).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Use the siege turtles to destroy the shield generators as you fight through the fort 3189797, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Die Echowald-Wildnis: Espenwald (Die Echowald-Wildnis, Karte 1452).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Use the siege turtles to destroy the shield generators as you fight through the fort 3189797, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ebd766cfe3e8340e",
+                                                                                  "id":  "7e92251e92f5547d",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Aspenwood (zu Beginn der Nacht in Cantha)! Kommt in den Trupp, Wegmarke Jade Gate [&BPkMAAA=]"
+                                                                                                    "message":  "Bald Espenwald (zu Beginn der Nacht in Cantha)! Kommt in den Trupp, Wegmarke Jadetor [&BPkMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "2c7998f4d7df3f4d",
-                                                                                  "name":  "Belagerungsschildkröten",
+                                                                                  "id":  "e927e3089962c0f7",
+                                                                                  "name":  "Siege Turtles",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -263,7 +263,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "d152f1bf4ed6b1ee",
+                                                                                  "id":  "ff18a942d41b35f0",
                                                                                   "name":  "Außen",
                                                                                   "lines":  [
                                                                                                 {
@@ -275,7 +275,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "af11bb5b158b8b35",
+                                                                                  "id":  "4c707c748bb8e08f",
                                                                                   "name":  "Hof und Inneres",
                                                                                   "lines":  [
                                                                                                 {
@@ -287,12 +287,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "be82d56b0071077e",
+                                                                                  "id":  "b3013027b4959327",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Aspenwood ist geschafft. Danke, alle zusammen!",
+                                                                                                    "message":  "Espenwald ist geschafft. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -307,7 +307,7 @@
                                                              "map_ids":  [
                                                                              1422
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Drachen-Ende: Die Schlacht ums Jademeer (Drachen-Ende, Karte 1422).\nVorbereitung (UTC): 00:00 00:13 00:53 02:00 02:13 02:53 04:00 04:13 04:53 06:00 06:13 06:53 08:00 08:13 08:53 10:00 10:13 10:53 12:00 12:13 12:53 14:00 14:13 14:53 16:00 16:13 16:53 18:00 18:13 18:53 20:00 20:13 20:53 22:00 22:13 22:53\nJademeer (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Preparations 3066819, The Battle for the Jade Sea 3116320, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Drachen-Ende: Die Schlacht ums Jademeer (Drachen-Ende, Karte 1422).\nVorbereitung (UTC): 00:00 00:13 00:53 02:00 02:13 02:53 04:00 04:13 04:53 06:00 06:13 06:53 08:00 08:13 08:53 10:00 10:13 10:53 12:00 12:13 12:53 14:00 14:13 14:53 16:00 16:13 16:53 18:00 18:13 18:53 20:00 20:13 20:53 22:00 22:13 22:53\nJademeer (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Preparations 3066819, The Battle for the Jade Sea 3116320, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -327,7 +327,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Treffpunkt Jade Quarry [&BKIMAAA=] Feuertrupps: Ost, Mitte, West (mind. 5 je Leiter). Bringt Alacrity, Might und Quickness mit.",
+                                                                                                    "message":  "Treffpunkt Jadesteinbruch [&BKIMAAA=] Feuertrupps: Ost, Mitte, West (mind. 5 je Leiter). Bringt Alacrity, Might und Quickness mit.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -339,7 +339,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Eskortiert euer Team zum Außenposten, tötet den Void und den Salzgischt-Drachen und zerstört die Void-Schilde (Siege Turtles helfen). Trotzleisten brechen!",
+                                                                                                    "message":  "Eskortiert euer Team zum Außenposten, tötet den Void und den Saltspray-Drachen und zerstört die Void-Schilde (Siege Turtles helfen). Trotzleisten brechen!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -363,7 +363,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Ladet alle fünf Kristalle am Erntetempel innerhalb einer Minute auf. Obere Plattform fängt, untere tötet und wirft.",
+                                                                                                    "message":  "Ladet alle fünf Kristalle am Erntetempel im Abstand von höchstens einer Minute auf. Obere Plattform fängt, untere tötet und wirft.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -387,7 +387,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Das Jademeer hat Frieden. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Jademeer hat Frieden. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -402,7 +402,7 @@
                                                              "map_ids":  [
                                                                              1490
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Gyala-Senke: Die Jadekrise (Gyala-Senke, Karte 1490).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Jade Crisis 2784028, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Gyala-Senke: Die Jadekrise (Gyala-Senke, Karte 1490).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Jade Crisis 2784028, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -411,7 +411,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Die Jadekrise in der Gyala-Senke! Kommt in den Trupp und hört Chul-Moos Bitte, Wegmarke Jadepillar Point [&BKQNAAA=]"
+                                                                                                    "message":  "Die Jadekrise in der Gyala-Senke! Kommt in den Trupp und hört Chul-Moos Bitte, Wegmarke Jadesäulen-Punkt [&BKQNAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -434,7 +434,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Teilt euch auf: Yao eskortieren (Mal-Chin) und Rama und Gorrik eskortieren, um Behemoth's Gap zu erobern.",
+                                                                                                    "message":  "Teilt euch auf: Yao eskortieren (Mal-Chin) und Rama und Gorrik eskortieren, um die Behemoth-Bresche zu erobern.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -446,7 +446,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet den Oni-Lästerer, eskortiert Rama und erobert Luxon Terminus.",
+                                                                                                    "message":  "Tötet den Oni-Lästerer, eskortiert Rama und erobert den Luxon-Endpunkt.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -470,7 +470,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Räumt die letzten Gefahren in der Tiefe, bevor die Karte schließt. Danke, alle zusammen!",
+                                                                                                    "message":  "Räumt die letzten Gefahren in der Tiefe, bevor die Karte schließt. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -479,28 +479,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "c938f418081f3ea9",
-                                                             "name":  "Arborstein: Club Canach",
+                                                             "id":  "5783d367df548a27",
+                                                             "name":  "Arborstein: Canachs Klub",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1428
                                                                          ],
-                                                             "chain_note":  "Paket End of Dragons (DE): Arborstein: Club Canach (Arborstein, Karte 1428).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Club Canach (meta event) 3031164, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
+                                                             "chain_note":  "Paket End of Dragons (DE): Arborstein: Canachs Klub (Arborstein, Karte 1428).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Club Canach (meta event) 3031164, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:10 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "44e66ab3275b3f98",
+                                                                                  "id":  "1594d9d65501826c",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Spiele im Club Canach in Arborstein! Kommt in den Trupp, Wegmarke Club Canach [&BHoNAAA=]"
+                                                                                                    "message":  "Spiele in Canachs Klub in Arborstein! Kommt in den Trupp, Wegmarke Canachs Klub [&BHoNAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8c8863d0ecaa3f8c",
+                                                                                  "id":  "5a12cc18190e0045",
                                                                                   "name":  "Moa-Rennen",
                                                                                   "lines":  [
                                                                                                 {
@@ -512,7 +512,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9c8f8f7815caae73",
+                                                                                  "id":  "f066237ca3c6b900",
                                                                                   "name":  "Münzen",
                                                                                   "lines":  [
                                                                                                 {
@@ -524,12 +524,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "1e130269c6fd3b32",
+                                                                                  "id":  "6059922a5b9453d2",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gut gespielt! Danke, alle zusammen!",
+                                                                                                    "message":  "Gut gespielt! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

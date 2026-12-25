@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              988
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 2 (DE): Trockenkuppe: Absturzstelle und Sandsturm (Trockenkuppe, Karte 988).\nAbsturzstelle (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nSandsturm (UTC): 00:40 01:40 02:40 03:40 04:40 05:40 06:40 07:40 08:40 09:40 10:40 11:40 12:40 13:40 14:40 15:40 16:40 17:40 18:40 19:40 20:40 21:40 22:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Crash Site (meta event) 3221804, Sandstorm! 3221806, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:57 UTC).",
+                                                             "chain_note":  "Paket Living World Season 2 (DE): Trockenkuppe: Absturzstelle und Sandsturm (Trockenkuppe, Karte 988).\nAbsturzstelle (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nSandsturm (UTC): 00:40 01:40 02:40 03:40 04:40 05:40 06:40 07:40 08:40 09:40 10:40 11:40 12:40 13:40 14:40 15:40 16:40 17:40 18:40 19:40 20:40 21:40 22:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Crash Site (meta event) 3221804, Sandstorm! 3221806, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:57 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -32,7 +32,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Trockenkuppe, Absturzstelle: Kommt in den Trupp! Helft den Zephyriten, ihr Favor vor dem Sandsturm zu steigern. Treffpunkt Prosperity [&BHoHAAA=]"
+                                                                                                    "message":  "Trockenkuppe, Absturzstelle: Kommt in den Trupp! Helft den Zephyriten, vor dem Sandsturm Favor zu sammeln. Treffpunkt Wohlstand [&BHoHAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -43,7 +43,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Macht die Events rund um die Trockenkuppe: Jeder Erfolg steigert das Favor of the Zephyrites (bis Stufe 6), bevor der Sturm kommt.",
+                                                                                                    "message":  "Macht die Events rund um die Trockenkuppe: Jeder Erfolg steigert Favor of the Zephyrites (bis Stufe 6), bevor der Sturm kommt.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Sandsturm ist vorbei. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Sandsturm ist vorbei. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -88,17 +88,17 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "026f273746ef6aca",
-                                                             "name":  "Die Silberwüste: Bresche und Vinewrath",
+                                                             "id":  "a0d4b2ce9cfe78fc",
+                                                             "name":  "Die Silberwüste: Bresche und Rankenzorn",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1015
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 2 (DE): Die Silberwüste: Bresche und Vinewrath (Die Silberwüste, Karte 1015).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Foothold 2972114, The Breach 3011000, Mordrem Vinewrath 3123444, Time Out (meta event) 3127720, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:57 UTC).",
+                                                             "chain_note":  "Paket Living World Season 2 (DE): Die Silberwüste: Bresche und Rankenzorn (Die Silberwüste, Karte 1015).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Foothold 2972114, The Breach 3011000, Mordrem Vinewrath 3123444, Time Out (meta event) 3127720, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:57 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "39fe1d82933a0766",
+                                                                                  "id":  "ebf2c5980b286592",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
@@ -109,7 +109,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "2ef54e9bce636288",
+                                                                                  "id":  "3ea887285945bbc3",
                                                                                   "name":  "Forts",
                                                                                   "lines":  [
                                                                                                 {
@@ -121,7 +121,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "7eeeea96f6f9c733",
+                                                                                  "id":  "a12dc4a3d6253f83",
                                                                                   "name":  "Bresche",
                                                                                   "lines":  [
                                                                                                 {
@@ -133,19 +133,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "27bbdc62cc18c6d8",
-                                                                                  "name":  "Vinewrath",
+                                                                                  "id":  "d428c2dd33b9d596",
+                                                                                  "name":  "Rankenzorn",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Vinewrath: Gleichmäßig auf drei Lanes und die Belagerungsträger und Munitionslager schützen. Die offene Lane (rotes Tor) bricht zuerst durch.",
+                                                                                                    "message":  "Rankenzorn: Teilt euch gleichmäßig auf drei Lanes auf und schützt die Belagerungsträger und Munitionslager. Die offene Lane (rotes Tor) bricht zuerst durch.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "267b62753f1dff59",
+                                                                                  "id":  "f33ea136c8e3095d",
                                                                                   "name":  "Auszeit",
                                                                                   "lines":  [
                                                                                                 {
@@ -157,12 +157,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "62b8720e36660823",
+                                                                                  "id":  "e8d7a2220066d8d4",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Danke, dass ihr mit dem Zug gefahren seid!",
+                                                                                                    "message":  "Danke an alle, dass ihr mit dem Zug gefahren seid!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

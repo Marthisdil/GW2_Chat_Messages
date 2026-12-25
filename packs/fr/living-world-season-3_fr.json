@@ -17,28 +17,28 @@
                                         "children":  [
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "99db2f3693471700",
-                                                             "name":  "Marais de la pierre de sang : Bloodstone Maw",
+                                                             "id":  "7cc024b253ecb7ff",
+                                                             "name":  "Marais de la pierre de sang : Gouffre de la pierre de sang",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : Bloodstone Maw (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Bloodstone Maw (meta event) 2912632, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : Gouffre de la pierre de sang (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Bloodstone Maw (meta event) 2912632, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "4a7b11a9093404aa",
+                                                                                  "id":  "039556edce14bb77",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bloodstone Maw au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Depths of the Maw [&BD8JAAA=]"
+                                                                                                    "message":  "Gouffre de la pierre de sang au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage des Profondeurs du Gouffre [&BD8JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0ec1bb7e03682124",
+                                                                                  "id":  "2397243700044e43",
                                                                                   "name":  "Sentinelles",
                                                                                   "lines":  [
                                                                                                 {
@@ -50,19 +50,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "f3c0fe85450c1ab3",
+                                                                                  "id":  "524fa5f48a22b85c",
                                                                                   "name":  "Gardien",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Disperser le Gardien délié au fond de la gueule. Si tous les boss de jade tombent, un légendaire apparaît dans la Cavern of Unseen Lights.",
+                                                                                                    "message":  "Dispersez le Gardien délié au fond du gouffre. Si tous les boss de jade tombent, un légendaire apparaît dans la Cavern of Unseen Lights.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "7fe18d15ec32ad50",
+                                                                                  "id":  "126c11bdaac22928",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -82,7 +82,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : Étendues fragmentées (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Fragmented Wastes (meta event) 2921980, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : Étendues fragmentées (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Fragmented Wastes (meta event) 2921980, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -91,7 +91,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Failles des Étendues fragmentées au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Ground Zero [&BEEJAAA=]"
+                                                                                                    "message":  "Failles des Étendues fragmentées au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Niveau zéro [&BEEJAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -141,7 +141,7 @@
                                                              "map_ids":  [
                                                                              1165
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : esprits des canyons (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The spirits mostly come out at night. Mostly... 3066807, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Marais de la pierre de sang : esprits des canyons (Marais de la pierre de sang, carte 1165).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The spirits mostly come out at night. Mostly... 3066807, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Esprits des Haunted Canyons au Marais de la pierre de sang (méta de nuit) : rejoignez l'escouade ! Point de passage Zealot's Overlook [&BE4JAAA=]"
+                                                                                                    "message":  "Esprits des Canyons hantés au Marais de la pierre de sang (méta de nuit) : rejoignez l'escouade ! Point de passage Belvédère du zélote [&BE4JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -194,29 +194,29 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "cbd600fe0c7e657c",
-                                                             "name":  "Givramer : Beacons of Koda",
+                                                             "id":  "093a24c5c6652575",
+                                                             "name":  "Confins de Givramer : Beacons of Koda",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1178
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Givramer : Beacons of Koda (Confins de Givramer, carte 1178).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Beacons of Koda 2395196, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Confins de Givramer : Beacons of Koda (Confins de Givramer, carte 1178).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Beacons of Koda 2395196, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "7fbc7abce7f6cc2b",
+                                                                                  "id":  "7021f93e2183fa7a",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Beacons of Koda aux Confins de Givramer ! Rejoignez l'escouade, point de passage Koda's Welcome [&BIEJAAA=]"
+                                                                                                    "message":  "Beacons of Koda aux Confins de Givramer ! Rejoignez l'escouade, point de passage de l'Accueil de Koda [&BIEJAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e3194630d207f05f",
-                                                                                  "name":  "Lumière",
+                                                                                  "id":  "82e10f890df55226",
+                                                                                  "name":  "Allumer",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -227,7 +227,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "fe57a8176d07c0d4",
+                                                                                  "id":  "da191b95cd2b9a4d",
                                                                                   "name":  "Blizzard",
                                                                                   "lines":  [
                                                                                                 {
@@ -239,7 +239,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a6e9c7cf0a9a6917",
+                                                                                  "id":  "a415d8e8eb87a2b4",
                                                                                   "name":  "Champions",
                                                                                   "lines":  [
                                                                                                 {
@@ -251,7 +251,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "65277fadc4a2233a",
+                                                                                  "id":  "9dfe2844e4475c1d",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -271,7 +271,7 @@
                                                              "map_ids":  [
                                                                              1185
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Lac Doric : contrôle du Blanc-Manteau (Lac Doric, carte 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nLoamhurst (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Lake Doric White Mantle Control 3175913, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Lac Doric : contrôle du Blanc-Manteau (Lac Doric, carte 1185).\nSaidra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nSylveglèbe-la-Neuve (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nNoran (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Lake Doric White Mantle Control 3175913, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -330,7 +330,7 @@
                                                              "map_ids":  [
                                                                              1203
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Plage des sirènes : réseau des sanctuaires (Plage des sirènes, carte 1203).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Orrian Shrine Power Grid 2648853, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Plage des sirènes : réseau des sanctuaires (Plage des sirènes, carte 1203).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Orrian Shrine Power Grid 2648853, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -339,7 +339,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Réseau énergétique orrien des sanctuaires à la Plage des sirènes ! Rejoignez l'escouade, point de passage Camp Reclamation [&BO8JAAA=]"
+                                                                                                    "message":  "Réseau énergétique orrien des sanctuaires à la Plage des sirènes ! Rejoignez l'escouade, point de passage Camp Reconquête [&BO8JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -389,7 +389,7 @@
                                                              "map_ids":  [
                                                                              1195
                                                                          ],
-                                                             "chain_note":  "Pack Living World Season 3 (FR) : Mont Draconis : massacrer les destructeurs (Mont Draconis, carte 1195).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cull the destroyers 3180962, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
+                                                             "chain_note":  "Pack Living World Season 3 (FR) : Mont Draconis : massacrer les destructeurs (Mont Draconis, carte 1195).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cull the destroyers 3180962, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:58 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -398,7 +398,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Massacrer les destructeurs au Mont Draconis ! Rejoignez l'escouade, point de passage Mariner Landing [&BL0JAAA=]"
+                                                                                                    "message":  "Massacrer les destructeurs au Mont Draconis ! Rejoignez l'escouade, point de passage du Débarcadère du marin [&BL0JAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -409,7 +409,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Décimer les destructeurs qui se rassemblent (sept groupes).",
+                                                                                                    "message":  "Décimez les destructeurs qui se rassemblent (sept groupes).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

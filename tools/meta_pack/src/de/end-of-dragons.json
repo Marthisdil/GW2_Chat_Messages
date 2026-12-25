@@ -39,7 +39,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Alle zum Aetherblade-Versteck: Besiegt Renyak in 10 Minuten!"
+              "text": "Alle zum Ätherklingen-Versteck: Besiegt Renyak in 10 Minuten!"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Aetherblade sind geschlagen. Danke, alle zusammen!"
+              "text": "Die Ätherklingen sind geschlagen. Danke an alle!"
             }
           ]
         }
@@ -117,7 +117,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Stadt hat wieder Strom. Danke, alle zusammen!"
+              "text": "Die Stadt hat wieder Strom. Danke an alle!"
             }
           ]
         }
@@ -177,7 +177,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Echovald hat vorerst Frieden. Danke, alle zusammen!"
+              "text": "Echovald hat vorerst Frieden. Danke an alle!"
             }
           ]
         }
@@ -185,7 +185,7 @@
     },
     {
       "map": "ew",
-      "name": "Die Echowald-Wildnis: Aspenwood",
+      "name": "Die Echowald-Wildnis: Espenwald",
       "pages": [
         "Use the siege turtles to destroy the shield generators as you fight through the fort"
       ],
@@ -201,12 +201,12 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Aspenwood (zu Beginn der Nacht in Cantha)! Kommt in den Trupp, Wegmarke Jade Gate <<wp:Jade Gate Waypoint>>"
+              "text": "Bald Espenwald (zu Beginn der Nacht in Cantha)! Kommt in den Trupp, Wegmarke Jadetor <<wp:Jade Gate Waypoint>>"
             }
           ]
         },
         {
-          "name": "Belagerungsschildkröten",
+          "name": "Siege Turtles",
           "lines": [
             {
               "channel": "squad",
@@ -237,7 +237,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Aspenwood ist geschafft. Danke, alle zusammen!"
+              "text": "Espenwald ist geschafft. Danke an alle!"
             }
           ]
         }
@@ -275,7 +275,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Treffpunkt Jade Quarry <<wp:Jade Quarry Waypoint>> Feuertrupps: Ost, Mitte, West (mind. 5 je Leiter). Bringt Alacrity, Might und Quickness mit."
+              "text": "Treffpunkt Jadesteinbruch <<wp:Jade Quarry Waypoint>> Feuertrupps: Ost, Mitte, West (mind. 5 je Leiter). Bringt Alacrity, Might und Quickness mit."
             }
           ]
         },
@@ -284,7 +284,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Eskortiert euer Team zum Außenposten, tötet den Void und den Salzgischt-Drachen und zerstört die Void-Schilde (Siege Turtles helfen). Trotzleisten brechen!"
+              "text": "Eskortiert euer Team zum Außenposten, tötet den Void und den Saltspray-Drachen und zerstört die Void-Schilde (Siege Turtles helfen). Trotzleisten brechen!"
             }
           ]
         },
@@ -302,7 +302,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Ladet alle fünf Kristalle am Erntetempel innerhalb einer Minute auf. Obere Plattform fängt, untere tötet und wirft."
+              "text": "Ladet alle fünf Kristalle am Erntetempel im Abstand von höchstens einer Minute auf. Obere Plattform fängt, untere tötet und wirft."
             }
           ]
         },
@@ -320,7 +320,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Das Jademeer hat Frieden. Danke, alle zusammen!"
+              "text": "Das Jademeer hat Frieden. Danke an alle!"
             }
           ]
         }
@@ -339,7 +339,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Die Jadekrise in der Gyala-Senke! Kommt in den Trupp und hört Chul-Moos Bitte, Wegmarke Jadepillar Point <<wp:Jadepillar Point Waypoint>>"
+              "text": "Die Jadekrise in der Gyala-Senke! Kommt in den Trupp und hört Chul-Moos Bitte, Wegmarke Jadesäulen-Punkt <<wp:Jadepillar Point Waypoint>>"
             }
           ]
         },
@@ -357,7 +357,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Teilt euch auf: Yao eskortieren (Mal-Chin) und Rama und Gorrik eskortieren, um Behemoth's Gap zu erobern."
+              "text": "Teilt euch auf: Yao eskortieren (Mal-Chin) und Rama und Gorrik eskortieren, um die Behemoth-Bresche zu erobern."
             }
           ]
         },
@@ -366,7 +366,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet den Oni-Lästerer, eskortiert Rama und erobert Luxon Terminus."
+              "text": "Tötet den Oni-Lästerer, eskortiert Rama und erobert den Luxon-Endpunkt."
             }
           ]
         },
@@ -384,7 +384,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Räumt die letzten Gefahren in der Tiefe, bevor die Karte schließt. Danke, alle zusammen!"
+              "text": "Räumt die letzten Gefahren in der Tiefe, bevor die Karte schließt. Danke an alle!"
             }
           ]
         }
@@ -392,7 +392,7 @@
     },
     {
       "map": "ar",
-      "name": "Arborstein: Club Canach",
+      "name": "Arborstein: Canachs Klub",
       "pages": [
         "Club Canach (meta event)"
       ],
@@ -403,7 +403,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Spiele im Club Canach in Arborstein! Kommt in den Trupp, Wegmarke Club Canach <<wp:Club Canach Waypoint>>"
+              "text": "Spiele in Canachs Klub in Arborstein! Kommt in den Trupp, Wegmarke Canachs Klub <<wp:Club Canach Waypoint>>"
             }
           ]
         },
@@ -430,7 +430,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gut gespielt! Danke, alle zusammen!"
+              "text": "Gut gespielt! Danke an alle!"
             }
           ]
         }

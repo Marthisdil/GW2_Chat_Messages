@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Ceremonia de la llama sagrada (Valle de Grothmar, mapa 1330).\nInicio (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Ceremony of the Sacred Flame 3221792, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Ceremonia de la llama sagrada (Valle de Grothmar, mapa 1330).\nInicio (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Ceremony of the Sacred Flame 3221792, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -88,17 +88,17 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "d6e53b581f7b14d6",
-                                                             "name":  "Valle de Grothmar: Santuario Maldito",
+                                                             "id":  "324c260992d1930e",
+                                                             "name":  "Valle de Grothmar: El embrujo del Santuario Maldito",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Santuario Maldito (Valle de Grothmar, mapa 1330).\nInicio (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Haunting of Doomlore Shrine 3221801, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: El embrujo del Santuario Maldito (Valle de Grothmar, mapa 1330).\nInicio (UTC): 00:38 02:38 04:38 06:38 08:38 10:38 12:38 14:38 16:38 18:38 20:38 22:38\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Haunting of Doomlore Shrine 3221801, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "d2bc8392bfca8cb3",
+                                                                                  "id":  "e9f4b256316cbd5e",
                                                                                   "name":  "Reunión",
                                                                                   "lines":  [
                                                                                                 {
@@ -109,31 +109,31 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "fe826723c24d4259",
+                                                                                  "id":  "c1445f7699428f1b",
                                                                                   "name":  "Escolta",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escolta al chamán hasta el Santuario Maldito.",
+                                                                                                    "message":  "Escoltar al chamán hasta el Santuario Maldito.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "14caf6b21a94d4a9",
+                                                                                  "id":  "d3bd6864cfd8d343",
                                                                                   "name":  "Invocación",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Defender al chamán de la Legión de la Llama mientras invoca a Murakai, Doomlore's Bane.",
+                                                                                                    "message":  "Defender al chamán de la Legión de la Llama mientras invoca a Murakai, el Terror del Santuario Maldito.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b6a918ddf8059516",
+                                                                                  "id":  "e4eab42c6f360b08",
                                                                                   "name":  "Murakai",
                                                                                   "lines":  [
                                                                                                 {
@@ -145,7 +145,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "7c761eaff9c71e95",
+                                                                                  "id":  "9bb5f99f4a95dd0e",
                                                                                   "name":  "Gracias",
                                                                                   "lines":  [
                                                                                                 {
@@ -159,28 +159,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "fcd98cd823769eb9",
-                                                             "name":  "Valle de Grothmar: Ooze Pit Trials",
+                                                             "id":  "619684d53f1c4a90",
+                                                             "name":  "Valle de Grothmar: Pruebas de la Fosa de Légamos",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Ooze Pit Trials (Valle de Grothmar, mapa 1330).\nInicio (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Ooze Pit Trials 3221802, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Pruebas de la Fosa de Légamos (Valle de Grothmar, mapa 1330).\nInicio (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Ooze Pit Trials 3221802, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8143a2836ffb3f18",
+                                                                                  "id":  "636e0815a543debf",
                                                                                   "name":  "Reunión",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Ooze Pit Trials pronto! Al escuadrón, punto de ruta Wardowns [&BPgLAAA=]"
+                                                                                                    "message":  "¡Pruebas de la Fosa de Légamos pronto! Al escuadrón, punto de ruta Llanuras Bélicas [&BPgLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0eab99d6399be01d",
+                                                                                  "id":  "0480edc4cd6e15a6",
                                                                                   "name":  "Juramento",
                                                                                   "lines":  [
                                                                                                 {
@@ -192,7 +192,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9d67e7e2b9515e14",
+                                                                                  "id":  "f1e5249d5eb931ad",
                                                                                   "name":  "Pruebas",
                                                                                   "lines":  [
                                                                                                 {
@@ -204,7 +204,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ef8a4f7d2726c55f",
+                                                                                  "id":  "e2516e28853cfca9",
                                                                                   "name":  "Campeón",
                                                                                   "lines":  [
                                                                                                 {
@@ -216,7 +216,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "35eec3f40f5c3629",
+                                                                                  "id":  "602db43a037217e1",
                                                                                   "name":  "Gracias",
                                                                                   "lines":  [
                                                                                                 {
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1330
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Un concierto para la historia (Valle de Grothmar, mapa 1330).\nInicio (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: A Concert for the Ages 3221789, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Valle de Grothmar: Un concierto para la historia (Valle de Grothmar, mapa 1330).\nInicio (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: A Concert for the Ages 3221789, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -245,7 +245,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Un concierto para la historia pronto en El Peñasco, al este de Wardowns [&BPgLAAA=]! Al escuadrón y a disfrutar."
+                                                                                                    "message":  "¡Un concierto para la historia pronto en El Peñasco, al este de las Llanuras Bélicas [&BPgLAAA=]! Al escuadrón y a disfrutar."
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -295,7 +295,7 @@
                                                              "map_ids":  [
                                                                              1343
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Marca de Bjora: Campeón del dragón de hielo (Marca de Bjora, mapa 1343).\nInicio (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Champion of the Ice Dragon 3181481, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Marca de Bjora: Campeón del dragón de hielo (Marca de Bjora, mapa 1343).\nInicio (UTC): 01:05 03:05 05:05 07:05 09:05 11:05 13:05 15:05 17:05 19:05 21:05 23:05\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Champion of the Ice Dragon 3181481, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -304,7 +304,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Drakkar pronto en la Marca de Bjora! Al escuadrón, punto de ruta Still Waters Speaking [&BDkMAAA=]"
+                                                                                                    "message":  "¡Drakkar pronto en la Marca de Bjora! Al escuadrón, punto de ruta Aguas Tranquilas Que Hablan [&BDkMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -315,7 +315,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Sigue a Jhavi hasta la guarida de Drakkar.",
+                                                                                                    "message":  "Seguir a Jhavi hasta la guarida de Drakkar.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -327,7 +327,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Hay que luchar contra Drakkar y matar a los campeones Eagle, Buey y Wolverine. Límite de 35 minutos.",
+                                                                                                    "message":  "Hay que luchar contra Drakkar y matar a los campeones del Águila, el Buey y el Glotón. Límite de 35 minutos.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -354,7 +354,7 @@
                                                              "map_ids":  [
                                                                              1343
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Marca de Bjora: Tormentas invernales (Marca de Bjora, mapa 1343).\nFortaleza de Jora (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nEsquirlas (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Storms of Winter 3221799, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Marca de Bjora: Tormentas invernales (Marca de Bjora, mapa 1343).\nFortaleza de Jora (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nEsquirlas (UTC): 00:00 02:00 04:00 06:00 08:00 10:00 12:00 14:00 16:00 18:00 20:00 22:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Storms of Winter 3221799, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -386,7 +386,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Alejar a los enemigos de los santuarios de Raven para que Weibe cargue. Matar a los que capturan, cerrar portales y dejar a los bombarderos.",
+                                                                                                    "message":  "Alejar a los enemigos de los santuarios del Cuervo para que Weibe cargue. Matar a los que capturan, cerrar portales e ignorar a los bombarderos.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -410,7 +410,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Frenar al Ensamblaje de la progelie en el camino, tirar de las cadenas y matar a los campeones.",
+                                                                                                    "message":  "Frenar al ensamblaje de la progelie en el camino, tirar de las cadenas y matar a los campeones.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -422,7 +422,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "La ventisca se ha ido y Raven protege la fortaleza. ¡Gracias a todos!",
+                                                                                                    "message":  "La ventisca se ha ido y el Cuervo protege la fortaleza. ¡Gracias a todos!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -437,7 +437,7 @@
                                                              "map_ids":  [
                                                                              1371
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Costa de Bosquellovizna: sur (Grito de batalla) (Costa de Bosquellovizna, mapa 1371).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Costa de Bosquellovizna: sur (Grito de batalla) (Costa de Bosquellovizna, mapa 1371).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Battle Cry 3212481, Vloxen Mine (meta event) 2097166, Fort Defiance (meta event) 2447114, Leadfoot Village (meta event) 2097167, Petraj Overlook (meta event) 3054196, Port Cascadia (meta event) 2447115, Lighthouse Point (meta event) 3054228, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -446,7 +446,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Sur de Bosquellovizna (Grito de batalla)! Al escuadrón y elegir bando, oeste (Mina de Vloxen) o este (Mirador de Petraj). Base Camp [&BGQMAAA=]"
+                                                                                                    "message":  "¡Sur de Bosquellovizna (Grito de batalla)! Al escuadrón y elegir bando, oeste (Mina de Vloxen) o este (Mirador de Petraj). Campamento Base [&BGQMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -508,7 +508,7 @@
                                                              "map_ids":  [
                                                                              1371
                                                                          ],
-                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Costa de Bosquellovizna: norte (Costa de Bosquellovizna, mapa 1371).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
+                                                             "chain_note":  "Paquete The Icebrood Saga (ES): Costa de Bosquellovizna: norte (Costa de Bosquellovizna, mapa 1371).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Alluring Sabotage 3212482, Assault on the Frost Citadel 3135295, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:56 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -517,7 +517,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Norte de Bosquellovizna! Al escuadrón, punto de ruta Forward Camp [&BHIMAAA=]"
+                                                                                                    "message":  "¡Norte de Bosquellovizna! Al escuadrón, punto de ruta Campamento Avanzado [&BHIMAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },

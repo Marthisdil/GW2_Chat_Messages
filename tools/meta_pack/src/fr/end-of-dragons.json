@@ -39,7 +39,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tous à la planque des Aetherblade : battez Renyak en moins de 10 minutes !"
+              "text": "Tous à la planque des étherlames : battez Renyak en moins de 10 minutes !"
             }
           ]
         },
@@ -48,7 +48,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Les Aetherblade sont vaincus. Merci à tous !"
+              "text": "Les étherlames sont vaincus. Merci à tous !"
             }
           ]
         }
@@ -185,7 +185,7 @@
     },
     {
       "map": "ew",
-      "name": "Terres sauvages d'Echovald : Aspenwood",
+      "name": "Terres sauvages d'Echovald : Trembleforêt",
       "pages": [
         "Use the siege turtles to destroy the shield generators as you fight through the fort"
       ],
@@ -201,12 +201,12 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Aspenwood bientôt (au début de la nuit de Cantha) ! Rejoignez l'escouade, point de passage Jade Gate <<wp:Jade Gate Waypoint>>"
+              "text": "Trembleforêt bientôt (au début de la nuit de Cantha) ! Rejoignez l'escouade, point de passage de la Porte de jade <<wp:Jade Gate Waypoint>>"
             }
           ]
         },
         {
-          "name": "Tortues",
+          "name": "Siege Turtles",
           "lines": [
             {
               "channel": "squad",
@@ -237,7 +237,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Aspenwood est terminé. Merci à tous !"
+              "text": "Trembleforêt est terminé. Merci à tous !"
             }
           ]
         }
@@ -275,7 +275,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Rendez-vous à Jade Quarry <<wp:Jade Quarry Waypoint>> Équipes : Est, Centre, Ouest (au moins 5 par chef). Apportez alacrity, might et quickness."
+              "text": "Rendez-vous à la Carrière de Jade <<wp:Jade Quarry Waypoint>> Équipes : Est, Centre, Ouest (au moins 5 par chef). Apportez alacrity, might et quickness."
             }
           ]
         },
@@ -284,7 +284,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez votre équipe à son avant-poste, tuez le Void et le dragon écume salée, détruisez les boucliers du Void (les Siege Turtles aident). Brisez la défiance !"
+              "text": "Escortez votre équipe à son avant-poste, tuez le Void et le dragon saltspray, détruisez les boucliers du Void (les Siege Turtles aident). Brisez la défiance !"
             }
           ]
         },
@@ -302,7 +302,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Rechargez les cinq cristaux de la Mission d'attaque : Temple des moissons en moins d'une minute. En haut on attrape, en bas on tue et on lance."
+              "text": "Rechargez les cinq cristaux du Temple des moissons à moins d'une minute d'intervalle. En haut on attrape, en bas on tue et on lance."
             }
           ]
         },
@@ -339,16 +339,16 @@
           "lines": [
             {
               "channel": "map",
-              "text": "La crise du jade dans la Fosse de Gyala ! Rejoignez l'escouade pour entendre la demande de Chul-Moo, point de passage Jadepillar Point <<wp:Jadepillar Point Waypoint>>"
+              "text": "La crise du jade dans la Fosse de Gyala ! Rejoignez l'escouade pour entendre la demande de Chul-Moo, point de passage de la Position du pilier de jade <<wp:Jadepillar Point Waypoint>>"
             }
           ]
         },
         {
-          "name": "Jadepillar",
+          "name": "Pilier de jade",
           "lines": [
             {
               "channel": "squad",
-              "text": "Prenez la base de Jadepillar Point et battez le capitaine enragé."
+              "text": "Prenez la base de la Position du pilier de jade et battez le capitaine enragé."
             }
           ]
         },
@@ -357,7 +357,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Séparez-vous : escortez Yao (Mal-Chin) et escortez Rama et Gorrik pour prendre Behemoth's Gap."
+              "text": "Séparez-vous : escortez Yao (Mal-Chin) et escortez Rama et Gorrik pour prendre le Ravin du béhémoth."
             }
           ]
         },
@@ -366,7 +366,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez l'oni blasphémateur, escortez Rama et prenez Luxon Terminus."
+              "text": "Tuez l'oni blasphémateur, escortez Rama et prenez le Terminus luxon."
             }
           ]
         },

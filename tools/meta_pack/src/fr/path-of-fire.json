@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Trésor enfoui bientôt aux Hautes-terres du désert ! Rejoignez l'escouade, point de passage Makali Outpost <<wp:Makali Outpost Waypoint>>"
+              "text": "Trésor enfoui bientôt aux Hautes-terres du désert ! Rejoignez l'escouade, point de passage de l'avant-poste de Makali <<wp:Makali Outpost Waypoint>>"
             }
           ]
         },
@@ -107,7 +107,7 @@
     },
     {
       "map": "er",
-      "name": "Rives de l'Elon : Path to Ascension",
+      "name": "Rives de l'Elon : Le chemin de l'Ascension",
       "pages": [
         "The Path to Ascension"
       ],
@@ -118,7 +118,7 @@
         },
         {
           "segment": 2,
-          "label": "Doppelganger"
+          "label": "Sosie"
         }
       ],
       "steps": [
@@ -127,7 +127,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Path to Ascension bientôt aux Rives de l'Elon ! Rejoignez l'escouade, point de passage Augury's Shadow <<wp:Augury's Shadow Waypoint>>"
+              "text": "Le chemin de l'Ascension bientôt aux Rives de l'Elon ! Rejoignez l'escouade, point de passage de l'Ombre de l'augure <<wp:Augury's Shadow Waypoint>>"
             }
           ]
         },
@@ -145,7 +145,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez Josso Essher le Stigmatisé dans l'Ascension Chamber pour ouvrir la Roche de l'augure."
+              "text": "Tuez Josso Essher stigmatisé dans la chambre de l'Ascension pour ouvrir la Roche de l'augure."
             }
           ]
         },
@@ -159,11 +159,11 @@
           ]
         },
         {
-          "name": "Doppelganger",
+          "name": "Sosie",
           "lines": [
             {
               "channel": "squad",
-              "text": "Glissez hors de la réalité pour combattre le doppelganger enragé."
+              "text": "Glissez au-delà de la réalité pour combattre le sosie fou."
             }
           ]
         },
@@ -223,7 +223,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez le Legendary Forged Demolisher devant Torment's Watch !"
+              "text": "Tuez le démolisseur forgé légendaire devant Torment's Watch !"
             }
           ]
         },
@@ -325,7 +325,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez le champion Forged Commander."
+              "text": "Tuez le commandant forgé champion."
             }
           ]
         },
@@ -367,16 +367,16 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Le courroux des serpents bientôt dans le Stigmate ! Rejoignez l'escouade, point de passage Market Ruins <<wp:Market Ruins Waypoint>>"
+              "text": "Le courroux des serpents bientôt dans le Stigmate ! Rejoignez l'escouade, point de passage des Ruines du marché <<wp:Market Ruins Waypoint>>"
             }
           ]
         },
         {
-          "name": "Zélotes",
+          "name": "Dévots",
           "lines": [
             {
               "channel": "squad",
-              "text": "Tuez des Stigmatisés vétérans et plus pour attirer les cinq zélotes (30 minutes). Puis battez-les tous à la Grande cour de Sebelkeh. Le CC compte."
+              "text": "Tuez des Stigmatisés vétérans et plus pour attirer les cinq dévots (30 minutes). Puis battez-les tous à la Grande cour de Sebelkeh. Le CC compte."
             }
           ]
         },

@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1263
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Istan: Palawadan (Dominio de Istan, mapa 1263).\nInicio (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Palawadan, Jewel of Istan (meta event) 3087509, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Istan: Palawadan (Dominio de Istan, mapa 1263).\nInicio (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Palawadan, Jewel of Istan (meta event) 3087509, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Matar al Awakened Archon Iberu!",
+                                                                                                    "message":  "¡Matar al arconte Iberu despertado!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -106,7 +106,7 @@
                                                              "map_ids":  [
                                                                              1263
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Istan: Rebelión de los Lanceros del Sol (Dominio de Istan, mapa 1263).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Sunspear Uprising 3052698, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Istan: Rebelión de los Lanceros del Sol (Dominio de Istan, mapa 1263).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Sunspear Uprising 3052698, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Great Hall: romper la puerta principal, despejar el patio y matar al capitán del Creciente Acerado (15 minutos).",
+                                                                                                    "message":  "Gran Salón: romper la puerta principal, despejar el patio y matar al capitán del Creciente Acerado (15 minutos).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1271
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Islas Arenosas: Tormentas inminentes (Islas Arenosas, mapa 1271).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Gathering Storms 3036147, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Islas Arenosas: Tormentas inminentes (Islas Arenosas, mapa 1271).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Gathering Storms 3036147, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -174,7 +174,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Tormentas inminentes en las Islas Arenosas! Al escuadrón, punto de ruta Anniogel Encampment [&BCULAAA=]"
+                                                                                                    "message":  "¡Tormentas inminentes en las Islas Arenosas! Al escuadrón, punto de ruta Campamento de Anniogel [&BCULAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -197,7 +197,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Ayuda a la anciana Rhona a localizar el origen de la tormenta!",
+                                                                                                    "message":  "¡Ayudar a la anciana Rhona a localizar el origen de la tormenta!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -209,7 +209,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Derrota a Zohaqan en su cala!",
+                                                                                                    "message":  "¡Derrotar a Zohaqan en su cala!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1271
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Islas Arenosas: La cámara de especímenes (Islas Arenosas, mapa 1271).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Specimen Chamber 3003001, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Islas Arenosas: La cámara de especímenes (Islas Arenosas, mapa 1271).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Specimen Chamber 3003001, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -307,7 +307,7 @@
                                                              "map_ids":  [
                                                                              1288
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Dominio de Kourna: Plaga de los Escarabajos (Dominio de Kourna, mapa 1288).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Containing the Scarab Plague 3070116, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Dominio de Kourna: Plaga de los Escarabajos (Dominio de Kourna, mapa 1288).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Containing the Scarab Plague 3070116, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -351,7 +351,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Pon fin a los experimentos de la plaga antes de que vuelva el campo necrótico.",
+                                                                                                    "message":  "Poner fin a los experimentos de la plaga antes de que vuelva el campo necrótico.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -378,7 +378,7 @@
                                                              "map_ids":  [
                                                                              1301
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Acantilados de Jahai: Asolador marcado por la muerte (Acantilados de Jahai, mapa 1301).\nEscoltas (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nAsolador (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Dangerous Prey 3203295, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Acantilados de Jahai: Asolador marcado por la muerte (Acantilados de Jahai, mapa 1301).\nEscoltas (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nAsolador (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Dangerous Prey 3203295, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -387,7 +387,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Asolador marcado por la muerte pronto en los Acantilados de Jahai! Al escuadrón: Soul's Vendetta [&BIMLAAA=]"
+                                                                                                    "message":  "¡Asolador marcado por la muerte pronto en los Acantilados de Jahai! Al escuadrón: Venganza de las Almas [&BIMLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -410,7 +410,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Destruye al Asolador marcado por la muerte! Paso de Venta [&BJMLAAA=]",
+                                                                                                    "message":  "¡Destruir al Asolador marcado por la muerte! Paso de Venta [&BJMLAAA=]",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -437,7 +437,7 @@
                                                              "map_ids":  [
                                                                              1301
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Acantilados de Jahai: Cazadores cazados (Acantilados de Jahai, mapa 1301).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Hunt the Hunter 2712610, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Acantilados de Jahai: Cazadores cazados (Acantilados de Jahai, mapa 1301).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Hunt the Hunter 2712610, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -457,7 +457,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Llevar los suministros perdidos a Second Spears Koja y Nimani.",
+                                                                                                    "message":  "Llevar los suministros perdidos a los lanceros de segunda Koja y Nimani.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -508,7 +508,7 @@
                                                              "map_ids":  [
                                                                              1310
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Picos del Trueno: Torre del Trueno (Picos del Trueno, mapa 1310).\nInicio (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Thunderhead Keep (meta event) 3175199, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Picos del Trueno: Torre del Trueno (Picos del Trueno, mapa 1310).\nInicio (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Thunderhead Keep (meta event) 3175199, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -517,7 +517,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Torre del Trueno pronto! Al escuadrón, punto de ruta History's End [&BLsLAAA=]"
+                                                                                                    "message":  "¡Torre del Trueno pronto! Al escuadrón, punto de ruta Fin de la Historia [&BLsLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -540,7 +540,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Matar invasores junto a los cristales en carga para llenar el cristal de resonancia. Matar los acechagrietas oeste y este.",
+                                                                                                    "message":  "Matar invasores junto a los cristales en carga para llenar el cristal de resonancia. Matar a los acechagrietas oeste y este.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -552,7 +552,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Matar al Heraldo de ira antes de que llegue la Brandstorm (20 minutos)!",
+                                                                                                    "message":  "¡Matar al Heraldo de ira antes de que llegue la tormenta de la Marca (20 minutos)!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -579,7 +579,7 @@
                                                              "map_ids":  [
                                                                              1310
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Picos del Trueno: Los témpanos de petróleo (Picos del Trueno, mapa 1310).\nInicio (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Oil Floes 3066913, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Picos del Trueno: Los témpanos de petróleo (Picos del Trueno, mapa 1310).\nInicio (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Oil Floes 3066913, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -588,7 +588,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Los témpanos de petróleo pronto en los Picos del Trueno! Al escuadrón, punto de ruta Revolution's Heart [&BKYLAAA=]"
+                                                                                                    "message":  "¡Los témpanos de petróleo pronto en los Picos del Trueno! Al escuadrón, punto de ruta Corazón de la Revolución [&BKYLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -599,7 +599,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Proteger al Minero Mikhail y las perforadoras de petróleo.",
+                                                                                                    "message":  "Proteger al minero Mikhail y las perforadoras de petróleo.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -623,7 +623,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Matar a Sulypix antes de que se beba el petróleo recuperado (15 minutos).",
+                                                                                                    "message":  "Matar a Sulypix antes de que drene el petróleo recuperado (15 minutos).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -650,7 +650,7 @@
                                                              "map_ids":  [
                                                                              1317
                                                                          ],
-                                                             "chain_note":  "Paquete Living World Season 4 (ES): Dragoncaído: Quiebra al dragón de cristal (Dragoncaído, mapa 1317).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paquete Living World Season 4 (ES): Dragoncaído: Quiebra al dragón de cristal (Dragoncaído, mapa 1317).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -670,7 +670,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escoltar a un campamento: Mist Wardens (sureste), Olmakhan (suroeste, Underworld) o Crystal Bloom (noroeste, Burning Forest).",
+                                                                                                    "message":  "Escoltar a un campamento: Guardanieblas (sureste), Olmakhan (suroeste, Inframundo) o Floración de Cristal (noroeste, Bosque Ardiente).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -694,7 +694,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Todos los campamentos al nivel 4: proteger a los ingenieros de reflectores ley en las tres zonas y construir los disruptores de Brandstorm.",
+                                                                                                    "message":  "Todos los campamentos al nivel 4: proteger a los ingenieros de reflectores ley en las tres zonas y construir los disruptores de tormentas de la Marca.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -706,7 +706,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "La tormenta cae: ¡Ataca a Kralkatorrik!",
+                                                                                                    "message":  "La tormenta cae: ¡atacar a Kralkatorrik!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

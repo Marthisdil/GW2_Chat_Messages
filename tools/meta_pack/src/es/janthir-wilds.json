@@ -43,7 +43,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Barbed Vale entra en la arena: ¡a demostrar el temple!"
+              "text": "Valle Espinado entra en la arena: ¡a demostrar el temple!"
             }
           ]
         },
@@ -144,7 +144,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Recoger energía de las Nieblas de los enemigos caídos, lanzarla al constructo de jade y escoltarlo por el valle."
+              "text": "Recoger energía de las Nieblas de los enemigos caídos, lanzarla al ensamblaje de jade y escoltarlo por el valle."
             }
           ]
         },
@@ -153,7 +153,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Según la cadena: sobrecargar el constructo, mantenerlo vivo ante los titanes o derrotar a Yagon y al constructo capturado."
+              "text": "Según la cadena: sobrecargar el ensamblaje, mantenerlo vivo ante los titanes o derrotar a Yagon y al ensamblaje capturado."
             }
           ]
         },
@@ -253,7 +253,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escolta a la erudita del Priorato Ciana a las ruinas del sur."
+              "text": "Escoltar a la erudita del Priorato Ciana a las ruinas del sur."
             }
           ]
         },
@@ -271,7 +271,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Impide que Manikaz complete su ritual!"
+              "text": "¡Impedir que Manikaz complete su ritual!"
             }
           ]
         },
@@ -313,7 +313,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Alimentar el hechizo de Livia con energía de engendros de titán, perseguirla dentro del titán y vencer a Lextalion el Despiadado."
+              "text": "Alimentar el hechizo de Livia con energía de la prole del titán, perseguirla dentro del titán y vencer a Lextalion el Despiadado."
             }
           ]
         },
@@ -331,7 +331,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Romper las membranas: daño de asedio con turtle o skyscale, o derribar escombros con la cadena de la garrabélica."
+              "text": "Romper las membranas: daño de asedio con tortuga o escamaceleste, o derribar escombros con la cadena de la garrabélica."
             }
           ]
         },
@@ -340,7 +340,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Atacar el North Lung, el corazón titánico y el South Lung antes de que la Agonía espectral inunde el cuerpo."
+              "text": "Atacar el pulmón del norte, el corazón titánico y el pulmón del sur antes de que la Agonía espectral inunde el cuerpo."
             }
           ]
         },

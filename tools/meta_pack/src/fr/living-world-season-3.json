@@ -5,7 +5,7 @@
   "chains": [
     {
       "map": "bf",
-      "name": "Marais de la pierre de sang : Bloodstone Maw",
+      "name": "Marais de la pierre de sang : Gouffre de la pierre de sang",
       "pages": [
         "Bloodstone Maw (meta event)"
       ],
@@ -16,7 +16,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bloodstone Maw au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+              "text": "Gouffre de la pierre de sang au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage des Profondeurs du Gouffre <<wp:Depths of the Maw Waypoint>>"
             }
           ]
         },
@@ -34,7 +34,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Disperser le Gardien délié au fond de la gueule. Si tous les boss de jade tombent, un légendaire apparaît dans la Cavern of Unseen Lights."
+              "text": "Dispersez le Gardien délié au fond du gouffre. Si tous les boss de jade tombent, un légendaire apparaît dans la Cavern of Unseen Lights."
             }
           ]
         },
@@ -62,7 +62,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Failles des Étendues fragmentées au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Ground Zero <<wp:Ground Zero Waypoint>>"
+              "text": "Failles des Étendues fragmentées au Marais de la pierre de sang ! Rejoignez l'escouade, point de passage Niveau zéro <<wp:Ground Zero Waypoint>>"
             }
           ]
         },
@@ -108,7 +108,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Esprits des Haunted Canyons au Marais de la pierre de sang (méta de nuit) : rejoignez l'escouade ! Point de passage Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+              "text": "Esprits des Canyons hantés au Marais de la pierre de sang (méta de nuit) : rejoignez l'escouade ! Point de passage Belvédère du zélote <<wp:Zealot's Overlook Waypoint>>"
             }
           ]
         },
@@ -143,7 +143,7 @@
     },
     {
       "map": "bt",
-      "name": "Givramer : Beacons of Koda",
+      "name": "Confins de Givramer : Beacons of Koda",
       "pages": [
         "Beacons of Koda"
       ],
@@ -154,12 +154,12 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Beacons of Koda aux Confins de Givramer ! Rejoignez l'escouade, point de passage Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+              "text": "Beacons of Koda aux Confins de Givramer ! Rejoignez l'escouade, point de passage de l'Accueil de Koda <<wp:Koda's Welcome Waypoint>>"
             }
           ]
         },
         {
-          "name": "Lumière",
+          "name": "Allumer",
           "lines": [
             {
               "channel": "squad",
@@ -209,7 +209,7 @@
         },
         {
           "segment": 2,
-          "label": "Loamhurst"
+          "label": "Sylveglèbe-la-Neuve"
         },
         {
           "segment": 3,
@@ -268,7 +268,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Réseau énergétique orrien des sanctuaires à la Plage des sirènes ! Rejoignez l'escouade, point de passage Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+              "text": "Réseau énergétique orrien des sanctuaires à la Plage des sirènes ! Rejoignez l'escouade, point de passage Camp Reconquête <<wp:Camp Reclamation Waypoint>>"
             }
           ]
         },
@@ -314,7 +314,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Massacrer les destructeurs au Mont Draconis ! Rejoignez l'escouade, point de passage Mariner Landing <<wp:Mariner Landing Waypoint>>"
+              "text": "Massacrer les destructeurs au Mont Draconis ! Rejoignez l'escouade, point de passage du Débarcadère du marin <<wp:Mariner Landing Waypoint>>"
             }
           ]
         },
@@ -323,7 +323,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Décimer les destructeurs qui se rassemblent (sept groupes)."
+              "text": "Décimez les destructeurs qui se rassemblent (sept groupes)."
             }
           ]
         },

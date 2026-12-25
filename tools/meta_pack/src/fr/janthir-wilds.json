@@ -39,7 +39,7 @@
           ]
         },
         {
-          "name": "Finale",
+          "name": "Final",
           "lines": [
             {
               "channel": "squad",
@@ -140,7 +140,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Récupérez l'énergie des Brumes des ennemis vaincus, jetez-la dans la construction de jade, puis escortez-la dans la vallée."
+              "text": "Récupérez l'énergie des Brumes des ennemis vaincus, jetez-la dans la sentinelle de jade, puis escortez-la dans la vallée."
             }
           ]
         },
@@ -149,7 +149,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Selon la chaîne : surchargez la construction, gardez-la en vie face aux titans, ou battez Yagon et la construction capturée."
+              "text": "Selon la chaîne : surchargez la sentinelle, gardez-la en vie face aux titans, ou battez Yagon et la sentinelle capturée."
             }
           ]
         },
@@ -158,7 +158,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "L'agonie spectrale est passée pour l'instant. Merci à tous !"
+              "text": "La Spectral Agony est passée pour l'instant. Merci à tous !"
             }
           ]
         }
@@ -191,7 +191,7 @@
           ]
         },
         {
-          "name": "Traque",
+          "name": "Marche",
           "lines": [
             {
               "channel": "squad",
@@ -241,7 +241,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez la Priory Scholar Ciana jusqu'aux ruines du sud."
+              "text": "Escortez l'érudite Ciana du Prieuré jusqu'aux ruines du sud."
             }
           ]
         },

@@ -65,7 +65,7 @@
     },
     {
       "map": "gv",
-      "name": "Valle de Grothmar: Santuario Maldito",
+      "name": "Valle de Grothmar: El embrujo del Santuario Maldito",
       "pages": [
         "The Haunting of Doomlore Shrine"
       ],
@@ -90,7 +90,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escolta al chamán hasta el Santuario Maldito."
+              "text": "Escoltar al chamán hasta el Santuario Maldito."
             }
           ]
         },
@@ -99,7 +99,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Defender al chamán de la Legión de la Llama mientras invoca a Murakai, Doomlore's Bane."
+              "text": "Defender al chamán de la Legión de la Llama mientras invoca a Murakai, el Terror del Santuario Maldito."
             }
           ]
         },
@@ -125,7 +125,7 @@
     },
     {
       "map": "gv",
-      "name": "Valle de Grothmar: Ooze Pit Trials",
+      "name": "Valle de Grothmar: Pruebas de la Fosa de Légamos",
       "pages": [
         "The Ooze Pit Trials"
       ],
@@ -141,7 +141,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Ooze Pit Trials pronto! Al escuadrón, punto de ruta Wardowns <<wp:Wardowns Waypoint>>"
+              "text": "¡Pruebas de la Fosa de Légamos pronto! Al escuadrón, punto de ruta Llanuras Bélicas <<wp:Wardowns Waypoint>>"
             }
           ]
         },
@@ -201,7 +201,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Un concierto para la historia pronto en El Peñasco, al este de Wardowns <<wp:Wardowns Waypoint>>! Al escuadrón y a disfrutar."
+              "text": "¡Un concierto para la historia pronto en El Peñasco, al este de las Llanuras Bélicas <<wp:Wardowns Waypoint>>! Al escuadrón y a disfrutar."
             }
           ]
         },
@@ -252,7 +252,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Drakkar pronto en la Marca de Bjora! Al escuadrón, punto de ruta Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+              "text": "¡Drakkar pronto en la Marca de Bjora! Al escuadrón, punto de ruta Aguas Tranquilas Que Hablan <<wp:Still Waters Speaking Waypoint>>"
             }
           ]
         },
@@ -261,7 +261,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Sigue a Jhavi hasta la guarida de Drakkar."
+              "text": "Seguir a Jhavi hasta la guarida de Drakkar."
             }
           ]
         },
@@ -270,7 +270,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Hay que luchar contra Drakkar y matar a los campeones Eagle, Buey y Wolverine. Límite de 35 minutos."
+              "text": "Hay que luchar contra Drakkar y matar a los campeones del Águila, el Buey y el Glotón. Límite de 35 minutos."
             }
           ]
         },
@@ -325,7 +325,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Alejar a los enemigos de los santuarios de Raven para que Weibe cargue. Matar a los que capturan, cerrar portales y dejar a los bombarderos."
+              "text": "Alejar a los enemigos de los santuarios del Cuervo para que Weibe cargue. Matar a los que capturan, cerrar portales e ignorar a los bombarderos."
             }
           ]
         },
@@ -343,7 +343,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Frenar al Ensamblaje de la progelie en el camino, tirar de las cadenas y matar a los campeones."
+              "text": "Frenar al ensamblaje de la progelie en el camino, tirar de las cadenas y matar a los campeones."
             }
           ]
         },
@@ -352,7 +352,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "La ventisca se ha ido y Raven protege la fortaleza. ¡Gracias a todos!"
+              "text": "La ventisca se ha ido y el Cuervo protege la fortaleza. ¡Gracias a todos!"
             }
           ]
         }
@@ -377,7 +377,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Sur de Bosquellovizna (Grito de batalla)! Al escuadrón y elegir bando, oeste (Mina de Vloxen) o este (Mirador de Petraj). Base Camp <<wp:Base Camp Waypoint>>"
+              "text": "¡Sur de Bosquellovizna (Grito de batalla)! Al escuadrón y elegir bando, oeste (Mina de Vloxen) o este (Mirador de Petraj). Campamento Base <<wp:Base Camp Waypoint>>"
             }
           ]
         },
@@ -433,7 +433,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Norte de Bosquellovizna! Al escuadrón, punto de ruta Forward Camp <<wp:Forward Camp Waypoint>>"
+              "text": "¡Norte de Bosquellovizna! Al escuadrón, punto de ruta Campamento Avanzado <<wp:Forward Camp Waypoint>>"
             }
           ]
         },

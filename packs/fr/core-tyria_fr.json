@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              20
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Les Steppes de la strie flamboyante : L'assaut des Ogres (Les Steppes de la strie flamboyante, carte 20).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Ogre Assault 2713323, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Les Steppes de la strie flamboyante : L'assaut des Ogres (Les Steppes de la strie flamboyante, carte 20).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Ogre Assault 2713323, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -32,7 +32,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta L'assaut des Ogres : rejoignez l'escouade, rendez-vous près de Splintercrest Fort [&BFEDAAA=]"
+                                                                                                    "message":  "Méta L'assaut des Ogres : rejoignez l'escouade, rendez-vous près du Fort de Crête-Fendue [&BFEDAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -43,19 +43,19 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Défendez ou reprenez Splintercrest Fort, puis défendez le campement de Garde-Nuisible.",
+                                                                                                    "message":  "Défendez ou reprenez le Fort de Crête-Fendue, puis défendez le Campement de Garde-Nuisible.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e1976c89b7e8e092",
-                                                                                  "name":  "Sootpan Kraal",
+                                                                                  "id":  "8bc1ea0eefaeea14",
+                                                                                  "name":  "Kraal de la Trouée-de-Suie",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Aidez Fynn et Kor à attaquer Sootpan Kraal et à faire sortir le maître des bêtes ogre.",
+                                                                                                    "message":  "Aidez Fynn et Kor à attaquer le Kraal de la Trouée-de-Suie et à faire sortir le maître des bêtes ogre.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -76,28 +76,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "1ca0613ff06c9f84",
-                                                             "name":  "Les Steppes de la strie flamboyante : The Steeleye Span",
+                                                             "id":  "e1d259ee3a32ed0f",
+                                                             "name":  "Les Steppes de la strie flamboyante : La Travée de l'Œil-d'acier",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              20
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Les Steppes de la strie flamboyante : The Steeleye Span (Les Steppes de la strie flamboyante, carte 20).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Steeleye Span 2878044, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Les Steppes de la strie flamboyante : La Travée de l'Œil-d'acier (Les Steppes de la strie flamboyante, carte 20).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Steeleye Span 2878044, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9d810122c6c49a33",
+                                                                                  "id":  "c9cbcd82b9e72be6",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta The Steeleye Span : rejoignez l'escouade, rendez-vous près de la Travée de l'Œil-d'acier [&BPoBAAA=]"
+                                                                                                    "message":  "Méta La Travée de l'Œil-d'acier : rejoignez l'escouade, rendez-vous près de la Travée de l'Œil-d'acier [&BPoBAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a8c97e9b88b61bed",
+                                                                                  "id":  "4e48a54fd157be1e",
                                                                                   "name":  "Murs",
                                                                                   "lines":  [
                                                                                                 {
@@ -109,7 +109,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b0dc4065a797e22a",
+                                                                                  "id":  "b292bad7f3d47d9f",
                                                                                   "name":  "Tribun",
                                                                                   "lines":  [
                                                                                                 {
@@ -121,7 +121,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "77997125b1649fb3",
+                                                                                  "id":  "91b5ba92099c38b1",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -141,7 +141,7 @@
                                                              "map_ids":  [
                                                                              32
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Plateau de Diessa : La Fête de la viande (Plateau de Diessa, carte 32).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Celebration of Meat 2646332, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Plateau de Diessa : La Fête de la viande (Plateau de Diessa, carte 32).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Celebration of Meat 2646332, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta La Fête de la viande : rejoignez l'escouade, rendez-vous près de Butcher's Block [&BF8BAAA=]"
+                                                                                                    "message":  "Méta La Fête de la viande : rejoignez l'escouade, rendez-vous près du Bloc du boucher [&BF8BAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -188,7 +188,7 @@
                                                              "map_ids":  [
                                                                              32
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Plateau de Diessa : Batailles de la Légion de la Flamme (Plateau de Diessa, carte 32).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Flame Legion Battles 2648312, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Plateau de Diessa : Batailles de la Légion de la Flamme (Plateau de Diessa, carte 32).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Flame Legion Battles 2648312, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -208,7 +208,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Reprenez Bloodsaw Mill et les autres points, puis le Temple d'Incendio.",
+                                                                                                    "message":  "Reprenez la Scierie de Mortesciée et les autres points, puis le Temple d'Incendio.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -220,7 +220,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Abattez les effigies et tenez le temple : cela ouvre la voie vers Font of Rhand.",
+                                                                                                    "message":  "Abattez les effigies et tenez le temple : cela ouvre la voie vers la Fontaine de Rhand.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -247,7 +247,7 @@
                                                              "map_ids":  [
                                                                              32
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Plateau de Diessa : L'Assaut draguerre (Plateau de Diessa, carte 32).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Dredge Assault 2649518, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Plateau de Diessa : L'Assaut draguerre (Plateau de Diessa, carte 32).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Dredge Assault 2649518, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -306,7 +306,7 @@
                                                              "map_ids":  [
                                                                              21
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Champs de ruine : Guerre contre les Ogres (Champs de ruine, carte 21).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Ogre Wars 3180574, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Champs de ruine : Guerre contre les Ogres (Champs de ruine, carte 21).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Ogre Wars 3180574, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -315,7 +315,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Guerre contre les Ogres : rejoignez l'escouade près du front de Bloodgorge Watch [&BEwBAAA=]"
+                                                                                                    "message":  "Méta Guerre contre les Ogres : rejoignez l'escouade près du front du Guet de Gorgesang [&BEwBAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -326,7 +326,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Prenez Bloodgorge Watch et Sapper's Delve aux ogres.",
+                                                                                                    "message":  "Prenez le Guet de Gorgesang et le site de fouilles de Sapper aux Ogres.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -338,7 +338,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Parlez à Maybri Shadowstalker à Bloodgorge Watch pour attaquer Foulbear Kraal.",
+                                                                                                    "message":  "Parlez à Maybri Shadowstalker au Guet de Gorgesang pour attaquer le Kraal d'Oursefol.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -359,52 +359,52 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "cc42b9e7f866f3e8",
-                                                             "name":  "Montée de Flambecœur : Assault on Atrox",
+                                                             "id":  "d6e90cdf7d3141a3",
+                                                             "name":  "Montée de Flambecœur : Assaut sur Atrox",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              22
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Assault on Atrox (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Atrox: Uniting the Grawl 2791987, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Assaut sur Atrox (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Atrox: Uniting the Grawl 2791987, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "13325ccfbc190cd4",
+                                                                                  "id":  "a45d8a630c55178d",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Assault on Atrox : rejoignez l'escouade près du front d'Atrox Castrum [&BB0CAAA=]"
+                                                                                                    "message":  "Méta Assaut sur Atrox : rejoignez l'escouade près du front du Camp fortifié d'Atrox [&BB0CAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "20bcdbea5fecfd2c",
+                                                                                  "id":  "d1c46765126727f5",
                                                                                   "name":  "Grawls",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Recrutez les trois tribus grawls (harpies, God's Skull, Scaldmaw).",
+                                                                                                    "message":  "Recrutez les trois tribus grawls (harpies, Crâne de Dieu, Brûlegueule).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a74196977d87ad42",
+                                                                                  "id":  "a94337284a170934",
                                                                                   "name":  "Atrox",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez le centurion et prenez Atrox Castrum, en gardant Swordshatter et Bloodsword en vie.",
+                                                                                                    "message":  "Tuez le centurion et prenez le Camp fortifié d'Atrox, en gardant Eclatefer et Lamedesang en vie.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "067f5df4ec144515",
+                                                                                  "id":  "2f2ae25206e31b0b",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -424,7 +424,7 @@
                                                              "map_ids":  [
                                                                              22
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Croisée de Buloh (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Buloh Crossing 2791989, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Croisée de Buloh (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Buloh Crossing 2791989, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -433,7 +433,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Croisée de Buloh : rejoignez l'escouade, rendez-vous près de Vidius Castrum [&BBwCAAA=]"
+                                                                                                    "message":  "Méta Croisée de Buloh : rejoignez l'escouade, rendez-vous près du Camp fortifié de Vidius [&BBwCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -456,7 +456,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez le tribun de la Légion de la Flamme à Vidius Castrum.",
+                                                                                                    "message":  "Tuez le tribun de la Légion de la Flamme au Camp fortifié de Vidius.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -477,40 +477,40 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "4d69e23b90d64418",
-                                                             "name":  "Montée de Flambecœur : Citadel of Flame",
+                                                             "id":  "b8f40d66b7ed9eb2",
+                                                             "name":  "Montée de Flambecœur : Citadelle de la Flamme",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              22
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Citadel of Flame (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for the Citadel of Flame and Senecus Castrum 2791971, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Citadelle de la Flamme (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for the Citadel of Flame and Senecus Castrum 2791971, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "1477be6309ed503b",
+                                                                                  "id":  "f9201a5ad3287c2f",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Citadel of Flame : rejoignez l'escouade, rendez-vous près de Senecus Castrum [&BCQCAAA=]"
+                                                                                                    "message":  "Méta Citadelle de la Flamme : rejoignez l'escouade, rendez-vous près du Camp fortifié de Sénécus [&BCQCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "eddaa965db53a75c",
-                                                                                  "name":  "Castrum",
+                                                                                  "id":  "052997f361e9051d",
+                                                                                  "name":  "Camp fortifié",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Arrêtez le chariot de ravitaillement, puis aidez Sancia Blastfire à saboter et prenez Senecus Castrum.",
+                                                                                                    "message":  "Arrêtez le chariot de ravitaillement, puis aidez Sancia Boutefeu à saboter et prenez le Camp fortifié de Sénécus.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c6fc821aa91b26e8",
+                                                                                  "id":  "89e39fed5843f57f",
                                                                                   "name":  "Portes",
                                                                                   "lines":  [
                                                                                                 {
@@ -522,7 +522,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9784e11fac788766",
+                                                                                  "id":  "6367f77a72f6fc1d",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -536,28 +536,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "6ff1dc1cb0182599",
-                                                             "name":  "Montée de Flambecœur : Pact Campaign",
+                                                             "id":  "8ac2fe73d621c786",
+                                                             "name":  "Montée de Flambecœur : Campagne du Pacte",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              22
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Pact Campaign (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Pact Campaign Against the Flame Legion 2791988, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Montée de Flambecœur : Campagne du Pacte (Montée de Flambecœur, carte 22).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Pact Campaign Against the Flame Legion 2791988, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e6430822081c5adc",
+                                                                                  "id":  "f8d7f6ee5fdf5704",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Pact Campaign : rejoignez l'escouade, rendez-vous près de Snow Ridge Camp [&BCECAAA=]"
+                                                                                                    "message":  "Méta Campagne du Pacte : rejoignez l'escouade, rendez-vous près du Camp de la Crête de neige [&BCECAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a9615e96f9fbcd68",
+                                                                                  "id":  "c4585d5ff4be6b7f",
                                                                                   "name":  "Noyaux",
                                                                                   "lines":  [
                                                                                                 {
@@ -569,19 +569,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9e96afc835d58b5a",
+                                                                                  "id":  "0fef3f6fb5b86a82",
                                                                                   "name":  "Vorgas",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Détruisez la porte de la Vorgas Garrison et avancez.",
+                                                                                                    "message":  "Détruisez la porte de la Garnison de Vorgas et avancez.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c9b05c6aceaa898a",
+                                                                                  "id":  "e1161164a45f9c1b",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -601,7 +601,7 @@
                                                              "map_ids":  [
                                                                              25
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de fer : Dévorer le Stigmate (Marais de fer, carte 25).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Devouring the Brand 2726008, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de fer : Dévorer le Stigmate (Marais de fer, carte 25).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Devouring the Brand 2726008, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -610,7 +610,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Dévorer le Stigmate : rejoignez l'escouade près de Brandwatch Encampment [&BOkBAAA=]"
+                                                                                                    "message":  "Méta Dévorer le Stigmate : rejoignez l'escouade près du Campement du Guet du stigmate [&BOkBAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -672,7 +672,7 @@
                                                              "map_ids":  [
                                                                              19
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Plaines d'Ashford : Combat dans le caveau (Plaines d'Ashford, carte 19).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Battle in the Vault 3042678, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Plaines d'Ashford : Combat dans le caveau (Plaines d'Ashford, carte 19).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Battle in the Vault 3042678, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -692,7 +692,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Battez Ivor Trueshot, Pitney et Farrah Cappo, puis Horace.",
+                                                                                                    "message":  "Battez Ivor Vérifrappe, Pitney et Farrah Cappo, puis Horace.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -713,28 +713,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "08dc567f6fdc498b",
-                                                             "name":  "Plaines d'Ashford : Battle for Ascalon City",
+                                                             "id":  "3dbedf56a9218d25",
+                                                             "name":  "Plaines d'Ashford : La bataille de la Cité d'Ascalon",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              19
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Plaines d'Ashford : Battle for Ascalon City (Plaines d'Ashford, carte 19).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Ascalon City 2627031, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Plaines d'Ashford : La bataille de la Cité d'Ascalon (Plaines d'Ashford, carte 19).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Ascalon City 2627031, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "20a26f9374f31680",
+                                                                                  "id":  "957cb0b73270a4ed",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Battle for Ascalon City : rejoignez l'escouade, rendez-vous près d'Ascalon City [&BIcBAAA=]"
+                                                                                                    "message":  "Méta La bataille de la Cité d'Ascalon : rejoignez l'escouade, rendez-vous près de la Cité d'Ascalon [&BIcBAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "d26f627f10353286",
+                                                                                  "id":  "2f5d7feba99c37db",
                                                                                   "name":  "Statues",
                                                                                   "lines":  [
                                                                                                 {
@@ -746,19 +746,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "5f3bcd2b4134b5c8",
+                                                                                  "id":  "d8e8b3c0f31ffc91",
                                                                                   "name":  "Lormar",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuer le maître de siège Lormar !",
+                                                                                                    "message":  "Tuez le maître de siège Lormar !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "69a8d14c3753d892",
+                                                                                  "id":  "a26599090b4d4127",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -778,7 +778,7 @@
                                                              "map_ids":  [
                                                                              24
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Champs de Gendarran : Colonie d'Ascalon (Champs de Gendarran, carte 24).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Ascalon Settlement 2713198, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Champs de Gendarran : Colonie d'Ascalon (Champs de Gendarran, carte 24).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Ascalon Settlement 2713198, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -837,7 +837,7 @@
                                                              "map_ids":  [
                                                                              17
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Hinterlands harathis : Roche du tonnerre (Hinterlands harathis, carte 17).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Thunder Rock 2806557, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Hinterlands harathis : Roche du tonnerre (Hinterlands harathis, carte 17).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Thunder Rock 2806557, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -846,7 +846,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Roche du tonnerre : rejoignez l'escouade, rendez-vous près de Grey Gritta's Post [&BKkAAAA=]"
+                                                                                                    "message":  "Méta Roche du tonnerre : rejoignez l'escouade, rendez-vous près de Grey Gritta [&BKkAAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -857,19 +857,19 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Posez des explosifs dans Barricade Camp et détruisez les vivres de Recovery Camp.",
+                                                                                                    "message":  "Posez des explosifs dans le Camp de la barricade et détruisez les vivres du Camp de Récupération.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "29c37b9eaf44149c",
-                                                                                  "name":  "Suzerain",
+                                                                                  "id":  "4c612ccbf8be32f7",
+                                                                                  "name":  "Seigneur",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Attaquez Overwatch Camp, détruisez les trébuchets et tuez le suzerain modniir.",
+                                                                                                    "message":  "Attaquez le Camp du belvédère, détruisez les trébuchets et tuez le seigneur modniir.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -896,7 +896,7 @@
                                                              "map_ids":  [
                                                                              23
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Collines de Kessex : nord-est (Collines de Kessex, carte 23).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Northeast Kessex Hills 2713409, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Collines de Kessex : nord-est (Collines de Kessex, carte 23).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Northeast Kessex Hills 2713409, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -928,7 +928,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Emparez-vous de Cavernhold Camp et tenez-le.",
+                                                                                                    "message":  "Emparez-vous du Camp de Cavernhold et tenez-le.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -955,7 +955,7 @@
                                                              "map_ids":  [
                                                                              23
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Collines de Kessex : bataille de Fort Salma (Collines de Kessex, carte 23).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle of Fort Salma 2713606, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Collines de Kessex : bataille de Fort Salma (Collines de Kessex, carte 23).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle of Fort Salma 2713606, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -975,7 +975,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Lever le siège des Centaures à Fort Salma.",
+                                                                                                    "message":  "Levez le siège des Centaures à Fort Salma.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -987,7 +987,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Prenez les camps Greyhoof et Wallwatcher.",
+                                                                                                    "message":  "Prenez le Camp de Sabogris et le Camp du Gardemur.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1008,40 +1008,40 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "a17702f29efab934",
-                                                             "name":  "La Vallée de la reine : Battle for Beetletun",
+                                                             "id":  "2eac24384ef9e7df",
+                                                             "name":  "La Vallée de la reine : La Bataille de Beetletun",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              15
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : La Vallée de la reine : Battle for Beetletun (La Vallée de la reine, carte 15).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Beetletun 2807147, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : La Vallée de la reine : La Bataille de Beetletun (La Vallée de la reine, carte 15).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Battle for Beetletun 2807147, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8a35d14710db2000",
+                                                                                  "id":  "656f6b32e462dcc3",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Battle for Beetletun : rejoignez l'escouade, rendez-vous près de Beetletun [&BPoAAAA=]"
+                                                                                                    "message":  "Méta La Bataille de Beetletun : rejoignez l'escouade, rendez-vous près de Beetletun [&BPoAAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "87a4c1ccb8dff197",
+                                                                                  "id":  "fdc7ebe70ad9fd9d",
                                                                                   "name":  "Fermiers",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Empêchez les centaures de capturer les fermiers, sauvez les captifs et détruisez les caches d'armes de Holdland Camp.",
+                                                                                                    "message":  "Empêchez les centaures de capturer les fermiers, sauvez les captifs et détruisez les caches d'armes du Camp de la forge.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c8c300763b7738e4",
+                                                                                  "id":  "d43b696ef4c901c3",
                                                                                   "name":  "Reprise",
                                                                                   "lines":  [
                                                                                                 {
@@ -1053,7 +1053,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "1bcb0eea4723471a",
+                                                                                  "id":  "e27583446f2f3974",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -1073,7 +1073,7 @@
                                                              "map_ids":  [
                                                                              54
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Terres sauvages de Brisban : Centre de Skrittsburgh (Terres sauvages de Brisban, carte 54).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Skrittsburgh Center (meta event) 3209441, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Terres sauvages de Brisban : Centre de Skrittsburgh (Terres sauvages de Brisban, carte 54).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Skrittsburgh Center (meta event) 3209441, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1105,7 +1105,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Si le roi meurt : sécurisez East End, Hillstead et les tunnels.",
+                                                                                                    "message":  "Si le roi meurt : sécurisez l'Extrémité Est, la Colline et les tunnels.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1132,7 +1132,7 @@
                                                              "map_ids":  [
                                                                              34
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Forêt de Caledon : Champion of the Sun (Forêt de Caledon, carte 34).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Champion of the Sun 2712594, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Forêt de Caledon : Champion of the Sun (Forêt de Caledon, carte 34).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Champion of the Sun 2712594, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1164,7 +1164,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Vaincre Xolotl !",
+                                                                                                    "message":  "Battez Xolotl !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1191,7 +1191,7 @@
                                                              "map_ids":  [
                                                                              35
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Province de Metrica : Power Overwhelming (Province de Metrica, carte 35).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Power Overwhelming (meta event) 2209801, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Province de Metrica : Power Overwhelming (Province de Metrica, carte 35).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Power Overwhelming (meta event) 2209801, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1218,8 +1218,8 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "7ed22dd54b2cf104",
-                                                                                  "name":  "Poseur de bombe",
+                                                                                  "id":  "e14696fc3ed2480f",
+                                                                                  "name":  "Saboteurs",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -1250,7 +1250,7 @@
                                                              "map_ids":  [
                                                                              39
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Mont Maelström : Toil for the Coil (Mont Maelström, carte 39).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Toil for the Coil 2712863, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Mont Maelström : Toil for the Coil (Mont Maelström, carte 39).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Toil for the Coil 2712863, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1259,7 +1259,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Toil for the Coil : rejoignez l'escouade près de Gallant's Folly et d'Infinite Coil [&BNMCAAA=]"
+                                                                                                    "message":  "Méta Toil for the Coil : rejoignez l'escouade près de Gallant's Folly et de la Bobine d'infinité [&BNMCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -1309,7 +1309,7 @@
                                                              "map_ids":  [
                                                                              53
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de Lumillule : Fort Cadence (Marais de Lumillule, carte 53).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Fort Cadence 2795001, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de Lumillule : Fort Cadence (Marais de Lumillule, carte 53).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Fort Cadence 2795001, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1368,7 +1368,7 @@
                                                              "map_ids":  [
                                                                              53
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de Lumillule : Fabled Djannor (Marais de Lumillule, carte 53).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Danger at Fabled Djannor 3176233, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de Lumillule : Fabled Djannor (Marais de Lumillule, carte 53).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Danger at Fabled Djannor 3176233, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1409,28 +1409,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "4e49386753702d2a",
-                                                             "name":  "Marais de Lumillule : Zintl Holy Grounds",
+                                                             "id":  "f398144f5665bfbc",
+                                                             "name":  "Marais de Lumillule : Terres sacrées de Zintl",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              53
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de Lumillule : Zintl Holy Grounds (Marais de Lumillule, carte 53).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Protecting the Zintl Holy Grounds 2713477, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Marais de Lumillule : Terres sacrées de Zintl (Marais de Lumillule, carte 53).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Protecting the Zintl Holy Grounds 2713477, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0c06cb21f561bf35",
+                                                                                  "id":  "480014ea3f4e3174",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Zintl Holy Grounds : rejoignez l'escouade près des Zintl Holy Grounds [&BMgBAAA=]"
+                                                                                                    "message":  "Méta Terres sacrées de Zintl : rejoignez l'escouade près des Terres sacrées de Zintl [&BMgBAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "6c5eafa5dc2d8373",
+                                                                                  "id":  "772e8683c28c1b25",
                                                                                   "name":  "Avant-postes",
                                                                                   "lines":  [
                                                                                                 {
@@ -1442,7 +1442,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "535f75caf2a57a97",
+                                                                                  "id":  "c2d1a07b5c69afdc",
                                                                                   "name":  "Terres sacrées",
                                                                                   "lines":  [
                                                                                                 {
@@ -1454,7 +1454,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a86db1c1aeda6598",
+                                                                                  "id":  "7d53e6a52a441957",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -1474,7 +1474,7 @@
                                                              "map_ids":  [
                                                                              62
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Portes d'Arah (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Gates of Arah 3161277, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Portes d'Arah (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Gates of Arah 3161277, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1483,7 +1483,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Portes d'Arah : rejoignez l'escouade, rendez-vous près de Meddler's Summit [&BB4DAAA=]"
+                                                                                                    "message":  "Méta Portes d'Arah : rejoignez l'escouade, rendez-vous près de la Crête indiscrète [&BB4DAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -1494,7 +1494,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez le Maître de guerre Chan jusqu'à Shank Anchorage et sécurisez la zone de rassemblement.",
+                                                                                                    "message":  "Escortez le Maître de guerre Chan jusqu'au Mouillage de Shank et sécurisez la zone de déploiement.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1545,7 +1545,7 @@
                                                              "map_ids":  [
                                                                              62
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Southern Advancement (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Pact Operation Southern Advancement 3191101, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Southern Advancement (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Pact Operation Southern Advancement 3191101, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1554,7 +1554,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Southern Advancement : rejoignez l'escouade, rendez-vous près de Penitent Camp [&BBkDAAA=]"
+                                                                                                    "message":  "Méta Southern Advancement : rejoignez l'escouade, rendez-vous près du Camp du pénitent [&BBkDAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -1565,19 +1565,19 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez Almonia, reconstruisez et tenez Penitent Camp et dégagez le tunnel.",
+                                                                                                    "message":  "Escortez Almonia, reconstruisez et tenez le Camp du pénitent et dégagez le tunnel.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "df780e5cba13a06f",
-                                                                                  "name":  "Refuge",
+                                                                                  "id":  "e05979bc1622b728",
+                                                                                  "name":  "Abri",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Sécurisez et défendez Shelter's Gate, puis avancez vers Jofast's Camp et Meddler's Summit.",
+                                                                                                    "message":  "Sécurisez et défendez le Portail de l'Abri, puis avancez vers le camp de Jofast et la Crête indiscrète.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1604,7 +1604,7 @@
                                                              "map_ids":  [
                                                                              62
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Temple of Grenth (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Temple of Grenth 3011207, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Temple of Grenth (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Temple of Grenth 3011207, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1624,7 +1624,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez l'équipe d'assaut jusqu'à Death's Gaze Torch et protégez le canon de la Tacticienne Footi.",
+                                                                                                    "message":  "Escortez l'unité d'élite jusqu'à la Torche du Regard de la Mort et protégez le canon de la Tacticienne Footi.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1657,64 +1657,64 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "7d82d189da523cdf",
-                                                             "name":  "Rivage maudit : Temple of Melandru",
+                                                             "id":  "92fc7cd4ba1e9206",
+                                                             "name":  "Rivage maudit : Temple de Melandru",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              62
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Temple of Melandru (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Temple of Melandru 2940412, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Rivage maudit : Temple de Melandru (Rivage maudit, carte 62).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Temple of Melandru 2940412, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "32e6a0172f37f5f5",
+                                                                                  "id":  "ffa17d63e2b534f2",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Temple of Melandru : rejoignez l'escouade, rendez-vous près de Gavbeorn's Landing [&BBoDAAA=]"
+                                                                                                    "message":  "Méta Temple de Melandru : rejoignez l'escouade, rendez-vous près de la Plage de Gavbeorn [&BBoDAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "125b080006afc1b3",
-                                                                                  "name":  "Débarcadère",
+                                                                                  "id":  "e578f5953e4589eb",
+                                                                                  "name":  "Plage",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Reprenez et tenez Gavbeorn's Landing.",
+                                                                                                    "message":  "Reprenez et tenez la Plage de Gavbeorn.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "8bd0001079497550",
+                                                                                  "id":  "27d4aed097e115d5",
                                                                                   "name":  "Balises",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez Magister Izzmek et allumez les balises des navires.",
+                                                                                                    "message":  "Escortez le Magistrat Izzmek et allumez les balises des navires.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "1197728c36e41f72",
+                                                                                  "id":  "f9a3282efff0fe79",
                                                                                   "name":  "Temple",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez le Priest of Melandru, puis gardez l'interrupteur pendant qu'il purifie le temple.",
+                                                                                                    "message":  "Tuez le prêtre de Melandru, puis gardez l'interrupteur pendant qu'il purifie le temple.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "a1c43216d3798f53",
+                                                                                  "id":  "86634498992b4508",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -1728,52 +1728,52 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "b21ad15d4c387fdb",
-                                                             "name":  "Saut de Malchor : Bauxite Alchemicals",
+                                                             "id":  "2d269cf354621bab",
+                                                             "name":  "Saut de Malchor : Produits alchimiques de bauxite",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              65
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Bauxite Alchemicals (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Bashing Bauxite Alchemicals 3228873, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Produits alchimiques de bauxite (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Bashing Bauxite Alchemicals 3228873, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "5d7f3c1737a9b1a3",
+                                                                                  "id":  "2c7280cc288ec2e5",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Bauxite Alchemicals : rejoignez l'escouade près du site du crash des Whispers [&BKgCAAA=]"
+                                                                                                    "message":  "Méta Produits alchimiques de bauxite : rejoignez l'escouade près du site du crash des Soupirs [&BKgCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "7342144cf8137037",
+                                                                                  "id":  "738ca46a1bcf022e",
                                                                                   "name":  "Entrée",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Parlez à Senior Agent Bodd, escortez l'équipe d'assaut et protégez l'Agent technicien Frazz à la porte.",
+                                                                                                    "message":  "Parlez à Senior Agent Bodd, escortez l'unité d'élite et protégez l'Agent technicien Frazz à la porte.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e311f2f2c0ee6293",
+                                                                                  "id":  "58a4dc8fe5e4698a",
                                                                                   "name":  "Golem",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Détruisez le golem Mark V, puis fuyez par la porte de l'Enqueste avant l'autodestruction.",
+                                                                                                    "message":  "Détruisez le golem Marque V, puis fuyez par la porte de l'Enqueste avant l'autodestruction.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "68937e74e5e3886a",
+                                                                                  "id":  "58737ad4bf49ede4",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
@@ -1793,7 +1793,7 @@
                                                              "map_ids":  [
                                                                              65
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Cathédrale de la lueur éternelle (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cathedral of Eternal Radiance (meta event) 3010814, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Cathédrale de la lueur éternelle (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cathedral of Eternal Radiance (meta event) 3010814, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1852,7 +1852,7 @@
                                                              "map_ids":  [
                                                                              65
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Cathédrale des zéphyrs (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cathedral of Zephyrs (meta event) 3228989, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Cathédrale des zéphyrs (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Cathedral of Zephyrs (meta event) 3228989, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1861,7 +1861,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Cathédrale des zéphyrs : rejoignez l'escouade près de l'Altar of Tempests [&BLACAAA=]"
+                                                                                                    "message":  "Méta Cathédrale des zéphyrs : rejoignez l'escouade près de l'Autel des tempêtes [&BLACAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -1872,7 +1872,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez Historian Vermoth jusqu'à l'autel et brisez le sceau de la statue de Dwayna.",
+                                                                                                    "message":  "Escortez l'Historien Vermoth jusqu'à l'autel et brisez le sceau de la statue de Dwayna.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1911,7 +1911,7 @@
                                                              "map_ids":  [
                                                                              65
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Pact troops, move out! (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Pact troops, move out! 3164966, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : Pact troops, move out! (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Pact troops, move out! 3164966, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -1920,7 +1920,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta Pact Troops, Move Out : rejoignez l'escouade, rendez-vous près d'Eastern Colonnade [&BKkCAAA=]"
+                                                                                                    "message":  "Méta Pact Troops, Move Out : rejoignez l'escouade, rendez-vous près de la Colonnade est [&BKkCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -1931,7 +1931,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez les troupes jusqu'à Eastern Colonnade et Hope Falls, et défendez les deux camps.",
+                                                                                                    "message":  "Escortez les troupes jusqu'à la Colonnade est et aux Chutes de l'Espoir, et défendez les deux camps.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -1958,7 +1958,7 @@
                                                              "map_ids":  [
                                                                              65
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : La voie d'Arah (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Path to Arah 2713324, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : La voie d'Arah (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Path to Arah 2713324, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2005,7 +2005,7 @@
                                                              "map_ids":  [
                                                                              65
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : The Road to Ruin (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Road to Ruin 3174652, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Saut de Malchor : The Road to Ruin (Saut de Malchor, carte 65).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Road to Ruin 3174652, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2014,7 +2014,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Méta The Road to Ruin : rejoignez l'escouade, rendez-vous près du Village of Wren [&BKwCAAA=]"
+                                                                                                    "message":  "Méta The Road to Ruin : rejoignez l'escouade, rendez-vous près de Wren [&BKwCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -2025,7 +2025,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez les troupes au camp de Wren et au Pont du familier ; dégagez la zone de rassemblement du Pacte.",
+                                                                                                    "message":  "Escortez les troupes au camp de Wren et au Pont du familier ; dégagez la zone de déploiement du Pacte.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2052,7 +2052,7 @@
                                                              "map_ids":  [
                                                                              51
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Détroit de la dévastation : Temple de Balthazar (Détroit de la dévastation, carte 51).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Central Invasion of Orr 2795013, Northern Invasion of Orr 2795024, Southern Invasion of Orr 3007267, Temple of Balthazar 2713510, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Détroit de la dévastation : Temple de Balthazar (Détroit de la dévastation, carte 51).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Central Invasion of Orr 2795013, Northern Invasion of Orr 2795024, Southern Invasion of Orr 3007267, Temple of Balthazar 2713510, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2072,7 +2072,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Trois axes : Nord (Stentor Cannonade), Centre (mégalasers), Sud (Thunderhead Battery). Séparez-vous !",
+                                                                                                    "message":  "Trois axes : Nord (Canonnade du Stentor), Centre (mégalasers), Sud (Thunderhead Battery). Séparez-vous !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2096,7 +2096,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Prenez l'anneau de l'Altar of Betrayal, puis tuez le Priest of Balthazar. AoE sur les adds, hors des cercles rouges.",
+                                                                                                    "message":  "Prenez l'anneau de l'Autel de la trahison, puis tuez le prêtre de Balthazar. AoE sur les adds, hors des cercles rouges.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2123,7 +2123,7 @@
                                                              "map_ids":  [
                                                                              26
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Falaises de Hantedraguerre : In Pursuit of Knowledge (Falaises de Hantedraguerre, carte 26).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : In Pursuit of Knowledge 2712737, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Falaises de Hantedraguerre : In Pursuit of Knowledge (Falaises de Hantedraguerre, carte 26).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : In Pursuit of Knowledge 2712737, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2143,7 +2143,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tenez Fridgardr Lodge et Firebase Molek contre les Draguerres.",
+                                                                                                    "message":  "Tenez le Pavillon de Fridgardr et la Base de tir de Taupek contre les Draguerres.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2155,7 +2155,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Briser le siège des Draguerres au Refuge du mantelet.",
+                                                                                                    "message":  "Brisez le siège des Draguerres au Refuge du mantelet.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2182,7 +2182,7 @@
                                                              "map_ids":  [
                                                                              30
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Détroit des gorges glacées : Briser la glace (Détroit des gorges glacées, carte 30).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Breaking the Ice 3193284, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Détroit des gorges glacées : Briser la glace (Détroit des gorges glacées, carte 30).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Breaking the Ice 3193284, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2209,12 +2209,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "662ed797b23567f1",
-                                                                                  "name":  "Barrowstead",
+                                                                                  "id":  "d71bd778cecefe69",
+                                                                                  "name":  "Barostède",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez les explosifs jusqu'à Barrowstead et annulez le pouvoir du totem.",
+                                                                                                    "message":  "Escortez les explosifs jusqu'au Barostède et annulez le pouvoir du totem.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2241,7 +2241,7 @@
                                                              "map_ids":  [
                                                                              30
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Détroit des gorges glacées : Abetting a Revolution (Détroit des gorges glacées, carte 30).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Abetting a Revolution 2712822, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Détroit des gorges glacées : Abetting a Revolution (Détroit des gorges glacées, carte 30).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Abetting a Revolution 2712822, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2261,7 +2261,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Quatre généraux draguerres à la fois (artillerie, résonateur, désagrégation, excavation) : séparez-vous !",
+                                                                                                    "message":  "Quatre généraux draguerres à la fois (artillerie, résonateur, atomiseur, excavation) : séparez-vous !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2300,7 +2300,7 @@
                                                              "map_ids":  [
                                                                              27
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Passage de Lornar : Un pirate peu ordinaire (Passage de Lornar, carte 27).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : An Unlikely Pirate 3222643, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Passage de Lornar : Un pirate peu ordinaire (Passage de Lornar, carte 27).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : An Unlikely Pirate 3222643, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2315,12 +2315,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b360b96e747d6ae9",
-                                                                                  "name":  "Chefs d'équipage",
+                                                                                  "id":  "7d180601e70d48d7",
+                                                                                  "name":  "Maîtres d'équipage",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez les quatre chefs d'équipage à la fois : Chanterlay, Dreggs, Drothan et Plagueshot.",
+                                                                                                    "message":  "Tuez les quatre maîtres d'équipage à la fois : Chanterlay, Dreggs, Drothan et Tirpeste.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2332,7 +2332,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tuez Captain Jetsam !",
+                                                                                                    "message":  "Tuez le capitaine Jetsam !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2359,7 +2359,7 @@
                                                              "map_ids":  [
                                                                              27
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Passage de Lornar : Steam Insurgence (Passage de Lornar, carte 27).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Steam Insurgence 2712823, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Passage de Lornar : Steam Insurgence (Passage de Lornar, carte 27).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Steam Insurgence 2712823, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2391,7 +2391,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Sauvez les chercheurs du Priory, arrêtez l'escouade de commandement et tenez Afgar's Steading.",
+                                                                                                    "message":  "Sauvez les chercheurs du Prieuré, arrêtez l'escouade de commandement et tenez Afgar's Steading.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2418,7 +2418,7 @@
                                                              "map_ids":  [
                                                                              31
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Congères d'Antreneige : La Griffe kodan (Congères d'Antreneige, carte 31).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Kodan Claw 3171226, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Congères d'Antreneige : La Griffe kodan (Congères d'Antreneige, carte 31).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : The Kodan Claw 3171226, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2450,7 +2450,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Protégez Ice Raking de l'assassin largos ; si la Griffe tombe, aidez au tournoi.",
+                                                                                                    "message":  "Protégez Griffe-glace de l'assassin largos ; si la Griffe tombe, aidez au tournoi.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2477,7 +2477,7 @@
                                                              "map_ids":  [
                                                                              29
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Chutes de la canopée : Lac Nonmoa (Chutes de la canopée, carte 29).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Nonmoa Lake (meta event) 2648846, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Chutes de la canopée : Lac Nonmoa (Chutes de la canopée, carte 29).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Nonmoa Lake (meta event) 2648846, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -2497,7 +2497,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Défendez Chief Eztlitl et les quaggans, tuez la sorcière krait et le requin géant.",
+                                                                                                    "message":  "Défendez le Chef Eztlitl et les quaggans, tuez la sorcière krait et le requin géant.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -2524,7 +2524,7 @@
                                                              "map_ids":  [
                                                                              28
                                                                          ],
-                                                             "chain_note":  "Pack Core Tyria (FR) : Contreforts du voyageur : L'attaque du Dôme de Svanir (Contreforts du voyageur, carte 28).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Svanir's Dome 2713197, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
+                                                             "chain_note":  "Pack Core Tyria (FR) : Contreforts du voyageur : L'attaque du Dôme de Svanir (Contreforts du voyageur, carte 28).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Assault on Svanir's Dome 2713197, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 04:20 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",

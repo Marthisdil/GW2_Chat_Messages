@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1052
                                                                          ],
-                                                             "chain_note":  "Paquete Heart of Thorns (ES): Umbral Verdeante: jefes nocturnos (Umbral Verdeante, mapa 1052).\nEmpieza la noche (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nJefes del dosel (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Night and the Enemy 3066917, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
+                                                             "chain_note":  "Paquete Heart of Thorns (ES): Umbral Verdeante: jefes nocturnos (Umbral Verdeante, mapa 1052).\nEmpieza la noche (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nJefes del dosel (UTC): 00:10 02:10 04:10 06:10 08:10 10:10 12:10 14:10 16:10 18:10 20:10 22:10\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Night and the Enemy 3066917, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -32,7 +32,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Meta nocturna de Umbral Verdeante pronto! Al escuadrón. Punto de reunión: Pact Encampment [&BAgIAAA=]."
+                                                                                                    "message":  "¡Meta nocturna de Umbral Verdeante pronto! Al escuadrón. Punto de reunión: Campamento del Pacto [&BAgIAAA=]."
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -43,7 +43,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Ya es de noche: repartirse en grupos pequeños. Mantener y mejorar los puntos, escoltar soldados, traer Pact Supplies y recuperar los que tomen los Mordrem.",
+                                                                                                    "message":  "Ya es de noche: repartirse en grupos pequeños. Mantener y mejorar los puntos, escoltar soldados, traer suministros del Pacto y recuperar los que tomen los Mordrem.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -62,17 +62,17 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c6daae374abf5a0f",
-                                                                                  "name":  "Jefes: rutas",
+                                                                                  "id":  "312daaba02d4fab8",
+                                                                                  "name":  "Jefes: puntos",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gwyllion: Faren's Flyer [&BO8HAAA=] | Cotoni y Huetzi: Jaka Itzel [&BOAHAAA=] | Tetrad: Mellaggan's Valor [&BNUHAAA=]",
+                                                                                                    "message":  "Gwyllion: Nave de Faren [&BO8HAAA=] | Cotoni y Huetzi: Jaka Itzel [&BOAHAAA=] | Cuatro campeones: Valor de Mellaggan [&BNUHAAA=]",
                                                                                                     "squad_broadcast":  false
                                                                                                 },
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Matriarca de los guivernos: Pact Encampment [&BAgIAAA=] | Patriarca guiverno: Shipwreck Peak [&BN4HAAA=]",
+                                                                                                    "message":  "Matriarca de los guivernos: Campamento del Pacto [&BAgIAAA=] | Patriarca guiverno: Pico de la Catástrofe [&BN4HAAA=]",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -99,7 +99,7 @@
                                                              "map_ids":  [
                                                                              1043
                                                                          ],
-                                                             "chain_note":  "Paquete Heart of Thorns (ES): Valle Áurico: Tarir (Valle Áurico, mapa 1043).\nEmpiezan los pilones (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nOctohiedra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Defending Tarir 3221794, Battle in Tarir 3221790, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
+                                                             "chain_note":  "Paquete Heart of Thorns (ES): Valle Áurico: Tarir (Valle Áurico, mapa 1043).\nEmpiezan los pilones (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nOctohiedra (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Defending Tarir 3221794, Battle in Tarir 3221790, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -108,7 +108,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Meta del Valle Áurico (Tarir) pronto! Al escuadrón. Punto de reunión: Forgotten City [&BMYHAAA=]."
+                                                                                                    "message":  "¡Meta del Valle Áurico (Tarir) pronto! Al escuadrón. Punto de reunión: Ciudad de los Olvidados [&BMYHAAA=]."
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -131,7 +131,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Pilones listos! Hacer los desafíos de la Armadura encantada en las avanzadillas y después ir a la puerta elegida.",
+                                                                                                    "message":  "¡Pilones listos! Hacer los desafíos de la armadura encantada en las avanzadillas y después ir a la puerta elegida.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -155,7 +155,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Norte: rociadores de herbicida y torretas. Este: planear y soltar Exalted Bombs. Sur: mover los Exalted Explosives (empujes, lanzamientos o tirones). Oeste: ser Esporofito.",
+                                                                                                    "message":  "Norte: rociadores de herbicida y torretas. Este: planear y soltar Exalted Bombs. Sur: mover los Exalted Explosives (empujes, lanzamientos o tirones). Oeste: hacerse Esporofito.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -188,28 +188,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "dca3e6672b03d0bb",
-                                                             "name":  "Profundidades Enredadas: Chak Gerent",
+                                                             "id":  "545330e9576f3e90",
+                                                             "name":  "Profundidades Enredadas: Regente chak",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1045
                                                                          ],
-                                                             "chain_note":  "Paquete Heart of Thorns (ES): Profundidades Enredadas: Chak Gerent (Profundidades Enredadas, mapa 1045).\nChak Gerent (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: King of the Jungle 3208196, Rata Novus Lane 3200389, Nuhoch Lane 2973300, Ogre Lane 2556488, SCAR Lane 2584298, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
+                                                             "chain_note":  "Paquete Heart of Thorns (ES): Profundidades Enredadas: Regente chak (Profundidades Enredadas, mapa 1045).\nRegente chak (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: King of the Jungle 3208196, Rata Novus Lane 3200389, Nuhoch Lane 2973300, Ogre Lane 2556488, SCAR Lane 2584298, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0baf7c0590d85746",
+                                                                                  "id":  "299da6cd21be9415",
                                                                                   "name":  "Reunión",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "¡Chak Gerent de Profundidades Enredadas pronto! Al escuadrón: cuatro carriles (Rata Novus, Nuhoch, Ogre, SCAR), unas 15 personas cada uno."
+                                                                                                    "message":  "¡Regente chak de Profundidades Enredadas pronto! Al escuadrón: cuatro carriles (Rata Novus, Nuhoch, Ogros, RACE), unas 15 personas cada uno."
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "661de04a3215462b",
+                                                                                  "id":  "15518c1abe867b4e",
                                                                                   "name":  "Carriles: dividirse",
                                                                                   "lines":  [
                                                                                                 {
@@ -219,43 +219,43 @@
                                                                                                 },
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Carriles: Rata Novus [&BAMIAAA=] Nuhoch [&BAwIAAA=] Ogre [&BMwHAAA=] SCAR [&BAAIAAA=]",
+                                                                                                    "message":  "Carriles: Rata Novus [&BAMIAAA=] Nuhoch [&BAwIAAA=] Ogros [&BMwHAAA=] RACE [&BAAIAAA=]",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "3334e9e43c9cd2dc",
-                                                                                  "name":  "Atraer al Gerent",
+                                                                                  "id":  "2862105a96143866",
+                                                                                  "name":  "Atraer al regente",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Hacer salir al Gerent: Ogre rompe huevos, Nuhoch pisa nódulos, Rata Novus alimenta los gólems, SCAR defiende el Megathumper. Unos pocos por carril paran a los Chak del cañón.",
+                                                                                                    "message":  "Hacer salir al regente: Ogros rompen huevos, Nuhoch pisan nódulos, Rata Novus alimenta los gólems, RACE defiende el megaazotador. Unos pocos por carril paran a los chak del cañón.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ffdca43566075acf",
+                                                                                  "id":  "670df4615d7c0154",
                                                                                   "name":  "Daño",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "El Gerent sale 3 minutos: ¡todo el daño sobre él! Cuidado con los empujes y hay que evitar las nubes moradas.",
+                                                                                                    "message":  "El regente sale 3 minutos: ¡todo el daño sobre él! Cuidado con los empujes y hay que evitar las nubes moradas.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ab5794f75a15d977",
+                                                                                  "id":  "cfb13a04ce69a001",
                                                                                   "name":  "Gracias",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Chak Gerent abatido! El portal a Defensa del Dragón cerca de la Confluencia de Líneas Ley se abre un rato. ¡Gracias a todos!",
+                                                                                                    "message":  "¡Regente chak abatido! El portal a Defensa del Dragón cerca de la Confluencia de Líneas Ley se abre un rato. ¡Gracias a todos!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -270,7 +270,7 @@
                                                              "map_ids":  [
                                                                              1041
                                                                          ],
-                                                             "chain_note":  "Paquete Heart of Thorns (ES): Defensa del Dragón (Defensa del Dragón, mapa 1041).\nInicio (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Advancing on the Blighting Towers 3066822, Dragon's Stand (meta event) 3206342, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
+                                                             "chain_note":  "Paquete Heart of Thorns (ES): Defensa del Dragón (Defensa del Dragón, mapa 1041).\nInicio (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Advancing on the Blighting Towers 3066822, Dragon's Stand (meta event) 3206342, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-19 20:00 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -295,7 +295,7 @@
                                                                                                 },
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Norte: Campamento Base del Pacto [&BBAIAAA=] Centro y Sur: Pact Base Camp Southern [&BHoIAAA=]",
+                                                                                                    "message":  "Norte: Campamento Base del Pacto [&BBAIAAA=] Centro y Sur: Campamento Base del Pacto (sur) [&BHoIAAA=]",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -307,7 +307,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escoltar las tropas al siguiente campamento y matar al Mordrem Spitfire. Si llega el comandante del carril, matarlo antes de que alcance a las tropas.",
+                                                                                                    "message":  "Escoltar las tropas al siguiente campamento y matar al escupefuego mordrem. Si llega el comandante del carril, matarlo antes de que alcance a las tropas.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -319,39 +319,39 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "En las Blighting Towers: un grupo pequeño al jefe, el resto rodea la torre y mantiene derribados los 3 Ley Energy Collectors. Mientras haya uno, el jefe es inmune.",
+                                                                                                    "message":  "En las Torres Infecciosas: un grupo pequeño al jefe, el resto rodea la torre y mantiene derribados los 3 Ley Energy Collectors. Mientras haya uno, el jefe es inmune.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b5562fe58adae87c",
-                                                                                  "name":  "Fauces: islas",
+                                                                                  "id":  "b124cbd7000ce528",
+                                                                                  "name":  "Boca: islas",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Mouth of Mordremoth! Hay que repartirse por las islas: romper las Disruption Pods y la maleza, golpear cabeza y cuerpo.",
+                                                                                                    "message":  "¡La Boca de Mordremoth! Hay que repartirse por las islas: romper las vainas de interrupción y la maleza, golpear cabeza y cuerpo.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "eaaa010498b7672a",
-                                                                                  "name":  "Fauces: morteros",
+                                                                                  "id":  "da7d82701d9cb29c",
+                                                                                  "name":  "Boca: morteros",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Muerde una plataforma! Un grupo lo aturde, el resto toma morteros del helicóptero estrellado y lo bombardea desde arriba.",
+                                                                                                    "message":  "¡Muerde una plataforma! Un grupo la aturde, el resto toma morteros del helicóptero estrellado y la bombardea desde arriba.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "76a3ebe5f0f0d2e1",
-                                                                                  "name":  "Fauces: anillos",
+                                                                                  "id":  "926bc2b8253c3271",
+                                                                                  "name":  "Boca: anillos",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -367,7 +367,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡El Mouth of Mordremoth ha caído! A por los cofres, el mapa se cierra en 25 minutos. ¡Gracias a todos!",
+                                                                                                    "message":  "¡La Boca de Mordremoth ha caído! A por los cofres, el mapa se cierra en 25 minutos. ¡Gracias a todos!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

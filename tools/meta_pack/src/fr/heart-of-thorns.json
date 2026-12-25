@@ -25,7 +25,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta de nuit (Orée d'émeraude) bientôt ! Rejoignez l'escouade, rendez-vous à Pact Encampment <<wp:Pact Encampment Waypoint>>."
+              "text": "Méta de nuit (Orée d'émeraude) bientôt ! Rejoignez l'escouade, rendez-vous au Campement du Pacte <<wp:Pact Encampment Waypoint>>."
             }
           ]
         },
@@ -34,7 +34,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "La nuit tombe : dispersez-vous en petits groupes. Tenez et renforcez les points, escortez les soldats, apportez les Pact Supplies et reprenez ceux perdus aux Mordrem."
+              "text": "La nuit tombe : dispersez-vous en petits groupes. Tenez et renforcez les points, escortez les soldats, apportez les provisions du Pacte et reprenez ceux perdus aux Mordrem."
             }
           ]
         },
@@ -52,11 +52,11 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gwyllion : Faren's Flyer <<wp:Faren's Flyer Waypoint>> | Cotoni et Huetzi : Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tetrad : Mellaggan's Valor <<wp:Mellaggan's Valor Waypoint>>"
+              "text": "Gwyllion : Envol de Faren <<wp:Faren's Flyer Waypoint>> | Cotoni et Huetzi : Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tétrade : Bravoure de Mellaggan <<wp:Mellaggan's Valor Waypoint>>"
             },
             {
               "channel": "squad",
-              "text": "Wyvern Matriarch : Pact Encampment <<wp:Pact Encampment Waypoint>> | Wyvern Patriarch : Shipwreck Peak <<wp:Shipwreck Peak Waypoint>>"
+              "text": "Matriarche vouivre : Campement du Pacte <<wp:Pact Encampment Waypoint>> | Patriarche vouivre : Pic de l'épave <<wp:Shipwreck Peak Waypoint>>"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Méta du Bassin aurique (Tarir) bientôt ! Rejoignez l'escouade, rendez-vous à Forgotten City <<wp:Forgotten City Waypoint>>."
+              "text": "Méta du Bassin aurique (Tarir) bientôt ! Rejoignez l'escouade, rendez-vous à la Cité des Oubliés <<wp:Forgotten City Waypoint>>."
             }
           ]
         },
@@ -112,7 +112,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Pylônes terminés ! Faites les épreuves de l'Enchanted Armor aux avant-postes, puis allez à votre porte."
+              "text": "Pylônes terminés ! Faites les épreuves de l'armure enchantée aux avant-postes, puis allez à votre porte."
             }
           ]
         },
@@ -156,7 +156,7 @@
     },
     {
       "map": "td",
-      "name": "Profondeurs verdoyantes : Chak Gerent",
+      "name": "Profondeurs verdoyantes : Régent chak",
       "pages": [
         "Against the Chak Gerent",
         "Rata Novus Lane",
@@ -167,7 +167,7 @@
       "schedule": [
         {
           "segment": 2,
-          "label": "Chak Gerent"
+          "label": "Régent chak"
         }
       ],
       "steps": [
@@ -176,7 +176,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Chak Gerent des Profondeurs verdoyantes bientôt ! Rejoignez l'escouade : quatre voies (Rata Novus, Nuhoch, Ogre, SCAR), environ 15 par voie."
+              "text": "Régent chak des Profondeurs verdoyantes bientôt ! Rejoignez l'escouade : quatre voies (Rata Novus, Nuhochs, Ogres, B.R.U.T.A.L.), environ 15 par voie."
             }
           ]
         },
@@ -189,16 +189,16 @@
             },
             {
               "channel": "squad",
-              "text": "Voies : Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogre <<wp:Ogre Camp Waypoint>> SCAR <<wp:SCAR Camp Waypoint>>"
+              "text": "Voies : Rata Novus <<wp:Rata Novus Waypoint>> Nuhochs <<wp:Teku Nuhoch Waypoint>> Ogres <<wp:Ogre Camp Waypoint>> B.R.U.T.A.L. <<wp:SCAR Camp Waypoint>>"
             }
           ]
         },
         {
-          "name": "Attirer le Gerent",
+          "name": "Attirer le régent",
           "lines": [
             {
               "channel": "squad",
-              "text": "Faites sortir le Gerent : Ogre casse les œufs, Nuhoch écrase les nodules, Rata Novus alimente les golems, SCAR défend le Megathumper. Quelques-uns par voie bloquent les Chak du canon."
+              "text": "Attirez le régent : Ogres, cassez les œufs ; Nuhochs, écrasez les nodules ; Rata Novus, alimentez les golems ; B.R.U.T.A.L., défendez la mégatourelle. Quelques-uns par voie bloquent les Chak."
             }
           ]
         },
@@ -207,7 +207,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Le Gerent est là pendant 3 minutes : tous les dégâts sur lui ! Attention aux reculs et restez hors des nuages violets."
+              "text": "Le régent est là pendant 3 minutes : envoyez tous les dégâts ! Attention aux reculs et restez hors des nuages violets."
             }
           ]
         },
@@ -216,7 +216,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Chak Gerent abattu ! Le portail vers le Repli du dragon près de la Confluence des lignes de force reste ouvert un moment. Merci à tous !"
+              "text": "Régent chak abattu ! Le portail vers le Repli du dragon près de la Confluence des lignes de force reste ouvert un moment. Merci à tous !"
             }
           ]
         }
@@ -254,7 +254,7 @@
             },
             {
               "channel": "squad",
-              "text": "Nord : Campement de base du Pacte <<wp:Pact Base Camp Waypoint>> Centre et Sud : Pact Base Camp Southern <<wp:Pact Base Camp Southern Waypoint>>"
+              "text": "Nord : Campement de base du Pacte <<wp:Pact Base Camp Waypoint>> Centre et Sud : Campement de base du Pacte (sud) <<wp:Pact Base Camp Southern Waypoint>>"
             }
           ]
         },
@@ -263,7 +263,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escortez les troupes au camp suivant et tuez le Mordrem Spitfire. Quand le commandant de la voie arrive, tuez-le avant qu'il atteigne les troupes."
+              "text": "Escortez les troupes au camp suivant et tuez le crachefeu mordrem. Quand le commandant de la voie arrive, tuez-le avant qu'il atteigne les troupes."
             }
           ]
         },
@@ -272,7 +272,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Aux Blighting Towers : un petit groupe sur le boss, les autres tournent autour et gardent les 3 Ley Energy Collectors détruits. Le boss est immunisé si l'un d'eux est debout."
+              "text": "Aux Tours viciées : un petit groupe sur le boss, les autres tournent autour et gardent les 3 Ley Energy Collectors détruits. Le boss est immunisé si l'un d'eux est debout."
             }
           ]
         },
@@ -281,7 +281,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Mouth of Mordremoth ! Répartissez-vous sur les îlots : cassez les Disruption Pods et la végétation, frappez la tête et le corps."
+              "text": "La Gueule de Mordremoth ! Répartissez-vous sur les îlots : cassez les cosses de perturbation et la végétation, frappez la tête et le corps."
             }
           ]
         },
@@ -290,7 +290,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Il mord une plateforme ! Un groupe l'étourdit, les autres prennent les mortiers de l'hélico écrasé et le bombardent d'en haut."
+              "text": "Elle mord une plateforme ! Un groupe l'étourdit, les autres prennent les mortiers de l'hélico écrasé et la bombardent d'en haut."
             }
           ]
         },
@@ -308,7 +308,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Le Mouth of Mordremoth est abattu ! Prenez les coffres, la carte ferme dans 25 minutes. Merci à tous !"
+              "text": "La Gueule de Mordremoth est vaincue ! Prenez les coffres, la carte ferme dans 25 minutes. Merci à tous !"
             }
           ]
         }

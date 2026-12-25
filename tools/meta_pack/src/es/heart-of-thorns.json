@@ -25,7 +25,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Meta nocturna de Umbral Verdeante pronto! Al escuadrón. Punto de reunión: Pact Encampment <<wp:Pact Encampment Waypoint>>."
+              "text": "¡Meta nocturna de Umbral Verdeante pronto! Al escuadrón. Punto de reunión: Campamento del Pacto <<wp:Pact Encampment Waypoint>>."
             }
           ]
         },
@@ -34,7 +34,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Ya es de noche: repartirse en grupos pequeños. Mantener y mejorar los puntos, escoltar soldados, traer Pact Supplies y recuperar los que tomen los Mordrem."
+              "text": "Ya es de noche: repartirse en grupos pequeños. Mantener y mejorar los puntos, escoltar soldados, traer suministros del Pacto y recuperar los que tomen los Mordrem."
             }
           ]
         },
@@ -48,15 +48,15 @@
           ]
         },
         {
-          "name": "Jefes: rutas",
+          "name": "Jefes: puntos",
           "lines": [
             {
               "channel": "squad",
-              "text": "Gwyllion: Faren's Flyer <<wp:Faren's Flyer Waypoint>> | Cotoni y Huetzi: Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Tetrad: Mellaggan's Valor <<wp:Mellaggan's Valor Waypoint>>"
+              "text": "Gwyllion: Nave de Faren <<wp:Faren's Flyer Waypoint>> | Cotoni y Huetzi: Jaka Itzel <<wp:Jaka Itzel Waypoint>> | Cuatro campeones: Valor de Mellaggan <<wp:Mellaggan's Valor Waypoint>>"
             },
             {
               "channel": "squad",
-              "text": "Matriarca de los guivernos: Pact Encampment <<wp:Pact Encampment Waypoint>> | Patriarca guiverno: Shipwreck Peak <<wp:Shipwreck Peak Waypoint>>"
+              "text": "Matriarca de los guivernos: Campamento del Pacto <<wp:Pact Encampment Waypoint>> | Patriarca guiverno: Pico de la Catástrofe <<wp:Shipwreck Peak Waypoint>>"
             }
           ]
         },
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Meta del Valle Áurico (Tarir) pronto! Al escuadrón. Punto de reunión: Forgotten City <<wp:Forgotten City Waypoint>>."
+              "text": "¡Meta del Valle Áurico (Tarir) pronto! Al escuadrón. Punto de reunión: Ciudad de los Olvidados <<wp:Forgotten City Waypoint>>."
             }
           ]
         },
@@ -112,7 +112,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Pilones listos! Hacer los desafíos de la Armadura encantada en las avanzadillas y después ir a la puerta elegida."
+              "text": "¡Pilones listos! Hacer los desafíos de la armadura encantada en las avanzadillas y después ir a la puerta elegida."
             }
           ]
         },
@@ -130,7 +130,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Norte: rociadores de herbicida y torretas. Este: planear y soltar Exalted Bombs. Sur: mover los Exalted Explosives (empujes, lanzamientos o tirones). Oeste: ser Esporofito."
+              "text": "Norte: rociadores de herbicida y torretas. Este: planear y soltar Exalted Bombs. Sur: mover los Exalted Explosives (empujes, lanzamientos o tirones). Oeste: hacerse Esporofito."
             }
           ]
         },
@@ -156,7 +156,7 @@
     },
     {
       "map": "td",
-      "name": "Profundidades Enredadas: Chak Gerent",
+      "name": "Profundidades Enredadas: Regente chak",
       "pages": [
         "Against the Chak Gerent",
         "Rata Novus Lane",
@@ -167,7 +167,7 @@
       "schedule": [
         {
           "segment": 2,
-          "label": "Chak Gerent"
+          "label": "Regente chak"
         }
       ],
       "steps": [
@@ -176,7 +176,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Chak Gerent de Profundidades Enredadas pronto! Al escuadrón: cuatro carriles (Rata Novus, Nuhoch, Ogre, SCAR), unas 15 personas cada uno."
+              "text": "¡Regente chak de Profundidades Enredadas pronto! Al escuadrón: cuatro carriles (Rata Novus, Nuhoch, Ogros, RACE), unas 15 personas cada uno."
             }
           ]
         },
@@ -189,16 +189,16 @@
             },
             {
               "channel": "squad",
-              "text": "Carriles: Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogre <<wp:Ogre Camp Waypoint>> SCAR <<wp:SCAR Camp Waypoint>>"
+              "text": "Carriles: Rata Novus <<wp:Rata Novus Waypoint>> Nuhoch <<wp:Teku Nuhoch Waypoint>> Ogros <<wp:Ogre Camp Waypoint>> RACE <<wp:SCAR Camp Waypoint>>"
             }
           ]
         },
         {
-          "name": "Atraer al Gerent",
+          "name": "Atraer al regente",
           "lines": [
             {
               "channel": "squad",
-              "text": "Hacer salir al Gerent: Ogre rompe huevos, Nuhoch pisa nódulos, Rata Novus alimenta los gólems, SCAR defiende el Megathumper. Unos pocos por carril paran a los Chak del cañón."
+              "text": "Hacer salir al regente: Ogros rompen huevos, Nuhoch pisan nódulos, Rata Novus alimenta los gólems, RACE defiende el megaazotador. Unos pocos por carril paran a los chak del cañón."
             }
           ]
         },
@@ -207,7 +207,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "El Gerent sale 3 minutos: ¡todo el daño sobre él! Cuidado con los empujes y hay que evitar las nubes moradas."
+              "text": "El regente sale 3 minutos: ¡todo el daño sobre él! Cuidado con los empujes y hay que evitar las nubes moradas."
             }
           ]
         },
@@ -216,7 +216,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Chak Gerent abatido! El portal a Defensa del Dragón cerca de la Confluencia de Líneas Ley se abre un rato. ¡Gracias a todos!"
+              "text": "¡Regente chak abatido! El portal a Defensa del Dragón cerca de la Confluencia de Líneas Ley se abre un rato. ¡Gracias a todos!"
             }
           ]
         }
@@ -254,7 +254,7 @@
             },
             {
               "channel": "squad",
-              "text": "Norte: Campamento Base del Pacto <<wp:Pact Base Camp Waypoint>> Centro y Sur: Pact Base Camp Southern <<wp:Pact Base Camp Southern Waypoint>>"
+              "text": "Norte: Campamento Base del Pacto <<wp:Pact Base Camp Waypoint>> Centro y Sur: Campamento Base del Pacto (sur) <<wp:Pact Base Camp Southern Waypoint>>"
             }
           ]
         },
@@ -263,7 +263,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Escoltar las tropas al siguiente campamento y matar al Mordrem Spitfire. Si llega el comandante del carril, matarlo antes de que alcance a las tropas."
+              "text": "Escoltar las tropas al siguiente campamento y matar al escupefuego mordrem. Si llega el comandante del carril, matarlo antes de que alcance a las tropas."
             }
           ]
         },
@@ -272,30 +272,30 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "En las Blighting Towers: un grupo pequeño al jefe, el resto rodea la torre y mantiene derribados los 3 Ley Energy Collectors. Mientras haya uno, el jefe es inmune."
+              "text": "En las Torres Infecciosas: un grupo pequeño al jefe, el resto rodea la torre y mantiene derribados los 3 Ley Energy Collectors. Mientras haya uno, el jefe es inmune."
             }
           ]
         },
         {
-          "name": "Fauces: islas",
+          "name": "Boca: islas",
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Mouth of Mordremoth! Hay que repartirse por las islas: romper las Disruption Pods y la maleza, golpear cabeza y cuerpo."
+              "text": "¡La Boca de Mordremoth! Hay que repartirse por las islas: romper las vainas de interrupción y la maleza, golpear cabeza y cuerpo."
             }
           ]
         },
         {
-          "name": "Fauces: morteros",
+          "name": "Boca: morteros",
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Muerde una plataforma! Un grupo lo aturde, el resto toma morteros del helicóptero estrellado y lo bombardea desde arriba."
+              "text": "¡Muerde una plataforma! Un grupo la aturde, el resto toma morteros del helicóptero estrellado y la bombardea desde arriba."
             }
           ]
         },
         {
-          "name": "Fauces: anillos",
+          "name": "Boca: anillos",
           "lines": [
             {
               "channel": "squad",
@@ -308,7 +308,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡El Mouth of Mordremoth ha caído! A por los cofres, el mapa se cierra en 25 minutos. ¡Gracias a todos!"
+              "text": "¡La Boca de Mordremoth ha caído! A por los cofres, el mapa se cierra en 25 minutos. ¡Gracias a todos!"
             }
           ]
         }

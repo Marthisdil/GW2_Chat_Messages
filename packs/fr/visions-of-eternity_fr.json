@@ -17,28 +17,28 @@
                                         "children":  [
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "8bb69b6d539df847",
-                                                             "name":  "Rive aux épaves : Hammerhart Rumble",
+                                                             "id":  "c02f170c042b06f7",
+                                                             "name":  "Rive aux épaves : Bagarre des Cerf-marteau",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1595
                                                                          ],
-                                                             "chain_note":  "Pack Visions of Eternity (FR) : Rive aux épaves : Hammerhart Rumble (Rive aux épaves, carte 1595).\nDébut (UTC): 00:40 02:40 04:40 06:40 08:40 10:40 12:40 14:40 16:40 18:40 20:40 22:40\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Hammerhart Rumble! 3221796, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Pack Visions of Eternity (FR) : Rive aux épaves : Bagarre des Cerf-marteau (Rive aux épaves, carte 1595).\nDébut (UTC): 00:40 02:40 04:40 06:40 08:40 10:40 12:40 14:40 16:40 18:40 20:40 22:40\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Hammerhart Rumble! 3221796, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "3906e5c440c264de",
+                                                                                  "id":  "7c43919a6819a9eb",
                                                                                   "name":  "Rassemblement",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Hammerhart Rumble bientôt aux Vallons sinueux ! Rejoignez l'escouade à Pub Canach [&BJEPAAA=] Le téléporteur \"Found\" dans la réserve du pub vous y mène vite."
+                                                                                                    "message":  "Bagarre des Cerf-marteau bientôt aux Vallons sinueux ! Rejoignez l'escouade au Pub Canach [&BJEPAAA=] Le téléporteur \"Found\" dans la réserve du pub vous y mène vite."
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "b2ccd768fd0ea08c",
+                                                                                  "id":  "3d8c206fe8b1c7b5",
                                                                                   "name":  "Polarité",
                                                                                   "lines":  [
                                                                                                 {
@@ -50,7 +50,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "f8cfaf4816a8e757",
+                                                                                  "id":  "5d65eb7b0d3e4b70",
                                                                                   "name":  "Échanges",
                                                                                   "lines":  [
                                                                                                 {
@@ -62,7 +62,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "aa736833ae0f4f6c",
+                                                                                  "id":  "1e3b28de3ee17dfd",
                                                                                   "name":  "Dernier combat",
                                                                                   "lines":  [
                                                                                                 {
@@ -74,12 +74,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e3bfe4d78e741812",
+                                                                                  "id":  "d828fdcfec67e864",
                                                                                   "name":  "Merci",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Les Hammerharts sont vaincus ! Merci à tous !",
+                                                                                                    "message":  "Les Cerf-marteau sont vaincus ! Merci à tous !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1593
                                                                          ],
-                                                             "chain_note":  "Pack Visions of Eternity (FR) : Bois étoilé : Secrets du Bois (Bois étoilé, carte 1593).\nDébut (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Secrets of the Weald 3221797, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Pack Visions of Eternity (FR) : Bois étoilé : Secrets du Bois (Bois étoilé, carte 1593).\nDébut (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Secrets of the Weald 3221797, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -103,7 +103,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Secrets du Bois bientôt au Cloître des étoiles ! Rejoignez l'escouade à Priory Expedition [&BJ4PAAA=]"
+                                                                                                    "message":  "Secrets du Bois bientôt au Cloître des étoiles ! Rejoignez l'escouade à l'expédition du Prieuré [&BJ4PAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1622
                                                                          ],
-                                                             "chain_note":  "Pack Visions of Eternity (FR) : Jardin de l'éternité : Shackles of the Ancients (Jardin de l'éternité, carte 1622).\nDébut (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Shackles of the Ancients 3221798, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Pack Visions of Eternity (FR) : Jardin de l'éternité : Shackles of the Ancients (Jardin de l'éternité, carte 1622).\nDébut (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Shackles of the Ancients 3221798, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1633
                                                                          ],
-                                                             "chain_note":  "Pack Visions of Eternity (FR) : Crevasses aux sources des lignes de force : Depths of Cruelty (Crevasses aux sources des lignes de force, carte 1633).\nDébut (UTC): 02:00 05:00 08:00 11:00 14:00 17:00 20:00 23:00\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Depths of Cruelty 3221795, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Pack Visions of Eternity (FR) : Crevasses aux sources des lignes de force : Depths of Cruelty (Crevasses aux sources des lignes de force, carte 1633).\nDébut (UTC): 02:00 05:00 08:00 11:00 14:00 17:00 20:00 23:00\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Depths of Cruelty 3221795, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",

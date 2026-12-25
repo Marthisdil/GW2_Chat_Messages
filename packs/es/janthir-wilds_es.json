@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1550
                                                                          ],
-                                                             "chain_note":  "Paquete Janthir Wilds (ES): Costas Bajas: Campos de Lucha de Sabuesos (Costas Bajas, mapa 1550).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Sleuth Brawlfields 2906827, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paquete Janthir Wilds (ES): Costas Bajas: Campos de Lucha de Sabuesos (Costas Bajas, mapa 1550).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Sleuth Brawlfields 2906827, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -67,7 +67,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Barbed Vale entra en la arena: ¡a demostrar el temple!",
+                                                                                                    "message":  "Valle Espinado entra en la arena: ¡a demostrar el temple!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1554
                                                                          ],
-                                                             "chain_note":  "Paquete Janthir Wilds (ES): Janthir Syntri: De Niebla y monstruos (Janthir Syntri, mapa 1554).\nInicio (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Of Mists and Monsters 3210976, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paquete Janthir Wilds (ES): Janthir Syntri: De Niebla y monstruos (Janthir Syntri, mapa 1554).\nInicio (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Of Mists and Monsters 3210976, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Paquete Janthir Wilds (ES): Yermos de Pavesas de Niebla: Valle de la Agonía (Yermos de Pavesas de Niebla, mapa 1575).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Survey: Into the Valley of Agony 2947880, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paquete Janthir Wilds (ES): Yermos de Pavesas de Niebla: Valle de la Agonía (Yermos de Pavesas de Niebla, mapa 1575).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Survey: Into the Valley of Agony 2947880, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -189,7 +189,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Recoger energía de las Nieblas de los enemigos caídos, lanzarla al constructo de jade y escoltarlo por el valle.",
+                                                                                                    "message":  "Recoger energía de las Nieblas de los enemigos caídos, lanzarla al ensamblaje de jade y escoltarlo por el valle.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -201,7 +201,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Según la cadena: sobrecargar el constructo, mantenerlo vivo ante los titanes o derrotar a Yagon y al constructo capturado.",
+                                                                                                    "message":  "Según la cadena: sobrecargar el ensamblaje, mantenerlo vivo ante los titanes o derrotar a Yagon y al ensamblaje capturado.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -228,7 +228,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Paquete Janthir Wilds (ES): Yermos de Pavesas de Niebla: Paso del Espectro (Yermos de Pavesas de Niebla, mapa 1575).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Survey: Wraith's Pass 3037218, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paquete Janthir Wilds (ES): Yermos de Pavesas de Niebla: Paso del Espectro (Yermos de Pavesas de Niebla, mapa 1575).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Survey: Wraith's Pass 3037218, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -303,7 +303,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Paquete Janthir Wilds (ES): Yermos de Pavesas de Niebla: Corredor del Fenómeno Sangre (Yermos de Pavesas de Niebla, mapa 1575).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Survey: The Blood Phenom's Corridor 2950408, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paquete Janthir Wilds (ES): Yermos de Pavesas de Niebla: Corredor del Fenómeno Sangre (Yermos de Pavesas de Niebla, mapa 1575).\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: Survey: The Blood Phenom's Corridor 2950408, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -327,7 +327,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escolta a la erudita del Priorato Ciana a las ruinas del sur.",
+                                                                                                    "message":  "Escoltar a la erudita del Priorato Ciana a las ruinas del sur.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -351,7 +351,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "¡Impide que Manikaz complete su ritual!",
+                                                                                                    "message":  "¡Impedir que Manikaz complete su ritual!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -378,7 +378,7 @@
                                                              "map_ids":  [
                                                                              1574
                                                                          ],
-                                                             "chain_note":  "Paquete Janthir Wilds (ES): Bava Nisos: Un viaje titánico (Bava Nisos, mapa 1574).\nInicio (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: A Titanic Voyage 3158862, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:17 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Paquete Janthir Wilds (ES): Bava Nisos: Un viaje titánico (Bava Nisos, mapa 1574).\nInicio (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nDatos de la Guild Wars 2 Wiki (wiki.guildwars2.com) y de la API de GW2; textos escritos para este paquete, no copiados. Traducción automática.\nRevisiones de la wiki: A Titanic Voyage 3158862, datos del temporizador de eventos 3217039.\nCreado el 2026-12-25 03:39 UTC con tools/meta_pack (datos leídos el 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -398,7 +398,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Alimentar el hechizo de Livia con energía de engendros de titán, perseguirla dentro del titán y vencer a Lextalion el Despiadado.",
+                                                                                                    "message":  "Alimentar el hechizo de Livia con energía de la prole del titán, perseguirla dentro del titán y vencer a Lextalion el Despiadado.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -422,7 +422,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Romper las membranas: daño de asedio con turtle o skyscale, o derribar escombros con la cadena de la garrabélica.",
+                                                                                                    "message":  "Romper las membranas: daño de asedio con tortuga o escamaceleste, o derribar escombros con la cadena de la garrabélica.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -434,7 +434,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Atacar el North Lung, el corazón titánico y el South Lung antes de que la Agonía espectral inunde el cuerpo.",
+                                                                                                    "message":  "Atacar el pulmón del norte, el corazón titánico y el pulmón del sur antes de que la Agonía espectral inunde el cuerpo.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

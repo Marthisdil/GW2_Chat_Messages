@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1550
                                                                          ],
-                                                             "chain_note":  "Pack Janthir Wilds (FR) : Côte des basses terres : Sleuth Brawlfields (Côte des basses terres, carte 1550).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Sleuth Brawlfields 2906827, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Côte des basses terres : Sleuth Brawlfields (Côte des basses terres, carte 1550).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Sleuth Brawlfields 2906827, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -62,8 +62,8 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "43e29c124485f09b",
-                                                                                  "name":  "Finale",
+                                                                                  "id":  "74a5ee3f90b19f46",
+                                                                                  "name":  "Final",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1554
                                                                          ],
-                                                             "chain_note":  "Pack Janthir Wilds (FR) : Syntri de Janthir : Of Mists and Monsters (Syntri de Janthir, carte 1554).\nDébut (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Of Mists and Monsters 3210976, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Syntri de Janthir : Of Mists and Monsters (Syntri de Janthir, carte 1554).\nDébut (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Of Mists and Monsters 3210976, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Vallée de l'agonie (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: Into the Valley of Agony 2947880, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Vallée de l'agonie (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: Into the Valley of Agony 2947880, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -185,7 +185,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Récupérez l'énergie des Brumes des ennemis vaincus, jetez-la dans la construction de jade, puis escortez-la dans la vallée.",
+                                                                                                    "message":  "Récupérez l'énergie des Brumes des ennemis vaincus, jetez-la dans la sentinelle de jade, puis escortez-la dans la vallée.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -197,7 +197,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Selon la chaîne : surchargez la construction, gardez-la en vie face aux titans, ou battez Yagon et la construction capturée.",
+                                                                                                    "message":  "Selon la chaîne : surchargez la sentinelle, gardez-la en vie face aux titans, ou battez Yagon et la sentinelle capturée.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -209,7 +209,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "L'agonie spectrale est passée pour l'instant. Merci à tous !",
+                                                                                                    "message":  "La Spectral Agony est passée pour l'instant. Merci à tous !",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -224,7 +224,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Wraith's Pass (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: Wraith's Pass 3037218, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Wraith's Pass (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: Wraith's Pass 3037218, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -251,8 +251,8 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "59de42387620a0c8",
-                                                                                  "name":  "Traque",
+                                                                                  "id":  "ff94f5c4f98bed76",
+                                                                                  "name":  "Marche",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -295,7 +295,7 @@
                                                              "map_ids":  [
                                                                              1575
                                                                          ],
-                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Blood Phenom's Corridor (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: The Blood Phenom's Corridor 2950408, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Landes de Feu-de-Brume : Blood Phenom's Corridor (Landes de Feu-de-Brume, carte 1575).\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : Survey: The Blood Phenom's Corridor 2950408, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -315,7 +315,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Escortez la Priory Scholar Ciana jusqu'aux ruines du sud.",
+                                                                                                    "message":  "Escortez l'érudite Ciana du Prieuré jusqu'aux ruines du sud.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -366,7 +366,7 @@
                                                              "map_ids":  [
                                                                              1574
                                                                          ],
-                                                             "chain_note":  "Pack Janthir Wilds (FR) : Bava Nisos : A Titanic Voyage (Bava Nisos, carte 1574).\nDébut (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Titanic Voyage 3158862, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:16 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
+                                                             "chain_note":  "Pack Janthir Wilds (FR) : Bava Nisos : A Titanic Voyage (Bava Nisos, carte 1574).\nDébut (UTC): 01:20 03:20 05:20 07:20 09:20 11:20 13:20 15:20 17:20 19:20 21:20 23:20\nFaits tirés du Guild Wars 2 Wiki (wiki.guildwars2.com) et de l'API GW2 ; textes écrits pour ce pack, non copiés. Traduction automatique.\nRévisions du wiki : A Titanic Voyage 3158862, données du minuteur d'événements 3217039.\nCréé le 2026-12-25 03:39 UTC avec tools/meta_pack (faits lus le 2026-12-23 03:51 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",

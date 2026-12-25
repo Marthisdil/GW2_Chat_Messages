@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              15
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Königintal: Schatten-Behemoth (Königintal, Karte 15).\nBeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Shadow Behemoth 3029864, Defeat the shadow behemoth 3006237, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Königintal: Schatten-Behemoth (Königintal, Karte 15).\nBeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Shadow Behemoth 3029864, Defeat the shadow behemoth 3006237, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -32,7 +32,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Schatten-Behemoth im Königintal! Kommt in den Trupp am Gottlosen Sumpf, Wegmarke Swamplost Haven [&BPcAAAA=]"
+                                                                                                    "message":  "Bald Schatten-Behemoth im Königintal! Kommt in den Trupp im Gottlosen Sumpf, Wegmarke Sumpf-Freistatt [&BPcAAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -43,7 +43,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Solange seine Underworld-Portale stehen, ist er unverwundbar: Zerstört alle. Sie kommen zu Beginn und erneut bei 75, 50 und 25% Leben, jedes Mal mehr.",
+                                                                                                    "message":  "Solange seine Unterwelt-Portale stehen, ist er unverwundbar: Zerstört alle. Sie kommen zu Beginn und erneut bei 75, 50 und 25% Leben, jedes Mal mehr.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -55,7 +55,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Jetzt draufhauen! Fernkampf hilft, wenn er sich aufrichtet. Bleibt aus den Giftfeldern und dem lila Nebel an seinem Fuß.",
+                                                                                                    "message":  "Jetzt draufhauen! Fernkampf hilft, wenn er sich aufrichtet. Raus aus den Giftfeldern und dem lila Nebel an seinem Fuß.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -67,7 +67,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Schatten-Behemoth ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Schatten-Behemoth ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -82,7 +82,7 @@
                                                              "map_ids":  [
                                                                              35
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Provinz Metrica: Feuer-Elementar (Provinz Metrica, Karte 35).\nBeginn (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Fire Elemental 3120381, Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core 3175959, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Provinz Metrica: Feuer-Elementar (Provinz Metrica, Karte 35).\nBeginn (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Fire Elemental 3120381, Destroy the fire elemental created from chaotic energy fusing with the C.L.E.A.N. 5000's energy core 3175959, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -91,7 +91,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Feuer-Elementar in der Provinz Metrica! Kommt in den Trupp am Thaumanova-Reaktor, Wegmarke Muridian [&BEcAAAA=]"
+                                                                                                    "message":  "Bald Feuer-Elementar in der Provinz Metrica! Kommt in den Trupp am Thaumanova-Reaktor, Wegmarke Muridianisches Hochland [&BEcAAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Feuer-Elementar ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Feuer-Elementar ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -141,7 +141,7 @@
                                                              "map_ids":  [
                                                                              34
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Caledon-Wald: Großer Dschungelwurm (Caledon-Wald, Karte 34).\nBeginn (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Great Jungle Wurm 3193454, Defeat the great jungle wurm 3198917, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Caledon-Wald: Großer Dschungelwurm (Caledon-Wald, Karte 34).\nBeginn (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Great Jungle Wurm 3193454, Defeat the great jungle wurm 3198917, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -150,14 +150,14 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Großer Dschungelwurm im Caledon-Wald! Kommt in den Trupp am Bergsuhlensumpf, Wegmarke Twilight Arbor [&BEEFAAA=]"
+                                                                                                    "message":  "Bald Großer Dschungelwurm im Caledon-Wald! Kommt in den Trupp im Bergsuhlensumpf, Wegmarke Zwielichtgarten [&BEEFAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "74941fb9cd61ad49",
-                                                                                  "name":  "Hülsen",
+                                                                                  "id":  "0e2fcd3d304a4be5",
+                                                                                  "name":  "Husks",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -185,7 +185,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Große Dschungelwurm ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Große Dschungelwurm ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -194,40 +194,40 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "c94dbacf0679560d",
-                                                             "name":  "Wanderer-Hügel: Svanir Shaman Chief",
+                                                             "id":  "91f558629472f06c",
+                                                             "name":  "Wanderer-Hügel: Schamanenoberhaupt der Svanir",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              28
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Wanderer-Hügel: Svanir Shaman Chief (Wanderer-Hügel, Karte 28).\nBeginn (UTC): 00:15 02:15 04:15 06:15 08:15 10:15 12:15 14:15 16:15 18:15 20:15 22:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Champion Svanir Shaman Chief 3029861, Kill the Svanir shaman chief to break his control over the ice elemental 3119651, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Wanderer-Hügel: Schamanenoberhaupt der Svanir (Wanderer-Hügel, Karte 28).\nBeginn (UTC): 00:15 02:15 04:15 06:15 08:15 10:15 12:15 14:15 16:15 18:15 20:15 22:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Champion Svanir Shaman Chief 3029861, Kill the Svanir shaman chief to break his control over the ice elemental 3119651, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "384f6cef4b87c91b",
+                                                                                  "id":  "34685fa9103a3ca3",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Svanir Shaman Chief in den Wanderer-Hügeln! Kommt in den Trupp, Wegmarke Krennak's Homestead [&BMIDAAA=]"
+                                                                                                    "message":  "Bald Schamanenoberhaupt der Svanir in den Wanderer-Hügeln! Kommt in den Trupp, Wegmarke Krennaks Gehöft [&BMIDAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e1501ecdc587766d",
+                                                                                  "id":  "bfb40e9c4c83d7d2",
                                                                                   "name":  "Kampf",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Weicht dem Froststrahl und fallenden Eiszapfen aus und bleibt aus den Eisstürmen. Er stürmt herum, also folgt ihm.",
+                                                                                                    "message":  "Weicht dem Froststrahl und fallenden Eiszapfen aus und bleibt den Eisstürmen fern. Er stürmt herum, also folgt ihm.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "4d46ae4e5dc8d859",
+                                                                                  "id":  "651bb01c082c6f9a",
                                                                                   "name":  "Goliath",
                                                                                   "lines":  [
                                                                                                 {
@@ -239,12 +239,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "be6691a43bdc1d69",
+                                                                                  "id":  "eae8f730e6757903",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Shaman Chief ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Schamanenoberhaupt ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -259,7 +259,7 @@
                                                              "map_ids":  [
                                                                              17
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Harathi-Hinterland: Modniir Ulgoth (Harathi-Hinterland, Karte 17).\nBeginn (UTC): 01:30 04:30 07:30 10:30 13:30 16:30 19:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Modniir Ulgoth 3217570, Defeat Ulgoth the Modniir and his minions 3087406, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Harathi-Hinterland: Modniir Ulgoth (Harathi-Hinterland, Karte 17).\nBeginn (UTC): 01:30 04:30 07:30 10:30 13:30 16:30 19:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Modniir Ulgoth 3217570, Defeat Ulgoth the Modniir and his minions 3087406, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -268,7 +268,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Modniir Ulgoth im Harathi-Hinterland! Kommt in den Trupp, Wegmarke Junction Camp [&BLAAAAA=]"
+                                                                                                    "message":  "Bald Modniir Ulgoth im Harathi-Hinterland! Kommt in den Trupp, Wegmarke Knotenpunkt-Lager [&BLAAAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -303,7 +303,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Ulgoth ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Ulgoth ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -318,7 +318,7 @@
                                                              "map_ids":  [
                                                                              73
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Blutstrom-Küste: Taidha Covington (Blutstrom-Küste, Karte 73).\nBeginn (UTC): 00:00 03:00 06:00 09:00 12:00 15:00 18:00 21:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Admiral Taidha Covington 3194960, Kill Admiral Taidha Covington 3119650, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Blutstrom-Küste: Taidha Covington (Blutstrom-Küste, Karte 73).\nBeginn (UTC): 00:00 03:00 06:00 09:00 12:00 15:00 18:00 21:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Admiral Taidha Covington 3194960, Kill Admiral Taidha Covington 3119650, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -338,19 +338,19 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet die Piraten und Geschütze um sie herum. Achtet auf ihren Kanonen-Niederschlag und steht nicht in ihrem Schwarzpulver.",
+                                                                                                    "message":  "Tötet die Piraten und Geschütze um sie herum. Achtet auf ihren Kanonenschlag, der euch umwirft, und steht nicht in ihrem Schwarzpulver.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "20e402ac3ca6dbe7",
-                                                                                  "name":  "Einholen",
+                                                                                  "id":  "e0a927b5930b640c",
+                                                                                  "name":  "Heranziehen",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Wenn sie Spieler einholt, reflektiert sie Projektile: Fernkampf zurückhalten, bis es vorbei ist.",
+                                                                                                    "message":  "Wenn sie Spieler heranzieht, reflektiert sie Projektile: Fernkampf zurückhalten, bis es vorbei ist.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -362,7 +362,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Taidha ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Taidha ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -377,7 +377,7 @@
                                                              "map_ids":  [
                                                                              20
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Flammenkamm-Steppe: Der Zerschmetterer (Flammenkamm-Steppe, Karte 20).\nBeginn (UTC): 01:00 04:00 07:00 10:00 13:00 16:00 19:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Shatterer 3203297, Slay the Shatterer 3203298, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Flammenkamm-Steppe: Der Zerschmetterer (Flammenkamm-Steppe, Karte 20).\nBeginn (UTC): 01:00 04:00 07:00 10:00 13:00 16:00 19:00 22:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Shatterer 3203297, Slay the Shatterer 3203298, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -386,7 +386,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Der Zerschmetterer in der Flammenkamm-Steppe! Kommt in den Trupp beim Tiefland-Brand [&BE4DAAA=]"
+                                                                                                    "message":  "Bald der Zerschmetterer in der Flammenkamm-Steppe! Kommt in den Trupp beim Tiefland-Brand [&BE4DAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -433,7 +433,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Zerschmetterer ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Zerschmetterer ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -448,7 +448,7 @@
                                                              "map_ids":  [
                                                                              39
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Mahlstromgipfel: Mega-Zerstörer (Mahlstromgipfel, Karte 39).\nBeginn (UTC): 00:30 03:30 06:30 09:30 12:30 15:30 18:30 21:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Megadestroyer 3196055, Kill the megadestroyer before it blows everyone up 3003165, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Mahlstromgipfel: Mega-Zerstörer (Mahlstromgipfel, Karte 39).\nBeginn (UTC): 00:30 03:30 06:30 09:30 12:30 15:30 18:30 21:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Megadestroyer 3196055, Kill the megadestroyer before it blows everyone up 3003165, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -457,7 +457,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Mega-Zerstörer im Mahlstromgipfel! Kommt in den Trupp, Wegmarke Maelstrom's [&BM0CAAA=]"
+                                                                                                    "message":  "Bald Mega-Zerstörer am Mahlstromgipfel! Kommt in den Trupp, Wegmarke Mahlstrom [&BM0CAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -468,7 +468,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Weicht den Lavabrocken aus, wenn er springt, sie sind langsam. 15 Minuten, bis er explodiert, also weiter draufhauen.",
+                                                                                                    "message":  "Weicht den Lavabrocken aus, wenn er springt, sie sind langsam. Ihr habt 15 Minuten, bis er explodiert, also weiter draufhauen.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -492,7 +492,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Mega-Zerstörer ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Mega-Zerstörer ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -507,7 +507,7 @@
                                                              "map_ids":  [
                                                                              39
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Mahlstromgipfel: Golem Typ II (Mahlstromgipfel, Karte 39).\nBeginn (UTC): 02:00 05:00 08:00 11:00 14:00 17:00 20:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Inquest Golem Mark II 3176537, Defeat the Inquest's golem Mark II 3200172, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Mahlstromgipfel: Golem Typ II (Mahlstromgipfel, Karte 39).\nBeginn (UTC): 02:00 05:00 08:00 11:00 14:00 17:00 20:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Inquest Golem Mark II 3176537, Defeat the Inquest's golem Mark II 3200172, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -516,7 +516,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Inquestur-Golem Typ II im Mahlstromgipfel! Kommt in den Trupp, Wegmarke Old Sledge Site [&BNQCAAA=]"
+                                                                                                    "message":  "Bald Inquestur-Golem Typ II am Mahlstromgipfel! Kommt in den Trupp, Wegmarke Alter Hammergrund [&BNQCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -551,7 +551,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Golem ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Golem ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -566,7 +566,7 @@
                                                              "map_ids":  [
                                                                              30
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Eisklamm-Sund: Klaue von Jormag (Eisklamm-Sund, Karte 30).\nBeginn (UTC): 02:30 05:30 08:30 11:30 14:30 17:30 20:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Claw of Jormag 3087458, Defeat the Claw of Jormag 3175242, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Eisklamm-Sund: Klaue von Jormag (Eisklamm-Sund, Karte 30).\nBeginn (UTC): 02:30 05:30 08:30 11:30 14:30 17:30 20:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Claw of Jormag 3087458, Defeat the Claw of Jormag 3175242, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -575,7 +575,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Klaue von Jormag im Eisklamm-Sund! Kommt in den Trupp, Wegmarke Earthshake [&BHoCAAA=]"
+                                                                                                    "message":  "Bald Klaue von Jormag im Eisklamm-Sund! Kommt in den Trupp, Wegmarke Erdbeben [&BHoCAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -610,7 +610,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Klaue von Jormag ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Klaue von Jormag ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -625,7 +625,7 @@
                                                              "map_ids":  [
                                                                              73
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Blutstrom-Küste: Dreifacher Ärger (Blutstrom-Küste, Karte 73).\nBeginn (UTC): 01:00 04:00 08:00 12:30 17:00 20:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Triple Trouble 3190829, Defeat the amber head of the great jungle wurm 3186417, Defeat the cobalt head of the great jungle wurm 3186416, Defeat the crimson head of the great jungle wurm 3186418, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Blutstrom-Küste: Dreifacher Ärger (Blutstrom-Küste, Karte 73).\nBeginn (UTC): 01:00 04:00 08:00 12:30 17:00 20:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Triple Trouble 3190829, Defeat the amber head of the great jungle wurm 3186417, Defeat the cobalt head of the great jungle wurm 3186416, Defeat the crimson head of the great jungle wurm 3186418, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -634,7 +634,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Dreifacher Ärger (drei Würmer) an der Blutstrom-Küste! Kommt in den Trupp bei Firthside Vigil [&BKoBAAA=] Braucht eine große, organisierte Gruppe."
+                                                                                                    "message":  "Bald Dreifacher Ärger (drei Würmer) an der Blutstrom-Küste! Kommt in den Trupp, Wegmarke Wachsame der Fördenmündung [&BKoBAAA=] Braucht eine große, organisierte Gruppe."
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -645,7 +645,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Eskortiert die Kreuzritter zu eurem Wurm: Yipp zu Crimson, Zepp zu Amber, Xutt zu Cobalt. Zerstört unterwegs Eier, bevor sie schlüpfen.",
+                                                                                                    "message":  "Eskortiert die Kreuzritter zu eurem Wurm: Yipp zu Purpur, Zepp zu Bernstein, Xutt zu Kobalt. Zerstört unterwegs Eier, bevor sie schlüpfen.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -657,7 +657,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Crimson: Lauft durch die roten, gelben und blauen Wolken, stellt euch auf den passenden Extraktor, um alle drei zu füllen, dann brennt den Wurm nieder.",
+                                                                                                    "message":  "Purpur: Lauft durch die roten, gelben und blauen Wolken, stellt euch auf den passenden Extraktor, um alle drei zu füllen, dann brennt den Wurm nieder.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -669,7 +669,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Amber: Tötet die Missgeburt, steht im weißen Kreis, lauft zum Wurm, um gefressen zu werden, und harpuniert innen das Pylorische Ventil.",
+                                                                                                    "message":  "Bernstein: Tötet die Missgeburt, steht im weißen Kreis, lauft zum Wurm, um gefressen zu werden, und harpuniert innen das Pylorische Ventil.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -681,7 +681,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Cobalt: Bringt 20 Pulverfässer vom markierten Fassplatz zum Wurm. Nicht zu früh ablegen, sie verschwinden.",
+                                                                                                    "message":  "Kobalt: Bringt 20 Pulverfässer vom markierten Fassplatz zum Wurm. Nicht zu früh ablegen, sie verschwinden.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -693,7 +693,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Alle drei Köpfe innerhalb derselben Minute abschlagen. Wartet auf den Ruf vor eurer letzten Mechanik!",
+                                                                                                    "message":  "Alle drei Köpfe innerhalb derselben Minute abschlagen. Wartet auf das Kommando vor eurer letzten Mechanik!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -705,7 +705,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Köpfe sind oben: Tötet euren Kopf in 2 Minuten, dann durchs Portal nach Firthside Vigil zur Kiste.",
+                                                                                                    "message":  "Die Köpfe sind da: Tötet euren in 2 Minuten, dann durchs Portal zu den Wachsamen der Fördenmündung für eure Kiste.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -717,7 +717,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Alle drei Würmer sind tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Alle drei Würmer sind tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -732,7 +732,7 @@
                                                              "map_ids":  [
                                                                              53
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Funkenschwärmersumpf: Tequatl der Sonnenlose (Funkenschwärmersumpf, Karte 53).\nBeginn (UTC): 00:00 03:00 07:00 11:30 16:00 19:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Tequatl the Sunless 3176236, Defeat Tequatl the Sunless 3160912, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Funkenschwärmersumpf: Tequatl der Sonnenlose (Funkenschwärmersumpf, Karte 53).\nBeginn (UTC): 00:00 03:00 07:00 11:30 16:00 19:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Tequatl the Sunless 3176236, Defeat Tequatl the Sunless 3160912, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -788,7 +788,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Laser gefeuert: Er ist betäubt und nimmt viel mehr Schaden, jetzt alles rein!",
+                                                                                                    "message":  "Laser abgefeuert: Er ist betäubt und nimmt viel mehr Schaden, jetzt alles rein!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -800,7 +800,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tequatl ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Tequatl ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -809,40 +809,40 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "94cd15fa63c3c138",
-                                                             "name":  "Südlicht-Bucht: Karka Queen",
+                                                             "id":  "7af1d74df8538bc9",
+                                                             "name":  "Südlicht-Bucht: Karka-Königin",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              873
                                                                          ],
-                                                             "chain_note":  "Paket Weltbosse (DE): Südlicht-Bucht: Karka Queen (Südlicht-Bucht, Karte 873).\nBeginn (UTC): 02:00 06:00 10:30 15:00 18:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Legendary Karka Queen 3193486, Defeat the Karka Queen threatening the settlements 3137931, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
+                                                             "chain_note":  "Paket Weltbosse (DE): Südlicht-Bucht: Karka-Königin (Südlicht-Bucht, Karte 873).\nBeginn (UTC): 02:00 06:00 10:30 15:00 18:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Legendary Karka Queen 3193486, Defeat the Karka Queen threatening the settlements 3137931, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:44 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "f686879b1c2ea043",
+                                                                                  "id":  "a8abe51c8ce3464b",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Karka Queen in der Südlicht-Bucht! Kommt in den Trupp, Wegmarke Perlen-Inselchen [&BNUGAAA=]"
+                                                                                                    "message":  "Bald Karka-Königin in der Südlicht-Bucht! Kommt in den Trupp, Wegmarke Perlen-Inselchen [&BNUGAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0aee98f6ae053e1f",
+                                                                                  "id":  "d794a45035bdcd08",
                                                                                   "name":  "Siedlungen",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Räumt zuerst die vier Siedlungen: Die Königin erscheint erst, wenn die Lionguard alle hält.",
+                                                                                                    "message":  "Räumt zuerst die vier Siedlungen: Die Königin erscheint erst, wenn die Löwengarde alle hält.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "66e60e606298914d",
+                                                                                  "id":  "2d01ec84700be911",
                                                                                   "name":  "Kampf",
                                                                                   "lines":  [
                                                                                                 {
@@ -854,12 +854,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "5f753a07bf4e37a6",
+                                                                                  "id":  "395266ebaaa3ac3e",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Karka Queen ist tot! Holt eure Kiste. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Karka-Königin ist tot! Holt euch eure Kiste. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

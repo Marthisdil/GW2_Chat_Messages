@@ -5,7 +5,7 @@
   "chains": [
     {
       "map": "ss",
-      "name": "Litoral del Naufragio: Hammerhart Rumble",
+      "name": "Litoral del Naufragio: Reyerta de los Venadoasolador",
       "pages": [
         "Hammerhart Rumble!"
       ],
@@ -21,7 +21,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Hammerhart Rumble pronto en Hondonadas Retorcidas! Al escuadrón en Pub Canach <<wp:Pub Canach Waypoint>> El teletransporte \"Found\" del almacén del pub lleva rápido."
+              "text": "¡Reyerta de los Venadoasolador pronto en Hondonadas Retorcidas! Al escuadrón en la Taberna Canach <<wp:Pub Canach Waypoint>> El teletransportador \"Found\" del almacén de la taberna lleva rápido."
             }
           ]
         },
@@ -30,7 +30,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Jessica y Jimmy comparten una barra de vida. Hay que mirar la carga magnética (más o menos) y tomar el teletransporte correcto: la carga errónea no hace daño."
+              "text": "Jessica y Jimmy comparten una barra de vida. Hay que mirar la carga magnética (más o menos) y tomar el teletransportador correcto: la carga errónea no hace daño."
             }
           ]
         },
@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "¡Los Hammerharts han caído! ¡Gracias a todos!"
+              "text": "¡Los Venadoasolador han caído! ¡Gracias a todos!"
             }
           ]
         }
@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Secretos del bosquezuelo pronto en el Claustro de las Estrellas! Al escuadrón en Priory Expedition <<wp:Priory Expedition Waypoint>>"
+              "text": "¡Secretos del bosquezuelo pronto en el Claustro de las Estrellas! Al escuadrón en la expedición del Priorato <<wp:Priory Expedition Waypoint>>"
             }
           ]
         },
@@ -219,7 +219,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Mantener la grieta mientras otros luchan con el gólem en el Núcleo Navarium. Expulsa la arena al 75% y 50%: hay que relevarse. Todos al 25%."
+              "text": "Mantener la grieta mientras otros luchan con el gólem en el Núcleo Navarium. Al 75% y 50% echa a todos de la arena: hay que relevarse. Todos al 25%."
             }
           ]
         },

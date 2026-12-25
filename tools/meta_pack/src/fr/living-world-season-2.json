@@ -26,7 +26,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Cimesèche, site du crash : rejoignez l'escouade ! Aidez les Zéphyrites à monter leur faveur avant la tempête de sable. Rendez-vous à Prosperity <<wp:Prosperity Waypoint>>"
+              "text": "Cimesèche, site du crash : rejoignez l'escouade ! Aidez les Zéphyrites à monter leur faveur avant la tempête de sable. Rendez-vous à Prospérité <<wp:Prosperity Waypoint>>"
             }
           ]
         },
@@ -70,7 +70,7 @@
     },
     {
       "map": "sw",
-      "name": "Les Contrées sauvages d'argent : Brèche et Vinewrath",
+      "name": "Les Contrées sauvages d'argent : Brèche et Rageliane",
       "pages": [
         "Foothold",
         "The Breach",
@@ -107,11 +107,11 @@
           ]
         },
         {
-          "name": "Vinewrath",
+          "name": "Rageliane",
           "lines": [
             {
               "channel": "squad",
-              "text": "Vinewrath : trois voies égales, protégez les porte-sièges et les caisses de munitions. La voie ouverte (porte rouge) cède en premier."
+              "text": "Rageliane : trois voies égales, protégez les porte-sièges et les caisses de munitions. La voie ouverte (porte rouge) cède en premier."
             }
           ]
         },

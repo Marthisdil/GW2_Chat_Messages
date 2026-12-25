@@ -17,28 +17,28 @@
                                         "children":  [
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "7aca6212dccd076b",
-                                                             "name":  "Strand der Wracks: Hammerhart Rumble",
+                                                             "id":  "84b5d2c4f16a19a8",
+                                                             "name":  "Strand der Wracks: Hammerhart-Krawall",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1595
                                                                          ],
-                                                             "chain_note":  "Paket Visions of Eternity (DE): Strand der Wracks: Hammerhart Rumble (Strand der Wracks, Karte 1595).\nBeginn (UTC): 00:40 02:40 04:40 06:40 08:40 10:40 12:40 14:40 16:40 18:40 20:40 22:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Hammerhart Rumble! 3221796, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Paket Visions of Eternity (DE): Strand der Wracks: Hammerhart-Krawall (Strand der Wracks, Karte 1595).\nBeginn (UTC): 00:40 02:40 04:40 06:40 08:40 10:40 12:40 14:40 16:40 18:40 20:40 22:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Hammerhart Rumble! 3221796, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "2d703ee0ebc0ccec",
+                                                                                  "id":  "d5d8de74a9e22a9b",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Hammerhart Rumble in der Drallsenke! Kommt in den Trupp bei Pub Canach [&BJEPAAA=] Der \"Found\"-Teleporter im Lagerraum des Pubs bringt euch schnell hin."
+                                                                                                    "message":  "Bald Hammerhart-Krawall in der Drallsenke! Kommt in den Trupp bei Canachs Kaschemme [&BJEPAAA=] Der \"Found\"-Teleporter im Lagerraum des Pubs bringt euch schnell hin."
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "74f2454834faabca",
+                                                                                  "id":  "f70e07d2b8f62cb9",
                                                                                   "name":  "Polarität",
                                                                                   "lines":  [
                                                                                                 {
@@ -50,7 +50,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9206dfc9a525470a",
+                                                                                  "id":  "5b3bc806f6f84c5b",
                                                                                   "name":  "Wechsel",
                                                                                   "lines":  [
                                                                                                 {
@@ -62,7 +62,7 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "e81a4ca5283470b8",
+                                                                                  "id":  "b0d762504b7784fc",
                                                                                   "name":  "Letztes Gefecht",
                                                                                   "lines":  [
                                                                                                 {
@@ -74,12 +74,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "3991fb56783adb21",
+                                                                                  "id":  "329a816cf4aab84a",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Hammerharts sind besiegt! Danke, alle zusammen!",
+                                                                                                    "message":  "Die Hammerharts sind besiegt! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1593
                                                                          ],
-                                                             "chain_note":  "Paket Visions of Eternity (DE): Sternenlicht-Gehölz: Secrets of the Weald (Sternenlicht-Gehölz, Karte 1593).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Secrets of the Weald 3221797, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Paket Visions of Eternity (DE): Sternenlicht-Gehölz: Secrets of the Weald (Sternenlicht-Gehölz, Karte 1593).\nBeginn (UTC): 01:40 03:40 05:40 07:40 09:40 11:40 13:40 15:40 17:40 19:40 21:40 23:40\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Secrets of the Weald 3221797, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -103,7 +103,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Secrets of the Weald am Kloster der Sterne! Kommt in den Trupp bei Priory Expedition [&BJ4PAAA=]"
+                                                                                                    "message":  "Bald Secrets of the Weald am Kloster der Sterne! Kommt in den Trupp bei der Abtei-Expedition [&BJ4PAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Secrets of the Weald geschafft! Danke, alle zusammen!",
+                                                                                                    "message":  "Secrets of the Weald geschafft! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1622
                                                                          ],
-                                                             "chain_note":  "Paket Visions of Eternity (DE): Ewigkeitsgarten: Shackles of the Ancients (Ewigkeitsgarten, Karte 1622).\nBeginn (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Shackles of the Ancients 3221798, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Paket Visions of Eternity (DE): Ewigkeitsgarten: Shackles of the Ancients (Ewigkeitsgarten, Karte 1622).\nBeginn (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Shackles of the Ancients 3221798, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -174,7 +174,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Shackles of the Ancients in Ewigkeitsgarten! Kommt in den Trupp, wir sammeln uns in Pilgersruh [&BPwPAAA=]"
+                                                                                                    "message":  "Bald Shackles of the Ancients im Ewigkeitsgarten! Kommt in den Trupp, wir sammeln uns in Pilgersruh [&BPwPAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -221,7 +221,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der All Seer ist bezwungen. Danke, alle zusammen!",
+                                                                                                    "message":  "Der All Seer ist bezwungen. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1633
                                                                          ],
-                                                             "chain_note":  "Paket Visions of Eternity (DE): Leyquellen-Senke: Depths of Cruelty (Leyquellen-Senke, Karte 1633).\nBeginn (UTC): 02:00 05:00 08:00 11:00 14:00 17:00 20:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Depths of Cruelty 3221795, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
+                                                             "chain_note":  "Paket Visions of Eternity (DE): Leyquellen-Senke: Depths of Cruelty (Leyquellen-Senke, Karte 1633).\nBeginn (UTC): 02:00 05:00 08:00 11:00 14:00 17:00 20:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Depths of Cruelty 3221795, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 03:50 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -268,7 +268,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Haltet euren Riss, während die anderen den Golem im Navarium-Kern bekämpfen. Er wirft die Arena bei 75% und 50% raus: nachrücken. Bei 25% kommen alle.",
+                                                                                                    "message":  "Haltet euren Riss, während die anderen den Golem im Navarium-Kern bekämpfen. Bei 75% und 50% wirft er alle aus der Arena: Wechselt euch ab. Bei 25% kommen alle.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -304,7 +304,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Kuda ist besiegt! Die Karte schließt bald: Beute holen und gehen. Danke, alle zusammen!",
+                                                                                                    "message":  "Kuda ist besiegt! Die Karte schließt bald: Beute holen und gehen. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

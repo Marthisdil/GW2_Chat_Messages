@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1210
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Kristalloase: Kasino-Blitz (Kristalloase, Karte 1210).\nBeginn (UTC): 00:05 02:05 04:05 06:05 08:05 10:05 12:05 14:05 16:05 18:05 20:05 22:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Casino Blitz 3066785, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Kristalloase: Kasino-Blitz (Kristalloase, Karte 1210).\nBeginn (UTC): 00:05 02:05 04:05 06:05 08:05 10:05 12:05 14:05 16:05 18:05 20:05 22:05\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Casino Blitz 3066785, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gut gespielt. Danke, alle zusammen!",
+                                                                                                    "message":  "Gut gespielt. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -94,7 +94,7 @@
                                                              "map_ids":  [
                                                                              1211
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Wüsten-Hochland: Vergrabener Schatz (Wüsten-Hochland, Karte 1211).\nBeginn (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Search for Buried Treasure 3066800, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Wüsten-Hochland: Vergrabener Schatz (Wüsten-Hochland, Karte 1211).\nBeginn (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Search for Buried Treasure 3066800, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -103,7 +103,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald vergrabener Schatz im Wüsten-Hochland! Kommt in den Trupp, Wegmarke Makali Outpost [&BGsKAAA=]"
+                                                                                                    "message":  "Bald vergrabener Schatz im Wüsten-Hochland! Kommt in den Trupp, Wegmarke Makali-Außenposten [&BGsKAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Schatz gefunden. Danke, alle zusammen!",
+                                                                                                    "message":  "Schatz gefunden. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -135,28 +135,28 @@
                                                          },
                                                          {
                                                              "type":  "chain",
-                                                             "id":  "5512cd7f8a1b02e0",
-                                                             "name":  "Elon-Flusslande: Path to Ascension",
+                                                             "id":  "243fd40c8736e3d2",
+                                                             "name":  "Elon-Flusslande: Der Pfad zum Aufstieg",
                                                              "expanded":  false,
                                                              "map_ids":  [
                                                                              1228
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Elon-Flusslande: Path to Ascension (Elon-Flusslande, Karte 1228).\nFels der Weissagung (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nDoppelganger (UTC): 01:55 03:55 05:55 07:55 09:55 11:55 13:55 15:55 17:55 19:55 21:55 23:55\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Path to Ascension 3066838, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Elon-Flusslande: Der Pfad zum Aufstieg (Elon-Flusslande, Karte 1228).\nFels der Weissagung (UTC): 01:30 03:30 05:30 07:30 09:30 11:30 13:30 15:30 17:30 19:30 21:30 23:30\nDoppelgänger (UTC): 01:55 03:55 05:55 07:55 09:55 11:55 13:55 15:55 17:55 19:55 21:55 23:55\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Path to Ascension 3066838, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "ab75f8238ced76f6",
+                                                                                  "id":  "7df101abbc633cf0",
                                                                                   "name":  "Sammeln",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Path to Ascension in den Elon-Flusslanden! Kommt in den Trupp, Wegmarke Augury's Shadow [&BFMKAAA=]"
+                                                                                                    "message":  "Bald der Pfad zum Aufstieg in den Elon-Flusslanden! Kommt in den Trupp, Wegmarke Schatten der Weissagung [&BFMKAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "093dfe65a49a3af5",
+                                                                                  "id":  "7813871238bc972a",
                                                                                   "name":  "Kaidenna",
                                                                                   "lines":  [
                                                                                                 {
@@ -168,19 +168,19 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "90f98fb0f852606e",
+                                                                                  "id":  "3175a0a4574a31aa",
                                                                                   "name":  "Josso",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet den Gebrandmarkten Josso Essher in der Ascension Chamber, um den Fels der Weissagung zu öffnen.",
+                                                                                                    "message":  "Tötet den Gebrandmarkten Josso Essher in der Kammer des Aufstiegs, um den Fels der Weissagung zu öffnen.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "9ac14da960ead2d8",
+                                                                                  "id":  "893b0952a81cef27",
                                                                                   "name":  "Wilde Magie",
                                                                                   "lines":  [
                                                                                                 {
@@ -192,24 +192,24 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "c84ef759ca356d81",
-                                                                                  "name":  "Doppelganger",
+                                                                                  "id":  "f051d75784e4d916",
+                                                                                  "name":  "Doppelgänger",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Verschiebt euch aus der Realität, um den wahnsinnigen Doppelganger zu bekämpfen.",
+                                                                                                    "message":  "Versetzt euch jenseits der Realität, um den verrückten Doppelgänger zu bekämpfen.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "dfc532a681a12580",
+                                                                                  "id":  "55ecf1a85b219bc1",
                                                                                   "name":  "Danke",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Fels der Weissagung ist wieder ruhig. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Fels der Weissagung ist wieder ruhig. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -224,7 +224,7 @@
                                                              "map_ids":  [
                                                                              1226
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Das Ödland: Schlünde der Qual (Das Ödland, Karte 1226).\nBeginn (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Maws of Torment 3227783, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Das Ödland: Schlünde der Qual (Das Ödland, Karte 1226).\nBeginn (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Maws of Torment 3227783, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -280,7 +280,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Portale sind geschlossen. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Portale sind geschlossen. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -295,7 +295,7 @@
                                                              "map_ids":  [
                                                                              1226
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Das Ödland: Aufstand der Junundu (Das Ödland, Karte 1226).\nBeginn (UTC): 00:30 01:30 02:30 03:30 04:30 05:30 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 17:30 18:30 19:30 20:30 21:30 22:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Junundu Rising 3221805, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Das Ödland: Aufstand der Junundu (Das Ödland, Karte 1226).\nBeginn (UTC): 00:30 01:30 02:30 03:30 04:30 05:30 06:30 07:30 08:30 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:30 17:30 18:30 19:30 20:30 21:30 22:30 23:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Junundu Rising 3221805, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -327,7 +327,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Reitet die Junundu, um die Trébuchets der Erweckten und die Geschmiedeten-Kanonen zu zerstören. Beschützt den letzten Wurm.",
+                                                                                                    "message":  "Reitet die Junundu, um die Trébuchets der Erweckten und die Kanonen der Geschmiedeten zu zerstören. Beschützt den letzten Wurm.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -339,7 +339,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Wayward Watch ist sicher. Danke, alle zusammen!",
+                                                                                                    "message":  "Wayward Watch ist sicher. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -354,7 +354,7 @@
                                                              "map_ids":  [
                                                                              1248
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Domäne Vaabi: Im Feuer geschmiedet (Domäne Vaabi, Karte 1248).\nBeginn (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Forged with Fire 3119657, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Domäne Vaabi: Im Feuer geschmiedet (Domäne Vaabi, Karte 1248).\nBeginn (UTC): 00:00 01:00 02:00 03:00 04:00 05:00 06:00 07:00 08:00 09:00 10:00 11:00 12:00 13:00 14:00 15:00 16:00 17:00 18:00 19:00 20:00 21:00 22:00 23:00\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Forged with Fire 3119657, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -381,12 +381,12 @@
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "06a2da31189c56cf",
-                                                                                  "name":  "Kommandant",
+                                                                                  "id":  "0135d49b2a6da3f1",
+                                                                                  "name":  "Kommandeur",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet den Champion Forged Commander.",
+                                                                                                    "message":  "Tötet den Geschmiedeten Kommandeur (Champion).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -410,7 +410,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Gießerei gehört vorerst uns. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Gießerei gehört vorerst uns. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -425,7 +425,7 @@
                                                              "map_ids":  [
                                                                              1248
                                                                          ],
-                                                             "chain_note":  "Paket Path of Fire (DE): Domäne Vaabi: Zorn der Schlangen (Domäne Vaabi, Karte 1248).\nBeginn (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Serpents' Ire 3187821, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
+                                                             "chain_note":  "Paket Path of Fire (DE): Domäne Vaabi: Zorn der Schlangen (Domäne Vaabi, Karte 1248).\nBeginn (UTC): 00:30 02:30 04:30 06:30 08:30 10:30 12:30 14:30 16:30 18:30 20:30 22:30\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Serpents' Ire 3187821, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:08 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -434,18 +434,18 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Zorn der Schlangen im Brand! Kommt in den Trupp, Wegmarke Market Ruins [&BHQKAAA=]"
+                                                                                                    "message":  "Bald Zorn der Schlangen im Brand! Kommt in den Trupp, Wegmarke Marktruinen [&BHQKAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "3ff91df1e3aace5e",
-                                                                                  "name":  "Zealots",
+                                                                                  "id":  "0baf5d1772b91e37",
+                                                                                  "name":  "Eiferer",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet Veteran- und höhere Gebrandmarkte, um die fünf Zealots herauszulocken (30 Minuten). Dann besiegt alle am Großen Hof von Sebelkeh. CC ist wichtig.",
+                                                                                                    "message":  "Tötet Veteran- und höhere Gebrandmarkte, um die fünf Eiferer herauszulocken (30 Minuten). Dann besiegt alle am Großen Hof von Sebelkeh. CC ist wichtig.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -469,7 +469,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Brand ist ruhig. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Brand ist ruhig. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Das Bildnis brennt. Danke, alle zusammen!"
+              "text": "Das Bildnis brennt. Danke an alle!"
             }
           ]
         }
@@ -81,7 +81,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald am Schrein des Schicksalswissens im Grothmar-Tal! Kommt in den Trupp, Wegmarke Dalada-Wald <<wp:Dalada Forest Waypoint>>"
+              "text": "Bald Spuk am Schrein des Schicksalswissens im Grothmar-Tal! Kommt in den Trupp, Wegmarke Dalada-Wald <<wp:Dalada Forest Waypoint>>"
             }
           ]
         },
@@ -99,7 +99,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Verteidigt den Schamanen der Flammen-Legion, während er Murakai, Doomlore's Bane, beschwört."
+              "text": "Verteidigt den Schamanen der Flammen-Legion, während er Murakai, Schrecken des Schicksalswissens, beschwört."
             }
           ]
         },
@@ -117,7 +117,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Schrein ist vorerst sicher. Danke, alle zusammen!"
+              "text": "Der Schrein ist vorerst sicher. Danke an alle!"
             }
           ]
         }
@@ -125,7 +125,7 @@
     },
     {
       "map": "gv",
-      "name": "Grothmar-Tal: Ooze Pit Trials",
+      "name": "Grothmar-Tal: Schleimgruben-Prüfungen",
       "pages": [
         "The Ooze Pit Trials"
       ],
@@ -141,7 +141,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Ooze Pit Trials! Kommt in den Trupp, Wegmarke Wardowns <<wp:Wardowns Waypoint>>"
+              "text": "Bald Schleimgruben-Prüfungen! Kommt in den Trupp, Wegmarke Kriegshügel <<wp:Wardowns Waypoint>>"
             }
           ]
         },
@@ -177,7 +177,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Prüfungen geschafft. Danke, alle zusammen!"
+              "text": "Prüfungen geschafft. Danke an alle!"
             }
           ]
         }
@@ -201,7 +201,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Ein Konzert für die Ewigkeit in der Felsspitze, östlich von Wardowns <<wp:Wardowns Waypoint>> Kommt in den Trupp und genießt die Show!"
+              "text": "Bald ein Konzert für die Ewigkeit in der Felsspitze, östlich der Kriegshügel <<wp:Wardowns Waypoint>> Kommt in den Trupp und genießt die Show!"
             }
           ]
         },
@@ -228,7 +228,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Was für eine Show! Danke, alle zusammen!"
+              "text": "Was für eine Show! Danke an alle!"
             }
           ]
         }
@@ -252,7 +252,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Drakkar in den Bjora-Sümpfen! Kommt in den Trupp, Wegmarke Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+              "text": "Bald Drakkar in den Bjora-Sümpfen! Kommt in den Trupp, Wegmarke Sprechen Stiller Wasser <<wp:Still Waters Speaking Waypoint>>"
             }
           ]
         },
@@ -270,7 +270,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Bekämpft Drakkar und tötet die Champions von Büffel, Eagle und Wolverine. Zeitlimit 35 Minuten."
+              "text": "Bekämpft Drakkar und tötet die Champions von Adler, Ochse und Vielfraß. Zeitlimit 35 Minuten."
             }
           ]
         },
@@ -279,7 +279,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Das Flüstern ist verstummt. Danke, alle zusammen!"
+              "text": "Das Flüstern ist verstummt. Danke an alle!"
             }
           ]
         }
@@ -325,7 +325,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Haltet die Gegner von den Raven-Schreinen fern, damit Weibe laden kann. Tötet die Eroberer, schließt die Portale, ignoriert die Bomber."
+              "text": "Haltet die Gegner von den Raben-Schreinen fern, damit Wiebe laden kann. Tötet die Eroberer, schließt die Portale, ignoriert die Bomber."
             }
           ]
         },
@@ -352,7 +352,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Schneesturm ist vorbei, Raven schützt die Feste. Danke, alle zusammen!"
+              "text": "Der Schneesturm ist vorbei, der Rabe schützt die Feste. Danke an alle!"
             }
           ]
         }
@@ -377,7 +377,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Nieselwald-Süden (Battle Cry)! Kommt in den Trupp und wählt eine Seite: West (Vloxen-Mine) oder Ost (Petraj-Aussichtspunkt). Base Camp <<wp:Base Camp Waypoint>>"
+              "text": "Nieselwald-Süden (Battle Cry)! Kommt in den Trupp und wählt eine Seite: West (Vloxen-Mine) oder Ost (Petraj-Aussichtspunkt). Basislager <<wp:Base Camp Waypoint>>"
             }
           ]
         },
@@ -413,7 +413,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Beide Seiten treffen sich an der Brücke der Wolfskreuzung: Rüber! Danke, alle zusammen."
+              "text": "Beide Seiten treffen sich an der Brücke der Wolfskreuzung: Rüber! Danke an alle."
             }
           ]
         }
@@ -433,12 +433,12 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Nieselwald-Norden! Kommt in den Trupp, Wegmarke Forward Camp <<wp:Forward Camp Waypoint>>"
+              "text": "Nieselwald-Norden! Kommt in den Trupp, Wegmarke Vorstoßlager <<wp:Forward Camp Waypoint>>"
             }
           ]
         },
         {
-          "name": "Tribune",
+          "name": "Tribunen",
           "lines": [
             {
               "channel": "squad",
@@ -487,7 +487,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Klaue ist tot. Holt eure Belohnungen vor dem Sturm. Danke, alle zusammen!"
+              "text": "Die Klaue ist tot. Holt eure Belohnungen vor dem Sturm. Danke an alle!"
             }
           ]
         }

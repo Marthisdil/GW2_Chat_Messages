@@ -5,7 +5,7 @@
   "chains": [
     {
       "map": "bf",
-      "name": "Pantano de la Hematites: Bloodstone Maw",
+      "name": "Pantano de la Hematites: Fauces de la Hematites",
       "pages": [
         "Bloodstone Maw (meta event)"
       ],
@@ -16,7 +16,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Bloodstone Maw en el Pantano de la Hematites! Al escuadrón, punto de ruta Depths of the Maw <<wp:Depths of the Maw Waypoint>>"
+              "text": "¡Fauces de la Hematites en el Pantano de la Hematites! Al escuadrón, punto de ruta Profundidades de las Fauces <<wp:Depths of the Maw Waypoint>>"
             }
           ]
         },
@@ -34,7 +34,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Dispersar al guardián liberado en el fondo del cráter. Si caen todos los jefes de jade, sale uno legendario en la Cavern of Unseen Lights."
+              "text": "Dispersar al guardián liberado en el fondo de las fauces. Si caen todos los jefes de jade, sale uno legendario en la Cavern of Unseen Lights."
             }
           ]
         },
@@ -62,7 +62,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Grietas del Erial Fragmentado en el Pantano de la Hematites! Al escuadrón, punto de ruta Ground Zero <<wp:Ground Zero Waypoint>>"
+              "text": "¡Grietas del Erial Fragmentado en el Pantano de la Hematites! Al escuadrón, punto de ruta Zona de Impacto <<wp:Ground Zero Waypoint>>"
             }
           ]
         },
@@ -108,7 +108,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Espíritus de Haunted Canyons en el Pantano de la Hematites (meta nocturna): ¡al escuadrón! Punto de ruta Zealot's Overlook <<wp:Zealot's Overlook Waypoint>>"
+              "text": "Espíritus de los Cañones Encantados en el Pantano de la Hematites (meta nocturna): ¡al escuadrón! Punto de ruta Mirador del Zelote <<wp:Zealot's Overlook Waypoint>>"
             }
           ]
         },
@@ -126,7 +126,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Vencer a los espíritus furiosos por turnos: Ehrin, Nyle, Josa y Lloyd, y escoltar a Alari Doblehoja."
+              "text": "Vencer a los espíritus furiosos uno tras otro: Ehrin, Nyle, Josa y Lloyd, y escoltar a Alari Doblehoja."
             }
           ]
         },
@@ -143,7 +143,7 @@
     },
     {
       "map": "bt",
-      "name": "Bitterfrost: Balizas de Koda",
+      "name": "Frontera de Escarchamarga: Balizas de Koda",
       "pages": [
         "Beacons of Koda"
       ],
@@ -154,7 +154,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Balizas de Koda en la Frontera de Escarchamarga! Al escuadrón, punto de ruta Koda's Welcome <<wp:Koda's Welcome Waypoint>>"
+              "text": "¡Balizas de Koda en la Frontera de Escarchamarga! Al escuadrón, punto de ruta Bienvenida de Koda <<wp:Koda's Welcome Waypoint>>"
             }
           ]
         },
@@ -209,7 +209,7 @@
         },
         {
           "segment": 2,
-          "label": "Loamhurst"
+          "label": "Nueva Loamhurst"
         },
         {
           "segment": 3,
@@ -268,7 +268,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Red de energía del Santuario Orriano en el Desembarco de la Sirena! Al escuadrón: Camp Reclamation <<wp:Camp Reclamation Waypoint>>"
+              "text": "¡Red de energía del Santuario Orriano en el Desembarco de la Sirena! Al escuadrón: Campamento Reclamación <<wp:Camp Reclamation Waypoint>>"
             }
           ]
         },
@@ -314,7 +314,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "¡Extermina a los destructores en Draconis Mons! Al escuadrón, punto de ruta Mariner Landing <<wp:Mariner Landing Waypoint>>"
+              "text": "¡Extermina a los destructores en Draconis Mons! Al escuadrón, punto de ruta Desembarco del Marinero <<wp:Mariner Landing Waypoint>>"
             }
           ]
         },
@@ -337,11 +337,11 @@
           ]
         },
         {
-          "name": "Lugartenientes",
+          "name": "Tenientes",
           "lines": [
             {
               "channel": "squad",
-              "text": "Matar a los dos lugartenientes destructores del Boiling Sea, oeste y este."
+              "text": "Matar a los dos tenientes destructores del Boiling Sea, oeste y este."
             }
           ]
         },

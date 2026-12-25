@@ -57,7 +57,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet Awakened Archon Iberu!"
+              "text": "Tötet den Erweckten Archon Iberu!"
             }
           ]
         },
@@ -66,7 +66,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Holt euch Vorräte, solange es geht. Danke, alle zusammen!"
+              "text": "Holt euch Vorräte, solange es geht. Danke an alle!"
             }
           ]
         }
@@ -94,7 +94,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Great Hall: Brecht durchs Haupttor, räumt den Hof und tötet den Hauptmann der Mondsicheln (15 Minuten)."
+              "text": "Große Halle: Brecht durchs Haupttor, räumt den Hof und tötet den Hauptmann der Mondsicheln (15 Minuten)."
             }
           ]
         },
@@ -112,7 +112,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Holt die Vorratslager. Danke, alle zusammen!"
+              "text": "Plündert die Vorratslager. Danke an alle!"
             }
           ]
         }
@@ -131,7 +131,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Aufziehende Stürme auf den Sandgepeitschten Inseln! Kommt in den Trupp, Wegmarke Anniogel Encampment <<wp:Anniogel Encampment Waypoint>>"
+              "text": "Aufziehende Stürme auf den Sandgepeitschten Inseln! Kommt in den Trupp, Wegmarke Anniogel-Lager <<wp:Anniogel Encampment Waypoint>>"
             }
           ]
         },
@@ -167,7 +167,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Das Wetter ist ruhig. Danke, alle zusammen!"
+              "text": "Das Wetter ist ruhig. Danke an alle!"
             }
           ]
         }
@@ -213,7 +213,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Beide Bosse kommen gemeinsam zurück: Sie teilen die Lebensenergie, schlagt egal welchen."
+              "text": "Beide Bosse kommen gemeinsam zurück: Sie teilen die Lebensenergie, es ist egal, welchen ihr angreift."
             }
           ]
         },
@@ -222,7 +222,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Versuchsobjekte sind besiegt. Danke, alle zusammen!"
+              "text": "Die Versuchsobjekte sind besiegt. Danke an alle!"
             }
           ]
         }
@@ -277,7 +277,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gut gemacht. Danke, alle zusammen!"
+              "text": "Gut gemacht. Danke an alle!"
             }
           ]
         }
@@ -305,7 +305,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Todesgebrandmarkter Zerschmetterer auf den Jahai-Klippen! Kommt in den Trupp, Wegmarke Soul's Vendetta <<wp:Soul's Vendetta Waypoint>>"
+              "text": "Bald Todesgebrandmarkter Zerschmetterer auf den Jahai-Klippen! Kommt in den Trupp, Wegmarke Rache der Seele <<wp:Soul's Vendetta Waypoint>>"
             }
           ]
         },
@@ -332,7 +332,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Der Zerschmetterer ist tot. Danke, alle zusammen!"
+              "text": "Der Zerschmetterer ist tot. Danke an alle!"
             }
           ]
         }
@@ -360,7 +360,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Bringt verlorene Vorräte zu den Second Spears Koja und Nimani."
+              "text": "Bringt verlorene Vorräte zu den Zweiten Speeren Koja und Nimani."
             }
           ]
         },
@@ -387,7 +387,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Versorgungswege sind sicher. Danke, alle zusammen!"
+              "text": "Die Versorgungswege sind sicher. Danke an alle!"
             }
           ]
         }
@@ -411,7 +411,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Feste Donnerkopf! Kommt in den Trupp, Wegmarke History's End <<wp:History's End Waypoint>>"
+              "text": "Bald die Feste Donnerkopf! Kommt in den Trupp, Wegmarke Ende der Geschichte <<wp:History's End Waypoint>>"
             }
           ]
         },
@@ -429,16 +429,16 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet Angreifer bei den ladenden Kristallen, um den Resonanzkristall zu füllen. Tötet die Risspirscher im West und Ost."
+              "text": "Tötet Angreifer bei den ladenden Kristallen, um den Resonanzkristall zu füllen. Tötet die Risspirscher im Westen und Osten."
             }
           ]
         },
         {
-          "name": "Wrathbringer",
+          "name": "Zornbringer",
           "lines": [
             {
               "channel": "squad",
-              "text": "Tötet den Wrathbringer, bevor der Brandstorm kommt (20 Minuten)!"
+              "text": "Tötet den Zornbringer, bevor der Brandsturm kommt (20 Minuten)!"
             }
           ]
         },
@@ -447,7 +447,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Zurück zur Schmiede! Danke, alle zusammen!"
+              "text": "Zurück zur Schmiede! Danke an alle!"
             }
           ]
         }
@@ -471,7 +471,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Bald Öl auf dem Eis auf den Donnerkopf-Gipfeln! Kommt in den Trupp, Wegmarke Revolution's Heart <<wp:Revolution's Heart Waypoint>>"
+              "text": "Bald Öl auf dem Eis auf den Donnerkopf-Gipfeln! Kommt in den Trupp, Wegmarke Herz der Revolution <<wp:Revolution's Heart Waypoint>>"
             }
           ]
         },
@@ -480,12 +480,12 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Beschützt den Miner Mikhail und die Ölbohrer."
+              "text": "Beschützt Bergarbeiter Michail und die Ölbohrer."
             }
           ]
         },
         {
-          "name": "Lecks",
+          "name": "Öllachen",
           "lines": [
             {
               "channel": "squad",
@@ -507,7 +507,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Die Bohrer laufen. Danke, alle zusammen!"
+              "text": "Die Bohrer laufen. Danke an alle!"
             }
           ]
         }
@@ -539,7 +539,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Eskortiert zu einem Lager: Mist Wardens (Südosten), Olmakhan (Südwesten, Underworld) oder Crystal Bloom (Nordwesten, Burning Forest)."
+              "text": "Eskortiert zu einem Lager: Nebelwächter (Südosten), Olmakhan (Südwesten, Unterwelt) oder Kristallblüte (Nordwesten, Brennender Wald)."
             }
           ]
         },
@@ -557,7 +557,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Alle Lager Stufe 4: Schützt die Ley-Reflektor-Ingenieure in allen drei Gebieten und baut die Brandstorm-Störer."
+              "text": "Alle Lager Stufe 4: Schützt die Ley-Reflektor-Ingenieure in allen drei Gebieten und baut die Brandsturm-Unterbrecher."
             }
           ]
         },
@@ -575,7 +575,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Gut gekämpft. Danke, alle zusammen!"
+              "text": "Gut gekämpft. Danke an alle!"
             }
           ]
         }

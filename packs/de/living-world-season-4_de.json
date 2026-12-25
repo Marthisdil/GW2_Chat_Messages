@@ -23,7 +23,7 @@
                                                              "map_ids":  [
                                                                              1263
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Istan: Palawadan (Domäne Istan, Karte 1263).\nBeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Palawadan, Jewel of Istan (meta event) 3087509, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Istan: Palawadan (Domäne Istan, Karte 1263).\nBeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Palawadan, Jewel of Istan (meta event) 3087509, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -79,7 +79,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet Awakened Archon Iberu!",
+                                                                                                    "message":  "Tötet den Erweckten Archon Iberu!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -91,7 +91,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Holt euch Vorräte, solange es geht. Danke, alle zusammen!",
+                                                                                                    "message":  "Holt euch Vorräte, solange es geht. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -106,7 +106,7 @@
                                                              "map_ids":  [
                                                                              1263
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Istan: Sonnenspeer-Aufstand (Domäne Istan, Karte 1263).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Sunspear Uprising 3052698, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Istan: Sonnenspeer-Aufstand (Domäne Istan, Karte 1263).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Sunspear Uprising 3052698, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -126,7 +126,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Great Hall: Brecht durchs Haupttor, räumt den Hof und tötet den Hauptmann der Mondsicheln (15 Minuten).",
+                                                                                                    "message":  "Große Halle: Brecht durchs Haupttor, räumt den Hof und tötet den Hauptmann der Mondsicheln (15 Minuten).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -150,7 +150,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Holt die Vorratslager. Danke, alle zusammen!",
+                                                                                                    "message":  "Plündert die Vorratslager. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -165,7 +165,7 @@
                                                              "map_ids":  [
                                                                              1271
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Sandgepeitschte Inseln: Aufziehende Stürme (Sandgepeitschte Inseln, Karte 1271).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Gathering Storms 3036147, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Sandgepeitschte Inseln: Aufziehende Stürme (Sandgepeitschte Inseln, Karte 1271).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Gathering Storms 3036147, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -174,7 +174,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Aufziehende Stürme auf den Sandgepeitschten Inseln! Kommt in den Trupp, Wegmarke Anniogel Encampment [&BCULAAA=]"
+                                                                                                    "message":  "Aufziehende Stürme auf den Sandgepeitschten Inseln! Kommt in den Trupp, Wegmarke Anniogel-Lager [&BCULAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -221,7 +221,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Das Wetter ist ruhig. Danke, alle zusammen!",
+                                                                                                    "message":  "Das Wetter ist ruhig. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -236,7 +236,7 @@
                                                              "map_ids":  [
                                                                              1271
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Sandgepeitschte Inseln: Versuchsobjekt-Kammer (Sandgepeitschte Inseln, Karte 1271).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Specimen Chamber 3003001, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Sandgepeitschte Inseln: Versuchsobjekt-Kammer (Sandgepeitschte Inseln, Karte 1271).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Specimen Chamber 3003001, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -280,7 +280,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Beide Bosse kommen gemeinsam zurück: Sie teilen die Lebensenergie, schlagt egal welchen.",
+                                                                                                    "message":  "Beide Bosse kommen gemeinsam zurück: Sie teilen die Lebensenergie, es ist egal, welchen ihr angreift.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -292,7 +292,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Versuchsobjekte sind besiegt. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Versuchsobjekte sind besiegt. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -307,7 +307,7 @@
                                                              "map_ids":  [
                                                                              1288
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Domäne Kourna: Skarabäen-Seuche (Domäne Kourna, Karte 1288).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Containing the Scarab Plague 3070116, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Domäne Kourna: Skarabäen-Seuche (Domäne Kourna, Karte 1288).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Containing the Scarab Plague 3070116, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -363,7 +363,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gut gemacht. Danke, alle zusammen!",
+                                                                                                    "message":  "Gut gemacht. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -378,7 +378,7 @@
                                                              "map_ids":  [
                                                                              1301
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Jahai-Klippen: Todesgebrandmarkter Zerschmetterer (Jahai-Klippen, Karte 1301).\nEskorten (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nZerschmetterer (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Dangerous Prey 3203295, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Jahai-Klippen: Todesgebrandmarkter Zerschmetterer (Jahai-Klippen, Karte 1301).\nEskorten (UTC): 01:00 03:00 05:00 07:00 09:00 11:00 13:00 15:00 17:00 19:00 21:00 23:00\nZerschmetterer (UTC): 01:15 03:15 05:15 07:15 09:15 11:15 13:15 15:15 17:15 19:15 21:15 23:15\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Dangerous Prey 3203295, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -387,7 +387,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Todesgebrandmarkter Zerschmetterer auf den Jahai-Klippen! Kommt in den Trupp, Wegmarke Soul's Vendetta [&BIMLAAA=]"
+                                                                                                    "message":  "Bald Todesgebrandmarkter Zerschmetterer auf den Jahai-Klippen! Kommt in den Trupp, Wegmarke Rache der Seele [&BIMLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -422,7 +422,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Der Zerschmetterer ist tot. Danke, alle zusammen!",
+                                                                                                    "message":  "Der Zerschmetterer ist tot. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -437,7 +437,7 @@
                                                              "map_ids":  [
                                                                              1301
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Jahai-Klippen: Jagt den Jäger (Jahai-Klippen, Karte 1301).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Hunt the Hunter 2712610, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Jahai-Klippen: Jagt den Jäger (Jahai-Klippen, Karte 1301).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Hunt the Hunter 2712610, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -457,7 +457,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Bringt verlorene Vorräte zu den Second Spears Koja und Nimani.",
+                                                                                                    "message":  "Bringt verlorene Vorräte zu den Zweiten Speeren Koja und Nimani.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -493,7 +493,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Versorgungswege sind sicher. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Versorgungswege sind sicher. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -508,7 +508,7 @@
                                                              "map_ids":  [
                                                                              1310
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Donnerkopf-Gipfel: Feste Donnerkopf (Donnerkopf-Gipfel, Karte 1310).\nBeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Thunderhead Keep (meta event) 3175199, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Donnerkopf-Gipfel: Feste Donnerkopf (Donnerkopf-Gipfel, Karte 1310).\nBeginn (UTC): 01:45 03:45 05:45 07:45 09:45 11:45 13:45 15:45 17:45 19:45 21:45 23:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: Thunderhead Keep (meta event) 3175199, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -517,7 +517,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Feste Donnerkopf! Kommt in den Trupp, Wegmarke History's End [&BLsLAAA=]"
+                                                                                                    "message":  "Bald die Feste Donnerkopf! Kommt in den Trupp, Wegmarke Ende der Geschichte [&BLsLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -540,19 +540,19 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet Angreifer bei den ladenden Kristallen, um den Resonanzkristall zu füllen. Tötet die Risspirscher im West und Ost.",
+                                                                                                    "message":  "Tötet Angreifer bei den ladenden Kristallen, um den Resonanzkristall zu füllen. Tötet die Risspirscher im Westen und Osten.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "0d430f58660fc4b9",
-                                                                                  "name":  "Wrathbringer",
+                                                                                  "id":  "d6360d23eb96cfb6",
+                                                                                  "name":  "Zornbringer",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Tötet den Wrathbringer, bevor der Brandstorm kommt (20 Minuten)!",
+                                                                                                    "message":  "Tötet den Zornbringer, bevor der Brandsturm kommt (20 Minuten)!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -564,7 +564,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Zurück zur Schmiede! Danke, alle zusammen!",
+                                                                                                    "message":  "Zurück zur Schmiede! Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -579,7 +579,7 @@
                                                              "map_ids":  [
                                                                              1310
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Donnerkopf-Gipfel: Öl auf dem Eis (Donnerkopf-Gipfel, Karte 1310).\nBeginn (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Oil Floes 3066913, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Donnerkopf-Gipfel: Öl auf dem Eis (Donnerkopf-Gipfel, Karte 1310).\nBeginn (UTC): 00:45 02:45 04:45 06:45 08:45 10:45 12:45 14:45 16:45 18:45 20:45 22:45\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Oil Floes 3066913, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -588,7 +588,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "map",
-                                                                                                    "message":  "Bald Öl auf dem Eis auf den Donnerkopf-Gipfeln! Kommt in den Trupp, Wegmarke Revolution's Heart [&BKYLAAA=]"
+                                                                                                    "message":  "Bald Öl auf dem Eis auf den Donnerkopf-Gipfeln! Kommt in den Trupp, Wegmarke Herz der Revolution [&BKYLAAA=]"
                                                                                                 }
                                                                                             ]
                                                                               },
@@ -599,15 +599,15 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Beschützt den Miner Mikhail und die Ölbohrer.",
+                                                                                                    "message":  "Beschützt Bergarbeiter Michail und die Ölbohrer.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
                                                                               },
                                                                               {
                                                                                   "type":  "macro",
-                                                                                  "id":  "886975a6ea858226",
-                                                                                  "name":  "Lecks",
+                                                                                  "id":  "c354cb3d1a5bd5da",
+                                                                                  "name":  "Öllachen",
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
@@ -635,7 +635,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Die Bohrer laufen. Danke, alle zusammen!",
+                                                                                                    "message":  "Die Bohrer laufen. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -650,7 +650,7 @@
                                                              "map_ids":  [
                                                                              1317
                                                                          ],
-                                                             "chain_note":  "Paket Living World Season 4 (DE): Drachensturz: Den Kristalldrachen überwinden (Drachensturz, Karte 1317).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:18 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
+                                                             "chain_note":  "Paket Living World Season 4 (DE): Drachensturz: Den Kristalldrachen überwinden (Drachensturz, Karte 1317).\nFakten aus dem Guild Wars 2 Wiki (wiki.guildwars2.com) und der GW2-API; die Texte sind für dieses Paket geschrieben, nicht kopiert. Maschinell übersetzt.\nWiki-Versionen: The Battle of Dragonfall 3179690, Olmakhan Camp Operations 3179694, Crystal Bloom Camp Operations 3179695, Mist Warden Camp Operations 3179693, Break the Crystal Dragon 3179688, Event-Timer-Daten 3217039.\nErstellt am 2026-12-25 03:39 UTC mit tools/meta_pack (Fakten gelesen am 2026-12-23 04:06 UTC).",
                                                              "children":  [
                                                                               {
                                                                                   "type":  "macro",
@@ -670,7 +670,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Eskortiert zu einem Lager: Mist Wardens (Südosten), Olmakhan (Südwesten, Underworld) oder Crystal Bloom (Nordwesten, Burning Forest).",
+                                                                                                    "message":  "Eskortiert zu einem Lager: Nebelwächter (Südosten), Olmakhan (Südwesten, Unterwelt) oder Kristallblüte (Nordwesten, Brennender Wald).",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -694,7 +694,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Alle Lager Stufe 4: Schützt die Ley-Reflektor-Ingenieure in allen drei Gebieten und baut die Brandstorm-Störer.",
+                                                                                                    "message":  "Alle Lager Stufe 4: Schützt die Ley-Reflektor-Ingenieure in allen drei Gebieten und baut die Brandsturm-Unterbrecher.",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]
@@ -718,7 +718,7 @@
                                                                                   "lines":  [
                                                                                                 {
                                                                                                     "channel":  "squad",
-                                                                                                    "message":  "Gut gekämpft. Danke, alle zusammen!",
+                                                                                                    "message":  "Gut gekämpft. Danke an alle!",
                                                                                                     "squad_broadcast":  false
                                                                                                 }
                                                                                             ]

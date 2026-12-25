@@ -65,7 +65,7 @@
     },
     {
       "map": "gv",
-      "name": "Vallée de Grothmar : Sanctuaire de la légende funeste",
+      "name": "Vallée de Grothmar : L'apparition du Sanctuaire de la légende funeste",
       "pages": [
         "The Haunting of Doomlore Shrine"
       ],
@@ -99,7 +99,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Défendez le chamane de la Légion de la Flamme pendant qu'il invoque Murakai, Doomlore's Bane."
+              "text": "Défendez le chamane de la Légion de la Flamme pendant qu'il invoque Murakai, Fléau de la légende funeste."
             }
           ]
         },
@@ -125,7 +125,7 @@
     },
     {
       "map": "gv",
-      "name": "Vallée de Grothmar : Ooze Pit Trials",
+      "name": "Vallée de Grothmar : Épreuves de la Fosse à limons",
       "pages": [
         "The Ooze Pit Trials"
       ],
@@ -141,7 +141,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Ooze Pit Trials bientôt ! Rejoignez l'escouade, point de passage Wardowns <<wp:Wardowns Waypoint>>"
+              "text": "Épreuves de la Fosse à limons bientôt ! Rejoignez l'escouade, point de passage du Sentier de la guerre <<wp:Wardowns Waypoint>>"
             }
           ]
         },
@@ -201,7 +201,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Un concert qui restera dans les annales bientôt au Roc, à l'est de Wardowns <<wp:Wardowns Waypoint>> Rejoignez l'escouade et profitez du spectacle !"
+              "text": "Un concert qui restera dans les annales bientôt au Roc, à l'est du Sentier de la guerre <<wp:Wardowns Waypoint>> Rejoignez l'escouade et profitez du spectacle !"
             }
           ]
         },
@@ -252,7 +252,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Drakkar bientôt à la Frontière de Bjora ! Rejoignez l'escouade, point de passage Still Waters Speaking <<wp:Still Waters Speaking Waypoint>>"
+              "text": "Drakkar bientôt à la Frontière de Bjora ! Rejoignez l'escouade, point de passage des Eaux calmes <<wp:Still Waters Speaking Waypoint>>"
             }
           ]
         },
@@ -270,7 +270,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Affrontez Drakkar et tuez les champions Eagle, Ox et Wolverine. Limite de 35 minutes."
+              "text": "Affrontez Drakkar et tuez les champions de l'Aigle, du Taureau et du Carcajou. Limite de 35 minutes."
             }
           ]
         },
@@ -325,7 +325,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Écartez les ennemis des sanctuaires de Raven pour que Weibe charge. Tuez les capteurs, fermez les portails, ignorez les bombardiers."
+              "text": "Écartez les ennemis des sanctuaires du Corbeau pour que Weibe charge. Tuez ceux qui capturent, fermez les portails, ignorez les bombardiers."
             }
           ]
         },
@@ -339,11 +339,11 @@
           ]
         },
         {
-          "name": "Construction",
+          "name": "Sentinelle",
           "lines": [
             {
               "channel": "squad",
-              "text": "Ralentissez la construction de glace sur la route, tirez les chaînes et tuez les champions."
+              "text": "Ralentissez la sentinelle couvegivre sur la route, tirez les chaînes et tuez les champions."
             }
           ]
         },
@@ -352,7 +352,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Le blizzard est passé, Raven protège le fort. Merci à tous !"
+              "text": "Le blizzard est passé, le Corbeau protège le fort. Merci à tous !"
             }
           ]
         }
@@ -377,7 +377,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Sud de Bruinebois (Cri de guerre) ! Rejoignez l'escouade et choisissez un côté, Ouest (Mine de Vlox) ou Est (Belvédère de Petraj). Base Camp <<wp:Base Camp Waypoint>>"
+              "text": "Sud de Bruinebois (Cri de guerre) ! Rejoignez l'escouade et choisissez un côté, Ouest (Mine de Vlox) ou Est (Belvédère de Petraj). Camp de base <<wp:Base Camp Waypoint>>"
             }
           ]
         },
@@ -433,7 +433,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Nord de Bruinebois ! Rejoignez l'escouade, point de passage Forward Camp <<wp:Forward Camp Waypoint>>"
+              "text": "Nord de Bruinebois ! Rejoignez l'escouade, point de passage du Camp avant <<wp:Forward Camp Waypoint>>"
             }
           ]
         },
