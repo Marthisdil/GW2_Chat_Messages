@@ -467,7 +467,13 @@ foreach ($mm in [Regex]::Matches($examples, '\[&[A-Za-z0-9+/=]+\]')) {
     else { Fail "src/Examples.cpp has $c, which isn't one of the waypoints read" }
 }
 
-$names = Get-OfficialNames $maps (Get-Field $src "names")
+if ($script:problems.Count) {
+    Write-Host "`n$($script:problems.Count) problem(s): the facts file was NOT written." -ForegroundColor Red
+    exit 1
+}
+
+# -Compare doesn't look at the names: reading them would only risk a refusal that loses the result.
+$names = $(if ($Compare) { @() } else { Get-OfficialNames $maps (Get-Field $src "names") })
 
 $facts = [pscustomobject]@{
     tool = "tools/meta_pack/Get-MetaFacts.ps1"; tool_version = $ToolVersion
@@ -480,14 +486,10 @@ $facts = [pscustomobject]@{
     names_read_utc = (Get-Date).ToUniversalTime().ToString("yyyy-MM-dd HH:mm 'UTC'")
     warnings = @($script:warnings)
 }
-if ($script:problems.Count) {
-    Write-Host "`n$($script:problems.Count) problem(s): the facts file was NOT written." -ForegroundColor Red
-    exit 1
-}
 $target = $(if ($Compare) { Join-Path $cacheDir (Split-Path -Leaf $Out) } else { Resolve-RepoPath $Out })
 New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
 Write-JsonFile $target $facts
-Write-NamesSummary $names
+if (-not $Compare) { Write-NamesSummary $names }
 Write-Host "`nWrote $target ($($maps.Count) maps, $($script:warnings.Count) warning(s))."
 if ($Compare) {
     Write-Host "What differs from ${Out}:"
