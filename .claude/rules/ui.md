@@ -1,0 +1,84 @@
+---
+paths:
+  - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker,CharTable}.*"
+  - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,CursorSize,GameCursor,PieTheme,PieUi}.*"
+  - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker}Tests.cpp"
+  - "tests/{EditorLayout,Welcome,TextSize,CursorSize,PieTheme}Tests.cpp"
+  - "tools/build_symbol_font.py"
+---
+
+# The windows
+
+- `src/Ui.*`: the library window (tree + details pane), popups, and debounced saving. The tree is
+  only touched on the render thread. Never change the tree while drawing it: queue an `Action`
+  and apply it after. Open popups at the main window's ID level, not from inside a child window.
+- `src/QuickLists.*`: the quick menu's Favourites and Recently sent lists (`Recent`, `Build`) and
+  the `"recently_sent"` / `"recent_count"` settings. No Nexus or ImGui dependency. Tested by
+  `tests/QuickListsTests.cpp`. The favourite mark itself is `Node::Favourite` (`MacroTree`); the pinned
+  order is `Tree::Pinned` (saved as the top-level `"pinned"` list, never exported; `Build` lists the
+  pinned favourites first).
+- `src/QuickWindow.*`: the hotkey quick menu window's rules (`docs/design.md`, "Quick menu
+  window"): where it opens (`AtPointer`, `AtSpot`, `Clamp`), its height (`MaxHeight`), the idle
+  timer, why it closes (`Decide`) and its four `settings.json` keys. No Nexus or ImGui
+  dependency. Tested by `tests/QuickWindowTests.cpp`. `Ui.cpp` draws it (`DrawQuickMenuWindow`)
+  and its folder-in-place list (`DrawFolderList`, used by the on-screen folder buttons too).
+- `src/OnScreenButtons.*`: the on-screen buttons' rules (`docs/design.md`, "On-screen buttons"):
+  the saved list (`List`, `"screen_buttons"`; `"screen_buttons_shown"`), where a button and its
+  folder window go (`ButtonPos`, `FolderWindowPos`, always fully on the screen), a click only
+  when the press began on it (`PressStartedIn`, SEC-071), the states (`StateOf`), why the folder
+  window closes (`Decide`) and the cut label (`FitLabel`). No Nexus or ImGui dependency. Tested
+  by `tests/OnScreenButtonsTests.cpp`. `Ui.cpp` draws them (`DrawScreenButtons`,
+  `DrawScreenButtonWindow`: the window chained macros will reuse, `DrawFolderWindow`); the
+  "Show/hide on-screen buttons" InputBind is in `entry.cpp`.
+- `src/ButtonPicker.*`: the library's **New** > **Button** picker's rules (`docs/design.md`, "The
+  New button"): its rows for a search (`Build`: copies, never pointers; every folder open, the
+  trash bin left out) and what a pick does (`Decide`: tick the box, show hidden buttons again, or
+  nothing; never a second button). Scheduled macros are listed too: a pick opens the box (`OpenBox`). No Nexus or ImGui dependency. Tested by
+  `tests/ButtonPickerTests.cpp`. `Ui.cpp` draws the **New** menu and the picker (`DrawToolbar`,
+  `DrawButtonPicker`); a pick goes through `SetScreenButton`, the box's own code.
+- `src/Advanced.*`: the "Advanced options" checkbox's rules: which macros use a feature behind it
+  (`Uses`, `Count`), which can't be sent while it's off (`Blocked`: linked macros), the cooldown
+  in effect (`CooldownSec`), the `"advanced_options"` setting (`FromSettings`, off unless
+  saved as true), and the Advanced tab's note of where advanced options show (`Places`: a new tab
+  section, drawn with `AdvancedHeading`, needs its `EPlace` and row). `Ui.cpp` hides the features while it's off. Settings are always kept. A new feature behind the box: add its
+  rule here, and hide it in the UI. No Nexus or ImGui dependency. Tested by `tests/AdvancedTests.cpp`.
+- `src/CharPicker.*` and `src/CharTable.cpp`: the special character picker's rules
+  (`docs/design.md`, "Special character picker"): the table (only characters tested in game;
+  English names, not `TX`), how each gets into chat on this PC (`HowSent`), its Alt code, what
+  shows (`Build`), the `"recent_characters"` setting (`Recent`) and where a click puts it (`Caret`,
+  `Snap`, `Insert`). No Nexus or ImGui dependency. Tested by `tests/CharPickerTests.cpp`, also
+  against the font: a new character needs `tools/build_symbol_font.py` run again (its docstring
+  says how). `src/SymbolFont.*`: the built-in font (`resources/fonts/symbols.ttf`, resource type
+  `TTF`, SIL OFL 1.1, licences beside it), loaded through Nexus; its `ImFont*` lives only between
+  Nexus' callbacks. `Ui.cpp` draws the window (`DrawCharPicker`, `###chatmsg_charpicker`), the
+  message box (`MessageInput`) and the "In chat:" line (`SymbolLine`).
+- `src/EditorLayout.*`: the macro editor's folding sections (which are open, saved as
+  `"editor_sections"` in `settings.json`) and the note's one-line summary (`ShortNote`). No Nexus
+  or ImGui dependency. Tested by `tests/EditorLayoutTests.cpp`. The layout itself is in `Ui.cpp`
+  (`docs/design.md`, "Macro editor layout").
+- `src/Welcome.*`: the first-run welcome (`Decide`: a real first run only, which also adds the examples; `"welcome_shown"`, `"welcome_pending"`)
+  and the library tour's steps (`Steps`, `TX` texts, `NeedsMacro`). `src/ReleaseNotes.*`: "What's
+  new" after an update, from `CHANGELOG.md` built in as resource type `NOTES` (`Parse`, `Since`,
+  `Decide`, `ToBlocks`; `"notes_seen"`, `"show_update_notes"`). No Nexus or ImGui dependency.
+  Both tested by `tests/WelcomeTests.cpp`. `Ui.cpp` draws them: tour targets call `TourMark`
+  after they're drawn (`docs/design.md`, "First-run welcome and tour", "Update notes").
+- `src/TextSize.*`: the text size rules (which Nexus fonts the dropdown lists, the scale, window
+  rescaling). No Nexus or ImGui dependency. Tested by `tests/TextSizeTests.cpp`.
+  `src/UiFont.*`: the ImGui side: `Push`/`Pop` the chosen font around our windows, `Px()` for
+  fixed sizes, `WindowFit` for window sizes, `Row` for button rows that wrap. Never hard-code a
+  pixel size in `Ui.cpp`: use `Px()` or measure the text. Our windows push `TextWrapPos(0)`.
+- `src/CursorSize.*`: how far the game's cursor reaches from its hotspot (`Measure`, the
+  visible pixels from its bitmaps) and the `style.MouseCursorScale` that keeps ImGui's tooltips
+  clear of it (`ScaleFor`). No Nexus, ImGui or windows.h dependency. Tested by
+  `tests/CursorSizeTests.cpp`. `src/GameCursor.*`: the Windows side (its own thread, started
+  in `Init` and joined in `Shutdown`, calls `GetCursorInfo` 10 times a second and measures a
+  new cursor once; the render thread only reads the scale from an atomic), and `Push`/`Pop`
+  around our windows, the Quick Access menu and Nexus' options page (`docs/design.md`,
+  "Tooltips and the cursor").
+- `src/PieTheme.*`: Pie UI's theme contract (event names, the payload layout, written from its
+  published `PieUiAPI.h`, never copied) and `Copy`, which checks the untrusted payload (null,
+  version, count) before reading it; the `"pie_ui_theme"` setting. No Nexus or ImGui
+  dependency. Tested by `tests/PieThemeTests.cpp`. `src/PieUi.*`: the Nexus side (subscribe and
+  ask in `Init`, unsubscribe first in `AddonUnload`; handlers only copy under a lock; `Get` for
+  the render thread). `Ui.cpp` pushes the colours around our own windows only
+  (`docs/design.md`, "Pie UI theme"; `docs/security-review.md`).
