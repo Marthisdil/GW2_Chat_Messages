@@ -169,6 +169,8 @@ click **Import selected**.
 ## Chains
 
 Looking for the ready-made meta event and world boss chains? See [Meta chain packs](Chain-Packs).
+They're in the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), where
+players can share their own chains and macros too.
 
 Exports carry [chains](Chained-Macros) and folders of chains: the **Export** window lists a
 **Chains** heading, and the import preview lists them under one too. Imported chains always go to

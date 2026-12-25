@@ -61,13 +61,13 @@ function Test-Case([string]$Name, [string]$Pack, [string]$PackName, [int]$Want)
     if ($problem) { Write-Host "FAIL PackCheck, ${Name}: $problem" } else { $script:passed++ }
 }
 
-$good = Join-Path $root "packs\en\end-of-dragons.json"
+$good = Join-Path $root "tests\samples\official\en\heart-of-thorns.json"
 $other = [string][char]0xC9 + "quipe " + [char]0x56E2 + [char]0x961F # accented and Chinese letters
 [IO.File]::WriteAllText("$work\empty.json", "{}", $utf8)
-Test-Case "good" $good "End of Dragons" 0
+Test-Case "good" $good "Heart of Thorns" 0
 Test-Case "other_language" $good $other 0
-Test-Case "not_an_export" "$work\empty.json" "End of Dragons" 1
-Test-Case "missing_file" "$work\no-such-file.json" "End of Dragons" 2
+Test-Case "not_an_export" "$work\empty.json" "Heart of Thorns" 1
+Test-Case "missing_file" "$work\no-such-file.json" "Heart of Thorns" 2
 
 # Our own packs' rules, on a folder laid out like the packs repository.
 function Test-Official([string]$Name, [int]$Want)
@@ -83,9 +83,9 @@ function Add-Pack([string]$Folder, [string]$Id, [string]$Lang, [string]$From)
     [IO.File]::WriteAllText("$work\$Folder\$Id\info.json", (@{ official = $true; language = $Lang } | ConvertTo-Json), $utf8)
 }
 New-Item -ItemType Directory -Force -Path "$work\no_packs" | Out-Null
-Add-Pack "own_packs" "heart-of-thorns" "en" "packs\en\heart-of-thorns.json"
-Add-Pack "own_packs" "heart-of-thorns-de" "de" "packs\de\heart-of-thorns_de.json"
-Add-Pack "no_english" "heart-of-thorns-de" "de" "packs\de\heart-of-thorns_de.json"
+Add-Pack "own_packs" "heart-of-thorns" "en" "tests\samples\official\en\heart-of-thorns.json"
+Add-Pack "own_packs" "heart-of-thorns-de" "de" "tests\samples\official\de\heart-of-thorns_de.json"
+Add-Pack "no_english" "heart-of-thorns-de" "de" "tests\samples\official\de\heart-of-thorns_de.json"
 Test-Official "own_packs" 0
 Test-Official "no_english" 1
 Test-Official "no_packs" 2

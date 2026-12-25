@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 # Checks docs\macros.schema.json (the format of macros.json and exports) with check-jsonschema:
 #  - the schema itself is valid;
-#  - these pass: tests\samples\macros_format*.json, tests\samples\schema\good\*.json, the packs
-#    (packs\<language>\*.json, each folder there is), build\tests\meta_pack\*.json (written by the meta pack scripts' tests)
-#    and build\tests\schema\*.json (written by the unit tests);
+#  - these pass: tests\samples\macros_format*.json, tests\samples\schema\good\*.json, two of
+#    our packs (tests\samples\official\<language>\*.json), build\tests\meta_pack\*.json (written by
+#    the meta pack scripts' tests) and build\tests\schema\*.json (written by the unit tests);
 #  - every file in tests\samples\schema\bad\ fails, with one error, at the path in its own
 #    "must_fail_at" field (a field the schema doesn't know, so allowed).
 # Usage: powershell -NoProfile -ExecutionPolicy Bypass -File tools\check_schema.ps1 [-Require]
@@ -38,8 +38,7 @@ try
 
     # Every pattern must find something: a moved folder must not turn the check into nothing.
     $good = @()
-    $packs = @("packs\en\*.json") + @(Get-ChildItem "packs" -Directory | Where-Object { $_.Name -ne "en" } | ForEach-Object { "packs\$($_.Name)\*.json" })
-    foreach ($pattern in @("tests\samples\macros_format*.json", "tests\samples\schema\good\*.json") + $packs + @("build\tests\meta_pack\*.json", "build\tests\schema\*.json"))
+    foreach ($pattern in @("tests\samples\macros_format*.json", "tests\samples\schema\good\*.json", "tests\samples\official\en\*.json", "tests\samples\official\de\*.json", "build\tests\meta_pack\*.json", "build\tests\schema\*.json"))
     {
         $found = @(Get-ChildItem $pattern -File -ErrorAction SilentlyContinue)
         if ($found.Count -eq 0) { Write-Host "FAIL schema check: no files match $pattern (run tools\run_tests.ps1 for build\)"; exit 1 }

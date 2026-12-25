@@ -30,15 +30,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Exports and share codes carry the times. An import never opens a box and never sends anything.
 - **The meta chain packs in German, French and Spanish.** All 12 packs, with the official boss, map
   and event names where they exist and English names where they don't. They're machine-translated,
-  so tell me if a callout reads wrong. Download them from the
-  [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs): they're files you
-  import, not part of the addon.
+  so tell me if a callout reads wrong. They're files you import, not part of the addon.
+- **The macro pack library.** All the meta chain packs are now on
+  [a website of their own](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/): search them
+  by map, event or boss, read every message and download the file you want. You can share your own
+  chains and macros there too.
 
 ### Changed
 - The **send log** has three new results, **Skipped**, **Missed** and **Cancelled**, for scheduled
   macros.
-- The **meta chain packs** moved to `packs/en` on GitHub, so old links to a pack's file no longer
-  work. The files are the same: there's nothing to import again.
+- The **meta chain packs** moved to the macro pack library (above), so old links to a pack's file no
+  longer work. The chains are the same: there's nothing to import again.
 
 ## [2026.12.24.1435] - 2026-12-24 (Rel)
 

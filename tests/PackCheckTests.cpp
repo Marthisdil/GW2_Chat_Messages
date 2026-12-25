@@ -290,11 +290,11 @@ namespace
         CHECK(!capped.Points.empty() && capped.Points.back().Kind == "more" && capped.Points.back().Text.find("10 more") != std::string::npos);
     }
 
-    // Our own packs pass, and checking one twice gives the same bytes: publishing relies on it.
+    // Two of our own packs pass, and checking one twice gives the same bytes: publishing relies on it.
     void TestOwnPacks()
     {
         size_t files = 0;
-        for (const auto& e : std::filesystem::recursive_directory_iterator("packs"))
+        for (const auto& e : std::filesystem::recursive_directory_iterator("tests/samples/official"))
         {
             if (!e.is_regular_file()) continue;
             files++;
@@ -308,7 +308,7 @@ namespace
             CHECK(once.Ok() && once.Cleaned.empty() && once.Points.empty());
             CHECK(Run(once.PackJson, name, 2).PackJson == once.PackJson);
         }
-        CHECK(files > 0);
+        CHECK(files == 2);
     }
 }
 

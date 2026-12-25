@@ -4,7 +4,7 @@
 # Kept and extended in place for future packs; never rewritten from scratch (owner, 2026-12-19).
 #
 # Usage (from the repository root):
-#   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Build-MetaPack.ps1 -Source tools/meta_pack/src/en/heart-of-thorns.json -Facts private/meta_pack_facts/heart-of-thorns.facts.json -Out packs/en/heart-of-thorns.json
+#   powershell -NoProfile -ExecutionPolicy Bypass -File tools/meta_pack/Build-MetaPack.ps1 -Source tools/meta_pack/src/en/heart-of-thorns.json -Facts private/meta_pack_facts/heart-of-thorns.facts.json -Out build/meta_packs/en/heart-of-thorns.json
 #
 # A source with a "language" (de, fr, es) is a translation: languages.json has that language's
 # letters, folder mark and note texts, and it must have the chains, steps and waypoints of the

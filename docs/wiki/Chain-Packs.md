@@ -4,34 +4,35 @@ Ready-made [chains](Chained-Macros) for Guild Wars 2's meta events and world bos
 for each step, with waypoint links. You download a pack and [import](Import-and-Export) it; they
 aren't built into the addon. They come in **English**, **German**, **French** and **Spanish**.
 
+They're in the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/),
+a website where you can search every pack and read its messages before you download it. My own packs
+are marked **Official** there. Players can
+[share theirs](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs#share-a-pack) too.
+
 ## What to import
 
 **One file per pack, in the language you lead in. That's all you need.** Take any packs you
-like. None of them needs another. The English files are `<name>.json`; the others end in the
-language: [German](#german-deutsch) `<name>_de.json`, [French](#french-français)
-`<name>_fr.json`, [Spanish](#spanish-español) `<name>_es.json`.
+like. None of them needs another. Each name below opens the pack's page on the website.
 
-### English
-
-| Pack | File to import | Chains | Macros |
-|---|---|---|---|
-| World bosses | [world-bosses.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/world-bosses.json) | 13 | 59 |
-| Core Tyria | [core-tyria.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/core-tyria.json) | 44 | 173 |
-| Living World Season 2 | [living-world-season-2.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/living-world-season-2.json) | 2 | 11 |
-| Heart of Thorns | [heart-of-thorns.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/heart-of-thorns.json) | 4 | 25 |
-| Living World Season 3 | [living-world-season-3.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/living-world-season-3.json) | 7 | 30 |
-| Path of Fire | [path-of-fire.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/path-of-fire.json) | 7 | 32 |
-| Living World Season 4 | [living-world-season-4.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/living-world-season-4.json) | 10 | 50 |
-| The Icebrood Saga | [icebrood-saga.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/icebrood-saga.json) | 8 | 41 |
-| End of Dragons | [end-of-dragons.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/end-of-dragons.json) | 7 | 37 |
-| Secrets of the Obscure | [secrets-of-the-obscure.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/secrets-of-the-obscure.json) | 5 | 26 |
-| Janthir Wilds | [janthir-wilds.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/janthir-wilds.json) | 6 | 30 |
-| Visions of Eternity | [visions-of-eternity.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/en/visions-of-eternity.json) | 4 | 21 |
+| Pack | Chains | Macros | German | French | Spanish |
+|---|---|---|---|---|---|
+| [World bosses](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=world-bosses) | 13 | 59 | [Weltbosse (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=world-bosses-de) | [Boss mondiaux (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=world-bosses-fr) | [Jefes de mundo (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=world-bosses-es) |
+| [Core Tyria](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=core-tyria) | 44 | 173 | [Core Tyria (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=core-tyria-de) | [Core Tyria (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=core-tyria-fr) | [Core Tyria (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=core-tyria-es) |
+| [Living World Season 2](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-2) | 2 | 11 | [Living World Season 2 (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-2-de) | [Living World Season 2 (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-2-fr) | [Living World Season 2 (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-2-es) |
+| [Heart of Thorns](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=heart-of-thorns) | 4 | 25 | [Heart of Thorns (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=heart-of-thorns-de) | [Heart of Thorns (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=heart-of-thorns-fr) | [Heart of Thorns (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=heart-of-thorns-es) |
+| [Living World Season 3](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-3) | 7 | 30 | [Living World Season 3 (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-3-de) | [Living World Season 3 (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-3-fr) | [Living World Season 3 (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-3-es) |
+| [Path of Fire](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=path-of-fire) | 7 | 32 | [Path of Fire (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=path-of-fire-de) | [Path of Fire (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=path-of-fire-fr) | [Path of Fire (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=path-of-fire-es) |
+| [Living World Season 4](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-4) | 10 | 50 | [Living World Season 4 (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-4-de) | [Living World Season 4 (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-4-fr) | [Living World Season 4 (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=living-world-season-4-es) |
+| [The Icebrood Saga](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=icebrood-saga) | 8 | 41 | [The Icebrood Saga (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=icebrood-saga-de) | [The Icebrood Saga (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=icebrood-saga-fr) | [The Icebrood Saga (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=icebrood-saga-es) |
+| [End of Dragons](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=end-of-dragons) | 7 | 37 | [End of Dragons (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=end-of-dragons-de) | [End of Dragons (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=end-of-dragons-fr) | [End of Dragons (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=end-of-dragons-es) |
+| [Secrets of the Obscure](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=secrets-of-the-obscure) | 5 | 26 | [Secrets of the Obscure (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=secrets-of-the-obscure-de) | [Secrets of the Obscure (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=secrets-of-the-obscure-fr) | [Secrets of the Obscure (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=secrets-of-the-obscure-es) |
+| [Janthir Wilds](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=janthir-wilds) | 6 | 30 | [Janthir Wilds (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=janthir-wilds-de) | [Janthir Wilds (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=janthir-wilds-fr) | [Janthir Wilds (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=janthir-wilds-es) |
+| [Visions of Eternity](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=visions-of-eternity) | 4 | 21 | [Visions of Eternity (DE)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=visions-of-eternity-de) | [Visions of Eternity (FR)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=visions-of-eternity-fr) | [Visions of Eternity (ES)](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/#pack=visions-of-eternity-es) |
 
 ## German, French and Spanish
 
-The same chains, steps, channels and waypoints as the English packs, so the counts above fit them
-too. Good to know before you use one:
+The same chains, steps, channels and waypoints as the English packs, so the counts fit them too.
+Good to know before you use one:
 
 - **They're machine-translated.** A second model checked them against the English. If a callout
   reads wrong, or a name isn't the one your game shows, please
@@ -47,57 +48,6 @@ too. Good to know before you use one:
   example), that line can't be sent: its red line in the editor offers to replace the letter with
   a space.
 
-### German (Deutsch)
-
-| Folder in your library | File to import |
-|---|---|
-| Weltbosse (DE) | [world-bosses_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/world-bosses_de.json) |
-| Core Tyria (DE) | [core-tyria_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/core-tyria_de.json) |
-| Living World Season 2 (DE) | [living-world-season-2_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/living-world-season-2_de.json) |
-| Heart of Thorns (DE) | [heart-of-thorns_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/heart-of-thorns_de.json) |
-| Living World Season 3 (DE) | [living-world-season-3_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/living-world-season-3_de.json) |
-| Path of Fire (DE) | [path-of-fire_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/path-of-fire_de.json) |
-| Living World Season 4 (DE) | [living-world-season-4_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/living-world-season-4_de.json) |
-| The Icebrood Saga (DE) | [icebrood-saga_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/icebrood-saga_de.json) |
-| End of Dragons (DE) | [end-of-dragons_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/end-of-dragons_de.json) |
-| Secrets of the Obscure (DE) | [secrets-of-the-obscure_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/secrets-of-the-obscure_de.json) |
-| Janthir Wilds (DE) | [janthir-wilds_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/janthir-wilds_de.json) |
-| Visions of Eternity (DE) | [visions-of-eternity_de.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/de/visions-of-eternity_de.json) |
-
-### French (Français)
-
-| Folder in your library | File to import |
-|---|---|
-| Boss mondiaux (FR) | [world-bosses_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/world-bosses_fr.json) |
-| Core Tyria (FR) | [core-tyria_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/core-tyria_fr.json) |
-| Living World Season 2 (FR) | [living-world-season-2_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/living-world-season-2_fr.json) |
-| Heart of Thorns (FR) | [heart-of-thorns_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/heart-of-thorns_fr.json) |
-| Living World Season 3 (FR) | [living-world-season-3_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/living-world-season-3_fr.json) |
-| Path of Fire (FR) | [path-of-fire_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/path-of-fire_fr.json) |
-| Living World Season 4 (FR) | [living-world-season-4_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/living-world-season-4_fr.json) |
-| The Icebrood Saga (FR) | [icebrood-saga_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/icebrood-saga_fr.json) |
-| End of Dragons (FR) | [end-of-dragons_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/end-of-dragons_fr.json) |
-| Secrets of the Obscure (FR) | [secrets-of-the-obscure_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/secrets-of-the-obscure_fr.json) |
-| Janthir Wilds (FR) | [janthir-wilds_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/janthir-wilds_fr.json) |
-| Visions of Eternity (FR) | [visions-of-eternity_fr.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/fr/visions-of-eternity_fr.json) |
-
-### Spanish (Español)
-
-| Folder in your library | File to import |
-|---|---|
-| Jefes de mundo (ES) | [world-bosses_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/world-bosses_es.json) |
-| Core Tyria (ES) | [core-tyria_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/core-tyria_es.json) |
-| Living World Season 2 (ES) | [living-world-season-2_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/living-world-season-2_es.json) |
-| Heart of Thorns (ES) | [heart-of-thorns_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/heart-of-thorns_es.json) |
-| Living World Season 3 (ES) | [living-world-season-3_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/living-world-season-3_es.json) |
-| Path of Fire (ES) | [path-of-fire_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/path-of-fire_es.json) |
-| Living World Season 4 (ES) | [living-world-season-4_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/living-world-season-4_es.json) |
-| The Icebrood Saga (ES) | [icebrood-saga_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/icebrood-saga_es.json) |
-| End of Dragons (ES) | [end-of-dragons_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/end-of-dragons_es.json) |
-| Secrets of the Obscure (ES) | [secrets-of-the-obscure_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/secrets-of-the-obscure_es.json) |
-| Janthir Wilds (ES) | [janthir-wilds_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/janthir-wilds_es.json) |
-| Visions of Eternity (ES) | [visions-of-eternity_es.json](https://github.com/Marthisdil/GW2_Chat_Messages/blob/main/packs/es/visions-of-eternity_es.json) |
-
 ## What you need
 
 You need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
@@ -105,8 +55,7 @@ shows from version 2026.12.24.1435 on.
 
 ## Import a pack
 
-1. Click the pack's file in the table, then GitHub's **Download raw file** button (the arrow
-   above the file). Keep the name ending in `.json`.
+1. Click the pack in the table, then **Download** on its page. Keep the name ending in `.json`.
 2. Put the file in `<GW2>\addons\GW2_Chat_Messages\imports\` (in the addon: **Import and
    export** > **Import...** > **Open imports folder**).
 3. In the Import window choose **Macros** (not **A whole library**), and click the file in the
@@ -136,6 +85,9 @@ on their names. To replace a pack, delete its folder under **Chains** first, the
 file. Export anything you changed in it before you delete it.
 
 ## Credits
+
+The official packs are mine, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): use,
+change and pass them on, and name the author (Chat Messages).
 
 The packs' schedules, waypoints and event steps are facts from the
 [Guild Wars 2 Wiki](https://wiki.guildwars2.com/) (GNU FDL 1.3; no wiki text copied) and the

@@ -112,7 +112,7 @@ reading a newer one (someone going back a version, or importing a friend's expor
   needs a new schema. **A new field, channel, colour or limit goes into the schema in the same
   PR**: `tests/SchemaTests.cpp` compares it with the code (`MacroTree::SavedFields`) and writes a
   library with every field set to `build/tests/schema/`. Then `tools/check_schema.ps1` (run last
-  by `run_tests.ps1`) validates that, `tests/samples/` and `packs/` with `check-jsonschema`, and
+  by `run_tests.ps1`) validates that and `tests/samples/` with `check-jsonschema`, and
   checks that every file in `tests/samples/schema/bad/` is refused at the place its
   `must_fail_at` names. Without `check-jsonschema` it says SKIPPED; the Build workflow installs it
   and requires it.
@@ -1285,9 +1285,10 @@ reviewer is a native Brazilian Portuguese speaker who plays the game.
 ### Step 4: the chain packs
 
 Its own PR, after "Chain packs in four languages" is merged and after step 3, following that design:
-`packs/pt-br/`, files ending in `_pt-br`, folders marked **(PT-BR)**. All boss, map and event names
-stay English, as the game has no Portuguese ones. The packs carry the same "machine-translated" note
-unless the reviewer has read them too.
+sources in `tools/meta_pack/src/pt-br/`, files ending in `_pt-br`, folders marked **(PT-BR)**. They
+go into the macro pack library, whose `import_official.py` learns the language, as `OfficialPacks.cpp`
+does. All boss, map and event names stay English, as the game has no Portuguese ones. The packs carry
+the same "machine-translated" note unless the reviewer has read them too.
 
 ### Fonts on hold
 
@@ -3279,6 +3280,9 @@ messages) in German, French and Spanish too, for commanders who lead in those la
 download and import: nothing changes in the addon. How the packs are made:
 `tools/meta_pack/README.md`.
 
+**Since 2026-12-25 the packs are in the macro pack library** ("Macro pack library", "Our 48 packs"),
+and `packs/` is gone from this repository. Where this section says `packs/`, it's how it was before.
+
 **Goals:** a folder per language that holds only files a player imports; game names that are the
 game's own; the same steps, channels and waypoints in every language.
 **Not goals:** choosing a pack from inside the addon (todo 1a, item a), more languages, any change
@@ -3382,7 +3386,7 @@ refused, with the offer to replace the letter with a space. That stays; the wiki
 
 The packs are downloads, so players get them at the merge, without a new release.
 
-## Macro pack library (designed 2026-12-25, not built)
+## Macro pack library (designed 2026-12-25; the library is built, the window and ratings aren't)
 
 `docs/todo.md`, section 1a, item a. Players share chain packs and macro packs with each other: a
 separate public repository holds them, each one checked and approved before it's published, and the
@@ -3669,12 +3673,14 @@ in `settings.json`. The addon never updates by itself.
 
 ### Our 48 packs
 
-They move to the packs repository as **Official**, under CC BY 4.0, ids like `end-of-dragons` and
+They moved to the packs repository (2026-12-25) as **Official**, under CC BY 4.0, ids like `end-of-dragons` and
 `end-of-dragons-de`; the German, French and Spanish ones are marked machine-translated. The sources
-and scripts (`tools/meta_pack/`) stay here; `Build-MetaPack.ps1` writes to a folder given to it.
-What `tests/PackTests.cpp` checks today must still be checked on every change to an official pack.
-`packs/` is removed here only once the website is up; the wiki's `Chain-Packs` then points there and
-is published right away, because old links stop working.
+and scripts (`tools/meta_pack/`) stay here; `Build-MetaPack.ps1` writes to a folder given to it, and
+the packs repository's `scripts/import_official.py` takes the packs over from there. The rules for them
+(`tools/pack_check/OfficialPacks.*`) run there on every change to a pack; here `tests/PackTests.cpp`
+tests the rules on two samples (`tests/samples/official/`). `packs/` was removed here once the website
+was up. The wiki's `Chain-Packs` points there and is published right after that merge, because old
+links stop working.
 
 ### Building it
 
@@ -3684,8 +3690,8 @@ message for its session).
 
 1. **The library.** (Opus: the check and workflows; Sonnet: the texts.) In this repository, one PR:
    `tools/pack_check/` and its tests (built 2026-12-25). In the new one: everything above but the rating form and its
-   script; the forms to share a pack and to report one are both in it. Then our packs
-   move (a second PR here). Tried with a good, a broken and a hostile submission before it's
+   script; the forms to share a pack and to report one are both in it (built 2026-12-25). Then our packs
+   move (a second PR here, 2026-12-25). Tried with a good, a broken and a hostile submission before it's
    announced. No addon release.
 2. **The window.** (Opus.) `src/PackLibrary.*` (the list, search, sorting and updates: no Nexus or
    ImGui, unit tested), the window in `Ui.cpp`, the wiki, in-game checks and screenshots.
