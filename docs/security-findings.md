@@ -102,6 +102,7 @@ folder with someone else's file), **Medium** (wrong behaviour reachable with rea
 | [SEC-083](#sec-083) | 2026-12-23 00:45 | Info | `src/Ui.cpp` (`SendMacro`) | A send that ends between `PollSender` and `Sender::Start` can lose its result: its send log entry stays "Sending" (older) | Fixed | PR #304, commit `daa37e1`, first `main` build `f69eb3d`; released in 2026.12.24.1435 |
 | [SEC-084](#sec-084) | 2026-12-24 17:38 | Info | `tests/ScheduledTests.cpp` (`TestCopies`) | A test uses a pointer after a null check that may have failed (clang-analyzer `core.NullDereference`) | Fixed | PR #331, commit `51227f2`, first `main` build `063a4a8` |
 | [SEC-085](#sec-085) | 2026-12-24 19:10 | Info | `tests/ScheduleBoxesTests.cpp` | Two casts to `int64_t` after an `int` calculation (clang-tidy `bugprone-misplaced-widening-cast`) | Fixed | PR #333, commit `535fb93` |
+| [SEC-086](#sec-086) | 2026-12-25 00:12 | Info | `src/Ui.cpp` (`SectionNode`) | A new struct's fields had no default values (clang-tidy `cppcoreguidelines-pro-type-member-init`) | Fixed | PR #334, commit `381cdc7` |
 
 "Build" is the build stamp's commit (shown in the Nexus log and the DLL's Properties). The
 release that first shipped a fix is added to its row and to its "Release:" line when the release
@@ -1558,6 +1559,17 @@ triage stands as first written.
 - **Status:** Fixed in PR #333, commit `535fb93`. The rest of that audit (138 files, `src/` included)
   and the quick audit of the PR's changes (`/security-review` with [security-review.md](security-review.md), 2026-12-24
   19:28 UTC, commit `c0b6720`) found nothing.
+
+### SEC-086
+
+- **Found:** 2026-12-25 00:12 UTC, by CI's clang audit (clang-tidy `cppcoreguidelines-pro-type-member-init`) on PR #334,
+  commit `035a94c` (the `Ui.cpp` cleanup, pass 1). The newer clang-tidy on the owner's PC (LLVM 23.1.6) didn't report it.
+- **Severity:** Info. **Where:** `src/Ui.cpp`, `SectionNode` (what the Chains and the Scheduled node look like).
+- **Finding:** six of its fields had no default value, so one made without values would hold leftover memory. Both places that
+  make one set every field, so nothing was ever read unset.
+- **Decision:** fix it, to keep the audit clean.
+- **Status:** Fixed in PR #334, commit `381cdc7`. The rest of that audit (138 files, `src/` included) and the quick audit of the
+  PR's changes (`/security-review` with [security-review.md](security-review.md), 2026-12-24, commit `035a94c`) found nothing.
 
 ## Scan log
 
