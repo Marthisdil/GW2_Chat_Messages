@@ -43,8 +43,8 @@ changed, and the actions you click (import, export, restore), which you'd wait f
 
 1. **No disk, network or slow lock in a frame.** Writes go to `Storage::Post` (the writer
    thread). Reads that can wait go there too, with the result picked up on the render thread
-   under a small lock (see the backups in `Ui.cpp`). The network is only used on MapNames' own
-   thread.
+   under a small lock (see the backups in `Ui.cpp`). The network is only used on
+   threads of its own: MapNames' and PackFetch's (the macro pack library).
 2. **A lock the render thread takes is never held during file or network work.** Copy under the
    lock, then do the slow part (MapNames' `SaveOutsideLock` is the pattern).
 3. **No whole-library work every frame.** A loop over the tree, a search, or strings built per

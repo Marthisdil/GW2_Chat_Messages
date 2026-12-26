@@ -203,6 +203,7 @@ reviewing code, read the area's rule file yourself if it isn't loaded.
   fonts, cursor, Pie UI.
 - `saved-files.md`: reading and writing the addon's files, damaged and newer files, backups.
 - `import-export.md`: exports, share codes, Blish HUD's Chat Shorts, link files.
+- `pack-library.md`: the macro pack library: its list, search, downloads, a pack's mark.
 - `game-keys-maps.md`: the player's key files, default keys, the GW2 API, map names.
 - `reports.md`: the error window, the report form (with GitHub's issue forms), Check my setup.
 - `local-tools.md`: frame recorder, test checklists, screenshot mode, character lab (never in a

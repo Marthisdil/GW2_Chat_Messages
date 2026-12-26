@@ -999,7 +999,9 @@ namespace MacroTree
 
     uint64_t Tree::NewId() const
     {
-        static std::mt19937_64 rng{std::random_device{}()};
+        // One per thread: packs from the library have no ids and are read on the download thread, while
+        // the render thread may be making ids for its own tree.
+        thread_local std::mt19937_64 rng{std::random_device{}()};
         if (!m_UsedIdsReady)
         {
             m_UsedIds.clear();

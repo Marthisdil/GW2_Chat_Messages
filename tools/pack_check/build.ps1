@@ -20,7 +20,7 @@ if (Test-Path $exe) { Remove-Item $exe } # a failed build must not leave an olde
 
 $sources = @("tools\pack_check\main.cpp", "tools\pack_check\PackCheck.cpp", "tools\pack_check\OfficialPacks.cpp") + @(
     "Exchange", "MacroTree", "ChatLine", "SendPlan", "Placeholders", "Advanced", "PasteRules", "CodePage", "Schedule",
-    "FolderColours", "Hotkey", "Cooldown", "Localization", "PathText", "ShareCode", "ChatShorts", "LiteDb" |
+    "FolderColours", "Hotkey", "Cooldown", "Localization", "PathText", "ShareCode", "ChatShorts", "LiteDb", "PackMark" |
     ForEach-Object { "src\$_.cpp" })
 $rsp = Join-Path $out "sources.rsp"
 Set-Content -Path $rsp -Value (($sources | ForEach-Object { "`"$(Join-Path $root $_)`"" }) -join "`r`n") -Encoding Default

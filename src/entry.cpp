@@ -23,6 +23,7 @@
 #include "Languages.h"
 #include "Localization.h"
 #include "MapNames.h"
+#include "PackFetch.h"
 #include "PerfRecorder.h"
 #include "PieUi.h"
 #include "Sender.h"
@@ -195,6 +196,7 @@ namespace
         Sender::Shutdown(); // joins the send thread, then removes the WndProc hook
         Ui::Shutdown();     // saves pending changes
         Languages::Shutdown(); // after Ui: nothing draws translated text any more
+        PackFetch::Shutdown(); // stops a pack library download at once, joins its thread
         MapNames::Shutdown(); // stops its lookup thread, saves maps.json
         KeyFiles::Shutdown();
         Storage::Shutdown();  // last saver: writes what's still waiting (macros.json, settings.json), stops its thread

@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/{GameKeys,GameBinds,KeyFiles,Http,MapNames,MapCatalog}.*"
-  - "tests/{GameKeys,GameBinds,MapCatalog}Tests.cpp"
+  - "tests/{GameKeys,GameBinds,MapCatalog,Http}Tests.cpp"
 ---
 
 # Game keys, the network and maps
@@ -20,7 +20,11 @@ paths:
   or copied; unchanged files not read again) and hands the table to the render thread
   (`Current`, `Gen`, `Refresh`). Never read `Local.dat` or the game's memory.
 - `src/Http.*`: a small blocking WinHTTP GET (worker threads only), only for addresses built into
-  the addon. `src/MapNames.*`: GW2 API map names cached in `maps.json`, looked up on a background
+  the addon. `Options`: a limit for each step and for the whole download, the size, https only, and
+  `Stopped`, which ends it at once (always pass one that's true while unloading). WinHTTP runs
+  asynchronously inside: the request's context is freed only after its last callback
+  (`HANDLE_CLOSING`), and nothing may follow the `SetEvent` there. Tested by `tests/HttpTests.cpp`
+  against a web server of its own on 127.0.0.1. `src/MapNames.*`: GW2 API map names cached in `maps.json`, looked up on a background
   thread, plus the API's full map list (fetched weekly, on a language change, after a game
   update (MumbleLink's `BuildID`, `MapNames::Check`, and once more a day later) and on request) and
   the maps visited (saved in `settings.json`, `visited_maps`: `maps.json` is only a cache). Link

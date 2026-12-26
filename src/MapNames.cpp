@@ -56,6 +56,14 @@ namespace
     std::thread       s_Thread;
     std::atomic<bool> s_Stop{false};
 
+    // A lookup ends at once when the addon unloads.
+    Http::Options UntilStopped()
+    {
+        Http::Options o;
+        o.Stopped = [] { return s_Stop.load(); };
+        return o;
+    }
+
     int64_t NowUtc() { return static_cast<int64_t>(std::time(nullptr)); }
 
     // Reads maps.json without knowing the language yet: SetLanguage throws the names away if
@@ -120,7 +128,7 @@ namespace
     {
         std::string ids;
         for (uint32_t id : aIds) ids += (ids.empty() ? "" : ",") + std::to_string(id);
-        const Http::Response r = Http::Get(std::string(kApi) + "?ids=" + ids + "&lang=" + aLang);
+        const Http::Response r = Http::Get(std::string(kApi) + "?ids=" + ids + "&lang=" + aLang, UntilStopped());
         if (r.Status == 404) return true; // none of the ids exist: nothing to add
         if (!r.Ok())
         {
@@ -167,7 +175,8 @@ namespace
     {
         const std::string lang = Lang();
         std::string error;
-        const Http::Response r = Http::Get(kApi);
+        const Http::Response r = Http::Get(kApi, UntilStopped());
+        if (r.Cancelled) return; // unloading
         std::vector<uint32_t> ids;
         if (!r.Ok()) error = Localization::Fmt(TR("the GW2 API couldn't be reached: %s"), r.Error.c_str());
         else if (!MapCatalog::ParseIds(r.Body, ids) || ids.empty()) error = TR("the GW2 API sent an unexpected answer.");
@@ -178,7 +187,9 @@ namespace
             if (s_Stop) return;
             const std::vector<uint32_t> batch(ids.begin() + static_cast<std::ptrdiff_t>(i),
                                               ids.begin() + static_cast<std::ptrdiff_t>(std::min(ids.size(), i + kListBatch)));
-            if (!Fetch(batch, lang, found, error)) break;
+            const bool fetched = Fetch(batch, lang, found, error);
+            if (s_Stop) return;
+            if (!fetched) break;
             std::this_thread::sleep_for(kListPause);
         }
 
@@ -283,7 +294,7 @@ namespace
         std::unordered_map<uint32_t, MapCatalog::Map> found;
         std::string error;
         const bool reached = Fetch(batch, lang, found, error);
-        if (!reached) LogF(LOGL_WARNING, "Map names: %s", error.c_str());
+        if (!reached && !s_Stop) LogF(LOGL_WARNING, "Map names: %s", error.c_str());
         Store(batch, lang, found, reached);
     }
 

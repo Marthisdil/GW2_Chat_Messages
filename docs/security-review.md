@@ -60,8 +60,9 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      come from an imported file.
    - `exports\`, `imports\`, `links\` and the atomic writes in `src/Storage.*` (temp + rename,
      `.bak`): names built from macro or folder names must stay inside their folder.
-3. **The network** (`src/Http.*`, `src/MapNames.*`): only the GW2 API's map names, at an
-   address built into the addon (`{json}`, which took an address from a macro, was removed on
+3. **The network** (`src/Http.*`, `src/MapNames.*`; the macro pack library's `src/PackFetch.*` and
+   `src/PackLibrary.*` are built, but nothing calls them before the Get packs window): only the GW2
+   API's map names, at an address built into the addon (`{json}`, which took an address from a macro, was removed on
    2026-11-23). Responses are untrusted: size cap (`kDefaultMaxBytes`), JSON parsing, and what a
    map name becomes once typed into chat. `maps.json` is a cache and may be corrupt. Since
    2026-11-23 it also holds the API's full map list and the visited maps (format 2), parsed by

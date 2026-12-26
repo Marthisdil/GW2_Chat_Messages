@@ -126,7 +126,7 @@ current build.
 | 12 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 13 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
 | 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). To do: X19 (new, 2026-12-24: old notes in the In-game tests window). | Can wait |
-| 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 to L3 passed (`2ca43dd`). | Done |
+| 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | L1 and L3 passed (`2ca43dd`, in Done). L2 to re-test (2026-12-26): downloads work differently inside. | Before |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | All passed: W1, W3 to W5 (`b07d110`, `2ca43dd`) and W2 after its re-test (`8f37fc8`, 2026-12-19), in Done. | Done |
 | 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
@@ -146,7 +146,7 @@ current build.
 | 29 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
 | 30 | Z. Send log | 3 | A3, F1 (`Say` on Ctrl+F1), a macro with a whisper line (`Whisper` from A3). Z5: a macro linked to a text file (session K) and Advanced options off. All new (2026-12-02). | Z1 to Z4 and Z6 passed (`107273f`, in Done). Z5 passed (`8f37fc8`, 2026-12-19, in Done; skipped with `05e35d1`). | Done |
 | 31 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on. | Not run yet | Can wait |
-| 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | Done: I1 to I5 and I7 to I9 passed (`2ca43dd`), I6 passed after its rewrite (`6baa4ee`, 2026-12-13). | Done |
+| 32 | I. Placeholders | 3 | A3 (`Fill`). I9: German (Q2 explains it). I6: administrator rights (it edits the Windows `hosts` file for a while). | I1 to I4 and I7 to I9 passed (`2ca43dd`), I6 after its rewrite (`6baa4ee`, 2026-12-13), all in Done. I5 to re-test (2026-12-26): downloads work differently inside. | Can wait |
 | 33 | J. Import and export | 3 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. | Can wait |
 | 44 | AS. Meta chain packs (Heart of Thorns, world bosses) | 3 | Nothing from other sessions: `heart-of-thorns.json` and `world-bosses.json` from the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), Advanced options off. AS4: a world boss at its time (the start times are in each chain's note; one comes every 15 minutes) and a squad (as commander, or a friend who checks what arrives). AS3 and AS4 new (2026-12-22); AS5 and AS6 (the other ten packs) new (2026-12-23). AS7: the German, French and Spanish Heart of Thorns packs, map chat only, a Western European PC (new, 2026-12-24). | AS1 to re-test (2026-12-22: the note moved to the chain). AS2 passed (`8f37fc8`). AS3 to AS7 not run yet. | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
@@ -338,11 +338,18 @@ folder again afterwards). Use two checks you haven't marked yet:
   there; pick **Fail**: the new note stays, and **Copy report** has it;
 - click **Clear**: the choice and the note are both gone. **Clear** the first one too.
 
-### L. Final checks
+### L. Final checks (before release)
 
-Every L check passed (`2ca43dd`): their text is in [Done](#done-passed-checks). L1 is still
+L1 and L3 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). L1 is still
 worth a quick look at the end of any play session with a new build: game input works as
 normal and no key feels stuck.
+
+**L2. Unloading.** *(re-test, 2026-12-26: downloads work differently inside)* Send `Long`
+and, while it's sending, unload the addon in Nexus > Addons: the game doesn't freeze and the unload
+finishes within about a second. Do the same right after sending `{map}` on a map that isn't looked
+up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's
+there. Then unload and load it about five times with nothing sending (SEC-036): each unload
+finishes at once.
 
 ## Priority 2: your macros' safety, and what every player sees
 
@@ -1419,8 +1426,12 @@ still there. Move `Say` back out of `Roam` and delete the test folders.
 
 Use `Fill` from A3 and change its line for each check.
 
-Every I check passed (I1 to I5 and I7 to I9 with `2ca43dd`, I6 with `6baa4ee`): their text is in
+The others passed (I1 to I4 and I7 to I9 with `2ca43dd`, I6 with `6baa4ee`): their text is in
 [Done](#done-passed-checks).
+
+**I5. Map name.** *(re-test, 2026-12-26: downloads work differently inside)*
+`/s Hello from {map}`: sends the map name, also right after you arrive on a map you haven't
+visited this session.
 
 ### J. Import and export
 
@@ -1935,6 +1946,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
 X19
+L2 (did the game freeze?):
 V10 (any Alt code giving another character?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
@@ -1951,6 +1963,7 @@ AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (th
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):  AS7 (did any letter arrive wrong?):
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
+I5
 J9  J14  J15 (did a cut-off code ever list anything?):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
 N4
@@ -2091,7 +2104,6 @@ Progress table.
 | X18 | Passed | - | Set up this group. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
 | X9 | Passed after a re-test | - | The Screenshots needed window. Build not noted: the owner ran it in an earlier game session (reported 2026-12-24). |
 | L1 | Passed | `2ca43dd` | Game input after everything: movement, skills, Tab, modifier combos, hotkeys' own game actions, mouse, camera and chat; no key stuck. |
-| L2 | Passed | `2ca43dd` | Unloading while sending `Long` and while a map name is looked up; five unloads and loads with nothing sending. |
 | L3 | Passed | `2ca43dd` | Unloading within a second of a rename and a text size change: both kept. |
 | W1 | Passed | `2ca43dd` | The welcome. |
 | W3 | Passed | `2ca43dd` | An update. |
@@ -2155,7 +2167,6 @@ Progress table.
 | I2 | Passed | `2ca43dd` | Removed placeholders. |
 | I3 | Passed | `2ca43dd` | Left alone. |
 | I4 | Passed | `2ca43dd` | Too long once filled in. |
-| I5 | Passed | `2ca43dd` | Map name. |
 | I6 | Passed | `6baa4ee` | The GW2 API blocked in `hosts`: `{map}` refused with "couldn't be reached", nothing sent; fine again once unblocked. (Rewritten 2026-12-13: the game can't be played offline.) |
 | I7 | Passed | `2ca43dd` | Typing while it prepares. |
 | I8 | Passed | `2ca43dd` | A damaged map cache. |
@@ -2788,12 +2799,6 @@ are closed.
 the keys you used as hotkeys (doing their normal game action), left/right click, camera turning,
 and the chat key all work normally. No key feels stuck.
 
-**L2. Unloading.** Send `Long` and, while it's sending, unload the addon in Nexus > Addons: the
-game doesn't freeze and the unload finishes within about a second. Do the same right after sending
-`{map}` on a map that isn't looked up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's there.
-Then unload and load it about five times with nothing sending (SEC-036): each unload finishes at
-once.
-
 **L3. Unloading saves what's waiting.** Saves are written in the background now. Rename a
 macro and, right away (within a second), unload the addon in Nexus > Addons; do the same after
 changing the text size on the options page. Load it again: the new name and the text size are
@@ -3251,9 +3256,6 @@ arrives as a clickable waypoint link.
 **I4. Too long once filled in.** Make `Fill`'s line 180 characters (paste `1234567890` 18
 times) followed by ` {today}`: the counter shows `~` before the number. **Send now**: refused,
 the error window says it's too long, nothing sent.
-
-**I5. Map name.** `/s Hello from {map}`: sends the map name, also right after you arrive on a
-map you haven't visited this session.
 
 **I7. Typing while it prepares.** Close the game, delete `maps.json`, start it again and, as soon
 as you're on a map, send `/s Hello from {map}`; while the status says "Preparing...", open chat
