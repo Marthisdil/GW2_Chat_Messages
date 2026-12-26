@@ -559,8 +559,40 @@ static void TestNameRows()
     CHECK(shown(names, {}) == "0 *4 4 "); // open marks of another pack: closed, never past the end
 }
 
+// A downloaded file on its way into the import preview: the list's mark, also for a file without one
+// (version 1 of our own packs), on every top folder and nothing else.
+static void TestForImport()
+{
+    using namespace MacroTree;
+    Pack pack;
+    pack.Id      = "two-parts";
+    pack.Version = 2;
+    pack.Name    = "Two parts";
+    pack.Author  = "The list";
+    for (const char* mark : {"", R"("pack":{"id":"two-parts","version":2,"name":"Something else","author":"Nobody"},)"})
+    {
+        const std::string text = std::string(R"({"format":3,"kind":"export",)") + mark + R"("root":{"children":[{"type":"folder","name":"A","children":[
+            {"type":"folder","name":"Inside","children":[]},{"type":"macro","name":"M","lines":[]}]}]},
+            "chains":{"children":[{"type":"folder","name":"A","children":[{"type":"chain","name":"C","children":[]}]}]}})";
+        auto file = std::make_shared<Exchange::Package>();
+        CHECK(CheckFile(text, pack.Id, 2, 0, "", *file).empty());
+        const Exchange::Package ready = ForImport(std::move(file), pack);
+        CHECK(ready.Ok() && ready.Kind == Exchange::ESource::PackLibrary && ready.Source == "Two parts");
+        for (const ESection section : {ESection::Library, ESection::Chains})
+        {
+            const Node* top = TopFolder(ready, section);
+            CHECK(top && top->Pack && top->Pack->Id == "two-parts" && top->Pack->Version == 2 && top->Pack->Name == "Two parts" &&
+                  top->Pack->Author == "The list");
+            CHECK(top && !top->Children.empty() && !top->Children[0]->Pack);
+        }
+        CHECK(TopFolder(ready, ESection::Scheduled) == nullptr);
+    }
+    CHECK(!ForImport(nullptr, pack).Ok()); // nothing to import, and it says so
+}
+
 void RunPackLibraryTests()
 {
+    TestForImport();
     TestSettings();
     TestOwned();
     TestNameRows();

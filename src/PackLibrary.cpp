@@ -379,6 +379,25 @@ namespace PackLibrary
         return TR("The file isn't a pack this version can read.");
     }
 
+    Exchange::Package ForImport(PackagePtr aNewest, const Pack& aPack)
+    {
+        Exchange::Package out;
+        if (!aNewest)
+        {
+            out.Error = TR("The file isn't a pack this version can read.");
+            return out;
+        }
+        // Made as a plain Package by PackFetch: taken over instead of copied, a big pack is a long walk.
+        out        = std::move(*std::const_pointer_cast<Exchange::Package>(aNewest));
+        out.Kind   = Exchange::ESource::PackLibrary;
+        out.Source = aPack.Name;
+        const auto mark = std::make_shared<const PackMark::Mark>(PackMark::Mark{aPack.Id, aPack.Version, aPack.Name, aPack.Author});
+        for (const MacroTree::ESection section : kSections)
+            for (const auto& item : out.Items.Top(section).Children)
+                if (item->IsFolder() && !item->IsChain()) item->Pack = mark;
+        return out;
+    }
+
     // --- Search, filters and order ---
 
     // The search itself: what Index keeps is private to it and to this.

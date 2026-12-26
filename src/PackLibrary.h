@@ -106,6 +106,11 @@ namespace PackLibrary
     std::string CheckFile(const std::string& aText, const std::string& aId, int aVersion, size_t aSize,
                           const std::string& aSha256, Exchange::Package& aOut);
 
+    // The newest version of aPack, ready for the import preview: its top folders get the mark, with
+    // the list's names (version 1 of our own packs has no mark in its file). Takes the file over: nobody
+    // else may be reading it. Null: a package with an Error.
+    Exchange::Package ForImport(PackagePtr aNewest, const Pack& aPack);
+
     // --- Search, filters and order (the same rules as the library's website, site/search.js) ---
 
     enum class ESort : uint8_t { Downloads, Newest, Name }; // equal ones go A-Z

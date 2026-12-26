@@ -83,6 +83,7 @@
 #include "Sender.h"
 #include "PackFetch.h"
 #include "PackLibrary.h"
+#include "PackMark.h"
 #include "PathText.h"
 #include "Perf.h"
 #include "PerfRecorder.h"
@@ -952,6 +953,7 @@ namespace
 
     void OpenReportForm(ReportForm::EKind aKind, bool aFromError); // "Reports from the game" (below)
     void OpenPacks(const std::string& aPackId = {});               // "Get packs" (below)
+    void OpenImport(uint64_t aTarget);                             // the Import window (below)
 
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
     // clicked. Its own small window, drawn after the error window and kept in front of it; while the
@@ -2814,6 +2816,7 @@ namespace
 
     // The Import window (defined further down).
     bool     s_ShowImport   = false;
+    bool     s_ImportFocus  = false; // bring it forward once: a pack was fetched
 
     // --- "Move to..." (docs/design.md, "Move to...") ---
     // A window with the library's folders: pick one and the item goes to the end of it. The list
@@ -3156,11 +3159,7 @@ namespace
             }
             ImGui::EndMenu();
         }
-        if (aNode.IsFolder() && section == ESection::Library && ImGui::MenuItem(T("Import into this folder...")))
-        {
-            s_ImportTarget = aNode.Id;
-            s_ShowImport   = true;
-        }
+        if (aNode.IsFolder() && section == ESection::Library && ImGui::MenuItem(T("Import into this folder..."))) OpenImport(aNode.Id);
         if (aNode.IsFolder() && !aNode.IsChain()) // a chain's order is the order it's sent in
         {
             if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aNode.Id}; // sorted already otherwise
@@ -7052,6 +7051,13 @@ namespace
     bool                  s_MenuLock     = false; // "Keep it here"
     QuickWindow::Spot     s_MenuSpot;             // the remembered spot
 
+    // Whose a marked folder is, as CC BY asks. The names come from a file: drawn as a "%s" argument only.
+    std::string PackCredit(const PackMark::Mark& aMark)
+    {
+        return Fmt(T("From the macro pack library: %s by %s, version %d (CC BY 4.0)"), aMark.Name.empty() ? aMark.Id.c_str() : aMark.Name.c_str(),
+                   aMark.Author.empty() ? T("unknown") : aMark.Author.c_str(), aMark.Version);
+    }
+
     // A macro's hover preview: its note (grey), then up to kPreviewLines lines with their channels.
     // aInactive adds the line saying it isn't set for this map (the quick menu; clicking sends it).
     void MacroPreviewTooltip(const Node& aMacro, bool aInactive)
@@ -9758,8 +9764,9 @@ namespace
     bool                               s_ImportListStale = true;
     // What step 1 reads (docs/design.md, "Import / export"): macros, "A whole library" (someone's
     // macros.json) or "From Blish HUD" (Chat Shorts' macros.db). The last two go into one new
-    // top-level folder (the package's only top-level node), named s_LibraryName.
-    enum class EImportMode : uint8_t { Macros, Library, Blish };
+    // top-level folder (the package's only top-level node), named s_LibraryName. Pack: opened by
+    // Get this pack in the Get packs window, with nothing to choose but what's ticked.
+    enum class EImportMode : uint8_t { Macros, Library, Blish, Pack };
     EImportMode                        s_ImportMode = EImportMode::Macros;
     std::string                        s_LibraryName;
 
@@ -9821,14 +9828,14 @@ namespace
     // Scheduled (Exchange::WrapInFolder): that one, or nullptr.
     Node* LibrarySectionFolder(ESection aSection)
     {
-        if (s_ImportMode == EImportMode::Macros || !s_ImportPkg) return nullptr;
+        if ((s_ImportMode != EImportMode::Library && s_ImportMode != EImportMode::Blish) || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Top(aSection).Children;
         return top.size() == 1 && top[0]->IsFolder() && !top[0]->IsChain() ? top[0].get() : nullptr;
     }
 
     Node* LibraryFolder()
     {
-        if (s_ImportMode == EImportMode::Macros || !s_ImportPkg) return nullptr;
+        if ((s_ImportMode != EImportMode::Library && s_ImportMode != EImportMode::Blish) || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Root().Children;
         if (top.empty()) // a library with only chains, or only scheduled macros
         {
@@ -9857,6 +9864,7 @@ namespace
             case EImportMode::Macros:  fits = dir || ext == ".json" || ext == ".txt"; break;
             case EImportMode::Library: fits = !dir && Exchange::IsLibraryFileName(it->path()); break;
             case EImportMode::Blish:   fits = !dir && ChatShorts::IsDbFileName(it->path()); break;
+            case EImportMode::Pack:    break; // it has no list of files
             }
             if (fits) s_ImportList.push_back(it->path());
             if (s_ImportList.size() >= 200) break;
@@ -10177,6 +10185,8 @@ namespace
             const bool open = showKey ? ImGui::TreeNodeEx("##item", flags, "%s  [%s]", src.Name.c_str(), Hotkey::Display(src.Hotkey).c_str())
                                       : ImGui::TreeNodeEx("##item", flags, "%s", src.Name.c_str());
             ImGui::PopStyleColor();
+            // What it would send, so a stranger's messages can be read before they're imported.
+            if (src.IsMacro() && ImGui::IsItemHovered()) MacroPreviewTooltip(src, false);
             if (Exchange::IsPartlySelected(s_ImportOpt, src))
             {
                 ImGui::SameLine();
@@ -10198,7 +10208,8 @@ namespace
                 else ImGui::TextColored(kWarnColor, T("Schedule: %s"), when.c_str());
             }
             DrawPlanFlags(item);
-            if (item.Conflict && item.Outcome != EOutcome::NotSelected)
+            // A pack always goes into new folders: there's nothing to choose.
+            if (item.Conflict && item.Outcome != EOutcome::NotSelected && s_ImportMode != EImportMode::Pack)
             {
                 ImGui::SameLine();
                 ImGui::SetNextItemWidth(Px(170.0f));
@@ -10224,7 +10235,8 @@ namespace
         {
         case EImportMode::Library: return Exchange::FromLibraryFile(aPath);
         case EImportMode::Blish:   return Exchange::FromChatShorts(aPath);
-        case EImportMode::Macros:  break;
+        case EImportMode::Macros:
+        case EImportMode::Pack:    break;
         }
         return Exchange::FromPath(aPath);
     }
@@ -10284,6 +10296,8 @@ namespace
             break;
         case EImportMode::Macros:
             ImGui::TextDisabled(T("A .json export, a .txt file (one macro), or a folder of .txt files."));
+            break;
+        case EImportMode::Pack: // drawn by DrawPackSource instead
             break;
         }
         if (s_ImportListStale) RefreshImportList();
@@ -10508,6 +10522,50 @@ namespace
         ImGui::End();
     }
 
+    // The Import window on its sources, for the library folder aTarget (0: the top level). A pack's
+    // preview still open makes way.
+    void OpenImport(uint64_t aTarget)
+    {
+        if (s_ImportMode == EImportMode::Pack) CloseImport();
+        s_ImportTarget = aTarget;
+        s_ShowImport   = true;
+    }
+
+    // A pack that was fetched: its preview, in place of whatever the Import window had. Nothing is
+    // added before Import selected.
+    void OpenPackImport(Exchange::Package aPkg)
+    {
+        CloseImport();
+        SetImportMode(EImportMode::Pack);
+        LoadImport(std::move(aPkg));
+        if (s_ImportPkg) s_ShowImport = s_ImportFocus = true;
+        else CloseImport(); // LoadImport showed why
+    }
+
+    // A pack's part of the Import window: whose it is and where it goes, instead of the sources and choices.
+    void DrawPackSource()
+    {
+        for (const ESection section : {ESection::Library, ESection::Chains, ESection::Scheduled})
+        {
+            const Node* top = PackLibrary::TopFolder(*s_ImportPkg, section);
+            if (!top || !top->Pack) continue;
+            ImGui::TextUnformatted(PackCredit(*top->Pack).c_str());
+            break;
+        }
+        ImGui::TextUnformatted(T("It goes into new folders at the top level, never into a folder you have. Point at a macro to "
+                                 "read its lines. Nothing is added before you click Import selected."));
+    }
+
+    // A pack's folders whose names are taken: they're imported under another name.
+    void DrawPackRenames(const Exchange::Plan& aPlan)
+    {
+        for (const auto* items : {&aPlan.Items, &aPlan.ChainItems, &aPlan.ScheduledItems})
+            for (const Exchange::PlanItem& item : *items)
+                if (item.Conflict && item.Outcome == Exchange::EOutcome::Renamed)
+                    ImGui::TextColored(kCountNearColor, T("You already have a folder called \"%s\": this one becomes \"%s\"."),
+                                       item.Src->Name.c_str(), item.Name.c_str());
+    }
+
     void DrawImportWindow()
     {
         if (!s_ShowImport)
@@ -10516,6 +10574,11 @@ namespace
             return;
         }
         UiFont::BeforeBegin(s_ImportFit, ImVec2(640.0f, 600.0f), ImVec2(460.0f, 360.0f));
+        if (s_ImportFocus)
+        {
+            ImGui::SetNextWindowFocus();
+            s_ImportFocus = false;
+        }
         const bool shown = ImGui::Begin(T("Import macros###chatmsg_import"), &s_ShowImport,
                                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_HorizontalScrollbar);
         UiFont::AfterBegin(s_ImportFit);
@@ -10526,17 +10589,23 @@ namespace
         }
         ImGui::PushTextWrapPos(0.0f); // long text wraps at the window's edge (popped before End)
 
-        DrawImportSource();
+        if (s_ImportMode != EImportMode::Pack) DrawImportSource();
         if (!s_ImportPkg)
         {
             ImGui::PopTextWrapPos();
             ImGui::End();
             return;
         }
+        const bool pack = s_ImportMode == EImportMode::Pack; // after the sources, which can change it
 
-        ImGui::Separator();
+        if (!pack) ImGui::Separator();
         Node* target = nullptr;
-        if (Node* folder = LibraryFolder())
+        if (pack)
+        {
+            DrawPackSource();
+            target = &s_Tree.Root();
+        }
+        else if (Node* folder = LibraryFolder())
         {
             // A library always goes into its own new folder at the top level.
             ImGui::Text(T("2. Name the new folder it goes into (from %s)"), s_ImportPkg->Source.c_str());
@@ -10582,11 +10651,14 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Merge: the folder's contents go into the existing folder.\nReplace: the existing folder's contents are deleted first."));
         }
-        ImGui::Checkbox(T("Move the contents of too-deep folders up a level"), &s_ImportOpt.Flatten);
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Folders can be nested at most %d deep. Unticked, folders that would go deeper are left out."), kMaxFolderDepth);
-        // Keep hotkeys is an advanced option: while they're off, imports never bring hotkeys.
-        if (!s_AdvancedOn) s_ImportOpt.KeepHotkeys = false;
+        if (!pack) // at the top level nothing in a pack is too deep
+        {
+            ImGui::Checkbox(T("Move the contents of too-deep folders up a level"), &s_ImportOpt.Flatten);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip(T("Folders can be nested at most %d deep. Unticked, folders that would go deeper are left out."), kMaxFolderDepth);
+        }
+        // Keep hotkeys is an advanced option: while they're off, imports never bring hotkeys. A pack never does.
+        if (!s_AdvancedOn || pack) s_ImportOpt.KeepHotkeys = false;
         else
         {
             ImGui::Checkbox(T("Keep hotkeys"), &s_ImportOpt.KeepHotkeys);
@@ -10611,7 +10683,7 @@ namespace
         const Exchange::Plan plan = Exchange::BuildPlan(s_Tree, *target, s_ImportPkg->Items, s_ImportOpt);
 
         ImGui::Separator();
-        ImGui::TextUnformatted(T("3. Check the preview"));
+        ImGui::TextUnformatted(pack ? T("Check the preview") : T("3. Check the preview"));
         std::string summary = Fmt(T("%zu new macro(s), %zu new folder(s)"), plan.NewMacros, plan.NewFolders);
         if (plan.Merged)   summary += ", " + Fmt(T("%zu merged"), plan.Merged);
         if (plan.Replaced) summary += ", " + Fmt(T("%zu replaced"), plan.Replaced);
@@ -10619,7 +10691,8 @@ namespace
         if (plan.TooDeep)  summary += ", " + Fmt(T("%zu left out (too deep)"), plan.TooDeep);
         if (plan.NotSelected) summary += ", " + Fmt(T("%zu not selected"), plan.NotSelected);
         ImGui::TextWrapped("%s.", summary.c_str());
-        if (plan.Conflicts)
+        if (pack) DrawPackRenames(plan);
+        else if (plan.Conflicts)
             ImGui::TextColored(kCountNearColor, T("%zu name(s) are already taken (marked NAME TAKEN): choose what happens to each one below."), plan.Conflicts);
         if (plan.UsesRemoved)
             ImGui::TextColored(kWarnColor, T("%zu macro(s) use {txt} or {json}, which were removed (marked REMOVED PLACEHOLDER): they won't be sent until you edit those out."), plan.UsesRemoved);
@@ -10785,6 +10858,11 @@ namespace
         bool                          HasReasons = false; // a row says why it's there: every row gets that line
         bool                          ScrollToSelected = false;
 
+        // Get this pack: one at a time.
+        uint64_t    Getting = 0; // PackFetch's number, 0: none
+        std::string GettingId;
+        std::string GetError, GetErrorId; // the last one that failed, shown in its details
+
         // The details of the selected pack, put together again only when Built is false.
         std::string                       Selected; // a pack id
         bool                              Built = false;
@@ -10813,6 +10891,20 @@ namespace
         s_Packs.OnMap = s_Packs.Mine = false;
         s_Packs.FindAgain = s_Packs.ScrollToSelected = true;
         SelectPack(aPackId);
+    }
+
+    void CancelGetPack()
+    {
+        if (s_Packs.Getting == 0) return;
+        PackFetch::Cancel();
+        s_Packs.Getting = 0;
+    }
+
+    // Closing the window cancels a pack on its way, so no preview pops up later. The list still comes.
+    void ClosePacks()
+    {
+        s_Packs.Open = false;
+        CancelGetPack();
     }
 
     void SavePackSettings()
@@ -10861,10 +10953,30 @@ namespace
         }
     }
 
+    // The pack that was asked for: its import preview, or why there's none.
+    void TakePackAnswer()
+    {
+        PacksWindow& w = s_Packs;
+        if (w.Getting == 0) return;
+        auto answer = PackFetch::TakePack();
+        if (!answer || answer->Ask != w.Getting) return;
+        w.Getting = 0;
+        // Only the newest version was checked against the list, so nothing else is ever imported.
+        const auto newest = answer->Versions.find(answer->Pack.Version);
+        if (answer->Error.empty() && newest != answer->Versions.end())
+        {
+            OpenPackImport(PackLibrary::ForImport(std::move(newest->second), answer->Pack));
+            return;
+        }
+        w.GetErrorId = answer->Pack.Id;
+        w.GetError   = answer->Error;
+    }
+
     // Before the window is drawn: takes a list that arrived, and works out again what changed.
     void UpdatePacks()
     {
         PacksWindow& w = s_Packs;
+        TakePackAnswer();
         if (!w.Asked)
         {
             w.Asked = true;
@@ -11148,6 +11260,48 @@ namespace
                                       "You need a GitHub account to send it."));
     }
 
+    // Selects the pack's folder in the library.
+    void DrawShowPackButton(const PackLibrary::OwnedPack& aMine)
+    {
+        if (ImGui::Button(T("Show in library"))) s_OpenInLibraryId = aMine.FolderId; // before the library draws next
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Selects this pack's folder in your library."));
+    }
+
+    // Get this pack, or what's in its place: Show in library for one the player has, Cancel while
+    // it's on its way. Ends on the button's line, or under it.
+    void DrawGetPackButton(const PackLibrary::Pack& aPack)
+    {
+        PacksWindow& w = s_Packs;
+        if (const auto mine = w.Owned.find(aPack.Id); mine != w.Owned.end())
+        {
+            DrawShowPackButton(mine->second);
+            return;
+        }
+        if (w.Getting != 0 && w.GettingId == aPack.Id)
+        {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("Getting it..."));
+            ImGui::SameLine();
+            if (ImGui::Button(T("Cancel"))) CancelGetPack();
+            return;
+        }
+        const char* why = nullptr;
+        if (s_Tree.FromNewerVersion()) why = T("Your macros were saved by a newer version of the addon, so they're read-only here. Update the addon first.");
+        else if (PackLibrary::NeedsNewerAddon(aPack, kVersionText))
+            why = T("This version of the addon can't read the pack. Update the addon to get it.");
+        if (why) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        if (ImGui::Button(T("Get this pack")) && !why)
+        {
+            w.GetErrorId.clear();
+            w.GettingId = aPack.Id;
+            w.Getting   = PackFetch::GetPack(aPack); // in place of another one still on its way
+        }
+        if (why) ImGui::PopStyleVar();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", why ? why : T("Downloads the pack and shows what's in it. Nothing is added before you click\n"
+                                                  "Import selected there. GitHub counts the download, without your name."));
+    }
+
     void DrawPackDetails(const ImVec2& aSize)
     {
         PacksWindow& w = s_Packs;
@@ -11161,6 +11315,7 @@ namespace
             const bool known = mine != w.Owned.end();
             ImGui::TextColored(kFolderColor, "%s", known && !mine->second.Name.empty() ? mine->second.Name.c_str() : w.Selected.c_str());
             if (known && !mine->second.Author.empty()) ImGui::TextDisabled(T("by %s"), mine->second.Author.c_str());
+            if (known) DrawShowPackButton(mine->second);
             ImGui::TextUnformatted(known ? T("This pack is no longer in the library. Your folder stays as it is.") : T("This pack isn't in the library."));
         }
         else
@@ -11183,7 +11338,15 @@ namespace
                     ImGui::EndTooltip();
                 }
             }
+            UiFont::Row buttons;
+            DrawGetPackButton(pack);
+            buttons.Next(UiFont::ButtonWidth(T("Report a problem")));
             DrawPackReportButton(pack.Id);
+            if (w.GetErrorId == pack.Id)
+            {
+                ImGui::TextColored(kErrorColor, "%s", T("The pack couldn't be fetched."));
+                ImGui::TextUnformatted(w.GetError.c_str());
+            }
             if (!pack.Description.empty()) ImGui::TextUnformatted(pack.Description.c_str());
             ImGui::Spacing();
             ImGui::TextDisabled(T("Chains: %zu, folders: %zu, macros: %zu"), pack.Chains, pack.Folders, pack.Macros);
@@ -11303,6 +11466,7 @@ namespace
         }
         const bool shown = ImGui::Begin(T("Get packs###chatmsg_packs"), &w.Open, ImGuiWindowFlags_NoCollapse);
         UiFont::AfterBegin(s_PacksFit);
+        if (!w.Open) ClosePacks();
         if (!shown)
         {
             ImGui::End();
@@ -11713,11 +11877,7 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", T("Find ready-made macros and chains in the macro pack library.\n"
                                           "Opening it downloads the library's list."));
-            if (ImGui::MenuItem(T("Import...")))
-            {
-                s_ImportTarget = InsertFolder().Parent ? InsertFolder().Id : 0;
-                s_ShowImport   = true;
-            }
+            if (ImGui::MenuItem(T("Import..."))) OpenImport(InsertFolder().Parent ? InsertFolder().Id : 0);
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Import exported macros or .txt files,\nor a whole library (macros.json) someone sent you."));
             if (ImGui::MenuItem(T("Export all")))
