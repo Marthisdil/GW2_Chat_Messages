@@ -21,8 +21,8 @@ on:
 jobs:
   build:
     runs-on: windows-2022
-    # A normal run takes 7-12 minutes; a stuck one is cancelled instead of
-    # running for GitHub's default 6 hours.
+    # A normal run takes about 13 minutes (2026-12-26), most of it the clang audit, which grows
+    # with each new file; a stuck one is cancelled instead of running for GitHub's default 6 hours.
     timeout-minutes: 30
     strategy:
       matrix:
