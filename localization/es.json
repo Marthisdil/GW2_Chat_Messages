@@ -1507,6 +1507,7 @@
     "the secure connection failed.": "falló la conexión segura.",
     "%s failed (error %lu).": "%s falló (error %lu).",
     "that isn't a valid web address.": "esa no es una dirección web válida.",
+    "the download was stopped.": "la descarga se ha detenido.",
     "Starting the download": "Iniciar la descarga",
     "Opening the request": "Abrir la solicitud",
     "The request": "La solicitud",

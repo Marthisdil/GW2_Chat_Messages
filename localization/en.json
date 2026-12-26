@@ -1509,6 +1509,7 @@
     "the secure connection failed.": "the secure connection failed.",
     "%s failed (error %lu).": "%s failed (error %lu).",
     "that isn't a valid web address.": "that isn't a valid web address.",
+    "the download was stopped.": "the download was stopped.",
     "Starting the download": "Starting the download",
     "Opening the request": "Opening the request",
     "The request": "The request",

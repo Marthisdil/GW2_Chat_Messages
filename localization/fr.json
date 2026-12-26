@@ -1507,6 +1507,7 @@
     "the secure connection failed.": "la connexion sécurisée a échoué.",
     "%s failed (error %lu).": "%s a échoué (erreur %lu).",
     "that isn't a valid web address.": "ce n'est pas une adresse web valide.",
+    "the download was stopped.": "le téléchargement a été arrêté.",
     "Starting the download": "Le démarrage du téléchargement",
     "Opening the request": "L'ouverture de la requête",
     "The request": "La requête",
