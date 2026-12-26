@@ -34,10 +34,6 @@ audit and a short in-game check. In-game sessions AU and AV (`docs/in-game-tests
 in full. Next, the Get packs window (section 1a, item a) is built, with a second full audit before its
 own release, from commit `cc37d73`.
 
-**Waiting on Microsoft:** its engine flagged 2026.12.26.0130's DLL on VirusTotal, likely by mistake
-(`docs/security-findings.md`, the end of the Scan log). The owner reports it. Once Microsoft has
-answered, click **Reanalyze** on the VirusTotal report and update the note in the release text.
-
 What's left over from getting there (refreshed 2026-12-23):
 
 ### a) In-game testing
