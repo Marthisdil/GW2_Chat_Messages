@@ -10844,7 +10844,7 @@ namespace
         return buf;
     }
 
-    struct PacksWindow
+    struct PacksWindow // NOLINT(clang-analyzer-optin.performance.Padding): there is one, kept in the order of what belongs together
     {
         bool Open = false, Focus = false;
         bool Asked = false; // the list was asked for in this session
