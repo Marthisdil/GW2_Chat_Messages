@@ -3428,11 +3428,13 @@ Added 2026-12-26 (owner), before building the window:
 9. **Check for updates**, for all packs from the library at once and for one pack. Folders that didn't
    come from the library are never checked. There's no "Get another copy".
 10. **Packs downloaded from the website count as from the library**: the published files carry the
-    pack's id and version.
+    pack's id and version (live since 2026-12-26).
 11. Each pack is updated on its own, with its own preview: **no "Update all"**.
 12. **Two releases:** scheduled macros go out first, with their own audit. Nothing of the window is
     merged before that release is out.
 13. The window is built in **three pull requests** ("Building it").
+14. **Folders without a mark can be connected** to a pack: the window asks, the player decides
+    ("Connecting a folder without a mark").
 
 ### Approaches (owner, 2026-12-25: A)
 
@@ -3486,12 +3488,22 @@ there is checked before others download it.
   anything else into a new one. It may be at
   most 5 folder levels deep inside, so it still fits the 6 levels.
 
-- **The mark in a published file (owner, 2026-12-26; not built yet):** `pack.json` gets
-  `"pack": { "id", "version", "name", "author" }` at its top level, written by the check, never by the
-  submitter. A file downloaded from the website is then known as this pack when it's imported. It's at
-  the top level, not on the folders, because released addons ignore a field they don't know there; on a
-  folder they'd mark it **NEWER VERSION** (looked up in the import code, 2026-12-26). Our 48 packs get a
-  new version for it. Files downloaded before that have no mark and stay unknown to the window.
+- **The mark in a published file (live since 2026-12-26):** every `pack.json` says at its top level
+  which pack it is:
+
+  ```json
+  "pack": { "author": "Chat Messages", "id": "end-of-dragons", "name": "End of Dragons", "version": 2 }
+  ```
+
+  The packs repository's scripts write it from `info.json`, after PackCheck (`marked` in its
+  `scripts/packlib.py`), never the submitter and not `tools/pack_check/`. Its design is there, in
+  `docs/superpowers/specs/2026-12-25-pack-mark-design.md`. A file downloaded from the website is then
+  known as this pack when it's imported. It's at the top level, not on the folders, because released
+  addons ignore a field they don't know there; on a folder they'd mark it **NEWER VERSION**. Our 48
+  packs are version 2 because of it, with the texts of version 1. Checked 2026-12-26: all 48 published
+  files have the right mark and the list's size and SHA-256.
+- **The id is what identifies a pack:** it never changes and is never used again; the name can change.
+  **The mark is no proof** that a file is real: it's untrusted text, and the id and version are checked.
 
 ### From submission to published
 
@@ -3652,8 +3664,8 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
 - **Get this pack** downloads it, checks its size, SHA-256 and contents, and opens the import
   preview. Nothing is added before **Import**. It always goes into **new folders** at the top level
   (of the library, Chains and Scheduled, as needed): never merged into a folder that's there, and no
-  target to pick, unlike an ordinary import. A taken name gets " (2)", and the window says so (someone who
-  imported our packs by hand has unmarked folders).
+  target to pick, unlike an ordinary import. A taken name gets " (2)", and the window says so. For a
+  folder without a mark it offers to connect that one first ("Connecting a folder without a mark").
 - **A pack the player has** shows **Show in library** instead, with **Check for updates**, or
   **Update...** when there's a newer version. To get it afresh, delete its folder first.
 - **The import preview shows a macro's lines** when you point at it, for every import (Claude's call):
@@ -3661,7 +3673,7 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
 - **Best rated**, **Read comments** and the stars come with part 3 and aren't shown before. **Report a
   problem** opens the packs repository's own form (part 1) with the pack's id filled in.
 - **When it goes online:** the first time the window is opened in a session, on **Check for updates**,
-  and on **Get this pack** and **Update...**. Never at start, never by itself. GitHub Pages lets copies
+  on **Get this pack** and **Update...**, and on **Yes** to connecting a folder. Never at start, never by itself. GitHub Pages lets copies
   be kept for 10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without
   internet the window says why and offers **Try again**.
 
@@ -3677,6 +3689,11 @@ library pack: the mark goes along with it.
 the details of a pack the player has, and on right-clicking a marked folder in the library, which opens
 the window at that pack. For one pack it answers "You have the newest version (1)" or shows
 **Update...**. The addon never updates by itself.
+
+**When there's an update:** only when the list's version is **higher** than the folder's. The list can be
+older than what the player has (copies are kept for 10 minutes, and a pack whose new version is still
+being published stays listed with its earlier one), and an older version is never offered. Version
+numbers can have gaps: 3 can follow 1.
 
 **Update...** opens the preview: only what's ticked changes, everything else stays as it is.
 
@@ -3725,7 +3742,39 @@ The wiki's **Get packs** page gets this table (owner, 2026-12-26).
 - While the library is read-only (saved by a newer addon), **Get this pack** and **Update...** aren't
   offered. The search still works.
 
-**Rules**
+### Connecting a folder without a mark
+
+Today's addon ignores the mark, so a pack imported before the window's release has none, even from a
+marked file. For such a folder the window offers to connect it (owner, 2026-12-26). **Yes** puts the
+mark on the folder and nothing else: from then on it's checked and updated like the others. It's a line
+in the pack's details while the window is open, never a pop-up and never at start. Nothing is connected
+without a **Yes**.
+
+The details (owner, 2026-12-26):
+
+- **When it's offered:** the folder has at least half of the pack's macros, compared by chain and macro
+  name together ("Gang War > Outposts"), or folder and macro name. The folder's own name and place don't
+  matter, so a renamed or moved one is found too. Measured on our 48 packs: no two share more than 4%
+  this way, but up to 35% by the macro's name alone ("Formup" and "Thanks" are in nearly every chain).
+- Each part of a pack (library, Chains, Scheduled) is compared with the folders in the same tree. Of
+  folders inside each other the innermost that fits is taken, and a folder that fits several packs is
+  offered for the one it fits best (Claude's call).
+- **No is remembered** for that folder and that pack, in `settings.json`. The pack's details keep a small
+  **Connect** button for it. There's no other way to connect by hand: a renamed folder is found anyway.
+- **The version in the mark:** on **Yes** the addon downloads the newest version and up to five earlier
+  ones, and takes the one that **most** of the folder's macros match, the newest if several do. It stops
+  early when one matches exactly. A number without a release is a gap, not an error; at most ten numbers
+  are tried (Claude's call). "Matches" is what "Changed by the player" means under "Updates".
+- **Why most, not all:** with one reworded macro no version matches exactly. A wrong guess is safe: a
+  macro that differs from the guessed version counts as changed by the player and starts unticked. At
+  worst an update isn't offered for a macro the player had changed.
+- Without internet nothing is connected, and the window says why. In a read-only library it isn't
+  offered.
+- Which folders fit is worked out when the list or the library changes, not every frame, and only
+  folders without a mark are looked at.
+
+### Rules for the window
+
 - The addresses are built in: the website's two files, and
   `https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/<id>-v<version>/<id>.json`
   from an id and a version that were checked. An address in the list is never used.
@@ -3740,13 +3789,17 @@ The wiki's **Get packs** page gets this table (owner, 2026-12-26).
 - **Render-thread budget:** downloads and parsing on a worker thread; the search runs again only
   when the text, a filter or the list changes; closed, it costs nothing.
 - **Saved files, additive:** `"pack": { "id", "version", "name", "author" }` on each imported top
-  folder (also one imported from a file with the mark, but not a folder of the player's it was merged
-  into), and in `settings.json` the filters, the sorting and the player's own ratings.
+  folder: an import reads it from the file's top level, or from a folder in someone's export. A folder
+  of the player's that something was merged into doesn't get it. A mark whose id or version isn't valid
+  is dropped, and the rest is imported as usual. **The packs repository reads this field too:** changing
+  its name or place means changing the scripts there. And in `settings.json` the filters, the sorting,
+  the folders the player said No to and the player's own ratings.
   `docs/macros.schema.json` gets the field.
 - **Credit, as CC BY asks:** the folder's details show "From the macro pack library: End of Dragons by
   Chat Messages, version 1 (CC BY 4.0)". Exports keep the field, so the credit goes along when a
-  folder is passed on (share codes leave it out, for room); the check removes it from a submission,
-  shows the reviewer whose pack it came from, and writes the pack's own. It's untrusted text like any other, and a false one
+  folder is passed on (share codes leave it out, for room); PackCheck takes it out of a
+  submission, the packs repository's scripts show the reviewer whose pack it came from (they look at the
+  file's top level and on its top folders) and write the pack's own. It's untrusted text like any other, and a false one
   can only lead to the approved pack of that id. The note line of an import (`SourceNoteLine`) gets a
   fixed sentence for the library, without the names, because it's recognised by its exact words.
 - **Advanced options:** no. It goes online only when the player opens it, everything is previewed,
@@ -3795,9 +3848,11 @@ message for its session).
       `docs/security-review.md` gets the list and the packs as untrusted inputs.
    3. **Check for updates** and **Update...**, with the table on the wiki page.
 
-   The mark in the published files is a change to `tools/pack_check/` here and to the packs repository,
-   then a new version of our 48 packs. It comes with the second pull request, and must be out before the
-   window is released. The **full audit is required** before that Rel release.
+   The mark in the published files is out already, from the packs repository alone. PackCheck uses the
+   addon's import and export code, so once that code knows `"pack"` (the second pull request), PackCheck
+   must still leave it out of its output, at the top level and on folders, without a warning, with a
+   test: otherwise the packs repository's checks fail when its pin moves. The **full audit is required**
+   before that Rel release.
 3. **Ratings and sharing.** (Opus.) The form and script in the packs repository first, then the addon.
 
 ### Setting it up, step by step
@@ -3845,7 +3900,10 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
 - `tests/`: `PackCheck` on good, broken and hostile files; the list reader with bad entries, wrong
   sizes and hashes, newer formats; search and sorting; every row of the updates table, also with the bin
   off and without the old version; the order of a chain's steps; that an updated macro keeps its id;
-  that only marked folders are checked; that share codes leave `pack` out.
+  that only marked folders are checked; that a list older than the folder offers nothing; versions with
+  gaps; a mark with a wrong id or version; which folders can be connected (renamed,
+  moved, a second language's pack) and with which version; that share codes and
+  PackCheck's output leave `pack` out.
 - In the packs repository: the scripts on made-up issues (a wrong id, `5; rm`, a second vote, the
   submitter's own vote, an attachment from another address, HTML in a name, a retired id), and that
   publishing refuses a pack approved only by its submitter or by the bot.
