@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.26.0130] - 2026-12-26 (Rel)
+
 ### Good to know after this update
 - **Once you make a scheduled macro, an older version of the addon opens your library read-only.**
   Nothing is lost: update the addon again to edit. Without scheduled macros nothing changes.

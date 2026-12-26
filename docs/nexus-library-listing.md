@@ -11,8 +11,8 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-and the short summary below were updated on 2026-12-24 for version 2026.12.24.1435, which is out:
-paste both into the page.
+and the short summary below were updated on 2026-12-26 for version 2026.12.26.0130: paste both into the
+page once that release is out, not before.
 
 ## Steps
 
@@ -78,7 +78,9 @@ them into chat for you, from a hotkey, a menu or a button.
   [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) with 117
   chains for the game's meta events and world bosses, from core Tyria to Visions of Eternity,
   with callouts and waypoint links. They're in English, German, French and
-  Spanish, and they're files you download and import.
+  Spanish. Read them and download the ones you want in the
+  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/),
+  then import the files. You can share your own chains and macros there too.
 
 ### Scheduled macros
 
