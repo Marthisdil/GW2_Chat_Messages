@@ -2439,8 +2439,10 @@ What the second PR settled beyond the design above.
 
 ## Sounds for scheduled macros (designed 2026-12-26, not built yet)
 
-*(From todo 3h and 3i, with the owner. Until it's built, "Scheduled macros" above says how the sound
-works.)*
+**This is one piece of work: todo 3h and 3i are built together, at the same time (owner, 2026-12-26).** They
+are the entries "A sound checkbox per scheduled macro" (3h) and "Custom sound choices for the per-macro sound"
+(3i) in `docs/todo.md`, section 3; both point here. When work on either starts, start from this design and do
+both. Until it's built, "Scheduled macros" above says how the sound works.
 
 **Why:** today one setting covers every scheduled macro, and it plays one sound. The owner looked for
 the sound on the macro and didn't find it there. With a sound per macro, a player can tell by ear
@@ -2455,7 +2457,8 @@ address; a sound picked on a macro that then doesn't play and doesn't say why.
 
 ### Decisions (owner, 2026-12-26)
 
-1. Todo 3h and 3i are built together, as two PRs.
+1. Todo 3h and 3i are built together, at the same time: two PRs, one right after the other, for the same
+   release.
 2. The setting in General becomes **the default**. A macro's own choice wins over it.
 3. General also has the **default sound**. A macro whose box is ticked starts on it; a sound picked on
    the macro stays with that macro.
@@ -2630,14 +2633,16 @@ a schedule's fields it doesn't know and writes them back.
 
 ### Building it
 
-Both on Opus (`Ui.cpp`, a saved format, a file reader).
+Todo 3h and 3i together: PR 2 follows straight after PR 1, and there's no release between them. Both on Opus
+(`Ui.cpp`, a saved format, a file reader).
 
 1. **PR 1, the choice:** `Sound` with the WAV reader, `SoundPlayer`, the settings and the macro's row, Windows'
    sounds, **Play**, the volume, `"sound"` with the schema, the samples and `SavedFields`, the import
-   preview and `pack_check`. It can be released on its own.
+   preview and `pack_check`.
 2. **PR 2, your own files:** the `sounds` folder, its list with the reasons, **Open sounds folder**, and the
-   wiki's part about getting more sounds. It can move to a later release, which would then need the full
-   audit.
+   wiki's part about getting more sounds.
+
+Once both are merged, both todo entries move to section 7, Completed.
 
 With each: the wiki's **Scheduled macros** page (and **Files and data** for the settings and the folder), the
 changelog, texts in all four languages, in-game checks and screenshots. The General tab's picture row
