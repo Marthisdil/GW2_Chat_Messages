@@ -21,6 +21,7 @@
 #include "Globals.h"
 #include "Localization.h"
 #include "MacroTree.h"
+#include "PackLibrary.h"
 #include "PathText.h"
 #include "ReportForm.h"
 #include "SettingsFile.h"
@@ -417,6 +418,11 @@ bool Storage::OpenWebPage(const char* aUrl)
 bool Storage::OpenReportForm(const std::string& aUrl)
 {
     return ReportForm::IsFormAddress(aUrl) && OpenWebPage(aUrl.c_str());
+}
+
+bool Storage::OpenPackReport(const std::string& aPackId)
+{
+    return OpenWebPage(PackLibrary::ReportUrl(aPackId).c_str()); // "" for an id that isn't valid: refused
 }
 
 bool Storage::WriteJson(const fs::path& aFile, const nlohmann::json& aJson, bool aKeepBackup)

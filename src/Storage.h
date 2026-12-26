@@ -64,6 +64,9 @@ namespace Storage
     // The one address that isn't a constant: GitHub's form filled in by ReportForm::Build. Anything
     // else is refused (ReportForm::IsFormAddress checks every character). Only ever on a click.
     bool OpenReportForm(const std::string& aUrl);
+    // The macro pack library's form to report a pack: PackLibrary::ReportUrl of a checked id, and
+    // nothing else. Only ever on a click.
+    bool OpenPackReport(const std::string& aPackId);
 
     // Writes via a temporary file and rename so a crash can't leave a half-written file.
     // With aKeepBackup, the previous file is first copied to "<file>.bak".

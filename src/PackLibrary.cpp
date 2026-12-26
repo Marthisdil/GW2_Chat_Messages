@@ -613,4 +613,145 @@ namespace PackLibrary
         constexpr std::time_t kNewFor = 30 * 24 * 60 * 60;
         return aPack.Added != 0 && aNow - aPack.Added <= kNewFor;
     }
+
+    // --- A pack's names as a tree ---
+
+    std::vector<char> OpenAtFirst(const std::vector<Name>& aNames)
+    {
+        std::vector<char> open(aNames.size(), 0);
+        for (size_t i = 0; i < aNames.size(); i++)
+            if (aNames[i].Level == 0 && aNames[i].Kind != EKind::Macro) open[i] = 1;
+        const auto chain = std::find_if(aNames.begin(), aNames.end(), [](const Name& n) { return n.Kind == EKind::Chain; });
+        if (chain == aNames.end()) return open;
+        // Back from the chain: the nearest name of each lower level is the folder it's in.
+        int level = chain->Level + 1;
+        for (size_t i = static_cast<size_t>(chain - aNames.begin()) + 1; i-- > 0 && level > 0;)
+            if (aNames[i].Level < level)
+            {
+                open[i] = 1;
+                level   = aNames[i].Level;
+            }
+        return open;
+    }
+
+    std::vector<NameRow> NameRows(const std::vector<Name>& aNames, const std::vector<char>& aOpen)
+    {
+        std::vector<NameRow> out;
+        auto section = MacroTree::ESection::Library;
+        int  closed  = -1; // the level of the closed folder we're in, or -1
+        for (size_t i = 0; i < aNames.size(); i++)
+        {
+            const Name& n = aNames[i];
+            if (closed >= 0 && n.Level > closed && n.Section == section) continue;
+            closed = -1;
+            if (n.Section != section)
+            {
+                section = n.Section;
+                out.push_back({i, true});
+            }
+            out.push_back({i, false});
+            if (n.Kind != EKind::Macro && (i >= aOpen.size() || aOpen[i] == 0)) closed = n.Level;
+        }
+        return out;
+    }
+
+    // --- What the window remembers ---
+
+    namespace
+    {
+        struct SortKey { ESort Sort; const char* Id; };
+        constexpr SortKey kSorts[] = {{ESort::Downloads, "downloads"}, {ESort::Newest, "newest"}, {ESort::Name, "name"}};
+
+        bool IsOneOf(const std::vector<std::string>& aKeys, const std::string& aKey)
+        {
+            return std::find(aKeys.begin(), aKeys.end(), aKey) != aKeys.end();
+        }
+
+        const std::string* TextOf(const json& aObject, const char* aKey)
+        {
+            const json* j = Field(aObject, aKey);
+            return j ? j->get_ptr<const std::string*>() : nullptr;
+        }
+    }
+
+    Settings SettingsFromJson(const json& aSettings)
+    {
+        Settings out;
+        const json* saved = aSettings.is_object() ? Field(aSettings, kSetting) : nullptr;
+        if (!saved || !saved->is_object()) return out;
+        if (const std::string* type = TextOf(*saved, "type"); type && IsOneOf(TypeKeys(), *type)) out.Type = *type;
+        if (const std::string* lang = TextOf(*saved, "language"); lang && (lang->empty() || IsOneOf(LanguageKeys(), *lang)))
+            out.Language = *lang;
+        if (const std::string* sort = TextOf(*saved, "sort"))
+            for (const SortKey& s : kSorts)
+                if (*sort == s.Id) out.Sort = s.Sort;
+        return out;
+    }
+
+    json ToJson(const Settings& aSettings)
+    {
+        json j = {{"type", aSettings.Type}};
+        if (aSettings.Language) j["language"] = *aSettings.Language;
+        for (const SortKey& s : kSorts)
+            if (aSettings.Sort == s.Sort) j["sort"] = s.Id;
+        return j;
+    }
+
+    std::string LanguageFor(const std::optional<std::string>& aChosen, const std::string& aAddonLanguage)
+    {
+        if (aChosen) return *aChosen;
+        const std::string base = aAddonLanguage.substr(0, aAddonLanguage.find('-'));
+        return base != "other" && IsOneOf(LanguageKeys(), base) ? base : "en";
+    }
+
+    // --- The packs the player has ---
+
+    namespace
+    {
+        void AddOwned(const MacroTree::Node& aFolder, Owned& aOut)
+        {
+            for (const auto& child : aFolder.Children)
+            {
+                if (!child->IsFolder() || child->IsChain()) continue;
+                if (child->Pack)
+                {
+                    const auto added = aOut.try_emplace(child->Pack->Id, OwnedPack{child->Id, child->Pack->Version,
+                                                                                   child->Pack->Name, child->Pack->Author});
+                    OwnedPack& p = added.first->second;
+                    p.Version = std::min(p.Version, child->Pack->Version);
+                }
+                AddOwned(*child, aOut);
+            }
+        }
+    }
+
+    Owned OwnedIn(const MacroTree::Tree& aTree)
+    {
+        Owned out;
+        for (const MacroTree::ESection section : kSections) AddOwned(aTree.Top(section), out);
+        return out;
+    }
+
+    std::map<std::string, int> VersionsOf(const Owned& aOwned)
+    {
+        std::map<std::string, int> out;
+        for (const auto& p : aOwned) out.emplace(p.first, p.second.Version);
+        return out;
+    }
+
+    std::vector<std::string> NotListed(const List& aList, const Owned& aOwned, const std::string& aQuery)
+    {
+        std::unordered_set<std::string_view> listed;
+        for (const Pack& p : aList.Packs) listed.insert(p.Id);
+        const auto words = Finder::WordsOf(aQuery);
+        std::vector<std::string> out;
+        for (const auto& p : aOwned)
+        {
+            if (listed.count(p.first) != 0) continue;
+            const std::string text = Search::Fold(p.second.Name + '\n' + p.second.Author + '\n' + p.first);
+            if (std::all_of(words.begin(), words.end(), [&](const std::string& w) { return text.find(w) != std::string::npos; }))
+                out.push_back(p.first);
+        }
+        return out;
+    }
 }

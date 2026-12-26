@@ -12,9 +12,12 @@
 #include <ctime>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
+
+#include <nlohmann/json_fwd.hpp>
 
 #include "Exchange.h"
 #include "MacroTree.h"
@@ -169,4 +172,45 @@ namespace PackLibrary
     std::vector<Row> Find(const List& aList, const Index& aIndex, const Filter& aFilter);
 
     bool IsNew(const Pack& aPack, std::time_t aNow); // added in the last 30 days
+
+    // --- A pack's names as a tree whose folders and chains open and close ---
+
+    struct NameRow
+    {
+        size_t Name = 0;        // in Pack::Names
+        bool   Heading = false; // the line "Chains" or "Scheduled" above that name, not the name itself
+    };
+    // One mark per name. At first the top folders are open, and the first chain with the folders it's in.
+    std::vector<char> OpenAtFirst(const std::vector<Name>& aNames);
+    std::vector<NameRow> NameRows(const std::vector<Name>& aNames, const std::vector<char>& aOpen);
+
+    // --- What the window remembers (settings.json) ---
+
+    // {"type": "", "language": "", "sort": "downloads"}, all optional.
+    constexpr const char* kSetting = "packs";
+    struct Settings
+    {
+        std::string                Type;     // a known key, or "" for all
+        std::optional<std::string> Language; // the same; not set: never chosen
+        ESort                      Sort = ESort::Downloads;
+    };
+    Settings SettingsFromJson(const nlohmann::json& aSettings); // the whole of settings.json; never throws
+    nlohmann::json ToJson(const Settings& aSettings);
+    // The language to show: the chosen one, else the addon's ("de", "zh-tw") if the library has it, else English.
+    std::string LanguageFor(const std::optional<std::string>& aChosen, const std::string& aAddonLanguage);
+
+    // --- The packs the player has: their marked folders, wherever they are but the trash bin ---
+
+    struct OwnedPack
+    {
+        uint64_t    FolderId = 0; // the first one found: Library, Chains, Scheduled, from the top
+        int         Version = 0;  // the oldest of all its folders
+        std::string Name, Author; // from that folder's mark; may be empty
+    };
+    using Owned = std::map<std::string, OwnedPack>; // by pack id
+
+    Owned OwnedIn(const MacroTree::Tree& aTree); // walks the whole library: keep the result
+    std::map<std::string, int> VersionsOf(const Owned& aOwned); // for Filter::Mine
+    // The ids of those the list doesn't have, whose name, author or id has every word of the search.
+    std::vector<std::string> NotListed(const List& aList, const Owned& aOwned, const std::string& aQuery);
 }
