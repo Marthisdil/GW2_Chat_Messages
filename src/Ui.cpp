@@ -81,6 +81,9 @@
 #include "SendLog.h"
 #include "SendPlan.h"
 #include "Sender.h"
+#include "PackFetch.h"
+#include "PackLibrary.h"
+#include "PackMark.h"
 #include "PathText.h"
 #include "Perf.h"
 #include "PerfRecorder.h"
@@ -949,6 +952,8 @@ namespace
     }
 
     void OpenReportForm(ReportForm::EKind aKind, bool aFromError); // "Reports from the game" (below)
+    void OpenPacks(const std::string& aPackId = {});               // "Get packs" (below)
+    void OpenImport(uint64_t aTarget);                             // the Import window (below)
 
     // "Report it on GitHub?" (docs/design.md, "Error window"): asked every time Copy to clipboard is
     // clicked. Its own small window, drawn after the error window and kept in front of it; while the
@@ -2811,6 +2816,7 @@ namespace
 
     // The Import window (defined further down).
     bool     s_ShowImport   = false;
+    bool     s_ImportFocus  = false; // bring it forward once: a pack was fetched
 
     // --- "Move to..." (docs/design.md, "Move to...") ---
     // A window with the library's folders: pick one and the item goes to the end of it. The list
@@ -3153,11 +3159,7 @@ namespace
             }
             ImGui::EndMenu();
         }
-        if (aNode.IsFolder() && section == ESection::Library && ImGui::MenuItem(T("Import into this folder...")))
-        {
-            s_ImportTarget = aNode.Id;
-            s_ShowImport   = true;
-        }
+        if (aNode.IsFolder() && section == ESection::Library && ImGui::MenuItem(T("Import into this folder..."))) OpenImport(aNode.Id);
         if (aNode.IsFolder() && !aNode.IsChain()) // a chain's order is the order it's sent in
         {
             if (s_ManualSort && ImGui::MenuItem(T("Sort contents A-Z"))) s_Pending = {EAction::Sort, aNode.Id}; // sorted already otherwise
@@ -3774,6 +3776,9 @@ namespace
         DrawSectionNode(chains, look, [&] {
             if (ImGui::MenuItem(T("New chain"))) AskNewName(ENameMode::NewChain, chains.Id);
             if (ImGui::MenuItem(T("New folder for chains"))) AskNewName(ENameMode::NewFolder, chains.Id);
+            if (ImGui::MenuItem(T("Get packs..."))) OpenPacks();
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Find ready-made macros and chains in the macro pack library.\n"
+                                                                  "Opening it downloads the library's list."));
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
             ImGui::Separator();
             DrawSectionSortItems(chains);
@@ -6911,6 +6916,24 @@ namespace
         if (ImGui::Button(T("New folder"))) AskNewName(ENameMode::NewFolder, kScheduledNodeId);
     }
 
+    // Whose a marked folder is, as CC BY asks. The names come from a file: drawn as a "%s" argument only.
+    std::string PackCredit(const PackMark::Mark& aMark)
+    {
+        return Fmt(T("From the macro pack library: %s by %s, version %d (CC BY 4.0)"), aMark.Name.empty() ? aMark.Id.c_str() : aMark.Name.c_str(),
+                   aMark.Author.empty() ? T("unknown") : aMark.Author.c_str(), aMark.Version);
+    }
+
+    // The credit in a marked folder's details, with the way to its pack.
+    void DrawPackCredit(const PackMark::Mark& aMark)
+    {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+        ImGui::TextWrapped("%s", PackCredit(aMark).c_str());
+        ImGui::PopStyleColor();
+        if (ImGui::SmallButton(T("Show in Get packs"))) OpenPacks(aMark.Id);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Opens the Get packs window on this pack: what's in it, and how to report a problem with it."));
+    }
+
     void DrawDetails()
     {
         Node* node = s_Tree.Find(s_SelectedId);
@@ -6965,6 +6988,7 @@ namespace
                 if (SectionOf(*node) == ESection::Library) DrawFavouriteRow(*node);
             }
             DrawFolderColourRow(*node);
+            if (node->Pack) DrawPackCredit(*node->Pack);
             DrawFilters(*node);
             ImGui::Spacing();
             UiFont::Row newRow;
@@ -9755,8 +9779,9 @@ namespace
     bool                               s_ImportListStale = true;
     // What step 1 reads (docs/design.md, "Import / export"): macros, "A whole library" (someone's
     // macros.json) or "From Blish HUD" (Chat Shorts' macros.db). The last two go into one new
-    // top-level folder (the package's only top-level node), named s_LibraryName.
-    enum class EImportMode : uint8_t { Macros, Library, Blish };
+    // top-level folder (the package's only top-level node), named s_LibraryName. Pack: opened by
+    // Get this pack in the Get packs window, with nothing to choose but what's ticked.
+    enum class EImportMode : uint8_t { Macros, Library, Blish, Pack };
     EImportMode                        s_ImportMode = EImportMode::Macros;
     std::string                        s_LibraryName;
 
@@ -9818,14 +9843,14 @@ namespace
     // Scheduled (Exchange::WrapInFolder): that one, or nullptr.
     Node* LibrarySectionFolder(ESection aSection)
     {
-        if (s_ImportMode == EImportMode::Macros || !s_ImportPkg) return nullptr;
+        if ((s_ImportMode != EImportMode::Library && s_ImportMode != EImportMode::Blish) || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Top(aSection).Children;
         return top.size() == 1 && top[0]->IsFolder() && !top[0]->IsChain() ? top[0].get() : nullptr;
     }
 
     Node* LibraryFolder()
     {
-        if (s_ImportMode == EImportMode::Macros || !s_ImportPkg) return nullptr;
+        if ((s_ImportMode != EImportMode::Library && s_ImportMode != EImportMode::Blish) || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Root().Children;
         if (top.empty()) // a library with only chains, or only scheduled macros
         {
@@ -9854,6 +9879,7 @@ namespace
             case EImportMode::Macros:  fits = dir || ext == ".json" || ext == ".txt"; break;
             case EImportMode::Library: fits = !dir && Exchange::IsLibraryFileName(it->path()); break;
             case EImportMode::Blish:   fits = !dir && ChatShorts::IsDbFileName(it->path()); break;
+            case EImportMode::Pack:    break; // it has no list of files
             }
             if (fits) s_ImportList.push_back(it->path());
             if (s_ImportList.size() >= 200) break;
@@ -10174,6 +10200,8 @@ namespace
             const bool open = showKey ? ImGui::TreeNodeEx("##item", flags, "%s  [%s]", src.Name.c_str(), Hotkey::Display(src.Hotkey).c_str())
                                       : ImGui::TreeNodeEx("##item", flags, "%s", src.Name.c_str());
             ImGui::PopStyleColor();
+            // What it would send, so a stranger's messages can be read before they're imported.
+            if (src.IsMacro() && ImGui::IsItemHovered()) MacroPreviewTooltip(src, false);
             if (Exchange::IsPartlySelected(s_ImportOpt, src))
             {
                 ImGui::SameLine();
@@ -10195,7 +10223,8 @@ namespace
                 else ImGui::TextColored(kWarnColor, T("Schedule: %s"), when.c_str());
             }
             DrawPlanFlags(item);
-            if (item.Conflict && item.Outcome != EOutcome::NotSelected)
+            // A pack always goes into new folders: there's nothing to choose.
+            if (item.Conflict && item.Outcome != EOutcome::NotSelected && s_ImportMode != EImportMode::Pack)
             {
                 ImGui::SameLine();
                 ImGui::SetNextItemWidth(Px(170.0f));
@@ -10221,7 +10250,8 @@ namespace
         {
         case EImportMode::Library: return Exchange::FromLibraryFile(aPath);
         case EImportMode::Blish:   return Exchange::FromChatShorts(aPath);
-        case EImportMode::Macros:  break;
+        case EImportMode::Macros:
+        case EImportMode::Pack:    break;
         }
         return Exchange::FromPath(aPath);
     }
@@ -10281,6 +10311,8 @@ namespace
             break;
         case EImportMode::Macros:
             ImGui::TextDisabled(T("A .json export, a .txt file (one macro), or a folder of .txt files."));
+            break;
+        case EImportMode::Pack: // drawn by DrawPackSource instead
             break;
         }
         if (s_ImportListStale) RefreshImportList();
@@ -10505,6 +10537,55 @@ namespace
         ImGui::End();
     }
 
+    // The Import window on its sources, for the library folder aTarget (0: the top level). A pack's
+    // preview still open makes way.
+    void OpenImport(uint64_t aTarget)
+    {
+        if (s_ImportMode == EImportMode::Pack) CloseImport();
+        s_ImportTarget = aTarget;
+        s_ShowImport   = true;
+    }
+
+    // A pack that was fetched: its preview, in place of whatever the Import window had. Nothing is
+    // added before Import selected.
+    void OpenPackImport(Exchange::Package aPkg)
+    {
+        CloseImport();
+        SetImportMode(EImportMode::Pack);
+        LoadImport(std::move(aPkg));
+        if (s_ImportPkg) s_ShowImport = s_ImportFocus = true;
+        else CloseImport(); // LoadImport showed why
+    }
+
+    // A pack's part of the Import window: whose it is and where it goes, instead of the sources and choices.
+    void DrawPackSource()
+    {
+        for (const ESection section : {ESection::Library, ESection::Chains, ESection::Scheduled})
+        {
+            const Node* top = PackLibrary::TopFolder(*s_ImportPkg, section);
+            if (!top || !top->Pack) continue;
+            ImGui::TextUnformatted(PackCredit(*top->Pack).c_str());
+            break;
+        }
+        ImGui::TextUnformatted(T("It goes into new folders at the top level, never into a folder you have. Point at a macro to "
+                                 "read its lines. Nothing is added before you click Import selected."));
+    }
+
+    // A pack's folders whose names are taken: they're imported under another name.
+    void DrawPackRenames(const Exchange::Plan& aPlan)
+    {
+        const Exchange::PlanItem* last = nullptr; // a pack's folders in the library and in Chains often have the same name
+        for (const auto* items : {&aPlan.Items, &aPlan.ChainItems, &aPlan.ScheduledItems})
+            for (const Exchange::PlanItem& item : *items)
+            {
+                if (!item.Conflict || item.Outcome != Exchange::EOutcome::Renamed) continue;
+                if (last && last->Src->Name == item.Src->Name && last->Name == item.Name) continue;
+                last = &item;
+                ImGui::TextColored(kCountNearColor, T("You already have a folder called \"%s\": this one becomes \"%s\"."),
+                                   item.Src->Name.c_str(), item.Name.c_str());
+            }
+    }
+
     void DrawImportWindow()
     {
         if (!s_ShowImport)
@@ -10513,6 +10594,11 @@ namespace
             return;
         }
         UiFont::BeforeBegin(s_ImportFit, ImVec2(640.0f, 600.0f), ImVec2(460.0f, 360.0f));
+        if (s_ImportFocus)
+        {
+            ImGui::SetNextWindowFocus();
+            s_ImportFocus = false;
+        }
         const bool shown = ImGui::Begin(T("Import macros###chatmsg_import"), &s_ShowImport,
                                         ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_HorizontalScrollbar);
         UiFont::AfterBegin(s_ImportFit);
@@ -10523,17 +10609,23 @@ namespace
         }
         ImGui::PushTextWrapPos(0.0f); // long text wraps at the window's edge (popped before End)
 
-        DrawImportSource();
+        if (s_ImportMode != EImportMode::Pack) DrawImportSource();
         if (!s_ImportPkg)
         {
             ImGui::PopTextWrapPos();
             ImGui::End();
             return;
         }
+        const bool pack = s_ImportMode == EImportMode::Pack; // after the sources, which can change it
 
-        ImGui::Separator();
+        if (!pack) ImGui::Separator();
         Node* target = nullptr;
-        if (Node* folder = LibraryFolder())
+        if (pack)
+        {
+            DrawPackSource();
+            target = &s_Tree.Root();
+        }
+        else if (Node* folder = LibraryFolder())
         {
             // A library always goes into its own new folder at the top level.
             ImGui::Text(T("2. Name the new folder it goes into (from %s)"), s_ImportPkg->Source.c_str());
@@ -10579,11 +10671,14 @@ namespace
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Merge: the folder's contents go into the existing folder.\nReplace: the existing folder's contents are deleted first."));
         }
-        ImGui::Checkbox(T("Move the contents of too-deep folders up a level"), &s_ImportOpt.Flatten);
-        if (ImGui::IsItemHovered())
-            ImGui::SetTooltip(T("Folders can be nested at most %d deep. Unticked, folders that would go deeper are left out."), kMaxFolderDepth);
-        // Keep hotkeys is an advanced option: while they're off, imports never bring hotkeys.
-        if (!s_AdvancedOn) s_ImportOpt.KeepHotkeys = false;
+        if (!pack) // at the top level nothing in a pack is too deep
+        {
+            ImGui::Checkbox(T("Move the contents of too-deep folders up a level"), &s_ImportOpt.Flatten);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip(T("Folders can be nested at most %d deep. Unticked, folders that would go deeper are left out."), kMaxFolderDepth);
+        }
+        // Keep hotkeys is an advanced option: while they're off, imports never bring hotkeys. A pack never does.
+        if (!s_AdvancedOn || pack) s_ImportOpt.KeepHotkeys = false;
         else
         {
             ImGui::Checkbox(T("Keep hotkeys"), &s_ImportOpt.KeepHotkeys);
@@ -10608,7 +10703,7 @@ namespace
         const Exchange::Plan plan = Exchange::BuildPlan(s_Tree, *target, s_ImportPkg->Items, s_ImportOpt);
 
         ImGui::Separator();
-        ImGui::TextUnformatted(T("3. Check the preview"));
+        ImGui::TextUnformatted(pack ? T("Check the preview") : T("3. Check the preview"));
         std::string summary = Fmt(T("%zu new macro(s), %zu new folder(s)"), plan.NewMacros, plan.NewFolders);
         if (plan.Merged)   summary += ", " + Fmt(T("%zu merged"), plan.Merged);
         if (plan.Replaced) summary += ", " + Fmt(T("%zu replaced"), plan.Replaced);
@@ -10616,7 +10711,8 @@ namespace
         if (plan.TooDeep)  summary += ", " + Fmt(T("%zu left out (too deep)"), plan.TooDeep);
         if (plan.NotSelected) summary += ", " + Fmt(T("%zu not selected"), plan.NotSelected);
         ImGui::TextWrapped("%s.", summary.c_str());
-        if (plan.Conflicts)
+        if (pack) DrawPackRenames(plan);
+        else if (plan.Conflicts)
             ImGui::TextColored(kCountNearColor, T("%zu name(s) are already taken (marked NAME TAKEN): choose what happens to each one below."), plan.Conflicts);
         if (plan.UsesRemoved)
             ImGui::TextColored(kWarnColor, T("%zu macro(s) use {txt} or {json}, which were removed (marked REMOVED PLACEHOLDER): they won't be sent until you edit those out."), plan.UsesRemoved);
@@ -10731,6 +10827,726 @@ namespace
         row.Next(UiFont::ButtonWidth(T("Dismiss##undo")));
         if (ImGui::SmallButton(T("Dismiss##undo"))) s_UndoImport.reset();
         ImGui::Separator();
+    }
+
+    // --- Get packs (docs/design.md, "The Get packs window") --------------------------------------
+    // The macro pack library's list, searched and filtered by PackLibrary::Find. PackFetch downloads
+    // and reads on its own thread; here answers are only taken and drawn. Every text of the list is a
+    // stranger's: drawn as a "%s" argument only.
+
+    // "2026-12-25 14:10" in local time, or "" when the time isn't known.
+    std::string LocalTimeText(std::time_t aWhen, const char* aFormat)
+    {
+        std::tm local{};
+        if (aWhen == 0 || localtime_s(&local, &aWhen) != 0) return {};
+        char buf[32];
+        std::strftime(buf, sizeof(buf), aFormat, &local);
+        return buf;
+    }
+
+    struct PacksWindow // NOLINT(clang-analyzer-optin.performance.Padding): there is one, kept in the order of what belongs together
+    {
+        bool Open = false, Focus = false;
+        bool Asked = false; // the list was asked for in this session
+
+        std::shared_ptr<const PackLibrary::List> List;
+        std::shared_ptr<PackLibrary::Index>      Index;
+        std::string                              Error; // why there's no list
+
+        // What the player asks for. Only Settings is remembered.
+        std::string           Query;
+        bool                  OnMap = false, Mine = false;
+        PackLibrary::Settings Settings;
+        uint32_t              MapId = 0; // the last known map: a loading screen has none
+
+        // The packs in the library, walked again after a library change.
+        PackLibrary::Owned         Owned;
+        std::map<std::string, int> Versions;
+        uint64_t                   OwnedGen = ~0ull;
+        double                     OwnedAt = -1.0;
+
+        // The map names the index was given: whose language, and which list of maps.
+        const void* NamesLang = nullptr;
+        int64_t     NamesListedAt = 0;
+        double      NamesAt = -1.0;
+
+        // What's shown, found again only when something above changed.
+        bool                          FindAgain = true;
+        std::vector<PackLibrary::Row> Rows;
+        std::vector<std::string>      Gone; // the player's packs that aren't in the list, by id
+        size_t                        OtherLanguages = 0; // found when nothing is in the chosen language
+        bool                          HasReasons = false; // a row says why it's there: every row gets that line
+        bool                          ScrollToSelected = false;
+
+        // Get this pack: one at a time.
+        uint64_t    Getting = 0; // PackFetch's number, 0: none
+        std::string GettingId;
+        std::string GetError, GetErrorId; // the last one that failed, shown in its details
+
+        // The details of the selected pack, put together again only when Built is false.
+        std::string                       Selected; // a pack id
+        bool                              Built = false;
+        size_t                            At = 0; // in List->Packs; its size when the pack isn't there
+        std::string                       Maps, Tags;
+        std::vector<char>                 OpenNames;
+        std::vector<PackLibrary::NameRow> NameRows;
+    };
+    PacksWindow       s_Packs;
+    UiFont::WindowFit s_PacksFit;
+
+    void SelectPack(const std::string& aPackId)
+    {
+        if (s_Packs.Selected == aPackId) return;
+        s_Packs.Selected = aPackId;
+        s_Packs.Built    = false;
+    }
+
+    // Opens the window, or brings it to the front. With a pack, that one is selected, and the search
+    // and the two ticks, which could hide it, are cleared.
+    void OpenPacks(const std::string& aPackId)
+    {
+        s_Packs.Open = s_Packs.Focus = true;
+        if (aPackId.empty()) return;
+        s_Packs.Query.clear();
+        s_Packs.OnMap = s_Packs.Mine = false;
+        s_Packs.FindAgain = s_Packs.ScrollToSelected = true;
+        SelectPack(aPackId);
+    }
+
+    void CancelGetPack()
+    {
+        if (s_Packs.Getting == 0) return;
+        PackFetch::Cancel();
+        s_Packs.Getting = 0;
+    }
+
+    // Closing the window cancels a pack on its way, so no preview pops up later. The list still comes.
+    void ClosePacks()
+    {
+        s_Packs.Open = false;
+        CancelGetPack();
+    }
+
+    void SavePackSettings()
+    {
+        s_Packs.FindAgain = true;
+        Storage::SaveSetting(PackLibrary::kSetting, PackLibrary::ToJson(s_Packs.Settings));
+    }
+
+    std::string PackLanguage() { return PackLibrary::LanguageFor(s_Packs.Settings.Language, Languages::ActiveId()); }
+
+    // The maps' names in the addon's language, for the search and the details.
+    void GivePackMapNames()
+    {
+        PackLibrary::LocalMaps maps;
+        for (const PackLibrary::Pack& pack : s_Packs.List->Packs)
+            for (const PackLibrary::MapRef& m : pack.Maps)
+                if (const auto added = maps.try_emplace(m.Id); added.second && !MapNames::Lookup(m.Id, added.first->second))
+                    added.first->second = m.Name;
+        s_Packs.Index->SetLocal(*s_Packs.List, maps);
+    }
+
+    void FindPacks()
+    {
+        PacksWindow& w = s_Packs;
+        w.FindAgain = false;
+        w.Rows.clear();
+        w.Gone.clear();
+        w.OtherLanguages = 0;
+        w.HasReasons     = false;
+        if (w.OnMap && w.MapId == 0) return; // the window says so
+        PackLibrary::Filter f;
+        f.Query    = w.Query;
+        f.Type     = w.Settings.Type;
+        f.Language = PackLanguage();
+        f.MapId    = w.OnMap ? w.MapId : 0;
+        f.Mine     = w.Mine ? &w.Versions : nullptr;
+        f.Sort     = w.Settings.Sort;
+        w.Rows = PackLibrary::Find(*w.List, *w.Index, f);
+        for (const PackLibrary::Row& r : w.Rows) w.HasReasons = w.HasReasons || !r.Reasons.empty();
+        // Nothing but its mark is known of a pack that left the list, so only the search can hide it.
+        if (w.Mine && f.Type.empty() && !w.OnMap) w.Gone = PackLibrary::NotListed(*w.List, w.Owned, w.Query);
+        if (w.Rows.empty() && !f.Language.empty())
+        {
+            f.Language.clear();
+            w.OtherLanguages = PackLibrary::Find(*w.List, *w.Index, f).size();
+        }
+    }
+
+    // The pack that was asked for: its import preview, or why there's none.
+    void TakePackAnswer()
+    {
+        PacksWindow& w = s_Packs;
+        if (w.Getting == 0) return;
+        auto answer = PackFetch::TakePack();
+        if (!answer || answer->Ask != w.Getting) return;
+        w.Getting = 0;
+        // Only the newest version was checked against the list, so nothing else is ever imported.
+        const auto newest = answer->Versions.find(answer->Pack.Version);
+        if (answer->Error.empty() && newest != answer->Versions.end())
+        {
+            OpenPackImport(PackLibrary::ForImport(std::move(newest->second), answer->Pack));
+            return;
+        }
+        w.GetErrorId = answer->Pack.Id;
+        w.GetError   = answer->Error;
+    }
+
+    // Before the window is drawn: takes a list that arrived, and works out again what changed.
+    void UpdatePacks()
+    {
+        PacksWindow& w = s_Packs;
+        TakePackAnswer();
+        if (!w.Asked)
+        {
+            w.Asked = true;
+            PackFetch::LoadList();
+        }
+        if (auto answer = PackFetch::TakeList())
+        {
+            w.Error = answer->Error;
+            if (w.Error.empty())
+            {
+                w.List    = std::move(answer->List);
+                w.Index   = std::move(answer->Index);
+                w.NamesAt = -1.0;
+            }
+        }
+        const double now = ImGui::GetTime();
+        const auto due = [now](double aAt) { return aAt < 0.0 || now < aAt || now - aAt >= kCacheRefreshSec; };
+        if (w.OwnedGen != s_TreeGen && due(w.OwnedAt))
+        {
+            w.OwnedGen  = s_TreeGen;
+            w.OwnedAt   = now;
+            w.Owned     = PackLibrary::OwnedIn(s_Tree);
+            w.Versions  = PackLibrary::VersionsOf(w.Owned);
+            w.FindAgain = w.FindAgain || w.Mine;
+        }
+        if (!w.List) return;
+        const void* lang = Localization::Active();
+        if (w.NamesLang != lang || due(w.NamesAt))
+        {
+            const int64_t listedAt = MapNames::GetState().ListedAt;
+            if (w.NamesAt < 0.0 || w.NamesLang != lang || w.NamesListedAt != listedAt)
+            {
+                GivePackMapNames();
+                w.FindAgain = true;
+                w.Built     = false;
+            }
+            w.NamesLang     = lang;
+            w.NamesListedAt = listedAt;
+            w.NamesAt       = now;
+        }
+        const uint32_t map = WhereAmI().MapId;
+        if (map != 0 && map != w.MapId)
+        {
+            w.MapId     = map;
+            w.FindAgain = w.FindAgain || w.OnMap;
+        }
+        if (w.FindAgain) FindPacks();
+    }
+
+    // --- A pack's marks ---
+
+    struct PackMarkText
+    {
+        const char* Name; // both translated
+        const char* Tip;
+        ImVec4      Colour;
+    };
+
+    std::vector<PackMarkText> PackMarks(const PackLibrary::Pack& aPack)
+    {
+        std::vector<PackMarkText> out;
+        if (s_Packs.Owned.count(aPack.Id) != 0)
+            out.push_back({T("Added"), T("This pack is in your library."), kOkColor});
+        if (PackLibrary::NeedsNewerAddon(aPack, kVersionText))
+            out.push_back({T("Needs a newer addon"), T("This version of the addon can't read the pack. Update the addon to get it."), kErrorColor});
+        if (aPack.Official)
+            out.push_back({T("Official"), T("Made by the maker of this addon."), kChainsColor});
+        if (PackLibrary::IsNew(aPack, std::time(nullptr)))
+            out.push_back({T("New"), T("It came to the library in the last 30 days."), kOkColor});
+        if (aPack.NeedsAdvanced)
+            out.push_back({T("Uses Advanced options"),
+                           T("Some of its macros use something behind Advanced options. They can't be sent while that box is off."), kWarnColor});
+        if (aPack.MachineTranslated)
+            out.push_back({T("Machine-translated"), T("Translated by a program, so read its messages before you use them."), kWarnColor});
+        return out;
+    }
+
+    void PackMarkTooltip(const PackMarkText& aMark)
+    {
+        ImGui::TextColored(aMark.Colour, "%s", aMark.Name);
+        ImGui::TextUnformatted(aMark.Tip);
+    }
+
+    // --- The list ---
+
+    std::string PackReason(const PackLibrary::Why& aWhy)
+    {
+        using PackLibrary::EWhy;
+        switch (aWhy.Kind)
+        {
+        case EWhy::Map:    return Fmt(T("Map: %s"), aWhy.Text.c_str());
+        case EWhy::Chain:  return Fmt(T("Chain: %s"), aWhy.Text.c_str());
+        case EWhy::Macro:  return Fmt(T("Macro: %s"), aWhy.Text.c_str());
+        case EWhy::Folder: return Fmt(T("Folder: %s"), aWhy.Text.c_str());
+        case EWhy::Tag:    return Fmt(T("Tag: %s"), aWhy.Text.c_str());
+        case EWhy::Author: return Fmt(T("By: %s"), aWhy.Text.c_str());
+        case EWhy::Type:   return Fmt(T("Type: %s"), aWhy.Text.c_str());
+        default:           return T("In the description"); // too long for a row, and shown in the details
+        }
+    }
+
+    // One pack: its name, its downloads and marks, and why it was found. aHeight is every row's.
+    void DrawPackRow(const PackLibrary::Row& aRow, float aHeight)
+    {
+        const PackLibrary::Pack& pack = s_Packs.List->Packs[aRow.Pack];
+        const std::vector<PackMarkText> marks = PackMarks(pack);
+        const ImVec2 at = ImGui::GetCursorPos();
+        if (ImGui::Selectable("##pack", s_Packs.Selected == pack.Id, 0, ImVec2(0.0f, aHeight - ImGui::GetStyle().ItemSpacing.y)))
+            SelectPack(pack.Id);
+        if (ImGui::IsItemHovered())
+        {
+            ImGui::BeginTooltip();
+            UiFont::PushTooltipWrap();
+            ImGui::TextUnformatted(pack.Name.c_str());
+            for (const PackMarkText& m : marks) PackMarkTooltip(m);
+            ImGui::PopTextWrapPos();
+            ImGui::EndTooltip();
+        }
+        ImGui::SetCursorPos(at);
+        ImGui::TextUnformatted(pack.Name.c_str());
+        ImGui::TextDisabled(T("Downloads: %zu"), pack.Downloads);
+        for (const PackMarkText& m : marks)
+        {
+            ImGui::SameLine();
+            ImGui::TextColored(m.Colour, "%s", m.Name);
+        }
+        for (size_t i = 0; i < aRow.Reasons.size(); i++)
+        {
+            if (i > 0) ImGui::SameLine();
+            ImGui::TextDisabled("%s", PackReason(aRow.Reasons[i]).c_str());
+        }
+        ImGui::SetCursorPos(ImVec2(at.x, at.y + aHeight));
+    }
+
+    // A pack of the player's that isn't in the list: all that's known is its mark.
+    void DrawGonePackRow(const std::string& aId, float aHeight)
+    {
+        const auto mine = s_Packs.Owned.find(aId);
+        const ImVec2 at = ImGui::GetCursorPos();
+        if (ImGui::Selectable("##pack", s_Packs.Selected == aId, 0, ImVec2(0.0f, aHeight - ImGui::GetStyle().ItemSpacing.y))) SelectPack(aId);
+        ImGui::SetCursorPos(at);
+        const std::string& name = mine != s_Packs.Owned.end() && !mine->second.Name.empty() ? mine->second.Name : aId;
+        ImGui::TextUnformatted(name.c_str());
+        ImGui::TextDisabled("%s", T("No longer in the library"));
+        ImGui::SetCursorPos(ImVec2(at.x, at.y + aHeight));
+    }
+
+    // What the list says when it's empty, or has nothing in the chosen language.
+    void DrawPacksEmpty()
+    {
+        PacksWindow& w = s_Packs;
+        if (!w.Rows.empty()) return;
+        ImGui::PushTextWrapPos(0.0f);
+        if (w.OnMap && w.MapId == 0) ImGui::TextDisabled("%s", T("The game hasn't said yet which map you're on."));
+        else if (w.Mine && w.Owned.empty()) ImGui::TextDisabled("%s", T("You have no pack from the library yet."));
+        else if (w.Gone.empty()) ImGui::TextDisabled("%s", T("No pack has all of that."));
+        if (w.OtherLanguages > 0)
+        {
+            ImGui::TextWrapped(T("Found in other languages: %zu"), w.OtherLanguages);
+            if (ImGui::Button(T("Show all languages")))
+            {
+                w.Settings.Language = std::string();
+                SavePackSettings();
+            }
+        }
+        ImGui::PopTextWrapPos();
+    }
+
+    void DrawPackList(const ImVec2& aSize)
+    {
+        PacksWindow& w = s_Packs;
+        ImGui::BeginChild("##packs", aSize, true);
+        ImGui::PushTextWrapPos(-1.0f); // one line per text: the clipper needs rows of one height
+        const float height = ImGui::GetTextLineHeightWithSpacing() * (w.HasReasons ? 3.0f : 2.0f);
+        const size_t count = w.Rows.size() + w.Gone.size();
+        if (w.ScrollToSelected)
+        {
+            w.ScrollToSelected = false;
+            for (size_t i = 0; i < w.Rows.size(); i++)
+                if (w.List->Packs[w.Rows[i].Pack].Id == w.Selected) ImGui::SetScrollY(height * static_cast<float>(i));
+        }
+        ImGuiListClipper clip;
+        clip.Begin(static_cast<int>(count), height);
+        while (clip.Step())
+            for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i)
+            {
+                const size_t row = static_cast<size_t>(i);
+                ImGui::PushID(i);
+                if (row < w.Rows.size()) DrawPackRow(w.Rows[row], height);
+                else DrawGonePackRow(w.Gone[row - w.Rows.size()], height);
+                ImGui::PopID();
+            }
+        ImGui::PopTextWrapPos();
+        DrawPacksEmpty(); // last: its button changes what's shown
+        ImGui::EndChild();
+    }
+
+    // --- The details ---
+
+    void BuildPackDetails()
+    {
+        PacksWindow& w = s_Packs;
+        const auto& packs = w.List->Packs;
+        w.Built = true;
+        w.At = static_cast<size_t>(std::find_if(packs.begin(), packs.end(), [&](const PackLibrary::Pack& p) { return p.Id == w.Selected; }) - packs.begin());
+        w.Maps.clear();
+        w.Tags.clear();
+        w.OpenNames.clear();
+        w.NameRows.clear();
+        if (w.At == packs.size()) return;
+        const PackLibrary::Pack& pack = packs[w.At];
+        constexpr size_t kMapsShown = 30;
+        for (size_t i = 0; i < pack.Maps.size() && i < kMapsShown; i++)
+        {
+            std::string name;
+            if (!MapNames::Lookup(pack.Maps[i].Id, name)) name = pack.Maps[i].Name;
+            if (name.empty()) name = Fmt(T("Map %u"), pack.Maps[i].Id);
+            w.Maps += (i > 0 ? ", " : "") + name;
+        }
+        if (pack.Maps.size() > kMapsShown) w.Maps += " " + Fmt(T("...and %zu more"), pack.Maps.size() - kMapsShown);
+        for (const std::string& t : pack.Tags) w.Tags += (w.Tags.empty() ? "" : ", ") + t;
+        w.OpenNames = PackLibrary::OpenAtFirst(pack.Names);
+        w.NameRows  = PackLibrary::NameRows(pack.Names, w.OpenNames);
+    }
+
+    // The folders, chains and macros in the pack. Only the rows in view are drawn.
+    void DrawPackNames(const PackLibrary::Pack& aPack)
+    {
+        PacksWindow& w = s_Packs;
+        ImGui::PushTextWrapPos(-1.0f);
+        std::optional<size_t> toggled;
+        ImGuiListClipper clip;
+        clip.Begin(static_cast<int>(w.NameRows.size()));
+        while (clip.Step())
+            for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i)
+            {
+                const PackLibrary::NameRow& row  = w.NameRows[static_cast<size_t>(i)];
+                const PackLibrary::Name&    name = aPack.Names[row.Name];
+                if (row.Heading)
+                {
+                    const bool chains = name.Section == ESection::Chains;
+                    ImGui::TextColored(chains ? kChainsColor : kScheduledColor, "%s", chains ? T("Chains") : T("Scheduled"));
+                    continue;
+                }
+                const bool macro = name.Kind == PackLibrary::EKind::Macro;
+                const float indent = Px(16.0f) * static_cast<float>(name.Level) + (macro ? ImGui::GetTreeNodeToLabelSpacing() : 0.0f);
+                ImGui::PushID(static_cast<int>(row.Name));
+                if (indent > 0.0f) ImGui::Indent(indent);
+                if (macro) ImGui::TextUnformatted(name.Text.c_str());
+                else
+                {
+                    const bool open = w.OpenNames[row.Name] != 0;
+                    ImGui::PushStyleColor(ImGuiCol_Text, kFolderColor);
+                    ImGui::SetNextItemOpen(open);
+                    if (ImGui::TreeNodeEx("##name", ImGuiTreeNodeFlags_NoTreePushOnOpen, "%s", name.Text.c_str()) != open) toggled = row.Name;
+                    ImGui::PopStyleColor();
+                    if (name.Kind == PackLibrary::EKind::Chain)
+                    {
+                        ImGui::SameLine();
+                        ImGui::TextDisabled("%s", T("(chain)"));
+                    }
+                }
+                if (indent > 0.0f) ImGui::Unindent(indent);
+                ImGui::PopID();
+            }
+        ImGui::PopTextWrapPos();
+        if (toggled)
+        {
+            w.OpenNames[*toggled] = w.OpenNames[*toggled] ? 0 : 1;
+            w.NameRows = PackLibrary::NameRows(aPack.Names, w.OpenNames);
+        }
+    }
+
+    void DrawPackReportButton(const std::string& aId)
+    {
+        if (ImGui::Button(T("Report a problem")) && !Storage::OpenPackReport(aId))
+            ShowError(Fmt(T("Clicked %s"), T("Report a problem")),
+                      Fmt(T("Windows couldn't open the web page. Copy this address into your browser: %s"), PackLibrary::ReportUrl(aId).c_str()));
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Opens the library's report form in your browser, with this pack filled in.\n"
+                                      "You need a GitHub account to send it."));
+    }
+
+    // Selects the pack's folder in the library.
+    void DrawShowPackButton(const PackLibrary::OwnedPack& aMine)
+    {
+        if (ImGui::Button(T("Show in library"))) s_OpenInLibraryId = aMine.FolderId; // before the library draws next
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Selects this pack's folder in your library."));
+    }
+
+    // Get this pack, or what's in its place: Show in library for one the player has, Cancel while
+    // it's on its way. Ends on the button's line, or under it.
+    void DrawGetPackButton(const PackLibrary::Pack& aPack)
+    {
+        PacksWindow& w = s_Packs;
+        if (const auto mine = w.Owned.find(aPack.Id); mine != w.Owned.end())
+        {
+            DrawShowPackButton(mine->second);
+            return;
+        }
+        if (w.Getting != 0 && w.GettingId == aPack.Id)
+        {
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextUnformatted(T("Getting it..."));
+            ImGui::SameLine();
+            if (ImGui::Button(T("Cancel"))) CancelGetPack();
+            return;
+        }
+        const char* why = nullptr;
+        if (s_Tree.FromNewerVersion()) why = T("Your macros were saved by a newer version of the addon, so they're read-only here. Update the addon first.");
+        else if (PackLibrary::NeedsNewerAddon(aPack, kVersionText))
+            why = T("This version of the addon can't read the pack. Update the addon to get it.");
+        if (why) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        if (ImGui::Button(T("Get this pack")) && !why)
+        {
+            w.GetErrorId.clear();
+            w.GettingId = aPack.Id;
+            w.Getting   = PackFetch::GetPack(aPack); // in place of another one still on its way
+        }
+        if (why) ImGui::PopStyleVar();
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", why ? why : T("Downloads the pack and shows what's in it. Nothing is added before you click\n"
+                                                  "Import selected there. GitHub counts the download, without your name."));
+    }
+
+    void DrawPackDetails(const ImVec2& aSize)
+    {
+        PacksWindow& w = s_Packs;
+        ImGui::BeginChild("##details", aSize, true);
+        ImGui::PushTextWrapPos(0.0f);
+        if (!w.Selected.empty() && !w.Built) BuildPackDetails();
+        const auto mine = w.Owned.find(w.Selected);
+        if (w.Selected.empty()) ImGui::TextDisabled("%s", T("Click a pack to see what's in it."));
+        else if (w.At == w.List->Packs.size())
+        {
+            const bool known = mine != w.Owned.end();
+            ImGui::TextColored(kFolderColor, "%s", known && !mine->second.Name.empty() ? mine->second.Name.c_str() : w.Selected.c_str());
+            if (known && !mine->second.Author.empty()) ImGui::TextDisabled(T("by %s"), mine->second.Author.c_str());
+            if (known) DrawShowPackButton(mine->second);
+            ImGui::TextUnformatted(known ? T("This pack is no longer in the library. Your folder stays as it is.") : T("This pack isn't in the library."));
+        }
+        else
+        {
+            const PackLibrary::Pack& pack = w.List->Packs[w.At];
+            ImGui::TextColored(kFolderColor, "%s", pack.Name.c_str());
+            if (!pack.Author.empty()) ImGui::TextDisabled(T("by %s"), pack.Author.c_str());
+            const std::vector<PackMarkText> marks = PackMarks(pack);
+            UiFont::Row markRow;
+            for (size_t i = 0; i < marks.size(); i++)
+            {
+                if (i > 0) markRow.Next(UiFont::TextWidth(marks[i].Name));
+                ImGui::TextColored(marks[i].Colour, "%s", marks[i].Name);
+                if (ImGui::IsItemHovered())
+                {
+                    ImGui::BeginTooltip();
+                    UiFont::PushTooltipWrap();
+                    ImGui::TextUnformatted(marks[i].Tip);
+                    ImGui::PopTextWrapPos();
+                    ImGui::EndTooltip();
+                }
+            }
+            UiFont::Row buttons;
+            DrawGetPackButton(pack);
+            buttons.Next(UiFont::ButtonWidth(T("Report a problem")));
+            DrawPackReportButton(pack.Id);
+            if (w.GetErrorId == pack.Id)
+            {
+                ImGui::TextColored(kErrorColor, "%s", T("The pack couldn't be fetched."));
+                ImGui::TextUnformatted(w.GetError.c_str());
+            }
+            if (!pack.Description.empty()) ImGui::TextUnformatted(pack.Description.c_str());
+            ImGui::Spacing();
+            ImGui::TextDisabled(T("Chains: %zu, folders: %zu, macros: %zu"), pack.Chains, pack.Folders, pack.Macros);
+            const std::string type = Localization::Lookup(PackLibrary::TypeName(pack.Type));
+            const std::string language = Localization::Lookup(PackLibrary::LanguageName(pack.Language));
+            ImGui::TextDisabled(T("Type: %s. Language: %s."), type.c_str(), language.c_str());
+            const std::string updated = LocalTimeText(pack.Updated != 0 ? pack.Updated : pack.Added, "%Y-%m-%d");
+            if (updated.empty()) ImGui::TextDisabled(T("Version %d"), pack.Version);
+            else ImGui::TextDisabled(T("Version %d, from %s"), pack.Version, updated.c_str());
+            if (!w.Maps.empty()) ImGui::TextDisabled(T("Maps: %s"), w.Maps.c_str());
+            if (!w.Tags.empty()) ImGui::TextDisabled(T("Tags: %s"), w.Tags.c_str());
+            ImGui::Separator();
+            DrawPackNames(pack);
+        }
+        ImGui::PopTextWrapPos();
+        ImGui::EndChild();
+    }
+
+    // --- The controls and the window ---
+
+    // Wide enough for its longest choice, in every language and text size.
+    float PackComboWidth(const std::vector<const char*>& aChoices)
+    {
+        float widest = 0.0f;
+        for (const char* c : aChoices) widest = std::max(widest, UiFont::TextWidth(c));
+        return std::max(Px(120.0f), widest + ImGui::GetStyle().FramePadding.x * 2.0f + ImGui::GetFrameHeight());
+    }
+
+    // The library's keys, with aAll first for "" (no filter). True when the choice changed.
+    bool PackKeyCombo(UiFont::Row& aRow, const char* aLabel, const char* aAll, std::string& aKey, const std::vector<std::string>& aKeys,
+                      const char* (*aName)(const std::string&))
+    {
+        const auto shown = [&](const std::string& k) { return k.empty() ? aAll : Localization::Lookup(aName(k)); };
+        std::vector<const char*> choices = {aAll};
+        for (const std::string& k : aKeys) choices.push_back(shown(k));
+        const float width = PackComboWidth(choices);
+        aRow.Next(width + ImGui::GetStyle().ItemInnerSpacing.x + UiFont::TextWidth(aLabel));
+        ImGui::SetNextItemWidth(width);
+        if (!ImGui::BeginCombo(aLabel, shown(aKey))) return false;
+        std::string picked = aKey;
+        if (ImGui::Selectable(aAll, aKey.empty())) picked.clear();
+        for (const std::string& k : aKeys)
+            if (ImGui::Selectable(shown(k), k == aKey)) picked = k;
+        ImGui::EndCombo();
+        if (picked == aKey) return false;
+        aKey = std::move(picked);
+        return true;
+    }
+
+    void DrawPackControls()
+    {
+        PacksWindow& w = s_Packs;
+        UiFont::Row first;
+        const bool hadText = !w.Query.empty();
+        // The x button takes its room from the box, so the rest of the row stays where it is.
+        ImGui::SetNextItemWidth(Px(220.0f) - (hadText ? UiFont::ButtonWidth(T("x##search")) + ImGui::GetStyle().ItemSpacing.x : 0.0f));
+        if (InputString("##pack_search", T("Search"), w.Query)) w.FindAgain = true;
+        // Escape in the box clears it, as in the library's search box. ImGui puts back what the box
+        // held when it was clicked on, so its text is noted first.
+        if (ImGui::IsItemDeactivated() && ImGui::IsKeyPressed(ImGui::GetKeyIndex(ImGuiKey_Escape), false) && (hadText || !w.Query.empty()))
+        {
+            w.Query.clear();
+            w.FindAgain = true;
+        }
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Finds packs by name, description, author, tags, type and maps, and by the names of\n"
+                                      "their folders, chains and macros. Every word has to be found, in any order.\n"
+                                      "Case and accents don't matter."));
+        if (hadText)
+        {
+            ImGui::SameLine();
+            if (ImGui::Button(T("x##search")))
+            {
+                w.Query.clear();
+                w.FindAgain = true;
+            }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Clear the search (or press Escape in the box)."));
+        }
+        if (PackKeyCombo(first, T("Type"), T("All types"), w.Settings.Type, PackLibrary::TypeKeys(), PackLibrary::TypeName)) SavePackSettings();
+        std::string language = PackLanguage();
+        if (PackKeyCombo(first, T("Language"), T("All languages"), language, PackLibrary::LanguageKeys(), PackLibrary::LanguageName))
+        {
+            w.Settings.Language = language;
+            SavePackSettings();
+        }
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("The language the pack's messages are in."));
+
+        UiFont::Row second;
+        if (ImGui::Checkbox(T("Only for the map I'm on"), &w.OnMap)) w.FindAgain = true;
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", w.MapId != 0 ? Fmt(T("Shows packs made for %s."), MapNames::Label(w.MapId).c_str()).c_str()
+                                                 : T("Shows packs made for the map you're on."));
+        second.Next(UiFont::CheckboxWidth(T("Only my packs")));
+        if (ImGui::Checkbox(T("Only my packs"), &w.Mine)) w.FindAgain = true;
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Shows the packs that are in your library."));
+        constexpr std::pair<PackLibrary::ESort, const char*> kSorts[] = {{PackLibrary::ESort::Downloads, TX("Most downloaded")},
+                                                                         {PackLibrary::ESort::Newest, TX("Newest")},
+                                                                         {PackLibrary::ESort::Name, TX("A-Z")}};
+        const char* sort = "";
+        std::vector<const char*> sorts;
+        for (const auto& s : kSorts)
+        {
+            sorts.push_back(Localization::Lookup(s.second));
+            if (s.first == w.Settings.Sort) sort = sorts.back();
+        }
+        const float sortWidth = PackComboWidth(sorts);
+        second.Next(sortWidth + ImGui::GetStyle().ItemInnerSpacing.x + UiFont::TextWidth(T("Sort")));
+        ImGui::SetNextItemWidth(sortWidth);
+        if (ImGui::BeginCombo(T("Sort"), sort))
+        {
+            for (const auto& s : kSorts)
+                if (ImGui::Selectable(Localization::Lookup(s.second), s.first == w.Settings.Sort) && s.first != w.Settings.Sort)
+                {
+                    w.Settings.Sort = s.first;
+                    SavePackSettings();
+                }
+            ImGui::EndCombo();
+        }
+    }
+
+    void DrawPacksWindow()
+    {
+        PacksWindow& w = s_Packs;
+        if (!w.Open) return;
+        UpdatePacks();
+        UiFont::BeforeBegin(s_PacksFit, ImVec2(760.0f, 560.0f), ImVec2(520.0f, 360.0f));
+        if (w.Focus)
+        {
+            ImGui::SetNextWindowFocus();
+            w.Focus = false;
+        }
+        const bool shown = ImGui::Begin(T("Get packs###chatmsg_packs"), &w.Open, ImGuiWindowFlags_NoCollapse);
+        UiFont::AfterBegin(s_PacksFit);
+        if (!w.Open) ClosePacks();
+        if (!shown)
+        {
+            ImGui::End();
+            return;
+        }
+        ImGui::PushTextWrapPos(0.0f);
+        if (!w.List)
+        {
+            if (w.Error.empty()) ImGui::TextDisabled("%s", T("Loading the macro pack library's list..."));
+            else
+            {
+                ImGui::TextColored(kErrorColor, "%s", T("The macro pack library's list couldn't be loaded."));
+                ImGui::TextUnformatted(w.Error.c_str());
+                if (ImGui::Button(T("Try again")))
+                {
+                    w.Error.clear();
+                    PackFetch::LoadList();
+                }
+            }
+            ImGui::PopTextWrapPos();
+            ImGui::End();
+            return;
+        }
+        DrawPackControls();
+        const ImVec2 room = ImGui::GetContentRegionAvail();
+        const ImVec2 gap  = ImGui::GetStyle().ItemSpacing;
+        const float height = std::max(room.y - ImGui::GetTextLineHeightWithSpacing(), Px(120.0f));
+        if (room.x < Px(640.0f)) // too narrow for both: the details go below the list
+        {
+            const float list = std::floor((height - gap.y) * 0.45f);
+            DrawPackList(ImVec2(0.0f, list));
+            DrawPackDetails(ImVec2(0.0f, height - gap.y - list));
+        }
+        else
+        {
+            DrawPackList(ImVec2(std::floor(room.x * 0.42f), height));
+            ImGui::SameLine();
+            DrawPackDetails(ImVec2(0.0f, height));
+        }
+        const std::string from = LocalTimeText(w.List->Updated, "%Y-%m-%d %H:%M");
+        if (from.empty()) ImGui::TextDisabled(T("%zu of %zu packs."), w.Rows.size(), w.List->Packs.size());
+        else ImGui::TextDisabled(T("%zu of %zu packs. List from %s."), w.Rows.size(), w.List->Packs.size(), from.c_str());
+        if (w.List->LeftOut > 0 && ImGui::IsItemHovered())
+            ImGui::SetTooltip(T("Packs in the list that this version can't read: %zu"), w.List->LeftOut);
+        ImGui::PopTextWrapPos();
+        ImGui::End();
     }
 
     // The gear picture (IDB_GEAR, white), which Nexus loads in the background after AddonLoad.
@@ -11091,11 +11907,11 @@ namespace
         if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Share macros with other players, or bring theirs in."));
         if (ImGui::BeginPopup("##import_export"))
         {
-            if (ImGui::MenuItem(T("Import...")))
-            {
-                s_ImportTarget = InsertFolder().Parent ? InsertFolder().Id : 0;
-                s_ShowImport   = true;
-            }
+            if (ImGui::MenuItem(T("Get packs..."))) OpenPacks();
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("%s", T("Find ready-made macros and chains in the macro pack library.\n"
+                                          "Opening it downloads the library's list."));
+            if (ImGui::MenuItem(T("Import..."))) OpenImport(InsertFolder().Parent ? InsertFolder().Id : 0);
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip(T("Import exported macros or .txt files,\nor a whole library (macros.json) someone sent you."));
             if (ImGui::MenuItem(T("Export all")))
@@ -11476,6 +12292,9 @@ namespace
                                  "addon's options page can add them again."));
             ImGui::Spacing();
         }
+        ImGui::TextWrapped("%s", T("Want ready-made macros? Import and export > Get packs... has chains for meta events and world "
+                                   "bosses, and packs from other players."));
+        ImGui::Spacing();
         ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "
                            "(%zu steps). You can stop at any time, and take it again from the addon's options page."),
                            Welcome::Steps().size());
@@ -14478,6 +15297,8 @@ namespace
         s_AdvancedOn = Advanced::FromSettings(aSettings); // off unless the user turned it on
         s_ClearClipboard = Advanced::ClearFromSettings(aSettings); // off by default; kept while Advanced options are off
         s_WaitForChat    = ChatWait::OnFromSettings(aSettings);    // off by default
+        s_Packs.Settings  = PackLibrary::SettingsFromJson(aSettings);
+        s_Packs.FindAgain = true;
         s_WaitForChatSec = ChatWait::DelayFromSettings(aSettings); // 2-10 s, 2 by default
         s_MenuKeepOpen   = QuickWindow::KeepOpenFromSettings(aSettings); // on by default
         s_MenuIdleSec    = QuickWindow::IdleFromSettings(aSettings);     // 0-120 s, 0 (never) by default
@@ -14574,7 +15395,7 @@ namespace
     // The window sizes were set on purpose: a text size change since the last frame doesn't rescale them.
     void ForgetWindowFits()
     {
-        for (UiFont::WindowFit* f : {&s_MainFit, &s_ImportFit, &s_MoveToFit, &s_ExportFit, &s_SettingsFit, &s_SendLogFit})
+        for (UiFont::WindowFit* f : {&s_MainFit, &s_ImportFit, &s_MoveToFit, &s_ExportFit, &s_SettingsFit, &s_SendLogFit, &s_PacksFit})
             *f = UiFont::WindowFit{};
     }
 
@@ -15040,6 +15861,7 @@ void Ui::Shutdown()
     s_ChainKeyTarget  = 0;
     s_ChainWinsShown  = {};
     s_OpenInLibraryId = 0;
+    s_Packs  = PacksWindow{};
     s_Picker = ButtonPickerState{};
     s_CharPickOpen = false;
     s_CharPick     = CharPickState{};
@@ -15139,6 +15961,7 @@ void Ui::Render()
         DrawWelcomeWindow();
         DrawTour();
         DrawNotesWindow();
+        DrawPacksWindow();
         DrawImportWindow();
         DrawMoveToWindow();
         DrawExportWindow();

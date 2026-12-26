@@ -19,7 +19,7 @@ macro inside it.
 The first time the addon starts (with no library yet), your library starts with the
 [Examples folder](#the-examples-folder), and the library window opens by itself once you're in
 game, with a welcome in front of it (framed in yellow, like the tour). The welcome asks **Take a
-short tour of the library window?** It stays until you answer it (closing the library leaves it
+short tour of the library window?** and says where to [get ready-made macros](Get-Packs). It stays until you answer it (closing the library leaves it
 open), and if you close the game first, it asks again next time.
 
 The tour has eight steps. Each one outlines a part of the window in yellow (the tree, the New
@@ -126,6 +126,12 @@ The colour is saved with the folder in `macros.json` and goes along when you exp
 <!-- screenshot: folder-colours.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: coloured folders in the library, and a folder's Colour row.*
 
+### Folders from the macro pack library
+
+A folder you got with [Get packs](Get-Packs) shows whose it is in its details: "From the macro pack
+library: End of Dragons by Chat Messages, version 2 (CC BY 4.0)". **Show in Get packs** opens the window
+at that pack. You can rename, move and change the folder like any other, and the line stays.
+
 ## Search
 
 The **Search (Ctrl+F)** box above the tree finds folders and macros in a big library. Type part
@@ -211,8 +217,8 @@ the top level, and a new chain to the top of Chains).
 ## Chains
 
 Near the bottom of the tree, a light blue **Chains** entry holds your **chains**: lists of macros in
-an order of your own, for things like a meta train. Right-click it for **New chain** or **New
-folder for chains**. Macros in a chain have no hotkey, so they're only sent in order, when you
+an order of your own, for things like a meta train. Right-click it for **New chain**, **New
+folder for chains** or **Get packs...** ([ready-made chains](Get-Packs)). Macros in a chain have no hotkey, so they're only sent in order, when you
 send them, one at a time, from the chain's small on-screen window (**Prev**, **Next** and a button
 that sends the current step) or from the quick menu. Drag a macro onto a chain, or use **Move to
 chain...** / **Copy to chain...**. See [Chained macros](Chained-Macros) for everything about
@@ -333,8 +339,8 @@ The buttons are in groups:
   ticked, after asking: see [How the library is ordered](#how-the-library-is-ordered)): sorts
   every folder, folders first and then macros, each alphabetically. It sorts folders of chains
   too, but never the macros inside a chain.
-- **Import and export**: a menu with **Import...**, **Export all**, **Export some...** and
-  **Exports folder** (see [Import and export](Import-and-Export)).
+- **Import and export**: a menu with **Get packs...** (see [Get packs](Get-Packs)), **Import...**, **Export
+  all**, **Export some...** and **Exports folder** (see [Import and export](Import-and-Export)).
 - **Send log**: your last sends and what happened to each (see
   [Sending macros](Sending-Macros#send-log)).
 - **?** (Help): a menu with **Report a problem** and **Suggest a feature**, which open a form here

@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include <nlohmann/json_fwd.hpp>
 
@@ -41,5 +42,6 @@ namespace PackMark
 
     // Null when the id or the version isn't valid. Never throws on what's in aJson.
     std::shared_ptr<const Mark> FromJson(const nlohmann::json& aJson);
-    nlohmann::json ToJson(const Mark& aMark); // id, version, name, author
+    nlohmann::json ToJson(const Mark& aMark);
+    std::vector<std::string> Fields(); // what ToJson writes
 }

@@ -31,4 +31,11 @@ None of these files depends on Nexus or ImGui, and nothing here sends to chat.
   `tests/PackMarkTests.cpp`.
 - `src/Sha256.*`: SHA-256 of a text through Windows' CNG. Tested by `tests/PackMarkTests.cpp`.
 
+- **What the window needs** is in `PackLibrary` too, so it can be tested: what's remembered (`Settings`, `"packs"` in
+  `settings.json`), the packs in the player's library (`OwnedIn`, `VersionsOf`, `NotListed`), the names' rows
+  (`NameRows`, `OpenAtFirst`) and the package handed to the import (`ForImport`: it puts the list's mark on). `Ui.cpp` draws
+  the window (`DrawPacksWindow`, `###chatmsg_packs`, state in `s_Packs`, opened with `OpenPacks`; see `ui.md`).
+- **Import only the newest version** (`PackAnswer::Versions`): older ones have no hash in the list. Draw the list's texts only
+  as `%s` arguments, unformatted, or through `LabelText::Label`. Open only what `ReportUrl` returns (`Storage::OpenPackReport`).
+
 `src/Http.*` is in `game-keys-maps.md`.

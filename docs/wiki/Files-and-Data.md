@@ -5,7 +5,7 @@ when it loads.
 
 | File | What it is |
 |---|---|
-| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, your [chains](Chained-Macros) (in a `"chains"` section), your [scheduled macros](Scheduled-Macros) (in a `"scheduled"` section), and the trash bin. |
+| `macros.json` | Your library: folders, macros, hotkeys, favourites (and the order of the pinned ones), filters, notes, your [chains](Chained-Macros) (in a `"chains"` section), your [scheduled macros](Scheduled-Macros) (in a `"scheduled"` section), and the trash bin. A folder from the [macro pack library](Get-Packs) keeps which pack it is, with its version and author. |
 | `macros.json.bak` | The previous version of `macros.json`, kept on every save. |
 | `settings.json` | Addon settings (listed below the table). Safe to delete (back to the defaults; the "Maps you've been to" list starts over). |
 | `settings.json.bak` | The previous version of `settings.json`, kept on every save. |
@@ -37,7 +37,8 @@ when it loads.
 - the **Advanced options** box, and whether a pasted line may clear a picture or file from your
   clipboard;
 - waiting until you've finished typing in chat (and its delay);
-- which of the macro editor's sections are open, and the last 16 special characters you picked.
+- which of the macro editor's sections are open, and the last 16 special characters you picked;
+- the type, language and sorting you chose in the [Get packs](Get-Packs) window.
 
 ## Saving
 
@@ -111,6 +112,12 @@ The addon only goes online for:
   the map you arrive on, when its name isn't saved yet, and the full map list (about 10 short
   requests) on the first run, once a week, when you change the language, after a game update
   (and a day later), and when you click
-  **Refresh map list** (an [advanced option](Advanced-Options)).
+  **Refresh map list** (an [advanced option](Advanced-Options));
+- the [macro pack library](Get-Packs), from GitHub: its list (`packs.json` and `ratings.json` from
+  `https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/`) the first time you open the **Get packs**
+  window after starting the game, and a pack's file (from
+  `https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/`) when you click **Get this pack**.
+  Never by itself. Nothing about you or your macros is sent. As with every download, GitHub sees your IP address, and it
+  counts how often each pack was downloaded.
 
-No macro can make it go anywhere else.
+No macro and no pack can make it go anywhere else.

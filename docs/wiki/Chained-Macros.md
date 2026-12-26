@@ -507,7 +507,8 @@ A chain whose macros are **all** inactive where you are is left out of the quick
 
 ## Import and export
 
-Ready-made chains for meta events and world bosses: [Meta chain packs](Chain-Packs).
+Ready-made chains for meta events and world bosses: [Meta chain packs](Chain-Packs). The [Get packs](Get-Packs)
+window adds them, and other players' chains, without leaving the game.
 
 Exports carry chains and folders of chains: the **Export** window lists a **Chains** heading. The
 import preview lists them under a **Chains** heading too. Imported chains always go to the top of

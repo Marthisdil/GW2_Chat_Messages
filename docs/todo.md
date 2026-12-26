@@ -241,10 +241,13 @@ pack for an event, raid, whatever."
      merged 2026-12-25). The library is open at https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/
      with our 48 packs, which were moved out of this repository in
      [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348) (2026-12-25).
-  2. **The addon's Get packs window:** open. Its design was settled with the owner on 2026-12-26
+  2. **The addon's Get packs window:** two of three pull requests are built: the list, search and downloads
+     ([PR #359](https://github.com/Marthisdil/GW2_Chat_Messages/pull/359)), and the window with **Get this
+     pack** (2026-12-26, branch `feature/get-packs-window`). Still open: **Check for updates**, **Update...** and
+     connecting a folder without a mark, then the full audit before the release. Its design was settled with the owner on 2026-12-26
      ([PR #350](https://github.com/Marthisdil/GW2_Chat_Messages/pull/350); `docs/design.md`, "Macro
-     pack library", "The Get packs window" and "Updates"). It's built in three pull requests, and
-     can start now: scheduled macros are out (2026.12.26.0130).
+     pack library", "The Get packs window" and "Updates"); the plan is
+     `docs/superpowers/plans/2026-12-26-get-packs-window.md`.
   3. **Ratings and sharing from the game:** open.
 - **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
 

@@ -1,17 +1,18 @@
 # Meta chain packs
 
 Ready-made [chains](Chained-Macros) for Guild Wars 2's meta events and world bosses: the callouts
-for each step, with waypoint links. You download a pack and [import](Import-and-Export) it; they
-aren't built into the addon. They come in **English**, **German**, **French** and **Spanish**.
+for each step, with waypoint links. They aren't built into the addon: you add the ones you want in its
+[Get packs](Get-Packs) window, or download a pack from the website and [import](Import-and-Export) it. They
+come in **English**, **German**, **French** and **Spanish**.
 
 They're in the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/),
 a website where you can search every pack and read its messages before you download it. My own packs
 are marked **Official** there. Players can
 [share theirs](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs#share-a-pack) too.
 
-## What to import
+## What to get
 
-**One file per pack, in the language you lead in. That's all you need.** Take any packs you
+**One pack, in the language you lead in. That's all you need.** Take any packs you
 like. None of them needs another. Each name below opens the pack's page on the website.
 
 | Pack | Chains | Macros | German | French | Spanish |
@@ -50,10 +51,19 @@ Good to know before you use one:
 
 ## What you need
 
-You need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
+The **Get packs** window comes with the next version of the addon. To import a file you need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
 shows from version 2026.12.24.1435 on.
 
-## Import a pack
+## Get a pack in the game
+
+1. In the library's toolbar, click **Import and export** > **Get packs...**. For another language, pick
+   it under **Language**.
+2. Click the pack, then **Get this pack**.
+3. The preview shows one folder of chains under a **Chains** heading. Click **Import selected**.
+
+[Get packs](Get-Packs) has the details.
+
+## Or import a pack from the website
 
 1. Click the pack in the table, then **Download** on its page. Keep the name ending in `.json`.
 2. Put the file in `<GW2>\addons\GW2_Chat_Messages\imports\` (in the addon: **Import and
@@ -81,8 +91,8 @@ now.
 ## Getting a newer copy of a pack
 
 Importing again doesn't update your chains: the new ones are added beside the old, with " (2)"
-on their names. To replace a pack, delete its folder under **Chains** first, then import the new
-file. Export anything you changed in it before you delete it.
+on their names. To replace a pack, delete its folder under **Chains** first, then get the pack again. Export
+anything you changed in it before you delete it.
 
 ## Credits
 

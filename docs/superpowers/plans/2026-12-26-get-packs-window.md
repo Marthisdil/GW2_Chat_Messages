@@ -419,6 +419,9 @@ CHECK(a getter that throws gives an Error, and the next ask works);
 
 ### Task 6: The mark on folders
 
+**As built:** a file's top-level mark goes on a section's top folder only when that's the section's one item. `ESavedObject::Pack` and
+`PackMark::Fields` were added for the schema test.
+
 **Files:** Modify `src/MacroTree.h/.cpp`, `src/Exchange.h/.cpp`, `docs/macros.schema.json`,
 `tools/pack_check/PackCheck.cpp`; tests in `MacroTreeTests`, `ExchangeTests`, `ShareCodeTests`, `PackCheckTests`,
 `FormatTests`, `SchemaTests`.
@@ -426,7 +429,7 @@ CHECK(a getter that throws gives an Error, and the next ask works);
 **Interfaces, produces:** `std::shared_ptr<const PackMark::Mark> MacroTree::Node::Pack` (plain folders only, null for
 none; saved as `"pack"`), and `Exchange::ESource::PackLibrary` with the sentence `"Imported %s from the macro pack library."`
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 // Saved files
@@ -446,14 +449,18 @@ CHECK(Run(markedOnAFolder): the same);
 CHECK(NoteWithSource replaces a "from the macro pack library" line like the other source lines);
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (`Node::Pack`).
-- [ ] **Step 3: Implement.** `"pack"` joins `kNodeKeys` and `kTopKeys`. The top-level mark is read in
+- [x] **Step 2: Run the tests.** Expected: fails (`Node::Pack`).
+- [x] **Step 3: Implement.** `"pack"` joins `kNodeKeys` and `kTopKeys`. The top-level mark is read in
   `Exchange::FromJsonText`. `ApplyItems` copies `Pack` where it copies `Colour`; `CopyFields` too. `SlimForCode`
   erases it. `PackCheck`'s `Clean` resets it without a word.
-- [ ] **Step 4: Run the tests** and `tools\pack_check\build.ps1 -Test`. Expected: both pass, the schema check too.
-- [ ] **Step 5: Commit** "Mark a folder with the library pack it came from".
+- [x] **Step 4: Run the tests** and `tools\pack_check\build.ps1 -Test`. Expected: both pass, the schema check too.
+- [x] **Step 5: Commit** "Mark a folder with the library pack it came from".
 
 ### Task 7: The window
+
+**As built:** `PackLibrary` also has `LanguageFor`, `Owned`/`OwnedIn`/`VersionsOf`, `NotListed` and `NameRows`/`OpenAtFirst`,
+with tests; the plan had them in `Ui.cpp`. A row's marks are explained in one tooltip. The buttons are at the top of the
+details. "Newer version" isn't there yet (task 13). **Import and export > Get packs...** (task 9) came in this task.
 
 **Files:** Modify `src/Ui.cpp`, `src/PackLibrary.*` (settings), `src/Storage.*` (`bool OpenPackReport(const std::string& aId)`,
 which opens `ReportUrl` and nothing else), `tests/PackLibraryTests.cpp`.
@@ -470,10 +477,10 @@ nlohmann::json ToJson(const Settings& aSettings);
 `Language` not set means the addon's language when it's one of `LanguageKeys()`, else English; "" is All.
 In `Ui.cpp`: `void OpenPacks(const std::string& aPackId = {})`, `void DrawPacksWindow()`.
 
-- [ ] **Step 1: Write the failing settings tests:** a round trip; a wrong type, an unknown key and a number as the
+- [x] **Step 1: Write the failing settings tests:** a round trip; a wrong type, an unknown key and a number as the
   sorting give the defaults; `"language": ""` stays All.
-- [ ] **Step 2: Run, implement, run.** Expected: fails, then passes.
-- [ ] **Step 3: Draw the window** (`T("Get packs###chatmsg_packs")`, 760 x 560, at least 520 x 360) as the design's sketch
+- [x] **Step 2: Run, implement, run.** Expected: fails, then passes.
+- [x] **Step 3: Draw the window** (`T("Get packs###chatmsg_packs")`, 760 x 560, at least 520 x 360) as the design's sketch
   shows it. Under `Px(640)` wide, the details go below the list instead of beside it.
   - **Left:** a clipped list, two or three lines a pack: name and marks, downloads, why it matched. **Right:** the
     details, and the names as a tree (the first chain open).
@@ -483,45 +490,50 @@ In `Ui.cpp`: `void OpenPacks(const std::string& aPackId = {})`, `void DrawPacksW
     when the language alone hides matches (count them); no pack of yours yet.
   - **A pack of yours that isn't in the list** is a row made from its mark: "No longer in the library".
   - The bottom line: "%zu of %zu packs. List from %s." in local time, with the list's `LeftOut` in its tooltip.
-- [ ] **Step 4: Keep it cheap.** `Find` runs again only when the filter, the list, the language, the map or
+- [x] **Step 4: Keep it cheap.** `Find` runs again only when the filter, the list, the language, the map or
   `s_TreeGen` changes, and for `s_TreeGen` at most every `kCacheRefreshSec`. Which packs the player has is one walk of
   the tree under the same rule. `SetLocal` runs when `MapNames`' list or the language changes.
-- [ ] **Step 5: Unload.** `Ui::Shutdown` drops the list, the rows and the selection, like the caches there.
-- [ ] **Step 6: Build Release and look at it in game** (or ask the owner to): both layouts, smallest and biggest text
+- [x] **Step 5: Unload.** `Ui::Shutdown` drops the list, the rows and the selection, like the caches there.
+- [x] **Step 6: Build Release and look at it in game** (or ask the owner to): both layouts, smallest and biggest text
   size, Advanced options off and on. Commit "Add the Get packs window".
 
 ### Task 8: Get this pack, and lines in every import preview
+
+**As built:** `PackLibrary::ForImport` puts the mark on, with a test. There's no `LinesTooltip`: the quick menu's
+`MacroPreviewTooltip` already shows the same, so tasks 13 and 15 use that.
 
 **Files:** Modify `src/Ui.cpp`.
 
 **Interfaces, consumes:** `PackFetch::GetPack`, `TakePack`; `LoadImport`; `DrawPlanItems`. **Produces:**
 `EImportMode::Pack`, and `void LinesTooltip(const Node& aMacro)` for tasks 13 and 15.
 
-- [ ] **Step 1: Pack mode of the Import window.** On the answer: put the mark (id, version, name and author from the
+- [x] **Step 1: Pack mode of the Import window.** On the answer: put the mark (id, version, name and author from the
   **list**, not the file) on every top folder, set `Kind = ESource::PackLibrary`, and open the preview. In this mode there
   is no source to choose, no target, no "when a name is taken", no per-item choice, no **Keep hotkeys** (always off) and no
   too-deep option. `FolderConflict` is `Rename`. A taken name says: "You already have a folder called \"%s\": this one becomes
   \"%s\"."
-- [ ] **Step 2: When the button isn't offered:** a read-only library, and a pack that needs a newer addon, each with its
+- [x] **Step 2: When the button isn't offered:** a read-only library, and a pack that needs a newer addon, each with its
   reason as tooltip. A pack the player has shows **Show in library** instead (`s_OpenInLibraryId`, the first folder found).
-- [ ] **Step 3: While it downloads,** the button reads "Getting it..." and **Cancel** is next to it. An error is shown in
+- [x] **Step 3: While it downloads,** the button reads "Getting it..." and **Cancel** is next to it. An error is shown in
   the details, not in the error window. Closing the window calls `PackFetch::Cancel()`.
-- [ ] **Step 4: Lines on hover, for every import:** pointing at a macro's row in `DrawPlanItems` shows its lines (channel,
+- [x] **Step 4: Lines on hover, for every import:** pointing at a macro's row in `DrawPlanItems` shows its lines (channel,
   recipient, message, at most `kPreviewLines`, then "...and %zu more"), "sends one line at random" and its note. It
   replaces the row's "Import this macro." tooltip; the tick box keeps its own.
-- [ ] **Step 5: Build Release, check by hand:** get a pack, import it, **Undo import**; get it with a folder of that name
+- [x] **Step 5: Build Release, check by hand:** get a pack, import it, **Undo import**; get it with a folder of that name
   there; with no internet; with the window closed during the download. Commit "Get a pack from the library".
 
 ### Task 9: Where players find it, and the credit
 
+**As built:** **Show in Get packs** is a small button below the credit.
+
 **Files:** Modify `src/Ui.cpp`.
 
-- [ ] **Step 1: Entry points:** **Import and export > Get packs...** as the first item; **Chains > Get packs...** in the
+- [x] **Step 1: Entry points:** **Import and export > Get packs...** as the first item; **Chains > Get packs...** in the
   Chains node's menu; and a line in the first-run welcome: "Want ready-made macros? Import and export > Get packs... has
   chains for meta events and world bosses, and packs from other players."
-- [ ] **Step 2: The credit** in a marked folder's details: `T("From the macro pack library: %s by %s, version %d (CC BY 4.0)")`,
+- [x] **Step 2: The credit** in a marked folder's details: `T("From the macro pack library: %s by %s, version %d (CC BY 4.0)")`,
   with **Show in Get packs** next to it. Without a name or author in the mark, the id and "unknown" are shown.
-- [ ] **Step 3: Build Release, check both, commit** "Open Get packs from the menus and credit the pack".
+- [x] **Step 3: Build Release, check both, commit** "Open Get packs from the menus and credit the pack".
 
 ### Task 10: Texts, docs and the pull request
 
@@ -530,20 +542,20 @@ In `Ui.cpp`: `void OpenPacks(const std::string& aPackId = {})`, `void DrawPacksW
 `docs/screenshots.md`, `docs/wiki/` (`Get-Packs.md` new, `_Sidebar.md`, `Home.md`, `Files-and-Data.md`, `Chain-Packs.md`,
 `Import-and-Export.md`, `The-Macro-Library.md`, `FAQ.md`).
 
-- [ ] **Step 1: Translate** the new texts (German, French, Spanish).
-- [ ] **Step 2: The wiki.** `Get-Packs`: finding, getting, what the marks mean, when it goes online, the credit and licence.
+- [x] **Step 1: Translate** the new texts (German, French, Spanish).
+- [x] **Step 2: The wiki.** `Get-Packs`: finding, getting, what the marks mean, when it goes online, the credit and licence.
   It comes right before **Meta chain packs** in both `Home.md` and `_Sidebar.md`. **`Files-and-Data`, "Internet use",
   says the addon only goes online for map names: add the library** (GitHub, when, and that nothing about the player is sent
   except what any download shows, such as the IP address).
-- [ ] **Step 3: `docs/security-review.md`:** the list, the ratings, the packs and the mark as untrusted inputs, with the
+- [x] **Step 3: `docs/security-review.md`:** the list, the ratings, the packs and the mark as untrusted inputs, with the
   limits above. Item 3 ("only the GW2 API's map names") is corrected.
-- [ ] **Step 4: In-game checks**, a new session **AW. Get packs**, priority 2 (setup: a backup, internet): opening and
+- [x] **Step 4: In-game checks**, a new session **AW. Get packs**, priority 2 (setup: a backup, internet): opening and
   search; the filters and remembered choices; get, import, undo; a taken name; a file from the website is known as the pack;
   no internet; closing the game during a download; the welcome line; the frame rate with the window open; text sizes.
   J gets a check for the lines on hover, and W's welcome check is a re-test.
-- [ ] **Step 5: Screenshots:** #114 `get-packs.png` and #115 `get-packs-preview.png` (import preview with the lines), with
+- [x] **Step 5: Screenshots:** #114 `get-packs.png` and #115 `get-packs-preview.png` (import preview with the lines), with
   their placeholders. The welcome's row (#44) names the new line.
-- [ ] **Step 6: Run the tests, the audit and a Release build**, commit, open the PR. Its body: Wiki pages changed. Saved
+- [x] **Step 6: Run the tests, the audit and a Release build**, commit, open the PR. Its body: Wiki pages changed. Saved
   files: **additive** (`"pack"` on folders, `"packs"` in `settings.json`; an older version keeps the folder's field and shows
   **NEWER VERSION**). Render-thread budget with the times from task 4. Advanced options: no, as the design says.
 

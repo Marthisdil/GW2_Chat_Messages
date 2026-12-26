@@ -42,6 +42,9 @@ paths:
   imports, `StripForChain` and `StripForScheduled` when reading a file; a schedule outside
   Scheduled): a new route must too. `CopyToScheduled`. Tested by
   `tests/ScheduledTests.cpp` (sample `tests/samples/macros_format3.json`).
+  A folder from the macro pack library has a mark (`Node::Pack`, saved as `"pack"`: id, version, name, author; plain
+  folders only, an invalid one is dropped without a warning). It stays through moves, the bin and exports; share codes,
+  **Duplicate** and chains made from the folder leave it out.
 - `src/LibraryOrder.*`: the library's A-Z order (`docs/design.md`, "Library order"): folders,
   then chains, then macros, by folded name with numbers in number order (`CompareKeys`), never
   inside a chain (`Sortable`); `IsSorted`, `Sort`, the first-start decision (`FirstStartManual`),

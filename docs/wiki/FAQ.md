@@ -21,6 +21,14 @@ need a (free) GitHub account. See [Reporting a problem](Reporting-a-Problem).
 No. A report only goes along when you fill in the form, click **Open it on GitHub** and submit it
 there. [What a report contains](Reporting-a-Problem#what-a-report-contains) lists every part.
 
+The addon only goes online for map names and, when you open its [Get packs](Get-Packs) window, for packs.
+Neither sends anything about you: see [Internet use](Files-and-Data#internet-use).
+
+## Are there ready-made macros?
+
+Yes. In the library's toolbar, click **Import and export** > **Get packs...** for chains for meta events
+and world bosses, and packs from other players. See [Get packs](Get-Packs).
+
 ## Do updates keep my macros?
 
 Yes. An update only replaces the DLL; your macros and settings are in their own folder (see

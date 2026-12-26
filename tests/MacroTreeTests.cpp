@@ -175,6 +175,7 @@ static void TestNames()
     CHECK(!t.AddMacro(nullptr, "   ").Ok);         // empty after trimming
     Node* m = t.AddMacro(nullptr, "  Hello\tworld  ").Target;
     CHECK(m && m->Name == "Hello world");
+    if (!m) return;
     CHECK(t.Rename(*m, "hello WORLD").Ok);         // renaming to itself in other case is fine
     CHECK(!t.Rename(*m, "raids").Ok);              // clashes with the macro "Raids"
 
@@ -256,7 +257,7 @@ static void TestJsonRoundTrip()
     CHECK(j.dump().find("\"cooldown_sec\":30") != std::string::npos);
     m->CooldownSec = 0; // off: not written at all
     CHECK(t.ToJson().dump().find("cooldown") == std::string::npos);
-    CHECK(m2 && m2->Parent->Parent && m2->Parent->Parent->Parent == &u.Root());
+    CHECK(m2 && m2->Parent && m2->Parent->Parent && m2->Parent->Parent->Parent == &u.Root());
 }
 
 // A link path the addon refuses (a network share, not a .txt: SEC-048) is still loaded and saved
@@ -906,8 +907,66 @@ static void TestFolderColours()
     CHECK(!FolderColours::Find("") && !FolderColours::Find("mauve_2"));
 }
 
+namespace
+{
+    std::shared_ptr<const PackMark::Mark> MarkOf(const char* aId, int aVersion)
+    {
+        return std::make_shared<const PackMark::Mark>(PackMark::Mark{aId, aVersion, "End of Dragons", "Chat Messages"});
+    }
+
+    bool Has(const Node* aNode, const char* aId, int aVersion)
+    {
+        return aNode && aNode->Pack && aNode->Pack->Id == aId && aNode->Pack->Version == aVersion &&
+               aNode->Pack->Name == "End of Dragons" && aNode->Pack->Author == "Chat Messages";
+    }
+
+    // The library pack a folder came from: saved, copied, and kept in the trash bin.
+    void TestPackMark()
+    {
+        Tree t;
+        Node* mine[] = {t.AddFolder(nullptr, "Mine").Target, t.AddFolder(&t.Chains(), "Mine").Target,
+                        t.AddFolder(&t.Scheduled(), "Mine").Target};
+        for (int i = 0; i < 3; i++) mine[i]->Pack = MarkOf("end-of-dragons", i + 1);
+        Node* plain = t.AddFolder(nullptr, "Plain").Target;
+
+        std::vector<std::string> w;
+        Tree read;
+        CHECK(read.FromJson(t.ToJson(), &w) && w.empty());
+        CHECK(Has(read.Root().Children[0].get(), "end-of-dragons", 1) && !read.Root().Children[1]->Pack);
+        CHECK(Has(read.Chains().Children[0].get(), "end-of-dragons", 2));
+        CHECK(Has(read.Scheduled().Children[0].get(), "end-of-dragons", 3));
+        CHECK(!NodeToJson(*plain).contains("pack"));
+
+        TreeCopier copier;
+        copier.Start(t);
+        while (!copier.Step(1)) {}
+        const auto copy = copier.Take();
+        CHECK(copy && copy->ToJson() == t.ToJson());
+
+        // Into the bin, saved, read and back.
+        for (Node* n : mine) CHECK(t.MoveToTrash(*n, UtcStamp(0)).Ok);
+        Tree binned;
+        CHECK(binned.FromJson(t.ToJson(), &w) && w.empty() && binned.Trash().size() == 3);
+        while (!binned.Trash().empty()) CHECK(binned.Restore(0, ERestoreTo::Original).Ok);
+        const Node* back = nullptr;
+        for (const auto& c : binned.Root().Children)
+            if (c->Name == "Mine") back = c.get();
+        CHECK(Has(back, "end-of-dragons", 1));
+        CHECK(Has(binned.Chains().Children[0].get(), "end-of-dragons", 2));
+        CHECK(Has(binned.Scheduled().Children[0].get(), "end-of-dragons", 3));
+
+        // A chain made from a marked folder isn't that pack.
+        Node* source = t.AddFolder(nullptr, "Source").Target;
+        source->Pack = MarkOf("end-of-dragons", 1);
+        CHECK(t.AddMacro(source, "One").Ok);
+        const Result chain = t.MakeChainFromFolder(*source, nullptr);
+        CHECK(chain.Ok && !chain.Target->Pack);
+    }
+}
+
 void RunMacroTreeTests()
 {
+    TestPackMark();
     TestJsonRandomLine();
     TestDepthLimit();
     TestMoveDepth();

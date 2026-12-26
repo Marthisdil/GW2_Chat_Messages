@@ -60,15 +60,39 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      come from an imported file.
    - `exports\`, `imports\`, `links\` and the atomic writes in `src/Storage.*` (temp + rename,
      `.bak`): names built from macro or folder names must stay inside their folder.
-3. **The network** (`src/Http.*`, `src/MapNames.*`; the macro pack library's `src/PackFetch.*` and
-   `src/PackLibrary.*` are built, but nothing calls them before the Get packs window): only the GW2
-   API's map names, at an address built into the addon (`{json}`, which took an address from a macro, was removed on
-   2026-11-23). Responses are untrusted: size cap (`kDefaultMaxBytes`), JSON parsing, and what a
+3. **The network** (`src/Http.*`, `src/MapNames.*`, `src/PackFetch.*`): only two places, both at addresses
+   built into the addon: the GW2 API's map names, and the macro pack library on GitHub (below). `{json}`, which took an
+   address from a macro, was removed on 2026-11-23. `https` only, also after a redirect, with a time limit for the
+   whole download, and stopped at once at unload. Responses are untrusted: size cap (`kDefaultMaxBytes`), JSON parsing, and what a
    map name becomes once typed into chat. `maps.json` is a cache and may be corrupt. Since
    2026-11-23 it also holds the API's full map list and the visited maps (format 2), parsed by
    `src/MapCatalog.*`: read up to 4 MB, at most 20,000 maps and 200 visited ids, names and regions
    at most 200 bytes and passing `Localization::SafeText`; the map list is fetched in batches of
    200 ids (`/v2/maps?ids=...&lang=` with an `ApiLang` code only).
+   - **The macro pack library** (since 2026-12-26: `src/PackFetch.*`, `src/PackLibrary.*`, `src/PackMark.*`,
+     `src/Sha256.*`, the **Get packs** window in `Ui.cpp`; `docs/design.md`, "Macro pack library"). Four untrusted
+     inputs:
+     - **The list** (`packs.json`), written from what strangers sent in. Check the caps (8 MB, 5,000 packs, and per pack 15
+       tags, 300 maps and 64 KB of names, in `PackLibrary.h`), that a bad entry is left out alone, that a newer
+       `format` is refused, that every text goes through `PackMark::CleanText` (control, direction-changing and
+       invisible characters) and reaches ImGui only as a `%s` argument, unformatted, or through
+       `LabelText::Label`, never as an ID or a format.
+     - **The ratings** (`ratings.json`): the same cap, numbers only, and a pack without any is still shown.
+     - **A pack's file:** at most 1 MB, exactly the size and SHA-256 in the list, an export (not a whole library)
+       with at most one plain folder at the top of each section, and a mark with the id and version asked for
+       (`CheckFile`). Then it's read and previewed as any import, with **Keep hotkeys** off. Only the newest version may be
+       imported: an older one has no hash in the list. Report any way to import a file that wasn't checked, to bring a hotkey
+       or link file along, to put anything into a folder the player has, or to add something before **Import
+       selected** is clicked.
+     - **The mark** (`"pack"` on a folder in `macros.json` and exports, and at the top of an export): an id
+       (`PackMark::ValidId`: 3 to 60 of `a-z`, `0-9`, `-`), a version and two cleaned names. Anyone can write one into
+       a file. A false one may only lead to the approved pack of that id and show a wrong credit.
+     - **Addresses** are made only from a checked id and version (`FileUrl`, `ReportUrl`); an address in
+       the list is never used. `Storage::OpenPackReport` opens only what `ReportUrl` returns. Report any request the
+       player didn't ask for: it goes online only for the first opening of the window in a session, **Try
+       again** and **Get this pack**. Nothing about the player or the library may be in one.
+     - **Threads:** downloads, parsing, hashing and the search index run on `PackFetch`'s own thread, which is joined in
+       `AddonUnload`. The render thread only takes finished answers.
 4. **Text typed into the game** (`src/ChatLine.*`, `src/SendPlan.*`, `src/Sender.*`): a value
    from a placeholder must not add a newline, an extra Enter, a Tab or a channel
    command it didn't have. Check UTF-8 to UTF-16 conversion and the 199-unit limit.
@@ -119,7 +143,8 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    Both events are unsubscribed first in `AddonUnload`. A wrong colour can only make our windows
    hard to read; nothing from it is sent or saved.
 8. **Our own files** (`macros.json`, `settings.json`, `.bak`, `backups\*.json`): may be hand-edited
-   or damaged; an unreadable file is renamed aside, never overwritten. A folder's `"colour"` is
+   or damaged; an unreadable file is renamed aside, never overwritten. The Get packs window's choices (`"packs"` in
+   `settings.json`) are taken only when they're keys it knows. A folder's `"colour"` is
    only kept as a short key of `a-z`, `0-9`, `_` and `-` (`MacroTree::ValidColourKey`), never
    drawn as text. Backups are read (capped at
    32 MB) only under names `Backups::ParseFileName` accepts, and a restore checks the whole file
@@ -198,7 +223,8 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
 - `std::mt19937_64` for macro IDs (`MacroTree.cpp`) and `{random}` (`Sender.cpp`): neither needs
   to be unpredictable.
 - `ShellExecuteW` in `Storage::OpenFolder`: opens our own addon folder. (`Storage::OpenReportForm`
-  is worth reporting: see "The report address" under "Bug classes that matter here".)
+  is worth reporting: see "The report address" under "Bug classes that matter here"; `Storage::OpenPackReport` too, see
+  "The macro pack library" above.)
 - No sockets, named pipes, registry, `CreateProcess` or `LoadLibrary` are used; there are no
   secrets or API keys in the code.
 

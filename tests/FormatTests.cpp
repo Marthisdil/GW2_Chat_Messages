@@ -375,8 +375,44 @@ namespace
     }
 }
 
+namespace
+{
+    // "pack", the library pack a folder came from (additive: 2026.12.26.0130 keeps it as an unknown
+    // field, so a file it saved has it in the same place). One that can't be used is dropped alone.
+    void TestPackAdditive()
+    {
+        const auto read = [](const std::string& aType, const std::string& aPack) {
+            const std::string section = aType == "chain" ? "chains" : "root";
+            const std::string item = R"({"type":")" + aType + R"(","id":"1","name":"A","children":[],"lines":[],"pack":)" + aPack + "}";
+            const std::string root = section == "root" ? "" : R"("root":{"children":[]},)";
+            Tree t;
+            std::vector<std::string> w;
+            CHECK(t.FromJson(json::parse("{\"format\":2," + root + "\"" + section + "\":{\"children\":[" + item + "]}}"), &w));
+            CHECK(w.empty());
+            const Node& top = section == "root" ? t.Root() : t.Chains();
+            CHECK(top.Children.size() == 1 && !HasNewerData(*top.Children[0]));
+            return std::pair(top.Children[0]->Pack, NodeToJson(*top.Children[0]).contains("pack"));
+        };
+        const std::string good = R"({"id":"end-of-dragons","version":2,"name":"End of Dragons","author":"Chat Messages"})";
+        const auto folder = read("folder", good);
+        CHECK(folder.first && folder.first->Id == "end-of-dragons" && folder.first->Version == 2 && folder.second);
+        for (const char* type : {"chain", "macro"})
+        {
+            const auto other = read(type, good);
+            CHECK(!other.first && !other.second);
+        }
+        for (const char* bad : {R"({"id":"End","version":2})", R"({"id":"end-of-dragons","version":0})",
+                                R"({"id":"end-of-dragons"})", "\"end-of-dragons\"", "[1]", "null"})
+        {
+            const auto none = read("folder", bad);
+            CHECK(!none.first && !none.second);
+        }
+    }
+}
+
 void RunFormatTests()
 {
+    TestPackAdditive();
     TestFormat1Sample();
     TestUnknownFieldsKept();
     TestUnknownChannelNeverSent();

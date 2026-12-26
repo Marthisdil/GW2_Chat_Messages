@@ -119,8 +119,9 @@ namespace MacroTree
 
         // The fields each object of the format knows. Anything else is a newer version's, kept in
         // Extra and written back. A new one also goes into docs/macros.schema.json (SavedFields).
-        constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned", "chains", "scheduled"};
-        constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "expanded", "game_modes", "map_ids",
+        constexpr const char* kTopKeys[]  = {"format", "saved_by", "kind", "root", "trash", "pinned", "chains", "scheduled",
+                                             "pack"}; // read by an import (Exchange::FromJsonText)
+        constexpr const char* kNodeKeys[] = {"type", "id", "name", "favourite", "colour", "pack", "expanded", "game_modes", "map_ids",
                                              "children", "lines", "link_file", "hotkey", "cooldown_sec", "note",
                                              "random_line", "chain_note", Schedule::kField};
         constexpr const char* kLineKeys[] = {"channel", "message", "whisper_to", "squad_broadcast"};
@@ -181,6 +182,7 @@ namespace MacroTree
             j["name"] = n.Name;
             if (n.Favourite) j["favourite"] = true;
             if (!n.Colour.empty()) j["colour"] = n.Colour;
+            if (n.Pack && n.IsFolder() && !n.IsChain()) j["pack"] = PackMark::ToJson(*n.Pack);
             // Filters (folders and macros): left out when they don't limit anything.
             if (n.GameModes != GM_All) j["game_modes"] = ModesJson(n.GameModes);
             if (!n.MapIds.empty()) j["map_ids"] = n.MapIds;
@@ -384,6 +386,10 @@ namespace MacroTree
                     if (col->is_string() && ValidColourKey(col->get<std::string>())) node->Colour = col->get<std::string>();
                     else Warn(Localization::Fmt(TR("\"%s\": its colour isn't valid and was removed."), node->Name.c_str()));
                 }
+                // "pack" (plain folders): dropped without a word anywhere else, or when it isn't valid. It
+                // only tells where the folder came from.
+                if (const auto pack = jc.find("pack"); pack != jc.end() && node->IsFolder() && !chain)
+                    node->Pack = PackMark::FromJson(*pack);
                 ParseSchedule(jc, *node);
                 if (Section == ESection::Scheduled)
                 {
@@ -641,6 +647,7 @@ namespace MacroTree
             case ESavedObject::Chains:    return {std::begin(kChainsKeys), std::end(kChainsKeys)};
             case ESavedObject::Scheduled: return {std::begin(kScheduledKeys), std::end(kScheduledKeys)};
             case ESavedObject::Schedule:  return Schedule::Fields();
+            case ESavedObject::Pack:      return PackMark::Fields();
             case ESavedObject::Item:      return {std::begin(kNodeKeys), std::end(kNodeKeys)};
             case ESavedObject::Line:      return {std::begin(kLineKeys), std::end(kLineKeys)};
             case ESavedObject::TrashItem: return {std::begin(kTrashKeys), std::end(kTrashKeys)};
@@ -1939,6 +1946,7 @@ namespace
         n->Type        = aSrc.Type;
         n->Favourite   = aSrc.Favourite;
         n->Colour      = aSrc.Colour;
+        n->Pack        = aSrc.Pack;
         n->Name        = aSrc.Name;
         n->Parent      = aParent;
         n->Expanded    = aSrc.Expanded;

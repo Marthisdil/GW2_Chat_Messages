@@ -53,8 +53,8 @@ namespace
     {
         // The reader gives new ids and opens folders. Hotkeys and notes are the player's own (an
         // import drops hotkeys unless told otherwise; notes would make most chains' codes too long
-        // for a Discord message).
-        for (const char* key : {"id", "expanded", "hotkey", "note", "chain_note"}) aItem.erase(key);
+        // for a Discord message). The mark of a library pack goes too, for room.
+        for (const char* key : {"id", "expanded", "hotkey", "note", "chain_note", "pack"}) aItem.erase(key);
         if (auto lines = aItem.find("lines"); lines != aItem.end() && lines->is_array())
             for (json& l : *lines)
             {
@@ -74,6 +74,18 @@ namespace
         const size_t more = aWarnings.size() - kMaxWarnings;
         aWarnings.resize(kMaxWarnings);
         aWarnings.push_back(MoreWarnings(more));
+    }
+
+    // A file's own mark (docs/design.md, "Macro pack library"): it means the pack's one folder in each
+    // section, so a section with more, or with something else, gets none.
+    void MarkTopFolders(Tree& aItems, const std::shared_ptr<const PackMark::Mark>& aMark)
+    {
+        if (!aMark) return;
+        for (const ESection s : {ESection::Library, ESection::Chains, ESection::Scheduled})
+        {
+            const auto& top = aItems.Top(s).Children;
+            if (top.size() == 1 && top[0]->IsFolder() && !top[0]->IsChain()) top[0]->Pack = aMark;
+        }
     }
 
     // Everything a package holds: its library part, its chains and its scheduled macros
@@ -599,6 +611,7 @@ namespace
                         existing->GameModes = src.GameModes; // a replaced folder takes the import's filter
                         existing->MapIds    = src.MapIds;
                         existing->Colour    = src.Colour; // and its colour
+                        existing->Pack      = src.Pack;   // and which library pack it is, or none
                         existing->Note      = src.Note;   // a chain's, as it came (its macros say where they're from)
                         existing->Extra     = src.Extra;
                         ApplyItems(aTree, *existing, item.Children, aOpt, aCount);
@@ -625,6 +638,7 @@ namespace
                 added->GameModes = src.GameModes; // its filter comes along
                 added->MapIds    = src.MapIds;
                 added->Colour    = src.Colour; // its colour too
+                added->Pack      = src.Pack;   // and which library pack it is
                 added->Note      = src.Note;   // a chain's, as it came (its macros say where they're from)
                 added->Extra     = src.Extra;
                 ApplyItems(aTree, *added, item.Children, aOpt, aCount);
@@ -888,6 +902,7 @@ namespace Exchange
                                                        p.Items.Trash().size()));
                 p.Items.EmptyTrash();
             }
+            if (const auto pack = j.find("pack"); pack != j.end()) MarkTopFolders(p.Items, PackMark::FromJson(*pack));
             ClearLinkFiles(p.Items.Root());
             ClearLinkFiles(p.Items.Chains());
             ClearLinkFiles(p.Items.Scheduled());
@@ -1274,6 +1289,7 @@ namespace Exchange
                 {"Imported %s from someone's library.",       TR("Imported %s from someone's library.")},
                 {"Imported %s from Blish HUD (Chat Shorts).", TR("Imported %s from Blish HUD (Chat Shorts).")},
                 {"Imported %s from a share code.",            TR("Imported %s from a share code.")},
+                {"Imported %s from the macro pack library.",  TR("Imported %s from the macro pack library.")},
             };
         }
 

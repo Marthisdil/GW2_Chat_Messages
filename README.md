@@ -24,8 +24,10 @@ chat for you, from a hotkey, a menu or a button.
   one button sends it, and Prev and Next move along the chain. Ready-made
   [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) for the
   game's meta events and world bosses are in the
-  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), to download and
-  import, in English, German, French or Spanish (the last three machine-translated).
+  macro pack library, in English, German, French or Spanish (the last three machine-translated).
+- **Get packs:** find ready-made macros and chains, mine and other players', in the
+  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and add them without
+  leaving the game. You see every line before anything is added, and a pack always goes into folders of its own.
 - **Scheduled macros:** give a macro times, like every 15 minutes between 7:30 and 10:00 pm, or
   Thursdays at 7:15 pm. When one comes, a small box on the screen reminds you, and your click sends
   the macro. Nothing is ever sent by itself.
@@ -130,7 +132,7 @@ your own risk and are responsible for following ArenaNet's rules. More in the wi
 ## Documentation
 
 Full usage documentation is in the [wiki](https://github.com/Marthisdil/GW2_Chat_Messages/wiki): installation, the macro
-library, editing and sending macros, chains and the meta chain packs, scheduled macros, filters, placeholders, import and
+library, editing and sending macros, chains, Get packs and the meta chain packs, scheduled macros, filters, placeholders, import and
 export, share codes, languages, files, backups, troubleshooting, frame rate and ArenaNet's policies.
 
 ## Building from source
@@ -221,6 +223,9 @@ their authors. Their copyright notices and licences are in
 Thank you to the writers of the [Guild Wars 2 Wiki](https://wiki.guildwars2.com/): the game's
 default keys, the steps of the example chain and the facts in the chain packs come from it (GNU
 FDL 1.3; facts only, no wiki text copied). Map names come from ArenaNet's Guild Wars 2 API.
+
+Thank you to every player who shares a pack in the macro pack library. Each pack stays its author's, under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the addon shows the author's name with it.
 
 The special character window draws with a small font I made from two open source fonts:
 [JuliaMono](https://github.com/cormullion/juliamono) by [cormullion](https://github.com/cormullion),

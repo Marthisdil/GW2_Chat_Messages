@@ -312,8 +312,33 @@ namespace
     }
 }
 
+namespace
+{
+    // The mark of a published pack: the packs repository writes a pack's own, so whatever a file has is
+    // left out without a word (checking a published pack again must change nothing).
+    void TestPackMarkLeftOut()
+    {
+        const json mark{{"id", "end-of-dragons"}, {"version", 2}, {"name", "End of Dragons"}, {"author", "Someone"}};
+        const std::string plain = File(One(Folder(kName, One(Folder("Inner", One(Hello()))))));
+        const Checked want = Run(plain, kName, 3);
+        CHECK(want.Ok() && want.Cleaned.empty());
+        json top = json::parse(plain), onFolders = top;
+        top["pack"] = mark;
+        json& folder = onFolders["root"]["children"][0];
+        folder["pack"] = mark;
+        folder["children"][0]["pack"] = mark;
+        for (const json& file : {top, onFolders})
+        {
+            const Checked got = Run(Text(file), kName, 3);
+            CHECK(got.Ok() && got.Cleaned.empty() && got.Points.empty() && got.PackJson == want.PackJson);
+            CHECK(got.PackJson.find("\"pack\"") == std::string::npos);
+        }
+    }
+}
+
 void RunPackCheckTests()
 {
+    TestPackMarkLeftOut();
     TestRefusedFiles();
     TestFormats();
     TestLines();

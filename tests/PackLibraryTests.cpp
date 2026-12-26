@@ -8,6 +8,8 @@
 #include <functional>
 #include <iterator>
 #include <map>
+#include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -459,8 +461,141 @@ static void TestIsNew()
     CHECK(isNew(now - 29 * kDay) && !isNew(now - 31 * kDay) && !isNew(0) && isNew(now + 3600));
 }
 
+static void TestSettings()
+{
+    const auto read = [](const char* aText) { return SettingsFromJson(json::parse(aText)); };
+    const auto isDefault = [](const Settings& s) { return s.Type.empty() && !s.Language && s.Sort == ESort::Downloads; };
+
+    // Remembered: each kind of value, "All" languages too (not the same as never chosen).
+    for (const ESort sort : {ESort::Downloads, ESort::Newest, ESort::Name})
+        for (const std::optional<std::string>& language : {std::optional<std::string>(), std::optional<std::string>(""), std::optional<std::string>("de")})
+        {
+            Settings s;
+            s.Type     = "raids";
+            s.Language = language;
+            s.Sort     = sort;
+            const Settings back = SettingsFromJson(json{{kSetting, ToJson(s)}});
+            CHECK(back.Type == "raids" && back.Language == language && back.Sort == sort);
+        }
+    CHECK(read(R"({"packs":{"language":""}})").Language == std::string());
+
+    // Anything else is the default, each value on its own.
+    for (const char* bad : {"{}", "[]", R"({"packs":[]})", R"({"packs":{"type":1,"language":2,"sort":3}})",
+                            R"({"packs":{"type":"none","language":"xx","sort":"best"}})"})
+        CHECK(isDefault(read(bad)));
+    const Settings some = read(R"({"packs":{"type":"none","language":"fr","sort":1}})");
+    CHECK(some.Type.empty() && some.Language == std::string("fr") && some.Sort == ESort::Downloads);
+
+    // Never chosen: the addon's language, when the library has it.
+    CHECK(LanguageFor({}, "de") == "de" && LanguageFor({}, "zh-tw") == "zh" && LanguageFor({}, "pl") == "en" && LanguageFor({}, "other") == "en");
+    CHECK(LanguageFor(std::string(), "de").empty() && LanguageFor(std::string("fr"), "de") == "fr");
+}
+
+static void TestOwned()
+{
+    using namespace MacroTree;
+    const auto mark = [](const char* aId, int aVersion, const char* aName) {
+        return std::make_shared<const PackMark::Mark>(PackMark::Mark{aId, aVersion, aName, "Someone"});
+    };
+    Tree t;
+    CHECK(OwnedIn(t).empty());
+    Node* mine = t.AddFolder(nullptr, "Mine").Target;
+    Node* deep = t.AddFolder(mine, "Renamed").Target;
+    deep->Pack = mark("end-of-dragons", 2, "End of Dragons");
+    Node* older = t.AddFolder(&t.Chains(), "Copy").Target;
+    older->Pack = mark("end-of-dragons", 1, "End of Dragons");
+    Node* gone = t.AddFolder(&t.Scheduled(), "Gone").Target;
+    gone->Pack = mark("gone-pack", 4, "\xC3\x89quipe Gone");
+    Node* binned = t.AddFolder(nullptr, "Binned").Target;
+    binned->Pack = mark("in-the-bin", 1, "Binned");
+    CHECK(t.MoveToTrash(*binned, "").Ok);
+
+    const Owned owned = OwnedIn(t);
+    CHECK(owned.size() == 2 && owned.count("in-the-bin") == 0);
+    // The first folder found, in the library's order, and the oldest version of all copies.
+    const auto eod = owned.find("end-of-dragons");
+    CHECK(eod != owned.end() && eod->second.FolderId == deep->Id && eod->second.Version == 1 && eod->second.Name == "End of Dragons");
+    CHECK(VersionsOf(owned) == (std::map<std::string, int>{{"end-of-dragons", 1}, {"gone-pack", 4}}));
+
+    // What's no longer in the library's list, by name, for every word of the search.
+    const List list = ReadList(ReadSample("packs_list.json"), "");
+    const auto ids = [&](const char* aQuery) { return NotListed(list, owned, aQuery); };
+    CHECK(ids("") == std::vector<std::string>{"gone-pack"} && ids("  gone EQUIPE ") == std::vector<std::string>{"gone-pack"});
+    CHECK(ids("dragons").empty() && ids("gone dragons").empty());
+}
+
+static void TestNameRows()
+{
+    using MacroTree::ESection;
+    const auto name = [](EKind aKind, int aLevel, ESection aSection) {
+        Name n;
+        n.Kind    = aKind;
+        n.Level   = static_cast<uint8_t>(aLevel);
+        n.Section = aSection;
+        return n;
+    };
+    // "*" is a heading; the rest are places in the names.
+    const auto shown = [](const std::vector<Name>& aNames, const std::vector<char>& aOpen) {
+        std::string out;
+        for (const NameRow& r : NameRows(aNames, aOpen)) out += (r.Heading ? "*" : "") + std::to_string(r.Name) + " ";
+        return out;
+    };
+    const std::vector<Name> names = {
+        name(EKind::Folder, 0, ESection::Library), name(EKind::Macro, 1, ESection::Library),
+        name(EKind::Folder, 1, ESection::Library), name(EKind::Macro, 2, ESection::Library),
+        name(EKind::Folder, 0, ESection::Chains),  name(EKind::Folder, 1, ESection::Chains),
+        name(EKind::Chain, 2, ESection::Chains),   name(EKind::Macro, 3, ESection::Chains),
+        name(EKind::Chain, 2, ESection::Chains),   name(EKind::Macro, 3, ESection::Chains),
+    };
+    // At first: the top folders, and the way to the first chain and the chain itself.
+    const std::vector<char> open = OpenAtFirst(names);
+    CHECK(open == (std::vector<char>{1, 0, 0, 0, 1, 1, 1, 0, 0, 0}));
+    CHECK(shown(names, open) == "0 1 2 *4 4 5 6 7 8 ");
+    CHECK(shown(names, std::vector<char>(names.size(), 0)) == "0 *4 4 ");
+    CHECK(shown(names, std::vector<char>(names.size(), 1)) == "0 1 2 3 *4 4 5 6 7 8 9 ");
+    // A closed folder hides what's open inside it.
+    CHECK(shown(names, {0, 0, 1, 0, 0, 1, 1, 0, 1, 0}) == "0 *4 4 ");
+    CHECK(OpenAtFirst({}).empty() && NameRows({}, {}).empty());
+    CHECK(shown(names, {}) == "0 *4 4 "); // open marks of another pack: closed, never past the end
+}
+
+// A downloaded file on its way into the import preview: the list's mark, also for a file without one
+// (version 1 of our own packs), on every top folder and nothing else.
+static void TestForImport()
+{
+    using namespace MacroTree;
+    Pack pack;
+    pack.Id      = "two-parts";
+    pack.Version = 2;
+    pack.Name    = "Two parts";
+    pack.Author  = "The list";
+    for (const char* mark : {"", R"("pack":{"id":"two-parts","version":2,"name":"Something else","author":"Nobody"},)"})
+    {
+        const std::string text = std::string(R"({"format":3,"kind":"export",)") + mark + R"("root":{"children":[{"type":"folder","name":"A","children":[
+            {"type":"folder","name":"Inside","children":[]},{"type":"macro","name":"M","lines":[]}]}]},
+            "chains":{"children":[{"type":"folder","name":"A","children":[{"type":"chain","name":"C","children":[]}]}]}})";
+        auto file = std::make_shared<Exchange::Package>();
+        CHECK(CheckFile(text, pack.Id, 2, 0, "", *file).empty());
+        const Exchange::Package ready = ForImport(std::move(file), pack);
+        CHECK(ready.Ok() && ready.Kind == Exchange::ESource::PackLibrary && ready.Source == "Two parts");
+        for (const ESection section : {ESection::Library, ESection::Chains})
+        {
+            const Node* top = TopFolder(ready, section);
+            CHECK(top && top->Pack && top->Pack->Id == "two-parts" && top->Pack->Version == 2 && top->Pack->Name == "Two parts" &&
+                  top->Pack->Author == "The list");
+            CHECK(top && !top->Children.empty() && !top->Children[0]->Pack);
+        }
+        CHECK(TopFolder(ready, ESection::Scheduled) == nullptr);
+    }
+    CHECK(!ForImport(nullptr, pack).Ok()); // nothing to import, and it says so
+}
+
 void RunPackLibraryTests()
 {
+    TestForImport();
+    TestSettings();
+    TestOwned();
+    TestNameRows();
     TestSearch();
     TestLocalNames();
     TestFilters();

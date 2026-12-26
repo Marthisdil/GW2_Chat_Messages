@@ -76,6 +76,7 @@ namespace
         check("scheduled", ESavedObject::Scheduled, {&s["properties"]["scheduled"]});
         check("schedule", ESavedObject::Schedule, {&d["schedule"], &d["scheduleTimes"]});
         check("line", ESavedObject::Line, {&d["line"]});
+        check("pack", ESavedObject::Pack, {&d["packMark"]});
         check("trash item", ESavedObject::TrashItem, {&d["trashEntry"]});
     }
 
@@ -108,6 +109,15 @@ namespace
         CHECK(Same("channel", channels, d["knownChannel"]["enum"].get<Names>()));
         for (size_t i = 0; i < FolderColours::Count(); i++) colours.insert(FolderColours::Palette()[i].Key);
         CHECK(Same("colour", colours, item["colour"]["examples"].get<Names>()));
+
+        // A library pack's id: the pattern can't say "no -v and digits at the end" for the addon, but
+        // it must never refuse a valid one.
+        const json& pack = d["packMark"]["properties"];
+        CHECK(pack["version"]["maximum"] == PackMark::kMaxVersion);
+        CHECK(pack["id"]["minLength"] == PackMark::kMinIdBytes && pack["id"]["maxLength"] == PackMark::kMaxIdBytes);
+        const std::regex packId(pack["id"]["pattern"].get<std::string>());
+        CHECK(std::regex_match(std::string("end-of-dragons-de"), packId) && std::regex_match(std::string("a1b"), packId));
+        for (const char* bad : {"End", "-ab", "ab-", "a--b", "a b"}) CHECK(!std::regex_match(std::string(bad), packId));
 
         const std::regex note(d["noteText"]["pattern"].get<std::string>());
         std::string lines = "1";
@@ -145,6 +155,8 @@ namespace
     {
         Node* folder = t.AddFolder(nullptr, "Raids").Target;
         folder->Colour = "blue";
+        folder->Pack = std::make_shared<const PackMark::Mark>(
+            PackMark::Mark{"end-of-dragons", PackMark::kMaxVersion, "End of Dragons", "Chat Messages"});
         folder->GameModes = GM_PvE | GM_WvW;
         folder->MapIds = {1062};
         Node* m = t.AddMacro(folder, "Ready check").Target;
@@ -210,7 +222,7 @@ namespace
         Names used, all;
         CollectNames(library, used);
         for (ESavedObject o : {ESavedObject::File, ESavedObject::Root, ESavedObject::Chains, ESavedObject::Scheduled,
-                               ESavedObject::Item, ESavedObject::Schedule, ESavedObject::Line, ESavedObject::TrashItem})
+                               ESavedObject::Item, ESavedObject::Pack, ESavedObject::Schedule, ESavedObject::Line, ESavedObject::TrashItem})
             for (const std::string& f : SavedFields(o)) all.insert(f);
         for (const std::string& f : all)
             if (!used.count(f)) std::printf("  FillLibrary doesn't set \"%s\"\n", f.c_str());

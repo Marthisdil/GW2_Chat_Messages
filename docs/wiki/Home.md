@@ -33,8 +33,10 @@ release.
 - [Import and export](Import-and-Export): share and back up macros, with a preview and undo.
 - [Share codes](Share-Codes): a macro, folder or chain as one line of text for Discord, and how
   the codes are made and read.
+- [Get packs](Get-Packs): find ready-made macros and chains in the macro pack library, from other
+  players and from me, and add them to yours without leaving the game.
 - [Meta chain packs](Chain-Packs): ready-made chains for meta events and world bosses, and which
-  file to import.
+  pack to get.
 - [Languages](Languages): show the addon in English, German, French, Spanish, or a language
   file of your own.
 - [Files and data](Files-and-Data): where your macros are saved.
