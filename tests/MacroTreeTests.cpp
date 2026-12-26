@@ -175,6 +175,7 @@ static void TestNames()
     CHECK(!t.AddMacro(nullptr, "   ").Ok);         // empty after trimming
     Node* m = t.AddMacro(nullptr, "  Hello\tworld  ").Target;
     CHECK(m && m->Name == "Hello world");
+    if (!m) return;
     CHECK(t.Rename(*m, "hello WORLD").Ok);         // renaming to itself in other case is fine
     CHECK(!t.Rename(*m, "raids").Ok);              // clashes with the macro "Raids"
 
@@ -256,7 +257,7 @@ static void TestJsonRoundTrip()
     CHECK(j.dump().find("\"cooldown_sec\":30") != std::string::npos);
     m->CooldownSec = 0; // off: not written at all
     CHECK(t.ToJson().dump().find("cooldown") == std::string::npos);
-    CHECK(m2 && m2->Parent->Parent && m2->Parent->Parent->Parent == &u.Root());
+    CHECK(m2 && m2->Parent && m2->Parent->Parent && m2->Parent->Parent->Parent == &u.Root());
 }
 
 // A link path the addon refuses (a network share, not a .txt: SEC-048) is still loaded and saved
