@@ -86,6 +86,12 @@ It passed with `81c6e37` (2026-12-24). **AU** (scheduled macros in the library, 
 The last two sessions marked **Before** moved to **Can wait**: **Y** (Y5, Y7, Y10, Y11) and **AR**
 (AR2 to AR10; AR1 passed). They, and the report form's checks (N4, AI3 to AI7), are still to run.
 
+**Release 2026.12.26.0130** (scheduled macros): the owner decided on 2026-12-26 that a short check is
+enough before it: a backup of the addon's folder (AU1), one scheduled macro, its box, **Start**, the
+**Send** when it's due (and nothing sent before the click), and a restart of the game. The owner made a
+scheduled macro and used its box the same day, and it worked as expected. **AU** and **AV** moved to
+**Can wait** and are still to run in full.
+
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
 about looks. A failed check that comes up after the release is fixed in the next release like
@@ -129,8 +135,8 @@ current build.
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
-| 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Before |
-| 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. All new (2026-12-24). | Not run yet | Before |
+| 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
+| 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. All new (2026-12-24). | Not run yet | Can wait |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -854,8 +860,8 @@ Start with **Advanced options** off; AU17 runs it on.
 
 **AU1. A backup first.** With the game closed, copy the whole
 `<GW2>\addons\GW2_Chat_Messages` folder somewhere safe (or, in the game, gear > Backups > **Back up
-now**). Do this before anything else: as soon as something is in **Scheduled**, the released version
-(2026.12.24.1435) opens this library **read-only**. AU13 says how to go back.
+now**). Do this before anything else: as soon as something is in **Scheduled**, the release before
+scheduled macros (2026.12.24.1435) opens this library **read-only**. AU13 says how to go back.
 
 **AU2. The Scheduled node.** Under **Chains**, just above **Trash bin**: **Scheduled (0)** in light
 green. Hover it: a tooltip says what it is. Click it: the details pane explains scheduled macros,
@@ -939,9 +945,9 @@ folders** and **Put it at the top of Scheduled**; try the second. Restore `Guild
 all back. With the game closed, `macros.json` says `"format": 3` and has a `"scheduled"` section; there's
 a `macros.json.v1.bak` or `macros.json.v2.bak` from before. Then, at the very end of this session (after
 AU14): delete everything in **Scheduled** and empty the trash bin: `macros.json` says `"format": 2`
-(or 1 without chains) and has no `"scheduled"`, and the released version can edit it again.
+(or 1 without chains) and has no `"scheduled"`, and release 2026.12.24.1435 can edit it again.
 
-**AU14. The released version.** With something in **Scheduled**, close the game and put release
+**AU14. The release before.** With something in **Scheduled**, close the game and put release
 2026.12.24.1435's DLL in place: the library window says the macros are **read-only** (saved by a newer
 version), they still send, and an edit isn't saved: `macros.json` still has its `"scheduled"` section
 after closing the game. **Back up now** makes a copy as it is, and **Restore...** is refused. Put this
