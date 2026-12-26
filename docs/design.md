@@ -2356,7 +2356,8 @@ quick menu, import and share code pages; `docs/security-review.md`; in-game chec
 new section is an untrusted input, so the release that has it needs the full audit.
 
 **Later ideas** (`docs/todo.md`, section 6): a Snooze choice, scheduled chains, schedules in UTC,
-event presets, and macros that repeat by themselves.
+event presets, and macros that repeat by themselves. A sound per macro and the player's own
+sound files are designed in "Sounds for scheduled macros", below.
 
 ### As built: the library side (2026-12-24)
 
@@ -2435,6 +2436,233 @@ What the second PR settled beyond the design above.
   "screen_w", "screen_h", "day": "YYYY-MM-DD", "turns": 3}]`; `turns` only once Start was sent. Read
   strictly: at most 50, ids of macros in Scheduled with a schedule, each once; a wrong field is as if it
   weren't there; nothing read from it can start a run or send.
+
+## Sounds for scheduled macros (designed 2026-12-26, not built yet)
+
+*(From todo 3h and 3i, with the owner. Until it's built, "Scheduled macros" above says how the sound
+works.)*
+
+**Why:** today one setting covers every scheduled macro, and it plays one sound. The owner looked for
+the sound on the macro and didn't find it there. With a sound per macro, a player can tell by ear
+which macro is due, and keep the others quiet.
+
+**Goals:** a sound choice on each macro; one default for all in General; real choices without
+downloading anything; the player's own files.
+**Not goals:** sounds shipped in the DLL; MP3 or other formats; sounds anywhere but the scheduled
+macros' boxes; a sound that repeats until it's answered.
+**Would make it a failure:** a frame lost to a sound; a shared macro that makes the PC open a path or an
+address; a sound picked on a macro that then doesn't play and doesn't say why.
+
+### Decisions (owner, 2026-12-26)
+
+1. Todo 3h and 3i are built together, as two PRs.
+2. The setting in General becomes **the default**. A macro's own choice wins over it.
+3. General also has the **default sound**. A macro whose box is ticked starts on it; a sound picked on
+   the macro stays with that macro.
+4. No sounds are shipped in the DLL. The choices are Windows' own sounds and the player's files.
+5. The player's files are **WAV only**, within the limits below.
+6. The wiki links sites with sounds that are WAV and public domain (CC0), and only those.
+
+### Approaches
+
+| Question | Considered | Picked |
+|---|---|---|
+| What General's setting means | The default; a master switch; removed | **The default.** A master switch is off for most players, so a sound picked on a macro wouldn't play until they also found it. Removing it means setting every macro by hand |
+| Where the sounds come from | Windows' own and the player's files; open-source sounds in the DLL | **Windows' own and the player's files.** No licences, no bigger download. More can be added later without changing anything saved |
+| How they're played | `MessageBeep`; `PlaySound`; `waveOut` on a thread of our own | **`waveOut`** (Claude's call). `MessageBeep` can't play a file. `PlaySound` has one sound for the whole game process, so another addon's would cut ours off and ours theirs. `waveOut` is ours alone, and can be stopped for certain before the addon unloads |
+
+### What the player sees
+
+```
+Settings > General > Scheduled macros
+  [x] Play a sound when a scheduled macro is due  (?)
+      Default sound  [ Chimes                 v ] [Play]
+      Volume         [-----------|----] 70%
+
+A macro's Schedule section, below the schedule in words
+  [x] Play a sound when it's due  [ Default (Chimes)  v ] [Play]   as in General
+  [x] Play a sound when it's due  [ Tada              v ] [Play]   [Use General's]
+```
+
+**A macro is in one of three states:**
+
+| State | Its box | Its sound | Beside it |
+|---|---|---|---|
+| **As in General** (every macro until it's touched, and every new one) | General's tick | General's | a grey "as in General" |
+| **On** | ticked | **Default** (General's sound, also when that changes later) or one of its own | **Use General's** |
+| **Off** | not ticked | none | **Use General's** |
+
+- Ticking or unticking the box, or picking a sound, makes the choice the macro's own. **Use
+  General's** gives it back. Picking **Default** only makes the *sound* follow General again.
+- The macro's list is greyed while its box isn't ticked. General's list and slider never are: a macro
+  with its own tick uses them also when General's box is off.
+- Unticking keeps the picked sound in memory until the game closes, as the other schedule fields do.
+- The row is only there once the macro has a schedule. **Duplicate** and copying within Scheduled keep
+  its choice; moving it out of Scheduled drops it with the schedule.
+- **Play** plays the chosen sound at the set volume and reads **Stop** while it plays. At volume 0 it's
+  greyed, with the reason on hover.
+- **Volume** goes from 0 to 100% and starts at 100%. It counts for every sound. At 0 nothing plays: that's
+  how to silence everything at once. The help text says so.
+
+**The list**, the same in both places (a macro's starts with **Default (...)**):
+
+1. **Windows' default sound** (the one set in Windows)
+2. **Windows' sounds**, from `C:\Windows\Media`:
+
+   | Name | File | Seconds |
+   |---|---|---|
+   | Chimes | `chimes.wav` | 1.2 |
+   | Ding | `ding.wav` | 0.4 |
+   | Tada | `tada.wav` | 1.6 |
+   | Notify | `notify.wav` | 1.3 |
+   | Calendar | `Windows Notify Calendar.wav` | 2.0 |
+   | Message | `Windows Notify Messaging.wav` | 1.9 |
+   | Alarm | `Alarm01.wav` | 5.6 |
+   | Ring | `Ring06.wav` | 3.5 |
+
+   One that isn't on this PC (Linux, for example) isn't listed.
+3. **Your sounds:** the files in the `sounds` folder, A to Z. One that can't be used is greyed, with the
+   reason on hover.
+4. **Open sounds folder**, which makes the folder if it isn't there.
+
+A chosen sound that's missing or can't be used stays chosen and is shown in yellow: "horn.wav (not
+found)", "horn.wav (can't be used)". The tooltip gives the reason and says that Windows' default sound plays instead.
+
+### When a sound plays
+
+- As now: once, when the box becomes ready or due and can be seen, together with the pulse. Not on
+  opening it. It also plays while the game is in the background.
+- **One at a time.** A box that becomes due within a second of another's sound adds none (the first
+  box in the list is heard). Later than that, the new sound replaces one that's still playing.
+- **A sound that can't be played** (not found, not usable, a newer version's) is replaced by Windows'
+  default sound, with one line in the log for each sound and game session.
+- **Windows' default sound** is the file set for it in Windows, read from the registry and
+  played like the others, so the volume counts. If that can't be read, `MessageBeep` plays it at
+  Windows' loudness, as today. When the player has turned that sound off in Windows, nothing plays.
+- **Changed for players:** the sound now belongs to the game in Windows' volume mixer, not to "System
+  Sounds". The game's own volume sliders still don't change it, but muting the game in the mixer does. The help text,
+  the wiki and the changelog say so.
+
+### The player's own files
+
+| | Limit |
+|---|---|
+| Format | `.wav`, uncompressed (PCM), 16 or 24 bit, mono or stereo |
+| Sample rate | 8,000 to 96,000 Hz |
+| Length | 10 seconds |
+| Size | 6 MB (10 seconds at the highest quality fits) |
+| Where | `<addon folder>\sounds\`, not its subfolders; at most 200 files are listed |
+
+Bitrate isn't a limit of its own: for WAV it follows from the others. A file outside the limits is
+refused with the reason ("It's 14 seconds long. The limit is 10."), never cut.
+
+The reasons, each its own text: not a WAV file; compressed or a bit depth we don't play; more than two
+channels; the sample rate; too long; too big; empty or damaged; the name is too long; it can't be opened.
+
+### Saved files
+
+**Additive**, both PRs; `MacroTree::kFormatVersion` stays. The released version (2026.12.26.0130) keeps
+a schedule's fields it doesn't know and writes them back.
+
+- **`macros.json`, exports and share codes:** one more field in `schedule`, for both kinds, left out
+  for "as in General":
+
+  ```json
+  "sound": "off"                "sound": "chimes"
+  "sound": "default"            "sound": "file:horn.wav"
+  ```
+
+  `default` is General's sound. `windows` is Windows' default sound. The eight are `chimes`, `ding`, `tada`,
+  `notify`, `calendar`, `message`, `alarm` and `ring`. These ids never change.
+- **Reading it (untrusted input):**
+  - An unknown id of 1 to 32 of `a-z`, `0-9`, `_`, `-` is a newer version's: kept as written, shown as
+    "from a newer version", played as Windows' default sound.
+  - `file:` needs a plain file name: valid UTF-8, at most 120 bytes, ending in `.wav`, without control
+    characters or any of `\ / : * ? " < > |`.
+  - Anything else is dropped with a warning, **and only the sound**: the schedule stays. (Every other
+    wrong field makes the schedule "not set", so this one needs its own check.)
+  - PR 1 already reads and keeps `file:` names. It can't play them yet, so it shows them as not found.
+- **`settings.json`:** `"scheduled_sound"` (bool) keeps its name and meaning. New: `"scheduled_sound_name"`
+  (an id or `file:` name as above, never `off` or `default`; `windows` when missing or wrong) and
+  `"scheduled_sound_volume"` (0 to 100; 100 when missing or wrong). Never exported.
+- **After the update nothing changes by itself:** General's tick stays, its sound is Windows' default,
+  and every macro is "as in General".
+- **Sharing:** a macro's own choice goes along, and for a file its **name**, never the file. The import
+  preview shows a macro's own sound beside its schedule ("sound: Chimes"), and "not on this PC" for a file that isn't
+  there. The wiki says that the file's name is shared.
+- **Packs** (`tools/pack_check/`): the ids are fine; a `file:` sound is refused, since nobody else has it.
+
+### Rules for the build
+
+- **A name from a macro never becomes a path.** The `sounds` folder is listed first, and a `file:` name
+  is only looked up in that list (upper and lower case alike). So no saved or shared text can open a
+  file elsewhere, a network address or a device. Only ordinary files count, no links or folders.
+- **`src/Sound.*`** (no Nexus, ImGui or windows.h; `tests/SoundTests.cpp`): the ids and their names,
+  the three states, reading and writing `"sound"`, which sound plays for a macro (`Resolve`), the
+  one-second rule, the WAV reader and the volume. The reader takes bytes and gives 16-bit samples or a
+  reason. It checks every size against the bytes there are, before using it.
+  - Accepted: `RIFF`/`WAVE`; `fmt ` with tag 1, or the extensible form with the PCM subtype; a frame size that
+    matches channels and bits (the byte rate isn't used); the first `data` chunk; other chunks skipped, before and after it. A `data`
+    size past the end of the file counts up to the end (some programs write it that way).
+  - The volume is squared (50% is a quarter of the samples' size), which sounds close to half as loud.
+  - Test at least: every limit on both sides, cut-off files at every length of the header, sizes near 2^32, an odd-sized chunk,
+    no `fmt `, no `data`, 24-bit rounding, silence, and Windows' own eight when they're there.
+- **`src/SoundPlayer.*`**: one thread, started by the first sound or list, that does all the slow work:
+  listing the folder, reading files, the registry and `waveOut` (links `winmm.lib`). The render thread only posts "play this", "stop" or
+  "list again", and reads a finished list and a "playing" flag. A new "play" replaces a waiting one.
+  The device is closed when the sound ends.
+- **The list** is read when a dropdown is opened, and when a chosen file is first shown or played.
+  Each file's header is checked then; its samples are read only to play it.
+- **Unload:** `SoundPlayer::Shutdown` stops the sound at once, closes the device and joins the thread.
+  It runs right after `Ui::Shutdown` and before `Storage::Shutdown`. The thread isn't a `WorkQueue`: that
+  one finishes every waiting job, and here they must be dropped.
+- **Frame rate:** nothing per frame but reading the flag while a **Play** button is drawn. The list's
+  texts are made when the list arrives, not while drawing.
+- **A changed sound never ends a run:** `ScheduleBoxes`' `SameTimes` compares only the times and must
+  stay that way (a test). The boxes take the sound from the macro when they play it.
+- **Input safety:** nothing here sends, takes a key or touches the chat. A sound never starts, sends or skips
+  a turn.
+- **Not an Advanced option** (Claude's proposal, for both parts): it's a plain choice, off unless ticked,
+  and it sends nothing. It looks and works the same with the box off and on.
+- **Security:** the `sounds` folder and `"sound"` are new untrusted inputs, so the release needs the full
+  audit. The release after 2026.12.26.0130 needs it anyway, for **Get packs**. `docs/security-review.md` gets
+  the WAV files (downloaded from anywhere) and the names; `Sound` goes to area A and `SoundPlayer` to area D.
+
+### Building it
+
+Both on Opus (`Ui.cpp`, a saved format, a file reader).
+
+1. **PR 1, the choice:** `Sound` with the WAV reader, `SoundPlayer`, the settings and the macro's row, Windows'
+   sounds, **Play**, the volume, `"sound"` with the schema, the samples and `SavedFields`, the import
+   preview and `pack_check`. It can be released on its own.
+2. **PR 2, your own files:** the `sounds` folder, its list with the reasons, **Open sounds folder**, and the
+   wiki's part about getting more sounds. It can move to a later release, which would then need the full
+   audit.
+
+With each: the wiki's **Scheduled macros** page (and **Files and data** for the settings and the folder), the
+changelog, texts in all four languages, in-game checks and screenshots. The General tab's picture row
+(`scheduled-sound-setting.png`) is rewritten.
+
+### Where to get more sounds (for the wiki)
+
+Read at the source on 2026-12-26. Each is WAV and CC0: no permission, payment or credit is needed.
+
+| Site | What to know |
+|---|---|
+| [BigSoundBank](https://bigsoundbank.com/) | Real bells and alarms. [CC0](https://bigsoundbank.com/droit.html) for sounds marked "Free and royalty-free". No account. Pick WAV on the sound's page |
+| [Freesound, CC0 only](https://freesound.org/search/?q=chime&f=license:%22Creative+Commons+0%22) | The biggest choice. A free account is needed to download. Other sounds there have other licences, so the link has the CC0 filter on. Not every sound is a WAV file |
+| [Kenney Interface Sounds, as WAV](https://github.com/Calinou/kenney-interface-sounds) | 100 short clicks and tones, all CC0. No account: **Code** > **Download ZIP** |
+
+The page also says: check that the sound's own page still says CC0, since sites change; the addon has nothing to do
+with these sites; and how to turn an MP3 into a WAV with a free program (Audacity: export as WAV, 16-bit).
+
+**Before PR 2 publishes it**, open each link again, and check one file of each against the limits.
+
+**Not linked:** SoundBible (the licence differs per sound, and some are MP3 only), ObsydianX's Interface SFX Pack 2
+(paid, needs credit), and Zapsplat, Mixkit and Wyzowl (terms not confirmed). **Open:** OpenGameArt and
+ObsydianX's Interface SFX Pack 1. They look right, but OpenGameArt refuses automated reading, and the pack is "name
+your own price" with nothing said about 0. They're added only if the owner opens the page and confirms it.
+
 ## Character counter
 
 *(Built 2026-11-21 from the todo item; levels in `ChatLine::LengthLevel`, tested in
