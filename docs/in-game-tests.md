@@ -88,8 +88,9 @@ The last two sessions marked **Before** moved to **Can wait**: **Y** (Y5, Y7, Y1
 
 **Release 2026.12.26.0130** (scheduled macros): the owner decided on 2026-12-26 that a short check is
 enough before it: a backup of the addon's folder (AU1), one scheduled macro, its box, **Start**, the
-**Send** when it's due (and nothing sent before the click), and a restart of the game. **AU** and **AV**
-moved to **Can wait** and are still to run in full.
+**Send** when it's due (and nothing sent before the click), and a restart of the game. The owner made a
+scheduled macro and used its box the same day, and it worked as expected. **AU** and **AV** moved to
+**Can wait** and are still to run in full.
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
