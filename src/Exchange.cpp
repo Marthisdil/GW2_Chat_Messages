@@ -1342,6 +1342,14 @@ namespace Exchange
         return false;
     }
 
+    bool HasSourceTime(const std::string& aLine)
+    {
+        if (aLine.size() > kMaxSourceLineBytes) return false;
+        for (size_t i = 0; i < aLine.size(); i++)
+            if (IsTimeText(aLine, i)) return true;
+        return false;
+    }
+
     std::string NoteWithSource(const std::string& aNote, const std::string& aLine, bool* aCut)
     {
         if (aCut) *aCut = false;

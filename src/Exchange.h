@@ -259,6 +259,9 @@ namespace Exchange
     // user's own that only has a time in it isn't one.
     constexpr size_t kMaxSourceLineBytes = 200;
     bool IsSourceLine(const std::string& aLine);
+    // Whether a time as SourceNoteLine writes it is somewhere in aLine, in whatever words: the line may be in a
+    // language the addon doesn't show now (PackUpdate::SameNote).
+    bool HasSourceTime(const std::string& aLine);
     // aNote with aLine at its top. A first line that IsSourceLine (an earlier import's) is replaced,
     // not kept below. Cleaned by Tree::CleanNote: past the size limit the end is cut (aCut).
     std::string NoteWithSource(const std::string& aNote, const std::string& aLine, bool* aCut = nullptr);
