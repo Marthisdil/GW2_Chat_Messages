@@ -33,6 +33,19 @@ Get-FileHash "<GW2>\addons\GW2_Chat_Messages.dll" -Algorithm SHA256
 
 A Nexus update downloads the same file as the release.
 
+## If Windows Defender warns about the addon
+
+An antivirus can wrongly flag a new, unsigned DLL like this one. If Windows Defender warns about
+the file or blocks it:
+
+1. Update its definitions: **Windows Security > Virus & threat protection > Protection updates >
+   Check for updates**. Then install the addon again if Defender removed it.
+2. Compare the file's hash with the one in the release text (above). If they differ, don't use it.
+3. If it still warns, [report it](Reporting-a-Problem) with the version and the detection's name.
+
+This happened once: Microsoft flagged 2026.12.26.0130, checked the file, answered that it isn't
+malware and removed the detection.
+
 ## Set your chat keys in Nexus
 
 The addon opens chat with your own game keys, through Nexus. It never guesses a key. Check these

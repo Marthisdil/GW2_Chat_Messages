@@ -150,8 +150,30 @@ above, then:
    players' PCs block or remove the DLL.
 4. When the vendor has answered, click **Reanalyze** on the report and update the note.
 
-The first one was 2026.12.26.0130 (1 of 70, Microsoft, `Trojan:Win32/Wacatac.B!ml`): it stayed a full
-release, with a note.
+Past flags are listed below.
+
+## Past flags
+
+### 2026.12.26.0130: Microsoft, `Trojan:Win32/Wacatac.B!ml` (cleared: false positive)
+
+- **Flag:** 1 of 70 engines, at the release on 2026-12-26. DLL SHA-256
+  `7ad6ca76bf077c7a8e253c2d5d84e2b76118716d219b8bafa0d7cd7c4c54775a`. The five releases before it
+  had 0.
+- **What I did:** kept it a full release with a note in the release text, and reported the file to
+  Microsoft (submission `0a331578-168e-4e17-94ee-e52024c0c912`, submitted 2026-12-26 05:01 UTC,
+  as "Incorrectly detected").
+- **Outcome:** answered the same day: **Not malware**, detection removed. The release note was
+  updated on 2026-12-26; the DLL wasn't changed.
+
+Microsoft's answer (status "Completed"):
+
+> At this time, the submitted files do not meet our criteria for malware or potentially unwanted
+> applications. The detection has been removed. Please follow the steps below to clear cached
+> detections and obtain the latest malware definitions.
+
+Its page after a rescan (cloud and client: no malware detected, client definitions 1.467.180.0):
+
+![Microsoft's rescan of gw2_chat_messages.dll: final determination "Not malware"](reference/microsoft-2026.12.26.0130-answer.png)
 
 ## What gets shared
 
