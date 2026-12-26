@@ -65,6 +65,7 @@ void RunLicencesTests();
 void RunScreenshotModeTests();
 void RunCharPickerTests();
 void RunChatLookTests();
+void RunPackFetchTests();
 void RunPackLibraryTests();
 void RunPackMarkTests();
 void RunHttpTests();
@@ -133,6 +134,7 @@ int main()
     RunScreenshotModeTests();
     RunCharPickerTests();
     RunChatLookTests();
+    RunPackFetchTests();
     RunPackLibraryTests();
     RunPackMarkTests();
     RunHttpTests();

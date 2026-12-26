@@ -125,7 +125,7 @@ namespace Http
 The old signature goes; `MapNames`' two calls pass `Stopped` = its `s_Stop`. `Http.cpp` takes the version from
 `Version.h` instead of `Globals.h`, so the tests can compile it.
 
-- [ ] **Step 1: Write the failing tests** in `RunHttpTests()`, against a small Winsock server on `127.0.0.1` (port
+- [x] **Step 1: Write the failing tests** in `RunHttpTests()`, against a small Winsock server on `127.0.0.1` (port
   0, one thread, a mode per test). The test file has `#pragma comment(lib, "winhttp.lib")` and `"ws2_32.lib"`.
 
 ```cpp
@@ -142,8 +142,8 @@ CHECK(!Get("http://127.0.0.1/", httpsOnly).Ok());   // refused before connecting
 CHECK(!Get("ftp://x/").Ok() && !Get("").Ok());
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (`Http::Options`).
-- [ ] **Step 3: Implement with asynchronous WinHTTP** (`WINHTTP_FLAG_ASYNC`). Closing a synchronous request from
+- [x] **Step 2: Run the tests.** Expected: fails (`Http::Options`).
+- [x] **Step 3: Implement with asynchronous WinHTTP** (`WINHTTP_FLAG_ASYNC`). Closing a synchronous request from
   another thread is a race by Microsoft's own documentation, so the old way can't be stopped. The rules:
   - One heap-allocated context per request holds the handle, an event, the last status and the read buffer. The
     status callback only fills it in and sets the event. `Get` waits in slices of at most 50 ms and checks
@@ -152,11 +152,15 @@ CHECK(!Get("ftp://x/").Ok() && !Get("").Ok());
     the context is freed. If it doesn't come within 5 seconds, keep the DLL loaded
     (`GetModuleHandleExW` with `GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS`) and leak
     the context: a late callback must never reach freed code.
+  - `HANDLE_CLOSING` only comes when the handle has a context (`WINHTTP_OPTION_CONTEXT_VALUE`) and the callback
+    was set with `WINHTTP_CALLBACK_FLAG_HANDLES`. `WinHttpReadData`'s count must be null in asynchronous mode.
+  - The tests' server sends a big answer in pieces of 16 KB: one `send` of 300 KB stalls now and then on
+    loopback, with the old synchronous client too.
   - Set `WINHTTP_OPTION_REDIRECT_POLICY` to `WINHTTP_OPTION_REDIRECT_POLICY_DISALLOW_HTTPS_TO_HTTP`. A release file
     is one redirect away, at `release-assets.githubusercontent.com`.
-- [ ] **Step 4: Run the tests.** Expected: pass, three times in a row (they use time).
-- [ ] **Step 5: Build Release** (command in `CLAUDE.md`). Expected: 0 errors, 0 new warnings.
-- [ ] **Step 6: Commit** "Give downloads a whole time limit and a way to stop".
+- [x] **Step 4: Run the tests.** Expected: pass, three times in a row (they use time).
+- [x] **Step 5: Build Release** (command in `CLAUDE.md`). Expected: 0 errors, 0 new warnings.
+- [x] **Step 6: Commit** "Give downloads a whole time limit and a way to stop".
 
 ### Task 2: The mark, SHA-256 and ids on any thread
 
@@ -185,7 +189,7 @@ namespace Sha256 { std::string Hex(const std::string& aData); } // 64 lower-case
 An id is 3 to 60 characters of `[a-z0-9]+(-[a-z0-9]+)*`, not ending in `-v` and digits, and not one of Windows'
 device names (`con prn aux nul com1-9 lpt1-9`): the same rule as the packs repository's `valid_id`.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 for (const char* id : {"end-of-dragons", "abc", "a-1-b", "v2-fast"}) CHECK(ValidId(id));
@@ -198,17 +202,19 @@ CHECK(FromJson(nameIsANumber)->Name.empty());      // the id is enough
 CHECK(CleanText("a\xE2\x80\xAE" "b\nc", 240) == "ab c");
 CHECK(Sha256::Hex("") == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
 CHECK(Sha256::Hex("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
-// Four threads each read an export without ids 200 times, while this one adds macros to its own tree:
+// Four threads each read an export without ids 50 times, while this one adds macros to its own tree:
 CHECK(everyTreeHasUniqueNonZeroIds);
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (no `PackMark.h`).
-- [ ] **Step 3: Implement.** `Sha256` uses `BCryptHash` with `BCRYPT_SHA256_ALG_HANDLE` and
+- [x] **Step 2: Run the tests.** Expected: fails (no `PackMark.h`).
+- [x] **Step 3: Implement.** `Sha256` uses `BCryptHash` with `BCRYPT_SHA256_ALG_HANDLE` and
   `#pragma comment(lib, "bcrypt.lib")`. In `Tree::NewId`, `static std::mt19937_64 rng` becomes `thread_local`:
   published packs have no ids, so reading one on the download thread asks for one per item while the render
-  thread may do the same.
-- [ ] **Step 4: Run the tests**, then `tools\pack_check\build.ps1 -Test`. Expected: both pass.
-- [ ] **Step 5: Commit** "Add the pack mark, SHA-256 and ids safe on any thread".
+  thread may do the same. The test can't show the old generator's race (4 runs passed with it):
+  `thread_local` is right by reasoning, and the test only guards the outcome.
+  `CleanText` also joins white space and drops private-use characters, as the packs repository does.
+- [x] **Step 4: Run the tests**, then `tools\pack_check\build.ps1 -Test`. Expected: both pass.
+- [x] **Step 5: Commit** "Add the pack mark, SHA-256 and ids safe on any thread".
 
 ### Task 3: Read the list
 
@@ -256,7 +262,7 @@ namespace PackLibrary
 
 `ReportUrl` is `https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/issues/new?template=report-a-pack.yml&pack=<id>`.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 CHECK(l.Error.empty() && l.Packs.size() == 4 && l.LeftOut == 0);
@@ -264,7 +270,7 @@ CHECK(eod.Version == 2 && eod.Macros == 37 && eod.Downloads == 10 && eod.Officia
 CHECK(eod.Names[0].Text == "End of Dragons" && eod.Names[1].Kind == EKind::Chain && eod.Names[2].Level == 2);
 // Each of these entries is left out alone, the other packs stay (LeftOut == 1):
 //   bad id, no name, version 0, size 0, size over 1 MB, a sha256 of 63 digits or in capitals, a tree that isn't
-//   an object, names over kMaxNamesBytes, folders nested 7 deep, the same id a second time (the first one stays).
+//   an object, a node in it that is neither a name nor ["f" or "c", name, [...]], names over kMaxNamesBytes, folders nested 7 deep, the same id a second time (the first one stays).
 // These keep the entry: an unknown type and language, a tag that isn't text, dates that aren't dates (0), no maps.
 CHECK(ReadList(format2, "").Error == TR("The list needs a newer version of the addon. Update the addon to see it."));
 CHECK(!ReadList("nonsense", "").Error.empty() && !ReadList("[]", "").Error.empty());
@@ -276,12 +282,14 @@ CHECK(FileUrl("end-of-dragons", 2) == "https://github.com/Marthisdil/GW2_Chat_Me
 CHECK(FileUrl("../x", 2).empty() && FileUrl("abc", 0).empty() && ReportUrl("a&b").empty());
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (no `PackLibrary.h`).
-- [ ] **Step 3: Implement.** Texts go through `PackMark::CleanText`: name and author 240 bytes, description 1,200,
+- [x] **Step 2: Run the tests.** Expected: fails (no `PackLibrary.h`).
+- [x] **Step 3: Implement.** Texts go through `PackMark::CleanText`: name and author 240 bytes, description 1,200,
   a tag 120, a map name 200, an item name 100. Read the parsed JSON in place, never copy it (`Parser` in
   `MacroTree.cpp` says why), and stop at level 6. Everything that can throw is caught and becomes `Error`.
-- [ ] **Step 4: Run the tests.** Expected: pass.
-- [ ] **Step 5: Commit** "Read the pack library's list".
+  `Folders`, `Chains` and `Macros` are counted from the names, not taken from the list. An unknown type or language is
+  kept as `other`.
+- [x] **Step 4: Run the tests.** Expected: pass.
+- [x] **Step 5: Commit** "Read the pack library's list".
 
 ### Task 4: Search, filters and sorting
 
@@ -309,7 +317,7 @@ std::vector<Row> Find(const List& aList, const Index& aIndex, const Filter& aFil
 bool IsNew(const Pack& aPack, std::time_t aNow); // added in the last 30 days
 ```
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 CHECK(Ids(find("soo-won")) has "end-of-dragons" && reason(0) is {EWhy::Macro or EWhy::Tag, "Soo-Won"});
@@ -327,12 +335,12 @@ CHECK(IsNew(added 29 days ago) && !IsNew(added 31 days ago) && !IsNew(Added 0) &
 
   In `PerfTests.cpp`: print the time of one `Find` over 48 packs and over 5,000 packs of 1 KB of names (no
   limit in the test; both go into the PR body).
-- [ ] **Step 2: Run the tests.** Expected: fails (no `Find`).
-- [ ] **Step 3: Implement.** A pack matches when every word is somewhere in it. The reasons follow the website's
+- [x] **Step 2: Run the tests.** Expected: fails (no `Find`).
+- [x] **Step 3: Implement.** A pack matches when every word is somewhere in it. The reasons follow the website's
   `site/search.js`: the first text that has all the words missing from the name, else one text per word, at most
-  three, in the order of `EWhy`. `Name` sorts with `LibraryOrder::CompareKeys`.
-- [ ] **Step 4: Run the tests.** Expected: pass.
-- [ ] **Step 5: Commit** "Search, filter and sort the pack list".
+  three, in the order of `EWhy`. A map or type found in the addon's language comes before the English one. `Name` sorts with `LibraryOrder::CompareKeys`.
+- [x] **Step 4: Run the tests.** Expected: pass.
+- [x] **Step 5: Commit** "Search, filter and sort the pack list".
 
 ### Task 5: The download thread
 
@@ -375,7 +383,7 @@ namespace PackFetch
 }
 ```
 
-- [ ] **Step 1: Write the failing tests**, with a made-up getter that records the addresses. `eodV1` is an export with one
+- [x] **Step 1: Write the failing tests**, with a made-up getter that records the addresses. `eodV1` is an export with one
   chain folder and no mark; `eodV2` is the same with the top-level mark of version 2. The test makes both.
 
 ```cpp
@@ -393,14 +401,15 @@ CHECK(LoadList after Shutdown works again);                              // the 
 CHECK(a getter that throws gives an Error, and the next ask works);
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (no `PackFetch.h`).
-- [ ] **Step 3: Implement.** The thread starts with the first ask, not at load. Reading the list, building the
+- [x] **Step 2: Run the tests.** Expected: fails (no `PackFetch.h`).
+- [x] **Step 3: Implement.** The thread starts with the first ask, not at load. Reading the list, building the
   `Index`, hashing and `Exchange::FromJsonText` all run on it. Nothing leaves the thread as an exception. Steps
   10 s, the whole 60 s. The refusals, for the player: "The file isn't the one in the list. Click Check for
   updates and try again." (size or SHA-256), "This pack isn't in the library any more. Click Check for updates."
-  (404), and "The file isn't a pack this version can read." (the rest).
-- [ ] **Step 4: Run the tests**, then `tools\run_audit.ps1 -Tests`. Expected: pass, no new findings.
-- [ ] **Step 5: Build Release and commit** "Fetch the list and packs on their own thread".
+  (404), and "The file isn't a pack this version can read." (the rest). A file of a newer format is
+  refused too, and so is the newest version when the list has no SHA-256 for it (`ReadList` lets none through).
+- [x] **Step 4: Run the tests**, then `tools\run_audit.ps1 -Tests`. Expected: pass, no new findings.
+- [x] **Step 5: Build Release and commit** "Fetch the list and packs on their own thread".
 - [ ] **Step 6: Open the PR.** The body says: Wiki: no change (nothing to see yet). Saved files: none.
   Render-thread budget: no change. Then ask about code review and quick audit, as `CLAUDE.md` says.
 

@@ -97,7 +97,7 @@ static void TestCleanText()
     CHECK(CleanText("ab cd", 3) == "ab");
     CHECK(CleanText("abc", 0).empty());
     // Not UTF-8: what comes out can always be written as JSON (dump throws on invalid text).
-    for (const char* bad : {"a\xFF" "b", "a\xC3", "\xED\xA0\x80", "\xC0\x80", "\xF8\x88\x80\x80\x80"})
+    for (const char* bad : {"a\xFF!", "a\xC3", "\xED\xA0\x80", "\xC0\x80", "\xF8\x88\x80\x80\x80"})
     {
         bool written = true;
         try { (void)json(CleanText(bad, 240)).dump(); }

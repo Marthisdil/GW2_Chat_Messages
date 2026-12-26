@@ -129,7 +129,7 @@ namespace
             HMODULE self = nullptr;
             GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
                                reinterpret_cast<LPCWSTR>(&OnStatus), &self);
-            (void)m_Context.release();
+            m_Context.release(); // NOLINT(bugprone-unused-return-value): never freed, on purpose
         }
 
         Context& Shared() { return *m_Context; }

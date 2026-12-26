@@ -41,7 +41,7 @@ namespace
             at.sin_family = AF_INET;
             at.sin_port = 0; // any free one
             inet_pton(AF_INET, "127.0.0.1", &at.sin_addr);
-            bind(m_Listen, reinterpret_cast<sockaddr*>(&at), sizeof(at));
+            CHECK(bind(m_Listen, reinterpret_cast<sockaddr*>(&at), sizeof(at)) == 0);
             int len = sizeof(at);
             getsockname(m_Listen, reinterpret_cast<sockaddr*>(&at), &len);
             m_Port = ntohs(at.sin_port);

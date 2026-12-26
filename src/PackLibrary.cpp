@@ -14,6 +14,7 @@
 #include "Localization.h"
 #include "PackMark.h"
 #include "Search.h"
+#include "Sha256.h"
 
 namespace PackLibrary
 {
@@ -316,6 +317,65 @@ namespace PackLibrary
     {
         if (!PackMark::ValidId(aId)) return {};
         return std::string(kRepository) + "/issues/new?template=report-a-pack.yml&pack=" + aId;
+    }
+
+    // --- A downloaded pack ---
+
+    namespace
+    {
+        constexpr MacroTree::ESection kSections[] = {MacroTree::ESection::Library, MacroTree::ESection::Chains,
+                                                     MacroTree::ESection::Scheduled};
+
+        // An export, not a library, with the right mark or none.
+        bool IsExportOf(const std::string& aText, const std::string& aId, int aVersion)
+        {
+            const json j = json::parse(aText, nullptr, false);
+            if (!j.is_object()) return false;
+            const json* kind = Field(j, "kind");
+            if (!kind || *kind != "export") return false;
+            const json* pack = Field(j, "pack");
+            if (!pack) return true;
+            const auto mark = PackMark::FromJson(*pack);
+            return mark && mark->Id == aId && mark->Version == aVersion;
+        }
+
+        // At most one item at the top of each section, a plain folder, and at least one in all.
+        bool HasPackShape(const MacroTree::Tree& aItems)
+        {
+            size_t folders = 0;
+            for (const MacroTree::ESection section : kSections)
+            {
+                const auto& items = aItems.Top(section).Children;
+                if (items.empty()) continue;
+                if (items.size() > 1 || !items[0]->IsFolder() || items[0]->IsChain()) return false;
+                folders++;
+            }
+            return folders > 0;
+        }
+    }
+
+    const MacroTree::Node* TopFolder(const Exchange::Package& aPack, MacroTree::ESection aSection)
+    {
+        const auto& items = aPack.Items.Top(aSection).Children;
+        return !items.empty() && items[0]->IsFolder() && !items[0]->IsChain() ? items[0].get() : nullptr;
+    }
+
+    std::string CheckFile(const std::string& aText, const std::string& aId, int aVersion, size_t aSize,
+                          const std::string& aSha256, Exchange::Package& aOut)
+    {
+        aOut = {};
+        if ((aSize != 0 || !aSha256.empty()) && (aText.size() != aSize || Sha256::Hex(aText) != aSha256))
+            return TR("The file isn't the one in the list. Click Check for updates and try again.");
+        if (aText.size() <= kMaxPackBytes && IsExportOf(aText, aId, aVersion))
+        {
+            Exchange::Package read = Exchange::FromJsonText(aText);
+            if (read.Ok() && !read.Items.FromNewerVersion() && HasPackShape(read.Items))
+            {
+                aOut = std::move(read);
+                return {};
+            }
+        }
+        return TR("The file isn't a pack this version can read.");
     }
 
     // --- Search, filters and order ---

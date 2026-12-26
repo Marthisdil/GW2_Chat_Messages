@@ -2,18 +2,21 @@
 #pragma once
 
 // The macro pack library's list (docs/design.md, "Macro pack library"): reading it, the search, the
-// filters and the order, and the addresses built from it. The list is an untrusted input: every text is cleaned and capped, a bad entry is
-// left out alone, and an address in it is never used. No Nexus or ImGui dependency. Tested by
+// filters and the order, the addresses built from it, and checking a downloaded pack. The list and
+// the packs are untrusted inputs: every text is cleaned and capped, a bad entry is left out alone,
+// and an address in the list is never used. No Nexus or ImGui dependency. Tested by
 // tests/PackLibraryTests.cpp. src/PackFetch.* downloads and calls it, on its own thread.
 
 #include <cstddef>
 #include <cstdint>
 #include <ctime>
 #include <map>
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <vector>
 
+#include "Exchange.h"
 #include "MacroTree.h"
 
 namespace PackLibrary
@@ -86,6 +89,19 @@ namespace PackLibrary
     // Built from a checked id and version only; "" when either isn't valid.
     std::string FileUrl(const std::string& aId, int aVersion);
     std::string ReportUrl(const std::string& aId); // the form to report a pack, with its id filled in
+
+    // --- A downloaded pack ---
+
+    using PackagePtr = std::shared_ptr<const Exchange::Package>;
+
+    // The one top folder of a section, or null.
+    const MacroTree::Node* TopFolder(const Exchange::Package& aPack, MacroTree::ESection aSection);
+
+    // Reads a downloaded file into aOut. "", or why it's refused, for the player (aOut is then empty).
+    // aSize 0 and aSha256 "": an old version, which the list has neither for. A mark in the file must
+    // be this id and version; a file without one is taken (version 1 of our own packs).
+    std::string CheckFile(const std::string& aText, const std::string& aId, int aVersion, size_t aSize,
+                          const std::string& aSha256, Exchange::Package& aOut);
 
     // --- Search, filters and order (the same rules as the library's website, site/search.js) ---
 

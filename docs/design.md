@@ -3592,9 +3592,10 @@ The website's workflow writes two files next to the page, on GitHub Pages
 them again from the packs, the releases and the rating issues, so there's no tally to get out of step.
 
 - **`packs.json`:** `format` (1), `updated`, `packs`: each with `info.json`'s fields (no account
-  number), `size`, `sha256`, `export_format`, `needs_advanced`, game modes, map ids with their
-  English names, counts, and the tree of folder, chain and macro names (at most 32 KB a pack). No
-  message text. Publishing stops with an error at 4 MB, before the addon's own limit. Measured on
+  number), `size`, `sha256`, `export_format`, `needs_advanced`, `min_addon` (only on packs with
+  scheduled macros, since 2026-12-26: the first addon version that knows them), game modes, map
+  ids with their English names, counts, and the tree of folder, chain and macro names (at most 32 KB
+  a pack). No message text. Publishing stops with an error at 4 MB, before the addon's own limit. Measured on
   our 48 packs: 44 KB, under 1 KB a pack. With every word of the messages it would be 175 KB, so
   messages aren't searched.
 - **`ratings.json`:** `format` (1), `updated`, and per id: `votes`, `average` (one decimal), `score`
@@ -3784,8 +3785,16 @@ The details (owner, 2026-12-26):
 - A pack goes through the same reading, preview and rules as a file from a stranger, whatever the
   library's check said. So does an old version downloaded to compare; the list has no SHA-256 for it,
   so it only decides which rows start ticked and is never imported.
-- **A download has a time limit as a whole** and stops at once when the game closes or the addon is
-  unloaded. `Http::Get` only limits each step today, and can't be stopped.
+- **What a pack's file must be** (2026-12-26): an export, not a whole library, with at most one item at
+  the top of each section, a plain folder (the library's check already makes them so); its mark must be
+  the id and version asked for. A file without a mark is taken: version 1 of our own packs has none.
+  Anything else, and a file of a newer format, is refused.
+- **Needs a newer addon** (2026-12-26) shows when a pack's `export_format` is above
+  `MacroTree::kFormatVersion`, or its `min_addon` is above this version. A `min_addon` that isn't a
+  version is ignored.
+- **A download has a time limit as a whole** (built 2026-12-26): 60 seconds, 10 for each step, and
+  stops at once when the game closes or the addon is unloaded. The GW2 API's map names get 30 seconds,
+  3 for each step. All downloads run on one thread, `PackFetch`'s, which starts with the first ask.
 - **Render-thread budget:** downloads and parsing on a worker thread; the search runs again only
   when the text, a filter or the list changes; closed, it costs nothing.
 - **Saved files, additive:** `"pack": { "id", "version", "name", "author" }` on each imported top
