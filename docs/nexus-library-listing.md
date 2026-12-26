@@ -11,8 +11,9 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-and the short summary below were updated on 2026-12-26 for version 2026.12.26.0130, which is out: paste
-both into the page.
+and the short summary below were updated on 2026-12-26 for version 2026.12.26.0130, and the
+owner pasted both into the page the same day. Raidcore drops text in angle brackets, even written as
+`&lt;...&gt;`, so the page content has none.
 
 ## Steps
 
@@ -183,7 +184,8 @@ tab), so the addon stays simple. It's off by default.
 
 ### Getting started
 
-1. Install it from this page (or copy `GW2_Chat_Messages.dll` into `<GW2>\addons\`).
+1. Install it from this page (or copy `GW2_Chat_Messages.dll` into the `addons` folder of your
+   Guild Wars 2 folder).
 2. In Nexus > Options > Game Keybinds, set your **Chat** key (and **Squad Broadcast** if you're
    a commander): the addon uses them to open chat.
 3. Left-click the chat bubble icon in the Nexus bar. The **Examples** folder shows what a macro
