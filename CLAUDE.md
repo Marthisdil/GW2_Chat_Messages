@@ -304,6 +304,13 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   `/p:PlatformToolset=v145`.
 - Local build: `& "C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe" GW2_Chat_Messages.sln /m /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v145`
 - To test, copy `build\Release\GW2_Chat_Messages.dll` into `<GW2>\addons\`.
+- **Compile throwaway programs under `build\` (owner, 2026-12-26):** a probe, repro, timing test or
+  extra copy of the unit tests is compiled and run in its own subfolder of the checkout's `build\`
+  (a worktree's own `build\` in a worktree), never in the scratchpad or another temp folder; delete
+  the subfolder afterwards. Avast runs every newly compiled program it doesn't know in its sandbox,
+  in a window on top of the owner's game. The owner's Avast exceptions cover only the main
+  checkout's `build\` and `.claude\worktrees\`. Never ask for one on the temp folder: downloads
+  land there too.
 - **clangd:** `tools\compile_commands.ps1` writes `build\compile_commands.json` (clang-cl commands
   from the `.vcxproj`'s Release settings, plus the test files listed in `tools\run_tests.ps1`).
   The pre-build step runs it, and it only rewrites the file when it's missing or older than those
