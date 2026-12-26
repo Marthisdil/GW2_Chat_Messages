@@ -72,12 +72,15 @@ if ($Jobs -lt 1) { $Jobs = if ($onGitHub) { [Environment]::ProcessorCount } else
 # progress to stderr, which PowerShell would otherwise wrap and decorate as errors.
 $auditOne = {
     param($tidy, $clangd, $bdir, $f)
+    # A program that can't start leaves the last exit code as it was, so -1 stands there first.
+    $global:LASTEXITCODE = -1
     $t = @(& $tidy -p $bdir --quiet $f 2>&1 | ForEach-Object { "$_" })
     $tidyExit = $LASTEXITCODE
     # --check-locations=false: parse the file and report its errors, but skip clangd's own
     # refactoring and hover self-tests at every location (owner, 2026-12-17). They found nothing
     # of ours (their "tweak:" lines were always left out) and took about 10 minutes on Ui.cpp
     # alone, which pushed CI's job past its 30-minute limit.
+    $global:LASTEXITCODE = -1
     $c = @(& $clangd "--check=$f" "--check-locations=false" "--compile-commands-dir=$bdir" 2>&1 | ForEach-Object { "$_" })
     [pscustomobject]@{ Tidy = $t; TidyExit = $tidyExit; Clangd = $c; ClangdExit = $LASTEXITCODE }
 }
@@ -111,6 +114,9 @@ try {
     $pool.Dispose()
     $me.PriorityClass = $priority
 }
+
+# A log that can't be written (Dropbox is reading it) must not cost the summary below.
+$ErrorActionPreference = "Continue"
 
 # In the files' own order, whichever was ready first.
 foreach ($f in $files) {
