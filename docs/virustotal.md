@@ -135,6 +135,24 @@ Then:
 4. If the scan only timed out: open the link later; once the report is there, publish the draft
    (or re-run the workflow for the tag, which rebuilds and scans again).
 
+## When a published release is flagged
+
+Up to `VT_MAX_FLAGS` engines may flag a DLL and it's still published. Look at the report as in step 2
+above, then:
+
+1. Decide whether it stays a full release. Marking it as a pre-release takes it away from players who
+   don't allow pre-releases, and can be undone. Whoever has updated keeps it.
+2. If it stays, add a note under the flagged engine in the release text: what the result means, and that
+   it's *likely* a false positive (never that it's proven to be one). Only the text changes, never the DLL.
+3. Report the published DLL to the engine's vendor. Microsoft's form is
+   https://www.microsoft.com/en-us/wdsi/filesubmission (**Software developer**, then **Incorrectly
+   detected as malware/malicious**). Its engine is Windows Defender's, so a flag there can mean that
+   players' PCs block or remove the DLL.
+4. When the vendor has answered, click **Reanalyze** on the report and update the note.
+
+The first one was 2026.12.26.0130 (1 of 70, Microsoft, `Trojan:Win32/Wacatac.B!ml`): it stayed a full
+release, with a note.
+
 ## What gets shared
 
 - The DLL is uploaded to VirusTotal: their community (and paying customers, who can download

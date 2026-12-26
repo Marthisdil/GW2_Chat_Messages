@@ -11,8 +11,8 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-and the short summary below were updated on 2026-12-26 for version 2026.12.26.0130: paste both into the
-page once that release is out, not before.
+and the short summary below were updated on 2026-12-26 for version 2026.12.26.0130, which is out: paste
+both into the page.
 
 ## Steps
 
