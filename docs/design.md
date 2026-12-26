@@ -3534,7 +3534,7 @@ this repository
 `Placeholders` and `Advanced`. The packs repository builds it from a **fixed commit** of `main`: at
 first the one that adds the tool (the last release doesn't have it), then the newest Rel release's,
 changed by a pull request after each Rel release. A setting next to it holds the newest export format
-the released addon reads (2 now: `main` already writes 3, for scheduled macros), so a pack that
+the released addon reads (3 from release 2026.12.26.0130 on, for scheduled macros; 2 before), so a pack that
 passes imports in the addon players have.
 
 | Refused | Cleaned | Shown to the reviewer |

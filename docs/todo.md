@@ -21,18 +21,22 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Six releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Seven releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
-fix), 2026.12.17.1920 and 2026.12.24.1435 (the latest, 2026-12-24). The addon has been listed in
+fix), 2026.12.17.1920, 2026.12.24.1435 and 2026.12.26.0130 (scheduled macros; the latest,
+2026-12-26). The addon has been listed in
 Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
 2026-12-23, owner).
 
-**Now (2026-12-26, owner):** the next release ships scheduled macros (section 7, item x) and goes
-out before anything of the Get packs window (section 1a, item a) is merged. It waits on in-game
-sessions AU and AV (`docs/in-game-tests.md`) and the full security audit from commit `11a9624`
-(scheduled macros, built after 2026.12.24.1435, added new untrusted inputs). After it, the Get packs
-window is built, with a second full audit before its own release.
+**Now (2026-12-26, owner):** scheduled macros (section 7, item x) are released, after a full security
+audit and a short in-game check. In-game sessions AU and AV (`docs/in-game-tests.md`) are still to run
+in full. Next, the Get packs window (section 1a, item a) is built, with a second full audit before its
+own release, from commit `cc37d73`.
+
+**Waiting on Microsoft:** its engine flagged 2026.12.26.0130's DLL on VirusTotal, likely by mistake
+(`docs/security-findings.md`, the end of the Scan log). The owner reports it. Once Microsoft has
+answered, click **Reanalyze** on the VirusTotal report and update the note in the release text.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -244,7 +248,7 @@ pack for an event, raid, whatever."
   2. **The addon's Get packs window:** open. Its design was settled with the owner on 2026-12-26
      ([PR #350](https://github.com/Marthisdil/GW2_Chat_Messages/pull/350); `docs/design.md`, "Macro
      pack library", "The Get packs window" and "Updates"). It's built in three pull requests, and
-     starts after the scheduled macros release.
+     can start now: scheduled macros are out (2026.12.26.0130).
   3. **Ratings and sharing from the game:** open.
 - **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
 
