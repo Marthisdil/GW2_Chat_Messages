@@ -1,0 +1,594 @@
+{
+ "format": 1,
+ "updated": "2026-12-26T10:58:47Z",
+ "packs": [
+  {
+   "id": "end-of-dragons",
+   "name": "End of Dragons",
+   "description": "Callouts for the metas of Cantha, up to the Battle for the Jade Sea with Soo-Won.",
+   "type": "metas",
+   "language": "en",
+   "tags": [
+    "eod",
+    "cantha",
+    "soo-won",
+    "the battle for the jade sea",
+    "aetherblade assault",
+    "kaineng blackout",
+    "gang war",
+    "aspenwood",
+    "the jade crisis",
+    "club canach"
+   ],
+   "author": "Chat Messages",
+   "version": 2,
+   "added": "2026-12-25T21:01:40Z",
+   "updated": "2026-12-26T00:53:11Z",
+   "official": true,
+   "machine_translated": false,
+   "size": 19318,
+   "sha256": "c6487f691f82ab17bc04c11d1431b1b2cbf778873e61c41e44a01cc941e32014",
+   "folders": 1,
+   "chains": 7,
+   "macros": 37,
+   "game_modes": [],
+   "needs_advanced": false,
+   "export_format": 2,
+   "tree": {
+    "chains": [
+     [
+      "f",
+      "End of Dragons",
+      [
+       [
+        "c",
+        "Seitung Province: Aetherblade Assault",
+        [
+         "Formup",
+         "Three fronts",
+         "Renyak",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "New Kaineng City: Kaineng Blackout",
+        [
+         "Formup",
+         "Power zones",
+         "Labs",
+         "Breakers",
+         "Power plant",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "The Echovald Wilds: Gang War",
+        [
+         "Formup",
+         "Outposts",
+         "Junkyard",
+         "Prototype XJ-1",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "The Echovald Wilds: Aspenwood",
+        [
+         "Formup",
+         "Turtles",
+         "Exterior",
+         "Courtyard and interior",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Dragon's End: The Battle for the Jade Sea",
+        [
+         "Formup",
+         "Gather",
+         "Escorts",
+         "Outbreaks",
+         "Crystals",
+         "Soo-Won",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Gyala Delve: The Jade Crisis",
+        [
+         "Formup",
+         "Jadepillar",
+         "Caves",
+         "Jade Pools",
+         "The Deep",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Arborstone: Club Canach",
+        [
+         "Formup",
+         "Moa race",
+         "Coins",
+         "Thanks"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   "maps": [
+    {
+     "id": 1422,
+     "name": "Dragon's End"
+    },
+    {
+     "id": 1428,
+     "name": "Arborstone"
+    },
+    {
+     "id": 1438,
+     "name": "New Kaineng City"
+    },
+    {
+     "id": 1442,
+     "name": "Seitung Province"
+    },
+    {
+     "id": 1452,
+     "name": "The Echovald Wilds"
+    },
+    {
+     "id": 1490,
+     "name": "Gyala Delve"
+    }
+   ]
+  },
+  {
+   "id": "end-of-dragons-de",
+   "name": "End of Dragons (DE)",
+   "description": "Callouts for the metas of Cantha, up to the Battle for the Jade Sea with Soo-Won.",
+   "type": "metas",
+   "language": "de",
+   "tags": [
+    "eod",
+    "cantha",
+    "soo-won",
+    "the battle for the jade sea",
+    "aetherblade assault",
+    "kaineng blackout",
+    "gang war",
+    "aspenwood",
+    "the jade crisis",
+    "club canach"
+   ],
+   "author": "Chat Messages",
+   "version": 2,
+   "added": "2026-12-25T21:01:40Z",
+   "updated": "2026-12-26T00:53:11Z",
+   "official": true,
+   "machine_translated": true,
+   "size": 20119,
+   "sha256": "a5f3c24921ab638d2c045d47cc2ac031dcc502061d8d5b2ffb8903eabf5ef208",
+   "folders": 1,
+   "chains": 7,
+   "macros": 37,
+   "game_modes": [],
+   "needs_advanced": false,
+   "export_format": 2,
+   "tree": {
+    "chains": [
+     [
+      "f",
+      "End of Dragons (DE)",
+      [
+       [
+        "c",
+        "Provinz Seitung: Ätherklingen-Angriff",
+        [
+         "Sammeln",
+         "Drei Fronten",
+         "Renyak",
+         "Danke"
+        ]
+       ],
+       [
+        "c",
+        "Stadt Neu-Kaineng: Kaineng-Energieausfall",
+        [
+         "Sammeln",
+         "Stromzonen",
+         "Labore",
+         "Sicherungen",
+         "Kraftwerk",
+         "Danke"
+        ]
+       ],
+       [
+        "c",
+        "Die Echowald-Wildnis: Bandenkrieg",
+        [
+         "Sammeln",
+         "Außenposten",
+         "Schrottplatz",
+         "Prototyp XJ-1",
+         "Danke"
+        ]
+       ],
+       [
+        "c",
+        "Die Echowald-Wildnis: Espenwald",
+        [
+         "Sammeln",
+         "Siege Turtles",
+         "Außen",
+         "Hof und Inneres",
+         "Danke"
+        ]
+       ],
+       [
+        "c",
+        "Drachen-Ende: Die Schlacht ums Jademeer",
+        [
+         "Sammeln",
+         "Treffen",
+         "Eskorten",
+         "Ausbrüche",
+         "Kristalle",
+         "Soo-Won",
+         "Danke"
+        ]
+       ],
+       [
+        "c",
+        "Gyala-Senke: Die Jadekrise",
+        [
+         "Sammeln",
+         "Jadesäulen-Punkt",
+         "Höhlen",
+         "Jadebecken",
+         "Die Tiefe",
+         "Danke"
+        ]
+       ],
+       [
+        "c",
+        "Arborstein: Canachs Klub",
+        [
+         "Sammeln",
+         "Moa-Rennen",
+         "Münzen",
+         "Danke"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   "maps": [
+    {
+     "id": 1422,
+     "name": "Dragon's End"
+    },
+    {
+     "id": 1428,
+     "name": "Arborstone"
+    },
+    {
+     "id": 1438,
+     "name": "New Kaineng City"
+    },
+    {
+     "id": 1442,
+     "name": "Seitung Province"
+    },
+    {
+     "id": 1452,
+     "name": "The Echovald Wilds"
+    },
+    {
+     "id": 1490,
+     "name": "Gyala Delve"
+    }
+   ]
+  },
+  {
+   "id": "world-bosses",
+   "name": "World bosses",
+   "description": "Callouts for the core world bosses, from the Shadow Behemoth to Tequatl, Triple Trouble and the Karka Queen.",
+   "type": "metas",
+   "language": "en",
+   "tags": [
+    "world boss",
+    "shadow behemoth",
+    "fire elemental",
+    "great jungle wurm",
+    "svanir shaman chief",
+    "modniir ulgoth",
+    "taidha covington",
+    "the shatterer",
+    "megadestroyer",
+    "golem mark ii",
+    "claw of jormag",
+    "triple trouble",
+    "tequatl",
+    "karka queen"
+   ],
+   "author": "Chat Messages",
+   "version": 2,
+   "added": "2026-12-25T21:01:40Z",
+   "updated": "2026-12-26T00:53:11Z",
+   "official": true,
+   "machine_translated": false,
+   "size": 32735,
+   "sha256": "144452f390c94bd18bbf5209d3d585ef908f5e79e763978d19dcbfc32f4e0bef",
+   "folders": 1,
+   "chains": 13,
+   "macros": 59,
+   "game_modes": [],
+   "needs_advanced": false,
+   "export_format": 2,
+   "tree": {
+    "chains": [
+     [
+      "f",
+      "World bosses",
+      [
+       [
+        "c",
+        "Queensdale: Shadow Behemoth",
+        [
+         "Formup",
+         "Portals",
+         "Fight",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Metrica Province: Fire Elemental",
+        [
+         "Formup",
+         "Fight",
+         "Embers",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Caledon Forest: Great Jungle Wurm",
+        [
+         "Formup",
+         "Husks",
+         "Fight",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Wayfarer Foothills: Svanir Shaman Chief",
+        [
+         "Formup",
+         "Fight",
+         "Goliath",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Harathi Hinterlands: Modniir Ulgoth",
+        [
+         "Formup",
+         "Beasts and hands",
+         "Fight",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Bloodtide Coast: Taidha Covington",
+        [
+         "Formup",
+         "Fight",
+         "Reel",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Blazeridge Steppes: The Shatterer",
+        [
+         "Formup",
+         "Turrets",
+         "Breakbar",
+         "Crystals",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Mount Maelstrom: Megadestroyer",
+        [
+         "Formup",
+         "Fight",
+         "Lava adds",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Mount Maelstrom: Golem Mark II",
+        [
+         "Formup",
+         "Fight",
+         "Bites",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Frostgorge Sound: Claw of Jormag",
+        [
+         "Formup",
+         "Phase 1: ice wall",
+         "Phase 2: golems",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Bloodtide Coast: Triple Trouble",
+        [
+         "Formup",
+         "Escort",
+         "Crimson",
+         "Amber",
+         "Cobalt",
+         "Sync",
+         "Heads",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Sparkfly Fen: Tequatl the Sunless",
+        [
+         "Formup",
+         "Fight",
+         "Bone wall",
+         "Defense",
+         "Burn",
+         "Thanks"
+        ]
+       ],
+       [
+        "c",
+        "Southsun Cove: Karka Queen",
+        [
+         "Formup",
+         "Settlements",
+         "Fight",
+         "Thanks"
+        ]
+       ]
+      ]
+     ]
+    ]
+   },
+   "maps": [
+    {
+     "id": 15,
+     "name": "Queensdale"
+    },
+    {
+     "id": 17,
+     "name": "Harathi Hinterlands"
+    },
+    {
+     "id": 20,
+     "name": "Blazeridge Steppes"
+    },
+    {
+     "id": 28,
+     "name": "Wayfarer Foothills"
+    },
+    {
+     "id": 30,
+     "name": "Frostgorge Sound"
+    },
+    {
+     "id": 34,
+     "name": "Caledon Forest"
+    },
+    {
+     "id": 35,
+     "name": "Metrica Province"
+    },
+    {
+     "id": 39,
+     "name": "Mount Maelstrom"
+    },
+    {
+     "id": 53,
+     "name": "Sparkfly Fen"
+    },
+    {
+     "id": 73,
+     "name": "Bloodtide Coast"
+    },
+    {
+     "id": 873,
+     "name": "Southsun Cove"
+    }
+   ]
+  },
+  {
+   "id": "guild-evening",
+   "name": "Guild evening",
+   "description": "Greetings and reminders for a guild night, sent on a schedule.",
+   "type": "guild",
+   "language": "en",
+   "tags": [
+    "guild",
+    "reminders"
+   ],
+   "author": "A made-up guild",
+   "version": 1,
+   "added": "2026-12-20T18:00:00Z",
+   "updated": "2026-12-20T18:00:00Z",
+   "official": false,
+   "machine_translated": false,
+   "size": 2048,
+   "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+   "folders": 3,
+   "chains": 0,
+   "macros": 4,
+   "game_modes": [
+    "wvw"
+   ],
+   "needs_advanced": true,
+   "export_format": 3,
+   "min_addon": "2026.12.26.0130",
+   "maps": [
+    {
+     "id": 38,
+     "name": "Eternal Battlegrounds"
+    }
+   ],
+   "tree": {
+    "library": [
+     [
+      "f",
+      "Guild evening",
+      [
+       "Hello",
+       "Goodbye"
+      ]
+     ]
+    ],
+    "scheduled": [
+     [
+      "f",
+      "Guild evening",
+      [
+       [
+        "f",
+        "Reminders",
+        [
+         "Boss 2",
+         "Boss 10"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

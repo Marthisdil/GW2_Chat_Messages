@@ -65,6 +65,7 @@ void RunLicencesTests();
 void RunScreenshotModeTests();
 void RunCharPickerTests();
 void RunChatLookTests();
+void RunPackLibraryTests();
 void RunPackMarkTests();
 void RunHttpTests();
 
@@ -132,6 +133,7 @@ int main()
     RunScreenshotModeTests();
     RunCharPickerTests();
     RunChatLookTests();
+    RunPackLibraryTests();
     RunPackMarkTests();
     RunHttpTests();
     std::printf("%d checks, %d failures\n", g_TestChecks, g_TestFailures);
