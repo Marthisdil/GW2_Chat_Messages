@@ -90,6 +90,8 @@ around it.
    It prints a summary by check name. The full output is in `build\audit\clang-tidy.txt` and
    `build\audit\clangd.txt`, and every finding on one line in `build\audit\findings.txt`. Exit
    code 0 = nothing found, 1 = findings to review, 2 = it couldn't run.
+   It checks several files at once: one per processor on GitHub, and on a PC half of the
+   processors at low priority, so a game can go on running. `-Jobs <n>` sets the number.
 2. Note the usage before the scan (`/usage`).
 3. Run the **claude-security** scan of the area: ask Claude, in this project, *"Run the
    claude-security scan of area A (whole) following docs/security-review.md and

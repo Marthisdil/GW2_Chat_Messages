@@ -339,7 +339,7 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   the same branch, and put the result in the PR body ("Code review (medium): 2 findings fixed" or
   "none"), next to the audit line. Docs-only PRs get neither.
 - **Wait for CI (owner, 2026-11-25):** never ask whether a PR is merged while its CI is still
-  running or failing. All green: ask. Still running (normal runs take 7-12 minutes): say so and
+  running or failing. All green: ask. Still running (a normal run takes about 13 minutes): say so and
   check again when the user asks. Failing: fix it on the branch first. CI runs once per PR
   commit and skips a PR that only changes docs (owner, 2026-12-10; `CHANGELOG.md` and
   `docs/macros.schema.json` still run it; the list is in `build.yml`): with no run, there's
