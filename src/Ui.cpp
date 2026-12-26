@@ -3776,6 +3776,9 @@ namespace
         DrawSectionNode(chains, look, [&] {
             if (ImGui::MenuItem(T("New chain"))) AskNewName(ENameMode::NewChain, chains.Id);
             if (ImGui::MenuItem(T("New folder for chains"))) AskNewName(ENameMode::NewFolder, chains.Id);
+            if (ImGui::MenuItem(T("Get packs..."))) OpenPacks();
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Find ready-made macros and chains in the macro pack library.\n"
+                                                                  "Opening it downloads the library's list."));
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
             ImGui::Separator();
             DrawSectionSortItems(chains);
@@ -6913,6 +6916,24 @@ namespace
         if (ImGui::Button(T("New folder"))) AskNewName(ENameMode::NewFolder, kScheduledNodeId);
     }
 
+    // Whose a marked folder is, as CC BY asks. The names come from a file: drawn as a "%s" argument only.
+    std::string PackCredit(const PackMark::Mark& aMark)
+    {
+        return Fmt(T("From the macro pack library: %s by %s, version %d (CC BY 4.0)"), aMark.Name.empty() ? aMark.Id.c_str() : aMark.Name.c_str(),
+                   aMark.Author.empty() ? T("unknown") : aMark.Author.c_str(), aMark.Version);
+    }
+
+    // The credit in a marked folder's details, with the way to its pack.
+    void DrawPackCredit(const PackMark::Mark& aMark)
+    {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+        ImGui::TextWrapped("%s", PackCredit(aMark).c_str());
+        ImGui::PopStyleColor();
+        if (ImGui::SmallButton(T("Show in Get packs"))) OpenPacks(aMark.Id);
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Opens the Get packs window on this pack: what's in it, and how to report a problem with it."));
+    }
+
     void DrawDetails()
     {
         Node* node = s_Tree.Find(s_SelectedId);
@@ -6967,6 +6988,7 @@ namespace
                 if (SectionOf(*node) == ESection::Library) DrawFavouriteRow(*node);
             }
             DrawFolderColourRow(*node);
+            if (node->Pack) DrawPackCredit(*node->Pack);
             DrawFilters(*node);
             ImGui::Spacing();
             UiFont::Row newRow;
@@ -7050,13 +7072,6 @@ namespace
     int                   s_MenuIdleSec  = 0;     // "Close it after N idle seconds", 0 = never
     bool                  s_MenuLock     = false; // "Keep it here"
     QuickWindow::Spot     s_MenuSpot;             // the remembered spot
-
-    // Whose a marked folder is, as CC BY asks. The names come from a file: drawn as a "%s" argument only.
-    std::string PackCredit(const PackMark::Mark& aMark)
-    {
-        return Fmt(T("From the macro pack library: %s by %s, version %d (CC BY 4.0)"), aMark.Name.empty() ? aMark.Id.c_str() : aMark.Name.c_str(),
-                   aMark.Author.empty() ? T("unknown") : aMark.Author.c_str(), aMark.Version);
-    }
 
     // A macro's hover preview: its note (grey), then up to kPreviewLines lines with their channels.
     // aInactive adds the line saying it isn't set for this map (the quick menu; clicking sends it).
@@ -12258,6 +12273,9 @@ namespace
                                  "addon's options page can add them again."));
             ImGui::Spacing();
         }
+        ImGui::TextWrapped("%s", T("Want ready-made macros? Import and export > Get packs... has chains for meta events and world "
+                                   "bosses, and packs from other players."));
+        ImGui::Spacing();
         ImGui::TextWrapped(T("Take a short tour of the library window? It points at each part, one step at a time "
                            "(%zu steps). You can stop at any time, and take it again from the addon's options page."),
                            Welcome::Steps().size());
