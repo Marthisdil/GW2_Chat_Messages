@@ -114,6 +114,8 @@ std::shared_ptr<const PackMark::Mark> PackMark::FromJson(const nlohmann::json& a
     return mark;
 }
 
+std::vector<std::string> PackMark::Fields() { return {"id", "version", "name", "author"}; }
+
 nlohmann::json PackMark::ToJson(const Mark& aMark)
 {
     return {{"id", aMark.Id}, {"version", aMark.Version}, {"name", aMark.Name}, {"author", aMark.Author}};

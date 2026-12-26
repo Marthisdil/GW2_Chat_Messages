@@ -159,6 +159,7 @@ namespace
             aItem.Hotkey = {};
             if (aItem.Favourite) favourites++;
             aItem.Favourite = false;
+            aItem.Pack.reset(); // without a word: the packs repository writes the pack's own
             if (HasUnknownColour(aItem)) { colours++; aItem.Colour.clear(); }
             drop(aItem.Extra);
             drop(aItem.Schedule.Extra);

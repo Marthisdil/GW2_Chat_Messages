@@ -291,8 +291,24 @@ namespace
     }
 }
 
+namespace
+{
+    // A code has no room for the library pack a folder came from.
+    void TestNoPackMark()
+    {
+        Tree t;
+        Node* folder = t.AddFolder(nullptr, "Pack").Target;
+        folder->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{"end-of-dragons", 2, "Name", "Author"});
+        Node* inner = t.AddFolder(folder, "Inner").Target;
+        inner->Pack = folder->Pack;
+        CHECK(t.AddMacro(inner, "Hello").Ok);
+        CHECK(PayloadOf(Exchange::ShareCodeText(*folder)).dump().find("\"pack\"") == std::string::npos);
+    }
+}
+
 void RunShareCodeTests()
 {
+    TestNoPackMark();
     TestBase64();
     TestIsCode();
     TestDamaged();

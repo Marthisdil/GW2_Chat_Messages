@@ -1010,6 +1010,8 @@ static void TestSourceNote()
 
     // Only the addon's own sentence (English or the active language); a user's own line with a time isn't.
     CHECK(IsSourceLine(blish));
+    CHECK(SourceNoteLine(ESource::PackLibrary, when) == "Imported 2026-12-05 23:41 UTC from the macro pack library.");
+    CHECK(NoteWithSource(SourceNoteLine(ESource::PackLibrary, when) + "\nTheirs.", blish) == blish + "\nTheirs.");
     CHECK(IsSourceLine(SourceNoteLine(ESource::Unknown, when)));
     CHECK(!IsSourceLine("Raid starts 2026-12-10 20:00 UTC"));
     CHECK(!IsSourceLine("Imported 2026-12-05 23:41 UTC from the guild bank."));
@@ -1082,8 +1084,107 @@ static void TestSourceNote()
     CHECK(FromRawText("x", "/s hi").Kind == ESource::TextFile);
 }
 
+namespace
+{
+    nlohmann::json MarkJson(const char* aId, int aVersion)
+    {
+        return {{"id", aId}, {"version", aVersion}, {"name", "Name"}, {"author", "Author"}};
+    }
+
+    bool Marked(const Node* aNode, const char* aId, int aVersion)
+    {
+        return aNode && aNode->Pack && aNode->Pack->Id == aId && aNode->Pack->Version == aVersion;
+    }
+
+    // One folder at the top of each section, with a folder "Inner" inside the library's.
+    nlohmann::json PackFile()
+    {
+        Tree t;
+        Node* top = t.AddFolder(nullptr, "Pack").Target;
+        AddM(t, t.AddFolder(top, "Inner").Target, "Hello", "hi");
+        t.AddChain(t.AddFolder(&t.Chains(), "Pack").Target, "Steps");
+        AddM(t, t.AddFolder(&t.Scheduled(), "Pack").Target, "Later", "hi");
+        return ExportJson({top, &t.Chains(), &t.Scheduled()});
+    }
+
+    void TestPackMarkRead()
+    {
+        nlohmann::json file = PackFile();
+        file["pack"] = MarkJson("end-of-dragons", 2);
+        file["root"]["children"][0]["pack"] = MarkJson("older", 1);
+        file["root"]["children"][0]["children"][0]["pack"] = MarkJson("inside", 3);
+        const Package p = Pkg(file.dump());
+        CHECK(p.Warnings.empty());
+        for (const ESection s : {ESection::Library, ESection::Chains, ESection::Scheduled})
+            CHECK(Marked(p.Items.Top(s).Children[0].get(), "end-of-dragons", 2));
+        CHECK(Marked(p.Items.Root().Children[0]->Children[0].get(), "inside", 3)); // further down: its own
+        CHECK(!p.Items.Chains().Children[0]->Children[0]->Pack);                   // the chain
+
+        // One that isn't valid says nothing and takes nothing else away.
+        file["pack"] = MarkJson("Not An Id", 2);
+        const Package bad = Pkg(file.dump());
+        CHECK(bad.Warnings.empty() && Marked(bad.Items.Root().Children[0].get(), "older", 1));
+        CHECK(!bad.Items.Chains().Children[0]->Pack && Tree::CountDescendants(bad.Items.Root()) == 3);
+
+        // It means one folder: with two there's no telling which, and a chain or macro has none.
+        file["pack"] = MarkJson("end-of-dragons", 2);
+        file["root"]["children"].push_back({{"type", "folder"}, {"name", "Two"}, {"children", nlohmann::json::array()}});
+        const Package two = Pkg(file.dump());
+        CHECK(Marked(two.Items.Root().Children[0].get(), "older", 1) && !two.Items.Root().Children[1]->Pack);
+        CHECK(Marked(two.Items.Chains().Children[0].get(), "end-of-dragons", 2));
+    }
+
+    void TestPackMarkImport()
+    {
+        nlohmann::json file = PackFile();
+        file["pack"] = MarkJson("end-of-dragons", 2);
+        file["root"]["children"][0]["children"][0]["pack"] = MarkJson("inside", 3);
+        const Package p = Pkg(file.dump());
+        const auto import = [&p](Tree& aTree, EChoice aChoice) {
+            Options o;
+            o.FolderConflict = aChoice;
+            Apply(aTree, aTree.Root(), BuildPlan(aTree, aTree.Root(), p.Items, o), o);
+        };
+        Tree t;
+        import(t, EChoice::Rename); // new
+        for (const ESection s : {ESection::Library, ESection::Chains, ESection::Scheduled})
+            CHECK(Marked(t.Top(s).Children[0].get(), "end-of-dragons", 2));
+        CHECK(Marked(Child(*t.Root().Children[0], "Inner", ENodeType::Folder), "inside", 3));
+        import(t, EChoice::Rename); // "Pack (2)"
+        CHECK(Marked(Child(t.Root(), "Pack (2)", ENodeType::Folder), "end-of-dragons", 2));
+
+        // Replaced: the pack's. Merged into: the player's folder stays theirs, marked or not.
+        Tree replaced;
+        replaced.AddFolder(nullptr, "Pack");
+        import(replaced, EChoice::Replace);
+        CHECK(replaced.Root().Children.size() == 1 && Marked(replaced.Root().Children[0].get(), "end-of-dragons", 2));
+        Tree merged;
+        Node* own = merged.AddFolder(nullptr, "Pack").Target;
+        import(merged, EChoice::Merge);
+        CHECK(merged.Root().Children.size() == 1 && !own->Pack && own->Children.size() == 1);
+        own->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{"older", 1, "", ""});
+        import(merged, EChoice::Merge);
+        CHECK(Marked(own, "older", 1));
+    }
+
+    void TestPackMarkExport()
+    {
+        Tree t;
+        Node* folder = t.AddFolder(nullptr, "Pack").Target;
+        folder->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{"end-of-dragons", 2, "Name", "Author"});
+        Node* macro = AddM(t, folder, "Hello", "hi");
+        CHECK(ExportJson({folder})["root"]["children"][0]["pack"] == MarkJson("end-of-dragons", 2));
+        Pick pick;
+        SetPicked(pick, *macro, true);
+        CHECK(ExportPickedJson(t, pick)["root"]["children"][0]["pack"] == MarkJson("end-of-dragons", 2));
+    }
+}
+
 void RunExchangeTests()
 {
+    TestPackMarkRead();
+    TestPackMarkImport();
+    TestPackMarkExport();
     TestSourceNote();
     TestFolderFilterImport();
     TestExportPick();

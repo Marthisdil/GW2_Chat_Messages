@@ -82,6 +82,10 @@
       "maxItems": 10,
       "uniqueItems": true,
       "items": { "$ref": "#/definitions/id" }
+    },
+    "pack": {
+      "description": "Exports only: the pack of the macro pack library this file is. An import puts it on the one folder at the top of each section.",
+      "allOf": [{ "$ref": "#/definitions/packMark" }]
     }
   },
   "allOf": [
@@ -207,6 +211,10 @@
           "type": "string",
           "pattern": "^[a-z0-9_-]{1,24}$",
           "examples": ["red", "orange", "yellow", "green", "teal", "blue", "purple", "pink"]
+        },
+        "pack": {
+          "description": "Folders only: the pack of the macro pack library it came from. Ignored on anything else.",
+          "allOf": [{ "$ref": "#/definitions/packMark" }]
         },
         "game_modes": {
           "description": "Where it's active. Left out (or empty): in every game mode. A folder's or chain's filter also limits everything inside it.",
@@ -383,6 +391,23 @@
       "type": "string",
       "maxLength": 1000,
       "pattern": "^[^\\n]*(\\n[^\\n]*){0,9}$"
+    },
+    "packMark": {
+      "description": "A pack of the macro pack library (https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/). An id or version that isn't valid makes the addon ignore the whole object.",
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": {
+        "id": {
+          "description": "The pack's id. It also can't end in \"-v\" and digits, or be a device name of Windows (\"con\").",
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 60,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "version": { "type": "integer", "minimum": 1, "maximum": 999999999 },
+        "name": { "description": "The pack's name, for the credit.", "type": "string", "maxLength": 240 },
+        "author": { "description": "Who made it, for the credit.", "type": "string", "maxLength": 240 }
+      }
     },
     "knownChannel": {
       "description": "\"current\" types into whichever channel the game's chat is on. \"team\" is /team, \"guild\" the represented guild, \"guild1\" to \"guild6\" the guild slots.",

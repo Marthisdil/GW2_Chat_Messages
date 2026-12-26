@@ -91,6 +91,7 @@ namespace Exchange
         Library,   // someone's whole library (macros.json)
         BlishHud,  // Blish HUD Chat Shorts (macros.db)
         ShareCode, // a pasted share code
+        PackLibrary, // the macro pack library (Get packs)
     };
 
     struct Package // NOLINT(bugprone-exception-escape): SEC-030, accepted (MSVC set move allocates)
@@ -106,7 +107,8 @@ namespace Exchange
     };
 
     // Our export format or a whole macros.json. A trash bin in it is never imported (a warning
-    // says so).
+    // says so). A library pack's mark at the file's top level ("pack") goes on the one plain folder at the
+    // top of each section, over a mark that folder has; one that isn't valid is ignored.
     Package FromJsonText(const std::string& aText);
     // Raw text (one row per chat line) as one macro called aName.
     Package FromRawText(const std::string& aName, const std::string& aText);

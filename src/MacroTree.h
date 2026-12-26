@@ -15,6 +15,7 @@
 #include <nlohmann/json_fwd.hpp>
 
 #include "Hotkey.h"
+#include "PackMark.h"
 #include "Schedule.h"
 
 namespace MacroTree
@@ -116,6 +117,9 @@ namespace MacroTree
         // colour. A key this version doesn't know (a newer version's) is kept and saved as it is.
         // Read and written on any node, so a newer version's macro colour isn't lost.
         std::string Colour;
+        // Plain folders (not a chain, not a macro): the pack of the macro pack library it came from, or
+        // null. Untrusted text, and no proof (PackMark.h). Saved as "pack". Never changed in place.
+        std::shared_ptr<const PackMark::Mark> Pack;
         std::string Name;          // folder name or macro title
         Node*       Parent = nullptr;
 
@@ -239,7 +243,7 @@ namespace MacroTree
     // The field names this build reads and writes in each object of macros.json and exports (any
     // other is a newer version's: Extra). tests/SchemaTests.cpp checks docs/macros.schema.json
     // against them. Item: a folder, chain or macro.
-    enum class ESavedObject : uint8_t { File, Root, Chains, Scheduled, Item, Schedule, Line, TrashItem };
+    enum class ESavedObject : uint8_t { File, Root, Chains, Scheduled, Item, Pack, Schedule, Line, TrashItem };
     std::vector<std::string> SavedFields(ESavedObject aObject);
 
     // One folder (with everything inside) or macro, in the macros.json format. Used by export.
