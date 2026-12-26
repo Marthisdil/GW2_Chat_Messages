@@ -60,6 +60,36 @@ namespace
         CHECK(!l.t.Restore(5, ERestoreTo::TopLevel).Ok);
     }
 
+    void TestCopyToTrash()
+    {
+        Lib l;
+        l.gors->Hotkey.Key = 'K';
+        l.gors->Favourite  = true;
+        l.gors->LinkFile   = "a.txt";
+        l.gors->Note       = "Mine";
+        l.t.Pin(l.gors->Id);
+        CHECK(l.t.CopyToTrash(*l.gors, "t").Ok);
+        CHECK(l.wing->Children.size() == 2 && l.gors->Favourite && l.t.IsPinned(l.gors->Id) && !l.gors->Hotkey.Empty()); // untouched
+        CHECK(l.t.Trash().size() == 1);
+        const Node& copy = *l.t.Trash()[0].Item;
+        CHECK(copy.Id != l.gors->Id && !copy.Parent && copy.Name == "Gorseval" && copy.Note == "Mine" && copy.Lines.size() == 1);
+        CHECK(copy.Hotkey.Empty() && !copy.Favourite && copy.LinkFile.empty());
+        CHECK(Tree::FromPathText(l.t.Trash()[0]) == "Raids > Wing 3" && l.t.Trash()[0].DeletedAt == "t");
+        // Restored, it's right behind the original.
+        CHECK(l.t.Restore(0, ERestoreTo::Original).Ok);
+        CHECK(l.wing->Children.size() == 3 && l.wing->Children[1]->Name == "Gorseval (2)");
+
+        // A folder: itself, not what's in it, and not which pack it is. The trees' top nodes: refused.
+        l.wing->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{"end-of-dragons", 1, "", ""});
+        l.wing->MapIds = {15};
+        CHECK(l.t.CopyToTrash(*l.wing, "t").Ok && l.t.Trash().size() == 1);
+        CHECK(l.t.Trash()[0].Item->Children.empty() && l.t.Trash()[0].Item->MapIds == std::vector<int>{15} && !l.t.Trash()[0].Item->Pack);
+        CHECK(!l.t.CopyToTrash(l.t.Root(), "t").Ok && !l.t.CopyToTrash(l.t.Chains(), "t").Ok);
+        // A chain's macro goes to its section's bin.
+        Node* chain = l.t.AddChain(nullptr, "Chain").Target;
+        CHECK(chain && l.t.CopyToTrash(*l.t.AddMacro(chain, "Step").Target, "t").Ok && l.t.Trash()[0].From == ESection::Chains);
+    }
+
     void TestMissingFolder()
     {
         Lib l;
@@ -197,6 +227,7 @@ namespace
 
 void RunTrashTests()
 {
+    TestCopyToTrash();
     TestMoveAndRestore();
     TestMissingFolder();
     TestNameTaken();

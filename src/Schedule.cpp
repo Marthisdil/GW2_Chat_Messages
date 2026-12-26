@@ -117,6 +117,19 @@ namespace Schedule
         return !s.Hours || (InDay(s.From) && InDay(s.To) && s.From != s.To);
     }
 
+    bool SameTimes(const Setting& a, const Setting& b)
+    {
+        if (a.Kind != b.Kind || a.UsesDays() != b.UsesDays()) return false;
+        if (a.UsesDays())
+        {
+            if (a.Days != b.Days) return false;
+            if (a.Days == EDays::Chosen && (a.DayMask & D_All) != (b.DayMask & D_All)) return false;
+        }
+        if (a.Kind == EKind::At) return a.At == b.At;
+        if (a.Kind != EKind::Every) return a.UnknownKind == b.UnknownKind;
+        return a.EveryMin == b.EveryMin && a.Times == b.Times && (!a.Hours || (a.From == b.From && a.To == b.To));
+    }
+
     const std::vector<std::string>& Fields()
     {
         static const std::vector<std::string> fields = {"kind", "every_min", "times", "from", "to", "at", "days"};

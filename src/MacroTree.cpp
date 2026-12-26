@@ -1465,6 +1465,36 @@ namespace MacroTree
                 if (c->IsFolder() && !c->IsChain()) SortChildren(*c, true);
     }
 
+    namespace
+    {
+        // A node's own fields, without its children or parent (TreeCopier links those; CopyToTrash leaves them out).
+        std::unique_ptr<MacroTree::Node> CopyFields(const MacroTree::Node& aSrc, MacroTree::Node* aParent)
+        {
+            auto n = std::make_unique<MacroTree::Node>();
+            n->Id          = aSrc.Id;
+            n->Type        = aSrc.Type;
+            n->Favourite   = aSrc.Favourite;
+            n->Colour      = aSrc.Colour;
+            n->Pack        = aSrc.Pack;
+            n->Name        = aSrc.Name;
+            n->Parent      = aParent;
+            n->Expanded    = aSrc.Expanded;
+            n->GameModes   = aSrc.GameModes;
+            n->MapIds      = aSrc.MapIds;
+            n->Lines       = aSrc.Lines;
+            n->LinkFile    = aSrc.LinkFile;
+            n->Hotkey      = aSrc.Hotkey;
+            n->CooldownSec = aSrc.CooldownSec;
+            n->Note        = aSrc.Note;
+            n->RandomLine  = aSrc.RandomLine;
+            n->Chain       = aSrc.Chain;
+            n->Schedule    = aSrc.Schedule; // its Extra is shared too
+            n->Extra       = aSrc.Extra; // shared and never changed
+            n->Children.reserve(aSrc.Children.size());
+            return n;
+        }
+    }
+
     // --- Trash bin ---------------------------------------------------------------------------
 
     Result Tree::MoveToTrash(Node& aNode, const std::string& aWhen)
@@ -1484,6 +1514,29 @@ namespace MacroTree
         t.Item = std::move(siblings[t.FromIndex]);
         siblings.erase(siblings.begin() + static_cast<std::ptrdiff_t>(t.FromIndex));
         t.Item->Parent = nullptr;
+        m_Trash.insert(m_Trash.begin(), std::move(t));
+        return {};
+    }
+
+    Result Tree::CopyToTrash(const Node& aNode, const std::string& aWhen)
+    {
+        if (!aNode.Parent) return Result::Fail(TR("The top level can't be deleted."));
+        auto copy = CopyFields(aNode, nullptr);
+        copy->Id        = NewId();
+        copy->Favourite = false;
+        copy->Hotkey    = {};
+        copy->LinkFile.clear();
+        copy->Pack.reset();
+        TrashItem t;
+        t.From = SectionOf(aNode);
+        for (const Node* n = aNode.Parent; n && n->Parent; n = n->Parent)
+        {
+            t.FromIds.insert(t.FromIds.begin(), n->Id);
+            t.FromNames.insert(t.FromNames.begin(), n->Name);
+        }
+        t.FromIndex = IndexInParent(aNode) + 1;
+        t.DeletedAt = aWhen;
+        t.Item      = std::move(copy);
         m_Trash.insert(m_Trash.begin(), std::move(t));
         return {};
     }
@@ -1934,36 +1987,6 @@ bool MacroTree::FiltersOverlap(const Node& aA, const Node& aB)
     std::vector<int> both;
     std::set_intersection(a.Maps.begin(), a.Maps.end(), b.Maps.begin(), b.Maps.end(), std::back_inserter(both));
     return !both.empty();
-}
-
-namespace
-{
-    // A node's own fields, without its children or parent (TreeCopier links those).
-    std::unique_ptr<MacroTree::Node> CopyFields(const MacroTree::Node& aSrc, MacroTree::Node* aParent)
-    {
-        auto n = std::make_unique<MacroTree::Node>();
-        n->Id          = aSrc.Id;
-        n->Type        = aSrc.Type;
-        n->Favourite   = aSrc.Favourite;
-        n->Colour      = aSrc.Colour;
-        n->Pack        = aSrc.Pack;
-        n->Name        = aSrc.Name;
-        n->Parent      = aParent;
-        n->Expanded    = aSrc.Expanded;
-        n->GameModes   = aSrc.GameModes;
-        n->MapIds      = aSrc.MapIds;
-        n->Lines       = aSrc.Lines;
-        n->LinkFile    = aSrc.LinkFile;
-        n->Hotkey      = aSrc.Hotkey;
-        n->CooldownSec = aSrc.CooldownSec;
-        n->Note        = aSrc.Note;
-        n->RandomLine  = aSrc.RandomLine;
-        n->Chain       = aSrc.Chain;
-        n->Schedule    = aSrc.Schedule; // its Extra is shared too
-        n->Extra       = aSrc.Extra; // shared and never changed
-        n->Children.reserve(aSrc.Children.size());
-        return n;
-    }
 }
 
 void MacroTree::TreeCopier::Start(const Tree& aSource)

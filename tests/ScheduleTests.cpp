@@ -200,10 +200,41 @@ namespace
         CHECK(Title(s, true) == "from a newer version" && Words(s, true).empty());
         CHECK(std::string(DayName(0)) == "Mon" && std::string(DayName(6)) == "Sun" && !*DayName(7) && !*DayName(-1));
     }
+
+    void TestSameTimes()
+    {
+        const Setting every = Default();
+        Setting s = every;
+        s.From = 60; // no hours: not used
+        s.At = 60;
+        s.DayMask = 1;
+        CHECK(SameTimes(every, s));
+        s.EveryMin++;
+        CHECK(!SameTimes(every, s));
+        s = every;
+        s.Times = 3;
+        CHECK(!SameTimes(every, s));
+        s = every;
+        s.Hours = true;
+        CHECK(!SameTimes(every, s) && SameTimes(s, s));
+        Setting at = every;
+        at.Kind = EKind::At;
+        Setting later = at;
+        later.At++;
+        CHECK(!SameTimes(every, at) && SameTimes(at, at) && !SameTimes(at, later));
+        // A newer version's kinds.
+        Setting a, b;
+        a.Kind = b.Kind = EKind::Unknown;
+        a.UnknownKind = b.UnknownKind = "tides";
+        CHECK(SameTimes(a, b));
+        b.UnknownKind = "moon";
+        CHECK(!SameTimes(a, b) && SameTimes(Setting(), Setting()));
+    }
 }
 
 void RunScheduleTests()
 {
+    TestSameTimes();
     TestRead();
     TestRefused();
     TestWrite();
