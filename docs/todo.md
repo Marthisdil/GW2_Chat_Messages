@@ -28,9 +28,11 @@ fix), 2026.12.17.1920 and 2026.12.24.1435 (the latest, 2026-12-24). The addon ha
 Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
 2026-12-23, owner).
 
-**Now (2026-12-25):** the next release has no date. Before it goes out it needs the full security
-audit from commit `11a9624`, because scheduled macros (section 7, item x), built after
-2026.12.24.1435, added new untrusted inputs.
+**Now (2026-12-26, owner):** the next release ships scheduled macros (section 7, item x) and goes
+out before anything of the Get packs window (section 1a, item a) is merged. It waits on in-game
+sessions AU and AV (`docs/in-game-tests.md`) and the full security audit from commit `11a9624`
+(scheduled macros, built after 2026.12.24.1435, added new untrusted inputs). After it, the Get packs
+window is built, with a second full audit before its own release.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -239,7 +241,10 @@ pack for an event, raid, whatever."
      merged 2026-12-25). The library is open at https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/
      with our 48 packs, which were moved out of this repository in
      [PR #348](https://github.com/Marthisdil/GW2_Chat_Messages/pull/348) (2026-12-25).
-  2. **The addon's Get packs window:** open.
+  2. **The addon's Get packs window:** open. Its design was settled with the owner on 2026-12-26
+     ([PR #350](https://github.com/Marthisdil/GW2_Chat_Messages/pull/350); `docs/design.md`, "Macro
+     pack library", "The Get packs window" and "Updates"). It's built in three pull requests, and
+     starts after the scheduled macros release.
   3. **Ratings and sharing from the game:** open.
 - **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
 
