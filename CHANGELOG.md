@@ -5,6 +5,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- **Get packs.** Find ready-made macros and chains in the macro pack library and add them without leaving
+  the game: callouts for meta events and world bosses, and packs from other players. Open it with
+  **Import and export** > **Get packs...**, or right-click **Chains**.
+  - Search by name, map, boss or macro, pick a type and a language, or show only packs for the map
+    you're on.
+  - **Get this pack** shows what's in it first. Nothing is added before you click **Import selected**. It
+    always goes into new folders, and **Undo import** takes it back.
+  - The folder shows whose pack it is. **Report a problem** opens a form for that pack on GitHub.
+  - The addon goes online for this only when you open the window or get a pack.
+- **Read a macro's lines before you import it:** point at it in the import preview, for every import.
+
+### Changed
+- The first-run welcome says where to find ready-made macros.
+
 ## [2026.12.26.0130] - 2026-12-26 (Rel)
 
 ### Good to know after this update

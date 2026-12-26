@@ -10574,11 +10574,16 @@ namespace
     // A pack's folders whose names are taken: they're imported under another name.
     void DrawPackRenames(const Exchange::Plan& aPlan)
     {
+        const Exchange::PlanItem* last = nullptr; // a pack's folders in the library and in Chains often have the same name
         for (const auto* items : {&aPlan.Items, &aPlan.ChainItems, &aPlan.ScheduledItems})
             for (const Exchange::PlanItem& item : *items)
-                if (item.Conflict && item.Outcome == Exchange::EOutcome::Renamed)
-                    ImGui::TextColored(kCountNearColor, T("You already have a folder called \"%s\": this one becomes \"%s\"."),
-                                       item.Src->Name.c_str(), item.Name.c_str());
+            {
+                if (!item.Conflict || item.Outcome != Exchange::EOutcome::Renamed) continue;
+                if (last && last->Src->Name == item.Src->Name && last->Name == item.Name) continue;
+                last = &item;
+                ImGui::TextColored(kCountNearColor, T("You already have a folder called \"%s\": this one becomes \"%s\"."),
+                                   item.Src->Name.c_str(), item.Name.c_str());
+            }
     }
 
     void DrawImportWindow()
@@ -11382,12 +11387,24 @@ namespace
 
     // --- The controls and the window ---
 
+    // Wide enough for its longest choice, in every language and text size.
+    float PackComboWidth(const std::vector<const char*>& aChoices)
+    {
+        float widest = 0.0f;
+        for (const char* c : aChoices) widest = std::max(widest, UiFont::TextWidth(c));
+        return std::max(Px(120.0f), widest + ImGui::GetStyle().FramePadding.x * 2.0f + ImGui::GetFrameHeight());
+    }
+
     // The library's keys, with aAll first for "" (no filter). True when the choice changed.
-    bool PackKeyCombo(const char* aLabel, const char* aAll, std::string& aKey, const std::vector<std::string>& aKeys,
+    bool PackKeyCombo(UiFont::Row& aRow, const char* aLabel, const char* aAll, std::string& aKey, const std::vector<std::string>& aKeys,
                       const char* (*aName)(const std::string&))
     {
         const auto shown = [&](const std::string& k) { return k.empty() ? aAll : Localization::Lookup(aName(k)); };
-        ImGui::SetNextItemWidth(Px(150.0f));
+        std::vector<const char*> choices = {aAll};
+        for (const std::string& k : aKeys) choices.push_back(shown(k));
+        const float width = PackComboWidth(choices);
+        aRow.Next(width + ImGui::GetStyle().ItemInnerSpacing.x + UiFont::TextWidth(aLabel));
+        ImGui::SetNextItemWidth(width);
         if (!ImGui::BeginCombo(aLabel, shown(aKey))) return false;
         std::string picked = aKey;
         if (ImGui::Selectable(aAll, aKey.empty())) picked.clear();
@@ -11402,7 +11419,6 @@ namespace
     void DrawPackControls()
     {
         PacksWindow& w = s_Packs;
-        const auto comboWidth = [](const char* aLabel) { return Px(150.0f) + ImGui::GetStyle().ItemInnerSpacing.x + UiFont::TextWidth(aLabel); };
         UiFont::Row first;
         const bool hadText = !w.Query.empty();
         // The x button takes its room from the box, so the rest of the row stays where it is.
@@ -11429,11 +11445,9 @@ namespace
             }
             if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("Clear the search (or press Escape in the box)."));
         }
-        first.Next(comboWidth(T("Type")));
-        if (PackKeyCombo(T("Type"), T("All types"), w.Settings.Type, PackLibrary::TypeKeys(), PackLibrary::TypeName)) SavePackSettings();
-        first.Next(comboWidth(T("Language")));
+        if (PackKeyCombo(first, T("Type"), T("All types"), w.Settings.Type, PackLibrary::TypeKeys(), PackLibrary::TypeName)) SavePackSettings();
         std::string language = PackLanguage();
-        if (PackKeyCombo(T("Language"), T("All languages"), language, PackLibrary::LanguageKeys(), PackLibrary::LanguageName))
+        if (PackKeyCombo(first, T("Language"), T("All languages"), language, PackLibrary::LanguageKeys(), PackLibrary::LanguageName))
         {
             w.Settings.Language = language;
             SavePackSettings();
@@ -11448,14 +11462,19 @@ namespace
         second.Next(UiFont::CheckboxWidth(T("Only my packs")));
         if (ImGui::Checkbox(T("Only my packs"), &w.Mine)) w.FindAgain = true;
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Shows the packs that are in your library."));
-        second.Next(comboWidth(T("Sort")));
         constexpr std::pair<PackLibrary::ESort, const char*> kSorts[] = {{PackLibrary::ESort::Downloads, TX("Most downloaded")},
                                                                          {PackLibrary::ESort::Newest, TX("Newest")},
                                                                          {PackLibrary::ESort::Name, TX("A-Z")}};
         const char* sort = "";
+        std::vector<const char*> sorts;
         for (const auto& s : kSorts)
-            if (s.first == w.Settings.Sort) sort = Localization::Lookup(s.second);
-        ImGui::SetNextItemWidth(Px(150.0f));
+        {
+            sorts.push_back(Localization::Lookup(s.second));
+            if (s.first == w.Settings.Sort) sort = sorts.back();
+        }
+        const float sortWidth = PackComboWidth(sorts);
+        second.Next(sortWidth + ImGui::GetStyle().ItemInnerSpacing.x + UiFont::TextWidth(T("Sort")));
+        ImGui::SetNextItemWidth(sortWidth);
         if (ImGui::BeginCombo(T("Sort"), sort))
         {
             for (const auto& s : kSorts)

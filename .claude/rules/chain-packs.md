@@ -29,4 +29,5 @@ paths:
   - `main.cpp`: the commands `check` and `official`, their files and exit codes (0 passed, 1 refused, 2
     couldn't run). The library's scripts rely on them. Tested by `build.ps1 -Test` (CI runs it).
   - A source file these need goes into `build.ps1` (and `tools/run_tests.ps1` if it's new there). A new
-    field in `macros.json` or an export: check whether a published pack may have it (`Clean`).
+    field in `macros.json` or an export: check whether a published pack may have it (`Clean`). A pack's mark
+    (`"pack"`) is taken out without a word: the library's scripts write their own.

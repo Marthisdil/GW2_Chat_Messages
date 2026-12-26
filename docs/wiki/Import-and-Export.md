@@ -9,8 +9,8 @@ Exports go to `<GW2>\addons\GW2_Chat_Messages\exports\`. The addon creates this 
 `imports\`) when it loads, so you never have to make it. An existing file is never overwritten: a
 second export of the same name is saved as `Name (2).json`.
 
-The library's toolbar has an **Import and export** menu with **Import...**, **Export all**,
-**Export some...** and **Exports folder**.
+The library's toolbar has an **Import and export** menu with **Get packs...** (ready-made macros and
+chains, see [Get packs](Get-Packs)), **Import...**, **Export all**, **Export some...** and **Exports folder**.
 
 <!-- screenshot: import-export-menu.png (docs/screenshots.md) -->
 *Screenshot to come: the toolbar's Import and export menu.*
@@ -132,6 +132,9 @@ The preview shows every folder and macro and what will happen to it: **new**, **
 (2)"**, **goes into the existing folder**, **replaces the existing one**, **skipped**, **left
 out** or **not selected**. A summary line counts them.
 
+**Point at a macro to read its lines** before you import it, with their channels and its note. A long macro
+shows its first lines and how many more there are.
+
 Each item whose name is already taken is marked **NAME TAKEN** and has its own choice box, so you
 can decide one by one: for example replace one macro and keep both of another.
 
@@ -169,8 +172,8 @@ click **Import selected**.
 ## Chains
 
 Looking for the ready-made meta event and world boss chains? See [Meta chain packs](Chain-Packs).
-They're in the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/), where
-players can share their own chains and macros too.
+The [Get packs](Get-Packs) window finds them, and other players' packs, in the
+[macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/).
 
 Exports carry [chains](Chained-Macros) and folders of chains: the **Export** window lists a
 **Chains** heading, and the import preview lists them under one too. Imported chains always go to

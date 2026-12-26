@@ -849,7 +849,8 @@ Advanced options: it's for everyone, and the tour never points at anything behin
   or character select), with the welcome in front of it.
 - **The welcome** (a window of its own, `###chatmsg_welcome`, centred, with no close button: it
   stays until it's answered), one page: what the addon keeps, the Examples folder ("Try them,
-  change them or delete them. The addon's options page can add them again."), and "Take a short
+  change them or delete them. The addon's options page can add them again."), where ready-made macros are
+  ("Get packs...", 2026-12-26), and "Take a short
   tour of the library window?" **Take the tour** or **Not now**. Either answer saves
   `"welcome_shown": true` and `"welcome_pending": false`. Closing the game before answering
   shows it again next time (`"welcome_pending"`), without adding the examples again. It was a
@@ -3386,7 +3387,7 @@ refused, with the offer to replace the letter with a space. That stays; the wiki
 
 The packs are downloads, so players get them at the merge, without a new release.
 
-## Macro pack library (designed 2026-12-25; the library is built, the window and ratings aren't)
+## Macro pack library (designed 2026-12-25; the library and the window are built, updates and ratings aren't)
 
 `docs/todo.md`, section 1a, item a. Players share chain packs and macro packs with each other: a
 separate public repository holds them, each one checked and approved before it's published, and the
@@ -3627,6 +3628,9 @@ as text, never as HTML.
 
 ### The Get packs window
 
+**Built 2026-12-26**, but for what belongs to updates ("Updates" and "Connecting a folder without a mark"
+below: the third pull request). What came out differently is under "As built".
+
 Where players find it (owner, 2026-12-26):
 - **Import and export > Get packs...**, the first item in that menu;
 - right-click **Chains > Get packs...**;
@@ -3677,6 +3681,23 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   on **Get this pack** and **Update...**, and on **Yes** to connecting a folder. Never at start, never by itself. GitHub Pages lets copies
   be kept for 10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without
   internet the window says why and offers **Try again**.
+
+**As built (2026-12-26, Claude's calls):**
+- **The buttons are at the top of the details,** under the name and marks, not below the contents: a long pack
+  would push them out of view.
+- **A row's marks are on its second line** with the downloads ("Downloads: 142"), and pointing at the row
+  explains them all. In the details each mark has its own tooltip.
+- **The type, language and sorting are remembered, the two ticks aren't:** otherwise the window could open nearly
+  empty weeks later.
+- **A pack of the player's that left the list** shows as "No longer in the library" with **Only my packs** ticked and no
+  type or map chosen: only its mark is known.
+- **Closing the window cancels** a pack that's being fetched, so no preview pops up later. The list still finishes.
+- **The preview for a pack is the Import window** without its first two steps: no source, no target, no rules for
+  taken names, no **Keep hotkeys** (always off). **Import...** while it's open starts on the sources again.
+- **Only the newest version is ever imported.** The mark put on its folders comes from the list, so a file
+  without one (version 1 of our own packs) gets it too.
+- **The credit** in a folder's details has **Show in Get packs** below it.
+- Too narrow for two columns (under 640 at the usual text size), the details go below the list.
 
 ### Updates
 

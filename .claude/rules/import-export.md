@@ -12,7 +12,10 @@ paths:
   (`SourceNoteLine`, `NoteWithSource`, `Package::Kind`). No Nexus or ImGui dependency. Tested by
   `tests/ExchangeTests.cpp`. Exports go to `<addon>\exports\`; the Import window lists
   `<addon>\imports\`. "A whole library" (`FromLibraryFile`, `WrapInFolder`) imports someone's
-  `macros.json` into one new top-level folder.
+  `macros.json` into one new top-level folder. A pack's mark at the top of a file (`"pack"`) goes on its top folders,
+  and one on a folder comes along. In `Ui.cpp` a pack from the library uses the Import window with
+  `EImportMode::Pack` (`OpenPackImport`: always new folders at the top level, no hotkeys). Pointing at a macro in any
+  preview shows its lines (`MacroPreviewTooltip`).
 - `src/ShareCode.*`: a share code's envelope (`docs/design.md`, "Import / export"): `CHATMSG1:` +
   strict base64, the version, the size cap (`IsCode`, `Encode`, `Decode`). An untrusted input. The
   JSON inside is `Exchange`'s (`ShareCodeText`: no hotkeys, notes, link files or ids;
