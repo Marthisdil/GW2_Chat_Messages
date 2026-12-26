@@ -3412,10 +3412,27 @@ changes; it costs the game frames; looking after it needs daily work.
 3. Packs for leading groups **and** for everything else (guild, roleplay, jokes, greetings), told
    apart by a type.
 4. **Ratings go through GitHub:** stars clicked in the addon open a filled-in GitHub form; the
-   numbers are kept in a small JSON file the addon reads, with a **Refresh** button. The owner asked
+   numbers are kept in a small JSON file the addon reads, with a **Refresh** button
+   (now **Check for updates**, 9). The owner asked
    for issues titled `[RATING] <pack name>`; a script counts them, not Claude (below).
 5. Submitted packs are under **CC BY 4.0**.
 6. Order: **the library first, then the window, then ratings and sharing from the game.**
+
+Added 2026-12-26 (owner), before building the window:
+
+7. **An update changes the player's folder in place**, macro by macro, with a tick for each one. What
+   the player changed starts unticked and stays theirs ("Updates" below has the table). This replaces
+   moving the whole old folder to the trash bin.
+8. **Trash bin off:** when an update would lose something of the player's, a pop-up offers to turn the
+   bin on first.
+9. **Check for updates**, for all packs from the library at once and for one pack. Folders that didn't
+   come from the library are never checked. There's no "Get another copy".
+10. **Packs downloaded from the website count as from the library**: the published files carry the
+    pack's id and version.
+11. Each pack is updated on its own, with its own preview: **no "Update all"**.
+12. **Two releases:** scheduled macros go out first, with their own audit. Nothing of the window is
+    merged before that release is out.
+13. The window is built in **three pull requests** ("Building it").
 
 ### Approaches (owner, 2026-12-25: A)
 
@@ -3425,6 +3442,15 @@ changes; it costs the game frames; looking after it needs daily work.
 - **B. Window first with only our packs, submissions later.** The 48 packs reach everyone soonest,
   but no player packs until later, and the list may have to change under a released addon.
 - **C. Everything at once.** One launch; the longest wait and the largest security review.
+
+**How an update is done (owner, 2026-12-26: B):**
+
+- **A. The whole old folder goes to the trash bin** and the new version takes its place (the first
+  design). Simple to explain, but the player's reworded macros go with it, and hotkeys, favourites
+  and on-screen buttons have to be carried over to new items, also by **Undo import**.
+- **B. In place, with ticks (chosen).** Only what's ticked changes. A macro that's updated is still
+  the same item, so its hotkey, favourite mark and button simply stay. Costs: the version the player
+  has must be downloaded again, to tell their changes from the pack's.
 
 Where the packs live: this repository was left out because write access covers a whole repository,
 and here that includes the tag that publishes a DLL. GitHub Discussions was left out because nothing
@@ -3459,6 +3485,13 @@ there is checked before others download it.
   Scheduled, only those it needs). The check renames a single top folder to the pack's name and wraps
   anything else into a new one. It may be at
   most 5 folder levels deep inside, so it still fits the 6 levels.
+
+- **The mark in a published file (owner, 2026-12-26; not built yet):** `pack.json` gets
+  `"pack": { "id", "version", "name", "author" }` at its top level, written by the check, never by the
+  submitter. A file downloaded from the website is then known as this pack when it's imported. It's at
+  the top level, not on the folders, because released addons ignore a field they don't know there; on a
+  folder they'd mark it **NEWER VERSION** (looked up in the import code, 2026-12-26). Our 48 packs get a
+  new version for it. Files downloaded before that have no mark and stay unknown to the window.
 
 ### From submission to published
 
@@ -3581,22 +3614,25 @@ as text, never as HTML.
 
 ### The Get packs window
 
-**Import and export > Get packs...**, also offered in an empty library.
+Where players find it (owner, 2026-12-26):
+- **Import and export > Get packs...**, the first item in that menu;
+- right-click **Chains > Get packs...**;
+- a line in the first-run welcome. ("Also in an empty library", the first idea, would almost never
+  show: a first run adds the examples.)
 
 ```
 Search: [soo-won            x]  Type [All v]  Language [English v]
-[ ] Only for the map I'm on     Sort [Most downloaded v]  [Refresh]
+[ ] Only for the map I'm on   [ ] Only my packs   Sort [Most downloaded v]
+[Check for updates]  2 of your 5 packs have a newer version.
 +-------------------------------+------------------------------------+
 | End of Dragons       OFFICIAL | End of Dragons    by Chat Messages |
-|   4.3 (9)      142 downloads  | 7 chains, 37 macros    Version 1   |
+|   142 downloads               | 7 chains, 37 macros    Version 1   |
 |   macro "Soo-Won"             | Maps: Dragon's End, Arborstone ... |
 |                               | Tags: meta, cantha, jade sea       |
 |                               | > Dragon's End: The Battle for ... |
 |                               |     Formup                         |
 |                               |     Soo-Won                        |
-|                               | Your rating: [* * * * -]           |
-|                               | [Get this pack]  [Read comments]   |
-|                               | [Report a problem]                 |
+|                               | [Get this pack] [Report a problem] |
 +-------------------------------+------------------------------------+
  1 of 48 packs. List from 2026-12-25 14:10.
 ```
@@ -3605,11 +3641,12 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   addon's language from its own map list) and folder, chain and macro names. Every word must be
   found, in any order and anywhere; case and accents don't matter (`Search::Fold`). A row says what
   matched when it isn't the name.
-- **Only for the map I'm on:** packs with an item for this map.
+- **Only for the map I'm on:** packs with an item for this map. **Only my packs:** those in the
+  library, the ones with a newer version first.
 - **Language** starts on the addon's language. When it hides everything, the window says so with a
   **Show all languages** button.
-- **Sort:** Most downloaded (at first: votes will be few), Best rated, Newest, A-Z. The choice is
-  remembered. **New** marks packs added in the last 30 days.
+- **Sort:** Most downloaded (at first: votes will be few), Newest, A-Z. The choice is remembered. **New**
+  marks packs added in the last 30 days.
 - **Marks:** Official, New, **Machine-translated**, **Uses Advanced options**, **Needs a newer
   addon** (can't be fetched), **Added**, **Newer version**.
 - **Get this pack** downloads it, checks its size, SHA-256 and contents, and opens the import
@@ -3617,24 +3654,76 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   (of the library, Chains and Scheduled, as needed): never merged into a folder that's there, and no
   target to pick, unlike an ordinary import. A taken name gets " (2)", and the window says so (someone who
   imported our packs by hand has unmarked folders).
-- **Read comments** and the stars come with part 3 and aren't shown before. **Report a problem**
-  opens the packs repository's own form (part 1) with the pack's id filled in.
-- **When it goes online:** the first time the window is opened in a session, on **Refresh**, and on
-  **Get this pack**. Never at start, never by itself. GitHub Pages lets copies be kept for
-  10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without
-  internet the window says why and offers
-  **Try again**.
+- **A pack the player has** shows **Show in library** instead, with **Check for updates**, or
+  **Update...** when there's a newer version. To get it afresh, delete its folder first.
+- **The import preview shows a macro's lines** when you point at it, for every import (Claude's call):
+  until now it showed only the names, so a stranger's messages couldn't be read before importing.
+- **Best rated**, **Read comments** and the stars come with part 3 and aren't shown before. **Report a
+  problem** opens the packs repository's own form (part 1) with the pack's id filled in.
+- **When it goes online:** the first time the window is opened in a session, on **Check for updates**,
+  and on **Get this pack** and **Update...**. Never at start, never by itself. GitHub Pages lets copies
+  be kept for 10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without
+  internet the window says why and offers **Try again**.
 
-**Updates.** Each of the pack's top folders (up to three) remembers its pack and version. **Newer
-version** offers **Update...**: the preview of the new one, and on **Import** those folders go to the
-trash bin whole, with the player's changes in them, and the new ones take their places. The preview
-lists the macros in them that the new version doesn't have, the player's own among them, and offers
-**Keep the old one beside
-it** instead. With the trash bin off, that's the only way: an update never deletes for good.
-Hotkeys, favourites and on-screen buttons the player set are carried over to items with the same
-name in the same place (Claude's call), and the preview says how many. **Undo import** takes all of
-it back: today it restores only the library, so it also has to keep and restore the on-screen buttons
-in `settings.json`. The addon never updates by itself.
+### Updates
+
+**Which packs are checked.** A top folder that came from the library carries a mark: the pack's id and
+version. Only marked folders are checked, wherever the player moved them and whatever they're called
+now. Folders the player made, and files from a friend, have no mark, unless the friend exported a
+library pack: the mark goes along with it.
+
+**Check for updates** loads the list again, so it brings in new packs too (there's no separate
+**Refresh**), and says "2 of your 5 packs have a newer version". It's in the window for all packs, on
+the details of a pack the player has, and on right-clicking a marked folder in the library, which opens
+the window at that pack. For one pack it answers "You have the newest version (1)" or shows
+**Update...**. The addon never updates by itself.
+
+**Update...** opens the preview: only what's ticked changes, everything else stays as it is.
+
+| Macro | Tick at first | What happens |
+|---|---|---|
+| The pack changed it, you didn't | On | Updated |
+| **You changed it, and the pack's is different** | **Off** | **Yours stays; tick it to take the pack's version** |
+| New in this version | On | Added |
+| You deleted it | Off | Stays gone |
+| Taken out of the pack, you hadn't changed it | On | Goes to the trash bin |
+| Taken out of the pack, but you changed it | Off | Yours stays |
+| You added it, or only you changed it | Not listed | Never touched |
+
+The wiki's **Get packs** page gets this table (owner, 2026-12-26).
+
+- **How it knows what the player changed:** it downloads the version the player has again (old
+  releases stay up) and compares three: that one, the new one and the folder. This adds one to the
+  pack's download count. When that version can't be had, every macro that differs starts unticked and
+  the preview says why.
+- **Changed by the player** means its lines, filters, **Send one line at random** or note (without the
+  line saying where it came from). A folder's or chain's own filters and note follow the same rule.
+- **Always the player's, never touched:** hotkeys, favourites, on-screen buttons, folder names, colours
+  and places, and a cooldown or schedule the player changed.
+- Items are matched by their names inside the pack's folder. A macro the player renamed or moved away
+  counts as deleted there and added by them: the pack's isn't brought back, and theirs stays. A macro
+  linked to a text file starts unticked, because an update would write to the file.
+- **Order in a chain** (it's the order it's sent in): the new version's. The player's own steps stay
+  behind the step they followed. If the player put the steps in another order, theirs stays, and a new
+  step goes behind the one it follows in the new version.
+- **A box on the screen** whose scheduled macro is updated stays where it is, but begins again as if
+  just opened. As always, nothing is sent without a click.
+- **Each marked folder of the pack is a top row** in the preview (one each in the library, Chains and
+  Scheduled, and any copy), compared with its own version. After **Import** they all carry the new
+  version, also with rows left unticked, so the same update isn't offered again. With nothing ticked the
+  button still does that.
+
+**Nothing is lost by surprise:**
+- A ticked macro the player had changed: a copy of theirs goes to the trash bin first.
+- **With the trash bin off**, macros taken out of the pack start unticked too. When something ticked would
+  lose a macro of the player's, **Import** asks first (owner, 2026-12-26):
+
+  > *Your trash bin is off. 2 macros will be replaced for good: Formup, Soo-Won.*
+  > **[Turn on the trash bin and update]** **[Update without it]** **[Cancel]**
+- **Undo import** puts the library back as it was. Hotkeys, favourites and on-screen buttons need
+  nothing extra: they belong to items that are still there, or are back.
+- While the library is read-only (saved by a newer addon), **Get this pack** and **Update...** aren't
+  offered. The search still works.
 
 **Rules**
 - The addresses are built in: the website's two files, and
@@ -3644,16 +3733,20 @@ in `settings.json`. The addon never updates by itself.
   capped and control, direction-changing and invisible characters are dropped; a bad entry is left
   out, not the whole list. A list with a newer `format` is refused with "update the addon".
 - A pack goes through the same reading, preview and rules as a file from a stranger, whatever the
-  library's check said.
+  library's check said. So does an old version downloaded to compare; the list has no SHA-256 for it,
+  so it only decides which rows start ticked and is never imported.
+- **A download has a time limit as a whole** and stops at once when the game closes or the addon is
+  unloaded. `Http::Get` only limits each step today, and can't be stopped.
 - **Render-thread budget:** downloads and parsing on a worker thread; the search runs again only
   when the text, a filter or the list changes; closed, it costs nothing.
 - **Saved files, additive:** `"pack": { "id", "version", "name", "author" }` on each imported top
-  folder, and in `settings.json` the filters, the sorting and the player's own ratings.
+  folder (also one imported from a file with the mark, but not a folder of the player's it was merged
+  into), and in `settings.json` the filters, the sorting and the player's own ratings.
   `docs/macros.schema.json` gets the field.
 - **Credit, as CC BY asks:** the folder's details show "From the macro pack library: End of Dragons by
   Chat Messages, version 1 (CC BY 4.0)". Exports keep the field, so the credit goes along when a
-  folder is passed on (share codes leave it out, for room); the check removes it from a submission
-  and shows the reviewer whose pack it came from. It's untrusted text like any other, and a false one
+  folder is passed on (share codes leave it out, for room); the check removes it from a submission,
+  shows the reviewer whose pack it came from, and writes the pack's own. It's untrusted text like any other, and a false one
   can only lead to the approved pack of that id. The note line of an import (`SourceNoteLine`) gets a
   fixed sentence for the library, without the names, because it's recognised by its exact words.
 - **Advanced options:** no. It goes online only when the player opens it, everything is previewed,
@@ -3693,10 +3786,18 @@ message for its session).
    script; the forms to share a pack and to report one are both in it (built 2026-12-25). Then our packs
    move (a second PR here, 2026-12-25). Tried with a good, a broken and a hostile submission before it's
    announced. No addon release.
-2. **The window.** (Opus.) `src/PackLibrary.*` (the list, search, sorting and updates: no Nexus or
-   ImGui, unit tested), the window in `Ui.cpp`, the wiki, in-game checks and screenshots.
-   `docs/security-review.md` gets the list and the packs as untrusted inputs, and the **full audit is
-   required** before its Rel release.
+2. **The window.** (Opus.) Starts **after the scheduled macros release** (owner, 2026-12-26). In three
+   pull requests, each with its tests:
+   1. The list, search, sorting and downloads: `src/PackLibrary.*` (no Nexus or ImGui, unit tested) and
+      the time limit in `Http`. Nothing to see yet.
+   2. The window in `Ui.cpp` with **Get this pack**, the marks on folders, the credit, and the lines in
+      the import preview. A new wiki page **Get packs**, in-game checks and screenshots.
+      `docs/security-review.md` gets the list and the packs as untrusted inputs.
+   3. **Check for updates** and **Update...**, with the table on the wiki page.
+
+   The mark in the published files is a change to `tools/pack_check/` here and to the packs repository,
+   then a new version of our 48 packs. It comes with the second pull request, and must be out before the
+   window is released. The **full audit is required** before that Rel release.
 3. **Ratings and sharing.** (Opus.) The form and script in the packs repository first, then the addon.
 
 ### Setting it up, step by step
@@ -3742,13 +3843,15 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
 ### Checks
 
 - `tests/`: `PackCheck` on good, broken and hostile files; the list reader with bad entries, wrong
-  sizes and hashes, newer formats; search, sorting and updates; undo with on-screen buttons; that
-  share codes leave `pack` out.
+  sizes and hashes, newer formats; search and sorting; every row of the updates table, also with the bin
+  off and without the old version; the order of a chain's steps; that an updated macro keeps its id;
+  that only marked folders are checked; that share codes leave `pack` out.
 - In the packs repository: the scripts on made-up issues (a wrong id, `5; rm`, a second vote, the
   submitter's own vote, an attachment from another address, HTML in a name, a retired id), and that
   publishing refuses a pack approved only by its submitter or by the bot.
 - In game (part 2 on): search and filters, get, import and undo, update with changed macros and the
-  bin on and off, no internet, and the frame rate with the window open.
+  bin on and off (with its pop-up), a pack downloaded from the website, no internet, closing the game
+  during a download, and the frame rate with the window open.
 
 ## Saving off the render thread (2026-11-27)
 
