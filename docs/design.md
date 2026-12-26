@@ -3673,7 +3673,7 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
 - **Best rated**, **Read comments** and the stars come with part 3 and aren't shown before. **Report a
   problem** opens the packs repository's own form (part 1) with the pack's id filled in.
 - **When it goes online:** the first time the window is opened in a session, on **Check for updates**,
-  and on **Get this pack** and **Update...**. Never at start, never by itself. GitHub Pages lets copies
+  on **Get this pack** and **Update...**, and on **Yes** to connecting a folder. Never at start, never by itself. GitHub Pages lets copies
   be kept for 10 minutes (checked 2026-12-25), so a new vote or pack can take that long to show. Without
   internet the window says why and offers **Try again**.
 
@@ -3750,11 +3750,28 @@ mark on the folder and nothing else: from then on it's checked and updated like 
 in the pack's details while the window is open, never a pop-up and never at start. Nothing is connected
 without a **Yes**.
 
-Which folders fit is worked out when the list or the library changes, not every frame, and only folders
-without a mark are looked at.
+The details (owner, 2026-12-26):
 
-**Still open (asked 2026-12-26):** when it offers this, whether a **No** is remembered, which version
-the mark gets, and whether a folder can be connected by hand.
+- **When it's offered:** the folder has at least half of the pack's macros, compared by chain and macro
+  name together ("Gang War > Outposts"), or folder and macro name. The folder's own name and place don't
+  matter, so a renamed or moved one is found too. Measured on our 48 packs: no two share more than 4%
+  this way, but up to 35% by the macro's name alone ("Formup" and "Thanks" are in nearly every chain).
+- Each part of a pack (library, Chains, Scheduled) is compared with the folders in the same tree. Of
+  folders inside each other the innermost that fits is taken, and a folder that fits several packs is
+  offered for the one it fits best (Claude's call).
+- **No is remembered** for that folder and that pack, in `settings.json`. The pack's details keep a small
+  **Connect** button for it. There's no other way to connect by hand: a renamed folder is found anyway.
+- **The version in the mark:** on **Yes** the addon downloads the newest version and up to five earlier
+  ones, and takes the one that **most** of the folder's macros match, the newest if several do. It stops
+  early when one matches exactly. A number without a release is a gap, not an error; at most ten numbers
+  are tried (Claude's call). "Matches" is what "Changed by the player" means under "Updates".
+- **Why most, not all:** with one reworded macro no version matches exactly. A wrong guess is safe: a
+  macro that differs from the guessed version counts as changed by the player and starts unticked. At
+  worst an update isn't offered for a macro the player had changed.
+- Without internet nothing is connected, and the window says why. In a read-only library it isn't
+  offered.
+- Which folders fit is worked out when the list or the library changes, not every frame, and only
+  folders without a mark are looked at.
 
 ### Rules for the window
 
@@ -3775,8 +3792,8 @@ the mark gets, and whether a folder can be connected by hand.
   folder: an import reads it from the file's top level, or from a folder in someone's export. A folder
   of the player's that something was merged into doesn't get it. A mark whose id or version isn't valid
   is dropped, and the rest is imported as usual. **The packs repository reads this field too:** changing
-  its name or place means changing the scripts there. And in `settings.json` the filters, the sorting
-  and the player's own ratings.
+  its name or place means changing the scripts there. And in `settings.json` the filters, the sorting,
+  the folders the player said No to and the player's own ratings.
   `docs/macros.schema.json` gets the field.
 - **Credit, as CC BY asks:** the folder's details show "From the macro pack library: End of Dragons by
   Chat Messages, version 1 (CC BY 4.0)". Exports keep the field, so the credit goes along when a
@@ -3884,7 +3901,8 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
   sizes and hashes, newer formats; search and sorting; every row of the updates table, also with the bin
   off and without the old version; the order of a chain's steps; that an updated macro keeps its id;
   that only marked folders are checked; that a list older than the folder offers nothing; versions with
-  gaps; a mark with a wrong id or version; which folders can be connected; that share codes and
+  gaps; a mark with a wrong id or version; which folders can be connected (renamed,
+  moved, a second language's pack) and with which version; that share codes and
   PackCheck's output leave `pack` out.
 - In the packs repository: the scripts on made-up issues (a wrong id, `5; rm`, a second vote, the
   submitter's own vote, an attachment from another address, HTML in a name, a retired id), and that
