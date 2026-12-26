@@ -1,9 +1,13 @@
 // SPDX-License-Identifier: LGPL-3.0-only
-// Tests for src/Perf.*: the frame recorder's summaries, rows, file name and limits.
+// Tests for src/Perf.*: the frame recorder's summaries, rows, file name and limits. Also prints how
+// long a search of the pack library takes (no limit: this is a Debug build on any PC).
 
+#include <chrono>
+#include <cstdio>
 #include <string>
 #include <vector>
 
+#include "PackLibrary.h"
 #include "Perf.h"
 #include "TestCheck.h"
 
@@ -162,8 +166,36 @@ static void TestCounted()
     CHECK(std::string(Perf::SectionKey(Perf::Section::Tests)) == "tests_ms");
 }
 
+// One search (a word that's in every pack's last name, so all of it is read) over aPacks packs with
+// about 1 KB of names each, the size of the real ones.
+static void PrintPackSearch(size_t aPacks)
+{
+    PackLibrary::List list;
+    for (size_t i = 0; i < aPacks; i++)
+    {
+        PackLibrary::Pack p;
+        p.Id = "pack-" + std::to_string(i);
+        p.Name = "Pack " + std::to_string(i);
+        p.Downloads = i * 7919 % 1000;
+        for (int k = 0; k < 50; k++) p.Names.push_back({"Some macro name " + std::to_string(k), PackLibrary::EKind::Macro, 0});
+        p.Names.push_back({"Soo-Won", PackLibrary::EKind::Macro, 0});
+        list.Packs.push_back(std::move(p));
+    }
+    PackLibrary::Index index;
+    index.Build(list);
+    PackLibrary::Filter filter;
+    filter.Query = "soo-won pack";
+    const auto start = std::chrono::steady_clock::now();
+    const size_t found = PackLibrary::Find(list, index, filter).size();
+    const auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    CHECK(found == aPacks);
+    std::printf("Pack library: one search of %zu packs took %.2f ms\n", aPacks, static_cast<double>(us) / 1000.0);
+}
+
 void RunPerfTests()
 {
+    PrintPackSearch(48);
+    PrintPackSearch(5000);
     TestCounted();
     TestPercentile();
     TestSecond();

@@ -10,8 +10,10 @@
 
 #include <nlohmann/json.hpp>
 
+#include "LibraryOrder.h"
 #include "Localization.h"
 #include "PackMark.h"
+#include "Search.h"
 
 namespace PackLibrary
 {
@@ -314,5 +316,240 @@ namespace PackLibrary
     {
         if (!PackMark::ValidId(aId)) return {};
         return std::string(kRepository) + "/issues/new?template=report-a-pack.yml&pack=" + aId;
+    }
+
+    // --- Search, filters and order ---
+
+    // The search itself: what Index keeps is private to it and to this.
+    struct Finder
+    {
+        using Part  = Index::Part;
+        using Texts = Index::Texts;
+        using Words = std::vector<std::string>;
+
+        static constexpr char kJoin = '\x1f';
+
+        static void Add(Texts& aTexts, EWhy aKind, size_t aSource, const std::string& aText)
+        {
+            if (aText.empty()) return;
+            aTexts.Parts.push_back({aKind, static_cast<uint32_t>(aTexts.All.size()), static_cast<uint32_t>(aSource)});
+            aTexts.All += Search::Fold(aText);
+            aTexts.All += kJoin;
+        }
+
+        static void AddShown(Texts& aTexts, EWhy aKind, const std::string& aText)
+        {
+            Add(aTexts, aKind, aTexts.Shown.size(), aText);
+            aTexts.Shown.push_back(aText);
+        }
+
+        // Which part of aTexts a place in All is in.
+        static size_t PartAt(const Texts& aTexts, size_t aAt)
+        {
+            const auto next = std::upper_bound(aTexts.Parts.begin(), aTexts.Parts.end(), aAt,
+                                               [](size_t aPlace, const Part& aPart) { return aPlace < aPart.From; });
+            return static_cast<size_t>(next - aTexts.Parts.begin()) - 1;
+        }
+
+        // The first part that has all the words, or npos.
+        static size_t FirstWith(const Texts& aTexts, const Words& aWords)
+        {
+            for (size_t at = aTexts.All.find(aWords[0]); at != std::string::npos;)
+            {
+                const size_t part = PartAt(aTexts, at);
+                const size_t from = aTexts.Parts[part].From;
+                const size_t end  = part + 1 < aTexts.Parts.size() ? aTexts.Parts[part + 1].From : aTexts.All.size();
+                const bool all = std::all_of(aWords.begin() + 1, aWords.end(), [&](const std::string& w)
+                {
+                    const size_t found = aTexts.All.find(w, from);
+                    return found != std::string::npos && found < end; // whole: no word holds a kJoin
+                });
+                if (all) return part;
+                at = aTexts.All.find(aWords[0], end);
+            }
+            return std::string::npos;
+        }
+
+        struct Place
+        {
+            bool   Found = false;
+            bool   Local = false;
+            size_t Part = 0;
+            EWhy   Kind = EWhy::Description;
+
+            // The best reasons first; the addon's own language before the pack's.
+            bool operator<(const Place& aOther) const
+            {
+                if (Kind != aOther.Kind) return Kind < aOther.Kind;
+                if (Local != aOther.Local) return Local;
+                return Part < aOther.Part;
+            }
+            bool operator==(const Place& aOther) const { return Local == aOther.Local && Part == aOther.Part; }
+        };
+
+        static Place Where(const Index::Entry& aEntry, const Words& aWords)
+        {
+            Place best;
+            for (const bool local : {true, false})
+            {
+                const Texts& texts = local ? aEntry.Local : aEntry.Own;
+                const size_t part = FirstWith(texts, aWords);
+                if (part == std::string::npos) continue;
+                const Place p{true, local, part, texts.Parts[part].Kind};
+                if (!best.Found || p < best) best = p;
+            }
+            return best;
+        }
+
+        static const std::string& Shown(const Pack& aPack, const Index::Entry& aEntry, const Place& aPlace)
+        {
+            const Texts& texts = aPlace.Local ? aEntry.Local : aEntry.Own;
+            const size_t source = texts.Parts[aPlace.Part].Source;
+            if (aPlace.Local) return texts.Shown[source];
+            switch (aPlace.Kind)
+            {
+            case EWhy::Map:    return aPack.Maps[source].Name;
+            case EWhy::Chain:
+            case EWhy::Macro:
+            case EWhy::Folder: return aPack.Names[source].Text;
+            case EWhy::Tag:    return aPack.Tags[source];
+            case EWhy::Author: return aPack.Author;
+            case EWhy::Type:   return texts.Shown[source];
+            default:           return aPack.Description;
+            }
+        }
+
+        static Words WordsOf(const std::string& aQuery)
+        {
+            Words out;
+            const std::string folded = Search::Fold(aQuery);
+            constexpr const char* kSpaces = " \t\r\n";
+            for (size_t at = folded.find_first_not_of(kSpaces); at != std::string::npos;)
+            {
+                const size_t end = std::min(folded.find_first_of(kSpaces, at), folded.size());
+                out.push_back(folded.substr(at, end - at));
+                at = folded.find_first_not_of(kSpaces, end);
+            }
+            return out;
+        }
+
+        // Whether every word is somewhere in the pack, and where, unless it's in the name.
+        static bool Matches(const Pack& aPack, const Index::Entry& aEntry, const Words& aWords, std::vector<Why>& aReasons)
+        {
+            Words left;
+            for (const std::string& w : aWords)
+                if (aEntry.Name.find(w) == std::string::npos) left.push_back(w);
+            if (left.empty()) return true;
+
+            std::vector<Place> places;
+            const Place together = Where(aEntry, left);
+            if (together.Found) places.push_back(together);
+            else if (left.size() == 1) return false;
+            else
+                for (const std::string& w : left)
+                {
+                    const Place p = Where(aEntry, {w});
+                    if (!p.Found) return false;
+                    places.push_back(p);
+                }
+            std::sort(places.begin(), places.end());
+            places.erase(std::unique(places.begin(), places.end()), places.end());
+            if (places.size() > kMaxReasons) places.resize(kMaxReasons);
+            for (const Place& p : places) aReasons.push_back({p.Kind, Shown(aPack, aEntry, p)});
+            return true;
+        }
+
+        static void Build(Index& aIndex, const List& aList)
+        {
+            std::vector<Index::Entry> entries(aList.Packs.size());
+            for (size_t i = 0; i < entries.size(); i++)
+            {
+                const Pack& p = aList.Packs[i];
+                Texts& own = entries[i].Own;
+                entries[i].Name = Search::Fold(p.Name); // also its key for the A-Z order (LibraryOrder::Key)
+                for (size_t m = 0; m < p.Maps.size(); m++) Add(own, EWhy::Map, m, p.Maps[m].Name);
+                constexpr std::pair<EKind, EWhy> kKinds[] = {
+                    {EKind::Chain, EWhy::Chain}, {EKind::Macro, EWhy::Macro}, {EKind::Folder, EWhy::Folder}};
+                for (const auto& kind : kKinds)
+                    for (size_t n = 0; n < p.Names.size(); n++)
+                        if (p.Names[n].Kind == kind.first) Add(own, kind.second, n, p.Names[n].Text);
+                for (size_t t = 0; t < p.Tags.size(); t++) Add(own, EWhy::Tag, t, p.Tags[t]);
+                Add(own, EWhy::Author, 0, p.Author);
+                AddShown(own, EWhy::Type, TypeName(p.Type));
+                Add(own, EWhy::Description, 0, p.Description);
+            }
+            std::vector<size_t> order(entries.size());
+            for (size_t i = 0; i < order.size(); i++) order[i] = i;
+            std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b)
+                             { return LibraryOrder::CompareKeys(entries[a].Name, entries[b].Name) < 0; });
+            for (size_t i = 0; i < order.size(); i++) entries[order[i]].Rank = i;
+            aIndex.m_Entries = std::move(entries);
+        }
+
+        static void SetLocal(Index& aIndex, const List& aList, const LocalMaps& aMaps)
+        {
+            if (aIndex.m_Entries.size() != aList.Packs.size()) return;
+            for (size_t i = 0; i < aList.Packs.size(); i++)
+            {
+                const Pack& p = aList.Packs[i];
+                Texts local;
+                for (const MapRef& m : p.Maps)
+                {
+                    const auto name = aMaps.find(m.Id);
+                    if (name != aMaps.end() && name->second != m.Name) AddShown(local, EWhy::Map, name->second);
+                }
+                const char* english = TypeName(p.Type);
+                const std::string type = Localization::Lookup(english);
+                if (type != english) AddShown(local, EWhy::Type, type);
+                aIndex.m_Entries[i].Local = std::move(local);
+            }
+        }
+
+        static std::vector<Row> Run(const List& aList, const Index& aIndex, const Filter& aFilter)
+        {
+            std::vector<Row> rows;
+            if (aIndex.m_Entries.size() != aList.Packs.size()) return rows;
+            const Words words = WordsOf(aFilter.Query);
+            for (size_t i = 0; i < aList.Packs.size(); i++)
+            {
+                const Pack& p = aList.Packs[i];
+                if (!aFilter.Type.empty() && p.Type != aFilter.Type) continue;
+                if (!aFilter.Language.empty() && p.Language != aFilter.Language) continue;
+                if (aFilter.Mine && aFilter.Mine->count(p.Id) == 0) continue;
+                if (aFilter.MapId != 0 && std::none_of(p.Maps.begin(), p.Maps.end(),
+                                                       [&](const MapRef& m) { return m.Id == aFilter.MapId; }))
+                    continue;
+                Row row;
+                row.Pack = i;
+                if (Matches(p, aIndex.m_Entries[i], words, row.Reasons)) rows.push_back(std::move(row));
+            }
+
+            const auto newer = [&](const Pack& aPack)
+            {
+                if (!aFilter.Mine) return false;
+                const auto mine = aFilter.Mine->find(aPack.Id);
+                return mine != aFilter.Mine->end() && aPack.Version > mine->second;
+            };
+            std::sort(rows.begin(), rows.end(), [&](const Row& aA, const Row& aB)
+            {
+                const Pack& a = aList.Packs[aA.Pack];
+                const Pack& b = aList.Packs[aB.Pack];
+                if (newer(a) != newer(b)) return newer(a);
+                if (aFilter.Sort == ESort::Downloads && a.Downloads != b.Downloads) return a.Downloads > b.Downloads;
+                if (aFilter.Sort == ESort::Newest && a.Added != b.Added) return a.Added > b.Added;
+                return aIndex.m_Entries[aA.Pack].Rank < aIndex.m_Entries[aB.Pack].Rank;
+            });
+            return rows;
+        }
+    };
+
+    void Index::Build(const List& aList) { Finder::Build(*this, aList); }
+    void Index::SetLocal(const List& aList, const LocalMaps& aMaps) { Finder::SetLocal(*this, aList, aMaps); }
+    std::vector<Row> Find(const List& aList, const Index& aIndex, const Filter& aFilter) { return Finder::Run(aList, aIndex, aFilter); }
+
+    bool IsNew(const Pack& aPack, std::time_t aNow)
+    {
+        constexpr std::time_t kNewFor = 30 * 24 * 60 * 60;
+        return aPack.Added != 0 && aNow - aPack.Added <= kNewFor;
     }
 }

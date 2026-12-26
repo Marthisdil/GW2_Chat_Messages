@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 #pragma once
 
-// The macro pack library's list (docs/design.md, "Macro pack library"): reading it and the addresses
-// built from it. The list is an untrusted input: every text is cleaned and capped, a bad entry is
+// The macro pack library's list (docs/design.md, "Macro pack library"): reading it, the search, the
+// filters and the order, and the addresses built from it. The list is an untrusted input: every text is cleaned and capped, a bad entry is
 // left out alone, and an address in it is never used. No Nexus or ImGui dependency. Tested by
 // tests/PackLibraryTests.cpp. src/PackFetch.* downloads and calls it, on its own thread.
 
 #include <cstddef>
 #include <cstdint>
 #include <ctime>
+#include <map>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "MacroTree.h"
@@ -84,4 +86,71 @@ namespace PackLibrary
     // Built from a checked id and version only; "" when either isn't valid.
     std::string FileUrl(const std::string& aId, int aVersion);
     std::string ReportUrl(const std::string& aId); // the form to report a pack, with its id filled in
+
+    // --- Search, filters and order (the same rules as the library's website, site/search.js) ---
+
+    enum class ESort : uint8_t { Downloads, Newest, Name }; // equal ones go A-Z
+
+    // Where a search was found, the best reasons first. Never the pack's name: that's on the row anyway.
+    enum class EWhy : uint8_t { Map, Chain, Macro, Folder, Tag, Author, Type, Description };
+    struct Why
+    {
+        EWhy        Kind;
+        std::string Text; // as shown, not folded
+    };
+    constexpr size_t kMaxReasons = 3;
+
+    using LocalMaps = std::unordered_map<uint32_t, std::string>; // map names in the addon's language
+
+    // Each pack's texts, folded once (Search::Fold), and the A-Z order. Build is slow for a long list:
+    // it runs on the download thread. SetLocal adds the map and type names in the addon's language, on
+    // the render thread, only when they or the language changed. Both take the list Find is given.
+    class Index
+    {
+    public:
+        void Build(const List& aList);
+        void SetLocal(const List& aList, const LocalMaps& aMaps);
+
+    private:
+        friend struct Finder;
+        struct Part // one text: its place in Texts::All, up to the next part
+        {
+            EWhy     Kind;
+            uint32_t From;
+            uint32_t Source; // which map, name or tag of the pack, or which of Shown
+        };
+        struct Texts
+        {
+            std::string              All;   // folded, joined by '\x1f' (a search can't hold it)
+            std::vector<Part>        Parts; // in the order of EWhy
+            std::vector<std::string> Shown; // only for the addon's language: what's in no pack
+        };
+        struct Entry
+        {
+            std::string Name; // folded
+            size_t      Rank = 0; // its place A-Z
+            Texts       Own, Local;
+        };
+        std::vector<Entry> m_Entries; // one per pack of the list
+    };
+
+    struct Filter
+    {
+        std::string Query, Type, Language; // Type, Language: a key, or "" for all
+        uint32_t    MapId = 0;             // "Only for the map I'm on"; 0: off
+        const std::map<std::string, int>* Mine = nullptr; // "Only my packs": pack id -> the oldest version they have
+        ESort       Sort = ESort::Downloads;
+    };
+
+    struct Row
+    {
+        size_t           Pack = 0; // in List::Packs
+        std::vector<Why> Reasons;  // at most kMaxReasons; none without a search, or when the name has it all
+    };
+
+    // Every word of the query must be somewhere in the pack, in any order; case and accents don't
+    // matter. With Mine, packs with a newer version come first.
+    std::vector<Row> Find(const List& aList, const Index& aIndex, const Filter& aFilter);
+
+    bool IsNew(const Pack& aPack, std::time_t aNow); // added in the last 30 days
 }

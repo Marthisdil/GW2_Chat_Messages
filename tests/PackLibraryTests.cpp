@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 // Tests for src/PackLibrary.*: reading the pack library's list (tests/samples/packs_list.json: three
-// entries of the real list and a made-up one with scheduled macros).
+// entries of the real list and a made-up one with scheduled macros), and its search, filters and order.
 
 #include <fstream>
 #include <functional>
 #include <iterator>
+#include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <nlohmann/json.hpp>
@@ -33,7 +35,7 @@ namespace
         return s_List;
     }
 
-    const Pack* Find(const List& aList, const char* aId)
+    const Pack* ById(const List& aList, const char* aId)
     {
         for (const Pack& p : aList.Packs)
             if (p.Id == aId) return &p;
@@ -51,13 +53,13 @@ namespace
     bool LeftOutAlone(const std::function<void(json&)>& aChange)
     {
         const List l = Changed(aChange);
-        return l.Error.empty() && l.Packs.size() == 3 && l.LeftOut == 1 && !Find(l, "end-of-dragons");
+        return l.Error.empty() && l.Packs.size() == 3 && l.LeftOut == 1 && !ById(l, "end-of-dragons");
     }
 
     bool Kept(const std::function<void(json&)>& aChange, const std::function<bool(const Pack&)>& aCheck)
     {
         const List l = Changed(aChange);
-        const Pack* p = Find(l, "end-of-dragons");
+        const Pack* p = ById(l, "end-of-dragons");
         return l.Error.empty() && l.Packs.size() == 4 && l.LeftOut == 0 && p && aCheck(*p);
     }
 
@@ -75,7 +77,7 @@ static void TestList()
     CHECK(l.Error.empty() && l.Packs.size() == 4 && l.LeftOut == 0);
     CHECK(MacroTree::UtcStamp(l.Updated) == Sample()["updated"].get<std::string>());
 
-    const Pack* eod = Find(l, "end-of-dragons");
+    const Pack* eod = ById(l, "end-of-dragons");
     CHECK(eod != nullptr);
     if (!eod) return;
     CHECK(eod->Name == "End of Dragons" && eod->Author == "Chat Messages" && eod->Type == "metas" && eod->Language == "en");
@@ -90,10 +92,10 @@ static void TestList()
     CHECK(eod->Names[1].Kind == EKind::Chain && eod->Names[1].Level == 1);
     CHECK(eod->Names[2].Text == "Formup" && eod->Names[2].Kind == EKind::Macro && eod->Names[2].Level == 2);
 
-    const Pack* de = Find(l, "end-of-dragons-de");
+    const Pack* de = ById(l, "end-of-dragons-de");
     CHECK(de && de->MachineTranslated && de->Language == "de" && de->Downloads == 5);
 
-    const Pack* guild = Find(l, "guild-evening");
+    const Pack* guild = ById(l, "guild-evening");
     CHECK(guild != nullptr);
     if (!guild) return;
     CHECK(!guild->Official && guild->NeedsAdvanced && guild->ExportFormat == 3 && guild->MinAddon == "2026.12.26.0130");
@@ -144,7 +146,7 @@ static void TestBadEntries()
     twice["packs"].push_back(twice["packs"][0]);
     twice["packs"].back()["name"] = "Another name";
     const List l = ReadList(twice.dump(), "");
-    CHECK(l.Packs.size() == 4 && l.LeftOut == 1 && Find(l, "end-of-dragons")->Name == "End of Dragons");
+    CHECK(l.Packs.size() == 4 && l.LeftOut == 1 && ById(l, "end-of-dragons")->Name == "End of Dragons");
 }
 
 static void TestKeptEntries()
@@ -242,8 +244,199 @@ static void TestNamesAndAddresses()
     CHECK(ReportUrl("a&b").empty());
 }
 
+// --- Search, filters and order ---------------------------------------------------------------------
+
+namespace
+{
+    using Ids = std::vector<std::string>;
+
+    struct Library
+    {
+        List  Packs;
+        Index Texts;
+
+        explicit Library(List aList, const LocalMaps& aMaps = {}) : Packs(std::move(aList))
+        {
+            Texts.Build(Packs);
+            if (!aMaps.empty()) Texts.SetLocal(Packs, aMaps);
+        }
+
+        std::vector<Row> Rows(const Filter& aFilter) const { return Find(Packs, Texts, aFilter); }
+        std::vector<Row> Search(const char* aQuery) const
+        {
+            Filter f;
+            f.Query = aQuery;
+            return Rows(f);
+        }
+        Ids Of(const std::vector<Row>& aRows) const
+        {
+            Ids out;
+            for (const Row& r : aRows) out.push_back(Packs.Packs[r.Pack].Id);
+            return out;
+        }
+        Ids Found(const char* aQuery) const { return Of(Search(aQuery)); }
+        std::vector<Why> Reasons(const char* aQuery, const char* aId) const
+        {
+            for (const Row& r : Search(aQuery))
+                if (Packs.Packs[r.Pack].Id == aId) return r.Reasons;
+            return {{EWhy::Description, "not found"}};
+        }
+    };
+
+    List SampleList() { return ReadList(ReadSample("packs_list.json"), ReadSample("packs_ratings.json")); }
+
+    bool Is(const std::vector<Why>& aReasons, const std::vector<std::pair<EWhy, std::string>>& aWant)
+    {
+        if (aReasons.size() != aWant.size()) return false;
+        for (size_t i = 0; i < aWant.size(); i++)
+            if (aReasons[i].Kind != aWant[i].first || aReasons[i].Text != aWant[i].second) return false;
+        return true;
+    }
+}
+
+static void TestSearch()
+{
+    const Library l(SampleList());
+    CHECK(l.Found("soo-won") == (Ids{"end-of-dragons", "end-of-dragons-de"}));
+    CHECK(Is(l.Reasons("soo-won", "end-of-dragons"), {{EWhy::Macro, "Soo-Won"}}));
+    CHECK(l.Found("JADE dragons") == (Ids{"end-of-dragons", "end-of-dragons-de"}));
+    CHECK(l.Found("JADE dragons") == l.Found("dragons jade"));
+    CHECK(l.Found("dragons xyzzy").empty());
+    CHECK(l.Found("").size() == 4 && l.Found("  ").size() == 4);
+    CHECK(l.Search("  ")[0].Reasons.empty());
+    CHECK(Is(l.Reasons("end of dragons", "end-of-dragons"), {})); // in the name: nothing to explain
+
+    // One text that has all the missing words; else one for each, the best kinds first.
+    CHECK(Is(l.Reasons("dragons gang war", "end-of-dragons"), {{EWhy::Chain, "The Echovald Wilds: Gang War"}}));
+    CHECK(Is(l.Reasons("callouts turtles arborstone", "end-of-dragons"),
+             {{EWhy::Map, "Arborstone"}, {EWhy::Macro, "Turtles"},
+              {EWhy::Description, "Callouts for the metas of Cantha, up to the Battle for the Jade Sea with Soo-Won."}}));
+    CHECK(l.Reasons("callouts turtles arborstone kaineng messages metas", "end-of-dragons").size() == 3);
+    CHECK(Is(l.Reasons("turtles turtl", "end-of-dragons"), {{EWhy::Macro, "Turtles"}}));
+    CHECK(Is(l.Reasons("queensdale", "world-bosses"), {{EWhy::Map, "Queensdale"}}));
+    CHECK(Is(l.Reasons("reminders", "guild-evening"), {{EWhy::Folder, "Reminders"}}));
+    CHECK(Is(l.Reasons("made-up", "guild-evening"), {{EWhy::Author, "A made-up guild"}}));
+    CHECK(Is(l.Reasons("cantha eod", "end-of-dragons"), {{EWhy::Tag, "eod"}, {EWhy::Tag, "cantha"}}));
+    CHECK(Is(l.Reasons("world metas", "world-bosses"), {{EWhy::Type, "Metas and world bosses"}}));
+
+    // Case and accents don't matter, in the pack or in the search.
+    List accents = SampleList();
+    accents.Packs[2].Name = "\xC3\x89l\xC3\xA9gie";
+    const Library a(accents);
+    CHECK(a.Found("elegie") == Ids{"world-bosses"} && a.Found("\xC3\xA9L\xC3\x89GIE") == Ids{"world-bosses"});
+}
+
+static void TestLocalNames()
+{
+    const LocalMaps german = {{1422, "Drachensturz"}, {15, "K\xC3\xB6nigintal"}, {99999, "Nirgendwo"}};
+    CHECK(Library(SampleList()).Found("drachensturz").empty());
+    Library l(SampleList(), german);
+    CHECK(l.Found("drachensturz") == (Ids{"end-of-dragons", "end-of-dragons-de"}));
+    CHECK(Is(l.Reasons("drachensturz", "end-of-dragons"), {{EWhy::Map, "Drachensturz"}}));
+    CHECK(Is(l.Reasons("dragon's end", "end-of-dragons-de"), {{EWhy::Map, "Dragon's End"}})); // English still works
+    CHECK(l.Found("dragons drachensturz").size() == 2); // one word in each
+    CHECK(l.Found("nirgendwo").empty());
+
+    // Another language: the names of the one before are gone.
+    l.Texts.SetLocal(l.Packs, {{1422, "Fin du dragon"}});
+    CHECK(l.Found("drachensturz").empty() && l.Found("fin du").size() == 2);
+
+    // The types in the addon's language.
+    Localization::Catalog cat;
+    cat.Id = "de";
+    cat.Texts["Guild"] = "Gilde";
+    Localization::SetActive(&cat);
+    l.Texts.SetLocal(l.Packs, {});
+    Localization::SetActive(nullptr);
+    CHECK(l.Found("gilde") == Ids{"guild-evening"});
+    CHECK(Is(l.Reasons("gilde", "guild-evening"), {{EWhy::Type, "Gilde"}}));
+}
+
+static void TestFilters()
+{
+    List list = SampleList();
+    json odd = Sample();
+    odd["packs"][2]["type"] = "quaggans";
+    list.Packs[2] = ReadList(odd.dump(), "").Packs[2];
+    const Library l(std::move(list));
+
+    Filter f;
+    f.Language = "de";
+    CHECK(l.Of(l.Rows(f)) == Ids{"end-of-dragons-de"});
+    f = {};
+    f.Type = "other";
+    CHECK(l.Of(l.Rows(f)) == Ids{"world-bosses"});
+    f = {};
+    f.MapId = 1422;
+    CHECK(l.Of(l.Rows(f)) == (Ids{"end-of-dragons", "end-of-dragons-de"}));
+    f.Query = "xyzzy";
+    CHECK(l.Rows(f).empty());
+    f = {};
+    f.MapId = 5;
+    CHECK(l.Rows(f).empty());
+
+    const std::map<std::string, int> mine = {{"world-bosses", 2}, {"end-of-dragons", 1}, {"no-such-pack", 1}};
+    const std::map<std::string, int> none;
+    f = {};
+    f.Mine = &mine;
+    for (const ESort sort : {ESort::Downloads, ESort::Newest, ESort::Name}) // those with a newer version first
+    {
+        f.Sort = sort;
+        CHECK(l.Of(l.Rows(f)) == (Ids{"end-of-dragons", "world-bosses"}));
+    }
+    f.Mine = &none;
+    CHECK(l.Rows(f).empty());
+}
+
+static void TestOrder()
+{
+    List list;
+    const auto add = [&list](const char* aId, const char* aName, size_t aDownloads, std::time_t aAdded)
+    {
+        Pack p;
+        p.Id = aId;
+        p.Name = aName;
+        p.Downloads = aDownloads;
+        p.Added = aAdded;
+        list.Packs.push_back(std::move(p));
+    };
+    add("ten", "Boss 10", 5, 100);
+    add("two", "boss 2", 5, 300);
+    add("zoo", "Zoo", 9, 200);
+    add("elegie", "\xC3\x89l\xC3\xA9gie", 0, 200);
+    const Library l(std::move(list));
+    Filter f;
+    CHECK(l.Of(l.Rows(f)) == (Ids{"zoo", "two", "ten", "elegie"})); // most downloaded, then A-Z
+    f.Sort = ESort::Newest;
+    CHECK(l.Of(l.Rows(f)) == (Ids{"two", "elegie", "zoo", "ten"}));
+    f.Sort = ESort::Name;
+    CHECK(l.Of(l.Rows(f)) == (Ids{"two", "ten", "elegie", "zoo"}));
+
+    // An index of another list finds nothing instead of reading past its end.
+    const Library other(SampleList());
+    CHECK(Find(l.Packs, Index(), f).empty() && Find(List(), other.Texts, f).empty());
+}
+
+static void TestIsNew()
+{
+    constexpr std::time_t kDay = 24 * 60 * 60;
+    const std::time_t now = 1798300000;
+    const auto isNew = [now](std::time_t aAdded)
+    {
+        Pack p;
+        p.Added = aAdded;
+        return IsNew(p, now);
+    };
+    CHECK(isNew(now - 29 * kDay) && !isNew(now - 31 * kDay) && !isNew(0) && isNew(now + 3600));
+}
+
 void RunPackLibraryTests()
 {
+    TestSearch();
+    TestLocalNames();
+    TestFilters();
+    TestOrder();
+    TestIsNew();
     TestList();
     TestBadEntries();
     TestKeptEntries();
