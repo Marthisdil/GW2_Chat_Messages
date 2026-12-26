@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <iterator>
+#include <string_view>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -419,11 +420,10 @@ namespace PackLibrary
                 const size_t part = PartAt(aTexts, at);
                 const size_t from = aTexts.Parts[part].From;
                 const size_t end  = part + 1 < aTexts.Parts.size() ? aTexts.Parts[part + 1].From : aTexts.All.size();
-                const bool all = std::all_of(aWords.begin() + 1, aWords.end(), [&](const std::string& w)
-                {
-                    const size_t found = aTexts.All.find(w, from);
-                    return found != std::string::npos && found < end; // whole: no word holds a kJoin
-                });
+                // Only this text: a search to the end of All for each text would take seconds in a long pack.
+                const std::string_view text = std::string_view(aTexts.All).substr(from, end - from);
+                const bool all = std::all_of(aWords.begin() + 1, aWords.end(),
+                                             [text](const std::string& w) { return text.find(w) != std::string_view::npos; });
                 if (all) return part;
                 at = aTexts.All.find(aWords[0], end);
             }
@@ -465,30 +465,31 @@ namespace PackLibrary
         {
             const Texts& texts = aPlace.Local ? aEntry.Local : aEntry.Own;
             const size_t source = texts.Parts[aPlace.Part].Source;
-            if (aPlace.Local) return texts.Shown[source];
+            // A place the pack doesn't have: the index was built from another list.
+            static const std::string s_None;
+            if (aPlace.Local || aPlace.Kind == EWhy::Type) return source < texts.Shown.size() ? texts.Shown[source] : s_None;
             switch (aPlace.Kind)
             {
-            case EWhy::Map:    return aPack.Maps[source].Name;
+            case EWhy::Map:    return source < aPack.Maps.size() ? aPack.Maps[source].Name : s_None;
             case EWhy::Chain:
             case EWhy::Macro:
-            case EWhy::Folder: return aPack.Names[source].Text;
-            case EWhy::Tag:    return aPack.Tags[source];
+            case EWhy::Folder: return source < aPack.Names.size() ? aPack.Names[source].Text : s_None;
+            case EWhy::Tag:    return source < aPack.Tags.size() ? aPack.Tags[source] : s_None;
             case EWhy::Author: return aPack.Author;
-            case EWhy::Type:   return texts.Shown[source];
             default:           return aPack.Description;
             }
         }
 
         static Words WordsOf(const std::string& aQuery)
         {
+            // Cleaned like the list's own texts: every kind of white space is one ' ' between words.
+            const std::string folded = Search::Fold(PackMark::CleanText(aQuery, aQuery.size()));
             Words out;
-            const std::string folded = Search::Fold(aQuery);
-            constexpr const char* kSpaces = " \t\r\n";
-            for (size_t at = folded.find_first_not_of(kSpaces); at != std::string::npos;)
+            for (size_t at = 0; at < folded.size();)
             {
-                const size_t end = std::min(folded.find_first_of(kSpaces, at), folded.size());
-                out.push_back(folded.substr(at, end - at));
-                at = folded.find_first_not_of(kSpaces, end);
+                const size_t end = std::min(folded.find(' ', at), folded.size());
+                if (end > at) out.push_back(folded.substr(at, end - at));
+                at = end + 1;
             }
             return out;
         }

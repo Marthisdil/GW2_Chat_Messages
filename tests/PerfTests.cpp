@@ -166,9 +166,8 @@ static void TestCounted()
     CHECK(std::string(Perf::SectionKey(Perf::Section::Tests)) == "tests_ms");
 }
 
-// One search (a word that's in every pack's last name, so all of it is read) over aPacks packs with
-// about 1 KB of names each, the size of the real ones.
-static void PrintPackSearch(size_t aPacks)
+// One search over aPacks packs with about 1 KB of names each, the size of the real ones.
+static void PrintPackSearch(size_t aPacks, const char* aQuery, bool aFound)
 {
     PackLibrary::List list;
     for (size_t i = 0; i < aPacks; i++)
@@ -184,18 +183,22 @@ static void PrintPackSearch(size_t aPacks)
     PackLibrary::Index index;
     index.Build(list);
     PackLibrary::Filter filter;
-    filter.Query = "soo-won pack";
+    filter.Query = aQuery;
     const auto start = std::chrono::steady_clock::now();
     const size_t found = PackLibrary::Find(list, index, filter).size();
     const auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
-    CHECK(found == aPacks);
-    std::printf("Pack library: one search of %zu packs took %.2f ms\n", aPacks, static_cast<double>(us) / 1000.0);
+    CHECK(found == (aFound ? aPacks : 0));
+    std::printf("Pack library: searching %zu packs for \"%s\" took %.2f ms\n", aPacks, aQuery, static_cast<double>(us) / 1000.0);
 }
 
 void RunPerfTests()
 {
-    PrintPackSearch(48);
-    PrintPackSearch(5000);
+    for (const size_t packs : {size_t{48}, size_t{5000}})
+    {
+        PrintPackSearch(packs, "soo-won", true);      // in every pack's last name, so all of it is read
+        PrintPackSearch(packs, "some soo-won", true); // two texts
+        PrintPackSearch(packs, "macro zebra", false); // one word everywhere, one nowhere: the slowest
+    }
     TestCounted();
     TestPercentile();
     TestSecond();

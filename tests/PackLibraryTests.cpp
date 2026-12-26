@@ -2,6 +2,8 @@
 // Tests for src/PackLibrary.*: reading the pack library's list (tests/samples/packs_list.json: three
 // entries of the real list and a made-up one with scheduled macros), and its search, filters and order.
 
+#include <chrono>
+#include <cstdio>
 #include <fstream>
 #include <functional>
 #include <iterator>
@@ -301,6 +303,8 @@ static void TestSearch()
     CHECK(Is(l.Reasons("soo-won", "end-of-dragons"), {{EWhy::Macro, "Soo-Won"}}));
     CHECK(l.Found("JADE dragons") == (Ids{"end-of-dragons", "end-of-dragons-de"}));
     CHECK(l.Found("JADE dragons") == l.Found("dragons jade"));
+    CHECK(l.Found("jade\xE3\x80\x80" "dragons") == l.Found("jade dragons"));     // a Chinese input method's space
+    CHECK(l.Found("\xC2\xA0jade\xC2\xA0" "dragons") == l.Found("jade dragons")); // no-break spaces, pasted
     CHECK(l.Found("dragons xyzzy").empty());
     CHECK(l.Found("").size() == 4 && l.Found("  ").size() == 4);
     CHECK(l.Search("  ")[0].Reasons.empty());
@@ -412,9 +416,34 @@ static void TestOrder()
     f.Sort = ESort::Name;
     CHECK(l.Of(l.Rows(f)) == (Ids{"two", "ten", "elegie", "zoo"}));
 
-    // An index of another list finds nothing instead of reading past its end.
+    // An index of another list never makes it read past that list's end: with another number of packs
+    // nothing is found, and with the same number a place that isn't there gives an empty text.
     const Library other(SampleList());
     CHECK(Find(l.Packs, Index(), f).empty() && Find(List(), other.Texts, f).empty());
+    f.Query = "jade";
+    CHECK(l.Packs.Packs.size() == other.Packs.Packs.size() && !Find(other.Packs, other.Texts, f).empty());
+    for (const Row& r : Find(l.Packs, other.Texts, f))
+        for (const Why& w : r.Reasons) CHECK(w.Text.empty());
+}
+
+// Every text has the first word and none has the second: each text is read once, not the rest of the
+// pack for each of them (that took seconds, on the render thread).
+static void TestSearchTime()
+{
+    List list;
+    Pack p;
+    p.Id = "many-names";
+    p.Name = "Big"; // without the words: one that is in the name is not looked for further
+    for (int i = 0; i < 200000; i++) p.Names.push_back({"a", EKind::Macro, 0});
+    list.Packs.push_back(std::move(p));
+    const Library l(std::move(list));
+    Filter f;
+    f.Query = "a zz";
+    const auto start = std::chrono::steady_clock::now();
+    CHECK(l.Rows(f).empty());
+    const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count();
+    std::printf("Pack library: two words over 200,000 names took %lld ms\n", static_cast<long long>(ms));
+    CHECK(ms < 3000); // about 0.5 s in a Debug build; it was 10 s
 }
 
 static void TestIsNew()
@@ -435,6 +464,7 @@ void RunPackLibraryTests()
     TestSearch();
     TestLocalNames();
     TestFilters();
+    TestSearchTime();
     TestOrder();
     TestIsNew();
     TestList();

@@ -83,6 +83,9 @@ static void TestCleanText()
 {
     CHECK(CleanText("a\xE2\x80\xAE" "b\nc", 240) == "ab c");         // U+202E, right-to-left override
     CHECK(CleanText(" \t a \r\n\r\n b\xE2\x80\xA8" "c \n", 240) == "a b c"); // U+2028, a line break
+    // The white space of other keyboards: no-break, thin and ideographic (a Chinese input method's space).
+    CHECK(CleanText("\xE3\x80\x80" "a\xC2\xA0" "b\xE2\x80\x89" "c\xE3\x80\x80" "d\xC2\xA0", 240) == "a b c d");
+    CHECK(CleanText("\xC2\xA0\xE3\x80\x80", 240).empty());
     CHECK(CleanText("", 240).empty() && CleanText("\xE2\x80\x8B\xEF\xBB\xBF", 240).empty()); // zero-width space, BOM
     // Blank though Unicode calls them letters or symbols: Hangul filler, Braille blank, a tag letter.
     CHECK(CleanText("a\xE3\x85\xA4\xE2\xA0\x80\xF3\xA0\x81\x81" "b", 240) == "ab");

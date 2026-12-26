@@ -29,7 +29,9 @@ namespace
 
     bool IsBreakOrSpace(uint32_t cp)
     {
-        return cp == ' ' || (cp >= 0x09 && cp <= 0x0D) || cp == 0x85 || cp == 0x2028 || cp == 0x2029;
+        return cp == ' ' || (cp >= 0x09 && cp <= 0x0D) || cp == 0x85 || cp == 0xA0 || cp == 0x1680 ||
+               (cp >= 0x2000 && cp <= 0x200A) || cp == 0x2028 || cp == 0x2029 || cp == 0x202F || cp == 0x205F ||
+               cp == 0x3000; // Unicode's white space
     }
 
     // Characters nobody sees, and private ones. The same set as the packs repository's is_hidden, but
