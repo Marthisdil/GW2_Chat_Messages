@@ -574,6 +574,39 @@ open-source/public domain sounds that we could potentially include)". Needs item
 **Advanced option?** Suggested no: it belongs to the per-macro sound choice and nothing about it
 is surprising. If the player's own files are ever allowed, decide that part separately.
 
+### j) Brainstorm: chained, scheduled macros (added 2026-12-26, owner)
+
+The owner's words: "brainstorm the idea of chained, scheduled, macros".
+
+What it would be: a chain whose steps come due at set times, so a meta train follows the clock.
+Each step is still sent by the player's click. Most of the core is already in section 6, item n
+(each turn's **Send** sends the chain's next step), and the times are in items o (schedules in UTC)
+and p (event presets); item m covers snoozing a due box. Only what is new here:
+
+- **Points to consider:**
+  - One schedule for the whole chain (each turn is the next step, as in item n), or a time on each
+    step (step 1 at 7:30, step 2 at 7:45). A meta train may need its own times.
+  - The box shows the step before **Send** is clicked: its title and where it sits ("Next: step 3
+    of 7").
+  - One saved step: the chain's on-screen window (**Next**) and a scheduled box must move the same
+    step, so they can't disagree.
+  - A missed turn on a step with its own time: sent late with a click, skipped, or shown as
+    missed. Whether a missed turn moves the chain on is item n's question.
+  - A closed chain: one whose window is closed, or whose schedule is cancelled in the middle of a
+    run, keeps its saved step, so reopening resumes there, not at step 1. A chain deleted during a
+    run closes its box, and its schedule goes to the bin with it.
+  - A chain from another expansion or a pack: an imported scheduled chain arrives not started (an
+    import never starts anything), and its times, which someone else wrote, are shown before the
+    player starts it. A step for a map that isn't active here uses **Force Send**, as a scheduled
+    macro does today.
+  - The send log: each step's send is logged with the chain's name, as "Recently sent" shows it.
+- **Difficulty:** large. **Model:** Opus (it changes the saved schedule and chain formats, and
+  `Ui.cpp`).
+
+**Advanced option?** No (proposed): nothing is sent without a click, and chains and scheduled
+macros already work with the box off. A time on a step only changes when a box is due. Reconsider
+only if steps would ever send by themselves, which is not proposed (ArenaNet's macro policy).
+
 ## 4. Bigger features
 
 Medium and large items. Order (owner, 2026-12-04): what most players see or use, then the
