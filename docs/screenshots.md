@@ -50,6 +50,15 @@ A build made on your own PC can set most groups up for you (`docs/design.md`, "S
 In the demo library the hotkeys send for real, so be alone or in a squad of your own. With the mode
 on, group 1 needs no fresh addon folder.
 
+## Pictures without the game
+
+`tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
+script for each (`tools/doc_pictures/README.md`; 2026-12-26, a trial: `library-window.png`,
+`quick-menu-window.png` and `scheduled-box-due.png`, and a clip). They land in
+`build\doc_pictures\out\`: compare them with their rows below before copying them to
+`docs\images\`. The game's chat and Nexus' own windows can't be taken this way, and are never
+made up.
+
 ## How this list is ordered (keep it this way)
 
 Owner, 2026-11-27. The pictures are grouped by the part of the addon they show and the setup they
