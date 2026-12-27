@@ -132,6 +132,9 @@ at that pack, and right-click the folder > **Check for updates** looks for a new
 ([Update a pack](Get-Packs#update-a-pack)). You can rename, move and change the folder like any other, and the
 line stays.
 
+<!-- screenshot: pack-folder-details.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the details of a folder from the macro pack library.*
+
 ## Search
 
 The **Search (Ctrl+F)** box above the tree finds folders and macros in a big library. Type part
@@ -167,6 +170,9 @@ Like searching, it turns off dragging and **Move up** / **Move down** while tick
 [Filters](Filters) for setting where a macro is active.)
 
 ![The library while searching, with a highlighted match](../images/search.png)
+
+<!-- screenshot: only-active-here.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the tree with Only active in ticked.*
 
 ## Right-click menu
 
@@ -206,12 +212,16 @@ Right-click any item in the tree for:
 
 ![The right-click menu of a folder](../images/tree-context-menu.png)
 
+<!-- screenshot: macro-context-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the right-click menu of a macro.*
+
 ![The Move to... window](../images/move-to.png)
 
 Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
-at the top level**, **New chain**, **Expand all**, **Collapse all** and, with **Arrange the
-library by hand** ticked, **Sort A-Z** (the same as the toolbar's buttons, but new items go to
-the top level, and a new chain to the top of Chains).
+at the top level**, **New chain**, **New scheduled macro**, **Expand all**, **Collapse all** and, with
+**Arrange the library by hand** ticked, **Sort A-Z** (the same as the toolbar's buttons, but new items
+go to the top level, a new chain to the top of Chains and a new scheduled macro to the top of
+Scheduled).
 
 ## Chains
 
@@ -257,6 +267,9 @@ The trash bin is never exported, and isn't imported from someone else's `macros.
   already in the bin stays there until you empty it.
 
 ![The trash bin opened, with an item selected](../images/trash-bin.png)
+
+<!-- screenshot: trash-restore.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the question where a restored item goes when its folder is gone.*
 
 ## How the library is ordered
 
@@ -397,6 +410,9 @@ The window uses the addon's text size; Nexus' page keeps Nexus' font.
 The window remembers where you put it and how big it was.
 
 ![The gear in the library's toolbar, and the Settings window](../images/settings-window.png)
+
+<!-- screenshot: licences.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Licences window.*
 
 ## Text size
 

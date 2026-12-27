@@ -43,8 +43,8 @@ light blue **Chains (N)** entry (N is how many chains you have). It can't be ren
 moved or deleted.
 
 - Select it to see what chains are, with **New chain** and **New folder for chains** buttons.
-- Right-click it for **New chain**, **New folder for chains**, **Sort contents A-Z** (only
-  with **Arrange the library by hand** ticked), and **Expand all inside** / **Collapse all inside**.
+- Right-click it for **New chain**, **New folder for chains**, **Get packs...** (see
+  [Get packs](Get-Packs)), **Sort contents A-Z** (only with **Arrange the library by hand** ticked), and **Expand all inside** / **Collapse all inside**.
 - The empty space under the tree's right-click menu has **New chain** too.
 
 Inside Chains you can have folders (to group chains, for example one per community or per meta),
@@ -398,6 +398,9 @@ details. The order is the sending order: if it's wrong, drag a macro up or down,
 up** / **Move down**.
 
 ![The finished example chain in the library, its six macros in order, and the chain's details](../images/chain-example.png)
+
+<!-- screenshot: chain-build-step.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a new chain's macro in the editor, its line going to Squad.*
 
 ### Step 3: limit it to Auric Basin
 

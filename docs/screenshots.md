@@ -55,11 +55,26 @@ on, group 1 needs no fresh addon folder.
 `tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
 script for each (`tools/doc_pictures/README.md`; owner, 2026-12-26: the trial's look is fine, so the
 rest is made this way, one group at a time; groups 1, 2, 7 and 9 are
-done, groups 3 and 4 but for the two that need a send that worked, and groups 6 and 8 but for the four
+done, groups 3 and 4 but for the two that need a send that worked, the error and report windows of group 5, and groups 6 and 8 but for the four
 that need the game or Nexus itself). Our page in Nexus' options is shown without Nexus around it. The results land in
 `build\doc_pictures\out\`: compare them with their rows below before copying them to
 `docs\images\`. When a screen changes, run its script again instead of taking the picture by hand.
 The game's chat and Nexus' own windows can't be taken this way, and are never made up.
+
+## What you take in the game
+
+Only these need you. Everything else marked **Needed** below is made with the picture tool or in a browser
+(owner, 2026-12-27), so skip it. This list is kept in step with the rows: a picture you've taken leaves it.
+
+| Sitting | Pictures |
+|---|---|
+| 3. The macro editor | `send-status.png` |
+| 4. Advanced options on | `hotkey-cooldown.png` |
+| 5. Sending in game | `chat-result.png` (retake), `send-alert.png`, `chat-wait-box.png`, `send-log.png`, `send-log-scheduled.png` |
+| 6. The quick menu | `quick-menu.png` (retake), `chain-keybinds.png` |
+| 7. Import and export | `share-code-paste.png` |
+| 8. The options page in Nexus | `tooltip-cursor.png`, `nexus-game-keybinds.png`, `uninstall-nexus.png` |
+| 10. Pie UI's colours | `pie-ui-theme.png` |
 
 ## How this list is ordered (keep it this way)
 
@@ -71,10 +86,11 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 118).
+  next one (the last given is 146).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
+- **A picture only the game can show** is also added to [What you take in the game](#what-you-take-in-the-game).
 
 ## The list
 
@@ -91,6 +107,12 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 133 | `trash-restore.png` | The pop-up when an item is restored from the trash bin and its folder is gone: **Recreate the folders**, **Put it at the top level**. Crop to the pop-up. | The macro library | Needed |
+| 135 | `macro-context-menu.png` | The right-click menu of a macro in the tree: **Send now**, **Duplicate**, **Move to chain...**, **Copy to chain...**, the same for Scheduled, **Export** and the rest. | The macro library | Needed |
+| 136 | `only-active-here.png` | The tree with **Only active in ...** ticked: just the macros active on this map, and the "N macro(s) active here" line. Crop to the left half. | The macro library | Needed |
+| 143 | `filter-never-active.png` | **Where it's active** of a macro whose folder limits it to something else: the yellow warning that it can't be active anywhere. Crop to the section. | Filters | Needed |
+| 137 | `chain-build-step.png` | A macro just added to a new chain with **New macro inside**, its line typed and its channel set to **Squad**: the chain in the tree, the macro in the editor. | Chained macros | Needed |
+| 128 | `scheduled-set-time.png` | A scheduled macro's **Schedule** section on **At a set time**, with the time and the **Days** choices. Crop to the section. | Scheduled macros | Needed |
 
 ### 3. The macro editor
 
@@ -99,6 +121,8 @@ What's left needs the game: one macro selected, with 3-4 lines that nobody minds
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 9 | `send-status.png` | The editor after **Send now**, with the status line ("Sent 3 lines." or "Sending line 2 of 3...") under the header with the **Send now** and **Preview** buttons, in normal text (not yellow, 2026-11-30). A successful send: errors now show in the error window instead. | Sending macros | Needed |
+| 138 | `hotkey-nexus-key.png` | A macro's hotkey row with the red line saying a Nexus keybind keeps the key, so the hotkey never fires. Crop to the section. | Sending macros, Game keys | Needed |
+| 139 | `editor-more-menu.png` | The editor's **...** menu open: **Rename**, **Duplicate**, **Delete**. Crop to the editor's top. | Editing macros | Needed |
 
 ### 4. The macro editor with Advanced options on
 
@@ -116,12 +140,9 @@ Chat visible, in a party or squad if you can (so every line shows), and the libr
 |---|---|---|---|---|
 | 2 | `chat-result.png` | The game's chat box right after sending a multi-line macro, showing two or three lines in different channels (e.g. squad, party, map). | README | Captured (2026-11-25), retake |
 | 15 | `send-alert.png` | A Nexus alert on screen from a hotkey that couldn't send, with the error window it also opens. Easiest: give two macros that are both active here the same hotkey, then press it with the library closed. | Safety and troubleshooting | Needed |
-| 18 | `error-window.png` | The error window with "What you did" and the OK / Copy to clipboard buttons. Easiest: toolbar **Export all** with an empty library, or select a folder 6 levels deep and click **New** > **Folder**. (A duplicate name shows it as a pop-up over the name box, which works too.) | Safety and troubleshooting | Needed |
 | 64 | `chat-wait-box.png` | With **Wait until I've finished typing in chat** ticked: the small waiting box near the top centre with `"Say hello": sends in 2 s` and **Cancel**, right after you closed chat (a macro picked in the quick menu while you were typing). The game's chat area visible below it, if it fits. | Sending macros | Needed |
 | 57 | `send-log.png` | The **Send log** window after a few sends: rows newest first with the time, macro, **Send now** / **Hotkey** (its key in grey) / **Quick menu**, the channels, and the results: two or three **Sent** (green), one **Refused** or **Failed** (yellow or red, with its reason, e.g. Escape pressed while sending), and one **Ignored x2** (grey, a hotkey pressed twice quickly), and one **Sent** with "(Waited N s for chat.)" (a macro held while typing). The library's toolbar with its **Send log** button behind it, if it fits. | Sending macros | Needed |
 | 112 | `send-log-scheduled.png` | With **Advanced options** off (the same with it on): the **Send log** after a few turns of a scheduled macro set to every 1 minute: **Scheduled box, Start** and **Scheduled box** (green, Sent), one **Skipped** (grey), one **Missed x2** (yellow) and one **Cancelled** (grey). Crop to the window. | Scheduled macros | Needed |
-| 51 | `report-github.png` | The **Report it on GitHub?** window in front of the error window, right after **Copy to clipboard** (the error window's "Copied." showing behind it), with **Open the bug report form** / **Not now**. | Reporting a problem | Needed |
-| 102 | `report-form.png` | With **Advanced options** off: the **Report a problem** form right after **Open the bug report form** on an error that has a harmless name in it (toolbar **Export all** with an empty library, or the demo library's macros): the title filled in with the error, a sentence typed under **What happened**, two steps, **How often** picked, and below them the ticked parts, **The error** with its text. Make the window tall enough to show the buttons and at least the first ticked part. No real names or paths. | Reporting a problem | Needed |
 
 ### 6. The quick menu
 
@@ -130,23 +151,40 @@ What's left needs the game: a macro with a note in a folder for `quick-menu.png`
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 3 | `quick-menu.png` | The quick menu open from right-clicking the chat bubble icon: the empty search box at the top, nested folders under it, and the mouse over a macro (one with a note) so its note and line preview show. | README, Quick start guide, Sending macros | Captured (2026-11-25), retake |
-| 93 | `chain-keybinds.png` | Nexus > Options > Keybinds, this addon's list: **Show/hide on-screen buttons**, **Chained macros: previous step** and **Chained macros: next step** with keys set (added 2026-12-17). Crop to the addon's keybinds. | Chained macros | Needed |
+| 93 | `chain-keybinds.png` | Nexus > Options > Keybinds, this addon's whole list: the library, the settings, the quick menu, **Show/hide on-screen buttons**, **Chained macros: previous step** and **Chained macros: next step**, with keys set for the quick menu and the chain steps (added 2026-12-17; the whole list since 2026-12-27, so other pages can use it). Crop to the addon's keybinds. | Chained macros | Needed |
+| 129 | `scheduled-box-force.png` | A scheduled macro's box on a map it isn't set for: "Not set for this map" in yellow, and **Force Start** (or **Force Send**). Crop to the box. | Scheduled macros | Needed |
+| 130 | `scheduled-box-menu.png` | The right-click menu of a scheduled macro's box: **Hide until due**, **Lock**, **Open in the library**. Crop to the box and the menu. | Scheduled macros | Needed |
+| 144 | `scheduled-cancel-all.png` | The question after **Cancel all...** on the **Scheduled** entry. Crop to the pop-up. | Scheduled macros | Needed |
+| 131 | `screen-button-menu.png` | The right-click menu of an on-screen button: **Lock**, **Hide this button**, **Open in the library**. Crop to the button and the menu. | Quick start guide, Sending macros | Needed |
 
 ### 7. Import and export
 
-Nothing left to take: the picture tool made all nine (2026-12-27). It reads the pack library's list from a file, so no picture counts as a download.
+What's left for you is `share-code-paste.png`, because the picture tool can't reach the clipboard: a made-up macro and **Advanced options** off. The tool and a browser make the rest. The tool reads the pack library's list from a file, so no picture counts as a download.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
+| 124 | `share-code-paste.png` | **In the game.** Copy a share code first (right-click a macro with made-up lines > **Export** > **Copy share code**), then **Import and export** > **Import...** > **Paste from clipboard**: the Import window with the pasted code's preview. Crop to the window. | Share codes | Needed |
+| 121 | `chain-pack-library.png` | After importing a chain pack: its folder open under **Chains**, a chain selected, and **Show a button on the screen** in its details. | Chain packs | Needed |
+| 145 | `chain-packs-website.png` | The macro pack library's website with a pack's page open and its **Download** button (taken in a browser, without clicking it). | Chain packs | Needed |
+| 123 | `undo-import.png` | The library's top after an import: the message with **Undo import** and **Dismiss**. Crop to the top. | Import and export, Backups and restore | Needed |
+| 132 | `import-scheduled.png` | The Import window's preview of a file with scheduled macros: the **Scheduled** heading, each one's times, and a sound that isn't on this PC. | Import and export | Needed |
+| 125 | `pack-folder-details.png` | The details of a folder that came from the macro pack library: the line with the pack, its version and author, and **Show in Get packs**. | The macro library | Needed |
+| 126 | `get-packs-newer.png` | The Get packs window after **Check for updates**: a pack marked **Newer version**, the line saying how many of your packs have one, and **Update...**. | Get packs | Needed |
+| 127 | `pack-connect.png` | The Get packs window's question "Your folder ... looks like this pack. Connect it, so it can be updated?" with **Yes** and **No**. | Get packs | Needed |
+| 142 | `pack-update-bin-off.png` | The question after **Update** while the trash bin is off: **Turn on the trash bin and update**, **Update without it**, **Cancel**. Crop to the pop-up. | Get packs | Needed |
 
 ### 8. The options page in Nexus
 
-What's left needs the game or Nexus itself: the game's own mouse cursor for `tooltip-cursor.png`, and Nexus' Game Keybinds page for `nexus-game-keybinds.png`.
+What's left needs the game or Nexus itself: the game's own mouse cursor for `tooltip-cursor.png`, Nexus' Game Keybinds page for `nexus-game-keybinds.png`, and its Addons page for `uninstall-nexus.png`.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 66 | `tooltip-cursor.png` | With **Advanced options** off, the game's **Interface Size** on **Larger** and its mouse contrast on **Low** (as most players don't have it: set them back afterwards): the **Chat Messages settings** window, **Look and language** tab, with the mouse over the **(?)** after **Use Pie UI's colours in this addon's windows**, its tooltip open beside or below the big cursor with none of its text under it. | The macro library | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
+| 140 | `backups-off.png` | The settings' **Backups** tab with backups off, and what it says about the weekly safety copy. | Backups and restore | Needed |
+| 134 | `restore-confirm.png` | The question after **Restore...** on the Restore tab, before your library is replaced. Crop to the pop-up. | Backups and restore | Needed |
+| 141 | `licences.png` | The **Licences** window opened from the settings. | The macro library | Needed |
+| 146 | `uninstall-nexus.png` | **In the game.** Nexus' **Addons** page with **Chat Messages** and its **Uninstall** in view (don't confirm it). Crop out the names of other addons if you like. | Uninstalling | Needed |
 
 ### 9. Another language
 
@@ -183,9 +221,9 @@ its row goes back to **Needed** in the list above.
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 4 | `nexus-quick-access.png` | The Nexus Quick Access bar with the chat bubble icon (the quick bubble, since 2026-11-25), mouse over it so the tooltip shows. A small crop is fine. | Installation, Quick start guide | Captured (2026-11-25) |
-| 94 | `quick-start-macro.png` | With **Advanced options** off: a new macro in the editor (made with **New** > **Macro**, name `Hello guild`) with one line typed ("Hello everyone!"), its channel dropdown open on the line, and **Send now** and **Preview** in the header. Crop to the editor. (Added 2026-12-17, for the Quick start guide.) | Quick start guide | Captured (2026-12-22) |
+| 94 | `quick-start-macro.png` | With **Advanced options** off: a new macro in a folder of your own in the editor (made with **New** > **Macro**, name `Greeting`) with one line typed ("Hello everyone!"), its channel dropdown open on the line, the **Ω** button, and **Send now** and **Preview** in the header. Crop to the editor's top. (Added 2026-12-17, for the Quick start guide.) | Quick start guide | Captured (2026-12-27) |
 | 95 | `quick-start-favourite-button.png` | With **Advanced options** off: a macro's **Hotkey and favourite** section open with a hotkey set, **Favourite**, **Pin to Favourites** and **Show a button on the screen** ticked. Crop to the section. (Added 2026-12-17, for the Quick start guide.) | Quick start guide | Captured (2026-12-22) |
-| 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): a macro selected, its header outlined in yellow, and the step's box beside it, with the same yellow border and a solid background, showing "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Captured (2026-12-22) |
+| 45 | `tour-step.png` | The tour on step 4 ("Send now and Preview"): the first run's library, a macro selected, its header outlined in yellow, and the step's box beside it, with the same yellow border and a solid background, showing "Step 4 of 8", **Back**, **Next** and **Skip the tour**. | The macro library | Captured (2026-12-27) |
 | 46 | `whats-new.png` | **What's new in Chat Messages** after an update: a version's title, headings and bullets, the scrollbar, **Show what's new after each update** ticked and **Close**. | Installation | Captured (2026-12-24) |
 | 1 | `library-window.png` | The whole library window: the Examples folder expanded with **Two channels** selected, so the editor shows on the right (the name with **Send now** / **Preview** / **...**, the grey line in sentences ("In Examples > Basics. Active everywhere."), **Lines (2)**, then the open **Where it's active** and **Hotkey and favourite** sections; with **Advanced options** off). The toolbar with **Import and export**, **Send log** and the gear, the empty **Search (Ctrl+F)** box, the unticked **Only active in ...** checkbox and the tree's grab handles show. The toolbar has one **New** button (with a small down arrow) in place of **New folder** and **New macro** (2026-12-16): retake it. The tree is sorted A-Z by default now and the toolbar's **Sort A-Z** is hidden (2026-12-17): retake it with the library as it comes, folders first and then macros in A-Z order, and no **Sort A-Z** button. | README, wiki Home, The macro library | Captured (2026-12-26) |
 | 77 | `new-menu.png` | With **Advanced options** off (the same with it on): the toolbar's **New** menu open (**Macro**, **Folder**, **Button**, **Chained macro**, now switched on, 2026-12-16, and **Scheduled macro**, new 2026-12-24), the mouse over **Chained macro** so its tooltip ("A new chain: macros sent one at a time, in order, from one button...") shows. Crop to the library window's top. | The macro library | Captured (2026-12-26) |
@@ -285,3 +323,9 @@ its row goes back to **Needed** in the list above.
 | 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Want ready-made macros?" with where **Get packs...** is, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Captured (2026-12-27) |
 | 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. Basics now has **Welcome (random)** with its `[random (3)]` tag (2026-12-06). | Quick start guide, The macro library | Captured (2026-12-27) |
 | 24 | `library-german.png` | The library window in German (pick **Deutsch**), with a macro selected so the editor shows. | Languages | Captured (2026-12-27) |
+| 119 | `hotkey-press.png` | Right after **Set...** in **Hotkey and favourite**: the yellow "Press a key or mouse button (Escape cancels)..." and **Cancel**. Crop to the section. | Quick start guide, Sending macros | Captured (2026-12-27) |
+| 120 | `quick-start-hotkey.png` | A macro's **Hotkey and favourite** section with a hotkey set (F6) and no warning under it. Crop to the section. | Quick start guide | Captured (2026-12-27) |
+| 18 | `error-window.png` | The error window with "What you did" and the OK / Copy to clipboard buttons. Easiest: toolbar **Export all** with an empty library, or select a folder 6 levels deep and click **New** > **Folder**. (A duplicate name shows it as a pop-up over the name box, which works too.) | Safety and troubleshooting | Captured (2026-12-27) |
+| 51 | `report-github.png` | The **Report it on GitHub?** window in front of the error window, right after **Copy to clipboard** (the error window's "Copied." showing behind it), with **Open the bug report form** / **Not now**. | Reporting a problem | Captured (2026-12-27) |
+| 102 | `report-form.png` | With **Advanced options** off: the **Report a problem** form right after **Open the bug report form** on an error that has a harmless name in it (toolbar **Export all** with an empty library, or the demo library's macros): the title filled in with the error, a sentence typed under **What happened**, two steps, **How often** picked, and below them the ticked parts, **The error** with its text. Make the window tall enough to show the buttons and at least the first ticked part. No real names or paths. | Reporting a problem | Captured (2026-12-27) |
+| 122 | `setup-check-problem.png` | **Check my setup** after **Check now** with the game's Chat key not set in Nexus: the **Problem** line and what to do. Crop to the section. | Safety and troubleshooting | Captured (2026-12-27) |

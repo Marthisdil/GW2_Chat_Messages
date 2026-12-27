@@ -1,0 +1,39 @@
+# docs/screenshots.md #94
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+setting advanced_options "false"
+setting game_keys_asked true
+load
+open library
+place "Chat Messages" 40 40 1010 640
+click "Collapse all"
+click "New"
+wait 300
+click "Folder"
+wait 300
+type "My messages"
+key enter
+wait 300
+click "New"
+wait 300
+click "Macro"
+wait 300
+type "Greeting"
+key enter
+wait 300
+click "Message"
+type "Hello everyone!"
+wait 500
+click "Current chann" partly
+wait 500
+click "Party" in "##Combo"
+wait 500
+click "1  Party" partly in "##details" right by -20 0
+wait 500
+park
+expect "In My messages. Active everywhere."
+expect "Squad"
+expect "18/199"
+texts
+shot quick-start-macro.png at 428 114 616 332

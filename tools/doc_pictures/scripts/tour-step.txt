@@ -1,0 +1,20 @@
+# docs/screenshots.md #45
+screen 1920 1200
+scale 1.5
+setup "1. First run and updates"
+load
+wait 1000
+place "Chat Messages" 60 50 1100 640
+click "Two channels" in "##tree"
+click "Take the tour"
+wait 300
+click "Next"
+wait 300
+click "Next"
+wait 300
+click "Next"
+wait 500
+park
+expect "Step 4 of 8"
+texts
+shot tour-step.png pad 12 "Chat Messages"

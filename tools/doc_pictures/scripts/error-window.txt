@@ -1,0 +1,26 @@
+# docs/screenshots.md #18
+screen 1920 1500
+scale 1.5
+setup "1. First run and updates"
+load
+wait 1000
+click "Not now"
+place "Chat Messages" 60 50 1010 640
+rightclick "Examples" in "##tree"
+wait 300
+click "Delete" partly
+wait 500
+rightclick "Example: Battle in Tarir" partly in "##tree"
+wait 300
+click "Delete" partly
+wait 500
+click "Import and export"
+wait 300
+click "Export all"
+wait 500
+place "chatmsg_error" 350 300
+park
+expect "What you did" partly
+expect "There's nothing to export yet." partly
+texts
+shot error-window.png pad 6 "There's nothing to export yet."

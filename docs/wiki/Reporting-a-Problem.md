@@ -18,11 +18,9 @@ fills in most of the report for you. You need a (free) GitHub account to send on
 
 In full screen, the browser opens behind the game: switch to it with Alt+Tab.
 
-<!-- screenshot: report-form.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Report a problem form with an error in it.*
+![The Report a problem form with an error in it](../images/report-form.png)
 
-<!-- screenshot: report-github.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Report it on GitHub? window.*
+![The Report it on GitHub? window](../images/report-github.png)
 
 **If the page comes up empty** (this can happen after signing in), go back to the game, click
 **Copy it all** in the form and paste it into the page with Ctrl+V.

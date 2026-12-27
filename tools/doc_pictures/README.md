@@ -62,6 +62,7 @@ Before `load`:
 | `file "WHERE" "FILE"` | A file of ours in the addon's folder, like `"imports/Alex.json"`. `no_documents/` in it is the player's Documents |
 | `maplist "FILE"` | The ids of every map, for "Map list: N maps" (`files/map-ids.json`). Without it the list only has the few maps the pictures name |
 | `savedkeys` | The player has saved their game keys (Save Bindings): the game's own, but for Autorun |
+| `nochatkey` | The game's Chat key isn't set in Nexus (it is without this) |
 | `gamefolder` | The addon's folder is in `C:\Users\Public\Games\Guild Wars 2`, which must not be there yet and is deleted at the end. For a picture that shows a path: the work folder's has your Windows user name in it |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
 | `started "MACRO"` | That scheduled macro's run began this minute, every 15 minutes: its box counts down |

@@ -44,6 +44,8 @@ More: [The macro library](The-Macro-Library), [the Examples folder](The-Macro-Li
    open in game): open the channel dropdown to pick another, like **Say**, **Party** or **Squad**.
    Click **Add line** for more lines, each with its own channel.
 
+![The toolbar's New menu open](../images/new-menu.png)
+
 ![A new macro in the editor with one line typed, its channel dropdown, and Send now and Preview in its header](../images/quick-start-macro.png)
 
 More: [Editing macros](Editing-Macros), [Folders and macros](The-Macro-Library#folders-and-macros).
@@ -57,6 +59,8 @@ More: [Editing macros](Editing-Macros), [Folders and macros](The-Macro-Library#f
 The editor shows the result under the macro's name, and the **Send log** (in the toolbar) lists
 every send and why one didn't go.
 
+![The preview under Send now](../images/send-preview.png)
+
 More: [Sending macros](Sending-Macros).
 
 ## 5. Give it a hotkey
@@ -68,7 +72,9 @@ that are [active where you are](Filters).
 
 If the key is one the game or Nexus uses, a pop-up says so: pick another one.
 
-![A macro's hotkey row](../images/hotkey-set.png)
+![The hotkey row waiting for a key after Set...](../images/hotkey-press.png)
+
+![The hotkey row with a key set](../images/quick-start-hotkey.png)
 
 More: [Hotkeys](Sending-Macros#hotkeys), [Game keys](Game-Keys).
 
@@ -99,6 +105,9 @@ You can also use **New** > **Button** in the library to pick a macro or folder f
 
 ![A few on-screen buttons](../images/screen-buttons.png)
 
+<!-- screenshot: screen-button-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the right-click menu of an on-screen button.*
+
 More: [Favourites](Sending-Macros#favourites-and-recently-sent),
 [On-screen buttons](Sending-Macros#on-screen-buttons).
 
@@ -115,6 +124,8 @@ a meta event. Nothing in it is sent by itself.
 A finished chain, **Example: Battle in Tarir**, comes with the examples: open it under **Chains**
 at the bottom of the tree.
 
+![A chain's details, with its macros in order and the Show a button on the screen box](../images/chain-details.png)
+
 ![The chain window for Example: Battle in Tarir on step 2/6](../images/chain-window.png)
 
 More: [Chained macros](Chained-Macros).
@@ -128,6 +139,8 @@ Thursdays. A box on the screen reminds you; nothing is sent until you click.
 2. Pick its times in the **Schedule** section, then click **Open box**.
 3. Click **Start** in the box to send the first message. When the box turns gold, click **Send** for the
    next one, or **Skip**. **Cancel** turns it off.
+
+![The Schedule section of a macro that repeats every 15 minutes in the evening](../images/scheduled-section.png)
 
 ![A due box with its gold border and Send button](../images/scheduled-box-due.png)
 

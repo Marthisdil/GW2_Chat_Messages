@@ -105,7 +105,12 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 - If a hotkey send fails, a Nexus alert says why, since the library may be closed, and the
   [error window](Safety-and-Troubleshooting) opens (without taking focus) with the details.
 
+![The hotkey row waiting for a key after Set...](../images/hotkey-press.png)
+
 ![The hotkey row with the yellow note saying what the key does in the game](../images/hotkey-game-key.png)
+
+<!-- screenshot: hotkey-nexus-key.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the red line under a hotkey that a Nexus keybind keeps.*
 
 ![A macro's hotkey row](../images/hotkey-set.png)
 
@@ -350,6 +355,9 @@ On-screen buttons aren't an [advanced option](Advanced-Options): they work the s
 **Advanced options** on or off. Exports leave them out.
 
 ![A few on-screen buttons: a macro's with its channel bar and grip, a locked one, a folder's, and a faded one, with a tooltip](../images/screen-buttons.png)
+
+<!-- screenshot: screen-button-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the right-click menu of an on-screen button.*
 
 ![A folder button's window open beside it, with a sub-folder opened in place](../images/screen-button-folder.png)
 

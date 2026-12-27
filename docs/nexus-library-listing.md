@@ -83,12 +83,16 @@ them into chat for you, from a hotkey, a menu or a button.
   [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/),
   then import the files. You can share your own chains and macros there too.
 
+![The window of a chain, on its second step](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/chain-window.png)
+
 ### Scheduled macros
 
 - **Reminders for squad adverts, guild rallies and missions:** give a macro times, like every 15
   minutes between 7:30 and 10:00 pm, or Thursdays at 7:15 pm.
 - **Your click sends it:** when it's time, a small box on the screen shows a **Send** button. Nothing
   is ever sent by itself, and you can skip one or cancel the rest.
+
+![A scheduled macro's box when its message is due](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/scheduled-box-due.png)
 
 ### Organise
 

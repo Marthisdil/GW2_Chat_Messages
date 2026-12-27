@@ -94,6 +94,12 @@ chat for you, from a hotkey, a menu or a button.
 
 ![A multi-line macro sent to several chat channels](docs/images/chat-result.png)
 
+![The window of a chain, on its second step](docs/images/chain-window.png)
+
+![A scheduled macro's box when its message is due](docs/images/scheduled-box-due.png)
+
+![The Get packs window with a pack selected](docs/images/get-packs.png)
+
 ![The quick menu](docs/images/quick-menu.png)
 
 ## Quick start
