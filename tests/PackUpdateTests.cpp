@@ -205,12 +205,12 @@ namespace
     // A pack with one chain, "Gang War", of these macros: "Name=text".
     Fill ChainPack(const Keys& aMacros, const std::string& aNote = "")
     {
-        return [aMacros, aNote](Tree& t)
+        return [macros = aMacros, note = aNote](Tree& t)
         {
             Node* chain = t.AddChain(t.AddFolder(&t.Chains(), "End of Dragons").Target, "Gang War").Target;
             if (!chain) return;
-            chain->Note = aNote;
-            for (const std::string& m : aMacros) Macro(t, chain, m.substr(0, m.find('=')).c_str(), m.substr(m.find('=') + 1).c_str());
+            chain->Note = note;
+            for (const std::string& m : macros) Macro(t, chain, m.substr(0, m.find('=')).c_str(), m.substr(m.find('=') + 1).c_str());
         };
     }
 

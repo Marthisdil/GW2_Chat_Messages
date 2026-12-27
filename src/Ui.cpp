@@ -11968,7 +11968,7 @@ namespace
 
     struct PackRowText
     {
-        const char* Text; // translated
+        const char* Text = nullptr; // translated
         ImVec4      Colour;
     };
 

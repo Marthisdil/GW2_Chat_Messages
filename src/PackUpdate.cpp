@@ -92,7 +92,7 @@ namespace PackUpdate
             {
                 std::string Key;
                 N*          Node;
-                size_t      Depth; // below the pack's folder
+                size_t      Depth = 0; // below the pack's folder
             };
             std::vector<Item>         Items; // from the top, the folder itself first
             std::map<std::string, N*> At;
