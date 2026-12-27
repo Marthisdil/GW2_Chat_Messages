@@ -192,6 +192,18 @@ its row in the list moves to Done.
 | `chat-result.png` | The middle line is the game's red "No one hears you." because nobody was near for the **Say** line. Retake with someone nearby, or with a macro whose lines go to Party and Squad, so every line shows as sent. | 2026-11-25 |
 | `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint was also cut off ("Search (Enter sends the f..."); since 2026-12-02 it reads "Search (arrows pick, Enter sends)" and the box is as wide as the hint, so retake with a build from then on. | 2026-11-25 |
 
+## Clips
+
+Short moving pictures (GIF) on the wiki pages, made by the picture tool; `docs/videos.md` has the plan
+behind them. A PR that changes a screen a clip shows runs its script again and replaces the file in
+`docs/images/` under the same name.
+
+| Clip | Script | What it shows | Used in |
+|---|---|---|---|
+| `clip-make-a-macro.gif` | `clip-make-a-macro.txt` | The library window, the **New** menu, the name pop-up, the macro editor and its preview | Quick start guide |
+| `clip-hotkey-quick-menu.gif` | `clip-hotkey-quick-menu.txt` | The editor's **Hotkey and favourite** section, the quick menu window and its search | Sending macros |
+| `clip-run-a-chain.gif` | `clip-run-a-chain.txt` | A chain's window from its first step to its last, and its tooltips | Chained macros |
+
 ## Done
 
 Pictures that are in the docs and need nothing more. If a later change makes one out of date,

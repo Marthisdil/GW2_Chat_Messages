@@ -4,7 +4,8 @@ The plan for the addon's videos (owner, 2026-12-27): one overview, and a short c
 a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
 without the game.
 
-**Status (2026-12-27):** plan written, nothing made yet.
+**Status (2026-12-27):** the first three wiki clips are made. Next: the overview, which still needs the
+tool's cards and scenes, and the game shot.
 
 ## What they're for
 

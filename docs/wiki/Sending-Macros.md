@@ -1,6 +1,12 @@
 # Sending macros
 
-There are several ways to send a macro. All of them type the lines into chat the same way.
+There are several ways to send a macro. All of them type the lines into chat the same way. Two of
+them, a [hotkey](#hotkeys) and the [quick menu](#quick-menu):
+
+![Clip: a macro gets a hotkey, then the same macro is found in the quick menu](../images/clip-hotkey-quick-menu.gif)
+
+The clip opens the quick menu with a key, which you set yourself in Nexus > Options > Keybinds.
+Without one, right-click the chat bubble icon.
 
 ## Send now
 

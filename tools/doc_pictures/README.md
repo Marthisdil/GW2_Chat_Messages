@@ -10,7 +10,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\doc_pictures\run.ps1 -
 ```
 
 Without `-Script` it runs them all. The results go to `build\doc_pictures\out\`. Look at them, then
-copy the good ones to `docs\images\` by hand (`docs/screenshots.md` says what each has to show).
+copy the good ones to `docs\images\` by hand (`docs/screenshots.md` says what each has to show). The
+clips' scripts start with `clip-` (`docs/videos.md`).
 
 It needs Visual Studio, `ffmpeg` on the PATH (for clips) and Nexus installed on the PC. Nothing is
 sent, and the player's files, clipboard, keyboard and the internet are out of its reach (the top
@@ -87,7 +88,8 @@ After it:
 | `pointer on` | Shows the mouse in pictures (a clip always does) |
 | `shot FILE [pad N] ["WINDOW"...]` | A PNG of the screen, or just around those windows |
 | `shot FILE at X Y W H` | A PNG of that part of the screen |
-| `record FILE`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second |
+| `record FILE [WIDTH]`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second. A name ending in `.gif` makes a GIF: 12.5 frames a second and `WIDTH` pixels wide (960 without it) |
+| `view X Y WIDTH [MS]`, `view all [MS]` | The part of the screen a clip shows, for a closer view; its height follows. It moves there in 0.7 seconds, or in `MS`; before `record`, the clip starts with it. The caption keeps its size |
 | `texts` | Lists every text and window on the screen, to write a script with |
 
 A `PLACE` is `at X Y`, or a text on the screen: `"New"`, and after it any of `in "WINDOW"`, `nth N`
