@@ -73,6 +73,8 @@
 #include "OnScreenButtons.h"
 #include "RandomLine.h"
 #include "ScheduleBoxes.h"
+#include "Sound.h"
+#include "SoundPlayer.h"
 #include "ReleaseNotes.h"
 #include "resource.h"
 #include "Search.h"
@@ -1446,7 +1448,8 @@ namespace
     }
 
     ScheduleBoxes::List s_Boxes{ZoneOffset};  // settings.json "scheduled_boxes"
-    bool                s_BoxSound = false;   // settings.json "scheduled_sound"
+    Sound::General      s_Sound;              // settings.json "scheduled_sound", "..._name" and "..._volume"
+    Sound::Spacing      s_SoundSpacing;       // boxes due together make one sound
 
     // Opens aMacro's box, or points it out when it's open already; never sends. aWhat: what the
     // user did, for the error window. Below, with the boxes.
@@ -6650,6 +6653,103 @@ namespace
         }
     }
 
+    // --- The sounds of scheduled macros (Sound.h; docs/design.md, "Sounds for scheduled macros") ---------
+
+    uint64_t s_TestSound     = 0;     // what a Play button began; it reads Stop while that plays
+    uint64_t s_TestSoundFor  = 0;     // whose button: a macro's id, or 0 for General's
+    bool     s_SoundsLooked  = false; // asked which sounds are there, once in a session; a list asks again when it opens
+
+    // The sounds on this PC; null until they've been looked at (a moment, on the player's thread).
+    std::shared_ptr<const Sound::List> SoundList()
+    {
+        if (!s_SoundsLooked) SoundPlayer::Refresh();
+        s_SoundsLooked = true;
+        return SoundPlayer::Listed();
+    }
+
+    void SoundProblemTooltip(const Sound::Check& aState, bool aInstead)
+    {
+        std::string text = Sound::Why(aState);
+        if (aInstead) text += std::string("\n") + T("Windows' default sound plays instead.");
+        ImGui::BeginTooltip();
+        UiFont::PushTooltipWrap();
+        ImGui::TextUnformatted(text.c_str());
+        ImGui::PopTextWrapPos();
+        ImGui::EndTooltip();
+    }
+
+    // The list of sounds with its Play button, in aRow. aFor: a macro's id, or 0 for General's. aDefault: "Default (Chimes)"
+    // comes first (a macro's). aOn: whether it can be used. True when one was picked, also the same one again.
+    bool DrawSoundPicker(uint64_t aFor, std::string& aName, bool aDefault, bool aOn, UiFont::Row& aRow)
+    {
+        const std::shared_ptr<const Sound::List> list = SoundList();
+        const auto title = [&list](const std::string& aSound) {
+            return aSound == Sound::kDefault ? Fmt(T("Default (%s)"), Sound::Title(s_Sound.Name, list.get()).c_str()) : Sound::Title(aSound, list.get());
+        };
+        const auto played = [](const std::string& aSound) -> const std::string& { return aSound == Sound::kDefault ? s_Sound.Name : aSound; };
+        const Sound::Check state = Sound::StateOf(played(aName), list.get());
+
+        bool        picked = false;
+        const float width  = Px(200.0f);
+        aRow.Next(width);
+        ImGui::SetNextItemWidth(width);
+        if (!aOn)
+        {
+            ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+            ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
+        }
+        if (!state.Ok()) ImGui::PushStyleColor(ImGuiCol_Text, kWarnColor);
+        const bool open = ImGui::BeginCombo("##sound", LabelText::Label(title(aName)).c_str());
+        if (!state.Ok()) ImGui::PopStyleColor();
+        if (open)
+        {
+            if (ImGui::IsWindowAppearing()) SoundPlayer::Refresh(); // a file may have come or gone
+            const auto item = [&](const std::string& aSound, const Sound::Check& aState) {
+                ImGui::PushID(aSound.c_str());
+                const bool now = aSound == aName;
+                if (ImGui::Selectable(LabelText::Label(title(aSound)).c_str(), now, aState.Ok() ? 0 : ImGuiSelectableFlags_Disabled))
+                {
+                    aName  = aSound;
+                    picked = true;
+                }
+                if (!aState.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) SoundProblemTooltip(aState, false);
+                if (now && ImGui::IsWindowAppearing()) ImGui::SetScrollHereY();
+                ImGui::PopID();
+            };
+            if (aDefault)
+            {
+                item(Sound::kDefault, {});
+                ImGui::Separator();
+            }
+            if (!list) item(Sound::kWindows, {}); // not looked at yet
+            else
+                for (const Sound::Entry& e : list->Items) item(e.Name, e.State);
+            ImGui::EndCombo();
+        }
+        else if (!state.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) SoundProblemTooltip(state, true);
+
+        const bool  playing = s_TestSound != 0 && s_TestSoundFor == aFor && SoundPlayer::Playing() == s_TestSound;
+        const bool  can     = playing || (aOn && s_Sound.Volume > 0);
+        const float buttonW = std::max(UiFont::ButtonWidth(T("Play")), UiFont::ButtonWidth(T("Stop")));
+        aRow.Next(buttonW);
+        if (!can && aOn) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        const bool clicked = ImGui::Button((std::string(playing ? T("Stop") : T("Play")) + "###play").c_str(), ImVec2(buttonW, 0.0f));
+        if (!can && aOn) ImGui::PopStyleVar();
+        if (!can && aOn && ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("The volume is 0."));
+        if (!aOn)
+        {
+            ImGui::PopItemFlag();
+            ImGui::PopStyleVar();
+        }
+        if (clicked && playing) SoundPlayer::Stop();
+        else if (clicked && can)
+        {
+            s_TestSound    = SoundPlayer::Play(played(aName), s_Sound.Volume);
+            s_TestSoundFor = aFor;
+        }
+        return picked;
+    }
+
     void DrawScheduleSection(Node& aMacro)
     {
         using Schedule::EKind;
@@ -9687,13 +9787,13 @@ namespace
         }
         ImGui::PopStyleVar(3);
 
-        // It became ready or due and can be seen now: the pulse, and the sound (on the writer thread:
-        // Windows may have to read it from the disk).
+        // It became ready or due and can be seen now: the pulse, and the sound its macro has now.
         if (!hidden && aBox.Alert)
         {
             bw.PulseUntil = now + ScheduleBoxes::kPulseSec;
             s_Boxes.ClearAlert(aBox.Id);
-            if (s_BoxSound) Storage::Post([] { MessageBeep(MB_OK); });
+            const std::string sound = Sound::Resolve(n.Schedule.Sound, s_Sound);
+            if (!sound.empty() && s_SoundSpacing.Allow(now)) SoundPlayer::Play(sound, s_Sound.Volume);
         }
         return act;
     }
@@ -14479,16 +14579,33 @@ namespace
         if (!s_WaitForChat) ImGui::PopStyleVar();
     }
 
-    // "Scheduled macros": the sound when a box becomes ready or due.
+    // "Scheduled macros": the sound when a box becomes ready or due, for every macro without a choice of its own. The
+    // sound and the volume are never greyed: a macro with its own tick uses them also while this one is off.
     void DrawScheduledSoundOption()
     {
-        if (ImGui::Checkbox(T("Play a sound when a scheduled macro is due"), &s_BoxSound))
-        {
-            if (!Storage::SaveSetting(Sound::kOnSetting, s_BoxSound))
-                LogF(LOGL_WARNING, "The scheduled macros' sound setting couldn't be saved.");
-        }
-        HelpMarker(T("Windows' default sound, once, when a scheduled macro's box is ready to start or due. Its border "
-                     "pulses for a few seconds either way. The game's own volume doesn't change it; Windows' volume mixer does."));
+        const auto save = [](const char* aKey, const auto& aValue) {
+            if (!Storage::SaveSetting(aKey, aValue)) LogF(LOGL_WARNING, "The scheduled macros' sound settings couldn't be saved.");
+        };
+        if (ImGui::Checkbox(T("Play a sound when a scheduled macro is due"), &s_Sound.On)) save(Sound::kOnSetting, s_Sound.On);
+        HelpMarker(T("Once, when a scheduled macro's box is ready to start or due. Its border pulses for a few seconds either way.\n\n"
+                     "This is the default for every scheduled macro. Each one can have its own choice, in its Schedule section.\n\n"
+                     "The volume counts for all of them: at 0 nothing plays. The game's own volume sliders don't change it, but the "
+                     "game's volume in Windows' volume mixer does."));
+        ImGui::PushID("scheduled_sound");
+        ImGui::Indent();
+        const float labels = std::max(UiFont::TextWidth(T("Default sound")), UiFont::TextWidth(T("Volume")));
+        UiFont::Row row;
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Default sound"));
+        if (DrawSoundPicker(0, s_Sound.Name, false, true, row)) save(Sound::kNameSetting, s_Sound.Name);
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Volume"));
+        ImGui::SameLine(0.0f, labels - UiFont::TextWidth(T("Volume")) + ImGui::GetStyle().ItemSpacing.x); // under the list
+        ImGui::SetNextItemWidth(Px(200.0f));
+        ImGui::SliderInt("##volume", &s_Sound.Volume, 0, 100, "%d%%", ImGuiSliderFlags_AlwaysClamp | ImGuiSliderFlags_NoInput);
+        if (ImGui::IsItemDeactivatedAfterEdit()) save(Sound::kVolumeSetting, s_Sound.Volume); // once, when it's let go
+        ImGui::Unindent();
+        ImGui::PopID();
     }
 
     // The General tab's Advanced section: clearing a clipboard the paste can't put back
@@ -15934,7 +16051,7 @@ namespace
         s_MenuSpot       = QuickWindow::SpotFromSettings(aSettings);
         s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(aSettings); // on by default
         if (const auto b = aSettings.find(OnScreenButtons::kSetting); b != aSettings.end()) s_Buttons.FromJson(*b);
-        s_BoxSound        = Sound::FromSettings(aSettings).On; // off by default; the open boxes: LoadBoxes
+        s_Sound           = Sound::FromSettings(aSettings); // off by default; the open boxes: LoadBoxes
         s_ChainPos = ChainSteps::Positions{};
         if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
         s_ChainSyncGen = ~0ull; // checked against the library at the next frame
@@ -16513,7 +16630,10 @@ void Ui::Shutdown()
     s_MenuScheduleTitles  = ScheduleTitles{};
     FlushBoxes(); // a click in the last frame is saved; Storage writes the settings after this
     ResetBoxes();
-    s_BoxSound = false;
+    s_Sound        = Sound::General{};
+    s_SoundSpacing = Sound::Spacing{};
+    s_TestSound = s_TestSoundFor = 0;
+    s_SoundsLooked = false;
     s_FolderWin = FolderWin{};
     s_QuickMenuToggleRequest = false;
     s_MenuSent = false;
