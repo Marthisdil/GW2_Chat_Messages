@@ -41,7 +41,7 @@ picture never counts as a download there. `FILE` in a script is seen from the `s
 
 `map-ids.json` has the ids of the game's maps (`https://api.guildwars2.com/v2/maps`, 2026-12-27),
 `maps-de.json` the names of the pictures' maps in German (the same address with `lang=de`, 2026-12-27),
-`nexus-keybinds.json` a few made-up Nexus keybinds, and `nl.json` the start of a made-up translation.
+`nexus-keybinds.json` a few made-up Nexus keybinds, `nexus-keybinds-clash.json` one on a macro's hotkey, and `nl.json` the start of a made-up translation.
 
 ## Scripts
 

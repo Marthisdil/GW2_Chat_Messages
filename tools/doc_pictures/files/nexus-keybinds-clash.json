@@ -1,0 +1,11 @@
+[
+ {
+  "Identifier": "KB_SQUADTIMER_TOGGLE",
+  "Type": 1,
+  "Code": 61,
+  "Ctrl": true,
+  "Alt": false,
+  "Shift": false,
+  "Passthrough": false
+ }
+]
