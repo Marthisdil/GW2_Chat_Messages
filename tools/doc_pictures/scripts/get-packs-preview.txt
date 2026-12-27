@@ -1,0 +1,28 @@
+# docs/screenshots.md #115
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../../../tests/samples/packs_list_full.json"
+serve "ratings.json" "../files/ratings.json"
+serve "end-of-dragons-v2/end-of-dragons.json" "../files/end-of-dragons.json"
+load
+open library
+click "Import and export"
+click "Get packs..."
+wait 300
+open library # closed: the window stays
+place "Get packs" 60 40 1000 760
+waitfor "List from" 20
+click "End of Dragons"
+click "Get this pack"
+waitfor "Check the preview" 20
+wait 300
+place "Get packs" 1200 900 # out of the picture
+place "Import macros" 100 40 860 700
+move "Three fronts" partly
+wait 700
+pointer on
+expect "Split: Shinota Shore" partly
+texts
+shot get-packs-preview.png pad 6 "Import macros"

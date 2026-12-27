@@ -1,0 +1,18 @@
+# docs/screenshots.md #101
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1010 640
+rightclick "Guild missions" partly in "##tree"
+wait 300
+click "Export"
+wait 300
+click "Copy share code"
+wait 300
+park
+expect "Copied a share code for" partly
+texts
+shot share-code.png at 30 30 1030 400

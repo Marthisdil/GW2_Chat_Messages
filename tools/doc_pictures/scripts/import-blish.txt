@@ -1,0 +1,22 @@
+# docs/screenshots.md #47
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+file "no_documents/Guild Wars 2/addons/blishhud/chat_shorts/macros.db" "../files/macros.db"
+load
+open library
+click "Import and export"
+click "Import..."
+wait 300
+open library # closed: the window stays
+place "Import macros" 100 40 700 800
+click "From Blish HUD"
+click "Load from Blish HUD"
+wait 300
+park
+expect "Imported"
+expect "Fractal greeting"
+never "A whole library"
+texts
+shot import-blish.png pad 6 "Import macros"

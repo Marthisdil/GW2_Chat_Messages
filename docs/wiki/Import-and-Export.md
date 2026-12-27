@@ -53,8 +53,7 @@ starts with the item you had selected (or right-clicked) ticked.
 - You can keep editing the library while the window is open. Something you delete is simply
   left out.
 
-<!-- screenshot: export-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Export window with some folders and macros ticked.*
+![The Export window with some folders and macros ticked](../images/export-window.png)
 
 [Text file links](Advanced-Options#text-file-links) are never exported or imported, because they're paths on your
 own PC. The [trash bin](The-Macro-Library#trash-bin) isn't exported either: while it holds anything, the
@@ -165,8 +164,7 @@ says how many replaced macros now have no hotkey or a different one.
 Click **Import selected** to import what's ticked, or **Cancel**. Nothing has changed until you
 click **Import selected**.
 
-<!-- screenshot: import-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Import window with its preview.*
+![The Import window with its preview](../images/import-window.png)
 
 ## Chains
 
@@ -218,8 +216,7 @@ What comes over:
 
 Nothing changes in Blish HUD: the addon only reads the file.
 
-<!-- screenshot: import-blish.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Import window with your Blish HUD macros loaded.*
+![The Import window with your Blish HUD macros loaded](../images/import-blish.png)
 
 ## Importing a whole library
 
@@ -244,8 +241,7 @@ it after them first, for example `Alex.json`.
 
 Their `settings.json` (text size, language, trash bin setting) isn't needed: those are your own choices.
 
-<!-- screenshot: import-library.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Import window with a whole library loaded.*
+![The Import window with a whole library loaded](../images/import-library.png)
 
 ## Undo
 

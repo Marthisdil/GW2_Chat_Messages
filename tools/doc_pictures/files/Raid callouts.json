@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "kind": "export",
+  "root": {
+    "children": [
+      {
+        "type": "folder",
+        "name": "Wing 3",
+        "children": [
+          { "type": "macro", "name": "Boss pull", "lines": [ { "channel": "party", "message": "Pull in 3, 2, 1!" } ] },
+          { "type": "macro", "name": "Green circles", "hotkey": "Ctrl+F1", "lines": [ { "channel": "party", "message": "Green circle: four players in, please." } ] },
+          { "type": "macro", "name": "Tonight's plan", "lines": [ { "channel": "party", "message": "{txt plan.txt}" } ] },
+          { "type": "macro", "name": "Wing done", "lines": [ { "channel": "squad", "message": "Wing done, well played!" } ] }
+        ]
+      },
+      { "type": "macro", "name": "Portal ready", "lines": [ { "channel": "squad", "message": "Portal is up, take it now." } ] }
+    ]
+  }
+}

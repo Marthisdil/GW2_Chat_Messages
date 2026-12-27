@@ -11,8 +11,7 @@ Open it in one of these ways:
 - **Import and export** > **Get packs...** in the library's toolbar;
 - right-click **Chains** > **Get packs...**.
 
-<!-- screenshot: get-packs.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Get packs window with a pack selected.*
+![The Get packs window with a pack selected](../images/get-packs.png)
 
 ## Find a pack
 
@@ -59,8 +58,7 @@ with that name, the new one gets " (2)", and the preview says so.
 Packs never bring hotkeys, and importing never sends anything. After that the macros are yours: read
 them before you use them, and change what you like.
 
-<!-- screenshot: get-packs-preview.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a pack's import preview, with a macro's lines.*
+![A pack's import preview, with a macro's lines](../images/get-packs-preview.png)
 
 A pack that's in your library shows **Show in library** and **Check for updates** instead. To get it
 afresh, delete its folder first.
@@ -84,8 +82,7 @@ changes.
    want.
 4. Click **Update**. **Undo import** in the library takes it all back.
 
-<!-- screenshot: pack-update.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Update a pack window.*
+![The Update a pack window](../images/pack-update.png)
 
 | Macro | Ticked at first | What happens |
 |---|---|---|

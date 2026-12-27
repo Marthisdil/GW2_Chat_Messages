@@ -1,0 +1,52 @@
+{
+ "format": 1,
+ "updated": "2026-12-26T10:58:47Z",
+ "packs": [
+  {
+   "id": "raid-night",
+   "name": "Raid night",
+   "author": "A made-up guild",
+   "description": "Squad messages for a guild's raid night.",
+   "type": "guild",
+   "language": "en",
+   "tags": [
+    "raid"
+   ],
+   "version": 2,
+   "added": "2026-12-20T18:00:00Z",
+   "updated": "2026-12-20T18:00:00Z",
+   "official": false,
+   "machine_translated": false,
+   "size": 2224,
+   "sha256": "9ced8c53e378777319efd3a067c9a1ea14cf152da0be7cdfcdb180c7a119eb87",
+   "folders": 1,
+   "chains": 1,
+   "macros": 5,
+   "game_modes": [],
+   "needs_advanced": false,
+   "export_format": 2,
+   "maps": [],
+   "tree": {
+    "chains": [
+     [
+      "f",
+      "Raid night",
+      [
+       [
+        "c",
+        "Before the first boss",
+        [
+         "Welcome",
+         "Groups",
+         "Food and utility",
+         "Break bars",
+         "Thanks"
+        ]
+       ]
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

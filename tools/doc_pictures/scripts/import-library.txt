@@ -1,0 +1,20 @@
+# docs/screenshots.md #21
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "true"
+file "imports/Alex.json" "../files/Alex.json"
+load
+open library
+click "Import and export"
+click "Import..."
+wait 300
+open library # closed: the window stays
+place "Import macros" 100 40 700 900
+click "A whole library"
+click "Alex.json"
+wait 300
+park
+expect "From Alex"
+texts
+shot import-library.png pad 6 "Import macros"

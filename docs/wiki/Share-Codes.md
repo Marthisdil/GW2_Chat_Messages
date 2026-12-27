@@ -11,8 +11,7 @@ website in between: everything is in the code itself.
 2. Pick **Export** > **Copy share code**.
 3. Paste it into Discord (or a mail, or anywhere that takes text).
 
-<!-- screenshot: share-code.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the message after Copy share code.*
+![The message after Copy share code](../images/share-code.png)
 
 The message under the toolbar says how many characters the code has:
 
