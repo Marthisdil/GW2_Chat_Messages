@@ -56,5 +56,6 @@ paths:
   replaces the Windows functions that reach the player's files, clipboard, keyboard, browser and the
   internet: a new one the addon uses goes there too. Downloads only get the files a script gives
   (`FakeNexus::Serve`, `files/`), so a picture never counts as a pack's download. Nexus' fonts and look are read from the installed
-  Nexus and never committed. `ScreenText.*` finds a text on the screen, so scripts click by name.
+  Nexus and never committed. `FakeNexus::DrawOptions`
+  draws our page of Nexus' options in a plain window: never Nexus' own frame or tabs around it. `ScreenText.*` finds a text on the screen, so scripts click by name.
   Never part of the DLL.

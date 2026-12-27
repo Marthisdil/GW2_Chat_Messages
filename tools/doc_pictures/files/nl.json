@@ -1,0 +1,11 @@
+{
+ "Format": 1,
+ "Identifier": "nl",
+ "DisplayName": "Nederlands",
+ "AddonVersion": "2026.12.26.0130",
+ "Texts": {
+  "Delete": "Verwijderen",
+  "Cancel": "Annuleren",
+  "Settings": "Instellingen"
+ }
+}

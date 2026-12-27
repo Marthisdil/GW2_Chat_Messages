@@ -1,0 +1,18 @@
+# docs/screenshots.md #39
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open options
+place "##options_page" 40 40 640 445
+click "Advanced"
+wait 200
+pointer on
+move "[?]"
+wait 700
+expect "1 macro(s) linked to a text file"
+expect "1 macro(s) with a cooldown"
+expect "wiki/Advanced-Options"
+texts
+shot options-advanced.png pad 12 "##options_page"

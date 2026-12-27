@@ -19,8 +19,8 @@ of `FakeNexus.h`).
 ## What it can't show
 
 - The game itself: chat, the map, other players.
-- Nexus' own windows (its options, keybinds and alerts). Our Settings window has the same tabs as
-  our page in Nexus' options.
+- Nexus' own windows (its options, keybinds and alerts). Our own page in Nexus' options can be shown
+  (`open options`): only what the addon draws, with nothing of Nexus around it.
 - A send that worked: every send is refused.
 
 Never make such a picture up. Those are taken in the game.
@@ -39,6 +39,9 @@ macros and the made-up pack with two versions (its first lines say what's what).
 [macro pack library](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs), so taking a
 picture never counts as a download there. `FILE` in a script is seen from the `scripts` folder.
 
+`map-ids.json` has the ids of the game's maps (`https://api.guildwars2.com/v2/maps`, 2026-12-27),
+`nexus-keybinds.json` a few made-up Nexus keybinds, and `nl.json` the start of a made-up translation.
+
 ## Scripts
 
 One command a line, `#` starts a comment, texts with spaces go in quotes. A script stops at the first
@@ -56,6 +59,7 @@ Before `load`:
 | `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
 | `sound "FILE" SECONDS` | A silent WAV file in the player's `sounds` folder |
 | `file "WHERE" "FILE"` | A file of ours in the addon's folder, like `"imports/Alex.json"`. `no_documents/` in it is the player's Documents |
+| `maplist "FILE"` | The ids of every map, for "Map list: N maps" (`files/map-ids.json`). Without it the list only has the few maps the pictures name |
 | `savedkeys` | The player has saved their game keys (Save Bindings): the game's own, but for Autorun |
 | `gamefolder` | The addon's folder is in `C:\Users\Public\Games\Guild Wars 2`, which must not be there yet and is deleted at the end. For a picture that shows a path: the work folder's has your Windows user name in it |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
@@ -69,6 +73,7 @@ After it:
 | Command | What it does |
 |---|---|
 | `open library`, `menu` or `settings` | As with its key |
+| `open options` | Our page in Nexus' options, as a window without a title called `##options_page` |
 | `place "WINDOW" X Y [W H]` | Moves a window, and sizes it |
 | `move PLACE`, `click PLACE`, `rightclick PLACE` | The mouse |
 | `drag PLACE to PLACE` | With the left button. `hold` instead of `drag` keeps it down for a picture, until `drop` |

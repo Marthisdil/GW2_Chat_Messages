@@ -69,8 +69,7 @@ nothing is checked until you do, and it never presses a key.
 When a macro can't be sent, the error window's **Check my setup** button opens the settings at
 this section and runs the check.
 
-<!-- screenshot: setup-check.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: Check my setup in the settings' General tab, after Check now.*
+![Check my setup in the settings' General tab, after Check now](../images/setup-check.png)
 
 ## Messages you may see
 

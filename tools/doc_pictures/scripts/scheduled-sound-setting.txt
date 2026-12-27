@@ -1,0 +1,21 @@
+# docs/screenshots.md #113
+screen 1220 960
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+setting scheduled_sound "true"
+setting scheduled_sound_volume "70"
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+pointer on
+click "Windows' default sound" partly
+wait 200
+click "Chimes"
+wait 200
+move "Play a sound when a scheduled macro is due" partly right
+wait 700
+expect "Chimes"
+expect "70%"
+texts
+shot scheduled-sound-setting.png at 40 364 773 274

@@ -177,8 +177,7 @@ off until you turn it on.
 sound when a scheduled macro is due**. Below it, pick the **Default sound** and set the **Volume**.
 **Play** lets you hear it, and reads **Stop** while it plays.
 
-<!-- screenshot: scheduled-sound-setting.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the sound's settings in the General tab.*
+![The sound's settings in the General tab, with the tooltip](../images/scheduled-sound-setting.png)
 
 **For one macro:** its **Schedule** section has the same choice, **Play a sound when it's due**, once it has a
 schedule. So you can tell by ear which macro is due, and keep the others quiet.

@@ -1,0 +1,15 @@
+# docs/screenshots.md #100
+screen 1220 1080
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "true"
+setting clear_clipboard "true"
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+pointer on
+move "Clear a picture or file from my clipboard to send a pasted line" partly right
+wait 700
+expect "What's on the clipboard then is lost"
+texts
+shot clear-clipboard-setting.png at 40 551 773 173

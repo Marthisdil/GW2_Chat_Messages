@@ -33,7 +33,7 @@ namespace
     Mumble::Data       s_Mumble{};
     Mumble::Identity   s_Identity{};
 
-    GUI_RENDER                                s_Render = nullptr;
+    GUI_RENDER                                s_Render = nullptr, s_OptionsRender = nullptr;
     std::vector<WNDPROC_CALLBACK>             s_Hooks;
     std::map<std::string, INPUTBINDS_PROCESS> s_Binds;
     std::map<std::string, Texture_t>          s_Textures;
@@ -154,6 +154,7 @@ namespace
         add("big", menomonia, kBig * s_Options.Scale);
         add("ui", fira, kUi * s_Options.Scale);
         add("caption", menomonia, kCaption * s_Options.Scale);
+        add("options", inter, kDefault * s_Options.Scale); // its options page has the default font
 
         // Nexus keeps its look as ImGui's whole style in base64; this is how the one it starts with
         // begins (its window padding and rounding).
@@ -368,8 +369,14 @@ namespace
         s_Api.ImguiContext = ImGui::GetCurrentContext();
         s_Api.ImguiMalloc  = reinterpret_cast<void*>(+[](size_t aSize, void*) { return std::malloc(aSize); });
         s_Api.ImguiFree    = reinterpret_cast<void*>(+[](void* aData, void*) { std::free(aData); });
-        s_Api.GUI_Register = [](ERenderType aType, GUI_RENDER aRender) { if (aType == RT_Render) s_Render = aRender; };
-        s_Api.GUI_Deregister = [](GUI_RENDER aRender) { if (s_Render == aRender) s_Render = nullptr; };
+        s_Api.GUI_Register = [](ERenderType aType, GUI_RENDER aRender) {
+            if (aType == RT_Render) s_Render = aRender;
+            if (aType == RT_OptionsRender) s_OptionsRender = aRender;
+        };
+        s_Api.GUI_Deregister = [](GUI_RENDER aRender) {
+            if (s_Render == aRender) s_Render = nullptr;
+            if (s_OptionsRender == aRender) s_OptionsRender = nullptr;
+        };
         s_Api.Log = [](ELogLevel aLevel, const char*, const char* aText) {
             if (aLevel <= LOGL_WARNING) std::printf("  addon: %s\n", aText);
         };
@@ -463,6 +470,14 @@ void FakeNexus::BeforeFrame()
 }
 
 void FakeNexus::DrawAddon() { if (s_Render) s_Render(); }
+
+void FakeNexus::DrawOptions()
+{
+    if (!s_OptionsRender) return;
+    ImGui::PushFont(FindFont("options")->Built);
+    s_OptionsRender();
+    ImGui::PopFont();
+}
 
 void FakeNexus::Press(const char* aBind)
 {

@@ -1,0 +1,24 @@
+# docs/screenshots.md #41
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+setting own_language_files "true"
+file "localization/nl.json" "../files/nl.json"
+load
+open options
+place "##options_page" 40 40 640 326
+click "Look and language"
+wait 200
+click "English" partly
+wait 300
+click "Nederlands (0%)" partly
+wait 500
+move "Colours"
+wheel -1.22
+park
+wait 200
+expect "Nederlands (0%) - file from your localization folder"
+expect "To add a language"
+texts
+shot language-own-files.png pad 12 "##options_page"

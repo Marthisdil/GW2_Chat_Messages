@@ -195,8 +195,7 @@ folder, **Keep it here** or **Open macro library** never counts as a send.
 
 ![The quick menu window with the strip and Keep it here at the top, and folders opened in place](../images/quick-menu-window.png)
 
-<!-- screenshot: quick-menu-settings.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the settings' Quick menu part with Keep the quick menu open and the idle seconds.*
+![The settings' Quick menu part, with the tooltip about keeping the menu open](../images/quick-menu-settings.png)
 
 ### Favourites and recently sent
 
@@ -235,8 +234,7 @@ favourites are your own.
 
 ![The quick menu with pinned favourites, and the right-click menu on one](../images/quick-menu-pinned.png)
 
-<!-- screenshot: pinned-settings-list.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the settings' list of pinned favourites, with a row being dragged.*
+![The settings' list of pinned favourites, with a row being dragged](../images/pinned-settings-list.png)
 
 **Searching the menu:** type in the box at the top to swap the folders for a flat list of the
 macros active here that match (by name, line text, whisper recipient, hotkey or
@@ -394,8 +392,7 @@ out once you're done:
 <!-- screenshot: chat-wait-box.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the waiting box with its countdown and Cancel.*
 
-<!-- screenshot: chat-wait-setting.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Sending macros setting in the General tab.*
+![The Sending macros setting in the General tab, with its tooltip](../images/chat-wait-setting.png)
 
 ## Send log
 

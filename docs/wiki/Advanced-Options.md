@@ -5,8 +5,7 @@ behind one checkbox, **Advanced options**, on the addon's options page (Nexus > 
 Messages page, or the gear in the library's toolbar), in the **Advanced** tab, the last one. The
 **[?]** next to it opens this page. Under the box, a note lists where the options behind it show up.
 
-<!-- screenshot: options-advanced.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the settings' Advanced tab.*
+![The settings' Advanced tab](../images/options-advanced.png)
 
 ## What the checkbox does
 
@@ -79,8 +78,7 @@ default. While it's ticked:
 - the [send log](Sending-Macros#send-log) says "Clipboard cleared (a picture)." after that send;
 - lines that are typed never touch the clipboard.
 
-<!-- screenshot: clear-clipboard-setting.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the setting in the General tab's Advanced section.*
+![The setting in the General tab's Advanced section, with its tooltip](../images/clear-clipboard-setting.png)
 
 ## Text file links
 

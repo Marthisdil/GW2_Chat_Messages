@@ -39,6 +39,7 @@ namespace FakeNexus
     // Around a frame: builds the fonts again if they changed, and draws the addon.
     void BeforeFrame();
     void DrawAddon();
+    void DrawOptions(); // the addon's part of Nexus' options, in the window the caller has begun
 
     void    Press(const char* aBind);            // an input bind ("KB_CHATMSG_TOGGLE")
     void    Message(unsigned aMessage, uint64_t aParam); // a window message, for the addon's hooks only

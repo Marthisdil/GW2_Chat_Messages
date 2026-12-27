@@ -1,0 +1,16 @@
+# docs/screenshots.md #27
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "true"
+maplist "../files/map-ids.json"
+load
+open options
+place "##options_page" 40 40 640 640
+click "Library"
+wait 200
+park
+expect "Map list: 1087 maps"
+expect "Refresh map list"
+texts
+shot options-map-list.png pad 12 "##options_page"
