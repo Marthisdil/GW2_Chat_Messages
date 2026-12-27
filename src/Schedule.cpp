@@ -132,7 +132,7 @@ namespace Schedule
 
     const std::vector<std::string>& Fields()
     {
-        static const std::vector<std::string> fields = {"kind", "every_min", "times", "from", "to", "at", "days"};
+        static const std::vector<std::string> fields = {"kind", "every_min", "times", "from", "to", "at", "days", Sound::kField};
         return fields;
     }
 
@@ -150,9 +150,10 @@ namespace Schedule
         });
     }
 
-    Setting FromJson(const json& aJson, bool* aProblem)
+    Setting FromJson(const json& aJson, bool* aProblem, bool* aSoundProblem)
     {
         if (aProblem) *aProblem = false;
+        if (aSoundProblem) *aSoundProblem = false;
         const auto notSet = [aProblem] {
             if (aProblem) *aProblem = true;
             return Setting();
@@ -178,19 +179,28 @@ namespace Schedule
             s.UnknownKind = name;
         }
         else return notSet();
+        // For the kinds known here: a newer kind's sound is kept with its other fields.
+        if (const auto sound = aJson.find(Sound::kField); s.IsSet() && sound != aJson.end())
+        {
+            bool bad = false;
+            s.Sound  = Sound::FromJson(*sound, bad);
+            if (aSoundProblem) *aSoundProblem = bad;
+        }
         return s;
     }
 
     json ToJson(const Setting& s)
     {
+        json j;
         switch (s.Kind)
         {
-        case EKind::NotSet: break;
+        case EKind::NotSet: return j;
         case EKind::Unknown: return json{{"kind", s.UnknownKind}};
-        case EKind::At: return json{{"kind", "at"}, {"at", TimeToText(s.At)}, {"days", DaysJson(s)}};
+        case EKind::At:
+            j = json{{"kind", "at"}, {"at", TimeToText(s.At)}, {"days", DaysJson(s)}};
+            break;
         case EKind::Every:
-        {
-            json j{{"kind", "every"}, {"every_min", s.EveryMin}};
+            j = json{{"kind", "every"}, {"every_min", s.EveryMin}};
             if (s.Times > 0) j["times"] = s.Times;
             if (s.Hours)
             {
@@ -198,10 +208,10 @@ namespace Schedule
                 j["to"]   = TimeToText(s.To);
                 j["days"] = DaysJson(s);
             }
-            return j;
+            break;
         }
-        }
-        return json();
+        if (json sound = Sound::ToJson(s.Sound); !sound.is_null()) j[Sound::kField] = std::move(sound);
+        return j;
     }
 
     bool ParseTime(const std::string& s, int& aMinutes)

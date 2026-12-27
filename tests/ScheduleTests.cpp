@@ -201,6 +201,31 @@ namespace
         CHECK(std::string(DayName(0)) == "Mon" && std::string(DayName(6)) == "Sun" && !*DayName(7) && !*DayName(-1));
     }
 
+    // Only the sound goes when it's wrong; every other wrong field makes the schedule not set.
+    void TestSound()
+    {
+        for (const char* kind : {R"({"kind":"every","every_min":15,"sound":)", R"({"kind":"at","at":"19:15","days":"daily","sound":)"})
+        {
+            for (const char* sound : {"\"off\"", "\"default\"", "\"chimes\"", "\"bell\"", "\"file:horn.wav\""})
+            {
+                const json j = json::parse(std::string(kind) + sound + "}");
+                bool p = true, sp = true;
+                const Setting s = FromJson(j, &p, &sp);
+                CHECK(s.IsSet() && !p && !sp && ToJson(s) == j);
+            }
+            for (const char* sound : {"7", "null", "{}", "\"file:../x.wav\"", "\"\""})
+            {
+                bool p = true, sp = false;
+                const Setting s = FromJson(json::parse(std::string(kind) + sound + "}"), &p, &sp);
+                CHECK(s.IsSet() && !p && sp && s.Sound.Use == Sound::EUse::AsGeneral && !ToJson(s).contains("sound"));
+            }
+        }
+        // A newer kind's isn't read, and says nothing.
+        bool p = true, sp = true;
+        const Setting s = FromJson(json::parse(R"({"kind":"moon","sound":7})"), &p, &sp);
+        CHECK(s.Kind == EKind::Unknown && !p && !sp && ToJson(s) == json({{"kind", "moon"}}));
+    }
+
     void TestSameTimes()
     {
         const Setting every = Default();
@@ -217,6 +242,9 @@ namespace
         s = every;
         s.Hours = true;
         CHECK(!SameTimes(every, s) && SameTimes(s, s));
+        s = every;
+        s.Sound = {Sound::EUse::On, "tada"}; // a changed sound never ends a run
+        CHECK(SameTimes(every, s));
         Setting at = every;
         at.Kind = EKind::At;
         Setting later = at;
@@ -235,6 +263,7 @@ namespace
 void RunScheduleTests()
 {
     TestSameTimes();
+    TestSound();
     TestRead();
     TestRefused();
     TestWrite();

@@ -592,6 +592,10 @@ namespace
         pc.Library[2].Days = EDays::Once;
         pc.Boxes.Sync(pc.Lookup(), pc.T);
         CHECK(pc.Boxes.Gen() == gen);
+        // Nor does its sound: the run goes on.
+        pc.Library[1].Sound = {Sound::EUse::On, "tada"};
+        pc.Boxes.Sync(pc.Lookup(), pc.T);
+        CHECK(pc.Boxes.Gen() == gen && pc.State() == EState::Waiting && pc.B().Begun && pc.B().Turns == 1 && pc.Boxes.TakeEvents().empty());
         // A changed schedule ends the run, and the box starts again.
         pc.Library[1].EveryMin = 20;
         pc.Boxes.Sync(pc.Lookup(), pc.T);
@@ -799,8 +803,6 @@ namespace
         CHECK(pc.Boxes.Boxes().size() == kMaxBoxes);
         // Whatever was read, no box is being sent, and none has an alert.
         for (const Box& b : pc.Boxes.Boxes()) CHECK(!b.Busy && !b.Alert);
-        CHECK(!SoundFromSettings(json::array()) && !SoundFromSettings(json{{kSoundSetting, "true"}}) && !SoundFromSettings(json::object()));
-        CHECK(SoundFromSettings(json{{kSoundSetting, true}}));
     }
 
     // Hours of time, restarts, clock jumps, zones and library changes, and not one click: nothing is

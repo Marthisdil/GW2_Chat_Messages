@@ -817,13 +817,6 @@ namespace ScheduleBoxes
         return out;
     }
 
-    bool SoundFromSettings(const json& aSettings)
-    {
-        if (!aSettings.is_object()) return false;
-        const auto it = aSettings.find(kSoundSetting);
-        return it != aSettings.end() && it->is_boolean() && it->get<bool>();
-    }
-
     // --- Texts ------------------------------------------------------------------------------------
 
     std::string Countdown(int64_t aSeconds)

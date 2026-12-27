@@ -148,6 +148,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\ChainSteps.cpp" />
     <ClCompile Include="src\Schedule.cpp" />
     <ClCompile Include="src\ScheduleBoxes.cpp" />
+    <ClCompile Include="src\Sound.cpp" />
     <ClCompile Include="src\LibraryOrder.cpp" />
     <ClCompile Include="src\RandomLine.cpp" />
     <ClCompile Include="src\Clipboard.cpp" />
@@ -232,6 +233,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\ChainSteps.h" />
     <ClInclude Include="src\Schedule.h" />
     <ClInclude Include="src\ScheduleBoxes.h" />
+    <ClInclude Include="src\Sound.h" />
     <ClInclude Include="src\LibraryOrder.h" />
     <ClInclude Include="src\RandomLine.h" />
     <ClInclude Include="src\Clipboard.h" />

@@ -355,6 +355,13 @@
               "items": { "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] }
             }
           ]
+        },
+        "sound": {
+          "description": "The sound its box plays when it's time. Left out: as in the reader's own settings. \"off\": none. \"default\": the sound from the settings, also when it's turned off there. \"windows\": Windows' default sound. \"file:\" and a file name (at most 120 bytes): a WAV file of the player's, looked up in their sounds folder; the file itself never goes along. Another short name is a newer version's. One the addon can't read is left out, and the schedule stays.",
+          "type": "string",
+          "maxLength": 125,
+          "pattern": "^([a-z0-9_-]{1,32}|file:[^\\x00-\\x1f\\x7f\\\\/:*?\"<>|]+\\.[wW][aA][vV])$",
+          "examples": ["off", "default", "windows", "chimes", "ding", "tada", "notify", "calendar", "message", "alarm", "ring", "file:horn.wav"]
         }
       },
       "allOf": [

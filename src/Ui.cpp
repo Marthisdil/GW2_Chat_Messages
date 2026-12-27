@@ -14484,7 +14484,7 @@ namespace
     {
         if (ImGui::Checkbox(T("Play a sound when a scheduled macro is due"), &s_BoxSound))
         {
-            if (!Storage::SaveSetting(ScheduleBoxes::kSoundSetting, s_BoxSound))
+            if (!Storage::SaveSetting(Sound::kOnSetting, s_BoxSound))
                 LogF(LOGL_WARNING, "The scheduled macros' sound setting couldn't be saved.");
         }
         HelpMarker(T("Windows' default sound, once, when a scheduled macro's box is ready to start or due. Its border "
@@ -15934,7 +15934,7 @@ namespace
         s_MenuSpot       = QuickWindow::SpotFromSettings(aSettings);
         s_ButtonsAllShown = OnScreenButtons::ShownFromSettings(aSettings); // on by default
         if (const auto b = aSettings.find(OnScreenButtons::kSetting); b != aSettings.end()) s_Buttons.FromJson(*b);
-        s_BoxSound        = ScheduleBoxes::SoundFromSettings(aSettings); // off by default; the open boxes: LoadBoxes
+        s_BoxSound        = Sound::FromSettings(aSettings).On; // off by default; the open boxes: LoadBoxes
         s_ChainPos = ChainSteps::Positions{};
         if (const auto c = aSettings.find(ChainSteps::kSetting); c != aSettings.end()) s_ChainPos.FromJson(*c);
         s_ChainSyncGen = ~0ull; // checked against the library at the next frame

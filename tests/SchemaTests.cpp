@@ -98,6 +98,16 @@ namespace
         CHECK(schedule["times"]["minimum"] == Schedule::kMinTimes && schedule["times"]["maximum"] == Schedule::kMaxTimes);
         const std::regex kind(d["schedule"]["properties"]["kind"]["pattern"].get<std::string>());
         CHECK(std::regex_match(std::string(Schedule::kMaxKindLen, 'a'), kind) && !std::regex_match(std::string(Schedule::kMaxKindLen + 1, 'a'), kind));
+        const std::regex sound(schedule["sound"]["pattern"].get<std::string>());
+        Names sounds = {Sound::kOff, Sound::kDefault, Sound::kWindows, "file:horn.wav"};
+        for (const Sound::WindowsSound& w : Sound::WindowsSounds()) sounds.insert(w.Id);
+        CHECK(Same("sound", sounds, schedule["sound"]["examples"].get<Names>()));
+        CHECK(schedule["sound"]["maxLength"] == std::string(Sound::kFilePrefix).size() + Sound::kMaxFileName);
+        for (const Names& names : {sounds, Names{"file:a b.WAV", std::string(Sound::kMaxIdLen, 'a')}})
+            for (const std::string& ok : names) CHECK(std::regex_match(ok, sound));
+        for (const char* bad : {"", "Chimes", "file:.wav", "file:a.mp3", "file:..\\a.wav", "file:a/b.wav", "file:C:a.wav", "file:a\n.wav", "a b"})
+            CHECK(!std::regex_match(std::string(bad), sound) && !Sound::ValidName(bad));
+        CHECK(!std::regex_match(std::string(Sound::kMaxIdLen + 1, 'a'), sound));
         const std::regex clock(d["clockTime"]["pattern"].get<std::string>());
         for (int m = 0; m < Schedule::kDayMinutes; m++) CHECK(std::regex_match(Schedule::TimeToText(m), clock));
         for (const char* bad : {"24:00", "7:15", "07:60", "07:15 "}) CHECK(!std::regex_match(std::string(bad), clock));
@@ -193,6 +203,7 @@ namespace
         Node* rallies = t.AddFolder(&t.Scheduled(), "Rallies").Target;
         Node* every = t.CopyToScheduled(*m, rallies).Target;
         every->Schedule.Times   = Schedule::kMaxTimes;
+        every->Schedule.Sound   = {Sound::EUse::On, "chimes"};
         every->Schedule.Hours   = true;
         every->Schedule.Days    = Schedule::EDays::Chosen;
         every->Schedule.DayMask = Schedule::D_Mon | Schedule::D_Sun;
@@ -200,6 +211,7 @@ namespace
         Node* at = t.CopyToScheduled(*m, nullptr).Target;
         at->Schedule.Kind = Schedule::EKind::At;
         at->Schedule.Days = Schedule::EDays::Once;
+        at->Schedule.Sound = {Sound::EUse::On, "file:H\xC3\xB6rn 1.wav"};
         t.CopyToScheduled(*m, nullptr).Target->Schedule.Kind = Schedule::EKind::NotSet;
         CHECK(t.MoveToTrash(*t.CopyToScheduled(*m, rallies).Target, UtcStamp(0)).Ok);
         CHECK(t.MoveToTrash(*t.AddFolder(&t.Scheduled(), "Old rallies").Target, UtcStamp(0)).Ok);
