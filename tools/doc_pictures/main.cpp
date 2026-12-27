@@ -206,11 +206,12 @@ namespace
         // The names of the maps the demo library uses, as the game's API gives them: there's no internet here.
         // And every one with "lion" in it, for filter-map-search.txt (from /v2/maps, 2026-12-26).
         json maps =
-                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 38, 50, 929, 973, 987, 1043, 1155, 1465, 1478, 1482, 1483, 1485}}, {"listed_at", static_cast<int64_t>(now)},
+                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 38, 50, 929, 973, 987, 1043, 1155, 1438, 1465, 1478, 1482, 1483, 1485}}, {"listed_at", static_cast<int64_t>(now)},
                    {"maps", {{{"id", 18}, {"name", "Divinity's Reach"}, {"region_name", "Kryta"}},
                              {{"id", 38}, {"name", "Eternal Battlegrounds"}, {"region_name", "World vs. World"}},
                              {{"id", 50}, {"name", "Lion's Arch"}, {"region_name", "Kryta"}},
                              {{"id", 1043}, {"name", "Auric Basin"}, {"region_name", "Heart of Maguuma"}},
+                             {{"id", 1438}, {"name", "New Kaineng City"}, {"region_name", "Cantha"}},
                              {{"id", 929}, {"name", "The Crown Pavilion"}, {"region_name", "Kryta"}},
                              {{"id", 973}, {"name", "The Evacuation of Lion's Arch"}, {"region_name", "Kryta"}},
                              {{"id", 987}, {"name", "Lion's Arch: Honored Guests"}, {"region_name", "Kryta"}},

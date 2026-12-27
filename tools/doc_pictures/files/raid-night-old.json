@@ -1,0 +1,78 @@
+{
+  "chains": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Welcome to raid night! Take a look at the squad message.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Welcome",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Five players in each subgroup, please.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Groups",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Keep your stuns for the break bars.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Break bars",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Voice chat is optional tonight.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Voice chat",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Thanks for coming, everyone!",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Thanks",
+                "type": "macro"
+              }
+            ],
+            "name": "Before the first boss",
+            "type": "chain"
+          }
+        ],
+        "name": "Raid night",
+        "type": "folder"
+      }
+    ]
+  },
+  "format": 2,
+  "kind": "export",
+  "root": {
+    "children": []
+  }
+}

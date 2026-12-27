@@ -3,6 +3,7 @@
 
 - macros.db: a Blish HUD Chat Shorts database (a LiteDB 5 file, laid out as tests/LiteDbTests.cpp does);
 - raid-night-v1.json, raid-night-v2.json: two versions of a pack that isn't in the macro pack library;
+- raid-night-old.json: version 1 without what says which pack it is, for connecting a folder to its pack;
 - raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other.
 
 Usage: py tools/doc_pictures/files/make_files.py
@@ -143,3 +144,6 @@ write("macros.db", chat_shorts())
 for v in VERSIONS:
     write(f"raid-night-v{v}.json", pack_file(v))
     write(f"raid-night-list{v}.json", pack_list(v))
+old = json.loads(pack_file(1))
+del old["pack"]  # as the oldest files: it doesn't say which pack it is
+write("raid-night-old.json", json.dumps(old, indent=2) + "\n")

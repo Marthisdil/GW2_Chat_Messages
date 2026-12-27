@@ -132,8 +132,7 @@ at that pack, and right-click the folder > **Check for updates** looks for a new
 ([Update a pack](Get-Packs#update-a-pack)). You can rename, move and change the folder like any other, and the
 line stays.
 
-<!-- screenshot: pack-folder-details.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the details of a folder from the macro pack library.*
+![The details of a folder from the macro pack library](../images/pack-folder-details.png)
 
 ## Search
 

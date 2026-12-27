@@ -82,8 +82,7 @@ changes.
    want.
 4. Click **Update**. **Undo import** in the library takes it all back.
 
-<!-- screenshot: get-packs-newer.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: Get packs with a newer version of a pack you have.*
+![Get packs with a newer version of a pack you have](../images/get-packs-newer.png)
 
 ![The Update a pack window](../images/pack-update.png)
 
@@ -119,8 +118,7 @@ before anything of yours is lost: **Turn on the trash bin and update**, **Update
 To know what you changed, the addon downloads the version you have again. If that one can't be had, the
 window says so and nothing starts ticked. Compare the rows and tick what you want.
 
-<!-- screenshot: pack-update-bin-off.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the question when the trash bin is off.*
+![The question when the trash bin is off](../images/pack-update-bin-off.png)
 
 ## Connect a folder to its pack
 
@@ -136,8 +134,7 @@ updated yet. Select the pack in the window. If one of your folders looks like it
 A folder looks like a pack when it has at least half of its macros, with the same names in the same chains or
 folders. The name and the place of the folder itself don't matter.
 
-<!-- screenshot: pack-connect.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the question whether to connect a folder to its pack.*
+![The question whether to connect a folder to its pack](../images/pack-connect.png)
 
 ## Report a problem with a pack
 

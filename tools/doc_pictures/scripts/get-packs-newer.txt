@@ -1,0 +1,28 @@
+# docs/screenshots.md #126
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../files/raid-night-list1.json"
+serve "raid-night-v1/raid-night.json" "../files/raid-night-v1.json"
+load
+open library
+click "Import and export"
+click "Get packs..."
+waitfor "List from" 20
+click "Raid night"
+click "Get this pack"
+waitfor "Check the preview" 20
+click "Import selected"
+wait 500
+open library # closed
+serve "packs.json" "../files/raid-night-list2.json"
+serve "raid-night-v2/raid-night.json" "../files/raid-night-v2.json"
+place "Get packs" 60 40 1000 640
+click "Check for updates" nth 1 in "Get packs"
+waitfor "Update..." 20
+wait 300
+park
+expect "Newer version" partly
+texts
+shot get-packs-newer.png pad 6 "Get packs"

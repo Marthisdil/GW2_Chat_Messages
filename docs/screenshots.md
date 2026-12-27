@@ -111,7 +111,6 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 | 135 | `macro-context-menu.png` | The right-click menu of a macro in the tree: **Send now**, **Duplicate**, **Move to chain...**, **Copy to chain...**, the same for Scheduled, **Export** and the rest. | The macro library | Needed |
 | 136 | `only-active-here.png` | The tree with **Only active in ...** ticked: just the macros active on this map, and the "N macro(s) active here" line. Crop to the left half. | The macro library | Needed |
 | 143 | `filter-never-active.png` | **Where it's active** of a macro whose folder limits it to something else: the yellow warning that it can't be active anywhere. Crop to the section. | Filters | Needed |
-| 137 | `chain-build-step.png` | A macro just added to a new chain with **New macro inside**, its line typed and its channel set to **Squad**: the chain in the tree, the macro in the editor. | Chained macros | Needed |
 | 128 | `scheduled-set-time.png` | A scheduled macro's **Schedule** section on **At a set time**, with the time and the **Days** choices. Crop to the section. | Scheduled macros | Needed |
 
 ### 3. The macro editor
@@ -164,14 +163,8 @@ What's left for you is `share-code-paste.png`, because the picture tool can't re
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 124 | `share-code-paste.png` | **In the game.** Copy a share code first (right-click a macro with made-up lines > **Export** > **Copy share code**), then **Import and export** > **Import...** > **Paste from clipboard**: the Import window with the pasted code's preview. Crop to the window. | Share codes | Needed |
-| 121 | `chain-pack-library.png` | After importing a chain pack: its folder open under **Chains**, a chain selected, and **Show a button on the screen** in its details. | Chain packs | Needed |
-| 145 | `chain-packs-website.png` | The macro pack library's website with a pack's page open and its **Download** button (taken in a browser, without clicking it). | Chain packs | Needed |
 | 123 | `undo-import.png` | The library's top after an import: the message with **Undo import** and **Dismiss**. Crop to the top. | Import and export, Backups and restore | Needed |
 | 132 | `import-scheduled.png` | The Import window's preview of a file with scheduled macros: the **Scheduled** heading, each one's times, and a sound that isn't on this PC. | Import and export | Needed |
-| 125 | `pack-folder-details.png` | The details of a folder that came from the macro pack library: the line with the pack, its version and author, and **Show in Get packs**. | The macro library | Needed |
-| 126 | `get-packs-newer.png` | The Get packs window after **Check for updates**: a pack marked **Newer version**, the line saying how many of your packs have one, and **Update...**. | Get packs | Needed |
-| 127 | `pack-connect.png` | The Get packs window's question "Your folder ... looks like this pack. Connect it, so it can be updated?" with **Yes** and **No**. | Get packs | Needed |
-| 142 | `pack-update-bin-off.png` | The question after **Update** while the trash bin is off: **Turn on the trash bin and update**, **Update without it**, **Cancel**. Crop to the pop-up. | Get packs | Needed |
 
 ### 8. The options page in Nexus
 
@@ -329,3 +322,10 @@ its row goes back to **Needed** in the list above.
 | 51 | `report-github.png` | The **Report it on GitHub?** window in front of the error window, right after **Copy to clipboard** (the error window's "Copied." showing behind it), with **Open the bug report form** / **Not now**. | Reporting a problem | Captured (2026-12-27) |
 | 102 | `report-form.png` | With **Advanced options** off: the **Report a problem** form right after **Open the bug report form** on an error that has a harmless name in it (toolbar **Export all** with an empty library, or the demo library's macros): the title filled in with the error, a sentence typed under **What happened**, two steps, **How often** picked, and below them the ticked parts, **The error** with its text. Make the window tall enough to show the buttons and at least the first ticked part. No real names or paths. | Reporting a problem | Captured (2026-12-27) |
 | 122 | `setup-check-problem.png` | **Check my setup** after **Check now** with the game's Chat key not set in Nexus: the **Problem** line and what to do. Crop to the section. | Safety and troubleshooting | Captured (2026-12-27) |
+| 137 | `chain-build-step.png` | A macro just added to a new chain with **New macro inside**, its line typed and its channel set to **Squad**: the chain in the tree, the macro in the editor. | Chained macros | Captured (2026-12-27) |
+| 121 | `chain-pack-library.png` | After importing a chain pack: its folder open under **Chains**, a chain selected, and **Show a button on the screen** in its details. | Chain packs | Captured (2026-12-27) |
+| 145 | `chain-packs-website.png` | The macro pack library's website with a pack's page open and its **Download** button (taken in a browser, without clicking it). | Chain packs | Captured (2026-12-27) |
+| 125 | `pack-folder-details.png` | The details of a folder that came from the macro pack library: the line with the pack, its version and author, and **Show in Get packs**. | The macro library | Captured (2026-12-27) |
+| 126 | `get-packs-newer.png` | The Get packs window after **Check for updates**: a pack marked **Newer version**, the line saying how many of your packs have one, and **Update...**. | Get packs | Captured (2026-12-27) |
+| 127 | `pack-connect.png` | The Get packs window's question "Your folder ... looks like this pack. Connect it, so it can be updated?" with **Yes** and **No**. | Get packs | Captured (2026-12-27) |
+| 142 | `pack-update-bin-off.png` | The question after **Update** while the trash bin is off: **Turn on the trash bin and update**, **Update without it**, **Cancel**. Crop to the pop-up. | Get packs | Captured (2026-12-27) |
