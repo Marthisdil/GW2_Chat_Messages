@@ -501,7 +501,7 @@ namespace
         {
             ScreenText::Place p;
             const auto until = Clock::now() + std::chrono::seconds(static_cast<int>(Number(At(w, 2))));
-            while (!ScreenText::Find(w[1], "", 0, true, false, p))
+            while (!ScreenText::Find(w[1], "", 0, true, false, p, true))
             {
                 if (Clock::now() > until) Fail("\"" + w[1] + "\" never came");
                 Frame();
@@ -510,7 +510,7 @@ namespace
         else if (c == "expect" || c == "never")
         {
             ScreenText::Place p;
-            if (ScreenText::Find(At(w, 1), "", 0, true, c == "never", p) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
+            if (ScreenText::Find(At(w, 1), "", 0, true, c == "never", p, true) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
         }
         else if (c == "caption") { s_Caption = w.size() > 1 ? w[1] : std::string(); Frame(); }
         else if (c == "shot") Shot(w);

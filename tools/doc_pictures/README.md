@@ -61,7 +61,7 @@ After it:
 | `park` | The mouse goes off the screen |
 | `wheel N`, `type "TEXT"`, `key NAME` | `key ctrl+a`, `enter`, `escape`, `down` ... |
 | `wait MS`, `waitfor "TEXT" SECONDS` | Time passes as it does in the game |
-| `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen. Behind another window isn't enough for `expect`, but too much for `never` |
+| `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen. Behind another window or a tooltip isn't enough for `expect`, but too much for `never` |
 | `pointer on` | Shows the mouse in pictures (a clip always does) |
 | `shot FILE [pad N] ["WINDOW"...]` | A PNG of the screen, or just around those windows |
 | `shot FILE at X Y W H` | A PNG of that part of the screen |

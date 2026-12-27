@@ -32,5 +32,6 @@ namespace ScreenText
     // Where a text is: a whole run with exactly this text or, with aPart, also a part of one; the one
     // drawn last (in front). aWindow: only in windows with this in their name ("": any). aNth: the
     // nth from the top instead (1 and up). aCovered: also one whose middle is behind another window.
-    bool Find(const std::string& aText, const std::string& aWindow, int aNth, bool aPart, bool aCovered, Place& aOut);
+    // aTooltips: behind a tooltip counts too (not for clicks, which go through one).
+    bool Find(const std::string& aText, const std::string& aWindow, int aNth, bool aPart, bool aCovered, Place& aOut, bool aTooltips = false);
 }
