@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+#pragma once
+
+// A stand-in for Nexus: loads the real addon DLL without the game and gives it what it asks Nexus
+// for. Nothing the addon does here can leave this program:
+//  - it's never given a game window, and it only sends to one, so every send is refused;
+//  - the Windows functions that reach the player's files, clipboard, keyboard, browser or the
+//    network are replaced in the addon (Guard in the .cpp), and it isn't loaded if that fails.
+//
+// Nexus' fonts and colours are read from the Nexus on this PC, each time. They aren't ours to
+// share, so they're never copied into the repository.
+
+#include <cstdint>
+#include <filesystem>
+#include <string>
+
+#include "imgui.h"
+
+namespace FakeNexus
+{
+    struct Options
+    {
+        std::filesystem::path Nexus; // Nexus' DLL (d3d11.dll in the game's folder)
+        std::filesystem::path Addon; // GW2_Chat_Messages.dll
+        std::filesystem::path Home;  // the addon folder to use: ours, made for this run
+        float    Scale = 1.0f;       // 1.5: everything one and a half times as big
+        int      Width = 0, Height = 0;
+        uint32_t MapId = 50;         // Lion's Arch
+    };
+
+    void Load(const Options& aOptions); // throws std::runtime_error
+    void Unload();
+
+    // Around a frame: builds the fonts again if they changed, and draws the addon.
+    void BeforeFrame();
+    void DrawAddon();
+
+    void    Press(const char* aBind);            // an input bind ("KB_CHATMSG_TOGGLE")
+    void    Message(unsigned aMessage, uint64_t aParam); // a window message, for the addon's hooks only
+    bool    TakesCharacter(uint16_t aUnit);      // the addon took it (its text field has the keyboard)
+    ImFont* CaptionFont();                       // Nexus' font, big
+}

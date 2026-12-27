@@ -1,0 +1,21 @@
+# docs/screenshots.md #73
+screen 1920 1600 # high enough for the whole menu
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+move at 300 60
+open menu
+click "Examples" # a folder with folders in it
+wait 300
+click "Basics"
+wait 300
+click "Raids" nth 1 # the favourite folder, above the others
+wait 300
+move "Keep it here" partly by 60 -19 # the strip
+wait 700
+pointer on
+expect "Drag to move the menu."
+never "error"
+shot quick-menu-window.png pad 40 "chatmsg_quickmenu"

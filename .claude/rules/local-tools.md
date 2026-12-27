@@ -3,6 +3,7 @@ paths:
   - "src/{Perf,PerfRecorder,PerfSample,Checklist,FolderDialog,ScreenshotMode,CharLab,CharLabRun,CharLabUi}.*"
   - "tests/{Perf,PerfSample,Checklist,ScreenshotMode,CharLab}Tests.cpp"
   - "tools/{check_no_recorder,perf_report}.ps1"
+  - "tools/doc_pictures/**"
   - "docs/{in-game-tests,screenshots}.md"
 ---
 
@@ -49,3 +50,10 @@ paths:
   its window, behind Advanced options. All three only where the `.vcxproj` defines
   `CHATMSG_CHAR_LAB` (with `CHATMSG_PERF_RECORDER`: never on GitHub Actions); English only.
   `check_no_recorder.ps1` looks for its `kMarker`.
+- `tools/doc_pictures/`: takes the docs' pictures and makes clips without the game (its `README.md`):
+  the real addon DLL with a stand-in for Nexus, the library from `ScreenshotMode::Build`, and a
+  script for each picture. `FakeNexus.*` never gives the addon a game window, and its `Guard`
+  replaces the Windows functions that reach the player's files, clipboard, keyboard, browser and the
+  internet: a new one the addon uses goes there too. Nexus' fonts and look are read from the installed
+  Nexus and never committed. `ScreenText.*` finds a text on the screen, so scripts click by name.
+  Never part of the DLL.

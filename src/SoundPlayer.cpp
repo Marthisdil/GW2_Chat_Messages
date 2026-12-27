@@ -274,13 +274,14 @@ namespace SoundPlayer
                     if (s_Stop) return;
                     wanted.swap(s_Wanted);
                 }
-                try // out of memory, say: the sound is left out, the game goes on
+                try
                 {
                     if (wanted) PlayOne(*wanted);
                     else ListIfWanted();
                 }
-                catch (const std::exception&)
+                catch (const std::exception&) // out of memory, say: the sound is left out, the game goes on
                 {
+                    OutputDebugStringA("GW2_Chat_Messages: a sound was left out.\n"); // needs no memory
                 }
                 {
                     const std::lock_guard<std::mutex> lock(s_Mutex);

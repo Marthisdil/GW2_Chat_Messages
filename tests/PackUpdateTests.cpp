@@ -417,13 +417,13 @@ namespace
     // The sound goes on its own: new times never replace the player's.
     void TestSounds()
     {
-        const auto pack = [](const char* aText, int aEvery, const Sound::Choice& aSound) -> Fill {
-            return [=](Tree& t) {
+        const auto pack = [](const char* aText, int aEvery, Sound::Choice aSound) -> Fill {
+            return [aText, aEvery, sound = std::move(aSound)](Tree& t) {
                 Node* f = t.AddFolder(&t.Scheduled(), "End of Dragons").Target;
                 if (Node* m = Macro(t, f, "Reminder", aText))
                 {
                     m->Schedule.EveryMin = aEvery;
-                    m->Schedule.Sound    = aSound;
+                    m->Schedule.Sound    = sound;
                 }
             };
         };
@@ -431,7 +431,7 @@ namespace
         struct Case
         {
             Sound::Choice Old, Mine, New, After;
-            size_t        Rows; // while only the sound can change
+            size_t        Rows = 0; // while only the sound can change
         };
         for (const Case& c : {Case{general, chimes, general, chimes, 0}, {general, off, chimes, off, 0}, {general, general, chimes, chimes, 1},
                               {chimes, chimes, off, off, 1}, {chimes, chimes, general, general, 1}, {chimes, tada, off, tada, 0}, {chimes, chimes, chimes, chimes, 0}})

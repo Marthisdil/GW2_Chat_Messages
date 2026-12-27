@@ -326,7 +326,7 @@ namespace
     ENameMode   s_NameMode     = ENameMode::NewFolder;
     uint64_t    s_NameTargetId = 0; // parent folder for New*, the node for Rename (0 = root)
     char        s_NameBuf[256] = {};
-    bool        s_NameFocus    = false;
+    int         s_NameFocus    = 0; // above 0: the name box gets the keyboard (FocusNextBox)
     uint8_t     s_NameModes    = MacroTree::GM_All; // a folder's game modes, ticked in the pop-up
     // A macro made with New macro starts with one empty line (to Current), and its message box
     // gets the keyboard focus once the editor shows it. Only for a few frames, so a pane that
@@ -2905,11 +2905,24 @@ namespace
         s_ShowSettings = aOpen;
     }
 
+    // Gives the text box drawn next (aLabel, in this window) the keyboard while aTries is above 0. A
+    // pop-up's first frame is only measured: its box is cut off, and ImGui 1.80 drops the request
+    // (UpdateTabFocus). So it's asked again until the box has the keyboard, but only for a few
+    // frames, so it's never taken back from the player later.
+    constexpr int kFocusTries = 5;
+    void FocusNextBox(const char* aLabel, int& aTries)
+    {
+        if (aTries <= 0) return;
+        if (GImGui->ActiveId == ImGui::GetID(aLabel)) { aTries = 0; return; }
+        --aTries;
+        ImGui::SetKeyboardFocusHere(); // it has it in the next frame
+    }
+
     void OpenNamePopup(ENameMode aMode, uint64_t aTargetId)
     {
         s_NameMode     = aMode;
         s_NameTargetId = aTargetId;
-        s_NameFocus    = true;
+        s_NameFocus    = kFocusTries;
         const Node* target = NodeOrRoot(aTargetId);
         const char* initial = aMode == ENameMode::Rename && target ? target->Name.c_str()
                             : aMode == ENameMode::NewFolder        ? T("New folder")
@@ -4187,7 +4200,7 @@ namespace
                           : s_NameMode == ENameMode::NewChain  ? T("New chain name:")
                                                                : T("New name:");
         ImGui::TextUnformatted(title);
-        if (s_NameFocus) { ImGui::SetKeyboardFocusHere(); s_NameFocus = false; }
+        FocusNextBox("##name", s_NameFocus);
         ImGui::SetNextItemWidth(-1.0f);
         const bool enter = ImGui::InputText("##name", s_NameBuf, kMaxNameLength + 1,
                                             ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_AutoSelectAll);
@@ -4259,7 +4272,7 @@ namespace
                 s_ErrorInPopup = true; // shown inside this pop-up, which blocks other windows
             }
         }
-        if (DrawErrorPopupInside()) s_NameFocus = true; // back to the name box to fix it
+        if (DrawErrorPopupInside()) s_NameFocus = kFocusTries; // back to the name box to fix it
         ImGui::PopTextWrapPos();
         ImGui::EndPopup();
     }
@@ -6686,7 +6699,7 @@ namespace
         const auto title = [&list](const std::string& aSound) {
             return aSound == Sound::kDefault ? Fmt(T("Default (%s)"), Sound::Title(s_Sound.Name, list.get()).c_str()) : Sound::Title(aSound, list.get());
         };
-        const auto played = [](const std::string& aSound) -> const std::string& { return aSound == Sound::kDefault ? s_Sound.Name : aSound; };
+        const auto played = [](const std::string& aSound) { return aSound == Sound::kDefault ? s_Sound.Name : aSound; };
         const Sound::Check state = Sound::StateOf(played(aName), list.get());
 
         bool        picked = false;
@@ -12423,7 +12436,7 @@ namespace
     constexpr const char* kButtonPickerPopup = "##button_picker";
     struct ButtonPickerState
     {
-        bool                           Focus = false;
+        int                            Focus = 0; // above 0: the search box gets the keyboard (FocusNextBox)
         std::string                    Query;
         bool                           Valid = false; // the rows below are for these:
         std::string                    BuiltFor;
@@ -12438,7 +12451,7 @@ namespace
     void OpenButtonPicker()
     {
         s_Picker       = ButtonPickerState{};
-        s_Picker.Focus = true;
+        s_Picker.Focus = kFocusTries;
         ImGui::OpenPopup(kButtonPickerPopup);
     }
 
@@ -12493,11 +12506,7 @@ namespace
         ImGui::TextUnformatted(T("Put a button on the screen for:"));
         if (!s_ButtonsAllShown)
             ImGui::TextDisabled("%s", T("On-screen buttons are hidden now. Picking one shows them again."));
-        if (s_Picker.Focus)
-        {
-            ImGui::SetKeyboardFocusHere();
-            s_Picker.Focus = false;
-        }
+        FocusNextBox("##button_picker_search", s_Picker.Focus);
         ImGui::SetNextItemWidth(width);
         // Escape in the box clears it, as in the library's search box; Escape elsewhere closes. Its
         // text is noted first: ImGui puts back what the box held when it was clicked on Escape.
