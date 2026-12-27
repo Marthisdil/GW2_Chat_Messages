@@ -45,6 +45,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The macro editor scrolled sideways although everything fitted, cut off the end of **Placeholders (?)**, and
   kept text too wide after you made the window narrower. It scrolls sideways now only when something
   really doesn't fit. **Why?** after a red line's text is no longer squeezed into one letter per row.
+- On the **Restore** tab, each date in the backups table could break over two lines, such as on the
+  addon's page in Nexus' options. Dates and times stay on one line now.
 
 ## [2026.12.26.0130] - 2026-12-26 (Rel)
 
