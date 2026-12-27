@@ -363,10 +363,10 @@ namespace SoundPlayer
             const ULONGLONG end = GetTickCount64() + static_cast<ULONGLONG>(wave.Seconds() * 1000.0) + kGraceMs;
             while (Current(aWanted.Id) && !Done())
             {
+                ListIfWanted(aWanted.Id); // before the wait: one wake-up may have been for the sound and the list
                 const ULONGLONG now = GetTickCount64();
                 if (now >= end) return;
                 WaitForSingleObject(s_Wake, static_cast<DWORD>(end - now));
-                ListIfWanted(aWanted.Id);
             }
         }
 

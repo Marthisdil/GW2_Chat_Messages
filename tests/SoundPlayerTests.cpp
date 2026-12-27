@@ -298,6 +298,26 @@ namespace
     }
 }
 
+namespace
+{
+    // Play and Refresh asked for together: the list comes while the sound plays, not after it.
+    void TestListWhilePlaying()
+    {
+        Fake pc;
+        for (int i = 0; i < 5; i++) // when the thread wakes is up to Windows
+        {
+            const auto before = Listed();
+            const uint64_t id = Play("long", 100);
+            Refresh();
+            const bool came = WaitFor([&] { return Listed() != before; }, 2.0);
+            CHECK(came && Playing() == id);
+            Stop();
+            CHECK(Quiet());
+            if (!came) break;
+        }
+    }
+}
+
 namespace fs = std::filesystem;
 
 namespace
@@ -498,6 +518,7 @@ void RunSoundPlayerTests()
     TestOwnProblems();
     TestOwnLinks();
     TestOwnMany();
+    TestListWhilePlaying();
     TestPlays();
     TestReplaces();
     TestMissing();
