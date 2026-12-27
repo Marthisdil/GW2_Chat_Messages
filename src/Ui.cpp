@@ -2855,8 +2855,10 @@ namespace
     };
     MoveToCache s_MoveToCache;
 
+    float s_MoveToLeastH = 0.0f; // the height its window needs for this item, for the default font
     void OpenMoveTo(const MacroTree::Node& aNode, EMoveTo aMode = EMoveTo::Move)
     {
+        s_MoveToLeastH = 0.0f; // another item's
         s_ShowMoveTo   = true;
         s_MoveToMode   = aMode;
         s_MoveToId     = aNode.Id;
@@ -4932,6 +4934,8 @@ namespace
                     ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard),\n"
                                       "and a whisper's recipient is always typed."));
             }
+            // "Why?" goes under the red text when that leaves no room beside it.
+            UiFont::Row why;
             if (!message.Refused.empty())
             {
                 ImGui::TextColored(kErrorColor, T("Characters the game can't show in chat, not even pasted: %s. This line won't be sent."),
@@ -4939,7 +4943,7 @@ namespace
                 if (ImGui::IsItemHovered())
                     ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard).\n"
                                       "Others can only be pasted, and only those the game's chat font draws are pasted: not these."));
-                ImGui::SameLine();
+                why.Next(UiFont::TextWidth(T("Why?")));
                 DrawLink(T("Why?"), kPasteHelpUrl);
                 // The one-click fix (owner, 2026-12-13; not behind Advanced options: it only edits
                 // the player's own text when they ask). No hides it for this text.
@@ -4974,7 +4978,7 @@ namespace
                     ImGui::SetTooltip(T("The game only takes typed characters from your Windows code page (like a keyboard).\n"
                                       "This line is pasted with Ctrl+V instead, and your clipboard is put back right after.\n"
                                       "The chat box may show a pasted symbol as blank: it still shows once sent."));
-                ImGui::SameLine();
+                why.Next(UiFont::TextWidth(T("Why?")));
                 DrawLink(T("Why?"), kPasteHelpUrl);
             }
         }
@@ -5004,13 +5008,14 @@ namespace
     void DrawLinesHeader(const Node& aMacro)
     {
         ImGui::Spacing();
+        const float edge = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
         const std::string title = Fmt(T("Lines (%zu)"), aMacro.Lines.size());
         ImGui::TextUnformatted(title.c_str());
-        const float help = UiFont::TextWidth(T("Placeholders (?)"));
-        const float right = ImGui::GetWindowContentRegionMax().x - help; // window coordinates
-        const float after = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + ImGui::GetStyle().ItemSpacing.x;
-        const bool  sameLine = right > after;
-        if (sameLine) ImGui::SameLine(right);
+        // The gap to it, not SameLine's position from the left: in a group (DrawMacroEditor's) that
+        // counts from the group, and it ended a window padding past the pane's edge.
+        const float gap = edge - UiFont::OneLineWidth(T("Placeholders (?)")) - ImGui::GetItemRectMax().x;
+        const bool  sameLine = gap > ImGui::GetStyle().ItemSpacing.x;
+        if (sameLine) ImGui::SameLine(0.0f, gap);
         // On the same line it ends exactly at the wrap edge, and rounding could wrap its last
         // ")": one line taller, so the pane's scrollbar came and went every frame (in game,
         // 2026-11-30). It never wraps there; on its own line it still may.
@@ -5671,10 +5676,8 @@ namespace
             return;
         }
         ImGui::BeginGroup();
-        ImGui::PushTextWrapPos(0.0f);
         ImGui::TextDisabled("%s", T("Preview: how it reads in chat, with what's typed in grey under it (nothing was sent)"));
         if (aMacro.RandomLine) ImGui::TextDisabled("%s", T("One of these lines is sent, picked at random."));
-        ImGui::PopTextWrapPos();
 
         const float size  = ImGui::GetFontSize();
         const float small = std::max(std::floor(size * 0.85f), std::min(size, 13.0f)); // never too small to read
@@ -5731,10 +5734,8 @@ namespace
                 y += gap;
             }
         }
-        ImGui::PushTextWrapPos(0.0f);
         if (p.HasPlaceholders)
             ImGui::TextDisabled("%s", T("Placeholders are filled in again when it's sent ({random} and the time can differ)."));
-        ImGui::PopTextWrapPos();
         if (ImGui::SmallButton(T("Close preview"))) p = {};
         ImGui::EndGroup();
     }
@@ -10014,6 +10015,34 @@ namespace
         return c.Rows;
     }
 
+    // What the window says between the list and the buttons, for a macro going to aDest (null: nothing
+    // picked yet). It depends on the tree aDest is in, never on the folder.
+    struct MoveToNote
+    {
+        std::string Text;
+        bool        Warn;
+    };
+
+    std::vector<MoveToNote> MoveToNotes(const Node& aNode, const Node* aDest)
+    {
+        std::vector<MoveToNote> out;
+        const bool toChain     = s_MoveToMode == EMoveTo::ToChain || s_MoveToMode == EMoveTo::CopyToChain;
+        const bool toScheduled = s_MoveToMode == EMoveTo::ToScheduled || s_MoveToMode == EMoveTo::CopyToScheduled;
+        const bool copies      = s_MoveToMode == EMoveTo::CopyToChain || s_MoveToMode == EMoveTo::CopyToScheduled;
+        // Into a chain or Scheduled, or out of Scheduled: what the macro loses, said before the
+        // button that does it (the confirmation).
+        if (!copies && aDest && LosesOnMove(aNode, *aDest))
+            for (std::string& line : MoveLossLines(aNode, *aDest)) out.push_back({std::move(line), true});
+        if (InScheduled(aNode) && copies && toChain)
+            out.push_back({T("The copy has no schedule: a chain's macros have none."), true});
+        if (!InScheduled(aNode) && toScheduled)
+            out.push_back({T("It starts as every 15 minutes. Change its times in its Schedule section."), false});
+        // A copy leaves the macro as it is, but the copy sends more than it does: say so.
+        if (copies && toChain && aDest && aNode.RandomLine)
+            out.push_back({T("The copy doesn't send one line at random: in a chain, all its lines are sent."), true});
+        return out;
+    }
+
     // "Move to...": a list of the folders; the picked one gets the item at its end. The move is an
     // EAction::Move (Flag: from this window) applied right after this window's End: the library
     // window, whose ApplyPending runs the queue, may be closed meanwhile, and the tree isn't being
@@ -10028,7 +10057,8 @@ namespace
             s_MoveToCache = {};
             return;
         }
-        UiFont::BeforeBegin(s_MoveToFit, ImVec2(420.0f, 460.0f), ImVec2(300.0f, 260.0f));
+        // Never lower than what it has to show, so Move and Cancel are always in view.
+        UiFont::BeforeBegin(s_MoveToFit, ImVec2(420.0f, 460.0f), ImVec2(300.0f, std::max(260.0f, s_MoveToLeastH)));
         // The item's name is in the text below, not the title: ImGui would cut a title at a "##".
         const bool copies = s_MoveToMode == EMoveTo::CopyToChain || s_MoveToMode == EMoveTo::CopyToScheduled;
         const char* title = s_MoveToMode == EMoveTo::ToChain         ? T("Move to chain...###chatmsg_moveto")
@@ -10060,8 +10090,22 @@ namespace
         bool moveNow  = false;
         bool doMove   = false;
         const ImGuiStyle& st = ImGui::GetStyle();
-        const float buttons = ImGui::GetFrameHeight() + st.ItemSpacing.y;
-        ImGui::BeginChild("##moveto_list", ImVec2(0.0f, -buttons), true, ImGuiWindowFlags_HorizontalScrollbar);
+        // The notes under the list keep their place from the start, also while nothing is picked: if the
+        // list shrank at the first click, the second one of a double-click could land on something else.
+        // The most there can be is for the tree the item isn't in yet.
+        const Node& elsewhere = s_MoveToMode == EMoveTo::Move                                                    ? s_Tree.Root()
+                              : s_MoveToMode == EMoveTo::ToChain || s_MoveToMode == EMoveTo::CopyToChain ? s_Tree.Chains()
+                                                                                                         : s_Tree.Scheduled();
+        const ImVec2 room = ImGui::GetContentRegionAvail();
+        float notesH = 0.0f;
+        for (const MoveToNote& n : MoveToNotes(*node, &elsewhere))
+            notesH += ImGui::CalcTextSize(n.Text.c_str(), nullptr, false, room.x).y + st.ItemSpacing.y;
+        // The list keeps four rows at least; the window is made high enough for that (from the next frame).
+        const float leastH = ImGui::GetTextLineHeightWithSpacing() * 4.0f + st.WindowPadding.y * 2.0f;
+        const float underH = st.ItemSpacing.y + notesH + ImGui::GetFrameHeight();
+        const float listH  = std::max(leastH, std::floor(room.y - underH));
+        s_MoveToLeastH = (std::ceil(ImGui::GetCursorPosY() + leastH + underH + st.WindowPadding.y) + 1.0f) / UiFont::Px(1.0f); // ImGui rounds sizes down
+        ImGui::BeginChild("##moveto_list", ImVec2(0.0f, listH), true, ImGuiWindowFlags_HorizontalScrollbar);
         ImGui::PushTextWrapPos(-1.0f); // one line per row: the clipper needs rows of one height
         if (rows.size() == 1 && !Search::Trim(s_MoveToQuery).empty())
             ImGui::TextDisabled("%s", T("No folder has that in its name."));
@@ -10098,18 +10142,10 @@ namespace
         ImGui::EndChild();
         for (const MoveToRow& r : rows)
             if (s_MoveToPicked && r.Id == s_MoveToPick) { pickedOk = r.Ok; break; }
-        // Into a chain or Scheduled, or out of Scheduled: what the macro loses, said before the
-        // button that does it (the confirmation).
-        if (!copies && s_MoveToPicked && pickedOk)
-            if (const Node* pick = NodeOrRoot(s_MoveToPick); pick && LosesOnMove(*node, *pick))
-                for (const std::string& line : MoveLossLines(*node, *pick)) ImGui::TextColored(kWarnColor, "%s", line.c_str());
-        if (InScheduled(*node) && s_MoveToMode == EMoveTo::CopyToChain)
-            ImGui::TextColored(kWarnColor, "%s", T("The copy has no schedule: a chain's macros have none."));
-        if (!InScheduled(*node) && (s_MoveToMode == EMoveTo::ToScheduled || s_MoveToMode == EMoveTo::CopyToScheduled))
-            ImGui::TextDisabled("%s", T("It starts as every 15 minutes. Change its times in its Schedule section."));
-        // A copy leaves the macro as it is, but the copy sends more than it does: say so.
-        if (s_MoveToMode == EMoveTo::CopyToChain && s_MoveToPicked && pickedOk && node->RandomLine)
-            ImGui::TextColored(kWarnColor, "%s", T("The copy doesn't send one line at random: in a chain, all its lines are sent."));
+        const float notesY = ImGui::GetCursorPosY();
+        for (const MoveToNote& n : MoveToNotes(*node, s_MoveToPicked && pickedOk ? NodeOrRoot(s_MoveToPick) : nullptr))
+            ImGui::TextColored(n.Warn ? kWarnColor : st.Colors[ImGuiCol_TextDisabled], "%s", n.Text.c_str());
+        ImGui::SetCursorPosY(notesY + notesH);
 
         const bool canMove = s_MoveToPicked && pickedOk;
         if (!canMove) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, st.Alpha * 0.5f);
@@ -12762,7 +12798,7 @@ namespace
 
         ImGui::SameLine();
         ImGui::BeginChild("##details", ImVec2(0.0f, 0.0f), true, ImGuiWindowFlags_HorizontalScrollbar);
-        ImGui::PushTextWrapPos(0.0f);
+        UiFont::PushPaneWrap();
         DrawDetails();
         ImGui::PopTextWrapPos();
         ImGui::EndChild();

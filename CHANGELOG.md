@@ -29,6 +29,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The name box (**New** > **Macro**, **Folder**, **Chained macro** or **Scheduled macro**, and **Rename**) didn't
   take your typing the first time it opened after the addon loaded, until you clicked in it. The search box
   in **New** > **Button** didn't either, every time. Now you can type as soon as they open.
+- **Move to chain...** and the other move and copy windows hid their own buttons when they said what the
+  macro would lose, so you had to scroll down to confirm. The buttons are always in view now, and nothing
+  in the window moves when you pick a row.
+- The macro editor scrolled sideways although everything fitted, cut off the end of **Placeholders (?)**, and
+  kept text too wide after you made the window narrower. It scrolls sideways now only when something
+  really doesn't fit. **Why?** after a red line's text is no longer squeezed into one letter per row.
 
 ## [2026.12.26.0130] - 2026-12-26 (Rel)
 
