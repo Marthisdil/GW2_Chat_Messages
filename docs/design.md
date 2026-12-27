@@ -2677,7 +2677,7 @@ a schedule's fields it doesn't know and writes them back.
   and it sends nothing. It looks and works the same with the box off and on.
 - **Security:** the `sounds` folder and `"sound"` are new untrusted inputs, so the release needs the full
   audit. The release after 2026.12.26.0130 needs it anyway, for **Get packs**. `docs/security-review.md` gets
-  the WAV files (downloaded from anywhere) and the names; `Sound` goes to area A and `SoundPlayer` to area D.
+  the WAV files (downloaded from anywhere) and the names; `Sound` and `SoundPlayer` go to area A (owner, 2026-12-27).
 
 ### Building it
 
