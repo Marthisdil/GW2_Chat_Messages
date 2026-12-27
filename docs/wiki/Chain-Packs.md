@@ -79,8 +79,7 @@ shows from version 2026.12.24.1435 on.
 The folder is now under **Chains** in your library. No [advanced option](Advanced-Options) is
 needed, the packs bring no hotkeys, and nothing is sent by importing.
 
-<!-- screenshot: chain-packs-website.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a pack's page on the website, with its Download button.*
+![A pack's page on the website, with its Download button](../images/chain-packs-website.png)
 
 ## Use a chain
 
@@ -95,8 +94,7 @@ Away from the chain's map its window is dimmed. Start times in a chain's note ar
 Read a chain's lines before your first run and change whatever you like: they're your macros
 now.
 
-<!-- screenshot: chain-pack-library.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a pack's folder under Chains, with a chain selected.*
+![A pack's folder under Chains, with a chain selected](../images/chain-pack-library.png)
 
 ## Getting a newer copy of a pack
 

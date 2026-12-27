@@ -1,0 +1,30 @@
+# docs/screenshots.md #127
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../files/raid-night-list1.json"
+file "imports/Raid night.json" "../files/raid-night-old.json"
+load
+open library
+click "Import and export"
+click "Import..."
+wait 300
+place "Import macros" 100 40 800 880
+click "Raid night.json"
+wait 300
+click "Import selected"
+wait 500
+click "Import and export"
+click "Get packs..."
+wait 300
+open library # closed: the window stays
+place "Get packs" 60 40 1000 560
+waitfor "List from" 20
+click "Raid night"
+wait 500
+park
+expect "looks like this pack" partly
+expect "Yes"
+texts
+shot pack-connect.png pad 6 "Get packs"

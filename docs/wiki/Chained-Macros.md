@@ -399,8 +399,7 @@ up** / **Move down**.
 
 ![The finished example chain in the library, its six macros in order, and the chain's details](../images/chain-example.png)
 
-<!-- screenshot: chain-build-step.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a new chain's macro in the editor, its line going to Squad.*
+![A new chain's macro in the editor, its line going to Squad](../images/chain-build-step.png)
 
 ### Step 3: limit it to Auric Basin
 

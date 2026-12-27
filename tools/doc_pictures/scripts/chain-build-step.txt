@@ -1,0 +1,33 @@
+# docs/screenshots.md #137
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1230 560
+click "Collapse all"
+click "New"
+click "Chained macro"
+wait 300
+type "My Battle in Tarir"
+key enter
+wait 500
+click "New macro inside"
+wait 300
+type "Formup"
+key enter
+wait 500
+click "Current chann" partly
+wait 500
+click "Squad" in "##Combo"
+wait 300
+click "Broadcast" partly right by 60 0
+type "Auric Basin meta (Tarir) starts soon! Join the squad at Forgotten City [&BMYHAAA=]."
+key home
+wait 500
+park
+expect "In Chains > My Battle in Tarir. Active everywhere."
+expect "Auric Basin meta" partly
+texts
+shot chain-build-step.png pad 6 "Chat Messages"

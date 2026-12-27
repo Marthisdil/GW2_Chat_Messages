@@ -1,0 +1,34 @@
+# docs/screenshots.md #121
+screen 3300 1200
+map 1438
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../../../tests/samples/packs_list_full.json"
+serve "ratings.json" "../files/ratings.json"
+serve "end-of-dragons-v2/end-of-dragons.json" "../files/end-of-dragons.json"
+load
+open library
+place "Chat Messages" 1190 40 1000 680
+click "Import and export"
+click "Get packs..."
+waitfor "List from" 20
+click "End of Dragons"
+click "Get this pack"
+waitfor "Check the preview" 20
+click "Import selected"
+wait 500
+place "Get packs" 2190 780
+click "Dismiss"
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "End of Dragons" partly in "##tree" left
+click "New Kaineng City: Kain" partly in "##tree"
+wait 300
+click "Show a button on the screen" partly left
+wait 300
+park
+expect "Start over"
+expect "New Kaineng City" partly
+texts
+shot chain-pack-library.png pad 6 "Chat Messages"

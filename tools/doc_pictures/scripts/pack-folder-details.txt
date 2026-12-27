@@ -1,0 +1,28 @@
+# docs/screenshots.md #125
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../files/raid-night-list1.json"
+serve "raid-night-v1/raid-night.json" "../files/raid-night-v1.json"
+load
+open library
+click "Import and export"
+click "Get packs..."
+waitfor "List from" 20
+click "Raid night"
+click "Get this pack"
+waitfor "Check the preview" 20
+click "Import selected"
+wait 500
+place "Get packs" 1200 900
+place "Chat Messages" 40 40 1100 500
+click "Dismiss"
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Raid night" partly in "##tree"
+wait 300
+park
+expect "Show in Get packs"
+texts
+shot pack-folder-details.png pad 6 "##details"
