@@ -52,9 +52,9 @@ namespace PackFetch
     uint64_t GetPack(const PackLibrary::Pack& aPack, const std::set<int>& aOlder = {});
     // Which version of the pack a folder without a mark is (docs/design.md, "Connecting a folder without a mark"): asks for the
     // newest and up to five older ones, one after the other, and stops when one is exactly the player's. Best is
-    // the one most macros match, the newest of equal ones; Versions stays empty. aMine: a copy of the folder as the
-    // only item of aSection, so the thread never touches the library. Replaces an ask like GetPack.
-    uint64_t Connect(const PackLibrary::Pack& aPack, MacroTree::ESection aSection, PackagePtr aMine);
+    // the one most macros match, the newest of equal ones; Versions stays empty. aMine: a copy of the folder
+    // (MacroTree::CopyOf) from aSection, so the thread never touches the library. Replaces an ask like GetPack.
+    uint64_t Connect(const PackLibrary::Pack& aPack, MacroTree::ESection aSection, std::shared_ptr<const MacroTree::Node> aMine);
     bool PackBusy();
     void Cancel(); // the pack being fetched or connected, never the list
 

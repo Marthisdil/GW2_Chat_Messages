@@ -684,6 +684,23 @@ static void TestNumberedName()
     CHECK(n.size() <= kMaxNameLength && n == std::string(umlauts, 0, 96) + " (2)");
 }
 
+static void TestCopyOf()
+{
+    MacroTree::Tree t;
+    MacroTree::Node* folder = t.AddFolder(nullptr, "Folder").Target;
+    MacroTree::Node* macro = t.AddMacro(t.AddFolder(folder, "Inner").Target, "Hello").Target;
+    CHECK(folder && macro);
+    if (!folder || !macro) return;
+    macro->Lines = {{MacroTree::EChannel::Say, "Hi", "", false}};
+    const std::unique_ptr<MacroTree::Node> copy = MacroTree::CopyOf(*folder);
+    CHECK(copy && !copy->Parent && copy->Id == folder->Id && copy->Name == "Folder" && copy->Children.size() == 1);
+    if (!copy || copy->Children.size() != 1) return;
+    const MacroTree::Node& inner = *copy->Children[0];
+    CHECK(inner.Parent == copy.get() && inner.Children.size() == 1 && inner.Children[0]->Parent == &inner && inner.Children[0].get() != macro);
+    macro->Lines[0].Message = "Changed";
+    CHECK(inner.Children[0]->Lines.size() == 1 && inner.Children[0]->Lines[0].Message == "Hi");
+}
+
 // TreeCopier: a copy made a slice at a time is the same library (as JSON) as the source, with
 // the trash bin; Take before the end gives nothing; Cancel and Start again work.
 static void TestTreeCopier()
@@ -966,6 +983,7 @@ namespace
 
 void RunMacroTreeTests()
 {
+    TestCopyOf();
     TestPackMark();
     TestJsonRandomLine();
     TestDepthLimit();

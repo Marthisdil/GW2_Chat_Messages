@@ -481,6 +481,10 @@ namespace MacroTree
         bool     TrashHas(ESection aSection) const;
     };
 
+    // aNode with everything in it, the same ids too, in no library (Parent is null): for another thread to read while the
+    // library changes. In one go, so for one folder or chain; a library takes TreeCopier.
+    std::unique_ptr<Node> CopyOf(const Node& aNode);
+
     // Copies a tree a few nodes at a time, so a big library can be saved without holding up a
     // frame (docs/performance.md): the render thread copies a slice each frame, and the writer
     // thread turns the finished copy into JSON. The source must not change while a copy runs:

@@ -3,8 +3,11 @@
 
 #include <algorithm>
 #include <array>
+#include <charconv>
+#include <cstdio>
 #include <iterator>
 #include <string_view>
+#include <system_error>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -693,6 +696,55 @@ namespace PackLibrary
         }
     }
 
+    namespace
+    {
+        // An item's id as macros.json has it: hexadecimal. 0 when it isn't one.
+        uint64_t ItemId(const std::string& aText)
+        {
+            uint64_t id = 0;
+            const char* end = aText.data() + aText.size();
+            const auto read = std::from_chars(aText.data(), end, id, 16);
+            return aText.size() <= 16 && read.ec == std::errc() && read.ptr == end ? id : 0;
+        }
+
+        std::string ItemIdText(uint64_t aId)
+        {
+            char text[17];
+            std::snprintf(text, sizeof(text), "%016llx", static_cast<unsigned long long>(aId));
+            return text;
+        }
+    }
+
+    void ConnectAgain(Settings& aSettings, uint64_t aFolder, const std::string& aPack)
+    {
+        auto& all = aSettings.NotConnected;
+        all.erase(std::remove_if(all.begin(), all.end(), [&](const Settings::Folder& f) { return f.Id == aFolder && f.Pack == aPack; }), all.end());
+    }
+
+    void DontConnect(Settings& aSettings, uint64_t aFolder, const std::string& aPack)
+    {
+        ConnectAgain(aSettings, aFolder, aPack);
+        auto& all = aSettings.NotConnected;
+        all.push_back({aFolder, aPack});
+        if (all.size() > kMaxNotConnected) all.erase(all.begin(), all.end() - static_cast<std::ptrdiff_t>(kMaxNotConnected));
+    }
+
+    bool IsNotConnected(const Settings& aSettings, uint64_t aFolder, const std::string& aPack)
+    {
+        const auto& all = aSettings.NotConnected;
+        return std::any_of(all.begin(), all.end(), [&](const Settings::Folder& f) { return f.Id == aFolder && f.Pack == aPack; });
+    }
+
+    void ForgetGoneFolders(Settings& aSettings, const MacroTree::Tree& aTree)
+    {
+        auto& all = aSettings.NotConnected;
+        all.erase(std::remove_if(all.begin(), all.end(), [&](const Settings::Folder& f)
+        {
+            const MacroTree::Node* n = aTree.Find(f.Id);
+            return !n || !n->IsFolder();
+        }), all.end());
+    }
+
     Settings SettingsFromJson(const json& aSettings)
     {
         Settings out;
@@ -704,6 +756,15 @@ namespace PackLibrary
         if (const std::string* sort = TextOf(*saved, "sort"))
             for (const SortKey& s : kSorts)
                 if (*sort == s.Id) out.Sort = s.Sort;
+        if (const json* folders = Field(*saved, "not_connected"); folders && folders->is_array())
+            for (const json& f : *folders)
+            {
+                if (out.NotConnected.size() >= kMaxNotConnected) break;
+                const std::string* folder = f.is_object() ? TextOf(f, "folder") : nullptr;
+                const std::string* pack   = f.is_object() ? TextOf(f, "pack") : nullptr;
+                const uint64_t id = folder ? ItemId(*folder) : 0;
+                if (id != 0 && pack && PackMark::ValidId(*pack)) DontConnect(out, id, *pack);
+            }
         return out;
     }
 
@@ -713,6 +774,7 @@ namespace PackLibrary
         if (aSettings.Language) j["language"] = *aSettings.Language;
         for (const SortKey& s : kSorts)
             if (aSettings.Sort == s.Sort) j["sort"] = s.Id;
+        for (const Settings::Folder& f : aSettings.NotConnected) j["not_connected"].push_back({{"folder", ItemIdText(f.Id)}, {"pack", f.Pack}});
         return j;
     }
 

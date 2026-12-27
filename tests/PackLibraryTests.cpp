@@ -486,6 +486,43 @@ static void TestSettings()
     const Settings some = read(R"({"packs":{"type":"none","language":"fr","sort":1}})");
     CHECK(some.Type.empty() && some.Language == std::string("fr") && some.Sort == ESort::Downloads);
 
+    // The folders the player said No to: at most 200, the last ones; one that isn't valid is skipped alone.
+    Settings no;
+    for (uint64_t i = 1; i <= PackLibrary::kMaxNotConnected + 5; i++) PackLibrary::DontConnect(no, i, "end-of-dragons");
+    PackLibrary::DontConnect(no, 205, "end-of-dragons"); // twice is once
+    CHECK(no.NotConnected.size() == PackLibrary::kMaxNotConnected);
+    CHECK(!PackLibrary::IsNotConnected(no, 5, "end-of-dragons") && PackLibrary::IsNotConnected(no, 6, "end-of-dragons") &&
+          PackLibrary::IsNotConnected(no, 205, "end-of-dragons") && !PackLibrary::IsNotConnected(no, 205, "world-bosses"));
+    const Settings again = SettingsFromJson(json{{kSetting, ToJson(no)}});
+    CHECK(again.NotConnected.size() == PackLibrary::kMaxNotConnected && PackLibrary::IsNotConnected(again, 205, "end-of-dragons") &&
+          PackLibrary::IsNotConnected(again, 6, "end-of-dragons"));
+    PackLibrary::ConnectAgain(no, 205, "end-of-dragons");
+    CHECK(!PackLibrary::IsNotConnected(no, 205, "end-of-dragons") && no.NotConnected.size() == PackLibrary::kMaxNotConnected - 1);
+
+    const Settings odd = read(R"({"packs":{"type":"raids","not_connected":[1,{},{"folder":"xyz","pack":"a-pack"},{"folder":"0","pack":"a-pack"},
+        {"folder":"00000000000000001","pack":"a-pack"},{"folder":7,"pack":"a-pack"},{"folder":"10","pack":"../x"},{"folder":"10"},
+        {"folder":"000000000000001a","pack":"a-pack","more":1},{"folder":"1a","pack":"a-pack"}]}})");
+    CHECK(odd.Type == "raids" && odd.NotConnected.size() == 1 && PackLibrary::IsNotConnected(odd, 0x1a, "a-pack"));
+    CHECK(read(R"({"packs":{"not_connected":{"folder":"1a","pack":"a-pack"}}})").NotConnected.empty());
+    CHECK(!ToJson(Settings{}).contains("not_connected"));
+    json many = json::array();
+    for (int i = 1; i <= 300; i++) many.push_back({{"folder", std::to_string(i)}, {"pack", "a-pack"}});
+    CHECK(SettingsFromJson(json{{kSetting, {{"not_connected", many}}}}).NotConnected.size() == PackLibrary::kMaxNotConnected);
+
+    MacroTree::Tree tree; // folders that are gone are forgotten when it's saved
+    const MacroTree::Node* folder = tree.AddFolder(nullptr, "Mine").Target;
+    const MacroTree::Node* macro = tree.AddMacro(nullptr, "Hello").Target;
+    CHECK(folder && macro);
+    if (folder && macro)
+    {
+        Settings some2;
+        PackLibrary::DontConnect(some2, folder->Id, "a-pack");
+        PackLibrary::DontConnect(some2, macro->Id, "a-pack");
+        PackLibrary::DontConnect(some2, folder->Id ^ 1, "a-pack");
+        PackLibrary::ForgetGoneFolders(some2, tree);
+        CHECK(some2.NotConnected.size() == 1 && PackLibrary::IsNotConnected(some2, folder->Id, "a-pack"));
+    }
+
     // Never chosen: the addon's language, when the library has it.
     CHECK(LanguageFor({}, "de") == "de" && LanguageFor({}, "zh-tw") == "zh" && LanguageFor({}, "pl") == "en" && LanguageFor({}, "other") == "en");
     CHECK(LanguageFor(std::string(), "de").empty() && LanguageFor(std::string("fr"), "de") == "fr");

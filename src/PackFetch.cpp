@@ -26,7 +26,7 @@ namespace PackFetch
             std::set<int>     Older;
             bool                Connect = false; // which version Mine is, instead of the versions
             MacroTree::ESection Section = MacroTree::ESection::Library;
-            PackagePtr          Mine;
+            std::shared_ptr<const MacroTree::Node> Mine;
         };
 
         std::function<Http::Response(const std::string&, const Http::Options&)> s_Get; // null: Http::Get
@@ -129,8 +129,7 @@ namespace PackFetch
         PackAnswer FetchBest(const Wanted& aWanted)
         {
             PackAnswer a;
-            const MacroTree::Node* mine = aWanted.Mine ? PackLibrary::TopFolder(*aWanted.Mine, aWanted.Section) : nullptr;
-            if (!mine)
+            if (!aWanted.Mine)
             {
                 a.Error = TR("The folder couldn't be compared with the pack.");
                 return a;
@@ -156,7 +155,7 @@ namespace PackFetch
                 }
                 had++;
                 const MacroTree::Node* top = PackLibrary::TopFolder(*package, aWanted.Section);
-                const PackConnect::Match m = top ? PackConnect::Compare(*mine, *top) : PackConnect::Match{};
+                const PackConnect::Match m = top ? PackConnect::Compare(*aWanted.Mine, *top) : PackConnect::Match{};
                 if (a.Best != 0 && m.Same <= best.Same && !m.Exact) continue;
                 a.Best = v;
                 best   = m;
@@ -277,7 +276,7 @@ namespace PackFetch
         return Ask(std::move(w));
     }
 
-    uint64_t Connect(const PackLibrary::Pack& aPack, MacroTree::ESection aSection, PackagePtr aMine)
+    uint64_t Connect(const PackLibrary::Pack& aPack, MacroTree::ESection aSection, std::shared_ptr<const MacroTree::Node> aMine)
     {
         Wanted w;
         w.Pack    = aPack;

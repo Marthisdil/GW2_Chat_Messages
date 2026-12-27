@@ -1495,6 +1495,17 @@ namespace MacroTree
         }
     }
 
+    std::unique_ptr<Node> CopyOf(const Node& aNode)
+    {
+        auto copy = CopyFields(aNode, nullptr);
+        for (const auto& c : aNode.Children)
+        {
+            copy->Children.push_back(CopyOf(*c));
+            copy->Children.back()->Parent = copy.get();
+        }
+        return copy;
+    }
+
     // --- Trash bin ---------------------------------------------------------------------------
 
     Result Tree::MoveToTrash(Node& aNode, const std::string& aWhen)

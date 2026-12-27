@@ -81,6 +81,7 @@
 #include "SendLog.h"
 #include "SendPlan.h"
 #include "Sender.h"
+#include "PackConnect.h"
 #include "PackFetch.h"
 #include "PackLibrary.h"
 #include "PackMark.h"
@@ -10895,11 +10896,21 @@ namespace
         bool                          HasReasons = false; // a row says why it's there: every row gets that line
         bool                          ScrollToSelected = false;
 
-        // Get this pack or Update...: one at a time.
+        // Folders without a mark that look like a pack, found again after a change of the library or the list.
+        struct PackFit { uint64_t Folder = 0; std::string Pack, Path; };
+        std::shared_ptr<const PackConnect::NameIndex> Names;
+        std::vector<PackFit>                          Fits;
+        uint64_t                                      FitsGen = ~0ull;
+        double                                        FitsAt = -1.0;
+        std::string                                   AskedCopy; // the pack Get this pack was clicked for while such a folder is there
+
+        // Get this pack, Update... or Yes to connecting: one at a time.
         uint64_t    Getting = 0; // PackFetch's number, 0: none
         bool        GettingUpdate = false;
+        uint64_t    Connecting = 0; // the folder to connect, 0: it's one of the others
         std::string GettingId;
         std::string GetError, GetErrorId; // the last one that failed, shown in its details
+        bool        ConnectFailed = false; // that one was connecting
 
         // The details of the selected pack, put together again only when Built is false.
         std::string                       Selected; // a pack id
@@ -10917,6 +10928,7 @@ namespace
         if (s_Packs.Selected == aPackId) return;
         s_Packs.Selected = aPackId;
         s_Packs.Built    = false;
+        s_Packs.AskedCopy.clear();
     }
 
     // Loads the list again: newer versions, and new packs.
@@ -11005,6 +11017,17 @@ namespace
         }
     }
 
+    // Puts the mark on the folder the player said Yes for, with the version it fits best, and nothing else. Not on one that
+    // was deleted or got a mark meanwhile.
+    void ConnectToPack(uint64_t aFolder, const PackLibrary::Pack& aPack, int aVersion)
+    {
+        Node* folder = s_Tree.Find(aFolder);
+        if (!folder || !folder->IsFolder() || folder->IsChain() || folder->Pack || s_Tree.FromNewerVersion()) return;
+        folder->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{aPack.Id, aVersion, aPack.Name, aPack.Author});
+        MarkDirty();
+        SetInfo(Fmt(T("Connected \"%s\" to the pack %s, version %d."), FolderPath(*folder).c_str(), aPack.Name.c_str(), aVersion));
+    }
+
     void OpenPackUpdate(PackFetch::PackAnswer aAnswer); // "Update a pack" (below)
 
     // The pack that was asked for: its import preview or its update, or why there's none.
@@ -11015,6 +11038,12 @@ namespace
         auto answer = PackFetch::TakePack();
         if (!answer || answer->Ask != w.Getting) return;
         w.Getting = 0;
+        w.ConnectFailed = w.Connecting != 0;
+        if (const uint64_t folder = std::exchange(w.Connecting, uint64_t{0}); folder != 0 && answer->Best != 0)
+        {
+            ConnectToPack(folder, answer->Pack, answer->Best);
+            return;
+        }
         // Only the newest version was checked against the list, so nothing else is ever imported.
         const auto newest = answer->Versions.find(answer->Pack.Version);
         if (answer->Error.empty() && newest != answer->Versions.end())
@@ -11037,6 +11066,17 @@ namespace
             if (const auto mine = w.Versions.find(pack.Id); mine != w.Versions.end() && pack.Version > mine->second) w.Newer.insert(pack.Id);
     }
 
+    void FindPackFolders(double aNow)
+    {
+        PacksWindow& w = s_Packs;
+        w.FitsGen = s_TreeGen;
+        w.FitsAt  = aNow;
+        w.Fits.clear();
+        if (!w.Names || s_Tree.FromNewerVersion()) return; // read-only: nothing can be connected
+        for (PackConnect::Fit& f : PackConnect::Find(s_Tree, *w.List, *w.Names))
+            if (const Node* folder = s_Tree.Find(f.Folder)) w.Fits.push_back({f.Folder, std::move(f.Pack), FolderPath(*folder)});
+    }
+
     // Before the window is drawn: takes a list that arrived, and works out again what changed.
     void UpdatePacks()
     {
@@ -11055,6 +11095,9 @@ namespace
             {
                 w.List    = std::move(answer->List);
                 w.Index   = std::move(answer->Index);
+                w.Names   = std::move(answer->Names);
+                w.FitsAt  = -1.0;
+                w.FitsGen = ~0ull;
                 w.NamesAt = -1.0;
                 findNewer = true;
             }
@@ -11077,6 +11120,7 @@ namespace
             w.FindAgain = w.FindAgain || w.Newer != before; // NewerShown
         }
         if (!w.List) return;
+        if (w.FitsGen != s_TreeGen && due(w.FitsAt)) FindPackFolders(now);
         const void* lang = Localization::Active();
         if (w.NamesLang != lang || due(w.NamesAt))
         {
@@ -11368,6 +11412,7 @@ namespace
             w.GetErrorId.clear();
             w.GettingId     = aPack.Id;
             w.GettingUpdate = true;
+            w.Connecting    = 0;
             w.Getting       = PackFetch::GetPack(aPack, PackUpdate::OldVersions(s_Tree, aPack.Id, aPack.Version));
         }
         if (aWhyNot) ImGui::PopStyleVar();
@@ -11378,6 +11423,104 @@ namespace
                                                 "without your name."));
     }
 
+    void GetPack(const PackLibrary::Pack& aPack)
+    {
+        PacksWindow& w = s_Packs;
+        w.GetErrorId.clear();
+        w.AskedCopy.clear();
+        w.GettingId     = aPack.Id;
+        w.GettingUpdate = false;
+        w.Connecting    = 0;
+        w.Getting       = PackFetch::GetPack(aPack); // in place of another one still on its way
+    }
+
+    // Whether the player is asked about this folder: it looks like the pack, and they haven't said No.
+    bool IsOffered(const PacksWindow::PackFit& aFit, const PackLibrary::Pack& aPack)
+    {
+        return aFit.Pack == aPack.Id && !PackLibrary::IsNotConnected(s_Packs.Settings, aFit.Folder, aFit.Pack);
+    }
+
+    // Yes, or the small Connect after a No: asks which version the folder is (TakePackAnswer puts the mark on it).
+    void AskPackVersion(const PackLibrary::Pack& aPack, uint64_t aFolder)
+    {
+        PacksWindow& w = s_Packs;
+        const Node* folder = s_Tree.Find(aFolder);
+        if (!folder || !folder->IsFolder() || folder->Pack) return; // it goes from the window with the next search
+        if (PackLibrary::IsNotConnected(w.Settings, aFolder, aPack.Id))
+        {
+            PackLibrary::ConnectAgain(w.Settings, aFolder, aPack.Id);
+            SavePackSettings();
+        }
+        w.GetErrorId.clear();
+        w.AskedCopy.clear();
+        w.GettingId     = aPack.Id;
+        w.GettingUpdate = false;
+        w.Connecting    = aFolder;
+        w.Getting       = PackFetch::Connect(aPack, MacroTree::SectionOf(*folder), MacroTree::CopyOf(*folder));
+    }
+
+    // The player's folders that look like this pack but have no mark: Yes and No, or a small Connect after a No.
+    void DrawPackConnect(const PackLibrary::Pack& aPack)
+    {
+        PacksWindow& w = s_Packs;
+        if (w.Fits.empty() || (w.Getting != 0 && w.GettingId == aPack.Id) || PackLibrary::NeedsNewerAddon(aPack, kVersionText)) return;
+        const char* yesTip = T("Downloads a few versions of the pack to find out which one your folder is, and notes that on the\n"
+                               "folder. Your macros stay as they are. GitHub counts the downloads, without your name.");
+        const bool asked = w.AskedCopy == aPack.Id;
+        for (const PacksWindow::PackFit& f : w.Fits)
+        {
+            if (f.Pack != aPack.Id) continue;
+            ImGui::PushID(static_cast<int>(f.Folder ^ (f.Folder >> 32)));
+            const uint64_t folder = f.Folder;
+            bool stop = false; // the list or the settings changed: the rest is drawn in the next frame
+            if (!IsOffered(f, aPack))
+            {
+                ImGui::TextDisabled("%s", Fmt(T("Your folder \"%s\" isn't connected to this pack."), f.Path.c_str()).c_str());
+                if (ImGui::SmallButton(T("Connect")))
+                {
+                    AskPackVersion(aPack, folder);
+                    stop = true;
+                }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", yesTip);
+            }
+            else
+            {
+                ImGui::TextColored(asked ? kWarnColor : kCountNearColor, "%s",
+                                   Fmt(T("Your folder \"%s\" looks like this pack. Connect it, so it can be updated?"), f.Path.c_str()).c_str());
+                UiFont::Row row;
+                if (ImGui::Button(T("Yes")))
+                {
+                    AskPackVersion(aPack, folder);
+                    stop = true;
+                }
+                if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", yesTip);
+                row.Next(UiFont::ButtonWidth(T("No")));
+                if (ImGui::Button(T("No")))
+                {
+                    PackLibrary::ForgetGoneFolders(w.Settings, s_Tree);
+                    PackLibrary::DontConnect(w.Settings, folder, aPack.Id);
+                    SavePackSettings();
+                    stop = true;
+                }
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("%s", T("Your folder stays as it is, and you aren't asked about it again. A small Connect button stays here."));
+                if (asked)
+                {
+                    row.Next(UiFont::ButtonWidth(T("Get a new copy")));
+                    if (ImGui::Button(T("Get a new copy")))
+                    {
+                        GetPack(aPack);
+                        stop = true;
+                    }
+                    if (ImGui::IsItemHovered())
+                        ImGui::SetTooltip("%s", T("Downloads the pack and shows what's in it, to import it next to the folder you have."));
+                }
+            }
+            ImGui::PopID();
+            if (stop) return;
+        }
+    }
+
     // Get this pack, or what's in its place: Update..., Show in library and Check for updates for one the
     // player has, Cancel while it's on its way. Each on aRow, which the first button has started.
     void DrawGetPackButton(const PackLibrary::Pack& aPack, UiFont::Row& aRow)
@@ -11386,7 +11529,7 @@ namespace
         if (w.Getting != 0 && w.GettingId == aPack.Id)
         {
             ImGui::AlignTextToFramePadding();
-            ImGui::TextUnformatted(T("Getting it..."));
+            ImGui::TextUnformatted(w.Connecting != 0 ? T("Finding out its version...") : T("Getting it..."));
             ImGui::SameLine();
             if (ImGui::Button(T("Cancel"))) CancelGetPack();
             return;
@@ -11412,10 +11555,10 @@ namespace
         if (why) ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
         if (ImGui::Button(T("Get this pack")) && !why)
         {
-            w.GetErrorId.clear();
-            w.GettingId     = aPack.Id;
-            w.GettingUpdate = false;
-            w.Getting       = PackFetch::GetPack(aPack); // in place of another one still on its way
+            // A folder that looks like this pack: Get a new copy is next to its Yes and No now.
+            const bool ask = std::any_of(w.Fits.begin(), w.Fits.end(), [&](const PacksWindow::PackFit& f) { return IsOffered(f, aPack); });
+            if (ask) w.AskedCopy = aPack.Id;
+            else GetPack(aPack);
         }
         if (why) ImGui::PopStyleVar();
         if (ImGui::IsItemHovered())
@@ -11471,9 +11614,10 @@ namespace
             }
             if (w.GetErrorId == pack.Id)
             {
-                ImGui::TextColored(kErrorColor, "%s", T("The pack couldn't be fetched."));
+                ImGui::TextColored(kErrorColor, "%s", w.ConnectFailed ? T("The folder couldn't be connected.") : T("The pack couldn't be fetched."));
                 ImGui::TextUnformatted(w.GetError.c_str());
             }
+            DrawPackConnect(pack);
             if (!pack.Description.empty()) ImGui::TextUnformatted(pack.Description.c_str());
             ImGui::Spacing();
             ImGui::TextDisabled(T("Chains: %zu, folders: %zu, macros: %zu"), pack.Chains, pack.Folders, pack.Macros);

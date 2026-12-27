@@ -198,7 +198,15 @@ namespace PackLibrary
         std::string                Type;     // a known key, or "" for all
         std::optional<std::string> Language; // the same; not set: never chosen
         ESort                      Sort = ESort::Downloads;
+        // The folders the player said No to ("Your folder looks like this pack"), each for one pack, the last one last.
+        struct Folder { uint64_t Id = 0; std::string Pack; };
+        std::vector<Folder>        NotConnected;
     };
+    constexpr size_t kMaxNotConnected = 200;
+    void DontConnect(Settings& aSettings, uint64_t aFolder, const std::string& aPack);  // the oldest ones go when it's full
+    void ConnectAgain(Settings& aSettings, uint64_t aFolder, const std::string& aPack); // takes it back
+    bool IsNotConnected(const Settings& aSettings, uint64_t aFolder, const std::string& aPack);
+    void ForgetGoneFolders(Settings& aSettings, const MacroTree::Tree& aTree); // before saving; walks the library
     Settings SettingsFromJson(const nlohmann::json& aSettings); // the whole of settings.json; never throws
     nlohmann::json ToJson(const Settings& aSettings);
     // The language to show: the chosen one, else the addon's ("de", "zh-tw") if the library has it, else English.

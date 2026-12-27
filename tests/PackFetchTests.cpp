@@ -378,13 +378,12 @@ static void TestConnect()
     // The player's folder: a version, with one macro reworded or not.
     const auto mine = [](int aVersion, bool aReworded)
     {
-        auto p = std::make_shared<Exchange::Package>(Exchange::FromJsonText(Version(aVersion, false)));
-        MacroTree::Node* chain = p->Items.Chains().Children.empty() ? nullptr : p->Items.Chains().Children[0]->Children[0].get();
-        CHECK(chain != nullptr);
-        if (aReworded && chain) chain->Children.back()->Lines[0].Message = "Mine";
-        return std::shared_ptr<const Exchange::Package>(p);
+        const Exchange::Package p = Exchange::FromJsonText(Version(aVersion, false));
+        std::shared_ptr<MacroTree::Node> folder = MacroTree::CopyOf(*p.Items.Chains().Children.at(0));
+        if (aReworded) folder->Children.at(0)->Children.back()->Lines.at(0).Message = "Mine";
+        return folder;
     };
-    const auto connect = [&](int aNewest, const PackLibrary::PackagePtr& aMine)
+    const auto connect = [&](int aNewest, const std::shared_ptr<MacroTree::Node>& aMine)
     {
         web.Asks.clear();
         const uint64_t ask = PackFetch::Connect(listed(aNewest), ESection::Chains, aMine);
@@ -406,9 +405,10 @@ static void TestConnect()
 
     // The newest of two that fit equally: version 5's folder without macro 5 is as near to 5 as to 4.
     publish({5, 4});
-    auto less = std::make_shared<Exchange::Package>(Exchange::FromJsonText(Version(5, false)));
-    MacroTree::Node* chain = less->Items.Chains().Children[0]->Children[0].get();
-    CHECK(chain->Children[5]->Name == "Macro 5" && less->Items.Delete(*chain->Children[5]).Ok);
+    const auto less = mine(5, false);
+    auto& macros = less->Children.at(0)->Children;
+    CHECK(macros.at(5)->Name == "Macro 5");
+    macros.erase(macros.begin() + 5);
     CHECK(connect(5, less).Best == 5);
 
     // The newest and at most five older ones; at most ten numbers.
@@ -435,10 +435,7 @@ static void TestConnect()
     a = connect(3, mine(1, false));
     CHECK(a.Best == 0 && a.Error == "no internet" && web.Urls().size() == 2);
     web.Offline.clear();
-    // A folder that isn't there any more.
-    a = connect(3, std::make_shared<const Exchange::Package>());
-    CHECK(a.Best == 0 && !a.Error.empty());
-    a = connect(3, nullptr);
+    a = connect(3, nullptr); // no folder to compare
     CHECK(a.Best == 0 && !a.Error.empty());
     PackFetch::Shutdown();
 }
