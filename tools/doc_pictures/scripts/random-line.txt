@@ -1,0 +1,15 @@
+# docs/screenshots.md #67
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 440
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Greetings" partly in "##tree"
+park
+expect "Each send picks one of these lines."
+expect "[random (3)]"
+texts
+shot random-line.png pad 6 "Chat Messages"

@@ -68,8 +68,7 @@ that are [active where you are](Filters).
 
 If the key is one the game or Nexus uses, a pop-up says so: pick another one.
 
-<!-- screenshot: hotkey-set.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a macro's hotkey row.*
+![A macro's hotkey row](../images/hotkey-set.png)
 
 More: [Hotkeys](Sending-Macros#hotkeys), [Game keys](Game-Keys).
 

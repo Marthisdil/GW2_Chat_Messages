@@ -17,8 +17,7 @@ and in whisper recipients.
 | `{map}` | The name of the map you're on, like `Lion's Arch`. |
 | `{nexus}` | This addon's name and version, like `Chat Messages 2026.12.09.1951`. |
 
-<!-- screenshot: placeholders-tooltip.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Placeholders (?) tooltip in the editor.*
+![The Placeholders (?) tooltip in the editor](../images/placeholders-tooltip.png)
 
 ## How they're written
 
