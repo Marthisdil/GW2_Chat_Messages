@@ -3620,7 +3620,7 @@ refused, with the offer to replace the letter with a space. That stays; the wiki
 
 The packs are downloads, so players get them at the merge, without a new release.
 
-## Macro pack library (designed 2026-12-25; the library and the window are built, updates and ratings aren't)
+## Macro pack library (designed 2026-12-25; the library, the window and updates are built, ratings aren't)
 
 `docs/todo.md`, section 1a, item a. Players share chain packs and macro packs with each other: a
 separate public repository holds them, each one checked and approved before it's published, and the
@@ -3861,8 +3861,8 @@ as text, never as HTML.
 
 ### The Get packs window
 
-**Built 2026-12-26**, but for what belongs to updates ("Updates" and "Connecting a folder without a mark"
-below: the third pull request). What came out differently is under "As built".
+**Built 2026-12-26**, in three pull requests, the last one with "Updates" and "Connecting a folder without a
+mark" below. What came out differently is under "As built" in each part.
 
 Where players find it (owner, 2026-12-26):
 - **Import and export > Get packs...**, the first item in that menu;
@@ -3976,26 +3976,48 @@ The wiki's **Get packs** page gets this table (owner, 2026-12-26).
   counts as deleted there and added by them: the pack's isn't brought back, and theirs stays. A macro
   linked to a text file starts unticked, because an update would write to the file.
 - **Order in a chain** (it's the order it's sent in): the new version's. The player's own steps stay
-  behind the step they followed. If the player put the steps in another order, theirs stays, and a new
+  behind the step they followed. The new order is a row of its own with a tick, on at first. If the player put the steps in another order, theirs stays, and a new
   step goes behind the one it follows in the new version.
 - **A box on the screen** whose scheduled macro is updated stays where it is, but begins again as if
   just opened. As always, nothing is sent without a click.
 - **Each marked folder of the pack is a top row** in the preview (one each in the library, Chains and
-  Scheduled, and any copy), compared with its own version. After **Import** they all carry the new
+  Scheduled, and any copy), compared with its own version. After **Update** they all carry the new
   version, also with rows left unticked, so the same update isn't offered again. With nothing ticked the
   button still does that.
 
 **Nothing is lost by surprise:**
 - A ticked macro the player had changed: a copy of theirs goes to the trash bin first.
 - **With the trash bin off**, macros taken out of the pack start unticked too. When something ticked would
-  lose a macro of the player's, **Import** asks first (owner, 2026-12-26):
+  lose a macro of the player's, **Update** asks first (owner, 2026-12-26):
 
-  > *Your trash bin is off. 2 macros will be replaced for good: Formup, Soo-Won.*
+  > *Your trash bin is off. 2 item(s) will be replaced or deleted for good: Formup, Soo-Won.*
   > **[Turn on the trash bin and update]** **[Update without it]** **[Cancel]**
 - **Undo import** puts the library back as it was. Hotkeys, favourites and on-screen buttons need
   nothing extra: they belong to items that are still there, or are back.
 - While the library is read-only (saved by a newer addon), **Get this pack** and **Update...** aren't
   offered. The search still works.
+
+**As built (2026-12-26, Claude's calls):** the rules are in `src/PackUpdate.*`, the window in `Ui.cpp`.
+- **A window of its own,** "Update a pack", not the Import window, and its button is **Update**. Pointing at a row
+  shows the player's macro and the pack's, one below the other.
+- **Check for updates** is a third row under the window's choices, with the count next to it. When the
+  search or a choice hides a pack with a newer version (an English pack while the list shows Spanish ones, say),
+  **Show them** next to the count clears them and ticks **Only my packs**.
+- **The library may change while the preview is open.** The rows are made again (at most every half a second)
+  and keep their ticks. If they said something else at the moment **Update** is clicked, nothing is applied: the window
+  says so, and the player clicks again.
+- **All or nothing:** if one ticked row can't be done, the library is put back as it was, with an error.
+- **At most ten old versions** are downloaded to compare with, the newest ones: each is a download. A folder with an older one
+  than that counts as "couldn't be fetched".
+- **A mark inside a marked folder** is another pack or another copy: it's left alone with everything in it.
+- **A chain or folder whose whole contents go** is one item in the trash bin, so it can be restored as one. A copy
+  put there has no hotkey, favourite mark or link file, so restoring it can't clash.
+- **A folder too deep** (the pack's folder was moved down, and a new folder would be a seventh level): its rows
+  can't be ticked and say why. The rest updates.
+- **A note's first line saying where it came from** is recognised by its time, in whatever language: after a change of
+  the addon's language nothing looks changed by the player.
+- **A cooldown or schedule** is taken from the pack with the macro's row when the player still had the old
+  version's. The tooltip says so.
 
 ### Connecting a folder without a mark
 
@@ -4012,8 +4034,9 @@ The details (owner, 2026-12-26):
   matter, so a renamed or moved one is found too. Measured on our 48 packs: no two share more than 4%
   this way, but up to 35% by the macro's name alone ("Formup" and "Thanks" are in nearly every chain).
 - Each part of a pack (library, Chains, Scheduled) is compared with the folders in the same tree. Of
-  folders inside each other the innermost that fits is taken, and a folder that fits several packs is
-  offered for the one it fits best (Claude's call).
+  folders inside each other one is taken: the one with more macros at the very place they have in the pack,
+  then with more macros, then the innermost. (The innermost alone would take a folder of the pack that
+  holds half of its macros.) A folder that fits several packs is offered for the one it fits best (Claude's call).
 - **No is remembered** for that folder and that pack, in `settings.json`. The pack's details keep a small
   **Connect** button for it. There's no other way to connect by hand: a renamed folder is found anyway.
 - **The version in the mark:** on **Yes** the addon downloads the newest version and up to five earlier
@@ -4023,8 +4046,12 @@ The details (owner, 2026-12-26):
 - **Why most, not all:** with one reworded macro no version matches exactly. A wrong guess is safe: a
   macro that differs from the guessed version counts as changed by the player and starts unticked. At
   worst an update isn't offered for a macro the player had changed.
-- Without internet nothing is connected, and the window says why. In a read-only library it isn't
-  offered.
+- Without internet nothing is connected, and the window says why, also when it fails halfway: the versions it
+  couldn't see may fit better. In a read-only library it isn't offered, nor for a pack that needs a newer addon.
+- **Get this pack** doesn't download anything while such a folder is there: **Get a new copy** appears next to
+  **Yes** and **No**. After a **No** it gets the pack as usual.
+- The No's are in `settings.json`, `"packs"`, `"not_connected"`: at most 200, the last ones. Those of folders that are
+  gone are dropped at the next **No**.
 - Which folders fit is worked out when the list or the library changes, not every frame, and only
   folders without a mark are looked at.
 

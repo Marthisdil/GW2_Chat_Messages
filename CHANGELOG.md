@@ -14,7 +14,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - **Get this pack** shows what's in it first. Nothing is added before you click **Import selected**. It
     always goes into new folders, and **Undo import** takes it back.
   - The folder shows whose pack it is. **Report a problem** opens a form for that pack on GitHub.
-  - The addon goes online for this only when you open the window or get a pack.
+  - **Check for updates** says which of your packs have a newer version, and **Update...** shows what would
+    change. What you changed yourself stays unless you tick it, and a copy of it goes to the trash bin
+    first. Your hotkeys, favourites, names, colours and places are never touched.
+  - A pack you imported before can be updated too: the window finds its folder and asks to connect it.
+  - The addon goes online for this only when you open the window, check for updates, get or update a pack,
+    or connect a folder.
 - **Read a macro's lines before you import it:** point at it in the import preview, for every import.
 
 ### Changed

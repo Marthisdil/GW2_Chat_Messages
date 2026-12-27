@@ -70,7 +70,7 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    at most 200 bytes and passing `Localization::SafeText`; the map list is fetched in batches of
    200 ids (`/v2/maps?ids=...&lang=` with an `ApiLang` code only).
    - **The macro pack library** (since 2026-12-26: `src/PackFetch.*`, `src/PackLibrary.*`, `src/PackMark.*`,
-     `src/Sha256.*`, the **Get packs** window in `Ui.cpp`; `docs/design.md`, "Macro pack library"). Four untrusted
+     `src/Sha256.*`, `src/PackUpdate.*`, `src/PackConnect.*`, the **Get packs** and **Update a pack** windows in `Ui.cpp`; `docs/design.md`, "Macro pack library"). Four untrusted
      inputs:
      - **The list** (`packs.json`), written from what strangers sent in. Check the caps (8 MB, 5,000 packs, and per pack 15
        tags, 300 maps and 64 KB of names, in `PackLibrary.h`), that a bad entry is left out alone, that a newer
@@ -82,15 +82,24 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
        with at most one plain folder at the top of each section, and a mark with the id and version asked for
        (`CheckFile`). Then it's read and previewed as any import, with **Keep hotkeys** off. Only the newest version may be
        imported: an older one has no hash in the list. Report any way to import a file that wasn't checked, to bring a hotkey
-       or link file along, to put anything into a folder the player has, or to add something before **Import
-       selected** is clicked.
+       or link file along, to put anything into a folder the player has (but by an update, below), or to add something before
+       **Import selected** is clicked.
+     - **An update** (`PackUpdate`) changes the player's own macros, so check what may: only rows that are ticked, only in
+       folders with this pack's mark, only from the newest version (checked by size and SHA-256), and only after **Update** is
+       clicked on the rows that were shown (`SameRows`). An older version is never put into the library: it only decides which rows
+       start ticked. A macro the player changed must start unticked and be copied to the trash bin first; without a bin the
+       player is asked. A hotkey or link file must never come from the pack, an item the player has never gets another name,
+       favourite mark, colour or folder (a chain's macros may get another order), a new folder may not be nested too deep, and a macro
+       linked to a text file starts unticked, since the update would change the file.
+     - **Connecting** (`PackConnect`) puts only a mark on a folder, only after **Yes** or **Connect**, for an id from the list.
      - **The mark** (`"pack"` on a folder in `macros.json` and exports, and at the top of an export): an id
        (`PackMark::ValidId`: 3 to 60 of `a-z`, `0-9`, `-`), a version and two cleaned names. Anyone can write one into
        a file. A false one may only lead to the approved pack of that id and show a wrong credit.
      - **Addresses** are made only from a checked id and version (`FileUrl`, `ReportUrl`); an address in
        the list is never used. `Storage::OpenPackReport` opens only what `ReportUrl` returns. Report any request the
        player didn't ask for: it goes online only for the first opening of the window in a session, **Try
-       again** and **Get this pack**. Nothing about the player or the library may be in one.
+       again**, **Check for updates**, **Get this pack**, **Update...** (at most 11 files), and **Yes** or **Connect** (at most ten
+       addresses). Nothing about the player or the library may be in one.
      - **Threads:** downloads, parsing, hashing and the search index run on `PackFetch`'s own thread, which is joined in
        `AddonUnload`. The render thread only takes finished answers.
 4. **Text typed into the game** (`src/ChatLine.*`, `src/SendPlan.*`, `src/Sender.*`): a value
@@ -144,7 +153,8 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
    hard to read; nothing from it is sent or saved.
 8. **Our own files** (`macros.json`, `settings.json`, `.bak`, `backups\*.json`): may be hand-edited
    or damaged; an unreadable file is renamed aside, never overwritten. The Get packs window's choices (`"packs"` in
-   `settings.json`) are taken only when they're keys it knows. A folder's `"colour"` is
+   `settings.json`) are taken only when they're keys it knows, and its `"not_connected"` folders
+   (at most 200) only with an item's id and a valid pack id. A folder's `"colour"` is
    only kept as a short key of `a-z`, `0-9`, `_` and `-` (`MacroTree::ValidColourKey`), never
    drawn as text. Backups are read (capped at
    32 MB) only under names `Backups::ParseFileName` accepts, and a restore checks the whole file

@@ -580,7 +580,7 @@ namespace PackUpdate
 }
 ```
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 CHECK(SameNote(p, p) && SameNote(line + "\n" + p, p) && SameNote(line, "") && !SameNote(line + "\nmine", p));
@@ -593,13 +593,17 @@ CHECK(!SameContent: one letter, a channel, a recipient, the broadcast tick, the 
 CHECK(SameContent: map ids in another order);
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (no `PackUpdate.h`).
-- [ ] **Step 3: Implement.** `SameNote`: equal to `Tree::CleanNote(aPack)`; or the first line has a time as `SourceNoteLine`
+- [x] **Step 2: Run the tests.** Expected: fails (no `PackUpdate.h`).
+- [x] **Step 3: Implement.** `SameNote`: equal to `Tree::CleanNote(aPack)`; or the first line has a time as `SourceNoteLine`
   writes it, in whatever words, and `aMine == Exchange::NoteWithSource(aPack, thatLine)`. `Exchange` gets
   `bool HasSourceTime(const std::string& aLine)` for it. The price: a player's own first line with a time in exactly that form is taken for ours.
-- [ ] **Step 4: Run the tests, commit** "Tell a player's changes from a pack's".
+- [x] **Step 4: Run the tests, commit** "Tell a player's changes from a pack's".
 
 ### Task 12: Compare, order and apply
+
+**As built:** `Plan` keeps the new version alive itself (`Next`), since the rows point into it; `Lost` takes only the plan. Added: `SetTick`
+(a folder's tick takes what's inside along), `ByKey`, and later `OldVersions` and `SameRows`. Folders already at the new version aren't in the plan. When the
+macros both have come in the same order, the new version's order is used without a row: nothing the player has moves.
 
 **Files:** Modify `src/PackUpdate.*`, `src/MacroTree.*` (`Result Tree::CopyToTrash(const Node& aNode, const std::string& aWhen)`),
 `tests/PackUpdateTests.cpp`, `tests/TrashTests.cpp`.
@@ -659,7 +663,7 @@ schedule count too:
 A row that would change nothing (every field equal after applying) isn't listed. `LinkFile` and `TooDeep` start off, and
 `TooDeep` can't be ticked.
 
-- [ ] **Step 1: Write the failing tests.** One per line of the table, each with the bin on and off, plus:
+- [x] **Step 1: Write the failing tests.** One per line of the table, each with the bin on and off, plus:
 
 ```cpp
 CHECK(a hotkey, favourite, id, colour, name and place are the same after Updated and after a ticked YouChanged);
@@ -687,38 +691,47 @@ CHECK(an Order row only when O is there, the player kept O's order, and the new 
 CHECK(all of this on tests/samples/official: a real pack against itself gives no rows);
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (no `Compare`).
-- [ ] **Step 3: Implement.** Match by `Key` below the marked folder. In `Apply`, look items up by id again, never by a kept
+- [x] **Step 2: Run the tests.** Expected: fails (no `Compare`).
+- [x] **Step 3: Implement.** Match by `Key` below the marked folder. In `Apply`, look items up by id again, never by a kept
   pointer. A new chain's or folder's children go through the same checks as an import's (`AddKnownFree`, " (2)" when a name
   is taken after all). `Changed` holds the ids whose contents changed.
-- [ ] **Step 4: Run the tests, commit** "Compare and apply a pack's new version".
+- [x] **Step 4: Run the tests, commit** "Compare and apply a pack's new version".
 
 ### Task 13: Check for updates, and the update window
+
+**As built:** at most ten old versions are asked for. The plan is made again at most every `kCacheRefreshSec`, and **Update** applies it only
+while it says what was shown (`SameRows`). The pop-up says "%zu item(s) will be replaced or deleted for good", since a row can be a folder or a macro
+taken out. **Show them** was added next to the count: the language filter hid an English pack from a player with a Spanish game. The check by hand
+ran the built addon off screen with a made-up getter and a made-up pack (19 cases), not in the game.
 
 **Files:** Modify `src/Ui.cpp`, `src/ScheduleBoxes.h/.cpp`, `tests/ScheduleBoxesTests.cpp`.
 
 **Interfaces, produces:** `void ScheduleBoxes::List::Restart(uint64_t aId, const Schedule::Setting& aSetting, const Now& aNow)`:
 as just opened, with its `Place`, `Locked` and `HideUntilDue` kept, and no event for the send log.
 
-- [ ] **Step 1: Test and build `Restart`:** a waiting box is `Ready` again in the same place; one that was being sent ignores the
+- [x] **Step 1: Test and build `Restart`:** a waiting box is `Ready` again in the same place; one that was being sent ignores the
   `SendEnded` that follows; an id without a box does nothing.
-- [ ] **Step 2: Check for updates:** in the window for all packs ("%zu of your %zu packs have a newer version."), in the details
+- [x] **Step 2: Check for updates:** in the window for all packs ("%zu of your %zu packs have a newer version."), in the details
   of a pack the player has ("You have the newest version (%d)." or **Update...**), and on a marked folder's right-click menu,
   which opens the window at that pack and checks. An update is offered only when the list's version is **higher** than a
   marked folder's. The **Newer version** mark, and those packs first in **Only my packs**.
-- [ ] **Step 3: Update...** asks `GetPack` for the new version and every version the marked folders have. Then the window
+- [x] **Step 3: Update...** asks `GetPack` for the new version and every version the marked folders have. Then the window
   `T("Update a pack###chatmsg_packupdate")`: one top row per marked folder with its path and version, the rows below it, each with
   its tick, what happens (the texts of the design's table) and, on hover, the player's lines and the pack's. The plan is made
   again when `s_TreeGen` changes, with `KeepTicks`. When an old version couldn't be had, a line says so and why nothing is
   ticked.
-- [ ] **Step 4: Update** (always offered, also with nothing ticked). With the bin off and `Lost` not empty, a window asks
+- [x] **Step 4: Update** (always offered, also with nothing ticked). With the bin off and `Lost` not empty, a window asks
   first, with the design's words and its three buttons; **Turn on the trash bin and update** saves the setting, as the
   options page does. Then, as an import does: keep the library for **Undo import**, `Apply`, all or nothing on an exception,
   `s_RawForId = 0`, `CancelCapture()`, `MarkDirty()`, and `Restart` for every id in `Changed` with an open box.
-- [ ] **Step 5: Build Release and check by hand** with a pack imported from its version 1 (a file made by editing the mark),
+- [x] **Step 5: Build Release and check by hand** with a pack imported from its version 1 (a file made by editing the mark),
   bin on and off. Commit "Update packs from the library".
 
 ### Task 14: Which folders fit, and which version
+
+**As built:** of folders inside each other the one with more macros at the pack's own place is taken, then with more macros, then the innermost: the
+innermost alone took a pack's own subfolder. `Connect` takes a copy of the folder (`MacroTree::CopyOf`), not a package read back from an export, which would be
+JSON work in a frame. When there's no answer at all from the network it stops and connects nothing; only a 404 or a refused file is skipped.
 
 **Files:** Create `src/PackConnect.h/.cpp`, `tests/PackConnectTests.cpp`,
 `tests/samples/packs_list_full.json` (the live list, 93 KB). Modify `src/PackFetch.*`, `tests/PackFetchTests.cpp`.
@@ -742,7 +755,7 @@ uint64_t Connect(const PackLibrary::Pack& aPack, MacroTree::ESection aSection, P
 `PackAnswer` gets `int Best = 0` (the version that fits, 0 when none could be had), and `ListAnswer` gets
 `std::shared_ptr<const PackConnect::NameIndex> Names`.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 CHECK(Find: a renamed folder, one moved into another folder, one with exactly half of the macros; not one with less);
@@ -756,34 +769,40 @@ CHECK(no two of the 48 packs' folders are offered for each other);   // tests/sa
 ```
 
   `PerfTests.cpp` prints the time of one `Find` over 1,046 macros and the 48 packs.
-- [ ] **Step 2: Run, implement, run.** Expected: fails, then passes. A folder that fits several packs gets the one with the
+- [x] **Step 2: Run, implement, run.** Expected: fails, then passes. A folder that fits several packs gets the one with the
   largest share, then the most macros in common, then the first id.
-- [ ] **Step 3: Commit** "Find folders that came from a pack".
+- [x] **Step 3: Commit** "Find folders that came from a pack".
 
 ### Task 15: Connect in the window
 
+**As built:** the folder is shown with its path, since a pack's parts often have the same name. The first click on **Get this pack** downloads nothing
+while a folder is offered; after a **No** it gets the pack as before. Not offered for a pack that needs a newer addon. Checked off screen like task 13 (7 more cases).
+
 **Files:** Modify `src/Ui.cpp`, `src/PackLibrary.*` (settings), `tests/PackLibraryTests.cpp`.
 
-- [ ] **Step 1: The No list.** `"packs"` gets `"not_connected": [{"folder": "<id>", "pack": "<id>"}]`: at most 200, invalid
+- [x] **Step 1: The No list.** `"packs"` gets `"not_connected": [{"folder": "<id>", "pack": "<id>"}]`: at most 200, invalid
   entries skipped, folders that are gone left out when saving. Test the round trip and the limits.
-- [ ] **Step 2: The line** in a pack's details, one per folder that fits: `T("Your folder \"%s\" looks like this pack. Connect it, so it can be updated?")`
+- [x] **Step 2: The line** in a pack's details, one per folder that fits: `T("Your folder \"%s\" looks like this pack. Connect it, so it can be updated?")`
   with **Yes** and **No**. After **No**, a small **Connect** button stays. Not in a read-only library. `Find` runs when the list
   or the library changes, at most every `kCacheRefreshSec`, and only while the window is open.
-- [ ] **Step 3: Yes** calls `PackFetch::Connect` with a copy of the folder. The answer puts the mark on the folder, if it's still
+- [x] **Step 3: Yes** calls `PackFetch::Connect` with a copy of the folder. The answer puts the mark on the folder, if it's still
   there and has none, and nothing else; `MarkDirty()`. Then the details show it as any other pack of theirs.
-- [ ] **Step 4: Get this pack** for a pack with such a folder shows the same line first, with **Get a new copy** as the third button.
-- [ ] **Step 5: Build Release, check by hand, commit** "Connect a folder to its pack".
+- [x] **Step 4: Get this pack** for a pack with such a folder shows the same line first, with **Get a new copy** as the third button.
+- [x] **Step 5: Build Release, check by hand, commit** "Connect a folder to its pack".
 
 ### Task 16: Texts, docs, the pull request, and the audit
 
-- [ ] **Step 1: Translate** the new texts (German, French, Spanish).
-- [ ] **Step 2: The wiki:** `Get-Packs` gets updating, **the design's table**, the trash bin's part, connecting, and what's always
+**As built:** the update's rows can't be checked in the game yet: versions 1 and 2 of all 48 packs have the same messages. Checks AW15 to AW17 and
+screenshot #116 wait for a pack with a version that changed some.
+
+- [x] **Step 1: Translate** the new texts (German, French, Spanish).
+- [x] **Step 2: The wiki:** `Get-Packs` gets updating, **the design's table**, the trash bin's part, connecting, and what's always
   the player's. `Backups-and-Restore`, `Files-and-Data` ("Internet use": updating and connecting) and `FAQ` ("Do I lose my changes
   when a pack is updated?").
-- [ ] **Step 3: In-game checks** in session AW: each row of the table; the bin off with its pop-up; a chain's order; undo; an open
+- [x] **Step 3: In-game checks** in session AW: each row of the table; the bin off with its pop-up; a chain's order; undo; an open
   box; a linked macro; a folder without a mark (Yes, No, the small button); no internet; updating while a macro is being sent.
   **Screenshot** #116 `pack-update.png`.
-- [ ] **Step 4: Docs:** `docs/design.md` (built; this PR's decisions), `docs/todo.md` (1a, a, part 2), `CHANGELOG.md`,
+- [x] **Step 4: Docs:** `docs/design.md` (built; this PR's decisions), `docs/todo.md` (1a, a, part 2), `CHANGELOG.md`,
   `docs/security-audit.md` (area A: `PackUpdate`, `PackConnect`), `docs/security-review.md`, `.claude/rules/pack-library.md` and
   `chains-scheduled.md`.
 - [ ] **Step 5: Run the tests, the audit and a Release build**, commit, open the PR. Saved files: **additive** (`"not_connected"`).

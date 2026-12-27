@@ -52,6 +52,13 @@ it makes a new one. The Backups tab says this while backups are off.
 Safety copies and backups are counted separately. Turning backups off never deletes your
 backups, and turning them on never deletes your safety copies.
 
+## Undo an import or a pack's update
+
+You don't need a backup to take back an import or an [update of a pack](Get-Packs#update-a-pack): click
+**Undo import** at the top of the library right after it. It puts the library back as it was before, so changes
+you made since then are undone too. What an update replaced is also in the
+[trash bin](The-Macro-Library#trash-bin), one macro at a time.
+
 ## The Restore tab
 
 The Restore tab lists every backup and safety copy in the folder, newest first, with these

@@ -78,7 +78,7 @@ paths:
 - **The Get packs window** (`Ui.cpp`, "Get packs"; `docs/design.md`, "The Get packs window"): all its state is `s_Packs`.
   `UpdatePacks` runs once a frame while it's open: it takes `PackFetch`'s answers, walks the library for marks and
   finds again only when something changed (`FindAgain`, `s_TreeGen` at most every `kCacheRefreshSec`). `OpenPacks` opens
-  it, at a pack if given its id. The rules and texts from outside are in `pack-library.md`.
+  it, at a pack if given its id. `PackFit`s are folders to connect. "Update a pack" is `s_PackUpdate`. The rules and texts from outside are in `pack-library.md`.
 - `src/PieTheme.*`: Pie UI's theme contract (event names, the payload layout, written from its
   published `PieUiAPI.h`, never copied) and `Copy`, which checks the untrusted payload (null,
   version, count) before reading it; the `"pie_ui_theme"` setting. No Nexus or ImGui

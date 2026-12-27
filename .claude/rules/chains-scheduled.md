@@ -28,7 +28,8 @@ paths:
   and Cancel do, the events for the send log, `"scheduled_boxes"` (an untrusted input) and
   `"scheduled_sound"`, the texts (`When`) and when a press counts (`PressGuard`). The time (`Now`) and the
   zone's offset come in from outside. **It can't send, and a turn is used up only by
-  `SendEnded(sent)`, Skip, or passing.** No Nexus, ImGui or windows.h dependency. Tested by
+  `SendEnded(sent)`, Skip, or passing.** `Restart` begins an open box again where it is (a pack's update changed its macro) and logs
+  nothing. No Nexus, ImGui or windows.h dependency. Tested by
   `tests/ScheduleBoxesTests.cpp`. `Ui.cpp` draws the boxes (`DrawBox`, sharing
   `DragButtonWindow` with the on-screen buttons), steps them (`StepBoxes`) and acts on a click
   (`ApplyBoxAct`: the only place that may use `ESendFrom::Box` and `BoxStart`); opening one always goes

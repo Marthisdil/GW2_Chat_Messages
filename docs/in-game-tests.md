@@ -140,7 +140,7 @@ current build.
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. All new (2026-12-24). | Not run yet | Can wait |
-| 48 | AW. Get packs | 2 | A backup of the addon's folder first. Internet, and a way to turn it off (AW8). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12: session X's frame recorder (a local build) or Nexus' own counter. All new (2026-12-26). | Not run yet | Before |
+| 48 | AW. Get packs | 2 | A backup of the addon's folder first. Internet, and a way to turn it off (AW8). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12, AW20: session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: a pack with a newer version whose messages changed. AW18: the internet off. All new (2026-12-26). | Not run yet | Before |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -1127,7 +1127,7 @@ rate is the same as with the boxes closed.
 
 New (2026-12-26). The **Get packs** window finds packs in the macro pack library. Keep a copy of the addon's
 folder first. Each pack you get counts in its public number of downloads, so one or two are enough. Run it
-with **Advanced options** off, then AW11 with it on.
+with **Advanced options** off, then AW11 with it on. AW13 to AW20 are about updating a pack.
 
 **AW1. Open it.** **Import and export** > **Get packs...** (the first item): the window opens, says it's
 loading, then lists the packs in your language, the most downloaded first. The game doesn't stop while it
@@ -1151,7 +1151,7 @@ form in your browser with the pack's name filled in (don't send it).
 with whose pack it is at the top and no choice of where it goes. Point at a macro: its lines show. **Cancel**: nothing
 was added. Get it again and click **Import selected**: a new folder is under **Chains**, no hotkey came along
 and nothing was sent. Its details say "From the macro pack library: ... (CC BY 4.0)" and **Show in Get packs** opens
-the window at it. The pack now has **Added** and **Show in library**, which selects the folder. **Undo import**: the folder
+the window at it. The pack now has **Added**, **Check for updates** and **Show in library**, which selects the folder. **Undo import**: the folder
 is gone, and the pack can be got again.
 
 **AW6. A taken name.** Make a folder under **Chains** with the same name as the pack, then get the pack: the preview says
@@ -1178,6 +1178,44 @@ one) can be got with the box off too: its macros are blocked until it's on.
 
 **AW12. Frame rate.** With the window open and a pack selected, scroll the list and type in the search box: the frame rate is
 the same as with the window closed.
+
+**AW13. Connect a folder.** Import version 1 of a small pack, whose file doesn't say what it is:
+[Living World Season 2, version 1](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/living-world-season-2-v1/living-world-season-2.json).
+Rename its folder and move it into another folder under **Chains**. In Get packs, select the pack: "Your folder "..." looks like
+this pack", with the right folder. Click **Get this pack**: nothing is downloaded, and **Get a new copy** is next to **No**. Click
+**No**: a small **Connect** stays, also after a restart. Click it: the folder is connected, its details show whose it is, and the
+pack says you have the newest version (versions 1 and 2 of it are the same). No macro changed.
+
+**AW14. Update, with your own changes.** Quit the game. In `macros.json`, in that folder's `"pack"`, change `"version": 2` to `1`.
+Start the game. In the folder's chain change one message, delete one macro, add one of your own, and drag one to another
+place. Right-click the folder > **Check for updates**: the window opens at the pack, "1 of your 1 packs have a newer version", and it
+has **Newer version**. Click **Update...**: only the deleted macro is listed, unticked ("you deleted it: stays gone"). Click
+**Update**: everything is as you left it, and the pack says you have the newest version. **Undo import**: it's version 1 again. Do
+it once more with the deleted macro ticked: it's back, and nothing else changed.
+
+**AW15. The update's rows.** *Needs a pack with a version whose messages changed (none has one yet on 2026-12-26).* Before you
+update, change one macro the new version changes too, and one it takes out. Update...: what the pack changed is ticked, what you changed
+isn't, a new macro is ticked, a macro taken out is ticked, and the one you changed isn't. Point at the rows: yours and the pack's lines show. Click
+**Update**: the ticked rows are done, the others are as before. A hotkey, favourite, name, colour and place you gave a macro are
+still there. The bin has what was taken out.
+
+**AW16. The trash bin.** *Needs the same as AW15.* Tick a macro you had changed and update: the pack's is in its place and yours is in the
+bin. **Undo import**, turn the trash bin off, and tick it again: **Update** asks first and names it. **Cancel**: nothing happened.
+**Turn on the trash bin and update**: yours is in the bin, and the setting is on.
+
+**AW17. A chain, a box and a linked macro.** *Needs the same as AW15, with a new order in a chain; for the box a pack with
+scheduled macros; for the link a macro linked to a text file with **Advanced options** on.* The chain takes the new order, and a macro of your own stays behind
+the one it followed. An open box of a macro that's updated stays in its place, starts again and sends nothing. The linked macro starts
+unticked and says why.
+
+**AW18. No internet while updating.** Do AW14's first steps again. Turn the internet off. **Check for updates**, **Update...** and **Yes** (on a folder
+without a mark) each say why it doesn't work, the list from before stays, and nothing in your library changed. The game doesn't stop.
+
+**AW19. Updating while sending.** Send a macro with three lines and a wait between them, and click **Update** (AW14) before the last line: the macro is sent
+to its end, and nothing else is.
+
+**AW20. The update window's looks.** With the smallest and the biggest text size, in German and French: every text and button in **Update a
+pack**, and the third row in Get packs, can be read. With **Advanced options** on, AW14 works the same. With the window open, the frame rate is as with it closed.
 
 ### P. Search box
 
@@ -2042,7 +2080,7 @@ AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
 AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21:
-AW1  AW2 (did a letter reach the game?):  AW3  AW4  AW5 (did a hotkey come along, or was anything sent?):  AW6 (was your own folder changed?):  AW7  AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW10 (language and text size of anything cut off):  AW11  AW12 (frame rate, closed and open):
+AW1  AW2 (did a letter reach the game?):  AW3  AW4  AW5 (did a hotkey come along, or was anything sent?):  AW6 (was your own folder changed?):  AW7  AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW10 (language and text size of anything cut off):  AW11  AW12 (frame rate, closed and open):  AW13 (did a macro change?):  AW14 (was anything of yours changed or lost?):  AW15  AW16  AW17 (was anything sent?):  AW18  AW19 (what was sent?):  AW20 (language and text size of anything cut off):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7
 Y5  Y7  Y10  Y11
