@@ -55,7 +55,7 @@ on, group 1 needs no fresh addon folder.
 `tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
 script for each (`tools/doc_pictures/README.md`; owner, 2026-12-26: the trial's look is fine, so the
 rest is made this way, one group at a time; group 2 is done, and
-group 3 but for a send that worked). The results land in
+groups 3 and 4 but for the two that need a send that worked). The results land in
 `build\doc_pictures\out\`: compare them with their rows below before copying them to
 `docs\images\`. When a screen changes, run its script again instead of taking the picture by hand.
 The game's chat and Nexus' own windows can't be taken this way, and are never made up.
@@ -103,15 +103,11 @@ What's left needs the game: one macro selected, with 3-4 lines that nobody minds
 
 ### 4. The macro editor with Advanced options on
 
-Tick **Advanced options** (options page, Advanced tab). The same macro, linked to a text file, with a cooldown. Take `advanced-off-macro.png` last, after unticking the box again.
+What's left needs the game: tick **Advanced options** (options page, Advanced tab), and give a macro that nobody minds being sent a hotkey and a cooldown.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 43 | `editor-advanced.png` | With **Advanced options** ticked: a macro's editor scrolled to the bottom, the **Advanced** section open: **Edit the lines as:** Lines / Raw text, **Cooldown:** and **Text file link: none** with its box and **Link**. | Editing macros | Needed |
-| 8 | `macro-editor-raw.png` | With **Advanced options** ticked (options page, Advanced tab): the same macro edited as **Raw text** (chosen in the **Advanced** section), with the **Will send:** list under it. | Editing macros | Needed |
 | 30 | `hotkey-cooldown.png` | With **Advanced options** ticked (options page, Advanced tab): the macro editor's **Advanced** section open with the **Cooldown:** row showing a value (e.g. 10 seconds) and the yellow "(N s left)" just after a hotkey send, and the **Hotkey and favourite** header above showing the hotkey. | Sending macros | Needed |
-| 16 | `link-file.png` | With **Advanced options** ticked on the options page: a macro's **Advanced** section opened at the bottom, its **Text file link** part with a file linked ("In step") and the Open file / Open folder / Unlink buttons. | Advanced options | Needed |
-| 40 | `advanced-off-macro.png` | With **Advanced options** off: a macro linked to a text file selected in the library, dimmed in the tree with "(advanced option)" in grey after its name, its header with a faded **Send now** and the yellow "This macro is linked to a text file, which is an advanced option..." note under it with its **Open the Advanced tab** button (since 2026-12-22), and no **Advanced** section at the bottom. | Advanced options | Needed |
 
 ### 5. Sending in game
 
@@ -286,3 +282,7 @@ its row goes back to **Needed** in the list above.
 | 60 | `key-clash.png` | The "This key is already used" pop-up after pressing a key that's a game key for **Set...** (e.g. F1 or Ctrl+T): "You pressed ... for "<macro>"...", the yellow line `... is "<action>" in your game keys (from your saved bindings, date), so pressing it does both.`, the grey line about it being only a warning, and **Use it anyway** / **Pick another key**. | Game keys | Captured (2026-12-26) |
 | 26 | `hotkey-game-key.png` | The open **Hotkey and favourite** section of a macro (header ending "(it's a game key)"): its **Hotkey:** row set to one of your game keys (e.g. F1 or Ctrl+T), with the yellow note `F1 is "Profession skill 1" in your game keys (from your saved bindings, date)...` under it (2026-12-03: it used to say "In GW2's default keys"). | Sending macros | Captured (2026-12-26) |
 | 42 | `editor-note.png` | A macro selected in the library, its **Note** section open (under **Where it's active** and **Hotkey and favourite**) with the grey "What it's for..." line and a two-line note in the box (e.g. "Before each boss" / "Needs commander tag"). | Editing macros | Captured (2026-12-26) |
+| 43 | `editor-advanced.png` | With **Advanced options** ticked: a macro's editor scrolled to the bottom, the **Advanced** section open: **Edit the lines as:** Lines / Raw text, **Cooldown:** and **Text file link: none** with its box and **Link**. | Editing macros | Captured (2026-12-26) |
+| 8 | `macro-editor-raw.png` | With **Advanced options** ticked (options page, Advanced tab): the same macro edited as **Raw text** (chosen in the **Advanced** section), with the **Will send:** list under it. | Editing macros | Captured (2026-12-26) |
+| 16 | `link-file.png` | With **Advanced options** ticked on the options page: a macro's **Advanced** section opened at the bottom, its **Text file link** part with a file linked ("In step") and the Open file / Open folder / Unlink buttons. | Advanced options | Captured (2026-12-26) |
+| 40 | `advanced-off-macro.png` | With **Advanced options** off: a macro linked to a text file selected in the library, dimmed in the tree with "(advanced option)" in grey after its name, its header with a faded **Send now** and the yellow "This macro is linked to a text file, which is an advanced option..." note under it with its **Open the Advanced tab** button (since 2026-12-22), and no **Advanced** section at the bottom. | Advanced options | Captured (2026-12-26) |

@@ -1,0 +1,17 @@
+# docs/screenshots.md #8
+screen 1920 1500
+scale 1.5
+setup "4. The macro editor with Advanced options on"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Boss pull" partly in "##tree"
+click "Raw text"
+wait 300
+park
+expect "Will send:"
+texts
+shot macro-editor-raw.png at 494 114 752 686

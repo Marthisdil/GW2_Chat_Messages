@@ -31,8 +31,7 @@ From top to bottom:
 - **Advanced**, at the bottom, only with [Advanced options](Advanced-Options) ticked: Raw text,
   the hotkey cooldown and the text file link.
 
-<!-- screenshot: editor-advanced.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Advanced section of a macro, with Advanced options ticked.*
+![The Advanced section of a macro, with Advanced options ticked](../images/editor-advanced.png)
 
 A folder's details have the same header (with **...** for Rename and Delete), then its level,
 what's in it, **Favourite**, **Pin to Favourites**, **Show a button on the screen** and **Where it's active**.
@@ -140,8 +139,7 @@ Type one message per row, the way you'd type it in game:
 Just a line in the current channel
 ```
 
-<!-- screenshot: macro-editor-raw.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the lines as Raw text and the "Will send" list.*
+![The lines as Raw text and the "Will send" list](../images/macro-editor-raw.png)
 
 - `/w [Name] message` whispers to Name.
 - `/d ! message` is a squad broadcast.

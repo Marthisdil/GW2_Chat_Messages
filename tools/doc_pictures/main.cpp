@@ -50,6 +50,9 @@ namespace
     std::string        s_DueMacro;  // its box is about to be due
     json               s_Settings = json::object(); // put over the set-up's
     bool               s_SavedKeys = false; // the player has saved their game keys
+    bool               s_WantsGameFolder = false; // the addon's folder where anyone may see its path
+    fs::path           s_GameFolder;        // that folder, once we made it: deleted at the end
+    bool               s_MadeGames = false; // and the one it's in
     Renderer::Texture  s_Background;
     std::vector<char>  s_BackgroundFile;
     bool               s_Loaded  = false;
@@ -111,6 +114,29 @@ namespace
         Fail(s_DueMacro + " has no box in this set-up");
     }
 
+    // The work folder's path has the user's name in it. This one can be in a picture.
+    void MakeGameFolder()
+    {
+        const wchar_t* shared = _wgetenv(L"PUBLIC");
+        if (!shared || !*shared) Fail("Windows has no public folder here");
+        const fs::path games = fs::path(shared) / "Games", game = games / "Guild Wars 2";
+        if (fs::exists(game)) Fail(game.u8string() + " is there already. If a run that was stopped left it, delete it");
+        s_MadeGames  = fs::create_directory(games);
+        s_GameFolder = fs::create_directory(game) ? game : fs::path();
+        if (s_GameFolder.empty()) Fail("Can't make " + game.u8string());
+        s_Options.Home = game / "addons" / "GW2_Chat_Messages";
+    }
+
+    // Only what MakeGameFolder made. Something else may have a file of it open for a moment.
+    void DeleteGameFolder()
+    {
+        if (s_GameFolder.empty()) return;
+        std::error_code error;
+        for (int i = 0; i < 40 && (fs::remove_all(s_GameFolder, error), error); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(250));
+        if (error) Fail("Can't delete " + s_GameFolder.u8string());
+        if (s_MadeGames) fs::remove(s_GameFolder.parent_path(), error); // stays if it isn't empty
+    }
+
     void MakeHome()
     {
         const ScreenshotMode::GroupSetup* group = ScreenshotMode::FindGroup(s_Group);
@@ -123,6 +149,7 @@ namespace
         for (const auto& kv : s_Settings.items()) demo.Settings[kv.key()] = kv.value();
 
         s_Options.Home = s_Work / "addon";
+        if (s_WantsGameFolder) MakeGameFolder();
         // Ours, from the run before. Something else may have a file of it open for a moment.
         std::error_code error;
         for (int i = 0; i < 40 && (fs::remove_all(s_Options.Home, error), error); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(250));
@@ -467,7 +494,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "savedkeys", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "savedkeys", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -476,6 +503,7 @@ namespace
         if (c == "due") { s_DueMacro = At(w, 1); return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
         if (c == "savedkeys") { s_SavedKeys = true; return; }
+        if (c == "gamefolder") { s_WantsGameFolder = true; return; }
         if (c == "background")
         {
             std::ifstream in(aScriptDir / fs::u8path(At(w, 1)), std::ios::binary);
@@ -677,6 +705,7 @@ int wmain(int argc, wchar_t** argv)
     try
     {
         FakeNexus::Unload();
+        DeleteGameFolder();
         if (s_Loaded) Renderer::Stop();
     }
     catch (const std::exception& e)
