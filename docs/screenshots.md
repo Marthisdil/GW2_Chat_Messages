@@ -111,7 +111,6 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 | 135 | `macro-context-menu.png` | The right-click menu of a macro in the tree: **Send now**, **Duplicate**, **Move to chain...**, **Copy to chain...**, the same for Scheduled, **Export** and the rest. | The macro library | Needed |
 | 136 | `only-active-here.png` | The tree with **Only active in ...** ticked: just the macros active on this map, and the "N macro(s) active here" line. Crop to the left half. | The macro library | Needed |
 | 143 | `filter-never-active.png` | **Where it's active** of a macro whose folder limits it to something else: the yellow warning that it can't be active anywhere. Crop to the section. | Filters | Needed |
-| 128 | `scheduled-set-time.png` | A scheduled macro's **Schedule** section on **At a set time**, with the time and the **Days** choices. Crop to the section. | Scheduled macros | Needed |
 
 ### 3. The macro editor
 
@@ -120,7 +119,6 @@ What's left needs the game: one macro selected, with 3-4 lines that nobody minds
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 9 | `send-status.png` | The editor after **Send now**, with the status line ("Sent 3 lines." or "Sending line 2 of 3...") under the header with the **Send now** and **Preview** buttons, in normal text (not yellow, 2026-11-30). A successful send: errors now show in the error window instead. | Sending macros | Needed |
-| 138 | `hotkey-nexus-key.png` | A macro's hotkey row with the red line saying a Nexus keybind keeps the key, so the hotkey never fires. Crop to the section. | Sending macros, Game keys | Needed |
 | 139 | `editor-more-menu.png` | The editor's **...** menu open: **Rename**, **Duplicate**, **Delete**. Crop to the editor's top. | Editing macros | Needed |
 
 ### 4. The macro editor with Advanced options on
@@ -151,10 +149,6 @@ What's left needs the game: a macro with a note in a folder for `quick-menu.png`
 |---|---|---|---|---|
 | 3 | `quick-menu.png` | The quick menu open from right-clicking the chat bubble icon: the empty search box at the top, nested folders under it, and the mouse over a macro (one with a note) so its note and line preview show. | README, Quick start guide, Sending macros | Captured (2026-11-25), retake |
 | 93 | `chain-keybinds.png` | Nexus > Options > Keybinds, this addon's whole list: the library, the settings, the quick menu, **Show/hide on-screen buttons**, **Chained macros: previous step** and **Chained macros: next step**, with keys set for the quick menu and the chain steps (added 2026-12-17; the whole list since 2026-12-27, so other pages can use it). Crop to the addon's keybinds. | Chained macros | Needed |
-| 129 | `scheduled-box-force.png` | A scheduled macro's box on a map it isn't set for: "Not set for this map" in yellow, and **Force Start** (or **Force Send**). Crop to the box. | Scheduled macros | Needed |
-| 130 | `scheduled-box-menu.png` | The right-click menu of a scheduled macro's box: **Hide until due**, **Lock**, **Open in the library**. Crop to the box and the menu. | Scheduled macros | Needed |
-| 144 | `scheduled-cancel-all.png` | The question after **Cancel all...** on the **Scheduled** entry. Crop to the pop-up. | Scheduled macros | Needed |
-| 131 | `screen-button-menu.png` | The right-click menu of an on-screen button: **Lock**, **Hide this button**, **Open in the library**. Crop to the button and the menu. | Quick start guide, Sending macros | Needed |
 
 ### 7. Import and export
 
@@ -248,7 +242,7 @@ its row goes back to **Needed** in the list above.
 | 106 | `scheduled-section.png` | With **Advanced options** off (the same with it on): `Guild rally` selected: its editor with the **Schedule** section first and open: **Repeating** picked, **Every** 15 **minutes**, **Only between** 7:30 pm **and** 10:00 pm, **Days:** Chosen days with Mon and Thu ticked, **Stop after** 10 **times**, the schedule in words, **Play a sound when it's due** with "as in General", and the grey line ("Start sends the first message..."), then **Lines (1)**. Crop to the details pane. | Scheduled macros | Captured (2026-12-26) |
 | 107 | `scheduled-move-popup.png` | With **Advanced options** off: a macro with a hotkey, **Favourite** ticked and an on-screen button dragged onto **Scheduled**: the **Move it to Scheduled?** pop-up listing what it loses, the grey line about **Copy to Scheduled...**, and **Move** / **Cancel**. | Scheduled macros | Captured (2026-12-26) |
 | 73 | `quick-menu-window.png` | With **Advanced options** off (the same with it on): the quick menu window opened by its key over the game: the thin strip at the top, **Keep it here** (unticked) and the addon's name, the empty search box, **Favourites** (one favourite folder opened in place, indented under it), and in the folders below one folder opened in place with a sub-folder open inside it (rows indented like the library tree), **Open macro library** at the bottom. The mouse over the strip so its "Drag to move the menu." tooltip shows. Crop to the window and a little of the game around it. | Sending macros | Captured (2026-12-26) |
-| 110 | `scheduled-box-due.png` | With **Advanced options** off (the same with it on): the same box when it's due (set it to every 1 minute first): the gold border, "due 7:45 pm", the gold **Send** button, **Skip** and **Cancel**. Wait until the border's pulse is over, so it's bright. Same crop. | Scheduled macros, Quick start guide | Captured (2026-12-26) |
+| 110 | `scheduled-box-due.png` | With **Advanced options** off (the same with it on): the same box when it's due (set it to every 1 minute first): the gold border, "due 7:45 pm", the gold **Send** button, **Skip** and **Cancel**. Wait until the border's pulse is over, so it's bright. Same crop. | Scheduled macros, Quick start guide | Captured (2026-12-27) |
 | 117 | `scheduled-sound-macro.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, with a sound of its own: **Play a sound when it's due** ticked, **Tada** picked, **Play** and **Use General's** beside it. Crop to the **Schedule** section. | Scheduled macros | Captured (2026-12-27) |
 | 118 | `scheduled-own-sounds.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, its list of sounds open: Windows' sounds, then **Your sounds** with Airhorn, Bell tower, Meta fanfare (grey: it's too long), Squad horn (picked) and Whole song, and **Open sounds folder** at its end. Crop to the details pane. | Scheduled macros | Captured (2026-12-27) |
 | 81 | `move-to-chain.png` | With **Advanced options** off: right-click a library macro > **Move to chain...**: the window titled **Move to chain...**, its first line naming the macro, **Chains** with `Meta trains` and its chains listed (each marked "(chain)"), `Meta formups` picked (highlighted) and the loss lines above **Move** / **Cancel**. | Chained macros | Captured (2026-12-26) |
@@ -329,3 +323,9 @@ its row goes back to **Needed** in the list above.
 | 126 | `get-packs-newer.png` | The Get packs window after **Check for updates**: a pack marked **Newer version**, the line saying how many of your packs have one, and **Update...**. | Get packs | Captured (2026-12-27) |
 | 127 | `pack-connect.png` | The Get packs window's question "Your folder ... looks like this pack. Connect it, so it can be updated?" with **Yes** and **No**. | Get packs | Captured (2026-12-27) |
 | 142 | `pack-update-bin-off.png` | The question after **Update** while the trash bin is off: **Turn on the trash bin and update**, **Update without it**, **Cancel**. Crop to the pop-up. | Get packs | Captured (2026-12-27) |
+| 128 | `scheduled-set-time.png` | A scheduled macro's **Schedule** section on **At a set time**, with the time and the **Days** choices. Crop to the section. | Scheduled macros | Captured (2026-12-27) |
+| 138 | `hotkey-nexus-key.png` | A macro's hotkey row with the red line saying a Nexus keybind keeps the key, so the hotkey never fires. Crop to the section. | Sending macros, Game keys | Captured (2026-12-27) |
+| 129 | `scheduled-box-force.png` | A scheduled macro's box on a map it isn't set for: "Not set for this map" in yellow, and **Force Start** (or **Force Send**). Crop to the box. | Scheduled macros | Captured (2026-12-27) |
+| 130 | `scheduled-box-menu.png` | The right-click menu of a scheduled macro's box: **Hide until due**, **Lock**, **Open in the library**. Crop to the box and the menu. | Scheduled macros | Captured (2026-12-27) |
+| 144 | `scheduled-cancel-all.png` | The question after **Cancel all...** on the **Scheduled** entry. Crop to the pop-up. | Scheduled macros | Captured (2026-12-27) |
+| 131 | `screen-button-menu.png` | The right-click menu of an on-screen button: **Lock**, **Hide this button**, **Open in the library**. Crop to the button and the menu. | Quick start guide, Sending macros | Captured (2026-12-27) |

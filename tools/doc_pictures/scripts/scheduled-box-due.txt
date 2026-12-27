@@ -4,6 +4,8 @@ scale 1.5
 setup "6. The quick menu"
 due "Squad advert"
 load
+drag "Missions tonight" to at 900 600 # out of the picture
+park
 expect "next in"
 waitfor "due " 65
 wait 6000 # the border's pulse

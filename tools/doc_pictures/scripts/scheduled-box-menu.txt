@@ -1,0 +1,11 @@
+# docs/screenshots.md #130
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+load
+wait 500
+rightclick "Squad advert"
+park
+wait 400
+shot scheduled-box-menu.png pad 30 "Squad advert" "Hide until due"

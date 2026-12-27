@@ -105,8 +105,7 @@ You can also use **New** > **Button** in the library to pick a macro or folder f
 
 ![A few on-screen buttons](../images/screen-buttons.png)
 
-<!-- screenshot: screen-button-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the right-click menu of an on-screen button.*
+![The right-click menu of an on-screen button](../images/screen-button-menu.png)
 
 More: [Favourites](Sending-Macros#favourites-and-recently-sent),
 [On-screen buttons](Sending-Macros#on-screen-buttons).

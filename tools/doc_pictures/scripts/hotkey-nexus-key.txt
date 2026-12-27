@@ -1,0 +1,19 @@
+# docs/screenshots.md #138
+screen 1920 1500
+savedkeys
+scale 1.5
+setup "3. The macro editor"
+setting advanced_options "false"
+setting game_keys_asked true
+file "addons/Nexus/InputBinds.json" "../files/nexus-keybinds-clash.json"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Ready check" partly in "##tree"
+wait 300
+park
+expect "keeps the key" partly
+shot hotkey-nexus-key.png at 460 516 672 126

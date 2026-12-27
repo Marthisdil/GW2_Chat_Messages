@@ -1,0 +1,12 @@
+# docs/screenshots.md #131
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting scheduled_boxes "[]"
+load
+wait 500
+rightclick "Boss pull"
+park
+wait 400
+shot screen-button-menu.png pad 30 "Boss pull" "Hide this button"

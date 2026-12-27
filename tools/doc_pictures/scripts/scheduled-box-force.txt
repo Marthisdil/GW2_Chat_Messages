@@ -1,0 +1,19 @@
+# docs/screenshots.md #129
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 500 40 1100 640
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Squad advert" partly in "##tree"
+wait 200
+click "PvE" partly in "##details" # not set for where the player is
+wait 200
+open library
+wait 500
+park
+expect "Not set for this map" partly
+shot scheduled-box-force.png pad 25 "Squad advert"

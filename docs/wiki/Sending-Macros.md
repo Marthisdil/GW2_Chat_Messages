@@ -109,8 +109,7 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 
 ![The hotkey row with the yellow note saying what the key does in the game](../images/hotkey-game-key.png)
 
-<!-- screenshot: hotkey-nexus-key.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the red line under a hotkey that a Nexus keybind keeps.*
+![The red line under a hotkey that a Nexus keybind keeps](../images/hotkey-nexus-key.png)
 
 ![A macro's hotkey row](../images/hotkey-set.png)
 
@@ -356,8 +355,7 @@ On-screen buttons aren't an [advanced option](Advanced-Options): they work the s
 
 ![A few on-screen buttons: a macro's with its channel bar and grip, a locked one, a folder's, and a faded one, with a tooltip](../images/screen-buttons.png)
 
-<!-- screenshot: screen-button-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the right-click menu of an on-screen button.*
+![The right-click menu of an on-screen button](../images/screen-button-menu.png)
 
 ![A folder button's window open beside it, with a sub-folder opened in place](../images/screen-button-folder.png)
 

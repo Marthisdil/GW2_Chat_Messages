@@ -100,8 +100,7 @@ it read in memory while the game runs, only to show these warnings.
 
 ![The pop-up after pressing a key that's already a game key](../images/key-clash.png)
 
-<!-- screenshot: hotkey-nexus-key.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the red line under a hotkey that a Nexus keybind keeps.*
+![The red line under a hotkey that a Nexus keybind keeps](../images/hotkey-nexus-key.png)
 
 ## Saving your bindings
 

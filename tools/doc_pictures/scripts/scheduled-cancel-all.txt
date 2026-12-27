@@ -1,0 +1,15 @@
+# docs/screenshots.md #144
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Collapse all"
+rightclick "Scheduled" partly in "##tree"
+wait 300
+click "Cancel all..."
+wait 500
+park
+shot scheduled-cancel-all.png pad 12 "Cancel all?"
