@@ -12,6 +12,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <functional>
@@ -342,11 +343,18 @@ namespace
         }
         ~Own()
         {
-            Shutdown();
-            SetParts({});
-            SetFolder({});
-            std::error_code ec;
-            fs::remove_all(Dir, ec);
+            try
+            {
+                Shutdown();
+                SetParts({});
+                SetFolder({});
+                std::error_code ec;
+                fs::remove_all(Dir, ec);
+            }
+            catch (...) // out of memory
+            {
+                std::abort();
+            }
         }
 
         int Played(const std::string& aName) // 0: Windows' default sound, or none
