@@ -29,6 +29,8 @@ if (-not $Addon)
     # Two backslashes at a quoted path's end: one would escape the quote (PowerShell 5.1).
     $toolset = (Get-ChildItem (Join-Path $vs "MSBuild\Microsoft\VC") -Directory -Filter "v1*" | Sort-Object Name | Select-Object -Last 1).Name
     $toolset = if ($toolset -eq "v180") { "v145" } else { "v143" }
+    # What the linker kept of the last build: after a big change it can't use it (LNK1318).
+    Remove-Item (Join-Path $out "addon_obj\*") -Include *.iobj, *.ipdb
     $env:_CL_ = "/Z7" # no compile-time PDB: those fail in a Dropbox folder (CLAUDE.md)
     & (Join-Path $vs "MSBuild\Current\Bin\MSBuild.exe") (Join-Path $root "GW2_Chat_Messages.vcxproj") /m /v:m /nologo /p:Configuration=Release `
         /p:Platform=x64 "/p:PlatformToolset=$toolset" /p:ChatMsgNoPerfRecorder=true "/p:SolutionDir=$root\\" `
@@ -89,13 +91,16 @@ if ($Script)
 }
 # A few at a time: they mostly wait, since time passes as in the game.
 $atOnce = 4
+# The made-up libraries (no programs) stay out of the checkout: in a Dropbox folder the addon's saves
+# were refused now and then.
+$work = Join-Path $env:TEMP "doc_pictures_$PID"
 $runs = New-Object System.Collections.ArrayList
 $failed = 0
 foreach ($s in $scripts)
 {
     while (@($runs | Where-Object { -not $_.Process.HasExited }).Count -ge $atOnce) { Start-Sleep -Milliseconds 200 }
     $log = Join-Path $out "$($s.BaseName).log"
-    $arguments = @($s.FullName, $Addon, $Nexus, (Join-Path $out "work\$($s.BaseName)"), (Join-Path $out "out")) | ForEach-Object { "`"$_`"" }
+    $arguments = @($s.FullName, $Addon, $Nexus, (Join-Path $work $s.BaseName), (Join-Path $out "out")) | ForEach-Object { "`"$_`"" }
     $p = Start-Process $exe -ArgumentList $arguments -PassThru -NoNewWindow -RedirectStandardOutput $log -RedirectStandardError "$log.err"
     $null = $p.Handle # or ExitCode stays empty (PowerShell 5.1)
     [void]$runs.Add(@{ Name = $s.BaseName; Process = $p; Log = $log })
@@ -107,6 +112,7 @@ foreach ($r in $runs)
     Get-Content $r.Log -Encoding UTF8 | Out-Host
     if ($r.Process.ExitCode -ne 0) { Write-Host "  exit code $($r.Process.ExitCode)"; Get-Content "$($r.Log).err" | Out-Host; $failed++ }
 }
+if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 if ($failed) { Write-Host "$failed script(s) failed"; exit 1 }
 Write-Host "Done: $(Join-Path $out 'out')"
 exit 0

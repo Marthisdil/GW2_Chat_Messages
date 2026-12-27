@@ -7,5 +7,4 @@ load
 expect "next in"
 waitfor "due " 65
 wait 6000 # the border's pulse
-texts
 shot scheduled-box-due.png pad 40 "Squad advert"

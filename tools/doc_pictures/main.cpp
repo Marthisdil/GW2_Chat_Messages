@@ -121,7 +121,7 @@ namespace
         for (const auto& kv : s_Settings.items()) demo.Settings[kv.key()] = kv.value();
 
         s_Options.Home = s_Work / "addon";
-        // Ours, from the run before. Dropbox may have a file of it open for a moment.
+        // Ours, from the run before. Something else may have a file of it open for a moment.
         std::error_code error;
         for (int i = 0; i < 40 && (fs::remove_all(s_Options.Home, error), error); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(250));
         if (error) Fail("The work folder from the run before can't be deleted");
