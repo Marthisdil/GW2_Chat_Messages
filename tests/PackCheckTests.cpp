@@ -111,6 +111,20 @@ namespace
         // A kind of schedule this version doesn't know.
         due["schedule"] = {{"kind", "at_full_moon"}};
         CHECK(Refused(Run(File(json::array(), json::array(), One(Folder(kName, One(due)))), kName, 3), "schedule"));
+        // A sound: Windows' ones go along, a file nobody else has doesn't.
+        const auto sounding = [&due](const json& aSound) {
+            due["schedule"] = {{"kind", "every"}, {"every_min", 15}, {"sound", aSound}};
+            return File(json::array(), json::array(), One(Folder(kName, One(due))));
+        };
+        for (const char* sound : {"off", "default", "windows", "chimes"})
+        {
+            const Checked ok = Run(sounding(sound), kName, 3);
+            CHECK(ok.Ok() && ok.PackJson.find("\"sound\": \"" + std::string(sound) + "\"") != std::string::npos);
+            CHECK(Run(ok.PackJson, kName, 3).PackJson == ok.PackJson);
+        }
+        CHECK(Refused(Run(sounding("file:horn.wav"), kName, 3), "nobody else has it"));
+        CHECK(Refused(Run(sounding("bell"), kName, 3), "sound is from a newer version"));
+        CHECK(Refused(Run(sounding("file:..\\horn.wav"), kName, 3), "sound"));
         // What the import would warn about: here, folders nested too deep and a bad hotkey.
         CHECK(Refused(Run(File(One(Deep(7))), kName, 2), "nested"));
         json key = Hello();

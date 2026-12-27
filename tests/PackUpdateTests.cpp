@@ -414,6 +414,44 @@ namespace
         CHECK(TextOf(hello()) == "2" && hello()->CooldownSec == 10 && timer()->Schedule.EveryMin == 15);
     }
 
+    // The sound goes on its own: new times never replace the player's.
+    void TestSounds()
+    {
+        const auto pack = [](const char* aText, int aEvery, const Sound::Choice& aSound) -> Fill {
+            return [=](Tree& t) {
+                Node* f = t.AddFolder(&t.Scheduled(), "End of Dragons").Target;
+                if (Node* m = Macro(t, f, "Reminder", aText))
+                {
+                    m->Schedule.EveryMin = aEvery;
+                    m->Schedule.Sound    = aSound;
+                }
+            };
+        };
+        const Sound::Choice general, chimes{Sound::EUse::On, "chimes"}, tada{Sound::EUse::On, "tada"}, off{Sound::EUse::Off, "tada"};
+        struct Case
+        {
+            Sound::Choice Old, Mine, New, After;
+            size_t        Rows; // while only the sound can change
+        };
+        for (const Case& c : {Case{general, chimes, general, chimes, 0}, {general, off, chimes, off, 0}, {general, general, chimes, chimes, 1},
+                              {chimes, chimes, off, off, 1}, {chimes, chimes, general, general, 1}, {chimes, tada, off, tada, 0}, {chimes, chimes, chimes, chimes, 0}})
+            for (const int every : {15, 30})
+            {
+                const Fill v1 = pack("1", 15, c.Old), v2 = pack("1", every, c.New);
+                Tree t;
+                Import(t, v1, 1);
+                Node* timer = At(t, ESection::Scheduled, "End of Dragons>Reminder");
+                CHECK(timer);
+                if (!timer) return;
+                timer->Schedule.Sound = c.Mine;
+                const Plan p = CompareTo(t, 2, {{1, PackOf(v1)}, {2, PackOf(v2)}});
+                CHECK(p.Tops.size() == 1 && p.Tops[0].Rows.size() == (every != 15 ? 1 : c.Rows));
+                if (p.Tops.size() == 1 && !p.Tops[0].Rows.empty()) CHECK(p.Tops[0].Rows[0].Kind == EKind::Updated && p.Tops[0].Rows[0].Ticked);
+                Run(t, p);
+                CHECK(timer->Schedule.EveryMin == every && Sound::Same(timer->Schedule.Sound, c.After) && VersionOf(At(t, ESection::Scheduled, "End of Dragons")) == 2);
+            }
+    }
+
     void TestNotes()
     {
         const Fill v1 = ThreePack("1", 0, 15), v2 = ThreePack("2", 0, 15);
@@ -1012,6 +1050,7 @@ void RunPackUpdateTests()
     TestNoNewer();
     TestAlwaysTheirs();
     TestCooldownAndSchedule();
+    TestSounds();
     TestNotes();
     TestFoldersOwnFields();
     TestLost();

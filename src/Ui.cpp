@@ -12178,6 +12178,12 @@ namespace
         if (aRow.Pack) PackRowSide(T("The pack's"), *aRow.Pack, order);
         if (aRow.TakeCooldown && aRow.Pack) ImGui::TextDisabled(T("Its cooldown changes too, to %d s."), aRow.Pack->CooldownSec);
         if (aRow.TakeSchedule && aRow.Pack) ImGui::TextDisabled(T("Its schedule changes too: %s"), Schedule::Title(aRow.Pack->Schedule, s_12Hours).c_str());
+        if (aRow.TakeSound && aRow.Pack)
+        {
+            const Sound::Choice& sound = aRow.Pack->Schedule.Sound;
+            const std::string text = sound.Use == Sound::EUse::AsGeneral ? T("as in General") : Sound::PreviewText(sound, SoundList().get());
+            ImGui::TextDisabled(T("Its sound changes too (%s)."), text.c_str());
+        }
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();
     }

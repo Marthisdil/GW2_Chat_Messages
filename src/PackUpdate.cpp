@@ -220,9 +220,10 @@ namespace PackUpdate
                 {
                     r.TakeCooldown = old->CooldownSec != aNext.CooldownSec && aMine.CooldownSec == old->CooldownSec;
                     r.TakeSchedule = !Schedule::SameTimes(old->Schedule, aNext.Schedule) && Schedule::SameTimes(aMine.Schedule, old->Schedule);
+                    r.TakeSound    = !Sound::Same(old->Schedule.Sound, aNext.Schedule.Sound) && Sound::Same(aMine.Schedule.Sound, old->Schedule.Sound);
                 }
-                const bool changes  = r.TakeCooldown || r.TakeSchedule || !SameContent(aMine, aNext);
-                const bool packSame = old && !r.TakeCooldown && !r.TakeSchedule && SameContent(*old, aNext);
+                const bool changes  = r.TakesAny() || !SameContent(aMine, aNext);
+                const bool packSame = old && !r.TakesAny() && SameContent(*old, aNext);
                 if (changes && !packSame)
                 {
                     r.Kind   = old && SameContent(aMine, *old) ? EKind::Updated : EKind::YouChanged;
@@ -234,7 +235,7 @@ namespace PackUpdate
                 if (SameOrder(mine, next) || !SameOrder(mine, ChildKeys(*old))) return;
                 r.Kind     = EKind::Order;
                 r.Ticked   = true;
-                r.LinkFile = r.TakeCooldown = r.TakeSchedule = false;
+                r.LinkFile = r.TakeCooldown = r.TakeSchedule = r.TakeSound = false;
                 aTop.Rows.push_back(std::move(r));
             }
 
@@ -394,7 +395,7 @@ namespace PackUpdate
         const auto sameRow = [](const Row& a, const Row& b)
         {
             return a.Kind == b.Kind && a.Mine == b.Mine && a.Ticked == b.Ticked && a.LinkFile == b.LinkFile && a.TooDeep == b.TooDeep
-                && a.TakeCooldown == b.TakeCooldown && a.TakeSchedule == b.TakeSchedule && a.Key == b.Key;
+                && a.TakeCooldown == b.TakeCooldown && a.TakeSchedule == b.TakeSchedule && a.TakeSound == b.TakeSound && a.Key == b.Key;
         };
         const auto sameTop = [&](const Top& a, const Top& b)
         {
@@ -505,7 +506,13 @@ namespace PackUpdate
                 }
                 CopyMacro(*pack, *mine, Exchange::HasSourceTime(FirstLine(mine->Note)));
                 if (aRow.TakeCooldown) mine->CooldownSec = pack->CooldownSec;
-                if (aRow.TakeSchedule) mine->Schedule = pack->Schedule;
+                if (aRow.TakeSchedule)
+                {
+                    const Sound::Choice sound = mine->Schedule.Sound;
+                    mine->Schedule       = pack->Schedule;
+                    mine->Schedule.Sound = sound;
+                }
+                if (aRow.TakeSound) mine->Schedule.Sound = pack->Schedule.Sound;
                 Fit(*mine);
                 m_Done.Changed.push_back(mine->Id);
                 return true;

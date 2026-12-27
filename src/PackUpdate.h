@@ -54,7 +54,10 @@ namespace PackUpdate
         bool Ticked       = false; // change it with SetTick
         bool LinkFile     = false; // the player's is linked to a text file, which the update would write to
         bool TooDeep      = false; // its folder would be nested too deep: it can't be ticked
-        bool TakeCooldown = false, TakeSchedule = false; // Updated, YouChanged: the pack's goes in too
+        // Updated, YouChanged: the pack's goes in too, when the player hadn't changed theirs. TakeSchedule never brings its
+        // sound: that's TakeSound.
+        bool TakeCooldown = false, TakeSchedule = false, TakeSound = false;
+        bool TakesAny() const { return TakeCooldown || TakeSchedule || TakeSound; }
 
         bool Adds() const { return Kind == EKind::New || Kind == EKind::YouDeleted; }
         bool Removes() const { return Kind == EKind::TakenOut || Kind == EKind::TakenOutChanged; }
