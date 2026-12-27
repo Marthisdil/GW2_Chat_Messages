@@ -134,12 +134,12 @@ current build.
 | 14 | X. Frame recorder and test checklists | 1 | A build made on your own PC (not a GitHub download), Advanced options on, A3 (`Long`), the sample library (X7). | Done: X9 (again) and X15 to X18 passed (reported 2026-12-24, build not noted). X1 to X5, X7, X8 and X10 to X14 passed; X6 passed with `b01dbfd` after failing with `53ef2ff`, `864a8bf`, `aa8bd12`, `9b2c948` and `2912e26` (the library, saves, the search, the game's cursor). To do: X19 (new, 2026-12-24: old notes in the In-game tests window). | Can wait |
 | 15 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | L1 and L3 passed (`2ca43dd`, in Done). L2 to re-test (2026-12-26): downloads work differently inside. | Before |
 | 16 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W2 to W5 passed (`b07d110`, `2ca43dd`, `8f37fc8`), in Done. W1 to re-test (2026-12-26): the welcome has a new line about Get packs. | Can wait |
-| 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
+| 17 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V11 (new, 2026-12-26): a macro with a `★`. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V11 not run yet. V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
 | 18 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
 | 19 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
 | 20 | AN. On-screen buttons | 2 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
 | 21 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
-| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
+| 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV12 changed, and AV22 to AV26 new (2026-12-27). | Not run yet | AV12 and AV22 to AV26: Before. The rest: Can wait |
@@ -421,6 +421,17 @@ result). In `Test`, make a macro `Chars`, Say:
   the addon's font) and the red line names "★ (U+2605)"; take it out again;
 - **Send now**: `•€–©é` arrives in Say as written;
 - the same Alt codes in **Raw text** (Advanced options on: **Edit the lines as: Raw text**).
+
+**V11. No sideways scrolling for nothing.** *(new, 2026-12-26)* Advanced options off, then on:
+- select `Two`: **Placeholders (?)** shows in full, with its last ")", and the editor has no scrollbar at
+  its bottom edge;
+- drag the library window's right edge slowly in and out, from wide to as narrow as it goes and back:
+  text wraps at the pane's edge all the way, no scrollbar at the bottom comes and goes, and nothing
+  flickers;
+- a macro with a line `★ ready`: under the red text, **Why?** is one word, beside the text or on a row
+  of its own, at every width;
+- something that really doesn't fit (in a narrow window, a macro whose **Hotkey and favourite** header has a
+  long warning, such as a shared hotkey): the pane does scroll sideways, to the end of it.
 
 The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V1 to V4 and V6 to V9 with
 **Advanced options** off, then V5 with it on.
@@ -705,6 +716,18 @@ the copy in `Meta` has no `random (3)` tag and no **Send one line at random** bo
 go each time. Now move `Greet` itself into `Meta` (delete the copy first) and back to `Test`: the
 box is there again, unticked. **Make a chain from this folder** on a folder with a random macro: the
 copy sends every line.
+
+**AP17. The move windows' buttons.** *(new, 2026-12-26)* Give a macro in `Test` a hotkey, tick
+**Favourite** and give it an on-screen button. Right-click it > **Move to chain...**: **Move** and
+**Cancel** are at the bottom, with an empty space above them. Then:
+- pick `Meta`: the yellow lines fill that space. The list and the buttons don't move, and nothing has
+  to be scrolled to reach **Move**;
+- drag the window's corner as small as it goes, both ways: the list keeps a few rows, and **Move** and
+  **Cancel** stay in view (a narrower window gets higher by itself);
+- **Cancel**, open it again and double-click the lowest chain you can see in the list: the macro moves
+  there at once;
+- the same look at **Copy to chain...**, **Move to Scheduled...**, **Copy to Scheduled...** and **Move
+  to...**: the buttons are always in view, at the biggest text size too.
 
 ### AQ. Chained macros: sending
 
@@ -2111,12 +2134,12 @@ A8 (did a letter reach the game?):
 X19
 L2 (did the game freeze?):
 W1
-V10 (any Alt code giving another character?):
+V10 (any Alt code giving another character?):  V11 (at which width did a bar show?):
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
 AO5
-AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):
+AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
 AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV26 (did the game hang?):

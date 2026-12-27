@@ -148,7 +148,10 @@ reading a newer one (someone going back a version, or importing a friend's expor
     reason on hover. **Move** (or a double-click) appends it to the picked folder with
     `EAction::Move` (`Flag`: from this window, for the error text), applied right after the
     window's `End` (not through the library's `ApplyPending`: the library may be closed
-    meanwhile); the folders above it open and it's selected. The window closes by itself if the
+    meanwhile); the folders above it open and it's selected. What the macro would lose is said
+    between the list and the buttons; its room is kept from the start (`MoveToNotes`), so picking a row
+    moves nothing under the mouse, and the window is never lower than what it has to show.
+    The window closes by itself if the
     item is deleted. Works while searching the library. The list is cached on `s_TreeGen`, the
     item and the search text, rebuilt at least every `kCacheRefreshSec`, and drawn with
     `ImGuiListClipper` (one line per row).
@@ -1090,7 +1093,9 @@ interface size it covered the start of the text (owner's report, 2026-12-04).
 - **Nothing runs off a window:** text wraps at the window's (or pane's) edge; tooltips wrap at
   about 35 characters' width; rows of buttons continue on the next line when the next button
   doesn't fit (`UiFont::Row`); the tree, the details pane, the Import window and its lists scroll
-  sideways for names and rows that can't wrap.
+  sideways for names and rows that can't wrap. In the details pane, text wraps at the visible edge
+  (`UiFont::PushPaneWrap`): ImGui's own wrap edge there is as wide as the contents were, so text that was
+  once wider kept the sideways scrollbar.
 - Later (see `docs/todo.md`): more sizes than Nexus offers, from a font of our own.
 
 ## Languages

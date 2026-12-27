@@ -63,4 +63,9 @@ namespace UiFont
     // Wraps text in a tooltip (or another window that sizes itself to its contents) at a
     // comfortable width. Pair with ImGui::PopTextWrapPos().
     void PushTooltipWrap();
+
+    // Wraps text at the visible edge of a pane that scrolls sideways (HorizontalScrollbar).
+    // PushTextWrapPos(0) wraps at the edge of what the pane held last frame: text that was ever wider
+    // than the pane kept it that wide, and the sideways scrollbar stayed. Pair with PopTextWrapPos().
+    void PushPaneWrap();
 }

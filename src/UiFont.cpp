@@ -200,3 +200,10 @@ float UiFont::OneLineWidth(const char* aText)
 }
 
 void UiFont::PushTooltipWrap() { ImGui::PushTextWrapPos(ImGui::GetFontSize() * 35.0f); }
+
+void UiFont::PushPaneWrap()
+{
+    // The visible width: unlike the wrap edge for 0, the content region never grows with the contents.
+    // It moves with the scrolling, which a wrap position doesn't.
+    ImGui::PushTextWrapPos(ImGui::GetWindowContentRegionMax().x + ImGui::GetScrollX());
+}
