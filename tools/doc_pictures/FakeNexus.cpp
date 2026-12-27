@@ -56,7 +56,7 @@ namespace
     std::string       s_Clipboard; // ours: never the PC's
 
     // Nexus' font sizes at the game's normal interface size, and its default font's.
-    constexpr float kDefault = 15.0f, kNormal = 18.0f, kBig = 24.0f, kUi = 16.0f, kCaption = 26.0f;
+    constexpr float kDefault = 15.0f, kNormal = 18.0f, kBig = 24.0f, kUi = 16.0f, kCaption = 26.0f, kTitle = 50.0f;
 
     const Font* FindFont(const char* aId)
     {
@@ -155,6 +155,7 @@ namespace
         add("big", menomonia, kBig * s_Options.Scale);
         add("ui", fira, kUi * s_Options.Scale);
         add("caption", menomonia, kCaption * s_Options.Scale);
+        if (s_Options.Title) add("title", menomonia, kTitle * s_Options.Scale);
         add("options", inter, kDefault * s_Options.Scale); // its options page has the default font
 
         // Nexus keeps its look as ImGui's whole style in base64; this is how the one it starts with
@@ -512,3 +513,4 @@ bool FakeNexus::TakesCharacter(uint16_t aUnit)
 }
 
 ImFont* FakeNexus::CaptionFont() { return FindFont("caption")->Built; }
+ImFont* FakeNexus::TitleFont() { return FindFont("title")->Built; }

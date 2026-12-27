@@ -1,0 +1,15 @@
+# docs/videos.md: the overview, the game shot. Without the shot, join_overview.ps1 uses the card: it holds the
+# shot's place, and is never published. With it, only the caption is used.
+screen 1920 1080
+scale 2
+setup "2. The library window"
+load
+card "The game shot goes here"
+record overview-5-game.mp4
+wait 6000
+stop
+card
+caption "It's typed into chat for you"
+record overview-5-caption.mp4
+wait 300
+stop

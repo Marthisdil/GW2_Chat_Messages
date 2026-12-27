@@ -1,0 +1,24 @@
+# docs/videos.md: the overview, the library
+screen 1920 1080
+scale 2
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 8 928 440
+click "Collapse all"
+move at 420 420
+record overview-2-library.mp4
+caption "Keep your messages in folders, and find them fast"
+wait 900
+click "Raids" partly in "##tree" left
+wait 300
+click "Wing 3" partly in "##tree" left
+wait 300
+click "Boss pull" partly in "##tree"
+wait 1200
+click "Search (Ctrl+F)" by -40 0
+move at 420 420
+type "stack"
+wait 2200
+stop

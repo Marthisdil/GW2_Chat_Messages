@@ -1,0 +1,30 @@
+# docs/videos.md: the overview, Get packs
+screen 1920 1080
+scale 2
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../../../tests/samples/packs_list_full.json"
+serve "ratings.json" "../files/ratings.json"
+serve "end-of-dragons-v2/end-of-dragons.json" "../files/end-of-dragons.json"
+load
+open library
+click "Import and export"
+click "Get packs..."
+wait 300
+open library # closed: the window stays
+place "Get packs" 16 8 928 440
+waitfor "List from" 20
+move at 600 420
+record overview-8-packs.mp4
+caption "Get ready-made packs, and see every line before you add them"
+wait 1000
+texts
+click "End of Dragons"
+wait 1200
+click "Get this pack"
+waitfor "Check the preview" 20
+place "Import macros" 16 8 928 440
+wait 600
+move "Three fronts" partly
+wait 2800
+stop

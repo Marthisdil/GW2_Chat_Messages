@@ -70,6 +70,13 @@ namespace
     int                s_Frames = 0; // of the clip
     struct View { float X = 0.0f, Y = 0.0f, Zoom = 1.0f; };
     View               s_View; // the part of the screen a clip shows
+    struct Card
+    {
+        std::vector<std::string> Lines; // the title first; none: no card
+        std::string       Small;
+        bool              Icon = false;
+    };
+    Card               s_Card; // over everything
     Clock::time_point  s_NextFrame;
 
     [[noreturn]] void Fail(const std::string& aText) { throw std::runtime_error(aText); }
@@ -293,6 +300,64 @@ namespace
         list->AddText(font, high, at, IM_COL32_WHITE, s_Caption.c_str());
     }
 
+    // The addon's own icon (docs/icon-suggestions/10-quick-bubble.svg), sharp at any size.
+    void DrawIcon(ImDrawList* aList, const ImVec2& aAt, float aSize)
+    {
+        const auto at = [&](float aX, float aY) { return ImVec2(aAt.x + aX * aSize / 64.0f, aAt.y + aY * aSize / 64.0f); };
+        const ImU32 light = IM_COL32(0xD6, 0xD4, 0xAA, 255), dark = IM_COL32(0x1E, 0x1E, 0x1A, 255);
+        aList->AddRectFilled(at(8, 10), at(56, 44), light, 8.0f * aSize / 64.0f);
+        aList->AddTriangleFilled(at(20, 43), at(31, 43), at(20, 54), light);
+        aList->AddQuadFilled(at(35, 14), at(23, 30), at(31, 30), at(33, 24), dark);
+        aList->AddTriangleFilled(at(33, 24), at(27, 41), at(41, 24), dark);
+        aList->AddTriangleFilled(at(33, 24), at(30.5f, 30), at(29, 38), dark);
+    }
+
+    // A title or an end card: an icon, the title, the lines and the small print, in the middle.
+    void DrawCard()
+    {
+        if (s_Card.Lines.empty()) return;
+        const float  s = s_Options.Scale;
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        ImDrawList*  list = ImGui::GetForegroundDrawList();
+        list->AddRectFilledMultiColor({0, 0}, screen, IM_COL32(32, 48, 60, 255), IM_COL32(38, 50, 58, 255), IM_COL32(16, 20, 24, 255), IM_COL32(14, 20, 26, 255));
+
+        struct Row { ImFont* Font; float Size; ImU32 Colour; std::string Text; float Below; };
+        std::vector<Row> rows;
+        for (const std::string& text : s_Card.Lines)
+        {
+            ImFont* font = rows.empty() ? FakeNexus::TitleFont() : FakeNexus::CaptionFont();
+            rows.push_back({font, font->FontSize, rows.empty() ? IM_COL32_WHITE : IM_COL32(200, 214, 224, 255), text, 12.0f * s});
+        }
+        if (!s_Card.Small.empty())
+        {
+            ImFont* font = FakeNexus::CaptionFont();
+            const float size = 15.0f * s;
+            rows.back().Below = 34.0f * s;
+            for (const char *at = s_Card.Small.c_str(), *end = at + s_Card.Small.size(); at < end;)
+            {
+                const char* stop = font->CalcWordWrapPositionA(size / font->FontSize, at, end, 760.0f * s);
+                rows.push_back({font, size, IM_COL32(150, 164, 174, 255), std::string(at, stop), 4.0f * s});
+                for (at = stop; at < end && *at == ' ';) ++at;
+            }
+        }
+        const float icon = s_Card.Icon ? 96.0f * s : 0.0f;
+        float high = icon > 0.0f ? icon + 20.0f * s : 0.0f;
+        for (const Row& r : rows) high += r.Size + r.Below;
+        float y = std::floor((screen.y - high) * 0.5f);
+        if (icon > 0.0f)
+        {
+            DrawIcon(list, {std::floor((screen.x - icon) * 0.5f), y}, icon);
+            y += icon + 20.0f * s;
+        }
+        for (const Row& r : rows)
+        {
+            const float wide = r.Font->CalcTextSizeA(r.Size, FLT_MAX, 0.0f, r.Text.c_str()).x;
+            if (wide > screen.x) throw std::runtime_error("Too long for a card: " + r.Text);
+            list->AddText(r.Font, r.Size, {std::floor((screen.x - wide) * 0.5f), y}, r.Colour, r.Text.c_str());
+            y = std::floor(y + r.Size + r.Below);
+        }
+    }
+
     // Only what the addon draws, in a plain window without a title: nothing around it may look like Nexus'.
     void DrawOptionsPage()
     {
@@ -316,7 +381,8 @@ namespace
         DrawBackground();
         FakeNexus::DrawAddon();
         if (s_OptionsOpen) DrawOptionsPage();
-        if (clip || s_Pointer) DrawPointer();
+        if ((clip || s_Pointer) && s_Card.Lines.empty()) DrawPointer();
+        DrawCard();
         DrawCaption();
         ImGui::Render();
         // The addon has clocks and threads of its own, so time passes as fast here as in the game.
@@ -332,6 +398,8 @@ namespace
     void Frames(int aCount) { while (aCount-- > 0) Frame(); }
     void Wait(int aMs)
     {
+        // A clip counts its frames: when they take longer to draw than to show, it must not play too fast.
+        if (s_Video.IsOpen()) return Frames(std::max(1, aMs * kFps / 1000));
         const auto until = Clock::now() + std::chrono::milliseconds(aMs);
         Frame();
         while (Clock::now() < until) Frame();
@@ -681,6 +749,15 @@ namespace
         else if (c == "caption") { s_Caption = w.size() > 1 ? w[1] : std::string(); Frame(); }
         else if (c == "shot") Shot(w);
         else if (c == "view") SetView(w);
+        else if (c == "card") // card [icon] "TITLE" ["TEXT"...] [small "TEXT"], or card alone: away
+        {
+            s_Card = Card();
+            if (w.size() > 1 && w[1] == "icon") { s_Card.Icon = true; i = 2; }
+            for (; i < w.size(); ++i)
+                if (w[i] == "small") s_Card.Small = At(w, ++i);
+                else s_Card.Lines.push_back(w[i]);
+            Frame();
+        }
         else if (c == "record") // record FILE [WIDTH]: the width is a GIF's
         {
             if (s_Video.IsOpen()) Fail("The clip before this one needs `stop` first");
@@ -785,6 +862,8 @@ int wmain(int argc, wchar_t** argv)
         }
         // What it made the time before goes first: if it fails now, an old picture mustn't pass for a new one.
         fs::remove(s_Out / fs::u8path(script.stem().u8string() + "_failed.png"));
+        for (const Words& w : lines)
+            if (!w.empty() && w[0] == "card") s_Options.Title = true;
         for (const Words& w : lines)
             if (w.size() > 1 && (w[0] == "shot" || w[0] == "record")) fs::remove(s_Out / fs::u8path(w[1]));
         line = 0;

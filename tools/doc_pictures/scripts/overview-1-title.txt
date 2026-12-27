@@ -1,0 +1,9 @@
+# docs/videos.md: the overview's title card
+screen 1920 1080
+scale 2
+setup "2. The library window"
+load
+card icon "GW2 Chat Messages" "Chat macros for Guild Wars 2"
+record overview-1-title.mp4
+wait 4000
+stop

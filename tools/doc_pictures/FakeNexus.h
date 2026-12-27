@@ -28,6 +28,7 @@ namespace FakeNexus
         int      Width = 0, Height = 0;
         uint32_t MapId = 50;         // Lion's Arch
         bool     ChatBound = true;   // the Chat key is set in Nexus
+        bool     Title = false;      // TitleFont is wanted (only then: a font more moves the others in the texture)
     };
 
     void Load(const Options& aOptions); // throws std::runtime_error
@@ -46,4 +47,5 @@ namespace FakeNexus
     void    Message(unsigned aMessage, uint64_t aParam); // a window message, for the addon's hooks only
     bool    TakesCharacter(uint16_t aUnit);      // the addon took it (its text field has the keyboard)
     ImFont* CaptionFont();                       // Nexus' font, big
+    ImFont* TitleFont();                         // and bigger, for a card
 }

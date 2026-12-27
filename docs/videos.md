@@ -4,8 +4,8 @@ The plan for the addon's videos (owner, 2026-12-27): one overview, and a short c
 a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
 without the game.
 
-**Status (2026-12-27):** the first three wiki clips are made. Next: the overview, which still needs the
-tool's cards and scenes, and the game shot.
+**Status (2026-12-27):** the first three wiki clips are made. The overview has a
+draft, with the game shot in it, for the owner to check. It isn't published.
 
 ## What they're for
 
@@ -35,12 +35,16 @@ About 75 seconds, 1920 x 1080, 30 frames a second.
 | 4 | Title card | GW2 Chat Messages: chat macros for Guild Wars 2 |
 | 8 | The library: folders opened, a search | Keep your messages in folders, and find them fast |
 | 12 | A macro is made | Pick a channel for each line and type your message |
-| 8 | A hotkey, the quick menu, an on-screen button | Send it with a hotkey, a menu or a button |
+| 12 | A hotkey, the quick menu, an on-screen button | Send it with a hotkey you choose... / ...from the quick menu... / ...or with a button on the screen |
 | 6 | The game shot | It's typed into chat for you |
 | 11 | A chain's window, **Next** clicked | Chains: the right message at each step of an event |
 | 9 | A scheduled macro's box becomes due | Scheduled macros remind you when it's time. You press send. |
 | 10 | **Get packs**, a pack's preview | Get ready-made packs, and see every line before you add them |
-| 7 | End card, with the address and ArenaNet's notice | Free, for Nexus. Unofficial fan-made addon. |
+| 7 | End card, with the name in Nexus' addon library and ArenaNet's notice | Free, for Nexus. Unofficial fan-made addon, not endorsed by ArenaNet or NCSOFT |
+
+To make it: run the `overview-*` scripts with `tools/doc_pictures/run.ps1`, then
+`tools/doc_pictures/join_overview.ps1 -GameShot <the recording>`. It writes
+`build/doc_pictures/out/overview.mp4`.
 
 It's published after the next full release, since it shows **Get packs**. The video itself stays out of
 the repository. The README, the wiki's Home and the Raidcore page (`nexus-library-listing.md` and its

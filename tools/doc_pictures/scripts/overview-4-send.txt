@@ -1,0 +1,36 @@
+# docs/videos.md: the overview, a hotkey and the quick menu
+screen 1920 1080
+scale 2
+setup "3. The macro editor"
+setting advanced_options "false"
+setting game_keys_asked true
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+open library
+place "Chat Messages" 16 8 928 440
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild hello" partly in "##tree"
+move at 700 330
+wheel -20
+wait 300
+record overview-4-send.mp4
+caption "Send it with a hotkey you choose..."
+wait 700
+view 376 90 566 600
+click "Set..." partly right by -22 0
+wait 600
+press F9
+move at 720 420
+expect "[F9]"
+wait 1500
+view all 400
+caption "...from the quick menu..."
+open library
+move at 330 60
+open menu
+wait 700
+move "Guild hello" partly
+wait 2000
+stop
