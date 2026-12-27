@@ -143,7 +143,7 @@ current build.
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV12 changed, and AV22 to AV29 new (2026-12-27). AV27: a few WAV files and an MP3. | Not run yet | AV12 and AV22 to AV29: Before. The rest: Can wait |
-| 48 | AW. Get packs | 2 | A backup of the addon's folder first. Internet, and a way to turn it off (AW8). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12, AW20: session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: a pack with a newer version whose messages changed. AW18: the internet off. All new (2026-12-26). | Not run yet | Before |
+| 48 | AW. Get packs | 2 | A backup of the addon's folder first. Internet, and a way to turn it off (AW8). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12, AW20: session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW18: the internet off. All new (2026-12-26). | Not run yet | Before |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -1256,7 +1256,7 @@ one) can be got with the box off too: its macros are blocked until it's on.
 the same as with the window closed.
 
 **AW13. Connect a folder.** Import version 1 of a small pack, whose file doesn't say what it is:
-[Living World Season 2, version 1](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/living-world-season-2-v1/living-world-season-2.json).
+[Visions of Eternity, version 1](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/visions-of-eternity-v1/visions-of-eternity.json).
 Rename its folder and move it into another folder under **Chains**. In Get packs, select the pack: "Your folder "..." looks like
 this pack", with the right folder. Click **Get this pack**: nothing is downloaded, and **Get a new copy** is next to **No**. Click
 **No**: a small **Connect** stays, also after a restart. Click it: the folder is connected, its details show whose it is, and the
@@ -1264,25 +1264,29 @@ pack says you have the newest version (versions 1 and 2 of it are the same). No 
 
 **AW14. Update, with your own changes.** Quit the game. In `macros.json`, in that folder's `"pack"`, change `"version": 2` to `1`.
 Start the game. In the folder's chain change one message, delete one macro, add one of your own, and drag one to another
-place. Right-click the folder > **Check for updates**: the window opens at the pack, "1 of your 1 packs have a newer version", and it
-has **Newer version**. Click **Update...**: only the deleted macro is listed, unticked ("you deleted it: stays gone"). Click
+place. Right-click the folder > **Check for updates**: the window opens at the pack, "1 of your 2 packs have a newer version" (the 2 is
+how many packs you have), and it has **Newer version**. Click **Update...**: only the deleted macro is listed, unticked ("you deleted it: stays gone"). Click
 **Update**: everything is as you left it, and the pack says you have the newest version. **Undo import**: it's version 1 again. Do
 it once more with the deleted macro ticked: it's back, and nothing else changed.
 
-**AW15. The update's rows.** *Needs a pack with a version whose messages changed (none has one yet on 2026-12-26).* Before you
-update, change one macro the new version changes too, and one it takes out. Update...: what the pack changed is ticked, what you changed
-isn't, a new macro is ticked, a macro taken out is ticked, and the one you changed isn't. Point at the rows: yours and the pack's lines show. Click
-**Update**: the ticked rows are done, the others are as before. A hotkey, favourite, name, colour and place you gave a macro are
-still there. The bin has what was taken out.
+**AW15. The update's rows.** Version 3 of Living World Season 2 changed some messages (2026-12-27). Delete the copy you got in
+AW5, if you have one. Import
+[version 2](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/living-world-season-2-v2/living-world-season-2.json)
+of it. In its chain **Dry Top**, change the message of **Sandstorm**, and give **Formup** a hotkey, a colour and another place in
+the chain. **Check for updates**, then **Update...**: ticked are **Formup**, **Locked chests** (new), **Chests** (taken out),
+**Time Out** and the two chains (their notes); **Sandstorm** is listed, unticked ("you changed it: yours stays"). Point at the rows: yours and the
+pack's lines show. Click **Update**: the ticked rows are done, and your **Sandstorm** is as you left it. **Formup** has the new
+message, and still your hotkey, colour and place. **Chests** is in the trash bin. **Undo import**, change the message of **Chests** too, and click
+**Update...** again: now **Chests** starts unticked, and it stays after **Update**.
 
-**AW16. The trash bin.** *Needs the same as AW15.* Tick a macro you had changed and update: the pack's is in its place and yours is in the
+**AW16. The trash bin.** *Needs AW15's folder at version 2: **Undo import** first.* Tick a macro you had changed and update: the pack's is in its place and yours is in the
 bin. **Undo import**, turn the trash bin off, and tick it again: **Update** asks first and names it. **Cancel**: nothing happened.
 **Turn on the trash bin and update**: yours is in the bin, and the setting is on.
 
-**AW17. A chain, a box and a linked macro.** *Needs the same as AW15, with a new order in a chain; for the box a pack with
-scheduled macros; for the link a macro linked to a text file with **Advanced options** on.* The chain takes the new order, and a macro of your own stays behind
-the one it followed. An open box of a macro that's updated stays in its place, starts again and sends nothing. The linked macro starts
-unticked and says why.
+**AW17. A chain, a box and a linked macro.** *Needs AW15's folder at version 2: **Undo import** first; for the link **Advanced options** on.*
+Add a macro of your own behind **Favor**, and link **Formup** to a text file. **Update...**: the linked macro starts
+unticked and says why. **Update**: your own macro is still behind **Favor**. *Can't be run yet, no pack has it (2026-12-27):* with a
+new order in the pack's chain, the chain takes the new order. An open box of a scheduled macro that's updated stays in its place, starts again and sends nothing.
 
 **AW18. No internet while updating.** Do AW14's first steps again. Turn the internet off. **Check for updates**, **Update...** and **Yes** (on a folder
 without a mark) each say why it doesn't work, the list from before stays, and nothing in your library changed. The game doesn't stop.

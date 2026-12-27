@@ -63,7 +63,7 @@
           "lines": [
             {
               "channel": "map",
-              "text": "Dry Top Crash Site: join the squad! Help the Zephyrites to raise their Favor before the sandstorm. Meet at Prosperity <<wp:Prosperity Waypoint>>"
+              "text": "Dry Top Crash Site: join the squad! Help the Zephyrites raise their Favor before the sandstorm. Meet at Prosperity <<wp:Prosperity Waypoint>>"
             }
           ]
         },
@@ -81,12 +81,12 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Sandstorm! Escort Haze, blow the cave-in debris, stop the skritt and kill the rare champions."
+              "text": "Sandstorm! Escort Haze, blow up the cave-in debris, stop the skritt and kill the rare champions."
             }
           ]
         },
         {
-          "name": "Chests",
+          "name": "Locked chests",
           "lines": [
             {
               "channel": "squad",
@@ -157,7 +157,7 @@
           "lines": [
             {
               "channel": "squad",
-              "text": "Time Out: 18 minutes' break. Kill the champions and open nightmare pods in the Tangled Labyrinth."
+              "text": "Time Out: an 18-minute break. Kill the champions and open nightmare pods in the Tangled Labyrinth."
             }
           ]
         },
