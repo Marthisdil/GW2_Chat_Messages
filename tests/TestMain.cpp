@@ -69,6 +69,7 @@ void RunPackFetchTests();
 void RunPackLibraryTests();
 void RunPackMarkTests();
 void RunPackUpdateTests();
+void RunPackConnectTests();
 void RunHttpTests();
 
 int main()
@@ -139,6 +140,7 @@ int main()
     RunPackLibraryTests();
     RunPackMarkTests();
     RunPackUpdateTests();
+    RunPackConnectTests();
     RunHttpTests();
     std::printf("%d checks, %d failures\n", g_TestChecks, g_TestFailures);
     return g_TestFailures == 0 ? 0 : 1;

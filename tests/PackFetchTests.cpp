@@ -6,8 +6,10 @@
 #include <chrono>
 #include <fstream>
 #include <functional>
+#include <initializer_list>
 #include <iterator>
 #include <map>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <set>
@@ -22,6 +24,7 @@
 #include "Http.h"
 #include "Localization.h"
 #include "MacroTree.h"
+#include "PackConnect.h"
 #include "PackFetch.h"
 #include "PackLibrary.h"
 #include "Sha256.h"
@@ -100,6 +103,7 @@ namespace
         std::mutex                         Mutex;
         std::map<std::string, std::string> Pages;
         std::vector<Asked>                 Asks;
+        std::string                        Offline; // this address has no internet
         std::atomic<bool>                  Hang{false};  // waits until it's told to stop
         std::atomic<bool>                  Throw{false};
         std::atomic<int>                   Hanging{0};
@@ -125,6 +129,11 @@ namespace
                 return r;
             }
             const std::lock_guard<std::mutex> lock(Mutex);
+            if (!Offline.empty() && aUrl == Offline)
+            {
+                r.Error = "no internet";
+                return r;
+            }
             const auto page = Pages.find(aUrl);
             r.Status = page == Pages.end() ? 404 : 200;
             if (page == Pages.end()) r.Error = "HTTP 404";
@@ -250,6 +259,10 @@ static void TestLoadList()
         f.Query = "soo-won";
         const auto rows = PackLibrary::Find(*answer->List, *answer->Index, f);
         CHECK(rows.size() == 2 && answer->List->Packs[rows[0].Pack].Downloads == 10);
+        CHECK(answer->Names != nullptr);
+        MacroTree::Tree tree; // the names are this list's: a pack's folder is found by them
+        Chain(tree, tree.AddFolder(&tree.Chains(), "Mine").Target);
+        if (answer->Names) CHECK(PackConnect::Find(tree, *answer->List, *answer->Names).size() <= 1);
     }
 
     web.Pages.erase(ratings); // no numbers: still a list
@@ -327,6 +340,109 @@ static void TestGetPack()
     PackFetch::Shutdown();
 }
 
+// A pack in many versions: macro n has the text of the last version up to this one that changed it.
+// Made once: every export gets new ids, and the list has the file's hash.
+static std::string Version(int aVersion, bool aMark = true)
+{
+    static std::map<int, std::string> s_Marked;
+    if (aMark && s_Marked.count(aVersion)) return s_Marked[aVersion];
+    const json pack = Export([aVersion](MacroTree::Tree& t)
+    {
+        MacroTree::Node* chain = Chain(t, t.AddFolder(&t.Chains(), "End of Dragons").Target);
+        for (int i = 1; chain && i <= 20; i++)
+            if (MacroTree::Node* m = t.AddMacro(chain, "Macro " + std::to_string(i)).Target)
+                m->Lines = {{MacroTree::EChannel::Squad, i <= aVersion ? "New" : "Old", "", false}};
+    });
+    if (!aMark) return pack.dump();
+    return s_Marked[aVersion] = Marked(pack, "end-of-dragons", aVersion);
+}
+
+static void TestConnect()
+{
+    Web web;
+    PackFetch::SetGetter([&web](const std::string& aUrl, const Http::Options& aOptions) { return web.Get(aUrl, aOptions); });
+    const auto url = [](int v) { return PackLibrary::FileUrl("end-of-dragons", v); };
+    const auto publish = [&](std::initializer_list<int> aVersions)
+    {
+        web.Pages.clear();
+        for (const int v : aVersions) web.Pages[url(v)] = Version(v);
+    };
+    const auto listed = [](int aNewest)
+    {
+        PackLibrary::Pack p = EodInList();
+        p.Version = aNewest;
+        p.Size = Version(aNewest).size();
+        p.Sha256 = Sha256::Hex(Version(aNewest));
+        return p;
+    };
+    // The player's folder: a version, with one macro reworded or not.
+    const auto mine = [](int aVersion, bool aReworded)
+    {
+        auto p = std::make_shared<Exchange::Package>(Exchange::FromJsonText(Version(aVersion, false)));
+        MacroTree::Node* chain = p->Items.Chains().Children.empty() ? nullptr : p->Items.Chains().Children[0]->Children[0].get();
+        CHECK(chain != nullptr);
+        if (aReworded && chain) chain->Children.back()->Lines[0].Message = "Mine";
+        return std::shared_ptr<const Exchange::Package>(p);
+    };
+    const auto connect = [&](int aNewest, const PackLibrary::PackagePtr& aMine)
+    {
+        web.Asks.clear();
+        const uint64_t ask = PackFetch::Connect(listed(aNewest), ESection::Chains, aMine);
+        CHECK(ask != 0 && PackFetch::PackBusy());
+        auto a = WaitPack();
+        CHECK(a && a->Ask == ask && a->Versions.empty());
+        return a ? *a : PackFetch::PackAnswer{};
+    };
+
+    // The version most macros match. A number without a release is a gap, not an error.
+    publish({7, 6, 4, 3});
+    PackFetch::PackAnswer a = connect(7, mine(4, true));
+    CHECK(a.Best == 4 && a.Error.empty());
+    CHECK(web.Urls() == (std::vector<std::string>{url(7), url(6), url(5), url(4), url(3), url(2), url(1)}));
+    a = connect(7, mine(4, false)); // an exact match stops the asking
+    CHECK(a.Best == 4 && web.Urls().size() == 4);
+    a = connect(7, mine(7, false));
+    CHECK(a.Best == 7 && web.Urls().size() == 1);
+
+    // The newest of two that fit equally: version 5's folder without macro 5 is as near to 5 as to 4.
+    publish({5, 4});
+    auto less = std::make_shared<Exchange::Package>(Exchange::FromJsonText(Version(5, false)));
+    MacroTree::Node* chain = less->Items.Chains().Children[0]->Children[0].get();
+    CHECK(chain->Children[5]->Name == "Macro 5" && less->Items.Delete(*chain->Children[5]).Ok);
+    CHECK(connect(5, less).Best == 5);
+
+    // The newest and at most five older ones; at most ten numbers.
+    publish({20, 19, 18, 17, 16, 15, 14, 13});
+    a = connect(20, mine(13, false));
+    CHECK(a.Best == 15 && web.Urls().size() == 6);
+    publish({20, 11, 10});
+    a = connect(20, mine(10, false));
+    CHECK(a.Best == 11 && web.Urls().size() == 10);
+
+    // A version whose file has no mark counts (version 1 of our own packs); one that isn't what it says doesn't.
+    web.Pages = {{url(2), Version(2)}, {url(1), Version(1, false)}};
+    CHECK(connect(2, mine(1, true)).Best == 1);
+    web.Pages[url(1)] = Version(3);
+    CHECK(connect(2, mine(1, true)).Best == 2);
+
+    // Nothing could be had: no version, and why.
+    web.Pages.clear();
+    a = connect(3, mine(1, false));
+    CHECK(a.Best == 0 && a.Error == TR("This pack isn't in the library any more. Click Check for updates."));
+    // Without internet it doesn't go on asking, and doesn't guess from what it has.
+    web.Pages = {{url(3), Version(3)}};
+    web.Offline = url(2);
+    a = connect(3, mine(1, false));
+    CHECK(a.Best == 0 && a.Error == "no internet" && web.Urls().size() == 2);
+    web.Offline.clear();
+    // A folder that isn't there any more.
+    a = connect(3, std::make_shared<const Exchange::Package>());
+    CHECK(a.Best == 0 && !a.Error.empty());
+    a = connect(3, nullptr);
+    CHECK(a.Best == 0 && !a.Error.empty());
+    PackFetch::Shutdown();
+}
+
 static void TestStopping()
 {
     Web web;
@@ -401,6 +517,7 @@ void RunPackFetchTests()
     TestCheckFile();
     TestLoadList();
     TestGetPack();
+    TestConnect();
     TestStopping();
     PackFetch::SetGetter(nullptr);
 }

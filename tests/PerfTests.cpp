@@ -4,9 +4,12 @@
 
 #include <chrono>
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <string>
 #include <vector>
 
+#include "PackConnect.h"
 #include "PackLibrary.h"
 #include "PackUpdate.h"
 #include "Perf.h"
@@ -220,8 +223,41 @@ static void PrintPackCompare()
     std::printf("Pack update: comparing 1,000 macros took %.2f ms\n", static_cast<double>(us) / 1000.0);
 }
 
+// Which folders came from a pack, looked for after a library change while the window is open: the live list's 48 packs, and a
+// library of about 1,050 macros from them.
+static void PrintPackConnect()
+{
+    std::ifstream in("tests/samples/packs_list_full.json", std::ios::binary);
+    const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+    const PackLibrary::List list = PackLibrary::ReadList(text, "");
+    MacroTree::Tree library;
+    size_t macros = 0, packs = 0;
+    for (; packs < list.Packs.size() && macros < 1046; packs++)
+    {
+        std::vector<MacroTree::Node*> at{&library.Chains()};
+        for (const PackLibrary::Name& n : list.Packs[packs].Names)
+        {
+            at.resize(n.Level + 1u);
+            at.push_back((n.Kind == PackLibrary::EKind::Folder ? library.AddFolder(at.back(), n.Text)
+                          : n.Kind == PackLibrary::EKind::Chain ? library.AddChain(at.back(), n.Text) : library.AddMacro(at.back(), n.Text)).Target);
+            macros += n.Kind == PackLibrary::EKind::Macro ? 1 : 0;
+        }
+    }
+    auto start = std::chrono::steady_clock::now();
+    PackConnect::NameIndex index;
+    index.Build(list);
+    const auto build = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    start = std::chrono::steady_clock::now();
+    const auto fits = PackConnect::Find(library, list, index);
+    const auto find = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    CHECK(packs > 0 && fits.size() == packs);
+    std::printf("Pack connect: %zu packs, %zu macros: index %.2f ms, find %.2f ms\n", list.Packs.size(), macros,
+                static_cast<double>(build) / 1000.0, static_cast<double>(find) / 1000.0);
+}
+
 void RunPerfTests()
 {
+    PrintPackConnect();
     PrintPackCompare();
     for (const size_t packs : {size_t{48}, size_t{5000}})
     {

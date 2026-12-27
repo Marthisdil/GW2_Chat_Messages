@@ -1763,6 +1763,7 @@
     "the GW2 API has no name for map %u.": "the GW2 API has no name for map %u.",
     "The file isn't a pack this version can read.": "The file isn't a pack this version can read.",
     "This pack isn't in the library any more. Click Check for updates.": "This pack isn't in the library any more. Click Check for updates.",
+    "The folder couldn't be compared with the pack.": "The folder couldn't be compared with the pack.",
     "The list couldn't be read.": "The list couldn't be read.",
     "Metas and world bosses": "Metas and world bosses",
     "Raids and strikes": "Raids and strikes",

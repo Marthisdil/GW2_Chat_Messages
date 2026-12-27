@@ -136,6 +136,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClCompile Include="src\Localization.cpp" />
     <ClCompile Include="src\PackMark.cpp" />
     <ClCompile Include="src\PackUpdate.cpp" />
+    <ClCompile Include="src\PackConnect.cpp" />
     <ClCompile Include="src\Sha256.cpp" />
     <ClCompile Include="src\PackLibrary.cpp" />
     <ClCompile Include="src\PackFetch.cpp" />
@@ -219,6 +220,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)tools\compile_
     <ClInclude Include="src\Localization.h" />
     <ClInclude Include="src\PackMark.h" />
     <ClInclude Include="src\PackUpdate.h" />
+    <ClInclude Include="src\PackConnect.h" />
     <ClInclude Include="src\Sha256.h" />
     <ClInclude Include="src\PackLibrary.h" />
     <ClInclude Include="src\PackFetch.h" />
