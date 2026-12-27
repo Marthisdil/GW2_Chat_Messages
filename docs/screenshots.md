@@ -54,7 +54,7 @@ on, group 1 needs no fresh addon folder.
 
 `tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
 script for each (`tools/doc_pictures/README.md`; owner, 2026-12-26: the trial's look is fine, so the
-rest is made this way, one group at a time; groups 2 and 7 are
+rest is made this way, one group at a time; groups 1, 2, 7 and 9 are
 done, groups 3 and 4 but for the two that need a send that worked, and groups 6 and 8 but for the four
 that need the game or Nexus itself). Our page in Nexus' options is shown without Nexus around it. The results land in
 `build\doc_pictures\out\`: compare them with their rows below before copying them to
@@ -80,12 +80,10 @@ come up. With every change:
 
 ### 1. First run and updates
 
-A fresh addon folder (rename yours first, as in-game check W1 does), **Advanced options** off. `whats-new.png` needs a build with a changelog section of its own (in-game check W4). Put your own folder back afterwards.
+Nothing left to take: the picture tool made the last two (2026-12-27).
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Want ready-made macros?" with where **Get packs...** is, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Captured (2026-11-30), retake |
-| 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. Basics now has **Welcome (random)** with its `[random (3)]` tag (2026-12-06). | Quick start guide, The macro library | Captured (2026-11-30), retake |
 
 ### 2. The library window
 
@@ -152,11 +150,10 @@ What's left needs the game or Nexus itself: the game's own mouse cursor for `too
 
 ### 9. Another language
 
-The addon's **Language** set to **Deutsch**. Set it back to English afterwards.
+Nothing left to take: the picture tool made it (2026-12-27), with the examples added again in German and the maps' German names (`tools/doc_pictures/files/maps-de.json`).
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 24 | `library-german.png` | The library window in German (pick **Deutsch**), with a macro selected so the editor shows. | Languages | Needed |
 
 ### 10. Pie UI's colours
 
@@ -177,8 +174,6 @@ its row in the list moves to Done.
 |---|---|---|
 | `chat-result.png` | The middle line is the game's red "No one hears you." because nobody was near for the **Say** line. Retake with someone nearby, or with a macro whose lines go to Party and Squad, so every line shows as sent. | 2026-11-25 |
 | `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint was also cut off ("Search (Enter sends the f..."); since 2026-12-02 it reads "Search (arrows pick, Enter sends)" and the box is as wide as the hint, so retake with a build from then on. | 2026-11-25 |
-| `welcome.png` | The welcome now has the tour's look: a thick yellow border and a solid background (2026-11-30). Retake the same first-run view. The toolbar also has one **New** button now (2026-12-16), and the welcome a line about **Get packs...** (2026-12-26). | 2026-11-30 |
-| `starter-library.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. The toolbar also has one **New** button now (2026-12-16), and the tree has **Chains (1)** with the example chain under the Examples folder (2026-12-16). The toolbar now has **New**, **Import and export**, **Send log**, **?** and the gear; the library is sorted A-Z by default (folders first, no **Sort A-Z** button); **Chains** is above the trash bin. | 2026-12-01 |
 
 ## Done
 
@@ -287,3 +282,6 @@ its row goes back to **Needed** in the list above.
 | 65 | `chat-wait-setting.png` | With **Advanced options** off: the **Chat Messages settings** window, **General** tab, its *Sending macros* section (above *Scheduled macros*): **Wait until I've finished typing in chat** ticked, "Send it this long after chat closes: 2 seconds (2 to 10)", and the (?) with its tooltip showing. | Sending macros | Captured (2026-12-27) |
 | 113 | `scheduled-sound-setting.png` | With **Advanced options** off: the **Chat Messages settings** window, **General** tab, its *Scheduled macros* section (the last one): **Play a sound when a scheduled macro is due** ticked, **Default sound** on **Chimes** with **Play**, and **Volume** at 70%, the mouse over the (?) so the tooltip shows without covering them. | Scheduled macros | Captured (2026-12-27) |
 | 100 | `clear-clipboard-setting.png` | With **Advanced options** on: the **Chat Messages settings** window, **General** tab, scrolled to its **Advanced** section at the bottom: **Clear a picture or file from my clipboard to send a pasted line** ticked, the mouse over its (?) so the tooltip shows, and the grey line "What's on the clipboard then is lost and can't be brought back." | Advanced options | Captured (2026-12-27) |
+| 44 | `welcome.png` | A first run (with **Advanced options** off): the library window open by itself with the Examples folder in it, and the **Welcome to Chat Messages** window in front (its one page: the Examples folder, "Want ready-made macros?" with where **Get packs...** is, "Take a short tour...?", the line about the gear and the chat bubble's Settings, **Take the tour** / **Not now**). | The macro library | Captured (2026-12-27) |
+| 31 | `starter-library.png` | The library on a first run, after **Not now** in the welcome: the **Examples** folder open with Basics, Placeholders and Filters (and Filters' two sub-folders) expanded, one example macro (e.g. Two channels) selected in the editor. Basics now has **Welcome (random)** with its `[random (3)]` tag (2026-12-06). | Quick start guide, The macro library | Captured (2026-12-27) |
+| 24 | `library-german.png` | The library window in German (pick **Deutsch**), with a macro selected so the editor shows. | Languages | Captured (2026-12-27) |

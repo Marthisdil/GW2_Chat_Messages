@@ -1,0 +1,17 @@
+{"format": 2, "lang": "de", "listed_at": 1798329600,
+ "listed": [18, 38, 50, 929, 973, 987, 1043, 1155, 1465, 1478, 1482, 1483, 1485],
+ "maps": [
+  {"id": 18, "name": "Götterfels", "region_name": "Kryta"},
+  {"id": 38, "name": "Ewige Schlachtfelder", "region_name": "Welt gegen Welt"},
+  {"id": 50, "name": "Löwenstein", "region_name": "Kryta"},
+  {"id": 929, "name": "Der Kronpavillon", "region_name": "Kryta"},
+  {"id": 973, "name": "Die Evakuierung von Löwenstein", "region_name": "Kryta"},
+  {"id": 987, "name": "Löwenstein: Ehrengäste", "region_name": "Kryta"},
+  {"id": 1043, "name": "Güldener Talkessel", "region_name": "Herz von Maguuma"},
+  {"id": 1155, "name": "Flugplatz von Löwenstein", "region_name": "Kryta"},
+  {"id": 1465, "name": "Pavillon der Tausend Meere", "region_name": "Cantha"},
+  {"id": 1478, "name": "Die Schlacht um Löwenstein (privater Einsatztrupp)", "region_name": "Kryta"},
+  {"id": 1482, "name": "Die Schlacht um Löwenstein (öffentlich)", "region_name": "Kryta"},
+  {"id": 1483, "name": "Erinnerungen an das alte Löwenstein", "region_name": "Kryta"},
+  {"id": 1485, "name": "Alter Löwenhof", "region_name": "Kryta"}
+ ]}

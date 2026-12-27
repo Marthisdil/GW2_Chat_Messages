@@ -1,0 +1,18 @@
+# docs/screenshots.md #44
+screen 1920 1200
+scale 1.5
+setup "1. First run and updates"
+load
+wait 1000
+place "Chat Messages" 60 50 1060 690
+place "chatmsg_welcome" 540 250
+click "Examples" in "##tree"
+park
+expect "Welcome to Chat Messages"
+expect "Your library starts with an Examples folder"
+expect "Get packs..."
+expect "Take the tour"
+expect "Not now"
+expect "New items go into: Examples"
+texts
+shot welcome.png pad 12 "Chat Messages"
