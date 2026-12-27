@@ -98,8 +98,7 @@ its sub-folders.
 
 ![Folders with filter tags in the library, one dimmed, with its "Where it's active"](../images/folder-filters.png)
 
-<!-- screenshot: filter-never-active.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the warning that a macro can't be active anywhere.*
+![The warning that a macro can't be active anywhere](../images/filter-never-active.png)
 
 ## Sharing a hotkey
 

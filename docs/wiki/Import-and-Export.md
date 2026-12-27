@@ -188,8 +188,7 @@ are never merged into yours. Importing never opens a box and never sends anythin
 library puts its scheduled macros in a folder of the same name under Scheduled. A version of the addon
 that's older than this feature can't read such a file.
 
-<!-- screenshot: import-scheduled.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the preview of a file with scheduled macros.*
+![The preview of a file with scheduled macros](../images/import-scheduled.png)
 
 ## Importing from Blish HUD
 
@@ -255,8 +254,7 @@ is undone too. The button stays until you click **Dismiss**, import again, or un
 Every save also keeps the previous version as `macros.json.bak` (see
 [Files and data](Files-and-Data)).
 
-<!-- screenshot: undo-import.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the message after an import, with Undo import.*
+![The message after an import, with Undo import](../images/undo-import.png)
 
 ## Limits
 

@@ -1,0 +1,52 @@
+{
+  "format": 3,
+  "kind": "export",
+  "root": {
+    "children": []
+  },
+  "scheduled": {
+    "children": [
+      {
+        "type": "folder",
+        "name": "Thursdays",
+        "children": [
+          {
+            "type": "macro",
+            "name": "Guild missions",
+            "lines": [
+              {
+                "channel": "guild1",
+                "message": "Guild missions start in 15 minutes."
+              }
+            ],
+            "schedule": {
+              "kind": "at",
+              "at": "19:15",
+              "days": [
+                "thu"
+              ],
+              "sound": "file:horn.wav"
+            }
+          },
+          {
+            "type": "macro",
+            "name": "Squad advert",
+            "lines": [
+              {
+                "channel": "map",
+                "message": "Open squad for the world bosses, join in!"
+              }
+            ],
+            "schedule": {
+              "kind": "every",
+              "every_min": 15,
+              "from": "19:30",
+              "to": "22:00",
+              "days": "daily"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

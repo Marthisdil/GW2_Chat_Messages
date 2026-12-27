@@ -1,0 +1,14 @@
+# docs/screenshots.md #134
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open settings
+place "chatmsg_settings" 40 40 640 430
+click "Restore"
+wait 1500
+click "Restore..." nth 1
+wait 500
+park
+shot restore-confirm.png pad 12 "Restore this backup?"

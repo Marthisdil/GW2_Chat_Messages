@@ -170,8 +170,7 @@ Like searching, it turns off dragging and **Move up** / **Move down** while tick
 
 ![The library while searching, with a highlighted match](../images/search.png)
 
-<!-- screenshot: only-active-here.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the tree with Only active in ticked.*
+![The tree with Only active in ticked](../images/only-active-here.png)
 
 ## Right-click menu
 
@@ -211,8 +210,7 @@ Right-click any item in the tree for:
 
 ![The right-click menu of a folder](../images/tree-context-menu.png)
 
-<!-- screenshot: macro-context-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the right-click menu of a macro.*
+![The right-click menu of a macro](../images/macro-context-menu.png)
 
 ![The Move to... window](../images/move-to.png)
 
@@ -267,8 +265,7 @@ The trash bin is never exported, and isn't imported from someone else's `macros.
 
 ![The trash bin opened, with an item selected](../images/trash-bin.png)
 
-<!-- screenshot: trash-restore.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the question where a restored item goes when its folder is gone.*
+![The question where a restored item goes when its folder is gone](../images/trash-restore.png)
 
 ## How the library is ordered
 
@@ -410,8 +407,7 @@ The window remembers where you put it and how big it was.
 
 ![The gear in the library's toolbar, and the Settings window](../images/settings-window.png)
 
-<!-- screenshot: licences.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Licences window.*
+![The Licences window](../images/licences.png)
 
 ## Text size
 

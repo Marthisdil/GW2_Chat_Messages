@@ -1,0 +1,14 @@
+# docs/screenshots.md #136
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Expand all"
+click "Only active in" partly
+wait 500
+park
+expect "active here" partly
+shot only-active-here.png at 40 40 430 640

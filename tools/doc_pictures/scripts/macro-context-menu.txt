@@ -1,0 +1,13 @@
+# docs/screenshots.md #135
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Collapse all"
+click "Guild" in "##tree" left
+rightclick "Guild missions" partly in "##tree"
+wait 400
+shot macro-context-menu.png pad 6 "Chat Messages"

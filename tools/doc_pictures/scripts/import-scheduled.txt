@@ -1,0 +1,18 @@
+# docs/screenshots.md #132
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+file "imports/Guild evenings.json" "../files/guild-evenings.json"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Collapse all"
+click "Import and export"
+click "Import..."
+wait 700
+place "Import macros" 100 40 800 880
+click "Guild evenings.json"
+wait 700
+park
+shot import-scheduled.png pad 6 "Import macros"

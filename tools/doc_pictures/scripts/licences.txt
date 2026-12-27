@@ -1,0 +1,14 @@
+# docs/screenshots.md #141
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open settings
+place "chatmsg_settings" 40 40 640 760
+click "Look and language"
+wait 300
+click "Licences"
+wait 500
+park
+shot licences.png pad 6 "###chatmsg_licences"
