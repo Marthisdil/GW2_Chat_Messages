@@ -1,0 +1,21 @@
+# docs/screenshots.md #81
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Meta trains" partly in "##tree" left
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+rightclick "Boss pull" partly in "##tree"
+click "Move to chain..."
+wait 300
+place "chatmsg_moveto" 780 60 460 470
+click "Meta formups" partly in "chatmsg_moveto"
+park
+expect "Move"
+expect "Cancel"
+shot move-to-chain.png pad 10 "chatmsg_moveto"

@@ -54,8 +54,7 @@ on, group 1 needs no fresh addon folder.
 
 `tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
 script for each (`tools/doc_pictures/README.md`; owner, 2026-12-26: the trial's look is fine, so the
-rest is made this way, one group at a time). Group 2 is done, but for `move-to-chain.png`: the
-window hides its own buttons once a chain is picked, so it waits for that fix. The results land in
+rest is made this way, one group at a time; group 2 is done). The results land in
 `build\doc_pictures\out\`: compare them with their rows below before copying them to
 `docs\images\`. When a screen changes, run its script again instead of taking the picture by hand.
 The game's chat and Nexus' own windows can't be taken this way, and are never made up.
@@ -92,7 +91,6 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 81 | `move-to-chain.png` | With **Advanced options** off: right-click a library macro > **Move to chain...**: the window titled **Move to chain...**, its first line naming the macro, **Chains** with `Meta trains` and its chains listed (each marked "(chain)"), `Meta formups` picked (highlighted) and the loss lines above **Move** / **Cancel**. | Chained macros | Needed |
 
 ### 3. The macro editor
 
@@ -286,3 +284,4 @@ its row goes back to **Needed** in the list above.
 | 73 | `quick-menu-window.png` | With **Advanced options** off (the same with it on): the quick menu window opened by its key over the game: the thin strip at the top, **Keep it here** (unticked) and the addon's name, the empty search box, **Favourites** (one favourite folder opened in place, indented under it), and in the folders below one folder opened in place with a sub-folder open inside it (rows indented like the library tree), **Open macro library** at the bottom. The mouse over the strip so its "Drag to move the menu." tooltip shows. Crop to the window and a little of the game around it. | Sending macros | Captured (2026-12-26) |
 | 110 | `scheduled-box-due.png` | With **Advanced options** off (the same with it on): the same box when it's due (set it to every 1 minute first): the gold border, "due 7:45 pm", the gold **Send** button, **Skip** and **Cancel**. Wait until the border's pulse is over, so it's bright. Same crop. | Scheduled macros, Quick start guide | Captured (2026-12-26) |
 | 117 | `scheduled-sound-macro.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, with a sound of its own: **Play a sound when it's due** ticked, its list open under **Default (...)** with **Tada** picked, **Play** and **Use General's** beside it. Crop to the **Schedule** section. | Scheduled macros | Captured (2026-12-26) |
+| 81 | `move-to-chain.png` | With **Advanced options** off: right-click a library macro > **Move to chain...**: the window titled **Move to chain...**, its first line naming the macro, **Chains** with `Meta trains` and its chains listed (each marked "(chain)"), `Meta formups` picked (highlighted) and the loss lines above **Move** / **Cancel**. | Chained macros | Captured (2026-12-26) |
