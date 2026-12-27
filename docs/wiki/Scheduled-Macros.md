@@ -112,8 +112,7 @@ Open it with **Open box**: the button in the macro's editor, or the entry in its
 [quick menu](#quick-menu-search-and-new--button) and **New** > **Button** open it too. **Opening a box
 never sends.** Each macro has its own box, and you can have several open.
 
-<!-- screenshot: scheduled-box-ready.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a box with its Start button.*
+![A box with its Start button](../images/scheduled-box-ready.png)
 
 What it shows:
 
@@ -124,8 +123,7 @@ What it shows:
 | **Waiting** | Small, "next in 14:58" | |
 | **Due** | A gold border, "due 7:45 pm" and a big gold **Send** | **Send** sends the macro, then it waits for the next one. |
 
-<!-- screenshot: scheduled-box-waiting.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the small box counting down to the next message.*
+![The small box counting down to the next message](../images/scheduled-box-waiting.png)
 
 ![A due box with its gold border and Send button](../images/scheduled-box-due.png)
 
@@ -304,8 +302,7 @@ schedule or the box.
 - **New** > **Button** lists them too: picking one opens its box and selects the macro.
 - The library's [search](The-Macro-Library#search) finds them like any macro.
 
-<!-- screenshot: quick-menu-scheduled.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu's Scheduled row open.*
+![The quick menu's Scheduled row open](../images/quick-menu-scheduled.png)
 
 ## Send log
 

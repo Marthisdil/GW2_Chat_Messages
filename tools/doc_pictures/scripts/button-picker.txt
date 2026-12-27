@@ -1,0 +1,18 @@
+# docs/screenshots.md #78
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+load
+open library
+place "Chat Messages" 40 40 700 600
+click "New"
+wait 200
+click "Button"
+wait 300
+type "ready"
+wait 300
+park
+expect "(has a button)"
+texts
+shot button-picker.png pad 6 "Chat Messages"

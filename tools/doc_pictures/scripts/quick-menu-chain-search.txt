@@ -1,0 +1,17 @@
+# docs/screenshots.md #91
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+move at 200 100
+open menu
+wait 300
+click "Search (arrows pick" partly
+type "tarir"
+wait 400
+park
+texts
+shot quick-menu-chain-search.png pad 40 "chatmsg_quickmenu"

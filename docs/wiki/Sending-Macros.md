@@ -231,11 +231,9 @@ Recently sent only shows macros that are active where you are. Both lists show e
 its folders in brackets, and deleted macros drop out. A macro you export or import isn't a favourite (or pinned) on the other side:
 favourites are your own.
 
-<!-- screenshot: quick-menu-favourites.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu with Favourites and Recently sent above the folders.*
+![The quick menu with Favourites and Recently sent above the folders](../images/quick-menu-favourites.png)
 
-<!-- screenshot: quick-menu-pinned.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu with pinned favourites, and the right-click menu on one.*
+![The quick menu with pinned favourites, and the right-click menu on one](../images/quick-menu-pinned.png)
 
 <!-- screenshot: pinned-settings-list.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the settings' list of pinned favourites, with a row being dragged.*
@@ -249,8 +247,7 @@ window and in the right-click menu, click the box first to type. The box is
 empty again each time the menu opens. While you type in it, your keys (arrows and Enter included)
 go to the box, never to the game.
 
-<!-- screenshot: quick-menu-search.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu with a search typed and its flat result list.*
+![The quick menu with a search typed and its flat result list](../images/quick-menu-search.png)
 
 **Chains found by search:** the search also finds your [chains](Chained-Macros) by their **name
 only**. They're listed under a **Chains** heading after the matching macros. **Enter never sends a
@@ -292,8 +289,7 @@ or open a folder's list, without opening the library or a menu.
   one that has a button never makes a second one, and shows the buttons again if they're all
   hidden. Either way the library then selects that item, so you can see its ticked box.
 
-<!-- screenshot: button-picker.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the New > Button picker with a search typed and one item marked "has a button".*
+![The New > Button picker with a search typed and one item marked "has a button"](../images/button-picker.png)
 
 - **Look:** a macro's button has a thin bar in its first line's channel colour, then the macro's
   name (cut with "..." if it's long: the tooltip shows it in full). A folder's button has a small
@@ -355,11 +351,9 @@ button to send it. It can be moved, locked and hidden like an on-screen button, 
 On-screen buttons aren't an [advanced option](Advanced-Options): they work the same with
 **Advanced options** on or off. Exports leave them out.
 
-<!-- screenshot: screen-buttons.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a few on-screen buttons over the game: a macro's with its channel bar and grip, a locked one, a folder's, and a faded one, with a tooltip.*
+![A few on-screen buttons: a macro's with its channel bar and grip, a locked one, a folder's, and a faded one, with a tooltip](../images/screen-buttons.png)
 
-<!-- screenshot: screen-button-folder.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a folder button's window open beside it, with a sub-folder opened in place.*
+![A folder button's window open beside it, with a sub-folder opened in place](../images/screen-button-folder.png)
 
 ## One at a time
 

@@ -1,0 +1,15 @@
+# docs/screenshots.md #84
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting scheduled_boxes "[]"
+load
+drag at 776 571 to at 1000 900 # Meta formups, by its grip
+drag at 776 411 to at 208 512 # Example: Battle in Tarir, by its grip
+move "Next >" nth 1
+wait 700
+pointer on
+expect "Nothing is sent."
+texts
+shot chain-window-next-tooltip.png at 160 461 929 407

@@ -1,0 +1,8 @@
+# docs/screenshots.md #108
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+load
+park
+expect "every 15 min"
+shot scheduled-box-ready.png pad 40 "Squad advert"

@@ -1,0 +1,21 @@
+# docs/screenshots.md #22
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+move at 200 100
+open menu
+wait 300
+click "Search (arrows pick" partly
+type "guild"
+wait 300
+key down
+wait 200
+move "Whisper a guildmate" partly
+wait 700
+pointer on
+expect "/w"
+texts
+shot quick-menu-search.png pad 40 "chatmsg_quickmenu"

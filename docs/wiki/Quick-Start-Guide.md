@@ -97,8 +97,7 @@ You can also use **New** > **Button** in the library to pick a macro or folder f
 
 ![The Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked](../images/quick-start-favourite-button.png)
 
-<!-- screenshot: screen-buttons.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a few on-screen buttons over the game.*
+![A few on-screen buttons](../images/screen-buttons.png)
 
 More: [Favourites](Sending-Macros#favourites-and-recently-sent),
 [On-screen buttons](Sending-Macros#on-screen-buttons).
@@ -116,8 +115,7 @@ a meta event. Nothing in it is sent by itself.
 A finished chain, **Example: Battle in Tarir**, comes with the examples: open it under **Chains**
 at the bottom of the tree.
 
-<!-- screenshot: chain-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the chain window for Example: Battle in Tarir on step 2/6.*
+![The chain window for Example: Battle in Tarir on step 2/6](../images/chain-window.png)
 
 More: [Chained macros](Chained-Macros).
 

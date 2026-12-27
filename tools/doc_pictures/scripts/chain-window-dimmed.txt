@@ -1,0 +1,14 @@
+# docs/screenshots.md #86
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+load
+drag at 776 571 to at 1000 900 # Meta formups, by its grip
+drag at 776 411 to at 208 512 # Example: Battle in Tarir, by its grip
+move "Pylons: split up" by 102 0
+wait 700
+pointer on
+expect "Not set for this map or game mode"
+texts
+shot chain-window-dimmed.png at 160 461 886 403
