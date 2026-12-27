@@ -164,7 +164,7 @@ current build.
 | 39 | M. Text size | 4 | Nothing. | Done: M1 to M5 passed (`44fe326`, 2026-12-13). | Done |
 | 40 | Q. Languages | 4 | Nothing (Q6 to Q9 build on each other). | Q1 to Q5 and Q8 passed (`44fe326`, in Done). Q6, Q7 and Q9 not run yet. | Can wait |
 | 41 | AA. Folder colours and Pie UI's colours | 4 | A3's `Test` folder and a second folder. AA3 and AA4: [Pie UI](https://github.com/PieOrCake/pie_ui) installed (AA2 runs without it first). Advanced options off, then on. All new (2026-12-04). | AA1 and AA2 passed (`44fe326`, in Done). AA3 and AA4 (with Pie UI) not run yet. | Can wait |
-| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 needs a re-test** with any build from `e88c452` on (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). The fail noted with `8f37fc8` was that same `05e35d1` mark, repeated in the later report: AC4 hasn't been run since the fix. AC5 and AC6 not run yet. | Can wait |
+| 42 | AC. Settings tabs and tooltips | 4 | Nothing. AC1: Pie UI for one point (or skip it), Advanced options off, then on. AC3: the game's Interface Size and mouse contrast changed (put back at the end). AC4: a backup and a safety copy. AC5: the biggest Text size, a short window, a backup and a pinned favourite. AC6: a macro; Advanced options off, then on. AC1 to AC4 new 2026-12-04, AC5 new 2026-12-17, AC6 new 2026-12-23. | AC1 to AC3 passed (`44fe326`, in Done). **AC4 needs a re-test** with any build from `e88c452` on (failed with `05e35d1`: "Safety copy" always on two lines; fixed 2026-12-18). The fail noted with `8f37fc8` was that same `05e35d1` mark, repeated in the later report: AC4 hasn't been run since the fix. It must also show the dates on one line on Nexus' options page (fixed 2026-12-27). AC5 and AC6 not run yet. | Can wait |
 | 45 | AT. Special character window | 4 | A3's `Say` and `Two`, your home instance, not in a party. AT3: the smallest and the biggest Text size. AT5: a second addon with text in Nexus' font, or Nexus' own options. AT6: Advanced options on. All new (2026-12-23). | Done: AT1 to AT6 passed (`81c6e37`, 2026-12-24). | Done |
 | - | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
 
@@ -2103,7 +2103,7 @@ log mentioning Pie UI or `Chat Messages`.
 
 New, 2026-12-04 (AC5 2026-12-17). AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
 
-**AC4. Restore tab columns.** *(re-test, 2026-12-18: "Safety copy" never fit on one line with `05e35d1`; fixed)* Needs at least one backup and one safety copy
+**AC4. Restore tab columns.** *(re-test, 2026-12-27: each date broke over two lines on Nexus' options page; fixed)* Needs at least one backup and one safety copy
 (session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
 the Settings window narrow, then slowly wider. The last column is just as wide as the
 **Restore...** button. Widening the window first widens **Type**, until "Safety copy" fits on
@@ -2111,6 +2111,8 @@ one line; only then does blank space grow after the button. Making it narrow aga
 blank space first, then **Type** (it wraps between words while there's room for a word). The
 columns never flicker while you hold the window still. Try the smallest Text size, German,
 French and Spanish (session Q), and **Advanced options** on: the same.
+Then open the addon's page in Nexus' options, **Restore** tab: every date and time is on one line, also
+with Nexus' own font (**Text size** as Nexus has it).
 **AC5. The tabs stay at the top.** *(new, 2026-12-17; six tabs since 2026-12-22)* With **Advanced options** off, at the
 biggest **Text size**, open the Settings window (the gear) and make it short, so the **General**
 tab doesn't fit. Scroll down with the mouse wheel and by dragging the scroll bar: only the tab's

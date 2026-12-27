@@ -15594,6 +15594,9 @@ namespace
             {
                 ImGui::PushID(r.Name.c_str());
                 ImGui::TableNextRow();
+                // No wrapping up to Type: a column that sizes to its cells never grows past its title
+                // when they wrap, and a date is wider than "Date (UTC)" in some fonts.
+                ImGui::PushTextWrapPos(-1.0f);
                 ImGui::TableNextColumn();
                 ImGui::TextUnformatted(Backups::DateText(r.When).c_str());
                 if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", r.Name.c_str());
@@ -15610,6 +15613,7 @@ namespace
                 }
                 ImGui::TableNextColumn();
                 if (it != s_BackupInfos.end() && it->second.Ok) ImGui::Text("%zu", it->second.Macros);
+                ImGui::PopTextWrapPos();
                 ImGui::TableNextColumn();
                 if (typeAvail < 0.0f) typeAvail = ImGui::GetContentRegionAvail().x;
                 ImGui::TextUnformatted(r.Kind == Backups::EKind::Backup ? T("Backup") : T("Safety copy"));
