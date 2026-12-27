@@ -54,7 +54,10 @@ namespace PackUpdate
         bool Ticked       = false; // change it with SetTick
         bool LinkFile     = false; // the player's is linked to a text file, which the update would write to
         bool TooDeep      = false; // its folder would be nested too deep: it can't be ticked
-        bool TakeCooldown = false, TakeSchedule = false; // Updated, YouChanged: the pack's goes in too
+        // Updated, YouChanged: the pack's goes in too, when the player hadn't changed theirs. TakeSchedule never brings its
+        // sound: that's TakeSound.
+        bool TakeCooldown = false, TakeSchedule = false, TakeSound = false;
+        bool TakesAny() const { return TakeCooldown || TakeSchedule || TakeSound; }
 
         bool Adds() const { return Kind == EKind::New || Kind == EKind::YouDeleted; }
         bool Removes() const { return Kind == EKind::TakenOut || Kind == EKind::TakenOutChanged; }
@@ -107,7 +110,7 @@ namespace PackUpdate
 
     struct Done
     {
-        std::vector<uint64_t> Changed; // the player's macros that have other contents now
+        std::vector<uint64_t> Changed; // the player's macros that have other contents now, for their open boxes: not for another sound
         size_t                Count = 0; // rows applied
         bool                  Ok = true; // false: something ticked couldn't be done (it changed since the plan was made)
     };

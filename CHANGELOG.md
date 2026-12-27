@@ -21,9 +21,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - The addon goes online for this only when you open the window, check for updates, get or update a pack,
     or connect a folder.
 - **Read a macro's lines before you import it:** point at it in the import preview, for every import.
+- **A sound for each scheduled macro.** Its **Schedule** section has **Play a sound when it's due**: turn it
+  on or off for that macro, and pick a sound, so you can tell by ear which one is due. Until you do, it
+  follows **Settings** > **General** > **Scheduled macros**.
+- **Choose the sound and its volume.** The General tab now has a **Default sound** (Windows' default, or
+  Chimes, Ding, Tada, Notify, Calendar, Message, Alarm or Ring), a **Volume**, and **Play** to hear it.
 
 ### Changed
 - The first-run welcome says where to find ready-made macros.
+- The scheduled macros' sound now belongs to the game in Windows' volume mixer, not to "System Sounds". The
+  game's own volume sliders still don't change it.
 
 ### Fixed
 - The name box (**New** > **Macro**, **Folder**, **Chained macro** or **Scheduled macro**, and **Rename**) didn't

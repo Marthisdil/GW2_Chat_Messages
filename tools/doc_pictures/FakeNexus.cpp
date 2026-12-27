@@ -2,6 +2,7 @@
 #include "FakeNexus.h"
 
 #include <windows.h>
+#include <mmsystem.h>
 #include <shellapi.h>
 #include <shlobj.h>
 #include <winhttp.h>
@@ -195,6 +196,7 @@ namespace
     BOOL  WINAPI NoCursor(CURSORINFO*) { return FALSE; }
     int   WINAPI NormalCursor(int) { return 32; } // asked for the cursor's size only
     BOOL  WINAPI NoBeep(UINT) { return TRUE; }
+    MMRESULT WINAPI NoSpeakers(LPHWAVEOUT, UINT, LPCWAVEFORMATEX, DWORD_PTR, DWORD_PTR, DWORD) { return MMSYSERR_NODRIVER; }
     BOOL  WINAPI NoMessage(HWND, UINT, WPARAM, LPARAM) { return FALSE; }
 
     // Puts aOurs in the place of a function the addon imports by name. False if it doesn't import it.
@@ -237,6 +239,7 @@ namespace
             {"GetCursorInfo", reinterpret_cast<void*>(NoCursor)},
             {"GetSystemMetrics", reinterpret_cast<void*>(NormalCursor)},
             {"MessageBeep", reinterpret_cast<void*>(NoBeep)},
+            {"waveOutOpen", reinterpret_cast<void*>(NoSpeakers)},
             {"PostMessageW", reinterpret_cast<void*>(NoMessage)},
         };
         for (const auto& g : guards)

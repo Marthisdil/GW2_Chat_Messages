@@ -552,7 +552,7 @@ namespace ScreenshotMode
         s[OnScreenButtons::kSetting]        = buttons.ToJson();
         s[OnScreenButtons::kShownSetting]   = true;
         s[ScheduleBoxes::kSetting]          = std::move(boxes);
-        s[ScheduleBoxes::kSoundSetting]     = false;
+        s[Sound::kOnSetting]                = false;
         s[ChainSteps::kSetting]             = steps.ToJson();
         s[EditorLayout::kSetting]           = EditorLayout::ToJson(sections);
         s["backups"]                        = Backups::ToJson(backups);

@@ -433,14 +433,17 @@ namespace MacroTree
                                            n.Name.c_str()));
                     return;
                 }
-                bool problem = false;
-                n.Schedule = Schedule::FromJson(*it, &problem);
+                bool problem = false, soundProblem = false;
+                n.Schedule = Schedule::FromJson(*it, &problem, &soundProblem);
                 if (problem)
                 {
                     Warn(Localization::Fmt(TR("Macro \"%s\": its schedule isn't valid and was removed. Set it again in the library."),
                                            n.Name.c_str()));
                     return;
                 }
+                if (soundProblem)
+                    Warn(Localization::Fmt(TR("Macro \"%s\": its sound isn't valid and was removed. It uses the one from the settings."),
+                                           n.Name.c_str()));
                 n.Schedule.Extra = KeepExtra(*it, Schedule::FieldsOf(n.Schedule.Kind), &n.Name);
             }
 
@@ -679,6 +682,7 @@ namespace MacroTree
         if (aNode.Extra) return true;
         if (HasUnknownColour(aNode)) return true;
         if (aNode.Schedule.Extra || aNode.Schedule.Kind == Schedule::EKind::Unknown) return true;
+        if (aNode.Schedule.IsSet() && aNode.Schedule.Sound.Use == Sound::EUse::On && Sound::IsNewer(aNode.Schedule.Sound.Name)) return true;
         for (const Line& l : aNode.Lines)
             if (l.Extra || !l.UnknownChannel.empty()) return true;
         for (const auto& c : aNode.Children)

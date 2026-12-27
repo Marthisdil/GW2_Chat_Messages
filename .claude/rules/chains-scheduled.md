@@ -1,7 +1,7 @@
 ---
 paths:
-  - "src/{ChainSteps,Schedule,ScheduleBoxes,MacroTree}.*"
-  - "tests/{Chain,ChainSteps,Schedule,ScheduleBoxes,Scheduled}Tests.cpp"
+  - "src/{ChainSteps,Schedule,ScheduleBoxes,Sound,SoundPlayer,MacroTree}.*"
+  - "tests/{Chain,ChainSteps,Schedule,ScheduleBoxes,Scheduled,Sound,SoundPlayer}Tests.cpp"
   - "src/Ui.cpp"
 ---
 
@@ -25,8 +25,8 @@ paths:
   something (`DrawSectionMovePopup`, for chains too).
 - `src/ScheduleBoxes.*`: the boxes of scheduled macros (`docs/design.md`, "Scheduled macros", "As built:
   the boxes"): the open boxes (`List`), their runs, turns and states (`Tick`, once a second), what Skip
-  and Cancel do, the events for the send log, `"scheduled_boxes"` (an untrusted input) and
-  `"scheduled_sound"`, the texts (`When`) and when a press counts (`PressGuard`). The time (`Now`) and the
+  and Cancel do, the events for the send log, `"scheduled_boxes"` (an untrusted input),
+  the texts (`When`) and when a press counts (`PressGuard`). The time (`Now`) and the
   zone's offset come in from outside. **It can't send, and a turn is used up only by
   `SendEnded(sent)`, Skip, or passing.** `Restart` begins an open box again where it is (a pack's update changed its macro) and logs
   nothing. No Nexus, ImGui or windows.h dependency. Tested by
@@ -34,3 +34,14 @@ paths:
   `DragButtonWindow` with the on-screen buttons), steps them (`StepBoxes`) and acts on a click
   (`ApplyBoxAct`: the only place that may use `ESendFrom::Box` and `BoxStart`); opening one always goes
   through `OpenBox`, which never sends.
+- `src/Sound.*`: the scheduled macros' sounds (`docs/design.md`, "Sounds for scheduled macros"): the names
+  they're saved under (ids that never change, or `file:` and a file name), a macro's choice (`Choice`: as in General, on, off) and
+  its `"sound"` field, General's three settings, which sound plays (`Resolve`), one sound for boxes due together
+  (`Spacing`), the WAV reader with its limits and the volume. Names and files are untrusted inputs: **a name never becomes a path**, and
+  a wrong one costs only the sound, never the schedule. No Nexus, ImGui or windows.h dependency. Tested by `tests/SoundTests.cpp`.
+- `src/SoundPlayer.*`: the thread that plays them, the only place that uses `waveOut`, Windows' sound files and the
+  registry's default sound. Everything but `Shutdown` returns at once, so the render thread may call it. One sound at a time: a new
+  one replaces the one before. `Shutdown` runs right after `Ui::Shutdown`. No Nexus or ImGui dependency (the log
+  comes in with `SetLog`). Tested by `tests/SoundPlayerTests.cpp` with made-up files and a made-up device. `Ui.cpp`: `DrawSoundPicker` (both lists and
+  **Play**), `DrawScheduleSound` (a macro's row) and `DrawScheduledSoundOption` (General's). **A changed sound never ends
+  a run** (`Schedule::SameTimes` leaves it out, and a pack's update doesn't restart a box for it), and nothing here sends or skips a turn.

@@ -27,6 +27,7 @@
 #include "PerfRecorder.h"
 #include "PieUi.h"
 #include "Sender.h"
+#include "SoundPlayer.h"
 #include "Storage.h"
 #include "SymbolFont.h"
 #include "TextInput.h"
@@ -124,6 +125,7 @@ namespace
         Languages::AddNexusText(kChainNextKeybind, kChainNextName);
         Languages::AddNexusText(kShortcutTooltip, kShortcutTooltip); // in case Nexus translates the tooltip by its text
         Languages::Init(); // before Ui, whose text it translates
+        SoundPlayer::SetLog([](const std::string& aLine) { LogF(LOGL_WARNING, "%s", aLine.c_str()); });
         Ui::Init();
         Sender::Init();  // its WndProc hook only reacts to our own private message
         Hotkeys::Init(); // its WndProc hook only reads key presses, never blocks them
@@ -195,6 +197,7 @@ namespace
         GameCursor::Shutdown(); // no frame draws any more: stops and joins the cursor thread
         Sender::Shutdown(); // joins the send thread, then removes the WndProc hook
         Ui::Shutdown();     // saves pending changes
+        SoundPlayer::Shutdown(); // after Ui: nothing asks for a sound any more. Ends one that plays, joins its thread
         Languages::Shutdown(); // after Ui: nothing draws translated text any more
         PackFetch::Shutdown(); // stops a pack library download at once, joins its thread
         MapNames::Shutdown(); // stops its lookup thread, saves maps.json

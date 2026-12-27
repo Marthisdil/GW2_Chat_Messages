@@ -55,6 +55,17 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      `ApplyBoxAct` in `Ui.cpp` may use `ESendFrom::Box` and `BoxStart`**, for a click that passed
      `OnScreenButtons::PressStartedIn` and `ScheduleBoxes::PressGuard`: report any path from a timer,
      a restart, a map or library change, an import or a setting to `SendMacro`.
+   - **Sounds** (since 2026-12-27, `src/Sound.*`; `"sound"` in a schedule, so in `macros.json`, exports,
+     share codes and packs, and `"scheduled_sound_name"` and `"scheduled_sound_volume"` in `settings.json`):
+     check that `Sound::ValidName` takes only a short plain id, or `file:` and a plain `.wav` file name (no
+     folder, drive, stream, wildcard or control character); that a wrong one costs only the sound; and that
+     **a name never becomes a path**: `src/SoundPlayer.cpp` opens only the fixed files of `WindowsSounds()` in Windows' Media folder,
+     and the player's own registry value for Windows' default sound when it's on a drive. A `file:` name opens nothing.
+   - **WAV files** (since 2026-12-27, `Sound::ReadFormat` and `ReadWave`): check that every size in the file is compared
+     with the bytes there are before it's used, in 64 bits; that the limits (6 MB, 10 seconds, 1,000
+     chunks, 8,000 to 96,000 Hz, one or two channels, 16 or 24 bit) hold before anything is reserved for the samples;
+     and that nothing is read past the end. `SoundPlayer` runs on its own thread: check that the samples
+     outlive the device's use of them, and that `Shutdown` closes the device and joins the thread before the DLL goes.
 2. **File paths:**
    - Link files (`src/LinkSync.*`): the user may type an absolute path (allowed), but no path may
      come from an imported file.
