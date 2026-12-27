@@ -93,7 +93,8 @@ scheduled macro and used its box the same day, and it worked as expected. **AU**
 **Can wait** and are still to run in full.
 
 **AW** (Get packs, new 2026-12-26) is **Before** for the release that ships it: it goes online and puts
-other people's macros into your library.
+other people's macros into your library. **A8** (typing as soon as the name box opens, new 2026-12-26) is
+**Before** for the release that ships its fix: it's about where typed letters go.
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -121,7 +122,7 @@ current build.
 | 4 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
 | 5 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | Done: AJ13 to AJ16 passed (`11a9624`, 2026-12-24; AJ15's step with the Chat key unbound skipped), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
 | 6 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
-| 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18). | Done |
+| 7 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. A8 (new, 2026-12-26): a build with the name box fix, and a fresh game start for each of its two parts. | A8 not run yet. A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18), all in Done. | Before |
 | 8 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
 | 9 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
 | 10 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
@@ -283,11 +284,26 @@ and nothing goes missing in the game afterwards. Use your home instance. A typin
 Every AK check passed (AK1 to AK5 with `44fe326`, 2026-12-13): their text is in
 [Done](#done-passed-checks).
 
-### A. Loading and the library
+### A. Loading and the library (before release)
 
 A1, A1b, A3 to A6 passed (`95b3a16`), A7 with `24b8ded` and A2 with `05e35d1` (its re-test after
 the A-Z order): their text is in [Done](#done-passed-checks). A2 and A3 make the `Test` folder and
-macros the other sessions use.
+macros the other sessions use. A8 is new (2026-12-26).
+
+**A8. Typing as soon as the name box opens.** The fault only shows the first time the box opens after a
+start, so don't open it before this. Don't click in any box here.
+- Start the game, open the library, **New** > **Macro** and type `First` straight away: it replaces "New
+  macro", and no letter reaches the game (no window opens, your character doesn't move). Enter makes the
+  macro, and typing goes on in its message box.
+- **New** > **Macro** again, type `First`, Enter: the error says the name is taken. **OK**, and type `Second`
+  straight away: it goes into the name box. Enter.
+- **New** > **Folder**, untick **WvW** and press W: no letter goes into the name box. **Cancel**,
+  close the library and walk with your keys: they work as always.
+- Restart the game. Right-click `First` > **Rename** and type `Third` straight away: it replaces the old
+  name. Enter.
+- **New** > **Button** and type `thi` straight away: it goes into the search box and `Third` is listed.
+  Escape clears the box, Escape again closes the list. Do it once more: the same.
+- Delete `Second` and `Third`.
 
 ### B. Sending: does the game take our keys? (most important)
 
@@ -2069,6 +2085,7 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
 AG6 (what each Alt code gave):
+A8 (did a letter reach the game?):
 X19
 L2 (did the game freeze?):
 W1

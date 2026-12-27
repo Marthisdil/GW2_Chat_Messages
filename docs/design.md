@@ -1734,7 +1734,7 @@ off and on. (**Chained macro** was greyed here until 2026-12-16; it's on since c
     selected"). See "Chained macros", "Sending". It was greyed before.
 - **The picker** (`##button_picker`, a pop-up; since 2026-12-16 it also lists **Chains** after the
   library: see "Chained macros", "Sending"): "Put a button on the screen for:", a search box
-  (focused when it opens), and a list of the library's folders and macros in the library's
+  (focused when it opens: `FocusNextBox`, below), and a list of the library's folders and macros in the library's
   order, every folder open, indented by level, folders in their colour; the trash bin is left
   out (it isn't in the tree). The search uses the library's rules (`Search::Run` with the shared
   fold cache: name, line text, whisper recipient, hotkey, note; a match shows the folders above
@@ -1742,6 +1742,12 @@ off and on. (**Chained macro** was greyed here until 2026-12-16; it's on since c
   button on the screen** box is ticked says "(has a button)". **Cancel**, Escape or a click
   outside closes it. While every button is hidden (the "Show/hide on-screen buttons" switch), a
   grey line says picking one shows them again.
+- **The keyboard in a pop-up's box** (`FocusNextBox`, 2026-12-26; the name pop-up and the picker): Dear
+  ImGui only measures a pop-up in its first frame, with no room for the box yet, and drops a
+  `SetKeyboardFocusHere` made then. The name pop-up lost it at its first opening after a load, the picker
+  at every one (a plain pop-up is measured again each time). So it's asked each frame until the box has the
+  keyboard, for 5 frames at most, and only while the pop-up is drawn: it never takes the keyboard back
+  later, or while the pop-up is closed.
 - **A pick** (`ButtonPicker::Decide`), applied after the list is drawn:
   - no button yet: ticks its box through `SetScreenButton`, the box's own code (the same default
     place, `OnScreenButtons::DefaultPos`, or the place an unticked entry kept; the 50-button
