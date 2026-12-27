@@ -5,7 +5,8 @@
 // for. Nothing the addon does here can leave this program:
 //  - it's never given a game window, and it only sends to one, so every send is refused;
 //  - the Windows functions that reach the player's files, clipboard, keyboard, browser or the
-//    network are replaced in the addon (Guard in the .cpp), and it isn't loaded if that fails.
+//    network are replaced in the addon (Guard in the .cpp), and it isn't loaded if that fails. Its
+//    downloads are answered from files on this PC (Serve), or not at all.
 //
 // Nexus' fonts and colours are read from the Nexus on this PC, each time. They aren't ours to
 // share, so they're never copied into the repository.
@@ -30,6 +31,10 @@ namespace FakeNexus
 
     void Load(const Options& aOptions); // throws std::runtime_error
     void Unload();
+
+    // The address that ends in aEnd has this file. Without any, the addon can't connect; with some, the
+    // others answer "404". Also while the addon runs.
+    void Serve(const std::string& aEnd, std::string aFile);
 
     // Around a frame: builds the fonts again if they changed, and draws the addon.
     void BeforeFrame();

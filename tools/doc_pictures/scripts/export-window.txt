@@ -1,0 +1,24 @@
+# docs/screenshots.md #36
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+load
+open library
+click "Import and export"
+click "Export some..."
+wait 300
+open library # closed: the window stays
+place "Export macros" 100 60 560 720
+click "Deselect all"
+click at 152 189 # the arrow of Examples
+click at 120 449 # Raids
+click at 184 527 # Ready check, in Wing 3
+click at 152 293 # Guild hello
+click "File name:" partly by 150 0
+key ctrl+a
+type "Raid night"
+park
+expect "[some]"
+texts
+shot export-window.png pad 6 "Export macros"

@@ -3,3 +3,6 @@ tests/samples/*.db binary
 
 # The built-in font.
 *.ttf binary
+
+# Files the picture tool gives the addon as downloads: the list has their size and hash.
+tools/doc_pictures/files/* -text

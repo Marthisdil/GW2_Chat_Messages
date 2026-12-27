@@ -51,12 +51,13 @@ namespace
     bool               s_DueSoon = true; // when the next minute begins; false: in just under 15 minutes
     json               s_Settings = json::object(); // put over the set-up's
     std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
+    std::map<std::string, std::string> s_Files; // more files in the addon's folder: where, and what's in them
     bool               s_SavedKeys = false; // the player has saved their game keys
     bool               s_WantsGameFolder = false; // the addon's folder where anyone may see its path
     fs::path           s_GameFolder;        // that folder, once we made it: deleted at the end
     bool               s_MadeGames = false; // and the one it's in
     Renderer::Texture  s_Background;
-    std::vector<char>  s_BackgroundFile;
+    std::string        s_BackgroundFile;
     bool               s_Loaded  = false;
     bool               s_Pointer = false; // drawn in pictures too (always in a clip)
     ImVec2             s_Mouse{-1000.0f, -1000.0f};
@@ -140,6 +141,13 @@ namespace
         if (s_MadeGames) fs::remove(s_GameFolder.parent_path(), error); // stays if it isn't empty
     }
 
+    std::string ReadFile(const fs::path& aFile)
+    {
+        std::ifstream in(aFile, std::ios::binary);
+        if (!in) Fail("Can't read " + aFile.filename().u8string());
+        return {std::istreambuf_iterator<char>(in), {}};
+    }
+
     // A silent WAV file (8,000 Hz, mono, 16 bit) in the player's sounds folder.
     void MakeSound(const fs::path& aDir, const std::string& aName, float aSeconds)
     {
@@ -210,6 +218,12 @@ namespace
                              {{"id", 1483}, {"name", "Memory of Old Lion's Arch"}, {"region_name", "Kryta"}},
                              {{"id", 1485}, {"name", "Old Lion's Court"}, {"region_name", "Kryta"}}}}});
         for (const auto& [name, seconds] : s_Sounds) MakeSound(s_Options.Home / "sounds", name, seconds);
+        for (const auto& [where, what] : s_Files)
+        {
+            const fs::path file = s_Options.Home / fs::u8path(where);
+            fs::create_directories(file.parent_path());
+            std::ofstream(file, std::ios::binary) << what;
+        }
         if (!demo.LinkFile.empty())
         {
             fs::create_directories(s_Options.Home / "links");
@@ -522,7 +536,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "savedkeys", "gamefolder", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "file", "savedkeys", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -531,13 +545,18 @@ namespace
         if (c == "due" || c == "started") { s_DueMacro = At(w, 1); s_DueSoon = c == "due"; return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
         if (c == "sound") { s_Sounds[At(w, 1)] = Number(At(w, 2)); return; }
+        if (c == "file") // file "WHERE" "FILE"
+        {
+            if (At(w, 1).find("..") != std::string::npos || fs::u8path(w[1]).is_absolute()) Fail("Only into the addon's folder");
+            s_Files[w[1]] = ReadFile(aScriptDir / fs::u8path(At(w, 2)));
+            return;
+        }
+        if (c == "serve") { FakeNexus::Serve(At(w, 1), ReadFile(aScriptDir / fs::u8path(At(w, 2)))); return; }
         if (c == "savedkeys") { s_SavedKeys = true; return; }
         if (c == "gamefolder") { s_WantsGameFolder = true; return; }
         if (c == "background")
         {
-            std::ifstream in(aScriptDir / fs::u8path(At(w, 1)), std::ios::binary);
-            if (!in) Fail("Can't read the background");
-            s_BackgroundFile.assign(std::istreambuf_iterator<char>(in), {});
+            s_BackgroundFile = ReadFile(aScriptDir / fs::u8path(At(w, 1)));
             return;
         }
         if (c == "load") return Load();

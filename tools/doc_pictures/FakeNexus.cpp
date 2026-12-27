@@ -13,6 +13,7 @@
 #include <fstream>
 #include <iterator>
 #include <map>
+#include <mutex>
 #include <stdexcept>
 #include <vector>
 
@@ -175,11 +176,93 @@ namespace
         std::memcpy(*aOut, s_Documents.c_str(), bytes);
         return S_OK;
     }
-    HINTERNET WINAPI NoInternet(LPCWSTR, DWORD, LPCWSTR, LPCWSTR, DWORD)
+
+    // The internet: only what Serve was given. The addon uses WinHTTP without waiting for it (src/Http.cpp),
+    // so each step ends in its callback: here at once, inside the call.
+    std::mutex                          s_ServedLock; // the addon downloads on its own threads
+    std::map<std::wstring, std::string> s_Served;     // an address' end -> its file
+
+    struct Download
     {
+        bool        Found = false;
+        std::string File;
+        size_t      At = 0;
+        DWORD_PTR   Context = 0;
+        WINHTTP_STATUS_CALLBACK Tell = nullptr;
+    };
+    int s_Connection; // its address stands for the session and the connection
+
+    BOOL Told(HINTERNET aRequest, DWORD aStatus, void* aInfo = nullptr, DWORD aLength = 0)
+    {
+        const auto* d = static_cast<const Download*>(aRequest);
+        if (d->Tell) d->Tell(aRequest, d->Context, aStatus, aInfo, aLength);
+        return TRUE;
+    }
+    HINTERNET WINAPI WebOpen(LPCWSTR, DWORD, LPCWSTR, LPCWSTR, DWORD)
+    {
+        const std::lock_guard<std::mutex> lock(s_ServedLock);
+        if (!s_Served.empty()) return &s_Connection;
         SetLastError(ERROR_WINHTTP_CANNOT_CONNECT);
         return nullptr;
     }
+    HINTERNET WINAPI WebConnect(HINTERNET, LPCWSTR, INTERNET_PORT, DWORD) { return &s_Connection; }
+    HINTERNET WINAPI WebRequest(HINTERNET, LPCWSTR, LPCWSTR aTarget, LPCWSTR, LPCWSTR, LPCWSTR*, DWORD)
+    {
+        const std::wstring target = aTarget;
+        auto* d = new Download;
+        const std::lock_guard<std::mutex> lock(s_ServedLock);
+        for (const auto& [end, file] : s_Served)
+            if (target.size() >= end.size() && target.compare(target.size() - end.size(), end.size(), end) == 0)
+            {
+                d->Found = true;
+                d->File  = file;
+            }
+        return d;
+    }
+    BOOL WINAPI WebTimeouts(HINTERNET, int, int, int, int) { return TRUE; }
+    BOOL WINAPI WebOption(HINTERNET aHandle, DWORD aOption, LPVOID aValue, DWORD)
+    {
+        if (aOption == WINHTTP_OPTION_CONTEXT_VALUE) static_cast<Download*>(aHandle)->Context = *static_cast<const DWORD_PTR*>(aValue);
+        return TRUE;
+    }
+    WINHTTP_STATUS_CALLBACK WINAPI WebCallback(HINTERNET aRequest, WINHTTP_STATUS_CALLBACK aTell, DWORD, DWORD_PTR)
+    {
+        static_cast<Download*>(aRequest)->Tell = aTell;
+        return nullptr;
+    }
+    BOOL WINAPI WebSend(HINTERNET aRequest, LPCWSTR, DWORD, LPVOID, DWORD, DWORD, DWORD_PTR)
+    {
+        return Told(aRequest, WINHTTP_CALLBACK_STATUS_SENDREQUEST_COMPLETE);
+    }
+    BOOL WINAPI WebReceive(HINTERNET aRequest, LPVOID) { return Told(aRequest, WINHTTP_CALLBACK_STATUS_HEADERS_AVAILABLE); }
+    BOOL WINAPI WebHeaders(HINTERNET aRequest, DWORD, LPCWSTR, LPVOID aStatus, LPDWORD, LPDWORD) // asked for the status only
+    {
+        *static_cast<DWORD*>(aStatus) = static_cast<const Download*>(aRequest)->Found ? 200 : 404;
+        return TRUE;
+    }
+    BOOL WINAPI WebAvailable(HINTERNET aRequest, LPDWORD)
+    {
+        const auto* d = static_cast<const Download*>(aRequest);
+        DWORD left = static_cast<DWORD>(d->File.size() - d->At);
+        return Told(aRequest, WINHTTP_CALLBACK_STATUS_DATA_AVAILABLE, &left, sizeof(left));
+    }
+    BOOL WINAPI WebRead(HINTERNET aRequest, LPVOID aTo, DWORD aSize, LPDWORD)
+    {
+        auto* d = static_cast<Download*>(aRequest);
+        const auto n = static_cast<DWORD>(std::min<size_t>(aSize, d->File.size() - d->At));
+        std::memcpy(aTo, d->File.data() + d->At, n);
+        d->At += n;
+        return Told(aRequest, WINHTTP_CALLBACK_STATUS_READ_COMPLETE, aTo, n);
+    }
+    BOOL WINAPI WebClose(HINTERNET aHandle)
+    {
+        if (aHandle == &s_Connection) return TRUE;
+        const Download d = *static_cast<Download*>(aHandle);
+        delete static_cast<Download*>(aHandle);
+        if (d.Tell) d.Tell(aHandle, d.Context, WINHTTP_CALLBACK_STATUS_HANDLE_CLOSING, nullptr, 0); // the last one
+        return TRUE;
+    }
+
     HINSTANCE WINAPI NoShell(HWND, LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR, INT)
     {
         return reinterpret_cast<HINSTANCE>(static_cast<INT_PTR>(SE_ERR_ACCESSDENIED));
@@ -229,7 +312,18 @@ namespace
     {
         const struct { const char* Name; void* Ours; } guards[] = {
             {"SHGetKnownFolderPath", reinterpret_cast<void*>(NoKnownFolder)},
-            {"WinHttpOpen", reinterpret_cast<void*>(NoInternet)},
+            {"WinHttpOpen", reinterpret_cast<void*>(WebOpen)},
+            {"WinHttpConnect", reinterpret_cast<void*>(WebConnect)},
+            {"WinHttpOpenRequest", reinterpret_cast<void*>(WebRequest)},
+            {"WinHttpSetTimeouts", reinterpret_cast<void*>(WebTimeouts)},
+            {"WinHttpSetOption", reinterpret_cast<void*>(WebOption)},
+            {"WinHttpSetStatusCallback", reinterpret_cast<void*>(WebCallback)},
+            {"WinHttpSendRequest", reinterpret_cast<void*>(WebSend)},
+            {"WinHttpReceiveResponse", reinterpret_cast<void*>(WebReceive)},
+            {"WinHttpQueryHeaders", reinterpret_cast<void*>(WebHeaders)},
+            {"WinHttpQueryDataAvailable", reinterpret_cast<void*>(WebAvailable)},
+            {"WinHttpReadData", reinterpret_cast<void*>(WebRead)},
+            {"WinHttpCloseHandle", reinterpret_cast<void*>(WebClose)},
             {"ShellExecuteW", reinterpret_cast<void*>(NoShell)},
             {"SendInput", reinterpret_cast<void*>(NoInput)},
             {"OpenClipboard", reinterpret_cast<void*>(NoClipboard)},
@@ -318,6 +412,12 @@ namespace
             s_FontsDirty = true;
         };
     }
+}
+
+void FakeNexus::Serve(const std::string& aEnd, std::string aFile)
+{
+    const std::lock_guard<std::mutex> lock(s_ServedLock);
+    s_Served[std::filesystem::u8path(aEnd).wstring()] = std::move(aFile);
 }
 
 void FakeNexus::Load(const Options& aOptions)

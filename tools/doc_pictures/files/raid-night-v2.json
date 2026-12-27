@@ -1,0 +1,84 @@
+{
+  "chains": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Welcome to raid night! Take a look at the squad message.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Welcome",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Five players in each subgroup, one healer in each.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Groups",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Food and utility on, please.",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Food and utility",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Break bar in 5 seconds: stun, daze, knock back!",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Break bars",
+                "type": "macro"
+              },
+              {
+                "lines": [
+                  {
+                    "channel": "squad",
+                    "message": "Thanks for coming, everyone!",
+                    "squad_broadcast": false
+                  }
+                ],
+                "name": "Thanks",
+                "type": "macro"
+              }
+            ],
+            "name": "Before the first boss",
+            "type": "chain"
+          }
+        ],
+        "name": "Raid night",
+        "type": "folder"
+      }
+    ]
+  },
+  "format": 2,
+  "kind": "export",
+  "pack": {
+    "id": "raid-night",
+    "name": "Raid night",
+    "author": "A made-up guild",
+    "version": 2
+  },
+  "root": {
+    "children": []
+  }
+}

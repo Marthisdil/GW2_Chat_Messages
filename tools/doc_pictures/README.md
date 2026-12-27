@@ -31,6 +31,14 @@ Nexus' fonts and colours are read from the Nexus on the PC at each run. They're 
 don't add them to the repository. A newer Nexus may keep them elsewhere: then the program stops and
 says so (`ReadNexus` in `FakeNexus.cpp`).
 
+## Files
+
+`files/` has what the import and export pictures need. `make_files.py` writes the made-up Blish HUD
+macros and the made-up pack with two versions (its first lines say what's what). `end-of-dragons.json`
+(CC BY 4.0) and `ratings.json` are copies from the
+[macro pack library](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs), so taking a
+picture never counts as a download there. `FILE` in a script is seen from the `scripts` folder.
+
 ## Scripts
 
 One command a line, `#` starts a comment, texts with spaces go in quotes. A script stops at the first
@@ -47,10 +55,12 @@ Before `load`:
 | `map ID` | Where the player is (50, Lion's Arch, without it) |
 | `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
 | `sound "FILE" SECONDS` | A silent WAV file in the player's `sounds` folder |
+| `file "WHERE" "FILE"` | A file of ours in the addon's folder, like `"imports/Alex.json"`. `no_documents/` in it is the player's Documents |
 | `savedkeys` | The player has saved their game keys (Save Bindings): the game's own, but for Autorun |
 | `gamefolder` | The addon's folder is in `C:\Users\Public\Games\Guild Wars 2`, which must not be there yet and is deleted at the end. For a picture that shows a path: the work folder's has your Windows user name in it |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
 | `started "MACRO"` | That scheduled macro's run began this minute, every 15 minutes: its box counts down |
+| `serve "ADDRESS" "FILE"` | The addon gets this file when it downloads from an address that ends like that (`"packs.json"`). Every other download fails. Also after `load`, for a newer file |
 | `background "FILE"` | A picture behind everything, instead of the plain one |
 | `load` | Loads the addon |
 

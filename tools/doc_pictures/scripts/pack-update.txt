@@ -1,0 +1,45 @@
+# docs/screenshots.md #116
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../files/raid-night-list1.json"
+serve "raid-night-v1/raid-night.json" "../files/raid-night-v1.json"
+load
+open library
+click "Import and export"
+click "Get packs..."
+waitfor "List from" 20
+click "Raid night"
+click "Get this pack"
+waitfor "Check the preview" 20
+click "Note where it came from" left
+click "Import selected" # version 1 is in the library now
+wait 300
+place "Get packs" 1200 900
+click "Search (Ctrl+F)"
+type "stuns"
+wait 500
+click "Break bars" partly in "##tree"
+wait 300
+click "Keep your stuns" partly in "##details" # a change of the player's own
+key end
+type " Wait for my call!"
+wait 1000
+open library # closed
+serve "packs.json" "../files/raid-night-list2.json"
+serve "raid-night-v2/raid-night.json" "../files/raid-night-v2.json"
+place "Get packs" 40 40
+click "Check for updates" nth 1 in "Get packs"
+waitfor "Update..." 20
+click "Update..."
+waitfor "Only what's ticked changes" 20
+place "Get packs" 1200 900
+place "Update a pack" 100 60 920 400
+move "Before the first boss > Break bars" partly by 268 4
+wait 700
+pointer on
+expect "Yours"
+expect "The pack's"
+texts
+shot pack-update.png pad 6 "Update a pack"

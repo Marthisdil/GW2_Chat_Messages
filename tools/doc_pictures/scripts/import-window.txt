@@ -1,0 +1,25 @@
+# docs/screenshots.md #14
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "true"
+file "imports/Raid callouts.json" "../files/Raid callouts.json"
+load
+open library
+click "Raids" partly in "##tree"
+click "Import and export"
+click "Import..."
+wait 300
+open library # closed: the window stays
+place "Import macros" 100 40 800 880
+click "Raid callouts.json"
+wait 300
+click at 152 753 # Wing done
+click "Keep hotkeys" left
+wait 300
+park
+expect "[YOUR HOTKEY]" partly
+expect "[REMOVED PLACEHOLDER]" partly
+expect "1 not selected" partly
+texts
+shot import-window.png pad 6 "Import macros"

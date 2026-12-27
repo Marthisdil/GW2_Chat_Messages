@@ -54,9 +54,9 @@ on, group 1 needs no fresh addon folder.
 
 `tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
 script for each (`tools/doc_pictures/README.md`; owner, 2026-12-26: the trial's look is fine, so the
-rest is made this way, one group at a time; group 2 is done, and
-groups 3 and 4 but for the two that need a send that worked, and group 6 but for the two that need
-Nexus itself). The results land in
+rest is made this way, one group at a time; groups 2 and 7 are
+done, groups 3 and 4 but for the two that need a send that worked, and group 6 but for the two that
+need Nexus itself). The results land in
 `build\doc_pictures\out\`: compare them with their rows below before copying them to
 `docs\images\`. When a screen changes, run its script again instead of taking the picture by hand.
 The game's chat and Nexus' own windows can't be taken this way, and are never made up.
@@ -136,19 +136,10 @@ What's left needs the game: a macro with a note in a folder for `quick-menu.png`
 
 ### 7. Import and export
 
-Internet for the first two, something to export, and the import setup of in-game check J10. `import-window.png` and `import-library.png` need **Advanced options** ticked.
+Nothing left to take: the picture tool made all nine (2026-12-27). It reads the pack library's list from a file, so no picture counts as a download.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 114 | `get-packs.png` | With **Advanced options** off (the same with it on): the **Get packs** window (**Import and export** > **Get packs...**), `soo-won` typed in the search box, one of the packs found selected: the list with marks (**Official**, **New** if there is one) and a row that says where the word was found, and the details with **Get this pack**, **Report a problem**, the maps, tags and the names with the first chain open. | Get packs | Needed |
-| 115 | `get-packs-preview.png` | With **Advanced options** off (the same with it on): in the same window click **Get this pack**: the import preview with the credit at the top ("From the macro pack library: ..."), the ticked chains under **Chains**, and the mouse over a macro so its lines show. | Get packs | Needed |
-| 116 | `pack-update.png` | With **Advanced options** off (the same with it on): the **Update a pack** window (check AW15, with Living World Season 2): a chain with ticked rows and one you changed yourself, unticked, and the mouse over that row so your macro and the pack's show. | Get packs | Needed |
-| 13 | `export-menu.png` | Right-click a macro > **Export** submenu open, with **Copy share code** at the top. | Import and export | Captured (2026-11-30), retake |
-| 101 | `share-code.png` | Right after right-clicking a macro with a short line or two > **Export** > **Copy share code**: the library with the message under the toolbar ("Copied a share code for ... (N characters)..."). | Share codes | Needed |
-| 36 | `export-window.png` | The **Export** window: the library as a tree with tick boxes, one folder ticked with a sub-folder showing **[some]**, a macro outside it ticked, the "N folder(s) and M macro(s) ticked" line, a file name typed, and the **Save as a .json file** / **Copy to the clipboard** buttons. | Import and export | Needed |
-| 14 | `import-window.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with something loaded: the target folder, the options, **Note where it came from** (ticked), **Select all / Deselect all**, and the preview with its checkboxes (one item unticked), at least one **NAME TAKEN** item and its choice box, a macro marked **REMOVED PLACEHOLDER**, and (with **Keep hotkeys** ticked) one marked **YOUR HOTKEY** with its notice above the preview. In-game check J10 sets this up (use **Keep both (rename)**). | Import and export | Needed |
-| 47 | `import-blish.png` | With **Advanced options** off: the Import window with **From Blish HUD** chosen and a Chat Shorts `macros.db` loaded (**Load from Blish HUD**): the three-way choice (**Macros**, **From Blish HUD**, no **A whole library**), the **Load from Blish HUD** button, step 2's folder name (`Imported`), and the preview with the new folder holding the macros A to Z. | Import and export | Needed |
-| 21 | `import-library.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with **A whole library** chosen and a file like `Alex.json` loaded: step 2's folder name (`From Alex`), **Keep hotkeys** unticked, and the preview with the new folder holding their folders and macros. | Import and export | Needed |
 
 ### 8. The options page in Nexus
 
@@ -204,7 +195,6 @@ its row in the list moves to Done.
 | `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint was also cut off ("Search (Enter sends the f..."); since 2026-12-02 it reads "Search (arrows pick, Enter sends)" and the box is as wide as the hint, so retake with a build from then on. | 2026-11-25 |
 | `welcome.png` | The welcome now has the tour's look: a thick yellow border and a solid background (2026-11-30). Retake the same first-run view. The toolbar also has one **New** button now (2026-12-16), and the welcome a line about **Get packs...** (2026-12-26). | 2026-11-30 |
 | `starter-library.png` | The library tree now has a column of grab handles (dots) at its left edge (2026-12-01). Retake the same view. The toolbar also has one **New** button now (2026-12-16), and the tree has **Chains (1)** with the example chain under the Examples folder (2026-12-16). The toolbar now has **New**, **Import and export**, **Send log**, **?** and the gear; the library is sorted A-Z by default (folders first, no **Sort A-Z** button); **Chains** is above the trash bin. | 2026-12-01 |
-| `export-menu.png` | The submenu has a new first entry, **Copy share code** (2026-12-22). Retake the same menu. The toolbar now has **New**, **Import and export**, **Send log**, **?** and the gear; the library is sorted A-Z by default (folders first, no **Sort A-Z** button); **Chains** is above the trash bin. | 2026-12-22 |
 
 ## Done
 
@@ -288,3 +278,12 @@ its row goes back to **Needed** in the list above.
 | 109 | `scheduled-box-waiting.png` | With **Advanced options** off (the same with it on): the same box after **Start** (this sends for real: change the line's channel to Party first): the small box with "next in 14:5x", **Skip** at the left and **Cancel** at the right. Same crop. | Scheduled macros | Captured (2026-12-27) |
 | 111 | `quick-menu-scheduled.png` | With **Advanced options** off (the same with it on): the quick menu window with its pale green **Scheduled** row (after **Chains**) open: two or three scheduled macros with their schedule in grey, one of them open with its tick and "next in ...". Crop to the window. | Scheduled macros | Captured (2026-12-27) |
 | 86 | `chain-window-dimmed.png` | With **Advanced options** off: the window outside Auric Basin (any other map): the main button (across the window, name centred) dimmed, the mouse over it so the tooltip shows "Not set for this map or game mode: the button doesn't send here.", **< Prev** and **Next >** bright at the bottom corners (changed 2026-12-17). Crop to the window and the tooltip. | Chained macros | Captured (2026-12-27) |
+| 114 | `get-packs.png` | With **Advanced options** off (the same with it on): the **Get packs** window (**Import and export** > **Get packs...**), `soo-won` typed in the search box, one of the packs found selected: the list with marks (**Official**, **New** if there is one) and a row that says where the word was found, and the details with **Get this pack**, **Report a problem**, the maps, tags and the names with the first chain open. | Get packs | Captured (2026-12-27) |
+| 115 | `get-packs-preview.png` | With **Advanced options** off (the same with it on): in the same window click **Get this pack**: the import preview with the credit at the top ("From the macro pack library: ..."), the ticked chains under **Chains**, and the mouse over a macro so its lines show. | Get packs | Captured (2026-12-27) |
+| 116 | `pack-update.png` | With **Advanced options** off (the same with it on): the **Update a pack** window of `Raid night`, a made-up pack that only the picture tool has (in the game: check AW15, with Living World Season 2): a chain with ticked rows and one you changed yourself, unticked, and the mouse over that row so your macro and the pack's show. | Get packs | Captured (2026-12-27) |
+| 101 | `share-code.png` | Right after right-clicking a macro with a short line or two > **Export** > **Copy share code**: the library with the message under the toolbar ("Copied a share code for ... (N characters)..."). | Share codes | Captured (2026-12-27) |
+| 36 | `export-window.png` | The **Export** window: the library as a tree with tick boxes, one folder ticked with a sub-folder showing **[some]**, a macro outside it ticked, the "N folder(s) and M macro(s) ticked" line, a file name typed, and the **Save as a .json file** / **Copy to the clipboard** buttons. | Import and export | Captured (2026-12-27) |
+| 14 | `import-window.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with something loaded: the target folder, the options, **Note where it came from** (ticked), **Select all / Deselect all**, and the preview with its checkboxes (one item unticked), at least one **NAME TAKEN** item and its choice box, a macro marked **REMOVED PLACEHOLDER**, and (with **Keep hotkeys** ticked) one marked **YOUR HOTKEY** with its notice above the preview. In-game check J10 sets this up (use **Keep both (rename)**). | Import and export | Captured (2026-12-27) |
+| 47 | `import-blish.png` | With **Advanced options** off: the Import window with **From Blish HUD** chosen and a Chat Shorts `macros.db` loaded (**Load from Blish HUD**): the three-way choice (**Macros**, **From Blish HUD**, no **A whole library**), the **Load from Blish HUD** button, step 2's folder name (`Imported`), and the preview with the new folder holding the macros A to Z. | Import and export | Captured (2026-12-27) |
+| 21 | `import-library.png` | With **Advanced options** ticked (options page, Advanced tab): the Import window with **A whole library** chosen and a file like `Alex.json` loaded: step 2's folder name (`From Alex`), **Keep hotkeys** unticked, and the preview with the new folder holding their folders and macros. | Import and export | Captured (2026-12-27) |
+| 13 | `export-menu.png` | Right-click a macro > **Export** submenu open, with **Copy share code** at the top. | Import and export | Captured (2026-12-27) |

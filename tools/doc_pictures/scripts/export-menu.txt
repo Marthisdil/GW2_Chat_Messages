@@ -1,0 +1,15 @@
+# docs/screenshots.md #13
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 760 760
+rightclick "Guild missions" partly in "##tree"
+wait 300
+click "Export"
+wait 300
+expect "Copy share code"
+texts
+shot export-menu.png at 30 30 780 780
