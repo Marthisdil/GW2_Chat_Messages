@@ -540,40 +540,7 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### h) A sound checkbox per scheduled macro (added 2026-12-26, owner; designed 2026-12-26, not built yet; built together with item i)
-
-**Designed, together with item i. Build both at the same time (owner, 2026-12-26):** start from
-`docs/design.md`, "Sounds for scheduled macros". It has every decision, the saved fields and the two PRs.
-Don't build this item on its own.
-
-The owner's words: "a per-macro sound checkbox".
-
-- **Why:** today there is one setting for all scheduled macros, **Play a sound when a scheduled
-  macro is due** (Settings > General > Scheduled macros; `settings.json` `"scheduled_sound"`, off
-  by default). The owner looked for it on the macro and on its box and didn't find it there.
-- **Settled in the design:** the general setting becomes the default, with a default sound of its own; each
-  macro can have its own choice in its **Schedule** section. After the update every macro follows the
-  general setting, so nothing changes by itself.
-
-**Advanced option?** No (proposed in the design): it's a per-macro choice, off unless ticked, and sends nothing.
-
-### i) Custom sound choices for the per-macro sound (added 2026-12-26, owner; designed 2026-12-26, not built yet; built together with item h)
-
-**Designed, together with item h. Build both at the same time (owner, 2026-12-26):** start from
-`docs/design.md`, "Sounds for scheduled macros". It has every decision, the saved fields and the two PRs.
-Don't build this item on its own.
-
-The owner's words: "custom sound choices on the per macro sound option (research available
-open-source/public domain sounds that we could potentially include)".
-
-- **Settled in the design:** the choices are Windows' own sounds and the player's own files (WAV only, with
-  limits), with a **Play** button and a volume. No sounds are shipped in the addon. Instead the wiki links
-  sites with free WAV sounds; the research (2026-12-26) and the list are in the design.
-
-**Advanced option?** No (proposed in the design), for the player's own files too: a file can only come from the
-addon's `sounds` folder, and nothing is sent.
-
-### j) Brainstorm: chained, scheduled macros (added 2026-12-26, owner)
+### h) Brainstorm: chained, scheduled macros (added 2026-12-26, owner) (was 3j)
 
 The owner's words: "brainstorm the idea of chained, scheduled, macros".
 
@@ -1722,6 +1689,15 @@ Details: `docs/design.md`, "Chain packs in four languages". PR #339 is the move 
 #341 the 36 translated packs. **Still owed:** in-game check AS7 hasn't been run, no native speaker has
 read the texts, and the names that stayed English are listed in PR #341's description. Advanced
 options: no (files to download and import).
+
+### z) ~~A sound checkbox per scheduled macro~~ (added 2026-12-26, owner; built 2026-12-27, [PR #370](https://github.com/Marthisdil/GW2_Chat_Messages/pull/370), [PR #371](https://github.com/Marthisdil/GW2_Chat_Messages/pull/371) and [PR #376](https://github.com/Marthisdil/GW2_Chat_Messages/pull/376); was 3h)
+
+Details: `docs/design.md`, "Sounds for scheduled macros". Built together with item aa. Advanced options: no.
+
+### aa) ~~Custom sound choices for the per-macro sound~~ (added 2026-12-26, owner; built 2026-12-27, [PR #370](https://github.com/Marthisdil/GW2_Chat_Messages/pull/370), [PR #371](https://github.com/Marthisdil/GW2_Chat_Messages/pull/371) and [PR #376](https://github.com/Marthisdil/GW2_Chat_Messages/pull/376); was 3i)
+
+Details: `docs/design.md`, "Sounds for scheduled macros". PR #370 is the choice and the volume, PR #371 fixes two
+problems found in review, PR #376 the player's own WAV files. Advanced options: no.
 
 ## 8. Removed
 
