@@ -105,6 +105,13 @@ namespace
     {
         if (aMacro.Schedule.Kind == Schedule::EKind::Unknown)
             aErrors.Add(aPath + ": its schedule is from a newer version of the addon.");
+        if (const Sound::Choice& sound = aMacro.Schedule.Sound; aMacro.Schedule.IsSet() && sound.Use == Sound::EUse::On)
+        {
+            if (Sound::IsNewer(sound.Name)) aErrors.Add(aPath + ": its sound is from a newer version of the addon.");
+            else if (Sound::IsFile(sound.Name))
+                aErrors.Add(aPath + ": its sound is a file of yours (" + Sound::Label(sound.Name) + "), and nobody else has it. "
+                            "Pick Default or one of Windows' sounds.");
+        }
         bool anyText = false;
         for (size_t i = 0; i < aMacro.Lines.size(); i++)
         {

@@ -292,7 +292,7 @@ namespace
     {
         const json j = json::parse(R"({"format":3,"root":{"children":[]},"scheduled":{"layout":"grid","children":[
             {"type":"macro","id":"0000000000000001","name":"M","lines":[],"icon":"bell",
-             "schedule":{"kind":"every","every_min":15,"sound":{"name":"bell"}}},
+             "schedule":{"kind":"every","every_min":15,"glow":{"name":"bell"}}},
             {"type":"macro","id":"0000000000000002","name":"N","lines":[],
              "schedule":{"kind":"moon","every_min":"full","days":7}}]}})");
         Tree t;
@@ -316,10 +316,32 @@ namespace
         CHECK(only.FromJson(json::parse(R"({"format":3,"root":{"children":[]},"scheduled":{"children":[],"layout":"grid"}})")) && only.Format() == 3);
         // A huge unknown field isn't kept (as everywhere), and the macro stays.
         json big = j;
-        big["scheduled"]["children"][0]["schedule"]["sound"] = std::vector<int>(100000, 7);
+        big["scheduled"]["children"][0]["schedule"]["glow"] = std::vector<int>(100000, 7);
         Tree tb;
         w.clear();
         CHECK(tb.FromJson(big, &w) && !w.empty() && tb.Find(1) && tb.Find(1)->Schedule.IsSet() && tb.ToJson().dump().size() < 100000);
+    }
+
+    void TestSounds()
+    {
+        const json j = json::parse(R"({"format":3,"root":{"children":[]},"scheduled":{"children":[
+            {"type":"macro","id":"0000000000000001","name":"Own","lines":[],"schedule":{"kind":"every","every_min":15,"sound":"file:horn.wav"}},
+            {"type":"macro","id":"0000000000000002","name":"Newer","lines":[],"schedule":{"kind":"every","every_min":15,"sound":"bell"}},
+            {"type":"macro","id":"0000000000000003","name":"Bad","lines":[],"schedule":{"kind":"every","every_min":15,"sound":"file:..\\\\x.wav"}},
+            {"type":"macro","id":"0000000000000004","name":"Moon","lines":[],"schedule":{"kind":"moon","sound":7}}]}})");
+        Tree t;
+        std::vector<std::string> w;
+        CHECK(t.FromJson(j, &w) && w.size() == 1 && w[0].find("Bad") != std::string::npos && t.FormatRead() == 3 && t.Format() == 3);
+        const json out = t.ToJson()["scheduled"]["children"];
+        const json in  = j["scheduled"]["children"];
+        for (const size_t same : {0, 1, 3}) CHECK(out[same]["schedule"] == in[same]["schedule"]);
+        CHECK(t.Find(3)->Schedule.IsSet() && !out[2]["schedule"].contains("sound"));
+        CHECK(!HasNewerData(*t.Find(1)) && HasNewerData(*t.Find(2)) && !HasNewerData(*t.Find(3)));
+        // Copies within Scheduled keep it; moving it out drops it with the schedule.
+        CHECK(t.Duplicate(*t.Find(1)).Target->Schedule.Sound.Name == "file:horn.wav");
+        CHECK(t.CopyToScheduled(*t.Find(1), nullptr).Target->Schedule.Sound.Name == "file:horn.wav");
+        Node* own = t.Find(1);
+        CHECK(t.Move(*own, t.Root(), EDrop::Into).Ok && own->Schedule.Sound.Use == Sound::EUse::AsGeneral);
     }
 
     // A hand-edited or hostile file: never a crash, never a lost macro because of its schedule.
@@ -571,6 +593,7 @@ void RunScheduledTests()
     TestFormat();
     TestSample();
     TestUnknownFields();
+    TestSounds();
     TestHostile();
     TestCopier();
     TestExchange();

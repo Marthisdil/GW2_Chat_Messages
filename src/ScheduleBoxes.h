@@ -31,8 +31,7 @@ namespace ScheduleBoxes
     using QuickWindow::Spot;
     using QuickWindow::Vec;
 
-    constexpr const char* kSetting      = "scheduled_boxes"; // the open boxes
-    constexpr const char* kSoundSetting = "scheduled_sound"; // "Play a sound when a scheduled macro is due" (false when missing)
+    constexpr const char* kSetting = "scheduled_boxes"; // the open boxes
 
     constexpr size_t kMaxBoxes     = 50;      // together with the on-screen buttons (OnScreenButtons::kMaxButtons)
     constexpr int    kLastTurnSec  = 30 * 60; // a due turn with no next one waits this long
@@ -231,8 +230,6 @@ namespace ScheduleBoxes
         int64_t            m_LastUtc = 0;
         bool               m_Ticked  = false;
     };
-
-    bool SoundFromSettings(const nlohmann::json& aSettings);
 
     // --- Texts (TR, any thread) -------------------------------------------------------------------
 

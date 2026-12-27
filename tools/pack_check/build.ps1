@@ -19,7 +19,7 @@ $exe = Join-Path $out "PackCheck.exe"
 if (Test-Path $exe) { Remove-Item $exe } # a failed build must not leave an older one behind
 
 $sources = @("tools\pack_check\main.cpp", "tools\pack_check\PackCheck.cpp", "tools\pack_check\OfficialPacks.cpp") + @(
-    "Exchange", "MacroTree", "ChatLine", "SendPlan", "Placeholders", "Advanced", "PasteRules", "CodePage", "Schedule",
+    "Exchange", "MacroTree", "ChatLine", "SendPlan", "Placeholders", "Advanced", "PasteRules", "CodePage", "Schedule", "Sound",
     "FolderColours", "Hotkey", "Cooldown", "Localization", "PathText", "ShareCode", "ChatShorts", "LiteDb", "PackMark" |
     ForEach-Object { "src\$_.cpp" })
 $rsp = Join-Path $out "sources.rsp"

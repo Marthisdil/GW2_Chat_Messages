@@ -175,13 +175,40 @@ same.
 
 ## A sound when it's time
 
-When a box becomes ready or due, its border pulses for 5 seconds. For a sound too, tick **Play a sound
-when a scheduled macro is due** in the settings' **General** tab, under **Scheduled macros** (off by
-default). It's Windows' default sound, played once. Windows' volume mixer sets how loud it is, not the
-game.
+When a box becomes ready or due, its border pulses for 5 seconds. It can play a sound too, once. That's
+off until you turn it on.
+
+**For every scheduled macro:** in the settings' **General** tab, under **Scheduled macros**, tick **Play a
+sound when a scheduled macro is due**. Below it, pick the **Default sound** and set the **Volume**.
+**Play** lets you hear it, and reads **Stop** while it plays.
 
 <!-- screenshot: scheduled-sound-setting.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the sound's setting in the General tab.*
+> 📷 *Screenshot to come: the sound's settings in the General tab.*
+
+**For one macro:** its **Schedule** section has the same choice, **Play a sound when it's due**, once it has a
+schedule. So you can tell by ear which macro is due, and keep the others quiet.
+
+| The macro's choice | What you hear |
+|---|---|
+| **as in General** (every macro until you change it) | What the General tab says |
+| Ticked | A sound, also when General's box isn't ticked: the **Default** one, or one you pick for this macro |
+| Not ticked | Nothing, also when General's box is ticked |
+
+**Use General's** makes the macro follow the General tab again.
+
+<!-- screenshot: scheduled-sound-macro.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a macro's own sound in its Schedule section.*
+
+**The sounds** are Windows' own: Windows' default sound (the one you chose in Windows), **Chimes**, **Ding**, **Tada**,
+**Notify**, **Calendar**, **Message**, **Alarm** and **Ring**. One that isn't on your PC isn't listed.
+
+- **The volume** counts for all of them. At 0 nothing plays: that's how to silence them all at once. The
+  game's own volume sliders don't change it, but the game's volume in Windows' volume mixer does.
+- **Two boxes due together** make one sound. A later one takes the place of a sound that's still playing.
+- **A sound that can't be played** stays chosen and is shown in yellow, with the reason when you point at it.
+  Windows' default sound plays instead. If you turned that one off in Windows, you hear nothing.
+- **In exports, share codes and packs** a macro's own choice goes along. The import preview shows it beside the
+  schedule ("sound: Chimes"). The General tab's settings never do.
 
 ## Moving, locking and hiding the box
 

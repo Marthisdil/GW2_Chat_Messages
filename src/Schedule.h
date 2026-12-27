@@ -16,6 +16,8 @@
 
 #include <nlohmann/json_fwd.hpp>
 
+#include "Sound.h"
+
 namespace Schedule
 {
     constexpr int    kMinEvery     = 1;    // minutes between two turns
@@ -61,6 +63,7 @@ namespace Schedule
         EDays   Days     = EDays::Daily; // At, and Every with hours
         uint8_t DayMask  = D_All;        // EDays::Chosen: at least one
         std::string UnknownKind;         // EKind::Unknown: its name
+        Sound::Choice Sound;             // what its box plays when it's time (never part of its times)
         // Fields this build doesn't know (all but the kind, for an unknown one), kept within
         // MacroTree's limits and written back.
         std::shared_ptr<const nlohmann::json> Extra;
@@ -76,7 +79,8 @@ namespace Schedule
     // Whether every value is within its limits (always true for NotSet and Unknown).
     bool Valid(const Setting& aSetting);
 
-    // Whether two schedules have the same turns: fields that aren't used don't count.
+    // Whether two schedules have the same turns: fields that aren't used don't count, nor does the sound
+    // (a changed one must never end a run).
     bool SameTimes(const Setting& aA, const Setting& aB);
 
     // --- The saved form ---
@@ -88,8 +92,9 @@ namespace Schedule
     // Reads the known fields of aJson, whatever it is (untrusted). Anything missing, of the wrong
     // type or out of its limits gives NotSet; aProblem (optional) then says so. An unknown kind
     // gives Unknown when its name is one (ValidKindName). Extra is left to the caller, which
-    // knows the limits.
-    Setting FromJson(const nlohmann::json& aJson, bool* aProblem = nullptr);
+    // knows the limits. A sound that can't be read is only left out, whatever else is right:
+    // aSoundProblem (optional) then says so.
+    Setting FromJson(const nlohmann::json& aJson, bool* aProblem = nullptr, bool* aSoundProblem = nullptr);
     // Only the known fields its kind uses; null for NotSet (the field is then left out).
     nlohmann::json ToJson(const Setting& aSetting);
     // A kind's name: 1 to kMaxKindLen of a-z, 0-9, '_' and '-'.

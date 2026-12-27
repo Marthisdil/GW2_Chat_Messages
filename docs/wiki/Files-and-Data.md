@@ -30,7 +30,8 @@ when it loads.
 - the on-screen buttons (which macros, folders and chains have one, where, locked or not, and
   whether they're all shown), and which step each [chain](Chained-Macros) is on;
 - the open boxes of [scheduled macros](Scheduled-Macros) (which, where, locked or hidden until due,
-  the day each is for and its count), and whether a sound plays when one is due;
+  the day each is for and its count), and whether a sound plays when one is due, which
+  one and how loud;
 - the maps you've been to;
 - whether the welcome was shown, the examples were added and the game keys steps were shown;
 - which version's "What's new" you saw last (and whether to show it);

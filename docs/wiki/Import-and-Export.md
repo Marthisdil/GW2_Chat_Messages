@@ -185,7 +185,7 @@ folder of the same name under Chains. Blish HUD imports make no chains.
 
 Exports carry [scheduled macros](Scheduled-Macros) and their folders, each with its schedule: the
 **Export** window and the import preview list them under a **Scheduled** heading, the preview with
-their times. Times are **your local time**: a rally at 7:30 pm stays at 7:30 pm for a reader in another time zone.
+their times and a [sound](Scheduled-Macros#a-sound-when-its-time) of their own. Times are **your local time**: a rally at 7:30 pm stays at 7:30 pm for a reader in another time zone.
 Imported ones go to the top of **Scheduled**: a taken name gets " (2)", and a folder's contents
 are never merged into yours. Importing never opens a box and never sends anything. Importing a whole
 library puts its scheduled macros in a folder of the same name under Scheduled. A version of the addon
