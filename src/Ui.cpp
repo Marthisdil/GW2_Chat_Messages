@@ -3786,10 +3786,10 @@ namespace
         DrawSectionNode(chains, look, [&] {
             if (ImGui::MenuItem(T("New chain"))) AskNewName(ENameMode::NewChain, chains.Id);
             if (ImGui::MenuItem(T("New folder for chains"))) AskNewName(ENameMode::NewFolder, chains.Id);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
             if (ImGui::MenuItem(T("Get packs..."))) OpenPacks();
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Find ready-made macros and chains in the macro pack library.\n"
                                                                   "Opening it downloads the library's list."));
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("A folder under Chains, to keep chains together. It can hold chains and other folders."));
             ImGui::Separator();
             DrawSectionSortItems(chains);
         });

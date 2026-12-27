@@ -1132,6 +1132,7 @@ with **Advanced options** off, then AW11 with it on. AW13 to AW20 are about upda
 **AW1. Open it.** **Import and export** > **Get packs...** (the first item): the window opens, says it's
 loading, then lists the packs in your language, the most downloaded first. The game doesn't stop while it
 loads. Close it and open it from right-click **Chains** > **Get packs...**: the list is there at once.
+In that menu, point at **New folder for chains** and at **Get packs...**: each has its own tooltip.
 
 **AW2. Search.** Type `soo-won`: only packs with it are left, and a row says where it was found (a macro, a tag).
 Add a second word that's in none of them: "No pack has all of that." Type a German word like `drachen` with
