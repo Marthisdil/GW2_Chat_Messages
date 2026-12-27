@@ -1,0 +1,20 @@
+# docs/screenshots.md #49
+screen 2115 1100
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 670 620
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Ready check" partly in "##tree"
+open settings
+place "chatmsg_settings" 730 40 640 500
+place "chatmsg_settings" 730 112
+pointer on
+move at 602 77
+wait 700
+texts
+shot settings-window.png pad 12 "Chat Messages" "chatmsg_settings"

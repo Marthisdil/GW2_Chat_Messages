@@ -26,8 +26,7 @@ translated are shown in English. The choice is remembered.
 The names of the addon's keybinds in **Nexus > Options > Keybinds**, and the chat bubble icon's
 tooltip, follow Nexus' language.
 
-<!-- screenshot: language-options.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Language dropdown on the addon's options page.*
+![The Language dropdown on the addon's options page](../images/language-options.png)
 
 <!-- screenshot: library-german.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the library in German.*
@@ -48,8 +47,7 @@ it on, so the addon reads no files you didn't ask for.
    dropdown, marked "file from your localization folder". Hover it to see which addon version it
    was made for.
 
-<!-- screenshot: language-own-files.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the language files box ticked, with its buttons and a file of your own.*
+![The language files box ticked, with its buttons and a file of your own picked](../images/language-own-files.png)
 
 Untick the box to stop using the files: the folder isn't read any more, and a language you'd
 chosen from a file shows in English until you tick it again.

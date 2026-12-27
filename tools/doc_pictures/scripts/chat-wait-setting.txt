@@ -1,0 +1,14 @@
+# docs/screenshots.md #65
+screen 1220 795
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+pointer on
+move "Wait until I've finished typing in chat" partly right
+wait 700
+expect "seconds (2 to 10)"
+texts
+shot chat-wait-setting.png at 40 303 773 217

@@ -19,8 +19,7 @@ with one click. Both are on the addon's page in **Nexus > Options**, on the **Ba
 
 The tab also says when the last backup was made.
 
-<!-- screenshot: options-backups.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Backups tab, with backups on.*
+![The Backups tab, with backups on](../images/options-backups.png)
 
 ### The files
 
@@ -88,5 +87,4 @@ it would be saved over the newer file. Update the addon first.
 Macros linked to a text file (see [Advanced options](Advanced-Options#text-file-links)) take that file's text after
 a restore, just as when the game starts. A restore never writes old lines into your text files.
 
-<!-- screenshot: options-restore.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Restore tab, with a few backups and a safety copy listed.*
+![The Restore tab, with three backups and a safety copy](../images/options-restore.png)

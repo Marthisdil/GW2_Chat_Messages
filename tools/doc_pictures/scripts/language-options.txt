@@ -1,0 +1,21 @@
+# docs/screenshots.md #23
+screen 1920 472
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open options
+place "##options_page" 40 40 640 269
+click "Look and language"
+wait 200
+move "Colours"
+wheel -1.22
+wait 200
+click "English" partly
+wait 300
+park
+expect "Follow Nexus (English (US))"
+expect "Deutsch"
+expect "For a language this addon doesn't include yet"
+texts
+shot language-options.png pad 12 "##options_page"

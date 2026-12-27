@@ -1,0 +1,38 @@
+[
+ {
+  "Identifier": "KB_MENU",
+  "Type": 1,
+  "Code": 24,
+  "Ctrl": true,
+  "Alt": false,
+  "Shift": false,
+  "Passthrough": false
+ },
+ {
+  "Identifier": "KB_MUMBLEOVERLAY",
+  "Type": 1,
+  "Code": 50,
+  "Ctrl": true,
+  "Alt": false,
+  "Shift": false,
+  "Passthrough": false
+ },
+ {
+  "Identifier": "KB_CHATMSG_TOGGLE",
+  "Type": 1,
+  "Code": 35,
+  "Ctrl": true,
+  "Alt": false,
+  "Shift": true,
+  "Passthrough": false
+ },
+ {
+  "Identifier": "KB_CHATMSG_QUICKMENU",
+  "Type": 1,
+  "Code": 16,
+  "Ctrl": true,
+  "Alt": false,
+  "Shift": true,
+  "Passthrough": false
+ }
+]

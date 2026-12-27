@@ -1,0 +1,21 @@
+# docs/screenshots.md #28
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open options
+place "##options_page" 40 40 640 300
+move "Check now"
+wheel -20
+wheel -20
+wheel -20
+wheel -20
+wait 200
+pointer on
+move "ArenaNet's macro policy" right by -24 0
+wait 700
+expect "Licences"
+expect "https://"
+texts
+shot options-links.png at 28 28 790 324

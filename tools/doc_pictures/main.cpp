@@ -27,6 +27,7 @@
 #include "imgui.h"
 #include "imgui_internal.h"
 
+#include "Backups.h"
 #include "FakeNexus.h"
 #include "ReleaseNotes.h"
 #include "Renderer.h"
@@ -52,6 +53,7 @@ namespace
     json               s_Settings = json::object(); // put over the set-up's
     std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
     std::map<std::string, std::string> s_Files; // more files in the addon's folder: where, and what's in them
+    json               s_MapIds;    // every map's id, instead of the few MakeHome names
     bool               s_SavedKeys = false; // the player has saved their game keys
     bool               s_WantsGameFolder = false; // the addon's folder where anyone may see its path
     fs::path           s_GameFolder;        // that folder, once we made it: deleted at the end
@@ -59,6 +61,7 @@ namespace
     Renderer::Texture  s_Background;
     std::string        s_BackgroundFile;
     bool               s_Loaded  = false;
+    bool               s_OptionsOpen = false; // our page of Nexus' options
     bool               s_Pointer = false; // drawn in pictures too (always in a clip)
     ImVec2             s_Mouse{-1000.0f, -1000.0f};
     std::string        s_Caption;
@@ -202,7 +205,7 @@ namespace
         WriteJson(s_Options.Home / "settings.json", demo.Settings);
         // The names of the maps the demo library uses, as the game's API gives them: there's no internet here.
         // And every one with "lion" in it, for filter-map-search.txt (from /v2/maps, 2026-12-26).
-        WriteJson(s_Options.Home / "maps.json",
+        json maps =
                   {{"format", 2}, {"lang", "en"}, {"listed", {18, 38, 50, 929, 973, 987, 1043, 1155, 1465, 1478, 1482, 1483, 1485}}, {"listed_at", static_cast<int64_t>(now)},
                    {"maps", {{{"id", 18}, {"name", "Divinity's Reach"}, {"region_name", "Kryta"}},
                              {{"id", 38}, {"name", "Eternal Battlegrounds"}, {"region_name", "World vs. World"}},
@@ -216,7 +219,14 @@ namespace
                              {{"id", 1478}, {"name", "The Battle for Lion's Arch (Private Squad)"}, {"region_name", "Kryta"}},
                              {{"id", 1482}, {"name", "The Battle For Lion's Arch (Public)"}, {"region_name", "Kryta"}},
                              {{"id", 1483}, {"name", "Memory of Old Lion's Arch"}, {"region_name", "Kryta"}},
-                             {{"id", 1485}, {"name", "Old Lion's Court"}, {"region_name", "Kryta"}}}}});
+                             {{"id", 1485}, {"name", "Old Lion's Court"}, {"region_name", "Kryta"}}}}};
+        if (!s_MapIds.is_null()) maps["listed"] = s_MapIds;
+        WriteJson(s_Options.Home / "maps.json", maps);
+        if (ScreenshotMode::WantsBackups(*group)) // as Ui.cpp's ScreenshotStep does
+        {
+            fs::create_directories(s_Options.Home / "backups");
+            for (const std::string& name : ScreenshotMode::BackupNames(now)) WriteJson(s_Options.Home / "backups" / name, demo.Library.ToJson());
+        }
         for (const auto& [name, seconds] : s_Sounds) MakeSound(s_Options.Home / "sounds", name, seconds);
         for (const auto& [where, what] : s_Files)
         {
@@ -276,6 +286,17 @@ namespace
         list->AddText(font, font->FontSize, at, IM_COL32_WHITE, s_Caption.c_str());
     }
 
+    // Only what the addon draws, in a plain window without a title: nothing around it may look like Nexus'.
+    void DrawOptionsPage()
+    {
+        const float s = s_Options.Scale;
+        ImGui::SetNextWindowPos({40 * s, 40 * s}, ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize({640 * s, 520 * s}, ImGuiCond_FirstUseEver);
+        if (ImGui::Begin("##options_page", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse))
+            FakeNexus::DrawOptions();
+        ImGui::End();
+    }
+
     void Frame()
     {
         const bool clip = s_Video.IsOpen();
@@ -287,6 +308,7 @@ namespace
         ImGui::NewFrame();
         DrawBackground();
         FakeNexus::DrawAddon();
+        if (s_OptionsOpen) DrawOptionsPage();
         if (clip || s_Pointer) DrawPointer();
         DrawCaption();
         ImGui::Render();
@@ -536,7 +558,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "file", "savedkeys", "gamefolder", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "file", "savedkeys", "maplist", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -552,6 +574,7 @@ namespace
             return;
         }
         if (c == "serve") { FakeNexus::Serve(At(w, 1), ReadFile(aScriptDir / fs::u8path(At(w, 2)))); return; }
+        if (c == "maplist") { s_MapIds = json::parse(ReadFile(aScriptDir / fs::u8path(At(w, 1)))); return; }
         if (c == "savedkeys") { s_SavedKeys = true; return; }
         if (c == "gamefolder") { s_WantsGameFolder = true; return; }
         if (c == "background")
@@ -563,7 +586,8 @@ namespace
         if (!s_Loaded) Fail("`" + c + "` needs `load` first");
 
         size_t i = 1;
-        if (c == "open")
+        if (c == "open" && At(w, 1) == "options") { s_OptionsOpen = true; Frames(8); }
+        else if (c == "open")
         {
             static const std::map<std::string, const char*> binds = {{"library", "KB_CHATMSG_TOGGLE"}, {"menu", "KB_CHATMSG_QUICKMENU"}, {"settings", "KB_CHATMSG_SETTINGS"}};
             const auto it = binds.find(At(w, 1));

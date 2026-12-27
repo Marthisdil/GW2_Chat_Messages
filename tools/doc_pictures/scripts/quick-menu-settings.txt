@@ -1,0 +1,16 @@
+# docs/screenshots.md #74
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+click "Library" in "chatmsg_settings"
+wait 200
+pointer on
+move "Keep the quick menu open until I send a macro" partly right
+wait 700
+expect "For the quick menu opened by its key"
+texts
+shot quick-menu-settings.png at 40 344 1015 228

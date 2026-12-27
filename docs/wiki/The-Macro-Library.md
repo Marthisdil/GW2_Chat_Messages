@@ -289,8 +289,7 @@ New installs start sorted.
 
 ![The Sort A-Z? window](../images/sort-az-ask.png)
 
-<!-- screenshot: settings-library-order.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the settings' Library tab with Arrange the library by hand.*
+![Arrange the library by hand, in the settings' Library tab](../images/settings-library-order.png)
 
 ## Drag and drop
 
@@ -397,8 +396,7 @@ interface size and with any mouse contrast setting (this goes for all of the add
 The window uses the addon's text size; Nexus' page keeps Nexus' font.
 The window remembers where you put it and how big it was.
 
-<!-- screenshot: settings-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the gear in the toolbar and the Settings window.*
+![The gear in the library's toolbar, and the Settings window](../images/settings-window.png)
 
 ## Text size
 

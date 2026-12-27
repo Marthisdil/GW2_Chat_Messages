@@ -24,8 +24,7 @@ only a guide.
 The addon's settings (Nexus > Options, the Chat Messages page, and the addon's own Settings
 window) have a link to the macro policy at the bottom, under the version number and build.
 
-<!-- screenshot: options-links.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the options page with the repository and macro policy links.*
+![The end of the options page, with the links to the repository and ArenaNet's macro policy](../images/options-links.png)
 
 ## How the addon fits
 

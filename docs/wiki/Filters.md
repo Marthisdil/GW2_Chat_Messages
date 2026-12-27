@@ -66,8 +66,7 @@ ticked, its **Library** tab also has a **Refresh map list** button, under **Adva
 bottom, to fetch it again now. If a refresh fails (no internet, the API is down), the old list is kept and
 the page says why.
 
-<!-- screenshot: options-map-list.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the map list on the addon's options page.*
+![The map list on the addon's options page, with Refresh map list](../images/options-map-list.png)
 
 ## Filters on folders
 

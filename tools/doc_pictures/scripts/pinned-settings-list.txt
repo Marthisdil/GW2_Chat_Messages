@@ -1,0 +1,16 @@
+# docs/screenshots.md #72
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+click "Library" in "chatmsg_settings"
+wait 200
+pointer on
+hold "Siege up" partly left to "Ready check" partly right by 160 -3
+wait 300
+expect "Pinned favourites, in the order they're listed:"
+texts
+shot pinned-settings-list.png at 40 520 640 143
