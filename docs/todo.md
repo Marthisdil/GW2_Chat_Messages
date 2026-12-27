@@ -84,6 +84,14 @@ same shape would do for pass 2, asked for by name.
 screenshot rows in `docs/screenshots.md` are still "Needed"). The suggested first step below
 awaits the owner's go.
 
+**Trial (2026-12-26, owner: "Start the trial"):** `tools/doc_pictures/` draws the addon's real
+windows without the game (way (b) below, "screens rendered from the real UI"), as pictures or as a
+clip with a moving mouse, typing and captions, from a script that can be run again. Made with it:
+three pictures from `docs/screenshots.md` and the clip *Make a macro* (20 seconds, captions only).
+Nothing is published yet. Next, if the owner likes it: the rest of the pictures group by group,
+then the clips. Still open: a picture of the game for behind the on-screen buttons and boxes, and
+where the clips are hosted.
+
 **The owner's words:** "add to the todo in section 1 - if possible, create an video (or
 videos), walking through all features/usage - even if it's just generated and not recorded in
 game. brainstorm possibilities"
