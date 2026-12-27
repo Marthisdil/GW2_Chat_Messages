@@ -107,10 +107,6 @@ Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 133 | `trash-restore.png` | The pop-up when an item is restored from the trash bin and its folder is gone: **Recreate the folders**, **Put it at the top level**. Crop to the pop-up. | The macro library | Needed |
-| 135 | `macro-context-menu.png` | The right-click menu of a macro in the tree: **Send now**, **Duplicate**, **Move to chain...**, **Copy to chain...**, the same for Scheduled, **Export** and the rest. | The macro library | Needed |
-| 136 | `only-active-here.png` | The tree with **Only active in ...** ticked: just the macros active on this map, and the "N macro(s) active here" line. Crop to the left half. | The macro library | Needed |
-| 143 | `filter-never-active.png` | **Where it's active** of a macro whose folder limits it to something else: the yellow warning that it can't be active anywhere. Crop to the section. | Filters | Needed |
 
 ### 3. The macro editor
 
@@ -119,7 +115,6 @@ What's left needs the game: one macro selected, with 3-4 lines that nobody minds
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 9 | `send-status.png` | The editor after **Send now**, with the status line ("Sent 3 lines." or "Sending line 2 of 3...") under the header with the **Send now** and **Preview** buttons, in normal text (not yellow, 2026-11-30). A successful send: errors now show in the error window instead. | Sending macros | Needed |
-| 139 | `editor-more-menu.png` | The editor's **...** menu open: **Rename**, **Duplicate**, **Delete**. Crop to the editor's top. | Editing macros | Needed |
 
 ### 4. The macro editor with Advanced options on
 
@@ -157,8 +152,6 @@ What's left for you is `share-code-paste.png`, because the picture tool can't re
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 124 | `share-code-paste.png` | **In the game.** Copy a share code first (right-click a macro with made-up lines > **Export** > **Copy share code**), then **Import and export** > **Import...** > **Paste from clipboard**: the Import window with the pasted code's preview. Crop to the window. | Share codes | Needed |
-| 123 | `undo-import.png` | The library's top after an import: the message with **Undo import** and **Dismiss**. Crop to the top. | Import and export, Backups and restore | Needed |
-| 132 | `import-scheduled.png` | The Import window's preview of a file with scheduled macros: the **Scheduled** heading, each one's times, and a sound that isn't on this PC. | Import and export | Needed |
 
 ### 8. The options page in Nexus
 
@@ -168,9 +161,6 @@ What's left needs the game or Nexus itself: the game's own mouse cursor for `too
 |---|---|---|---|---|
 | 66 | `tooltip-cursor.png` | With **Advanced options** off, the game's **Interface Size** on **Larger** and its mouse contrast on **Low** (as most players don't have it: set them back afterwards): the **Chat Messages settings** window, **Look and language** tab, with the mouse over the **(?)** after **Use Pie UI's colours in this addon's windows**, its tooltip open beside or below the big cursor with none of its text under it. | The macro library | Needed |
 | 5 | `nexus-game-keybinds.png` | Nexus > Options > Game Keybinds, showing the **Chat** (and **Squad Broadcast**) keys set. | Installation | Needed |
-| 140 | `backups-off.png` | The settings' **Backups** tab with backups off, and what it says about the weekly safety copy. | Backups and restore | Needed |
-| 134 | `restore-confirm.png` | The question after **Restore...** on the Restore tab, before your library is replaced. Crop to the pop-up. | Backups and restore | Needed |
-| 141 | `licences.png` | The **Licences** window opened from the settings. | The macro library | Needed |
 | 146 | `uninstall-nexus.png` | **In the game.** Nexus' **Addons** page with **Chat Messages** and its **Uninstall** in view (don't confirm it). Crop out the names of other addons if you like. | Uninstalling | Needed |
 
 ### 9. Another language
@@ -329,3 +319,13 @@ its row goes back to **Needed** in the list above.
 | 130 | `scheduled-box-menu.png` | The right-click menu of a scheduled macro's box: **Hide until due**, **Lock**, **Open in the library**. Crop to the box and the menu. | Scheduled macros | Captured (2026-12-27) |
 | 144 | `scheduled-cancel-all.png` | The question after **Cancel all...** on the **Scheduled** entry. Crop to the pop-up. | Scheduled macros | Captured (2026-12-27) |
 | 131 | `screen-button-menu.png` | The right-click menu of an on-screen button: **Lock**, **Hide this button**, **Open in the library**. Crop to the button and the menu. | Quick start guide, Sending macros | Captured (2026-12-27) |
+| 133 | `trash-restore.png` | The pop-up when an item is restored from the trash bin and its folder is gone: **Recreate the folders**, **Put it at the top level**. Crop to the pop-up. | The macro library | Captured (2026-12-27) |
+| 135 | `macro-context-menu.png` | The right-click menu of a macro in the tree: **Send now**, **Duplicate**, **Move to chain...**, **Copy to chain...**, the same for Scheduled, **Export** and the rest. | The macro library | Captured (2026-12-27) |
+| 136 | `only-active-here.png` | The tree with **Only active in ...** ticked: just the macros active on this map, and the "N macro(s) active here" line. Crop to the left half. | The macro library | Captured (2026-12-27) |
+| 143 | `filter-never-active.png` | **Where it's active** of a macro whose folder limits it to something else: the yellow warning that it can't be active anywhere. Crop to the section. | Filters | Captured (2026-12-27) |
+| 139 | `editor-more-menu.png` | The editor's **...** menu open: **Rename**, **Duplicate**, **Delete**. Crop to the editor's top. | Editing macros | Captured (2026-12-27) |
+| 123 | `undo-import.png` | The library's top after an import: the message with **Undo import** and **Dismiss**. Crop to the top. | Import and export, Backups and restore | Captured (2026-12-27) |
+| 132 | `import-scheduled.png` | The Import window's preview of a file with scheduled macros: the **Scheduled** heading, each one's times, and a sound that isn't on this PC. | Import and export | Captured (2026-12-27) |
+| 140 | `backups-off.png` | The settings' **Backups** tab with backups off, and what it says about the weekly safety copy. | Backups and restore | Captured (2026-12-27) |
+| 134 | `restore-confirm.png` | The question after **Restore...** on the Restore tab, before your library is replaced. Crop to the pop-up. | Backups and restore | Captured (2026-12-27) |
+| 141 | `licences.png` | The **Licences** window opened from the settings. | The macro library | Captured (2026-12-27) |

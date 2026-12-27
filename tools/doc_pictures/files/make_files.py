@@ -4,6 +4,7 @@
 - macros.db: a Blish HUD Chat Shorts database (a LiteDB 5 file, laid out as tests/LiteDbTests.cpp does);
 - raid-night-v1.json, raid-night-v2.json: two versions of a pack that isn't in the macro pack library;
 - raid-night-old.json: version 1 without what says which pack it is, for connecting a folder to its pack;
+- guild-evenings.json: scheduled macros, one with a sound file that isn't there, for the import's preview;
 - raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other.
 
 Usage: py tools/doc_pictures/files/make_files.py
@@ -147,3 +148,18 @@ for v in VERSIONS:
 old = json.loads(pack_file(1))
 del old["pack"]  # as the oldest files: it doesn't say which pack it is
 write("raid-night-old.json", json.dumps(old, indent=2) + "\n")
+
+
+def scheduled(name, channel, message, schedule):
+    return {"type": "macro", "name": name, "lines": [{"channel": channel, "message": message}], "schedule": schedule}
+
+
+write("guild-evenings.json", json.dumps({
+    "format": 3, "kind": "export", "root": {"children": []}, "scheduled": {"children": [
+        {"type": "folder", "name": "Thursdays", "children": [
+            scheduled("Guild missions", "guild1", "Guild missions start in 15 minutes.",
+                      {"kind": "at", "at": "19:15", "days": ["thu"], "sound": "file:horn.wav"}),
+            scheduled("Squad advert", "map", "Open squad for the world bosses, join in!",
+                      {"kind": "every", "every_min": 15, "from": "19:30", "to": "22:00", "days": "daily"}),
+        ]},
+    ]}}, indent=2) + "\n")

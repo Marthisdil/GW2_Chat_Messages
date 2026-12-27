@@ -51,8 +51,7 @@ it makes a new one. The Backups tab says this while backups are off.
 Safety copies and backups are counted separately. Turning backups off never deletes your
 backups, and turning them on never deletes your safety copies.
 
-<!-- screenshot: backups-off.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Backups tab with backups off.*
+![The Backups tab with backups off](../images/backups-off.png)
 
 ## Undo an import or a pack's update
 
@@ -61,8 +60,7 @@ You don't need a backup to take back an import or an [update of a pack](Get-Pack
 you made since then are undone too. What an update replaced is also in the
 [trash bin](The-Macro-Library#trash-bin), one macro at a time.
 
-<!-- screenshot: undo-import.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the message after an import, with Undo import.*
+![The message after an import, with Undo import](../images/undo-import.png)
 
 ## The Restore tab
 
@@ -95,5 +93,4 @@ a restore, just as when the game starts. A restore never writes old lines into y
 
 ![The Restore tab, with three backups and a safety copy](../images/options-restore.png)
 
-<!-- screenshot: restore-confirm.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the question before a backup is restored.*
+![The question before a backup is restored](../images/restore-confirm.png)

@@ -1,0 +1,27 @@
+# docs/screenshots.md #133
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1100 640
+click "Collapse all"
+click "WvW" in "##tree" left
+rightclick "Supply check" partly in "##tree"
+wait 300
+click "Delete" partly
+wait 300
+rightclick "WvW" in "##tree"
+wait 300
+click "Delete" partly
+wait 300
+click "Trash bin" partly in "##tree" left
+wait 300
+click "Supply check" partly in "##tree"
+wait 300
+click "Restore" in "##details"
+wait 500
+park
+expect "Recreate the folders"
+shot trash-restore.png pad 6 "Recreate the folders"
