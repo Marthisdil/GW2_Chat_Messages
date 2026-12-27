@@ -103,7 +103,9 @@ Nothing left to take: the picture tool made the last two (2026-12-27).
 
 ### 2. The library window
 
-Nothing left to take: the picture tool made the last four (2026-12-27).
+Nothing left to take: the picture tool made the last four (2026-12-27). For a retake by hand:
+
+Your own library, with a few folders (e.g. *Raids › Wing 3*, *WvW*, *Guild*, a folder with a filter) and the examples. **Advanced options** off. For `folder-colours.png` give three folders a colour (and set them back afterwards if you like). For `channel-tags.png` tick **Show each macro's channels after its name** (gear > Library), and untick it afterwards: the other pictures are taken without it. For the chains pictures (`chains-tree.png` to `chain-macro-editor.png`, 2026-12-16): under **Chains**, a folder `Meta trains` holding a chain `Meta formups` with three or four macros (party or squad lines, one with a filter) and a second chain `Instructions`, plus a library macro with a hotkey and **Favourite** ticked to move in. For the scheduled macros' pictures (`scheduled-tree.png` to `scheduled-move-popup.png`, 2026-12-24): under **Scheduled**, a folder `Guild evenings` with `Guild rally` (Mon and Thu, 7:30 pm to 10:00 pm, every 15 minutes, 10 times) and one at a set time, and `Squad advert` (every 15 minutes) beside it. Make a backup first: the released version opens a library with scheduled macros read-only. For the chain pictures added 2026-12-16 (`chain-new-name.png`, `chain-details.png`, `chain-example.png`): a chain with four macros whose second is the current step, and the starter library's example chain (a fresh install or **Add the example macros**). Take `text-size.png` last, then set the text size back to Nexus font.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
