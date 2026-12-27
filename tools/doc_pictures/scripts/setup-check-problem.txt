@@ -15,4 +15,4 @@ park
 expect "Chat key: not set in Nexus"
 never "checking"
 texts
-shot setup-check-problem.png at 40 240 640 300
+shot setup-check-problem.png at 40 240 640 305

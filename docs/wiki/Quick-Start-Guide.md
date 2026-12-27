@@ -72,11 +72,9 @@ that are [active where you are](Filters).
 
 If the key is one the game or Nexus uses, a pop-up says so: pick another one.
 
-<!-- screenshot: hotkey-press.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the hotkey row waiting for a key after Set....*
+![The hotkey row waiting for a key after Set...](../images/hotkey-press.png)
 
-<!-- screenshot: quick-start-hotkey.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the hotkey row with a key set.*
+![The hotkey row with a key set](../images/quick-start-hotkey.png)
 
 More: [Hotkeys](Sending-Macros#hotkeys), [Game keys](Game-Keys).
 

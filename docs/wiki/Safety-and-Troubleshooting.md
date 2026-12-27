@@ -45,8 +45,7 @@ The window stays in front of the library until you click **OK**, even if you cli
 library meanwhile. Errors from a hotkey, the quick menu or an on-screen button
 also show a Nexus alert, and their window opens without taking focus, so you can keep playing and read it later.
 
-<!-- screenshot: error-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the error window.*
+![The error window](../images/error-window.png)
 
 ## Check my setup
 
@@ -71,8 +70,7 @@ this section and runs the check.
 
 ![Check my setup in the settings' General tab, after Check now](../images/setup-check.png)
 
-<!-- screenshot: setup-check-problem.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: Check my setup with the Chat key not set.*
+![Check my setup with the Chat key not set](../images/setup-check-problem.png)
 
 ## Messages you may see
 

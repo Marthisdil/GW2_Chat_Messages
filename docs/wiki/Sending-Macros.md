@@ -105,8 +105,7 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 - If a hotkey send fails, a Nexus alert says why, since the library may be closed, and the
   [error window](Safety-and-Troubleshooting) opens (without taking focus) with the details.
 
-<!-- screenshot: hotkey-press.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the hotkey row waiting for a key after Set....*
+![The hotkey row waiting for a key after Set...](../images/hotkey-press.png)
 
 ![The hotkey row with the yellow note saying what the key does in the game](../images/hotkey-game-key.png)
 
