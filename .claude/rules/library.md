@@ -45,6 +45,8 @@ paths:
   A folder from the macro pack library has a mark (`Node::Pack`, saved as `"pack"`: id, version, name, author; plain
   folders only, an invalid one is dropped without a warning). It stays through moves, the bin and exports; share codes,
   **Duplicate** and chains made from the folder leave it out.
+  `CopyToTrash` puts a copy of an item into the bin (new id, no hotkey, favourite, link file or mark); `CopyOf` copies a folder for
+  another thread to read.
 - `src/LibraryOrder.*`: the library's A-Z order (`docs/design.md`, "Library order"): folders,
   then chains, then macros, by folded name with numbers in number order (`CompareKeys`), never
   inside a chain (`Sortable`); `IsSorted`, `Sort`, the first-start decision (`FirstStartManual`),

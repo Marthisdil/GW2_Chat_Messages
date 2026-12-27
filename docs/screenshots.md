@@ -60,7 +60,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 115).
+  next one (the last given is 116).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -199,6 +199,7 @@ Internet for the first two, something to export, and the import setup of in-game
 |---|---|---|---|---|
 | 114 | `get-packs.png` | With **Advanced options** off (the same with it on): the **Get packs** window (**Import and export** > **Get packs...**), `soo-won` typed in the search box, one of the packs found selected: the list with marks (**Official**, **New** if there is one) and a row that says where the word was found, and the details with **Get this pack**, **Report a problem**, the maps, tags and the names with the first chain open. | Get packs | Needed |
 | 115 | `get-packs-preview.png` | With **Advanced options** off (the same with it on): in the same window click **Get this pack**: the import preview with the credit at the top ("From the macro pack library: ..."), the ticked chains under **Chains**, and the mouse over a macro so its lines show. | Get packs | Needed |
+| 116 | `pack-update.png` | With **Advanced options** off (the same with it on): the **Update a pack** window (check AW15: it needs a pack with a newer version whose messages changed): a chain with ticked rows and one you changed yourself, unticked, and the mouse over that row so your macro and the pack's show. | Get packs | Needed |
 | 13 | `export-menu.png` | Right-click a macro > **Export** submenu open, with **Copy share code** at the top. | Import and export | Captured (2026-11-30), retake |
 | 101 | `share-code.png` | Right after right-clicking a macro with a short line or two > **Export** > **Copy share code**: the library with the message under the toolbar ("Copied a share code for ... (N characters)..."). | Share codes | Needed |
 | 36 | `export-window.png` | The **Export** window: the library as a tree with tick boxes, one folder ticked with a sub-folder showing **[some]**, a macro outside it ticked, the "N folder(s) and M macro(s) ticked" line, a file name typed, and the **Save as a .json file** / **Copy to the clipboard** buttons. | Import and export | Needed |

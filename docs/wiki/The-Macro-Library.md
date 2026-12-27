@@ -130,7 +130,9 @@ The colour is saved with the folder in `macros.json` and goes along when you exp
 
 A folder you got with [Get packs](Get-Packs) shows whose it is in its details: "From the macro pack
 library: End of Dragons by Chat Messages, version 2 (CC BY 4.0)". **Show in Get packs** opens the window
-at that pack. You can rename, move and change the folder like any other, and the line stays.
+at that pack, and right-click the folder > **Check for updates** looks for a newer version
+([Update a pack](Get-Packs#update-a-pack)). You can rename, move and change the folder like any other, and the
+line stays.
 
 ## Search
 

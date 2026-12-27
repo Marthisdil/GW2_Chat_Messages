@@ -29,6 +29,12 @@ Neither sends anything about you: see [Internet use](Files-and-Data#internet-use
 Yes. In the library's toolbar, click **Import and export** > **Get packs...** for chains for meta events
 and world bosses, and packs from other players. See [Get packs](Get-Packs).
 
+## Do I lose my changes when a pack is updated?
+
+No. A pack is only updated when you click **Update...**, and you see first what would change. A macro you
+changed stays as it is unless you tick it, and then a copy of yours goes to the trash bin. Your hotkeys, names,
+colours and places are never touched. See [Update a pack](Get-Packs#update-a-pack).
+
 ## Do updates keep my macros?
 
 Yes. An update only replaces the DLL; your macros and settings are in their own folder (see

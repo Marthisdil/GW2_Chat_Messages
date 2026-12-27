@@ -4,10 +4,14 @@
 
 #include <chrono>
 #include <cstdio>
+#include <fstream>
+#include <iterator>
 #include <string>
 #include <vector>
 
+#include "PackConnect.h"
 #include "PackLibrary.h"
+#include "PackUpdate.h"
 #include "Perf.h"
 #include "TestCheck.h"
 
@@ -191,8 +195,70 @@ static void PrintPackSearch(size_t aPacks, const char* aQuery, bool aFound)
     std::printf("Pack library: searching %zu packs for \"%s\" took %.2f ms\n", aPacks, aQuery, static_cast<double>(us) / 1000.0);
 }
 
+// Update...'s comparison, made again after every change to the library while its window is open: a pack of 1,000 macros with
+// every second one changed, in a library of 2,000.
+static void PrintPackCompare()
+{
+    const auto pack = [](const char* aText)
+    {
+        auto p = std::make_shared<Exchange::Package>();
+        MacroTree::Node* top = p->Items.AddFolder(&p->Items.Chains(), "Pack").Target;
+        for (int c = 0; top && c < 50; c++)
+        {
+            MacroTree::Node* chain = p->Items.AddChain(top, "Chain " + std::to_string(c)).Target;
+            for (int m = 0; chain && m < 20; m++)
+                if (MacroTree::Node* macro = p->Items.AddMacro(chain, "Macro " + std::to_string(m)).Target)
+                    macro->Lines = {{MacroTree::EChannel::Squad, m % 2 ? "The same" : aText, "", false}, {MacroTree::EChannel::Say, "Second line", "", false}};
+        }
+        if (top) top->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{"pack", 1, "Pack", "Me"});
+        return p;
+    };
+    MacroTree::Tree library = std::move(pack("Old")->Items);
+    for (int m = 0; m < 1000; m++) library.AddMacro(nullptr, "Mine " + std::to_string(m));
+    const std::map<int, PackLibrary::PackagePtr> versions{{1, pack("Old")}, {2, pack("New")}};
+    const auto start = std::chrono::steady_clock::now();
+    const PackUpdate::Plan plan = PackUpdate::Compare(library, "pack", 2, versions, true);
+    const auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    CHECK(plan.Tops.size() == 1 && plan.Tops[0].Rows.size() == 500);
+    std::printf("Pack update: comparing 1,000 macros took %.2f ms\n", static_cast<double>(us) / 1000.0);
+}
+
+// Which folders came from a pack, looked for after a library change while the window is open: the live list's 48 packs, and a
+// library of about 1,050 macros from them.
+static void PrintPackConnect()
+{
+    std::ifstream in("tests/samples/packs_list_full.json", std::ios::binary);
+    const std::string text{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
+    const PackLibrary::List list = PackLibrary::ReadList(text, "");
+    MacroTree::Tree library;
+    size_t macros = 0, packs = 0;
+    for (; packs < list.Packs.size() && macros < 1046; packs++)
+    {
+        std::vector<MacroTree::Node*> at{&library.Chains()};
+        for (const PackLibrary::Name& n : list.Packs[packs].Names)
+        {
+            at.resize(n.Level + 1u);
+            at.push_back((n.Kind == PackLibrary::EKind::Folder ? library.AddFolder(at.back(), n.Text)
+                          : n.Kind == PackLibrary::EKind::Chain ? library.AddChain(at.back(), n.Text) : library.AddMacro(at.back(), n.Text)).Target);
+            macros += n.Kind == PackLibrary::EKind::Macro ? 1 : 0;
+        }
+    }
+    auto start = std::chrono::steady_clock::now();
+    PackConnect::NameIndex index;
+    index.Build(list);
+    const auto build = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    start = std::chrono::steady_clock::now();
+    const auto fits = PackConnect::Find(library, list, index);
+    const auto find = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    CHECK(packs > 0 && fits.size() == packs);
+    std::printf("Pack connect: %zu packs, %zu macros: index %.2f ms, find %.2f ms\n", list.Packs.size(), macros,
+                static_cast<double>(build) / 1000.0, static_cast<double>(find) / 1000.0);
+}
+
 void RunPerfTests()
 {
+    PrintPackConnect();
+    PrintPackCompare();
     for (const size_t packs : {size_t{48}, size_t{5000}})
     {
         PrintPackSearch(packs, "soo-won", true);      // in every pack's last name, so all of it is read

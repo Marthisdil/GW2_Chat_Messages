@@ -25,21 +25,6 @@ namespace ScheduleBoxes
 
         int64_t FloorDiv(int64_t a, int64_t b) { return a / b - (a % b != 0 && (a < 0) != (b < 0) ? 1 : 0); }
 
-        // Whether two schedules have the same turns.
-        bool SameTimes(const Setting& a, const Setting& b)
-        {
-            if (a.Kind != b.Kind) return false;
-            if (a.UsesDays() != b.UsesDays()) return false;
-            if (a.UsesDays())
-            {
-                if (a.Days != b.Days) return false;
-                if (a.Days == EDays::Chosen && (a.DayMask & Schedule::D_All) != (b.DayMask & Schedule::D_All)) return false;
-            }
-            if (a.Kind == EKind::At) return a.At == b.At;
-            if (a.Kind != EKind::Every) return true;
-            return a.EveryMin == b.EveryMin && a.Times == b.Times && (!a.Hours || (a.From == b.From && a.To == b.To));
-        }
-
         bool ParseId(const std::string& s, uint64_t& aOut)
         {
             if (s.size() != 16) return false;
@@ -661,7 +646,7 @@ namespace ScheduleBoxes
         {
             const Setting* s = aLookup(b.Id);
             if (!s) gone.push_back(b.Id);
-            else if (!SameTimes(*s, b.Times))
+            else if (!Schedule::SameTimes(*s, b.Times))
             {
                 if (b.Begun || !s->IsSet())
                 {
@@ -685,6 +670,16 @@ namespace ScheduleBoxes
         }
         for (const uint64_t id : gone) Cancel(id, EWhy::Gone, aNow);
         while (Find(0)) Erase(0);
+    }
+
+    void List::Restart(uint64_t aId, const Setting& aSetting, const Now& aNow)
+    {
+        Box* b = aId != 0 ? FindMutable(aId) : nullptr;
+        if (!b || !aSetting.IsSet() || !Schedule::Valid(aSetting)) return;
+        b->Times = aSetting;
+        b->Times.Extra.reset();
+        Begin(*b, aNow);
+        Changed();
     }
 
     void List::SetPlace(uint64_t aId, const Spot& aPlace)

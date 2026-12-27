@@ -41,6 +41,7 @@ Point at a mark to read what it means.
 | **Official** | Made by the maker of this addon. |
 | **New** | It came to the library in the last 30 days. |
 | **Added** | It's in your library. |
+| **Newer version** | It's in your library, and there's a newer version ([Update a pack](#update-a-pack)). |
 | **Machine-translated** | Translated by a program, so read its messages before you use them. |
 | **Uses Advanced options** | Some of its macros use an [advanced option](Advanced-Options). They can't be sent while that box is off. |
 | **Needs a newer addon** | Your version of the addon can't read it. Update the addon first. |
@@ -61,20 +62,76 @@ them before you use them, and change what you like.
 <!-- screenshot: get-packs-preview.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: a pack's import preview, with a macro's lines.*
 
-A pack that's in your library shows **Show in library** instead. To get it afresh, delete its folder
-first.
+A pack that's in your library shows **Show in library** and **Check for updates** instead. To get it
+afresh, delete its folder first.
 
 ## Packs you downloaded from the website
 
 They work the same way: import the file with **Import and export** > **Import...**. The packs' files
 say which pack they are, so the window shows them as **Added** too. The oldest files (version 1 of my own
-packs) don't say it, so the window doesn't know those.
+packs) don't say it: see [Connect a folder](#connect-a-folder-to-its-pack).
 
-## Newer versions
+## Update a pack
 
-The window doesn't update a pack by itself, or tell you yet when there's a newer version. You can compare:
-the pack's details show the library's version, and the pack's folder in your library shows yours. To get
-the newer one, delete the folder and get the pack again. Export anything you changed in it first.
+**Your own changes are kept.** An update shows you what it would do first, and only what's ticked
+changes.
+
+1. Click **Check for updates**. It's at the top of the window, in the details of a pack you have, and in
+   the right-click menu of a pack's folder in your library. The window then says how many of your packs
+   have a newer version. If the list doesn't show one of them, click **Show them**.
+2. Select a pack marked **Newer version** and click **Update...**.
+3. Look through the list. **Point at a row** to compare your macro with the pack's. Tick or untick what you
+   want.
+4. Click **Update**. **Undo import** in the library takes it all back.
+
+<!-- screenshot: pack-update.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Update a pack window.*
+
+| Macro | Ticked at first | What happens |
+|---|---|---|
+| The pack changed it, you didn't | Yes | It's updated |
+| **You changed it, and the pack's is different** | **No** | **Yours stays. Tick it to take the pack's** |
+| New in this version | Yes | It's added |
+| You deleted it | No | It stays gone |
+| Taken out of the pack, you hadn't changed it | Yes | It goes to the trash bin |
+| Taken out of the pack, but you changed it | No | Yours stays |
+| You added it, or only you changed it | Not in the list | It's never touched |
+
+- **Always yours:** hotkeys, favourites, on-screen buttons, names, colours and places. A cooldown or
+  schedule you changed stays too.
+- **Changed by you** means its lines, where it's active, **Send one line at random**, or its note.
+- **A macro you renamed or moved out of the pack's folder** counts as one of your own. The pack's is then one
+  you deleted: it stays gone.
+- **A macro linked to a [text file](Advanced-Options#text-file-links)** starts unticked, because the update
+  would change the file too.
+- **A chain's macros** take the pack's new order. If you had put them in an order of your own, yours stays. Macros
+  you added stay behind the one they followed.
+- **An open box** of a [scheduled macro](Scheduled-Macros) that's updated stays where it is and starts
+  again. Nothing is sent by it.
+- After **Update** the folder has the new version, also when you unticked things, so the same update isn't
+  offered again.
+
+**The trash bin.** What an update replaces or takes out goes to the
+[trash bin](The-Macro-Library#trash-bin): when you tick a macro you had changed, a copy of yours is put
+there first. If your trash bin is off, macros taken out of the pack start unticked too, and **Update** asks
+before anything of yours is lost: **Turn on the trash bin and update**, **Update without it**, or **Cancel**.
+
+To know what you changed, the addon downloads the version you have again. If that one can't be had, the
+window says so and nothing starts ticked. Compare the rows and tick what you want.
+
+## Connect a folder to its pack
+
+A pack you imported with an older version of the addon doesn't know which pack it is, so it can't be
+updated yet. Select the pack in the window. If one of your folders looks like it, the details say:
+*Your folder "..." looks like this pack. Connect it, so it can be updated?*
+
+- **Yes** finds out which version your folder is and notes it on the folder. Your macros stay as they are.
+- **No** leaves it, and you aren't asked again. A small **Connect** button stays, if you change your mind.
+- If you click **Get this pack** while it asks, **Get a new copy** is there too. It adds the pack next to the
+  folder you have.
+
+A folder looks like a pack when it has at least half of its macros, with the same names in the same chains or
+folders. The name and the place of the folder itself don't matter.
 
 ## Report a problem with a pack
 
@@ -91,9 +148,12 @@ Players can send in packs too:
 Only when you ask it to:
 
 - the first time you open the window after starting the game, it loads the library's list;
-- **Get this pack** downloads that pack.
+- **Check for updates** loads the list again;
+- **Get this pack** downloads that pack;
+- **Update...** downloads the new version, and the one you have, to compare them;
+- **Yes** or **Connect** downloads up to six versions, to find out which one your folder is.
 
-It never does so by itself. Both come from GitHub, and nothing about you or your macros is sent. As
+It never does so by itself. All of it comes from GitHub, and nothing about you or your macros is sent. As
 with every download, GitHub sees your IP address. It also counts how often each pack was downloaded, and
 that number is the one in the list. Without internet, the window says why the list couldn't be loaded and has a
 **Try again** button.

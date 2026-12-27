@@ -76,6 +76,9 @@ namespace Schedule
     // Whether every value is within its limits (always true for NotSet and Unknown).
     bool Valid(const Setting& aSetting);
 
+    // Whether two schedules have the same turns: fields that aren't used don't count.
+    bool SameTimes(const Setting& aA, const Setting& aB);
+
     // --- The saved form ---
     // The fields this build knows in a "schedule" object. An unknown kind keeps all but "kind" as
     // the fields of a newer version.

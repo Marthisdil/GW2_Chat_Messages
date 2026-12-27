@@ -618,6 +618,43 @@ namespace
         CHECK(pc.Boxes.Empty() && pc.Boxes.TakeEvents().size() == 1);
     }
 
+    // A pack's update put other messages in: the box starts again, in its place, and without a word in the send log.
+    void TestStartAgain()
+    {
+        Pc pc(5, 1, 19, 30);
+        pc.Open(1, Every(10, 5));
+        pc.Open(2, Every(10));
+        pc.Boxes.SetPlace(1, QuickWindow::SpotFor({10.0f, 20.0f}, {800.0f, 600.0f}));
+        pc.Boxes.SetLocked(1, true);
+        pc.Boxes.SetHideUntilDue(1, true);
+        pc.Click(1);
+        pc.Click(2);
+        CHECK(pc.State() == EState::Waiting && pc.B().Turns == 1);
+        pc.Boxes.TakeUnsaved();
+        const uint64_t gen = pc.Boxes.Gen();
+        Setting other = Every(20, 5);
+        pc.Boxes.Restart(1, other, pc.T);
+        CHECK(pc.State() == EState::Ready && !pc.B().Begun && pc.B().Turns == 0 && pc.B().Times.EveryMin == 20);
+        CHECK(pc.B().Place.Valid && pc.B().Locked && pc.B().HideUntilDue && !pc.B().Alert);
+        CHECK(pc.Boxes.Gen() != gen && pc.Boxes.TakeUnsaved());
+        CHECK(pc.State(2) == EState::Waiting); // the other one goes on
+        pc.Library[1] = other;
+        pc.Boxes.Sync(pc.Lookup(), pc.T); // it knows its new schedule already
+        CHECK(pc.Boxes.TakeEvents().empty());
+        // While its macro is being sent: that send doesn't count as the new run's Start.
+        pc.Boxes.SendStarted(1, pc.T);
+        CHECK(pc.B().Busy);
+        pc.Boxes.Restart(1, other, pc.T);
+        pc.Boxes.SendEnded(1, true, pc.T);
+        CHECK(pc.State() == EState::Ready && !pc.B().Begun && !pc.B().Busy && pc.Boxes.TakeEvents().empty());
+        // No box, or a schedule that isn't one (Sync closes such a box): nothing happens.
+        const uint64_t still = pc.Boxes.Gen();
+        pc.Boxes.Restart(3, other, pc.T);
+        pc.Boxes.Restart(0, other, pc.T);
+        pc.Boxes.Restart(2, Setting(), pc.T);
+        CHECK(pc.Boxes.Gen() == still && pc.Boxes.Boxes().size() == 2 && pc.State(2) == EState::Waiting);
+    }
+
     void TestOpenAndCancel()
     {
         Pc pc(5, 1, 12, 0);
@@ -856,6 +893,7 @@ void RunScheduleBoxesTests()
     TestTimeZone();
     TestClockSetBack();
     TestLibraryChanges();
+    TestStartAgain();
     TestOpenAndCancel();
     TestRestart();
     TestSavedUntrusted();

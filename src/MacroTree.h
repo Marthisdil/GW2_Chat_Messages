@@ -367,6 +367,10 @@ namespace MacroTree
         // --- Trash bin ---
         // Takes aNode out of the tree into the bin (newest first). aWhen (UtcStamp) is shown in the bin.
         Result MoveToTrash(Node& aNode, const std::string& aWhen);
+        // Puts a copy of aNode into the bin and leaves aNode where it is (a pack's update is about to replace its
+        // contents). A folder or chain is copied without what's in it. The copy has a new id and no hotkey, favourite
+        // mark, link file or library pack's mark, so restoring it can't clash.
+        Result CopyToTrash(const Node& aNode, const std::string& aWhen);
         const std::vector<TrashItem>& Trash() const { return m_Trash; }
         // Index of the bin item whose top node has this id, or -1.
         int    TrashIndexOf(uint64_t aId) const;
@@ -476,6 +480,10 @@ namespace MacroTree
         // Whether the bin has an item from this tree.
         bool     TrashHas(ESection aSection) const;
     };
+
+    // aNode with everything in it, the same ids too, in no library (Parent is null): for another thread to read while the
+    // library changes. In one go, so for one folder or chain; a library takes TreeCopier.
+    std::unique_ptr<Node> CopyOf(const Node& aNode);
 
     // Copies a tree a few nodes at a time, so a big library can be saved without holding up a
     // frame (docs/performance.md): the render thread copies a slice each frame, and the writer

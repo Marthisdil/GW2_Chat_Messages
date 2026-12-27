@@ -38,7 +38,8 @@ when it loads.
   clipboard;
 - waiting until you've finished typing in chat (and its delay);
 - which of the macro editor's sections are open, and the last 16 special characters you picked;
-- the type, language and sorting you chose in the [Get packs](Get-Packs) window.
+- the type, language and sorting you chose in the [Get packs](Get-Packs) window, and the folders you
+  didn't want to connect to a pack.
 
 ## Saving
 
@@ -115,8 +116,9 @@ The addon only goes online for:
   **Refresh map list** (an [advanced option](Advanced-Options));
 - the [macro pack library](Get-Packs), from GitHub: its list (`packs.json` and `ratings.json` from
   `https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/`) the first time you open the **Get packs**
-  window after starting the game, and a pack's file (from
-  `https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/`) when you click **Get this pack**.
+  window after starting the game and when you click **Check for updates**, and a pack's files (from
+  `https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/`) when you click **Get this pack** or
+  **Update...**, or say **Yes** to connecting a folder.
   Never by itself. Nothing about you or your macros is sent. As with every download, GitHub sees your IP address, and it
   counts how often each pack was downloaded.
 
