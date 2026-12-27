@@ -26,6 +26,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   follows **Settings** > **General** > **Scheduled macros**.
 - **Choose the sound and its volume.** The General tab now has a **Default sound** (Windows' default, or
   Chimes, Ding, Tada, Notify, Calendar, Message, Alarm or Ring), a **Volume**, and **Play** to hear it.
+- **Use your own sounds.** Put WAV files (up to 10 seconds) in the addon's `sounds` folder: they're in the same list, under **Your
+  sounds**, and **Open sounds folder** at its end takes you there. A shared macro has the file's name, never the file. The wiki's
+  Scheduled macros page says where to find free ones.
 
 ### Changed
 - The first-run welcome says where to find ready-made macros.

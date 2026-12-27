@@ -126,6 +126,7 @@ namespace
         Languages::AddNexusText(kShortcutTooltip, kShortcutTooltip); // in case Nexus translates the tooltip by its text
         Languages::Init(); // before Ui, whose text it translates
         SoundPlayer::SetLog([](const std::string& aLine) { LogF(LOGL_WARNING, "%s", aLine.c_str()); });
+        SoundPlayer::SetFolder(Storage::SoundsDir()); // the player's own sounds; made only by Open sounds folder
         Ui::Init();
         Sender::Init();  // its WndProc hook only reacts to our own private message
         Hotkeys::Init(); // its WndProc hook only reads key presses, never blocks them

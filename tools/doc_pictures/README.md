@@ -46,6 +46,7 @@ Before `load`:
 | `setup "2. The library window"` | The library and settings of that group in `docs/screenshots.md` |
 | `map ID` | Where the player is (50, Lion's Arch, without it) |
 | `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
+| `sound "FILE" SECONDS` | A silent WAV file in the player's `sounds` folder |
 | `savedkeys` | The player has saved their game keys (Save Bindings): the game's own, but for Autorun |
 | `gamefolder` | The addon's folder is in `C:\Users\Public\Games\Guild Wars 2`, which must not be there yet and is deleted at the end. For a picture that shows a path: the work folder's has your Windows user name in it |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
