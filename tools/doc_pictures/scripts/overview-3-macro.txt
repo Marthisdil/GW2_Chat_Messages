@@ -1,0 +1,37 @@
+# docs/videos.md: the overview, making a macro
+screen 1920 1080
+scale 2
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 8 928 440
+click "Collapse all"
+click "New"
+click "Macro"
+type "Greeting"
+key enter
+move at 640 330
+record overview-3-macro.mp4
+caption "Pick a channel for each line and type your message"
+wait 900
+view 288 56 672 600
+click "Current chann" partly
+wait 400
+click "Say"
+wait 200
+click "Message"
+type "Hello everyone!"
+wait 400
+click "Add line"
+wait 300
+click "2  Say" partly by 10 0
+wait 300
+click "Squad" in "##Combo"
+wait 200
+click "Message"
+type "Meet at the gate in 5 minutes"
+wait 500
+move at 700 420
+wait 1500
+stop

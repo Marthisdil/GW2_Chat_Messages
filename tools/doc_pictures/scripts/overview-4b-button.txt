@@ -1,0 +1,19 @@
+# docs/videos.md: the overview, buttons on the screen
+screen 1920 1080
+scale 2
+setup "6. The quick menu"
+setting advanced_options "false"
+setting scheduled_boxes "[]"
+load
+rightclick "Example: Battle in Tarir"
+click "Hide this button"
+rightclick "Meta formups"
+click "Hide this button"
+move at 300 400
+view 420 40 480
+record overview-4b-button.mp4
+caption "...or with a button on the screen"
+wait 500
+move "Ready check"
+wait 2300
+stop

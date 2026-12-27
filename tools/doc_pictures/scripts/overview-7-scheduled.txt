@@ -1,0 +1,22 @@
+# docs/videos.md: the overview, a scheduled macro. Takes up to a minute more: its box is due when the next minute begins.
+screen 1920 1080
+scale 2
+setup "6. The quick menu"
+setting advanced_options "false"
+setting screen_buttons "[]"
+due "Squad advert"
+load
+drag "Missions tonight" to at 100 450 # out of the picture
+drag "Guild rally" to at 400 480
+drag "Squad advert" to at 470 130
+move at 660 290
+view 310 70 480
+waitfor "next in 0:03" 65
+record overview-7-scheduled.mp4
+caption "Scheduled macros remind you when it's time. You press send."
+wait 3000
+waitfor "due " 5
+wait 1500
+move at 640 250
+wait 3000
+stop

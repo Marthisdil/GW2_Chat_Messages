@@ -1,0 +1,39 @@
+# docs/videos.md: the overview, a chain
+screen 1920 1080
+scale 2
+setup "6. The quick menu"
+setting advanced_options "false"
+map 1043
+setting scheduled_boxes "[]"
+load
+rightclick "Boss pull"
+click "Hide this button"
+rightclick "Ready check"
+click "Hide this button"
+rightclick "Siege up"
+click "Hide this button"
+rightclick "Raids"
+click "Hide this button"
+rightclick "Meta formups"
+click "Hide this button"
+drag "Example: Battle in Tarir" to at 170 90 # by its title
+click "< Prev" # the first step
+move at 330 480
+wait 300
+expect "1/6"
+
+view 30 50 810
+record overview-6-chain.mp4
+caption "Chains: the right message at each step of an event"
+wait 1200
+move "Formup" # its tooltip has the message and every step
+wait 3200
+click "Next >"
+move at 330 470
+expect "2/6"
+wait 900
+click "Next >"
+move at 330 470
+expect "3/6"
+wait 1600
+stop
