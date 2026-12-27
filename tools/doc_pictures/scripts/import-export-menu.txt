@@ -1,0 +1,14 @@
+# docs/screenshots.md #52
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Import and export"
+move "Export some..."
+wait 900
+pointer on
+expect "Get packs..."
+expect "Exports folder"
+shot import-export-menu.png at 50 40 1030 250

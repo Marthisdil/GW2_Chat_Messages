@@ -1,0 +1,26 @@
+# docs/screenshots.md #117
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 740
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Guild evenings" partly in "##tree" left
+click "Guild rally" partly in "##tree"
+click "Play a sound when it's due" partly left
+click "Default (" partly in "##details"
+wait 300
+click "Tada"
+wait 300
+click "Tada" partly in "##details"
+wait 300
+move "Chimes" # up to the first one
+wheel 1
+wait 200
+park
+expect "Use General's"
+expect "Default (Windows' default sound)"
+expect "Chimes"
+shot scheduled-sound-macro.png at 494 114 752 450

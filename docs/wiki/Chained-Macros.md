@@ -52,8 +52,7 @@ chains in those folders or at the top, and each chain's macros in order. A chain
 `Name  (chain, N)`, with N its macros. The row of a chain's current step ends with
 "(current step)".
 
-<!-- screenshot: chains-tree.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list.*
+![The tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list](../images/chains-tree.png)
 
 ### Levels
 
@@ -82,8 +81,7 @@ folders is level 6.
   Chains or on a folder of chains sorts them). The macros inside a chain are never sorted,
   because their order is the point.
 
-<!-- screenshot: chain-new-name.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the "New chain name:" pop-up after New > Chained macro.*
+![The "New chain name:" pop-up after New > Chained macro](../images/chain-new-name.png)
 
 ## Putting macros in a chain
 
@@ -119,8 +117,7 @@ to the library later doesn't bring them back. A macro with none of them goes in 
 question. **Copy to chain...** leaves the original untouched, so it asks nothing (its
 window says so when the copy won't send one line at random).
 
-<!-- screenshot: chain-move-popup.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the "Move it into the chain?" pop-up listing what the macro loses.*
+![The "Move it into the chain?" pop-up listing what the macro loses](../images/chain-move-popup.png)
 
 ## The order
 
@@ -138,8 +135,7 @@ fold it away). It's never typed into chat. You see it in grey when you hover the
 and the library's search finds it ("(found in its note)"). It can have up to 10 lines and 1000
 bytes, and it's exported and imported with the chain. Folders of chains have no note.
 
-<!-- screenshot: chain-note.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a chain's details with its Note section open and a two-line note.*
+![A chain's details with its Note section open and a two-line note](../images/chain-note.png)
 
 ## What a chain's macro can do
 
@@ -150,8 +146,7 @@ order. It has no **Send one line at random** either: a step always sends all its
 now** and **Preview** work in the library as usual (see
 [Sending macros](Sending-Macros)) and **never move the chain**.
 
-<!-- screenshot: chain-macro-editor.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a chain's macro in the editor, with Make this the current step in its header and no Hotkey section.*
+![A chain's macro in the editor, with Make this the current step in its header and no Hotkey section](../images/chain-macro-editor.png)
 
 Taking a macro back out of a chain, by dragging it or with **Move to...**, makes it an ordinary
 library macro again, with nothing given back.
@@ -185,8 +180,7 @@ macro, or move it out of the chain, the step goes to the macro that's now in its
 one), or to the new last one if it was the last. A chain in the **trash bin** keeps its step, so
 **Restore** brings it back to where you left it.
 
-<!-- screenshot: chain-details.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a chain's details: the numbered list with "(current step)", Start over, the grey "Step 2/4" and the Show a button on the screen box.*
+![A chain's details: the numbered list with "(current step)", Start over, the grey "Step 2/4" and the Show a button on the screen box](../images/chain-details.png)
 
 ## The chain window (on the screen)
 
@@ -411,8 +405,7 @@ Each line has to fit the game's 199-character limit; the counter under the box t
 details. The order is the sending order: if it's wrong, drag a macro up or down, or use **Move
 up** / **Move down**.
 
-<!-- screenshot: chain-example.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the finished example chain in the library, its six macros in order, and the chain's details.*
+![The finished example chain in the library, its six macros in order, and the chain's details](../images/chain-example.png)
 
 ### Step 3: limit it to Auric Basin
 

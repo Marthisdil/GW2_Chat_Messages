@@ -1,0 +1,14 @@
+# docs/screenshots.md #97
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+setting manual_sorting true
+load
+open library
+place "Chat Messages" 340 230 900 540
+click "Collapse all"
+click "Sort A-Z"
+wait 300
+park
+expect "You have chosen to arrange the library by hand." partly
+shot sort-az-ask.png at 330 222 620 290

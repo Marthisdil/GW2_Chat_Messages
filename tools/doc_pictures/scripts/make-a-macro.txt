@@ -7,11 +7,6 @@ open library
 place "Chat Messages" 135 24 1010 600
 click "Collapse all"
 
-# The name box only takes the keyboard by itself from its second opening on, so open it once before.
-click "New"
-click "Macro"
-wait 300
-click "Cancel" in "chatmsg_name"
 move at 640 520
 
 record make-a-macro.mp4

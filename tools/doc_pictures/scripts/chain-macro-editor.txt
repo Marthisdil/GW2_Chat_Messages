@@ -1,0 +1,19 @@
+# docs/screenshots.md #82
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 600
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Meta trains" partly in "##tree" left
+click "Meta formups" partly in "##tree" left
+click "Train starts" partly in "##tree"
+move "Make this the current step" by -70 -6
+wait 900
+pointer on
+expect "In a chain:"
+expect "The meta train starts in 10 minutes."
+expect "The chain's on-screen button" partly
+shot chain-macro-editor.png at 494 114 786 440

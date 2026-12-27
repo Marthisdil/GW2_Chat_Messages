@@ -1,0 +1,18 @@
+# docs/screenshots.md #32
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+open settings
+place "chatmsg_settings" 640 520 620 270
+click "Library" in "chatmsg_settings"
+move "Trash bin" in "chatmsg_settings"
+wheel -1
+wait 300
+click "Add the example macros"
+wait 300
+park
+expect "can't be merged" partly
+shot examples-replace.png pad 10 "Replace the examples?"

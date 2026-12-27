@@ -1,0 +1,15 @@
+# docs/screenshots.md #19
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "Trash bin" partly in "##tree" left
+wait 300
+click "Old raid notes" partly in "##tree"
+park
+expect "Restore"
+expect "Delete permanently..."
+shot trash-bin.png pad 12 "Chat Messages"

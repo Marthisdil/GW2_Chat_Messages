@@ -66,8 +66,7 @@ these away, and the addon asks first. Moving one out takes its schedule away, an
 Everything else works as usual: several lines, [placeholders](Placeholders),
 [filters](Filters), notes, and [Send one line at random](Editing-Macros#send-one-line-at-random).
 
-<!-- screenshot: scheduled-move-popup.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the question before a macro is moved into Scheduled.*
+![The question before a macro is moved into Scheduled](../images/scheduled-move-popup.png)
 
 A scheduled macro has one schedule. For a second one, right-click it > **Duplicate** and change the
 copy's times.
@@ -78,8 +77,7 @@ The **Schedule** section is the first one in the macro's editor. Its title says 
 and a line under the choices says it in full ("Every Monday and Thursday, 7:30 pm to 10:00 pm: every 15
 min.").
 
-<!-- screenshot: scheduled-section.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Schedule section of a macro that repeats every 15 minutes in the evening.*
+![The Schedule section of a macro that repeats every 15 minutes in the evening](../images/scheduled-section.png)
 
 **Repeating:**
 
@@ -129,8 +127,7 @@ What it shows:
 <!-- screenshot: scheduled-box-waiting.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the small box counting down to the next message.*
 
-<!-- screenshot: scheduled-box-due.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a due box with its gold border and Send button.*
+![A due box with its gold border and Send button](../images/scheduled-box-due.png)
 
 With **Stop after ... times**, the turn is at the top right ("3/10"). When the last one is done, a
 box for every day or chosen days waits for its next day, a **Once** box closes, and one without hours
@@ -196,8 +193,7 @@ schedule. So you can tell by ear which macro is due, and keep the others quiet.
 
 **Use General's** makes the macro follow the General tab again.
 
-<!-- screenshot: scheduled-sound-macro.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a macro's own sound in its Schedule section.*
+![A macro's own sound in its Schedule section](../images/scheduled-sound-macro.png)
 
 **The sounds** are Windows' own: Windows' default sound (the one you chose in Windows), **Chimes**, **Ding**, **Tada**,
 **Notify**, **Calendar**, **Message**, **Alarm** and **Ring**. One that isn't on your PC isn't listed.
@@ -257,8 +253,7 @@ moved into Scheduled, nor folders of Scheduled out of it. A macro's row ends wit
 **Send now** and **Preview** work as for any macro. **Send now** sends it early and never touches the
 schedule or the box.
 
-<!-- screenshot: scheduled-tree.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the tree with Scheduled open: a folder with two scheduled macros, each row with its schedule.*
+![The tree with Scheduled open: a folder with two scheduled macros, each row with its schedule](../images/scheduled-tree.png)
 
 ## Quick menu, search and New > Button
 

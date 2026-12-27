@@ -1,0 +1,16 @@
+# docs/screenshots.md #54
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+setting manual_sorting true
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "Raids" partly in "##tree" left
+hold "Stack up" in "##tree" by -100 0 to "WvW" partly in "##tree" by 0 -8
+wait 300
+pointer on
+expect "Above WvW"
+shot tree-grab-handles.png at 64 130 480 330
+drop

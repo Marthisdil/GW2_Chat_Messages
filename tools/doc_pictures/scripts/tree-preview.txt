@@ -1,0 +1,12 @@
+# docs/screenshots.md #53
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+move "Two channels" in "##tree" by 45 4
+wait 900
+pointer on
+expect "A quick hello to everyone nearby."
+shot tree-preview.png at 64 124 620 314

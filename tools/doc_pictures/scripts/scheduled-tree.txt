@@ -1,0 +1,15 @@
+# docs/screenshots.md #105
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 600
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Guild evenings" partly in "##tree" left
+click "Scheduled" partly in "##tree"
+park
+expect "every 15 min" partly
+expect "New scheduled macro"
+shot scheduled-tree.png pad 12 "Chat Messages"

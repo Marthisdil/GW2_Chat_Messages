@@ -1,0 +1,15 @@
+# docs/screenshots.md #6
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+setting manual_sorting true
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+rightclick "Raids" partly in "##tree"
+wait 300
+expect "Move to..."
+expect "Make a chain from this folder"
+expect "Sort contents A-Z"
+shot tree-context-menu.png at 50 40 720 560

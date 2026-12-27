@@ -109,8 +109,7 @@ Examples
 
 ![The New folder name box with "Active in:"](../images/new-folder-modes.png)
 
-<!-- screenshot: new-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the toolbar's New menu open, with Macro, Folder, Button, Chained macro and Scheduled macro, and the mouse over Chained macro so its tooltip shows.*
+![The toolbar's New menu open, with Macro, Folder, Button, Chained macro and Scheduled macro, and the mouse over Chained macro so its tooltip shows](../images/new-menu.png)
 
 ### Folder colours
 
@@ -123,8 +122,7 @@ where you are is still dimmed.
 
 The colour is saved with the folder in `macros.json` and goes along when you export it.
 
-<!-- screenshot: folder-colours.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: coloured folders in the library, and a folder's Colour row.*
+![Coloured folders in the library, and a folder's Colour row](../images/folder-colours.png)
 
 ### Folders from the macro pack library
 
@@ -208,8 +206,7 @@ Right-click any item in the tree for:
 
 ![The right-click menu of a folder](../images/tree-context-menu.png)
 
-<!-- screenshot: move-to.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Move to... window.*
+![The Move to... window](../images/move-to.png)
 
 Right-click the **empty space** under the tree for **New folder at the top level**, **New macro
 at the top level**, **New chain**, **Expand all**, **Collapse all** and, with **Arrange the
@@ -226,8 +223,7 @@ that sends the current step) or from the quick menu. Drag a macro onto a chain, 
 chain...** / **Copy to chain...**. See [Chained macros](Chained-Macros) for everything about
 them, with a step-by-step example.
 
-<!-- screenshot: chains-tree.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list.*
+![The tree with Chains open: a folder of chains, a chain open with its macros, and the chain's details with its numbered list](../images/chains-tree.png)
 
 ## Scheduled
 
@@ -238,8 +234,7 @@ hotkey. Right-click the entry for **New scheduled macro**, **New folder** and **
 open box). Drag a macro onto it, or use **Move to Scheduled...** / **Copy to Scheduled...**. See
 [Scheduled macros](Scheduled-Macros) for everything about them, with examples.
 
-<!-- screenshot: scheduled-tree.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the tree with Scheduled open: a folder with two scheduled macros, each row with its schedule.*
+![The tree with Scheduled open: a folder with two scheduled macros, each row with its schedule](../images/scheduled-tree.png)
 
 ## Trash bin
 
@@ -292,8 +287,7 @@ If you already had a library when this came in, it isn't reshuffled: one that wa
 it, with **Arrange the library by hand** ticked for you and a note at the top of **What's new**.
 New installs start sorted.
 
-<!-- screenshot: sort-az-ask.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Sort A-Z? window.*
+![The Sort A-Z? window](../images/sort-az-ask.png)
 
 <!-- screenshot: settings-library-order.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the settings' Library tab with Arrange the library by hand.*
@@ -322,11 +316,9 @@ empty space under the tree to put it at the top level. Dropping it on a macro is
 tooltip says why. The item takes its sorted place. With **Arrange the library by hand** ticked,
 everything above applies.
 
-<!-- screenshot: tree-grab-sorted.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the tooltip on a faded grab handle while the library is sorted A-Z.*
+![The tooltip on a faded grab handle while the library is sorted A-Z](../images/tree-grab-sorted.png)
 
-<!-- screenshot: tree-grab-handles.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: dragging a macro by its handle, with the drop line and the tooltip.*
+![Dragging a macro by its handle, with the drop line and the tooltip](../images/tree-grab-handles.png)
 
 ## Toolbar
 
@@ -353,8 +345,7 @@ The buttons are in groups:
 
 When the window is too narrow, the buttons that don't fit continue on the next line.
 
-<!-- screenshot: help-menu.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the toolbar's Help (?) menu open.*
+![The toolbar's Help (?) menu open](../images/help-menu.png)
 
 With nothing in the library yet, the tree says "No macros yet. Click New, then Macro, or add the
 example macros in Settings." (**Add the example macros**, Library tab). With nothing selected,
@@ -454,8 +445,7 @@ sent anywhere until you turn them on.
 Hover over a macro for a moment to see its lines, each with its channel (and its note, in grey,
 above them), the same preview as in the [quick menu](Sending-Macros#quick-menu).
 
-<!-- screenshot: tree-preview.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a macro's lines shown on hover in the library.*
+![A macro's lines shown on hover in the library](../images/tree-preview.png)
 
 A folder whose own filter (or a folder above it) is off here
 is dimmed too, with everything inside it. A folder with a filter shows it after its name, like
@@ -469,8 +459,7 @@ shows them in grey after its name, in line order and each once, for example `[Sq
 `[Party + Say]`, `[Squad broadcast]` or `[W: Name]` (after three, "+ 2 more"). The quick menu
 shows them after the name too. It's off by default.
 
-<!-- screenshot: channel-tags.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the library with channel names after the macros.*
+![The library with channel names after the macros](../images/channel-tags.png)
 
 ## Credits
 

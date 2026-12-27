@@ -1,0 +1,22 @@
+# docs/screenshots.md #103
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "?"
+click "Suggest a feature"
+wait 300
+place "chatmsg_reportform" 330 130 620 470
+click "Your idea in a few words"
+type "Sort the quick menu by how often I use a macro"
+click "What would you like?" by 0 40
+type "An order for the quick menu: the macros I send most at the top."
+click "Why would it help?" partly by 0 40
+type "I have about 40 macros and use the same five every evening. Today I pin those five."
+wait 300
+park
+expect "Open it on GitHub"
+expect "Copy it all"
+shot suggest-feature.png pad 10 "chatmsg_reportform"

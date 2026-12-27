@@ -131,8 +131,9 @@ namespace
         WriteJson(s_Options.Home / "settings.json", demo.Settings);
         // The names of the maps the demo library uses, as the game's API gives them: there's no internet here.
         WriteJson(s_Options.Home / "maps.json",
-                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 50, 1043}}, {"listed_at", static_cast<int64_t>(now)},
+                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 38, 50, 1043}}, {"listed_at", static_cast<int64_t>(now)},
                    {"maps", {{{"id", 18}, {"name", "Divinity's Reach"}, {"region_name", "Kryta"}},
+                             {{"id", 38}, {"name", "Eternal Battlegrounds"}, {"region_name", "World vs. World"}},
                              {{"id", 50}, {"name", "Lion's Arch"}, {"region_name", "Kryta"}},
                              {{"id", 1043}, {"name", "Auric Basin"}, {"region_name", "Heart of Maguuma"}}}}});
         if (!demo.LinkFile.empty())
@@ -376,6 +377,11 @@ namespace
         for (const ImGuiWindow* w : GImGui->Windows)
             if (Shown(w) && !(w->Flags & ImGuiWindowFlags_ChildWindow) && std::string(w->Name).find(aName) != std::string::npos) found = w;
         if (found) return found;
+        for (const ImGuiWindow* w : GImGui->Windows) // a part of a window ("##tree", "##details")
+            if (Shown(w) && std::string(w->Name).find(aName) != std::string::npos &&
+                (!found || std::strlen(w->Name) <= std::strlen(found->Name))) // not a box inside that part
+                found = w;
+        if (found) return found;
         for (const ScreenText::Run& r : ScreenText::Read())
             if (r.Text.find(aName) != std::string::npos)
                 found = ImGui::FindWindowByName(r.Window.substr(0, r.Window.find('/')).c_str());
@@ -392,11 +398,18 @@ namespace
         std::printf("  %s: %d x %d\n", aFile.c_str(), x1 - x0, y1 - y0);
     }
 
-    // shot FILE [pad N] ["window"...]: the whole screen, or just around those windows.
+    // shot FILE [pad N] ["window"...]: the whole screen, or just around those windows. Or
+    // shot FILE at X Y W H: that part of the screen.
     void Shot(const Words& w)
     {
         Frames(2);
         const float s = s_Options.Scale;
+        if (w.size() > 2 && w[2] == "at")
+        {
+            const ImVec2 from{Number(At(w, 3)) * s, Number(At(w, 4)) * s};
+            SavePicture(w[1], from, {from.x + Number(At(w, 5)) * s, from.y + Number(At(w, 6)) * s});
+            return;
+        }
         size_t i = 2;
         float pad = 0.0f;
         if (i < w.size() && w[i] == "pad") { pad = Number(At(w, i + 1)) * s; i += 2; }
@@ -466,7 +479,8 @@ namespace
             Button(button, true);
             Button(button, false);
         }
-        else if (c == "drag")
+        else if (c == "drop") Button(0, false);
+        else if (c == "drag" || c == "hold") // hold: the button stays down until `drop`
         {
             const ImVec2 from = Place(w, i);
             if (At(w, i) != "to") Fail("drag needs `to`");
@@ -475,7 +489,7 @@ namespace
             Button(0, true);
             MoveTo({(from.x + to.x) * 0.5f, (from.y + to.y) * 0.5f});
             MoveTo(to);
-            Button(0, false);
+            if (c == "drag") Button(0, false);
         }
         else if (c == "park") { s_Mouse = {-1000.0f, -1000.0f}; Frames(3); }
         else if (c == "pointer") s_Pointer = At(w, 1) == "on";
@@ -487,7 +501,7 @@ namespace
         {
             ScreenText::Place p;
             const auto until = Clock::now() + std::chrono::seconds(static_cast<int>(Number(At(w, 2))));
-            while (!ScreenText::Find(w[1], "", 0, true, false, p))
+            while (!ScreenText::Find(w[1], "", 0, true, false, p, true))
             {
                 if (Clock::now() > until) Fail("\"" + w[1] + "\" never came");
                 Frame();
@@ -496,7 +510,7 @@ namespace
         else if (c == "expect" || c == "never")
         {
             ScreenText::Place p;
-            if (ScreenText::Find(At(w, 1), "", 0, true, c == "never", p) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
+            if (ScreenText::Find(At(w, 1), "", 0, true, c == "never", p, true) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
         }
         else if (c == "caption") { s_Caption = w.size() > 1 ? w[1] : std::string(); Frame(); }
         else if (c == "shot") Shot(w);

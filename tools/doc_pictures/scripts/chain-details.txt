@@ -1,0 +1,20 @@
+# docs/screenshots.md #87
+screen 2700 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Meta trains" partly in "##tree" left
+click "Meta formups" partly in "##tree"
+click "Show a button on the screen" left
+wait 300
+place "Chat Messages" 740 50 1010 680 # its window on the screen would shine through
+move "Show a button on the screen" left
+wait 900
+pointer on
+expect "Start over"
+expect "Step 2/4"
+shot chain-details.png pad 6 "##details"

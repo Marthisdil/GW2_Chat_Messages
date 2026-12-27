@@ -1,0 +1,14 @@
+# docs/screenshots.md #20
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 600
+click "Search (Ctrl+F)" by -40 0
+type "stack"
+wait 500
+park
+expect "Found:" partly
+expect "(found in its lines)" partly
+shot search.png at 34 112 470 330
