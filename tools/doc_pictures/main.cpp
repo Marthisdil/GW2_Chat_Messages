@@ -1,0 +1,616 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+// DocPictures.exe: takes the wiki's pictures and makes its clips without the game. It runs a script
+// (tools\doc_pictures\scripts) on the real addon DLL, with FakeNexus in Nexus' place and the
+// screenshot mode's made-up library. README.md in this folder has the script's commands.
+//
+// Usage: DocPictures.exe <script> <addon dll> <nexus dll> <work folder> <output folder>
+
+#include <windows.h>
+#include <dbghelp.h>
+
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <cstdio>
+#include <ctime>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <map>
+#include <stdexcept>
+#include <string>
+#include <thread>
+#include <vector>
+
+#include <nlohmann/json.hpp>
+
+#include "imgui.h"
+#include "imgui_internal.h"
+
+#include "FakeNexus.h"
+#include "ReleaseNotes.h"
+#include "Renderer.h"
+#include "ScheduleBoxes.h"
+#include "ScreenText.h"
+#include "ScreenshotMode.h"
+#include "Version.h"
+
+namespace fs = std::filesystem;
+using nlohmann::json;
+using Clock = std::chrono::steady_clock;
+using Words = std::vector<std::string>;
+
+namespace
+{
+    constexpr int kFps = 30; // a clip's
+
+    fs::path           s_Work, s_Out;
+    FakeNexus::Options s_Options;
+    std::string        s_Group;     // the screenshot mode's set-up
+    std::string        s_DueMacro;  // its box is about to be due
+    json               s_Settings = json::object(); // put over the set-up's
+    Renderer::Texture  s_Background;
+    std::vector<char>  s_BackgroundFile;
+    bool               s_Loaded  = false;
+    bool               s_Pointer = false; // drawn in pictures too (always in a clip)
+    ImVec2             s_Mouse{-1000.0f, -1000.0f};
+    std::string        s_Caption;
+    Renderer::Video    s_Video;
+    int                s_Frames = 0; // of the clip
+    Clock::time_point  s_NextFrame;
+
+    [[noreturn]] void Fail(const std::string& aText) { throw std::runtime_error(aText); }
+
+    // --- The addon folder for this run -------------------------------------------------------------
+
+    void WriteJson(const fs::path& aFile, const json& aValue)
+    {
+        std::ofstream out(aFile, std::ios::binary);
+        out << aValue.dump(1, '\t');
+        if (!out) Fail("Can't write " + aFile.u8string());
+    }
+
+    MacroTree::Node* FindMacro(MacroTree::Node& aFolder, const std::string& aName)
+    {
+        for (const auto& c : aFolder.Children)
+        {
+            if (c->Name == aName) return c.get();
+            if (MacroTree::Node* n = FindMacro(*c, aName)) return n;
+        }
+        return nullptr;
+    }
+
+    // A scheduled macro sends every minute and its run began earlier today, so its box is due when the
+    // next minute begins. Nothing is ever sent (FakeNexus.h).
+    void MakeDue(ScreenshotMode::Demo& aDemo, std::time_t aNow)
+    {
+        MacroTree::Node* macro = FindMacro(aDemo.Library.Scheduled(), s_DueMacro);
+        if (!macro) Fail("No scheduled macro called " + s_DueMacro);
+        std::tm local{};
+        localtime_s(&local, &aNow);
+        const int minute = local.tm_hour * 60 + local.tm_min;
+        if (minute < 20 || minute > 23 * 60) Fail("\"due\" doesn't work around midnight: try again later");
+        macro->Schedule = Schedule::Setting();
+        macro->Schedule.Kind     = Schedule::EKind::Every;
+        macro->Schedule.EveryMin = 1;
+        macro->Schedule.Hours    = true;
+        macro->Schedule.From     = minute - 15;
+        macro->Schedule.To       = minute + 45;
+        char id[17], day[16];
+        std::snprintf(id, sizeof(id), "%016llx", static_cast<unsigned long long>(macro->Id));
+        std::snprintf(day, sizeof(day), "%04d-%02d-%02d", local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
+        for (json& box : aDemo.Settings[ScheduleBoxes::kSetting])
+            if (box.value("id", "") == id)
+            {
+                box["day"]   = day;
+                box["turns"] = 1;
+                return;
+            }
+        Fail(s_DueMacro + " has no box in this set-up");
+    }
+
+    void MakeHome()
+    {
+        const ScreenshotMode::GroupSetup* group = ScreenshotMode::FindGroup(s_Group);
+        if (!group) Fail("No set-up called \"" + s_Group + "\" (a group's heading in docs/screenshots.md)");
+        const std::time_t now = std::time(nullptr);
+        ScreenshotMode::Demo demo =
+            ScreenshotMode::Build(*group, static_cast<float>(s_Options.Width), static_cast<float>(s_Options.Height), now);
+        if (!s_DueMacro.empty()) MakeDue(demo, now);
+        if (!ScreenshotMode::WantsNotes(*group)) demo.Settings[ReleaseNotes::kSeenSetting] = CHATMSG_VER_TEXT; // no What's new
+        for (const auto& kv : s_Settings.items()) demo.Settings[kv.key()] = kv.value();
+
+        s_Options.Home = s_Work / "addon";
+        // Ours, from the run before. Dropbox may have a file of it open for a moment.
+        std::error_code error;
+        for (int i = 0; i < 40 && (fs::remove_all(s_Options.Home, error), error); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(250));
+        if (error) Fail("The work folder from the run before can't be deleted");
+        fs::create_directories(s_Options.Home / "no_documents");
+        WriteJson(s_Options.Home / "macros.json", demo.Library.ToJson());
+        WriteJson(s_Options.Home / "settings.json", demo.Settings);
+        // The names of the maps the demo library uses, as the game's API gives them: there's no internet here.
+        WriteJson(s_Options.Home / "maps.json",
+                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 50, 1043}}, {"listed_at", static_cast<int64_t>(now)},
+                   {"maps", {{{"id", 18}, {"name", "Divinity's Reach"}, {"region_name", "Kryta"}},
+                             {{"id", 50}, {"name", "Lion's Arch"}, {"region_name", "Kryta"}},
+                             {{"id", 1043}, {"name", "Auric Basin"}, {"region_name", "Heart of Maguuma"}}}}});
+        if (!demo.LinkFile.empty())
+        {
+            fs::create_directories(s_Options.Home / "links");
+            std::ofstream(s_Options.Home / "links" / fs::u8path(demo.LinkFile), std::ios::binary) << demo.LinkText;
+        }
+    }
+
+    // --- Frames --------------------------------------------------------------------------------------
+
+    void DrawBackground()
+    {
+        ImDrawList* list = ImGui::GetBackgroundDrawList();
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        if (!s_Background.View)
+        {
+            list->AddRectFilledMultiColor({0, 0}, screen, IM_COL32(74, 96, 112, 255), IM_COL32(92, 104, 108, 255),
+                                          IM_COL32(44, 48, 46, 255), IM_COL32(34, 46, 52, 255));
+            return;
+        }
+        // Fills the screen, cut at the sides that are too long.
+        const float w = static_cast<float>(s_Background.Width), h = static_cast<float>(s_Background.Height);
+        const float scale = std::max(screen.x / w, screen.y / h);
+        const float u = (1.0f - screen.x / (w * scale)) * 0.5f, v = (1.0f - screen.y / (h * scale)) * 0.5f;
+        list->AddImage(s_Background.View, {0, 0}, screen, {u, v}, {1.0f - u, 1.0f - v});
+    }
+
+    void DrawPointer()
+    {
+        const float s = s_Options.Scale;
+        const ImVec2 shape[] = {{0, 0}, {0, 17}, {4, 13.2f}, {6.8f, 19.4f}, {9.6f, 18.2f}, {6.9f, 12.2f}, {12.2f, 12.2f}};
+        ImVec2 p[IM_ARRAYSIZE(shape)];
+        for (int i = 0; i < IM_ARRAYSIZE(shape); ++i) p[i] = {s_Mouse.x + shape[i].x * s, s_Mouse.y + shape[i].y * s};
+        ImDrawList* list = ImGui::GetForegroundDrawList();
+        list->AddTriangleFilled(p[0], p[1], p[2], IM_COL32_WHITE); // an arrow in convex pieces
+        list->AddTriangleFilled(p[0], p[2], p[6], IM_COL32_WHITE);
+        list->AddQuadFilled(p[2], p[3], p[4], p[5], IM_COL32_WHITE);
+        list->AddPolyline(p, IM_ARRAYSIZE(p), IM_COL32(0, 0, 0, 255), true, 1.3f * s);
+    }
+
+    void DrawCaption()
+    {
+        if (s_Caption.empty()) return;
+        ImFont* font = FakeNexus::CaptionFont();
+        const float s = s_Options.Scale;
+        const ImVec2 screen = ImGui::GetIO().DisplaySize;
+        const ImVec2 size = font->CalcTextSizeA(font->FontSize, FLT_MAX, 0.0f, s_Caption.c_str());
+        const ImVec2 at{std::floor((screen.x - size.x) * 0.5f), std::floor(screen.y - size.y - 36.0f * s)};
+        ImDrawList* list = ImGui::GetForegroundDrawList();
+        list->AddRectFilled({at.x - 20 * s, at.y - 10 * s}, {at.x + size.x + 20 * s, at.y + size.y + 10 * s}, IM_COL32(12, 14, 18, 235), 8.0f * s);
+        list->AddText(font, font->FontSize, at, IM_COL32_WHITE, s_Caption.c_str());
+    }
+
+    void Frame()
+    {
+        const bool clip = s_Video.IsOpen();
+        FakeNexus::BeforeFrame();
+        ImGuiIO& io    = ImGui::GetIO();
+        io.DisplaySize = {static_cast<float>(s_Options.Width), static_cast<float>(s_Options.Height)};
+        io.DeltaTime   = clip ? 1.0f / kFps : 1.0f / 60.0f;
+        io.MousePos    = s_Mouse;
+        ImGui::NewFrame();
+        DrawBackground();
+        FakeNexus::DrawAddon();
+        if (clip || s_Pointer) DrawPointer();
+        DrawCaption();
+        ImGui::Render();
+        // The addon has clocks and threads of its own, so time passes as fast here as in the game.
+        const auto now = Clock::now();
+        if (s_NextFrame > now) std::this_thread::sleep_for(s_NextFrame - now);
+        s_NextFrame = std::max(s_NextFrame, now - std::chrono::milliseconds(200)) + std::chrono::microseconds(1000000 / (clip ? kFps : 60));
+        if (!clip) return;
+        Renderer::Draw();
+        s_Video.Add(Renderer::Read());
+        ++s_Frames;
+    }
+
+    void Frames(int aCount) { while (aCount-- > 0) Frame(); }
+    void Wait(int aMs)
+    {
+        const auto until = Clock::now() + std::chrono::milliseconds(aMs);
+        Frame();
+        while (Clock::now() < until) Frame();
+    }
+
+    // --- The mouse and the keyboard --------------------------------------------------------------------
+
+    void MoveTo(const ImVec2& aTo)
+    {
+        if (s_Video.IsOpen() && s_Mouse.x > -500.0f)
+        {
+            const ImVec2 from = s_Mouse;
+            const float  way  = std::hypot(aTo.x - from.x, aTo.y - from.y) / s_Options.Scale;
+            const int    steps = std::max(6, static_cast<int>(kFps * std::min(0.75f, 0.25f + way / 1200.0f)));
+            for (int i = 1; i <= steps; ++i)
+            {
+                const float t = static_cast<float>(i) / static_cast<float>(steps);
+                const float e = t * t * (3.0f - 2.0f * t); // slow at both ends
+                s_Mouse = {from.x + (aTo.x - from.x) * e, from.y + (aTo.y - from.y) * e};
+                Frame();
+            }
+        }
+        s_Mouse = aTo;
+        Frames(3);
+    }
+
+    void Button(int aButton, bool aDown)
+    {
+        const UINT messages[2][2] = {{WM_LBUTTONUP, WM_LBUTTONDOWN}, {WM_RBUTTONUP, WM_RBUTTONDOWN}};
+        FakeNexus::Message(messages[aButton][aDown ? 1 : 0], 0);
+        ImGui::GetIO().MouseDown[aButton] = aDown;
+        Frames(3);
+    }
+
+    void Type(const std::string& aText)
+    {
+        const int size = MultiByteToWideChar(CP_UTF8, 0, aText.c_str(), -1, nullptr, 0);
+        std::wstring wide(static_cast<size_t>(std::max(size, 1)), L'\0');
+        MultiByteToWideChar(CP_UTF8, 0, aText.c_str(), -1, wide.data(), size);
+        wide.pop_back();
+        for (const wchar_t c : wide)
+        {
+            if (!FakeNexus::TakesCharacter(c)) ImGui::GetIO().AddInputCharacterUTF16(c);
+            Frames(s_Video.IsOpen() ? 2 : 1);
+        }
+        Frames(2);
+    }
+
+    void Key(const std::string& aName)
+    {
+        ImGuiIO& io = ImGui::GetIO();
+        std::string name = aName;
+        const auto prefix = [&name](const char* aWhat) {
+            const std::string w(aWhat);
+            if (name.compare(0, w.size(), w) != 0) return false;
+            name.erase(0, w.size());
+            return true;
+        };
+        io.KeyCtrl  = prefix("ctrl+");
+        io.KeyShift = prefix("shift+");
+        static const std::map<std::string, int> keys = {{"enter", VK_RETURN}, {"escape", VK_ESCAPE}, {"up", VK_UP}, {"down", VK_DOWN},
+                                                        {"left", VK_LEFT}, {"right", VK_RIGHT}, {"home", VK_HOME}, {"end", VK_END},
+                                                        {"backspace", VK_BACK}, {"delete", VK_DELETE}, {"a", 'A'}};
+        const auto it = keys.find(name);
+        if (it == keys.end()) Fail("Unknown key " + aName);
+        io.KeysDown[it->second] = true;
+        Frames(2);
+        io.KeysDown[it->second] = false;
+        io.KeyCtrl = io.KeyShift = false;
+        Frames(2);
+    }
+
+    // --- Scripts ------------------------------------------------------------------------------------------
+
+    Words Split(const std::string& aLine)
+    {
+        Words out;
+        size_t i = 0;
+        while (i < aLine.size())
+        {
+            if (aLine[i] == ' ' || aLine[i] == '\t') { ++i; continue; }
+            if (aLine[i] == '#') break;
+            std::string word;
+            if (aLine[i] == '"')
+            {
+                const size_t end = aLine.find('"', i + 1);
+                if (end == std::string::npos) Fail("A quote is missing");
+                word = aLine.substr(i + 1, end - i - 1);
+                i = end + 1;
+            }
+            else
+                while (i < aLine.size() && aLine[i] != ' ' && aLine[i] != '\t') word += aLine[i++];
+            out.push_back(word);
+        }
+        return out;
+    }
+
+    float Number(const std::string& aWord)
+    {
+        size_t used = 0;
+        float value = 0.0f;
+        try { value = std::stof(aWord, &used); } catch (const std::exception&) { used = 0; }
+        if (used == 0 || used != aWord.size()) Fail("Not a number: " + aWord);
+        return value;
+    }
+
+    const std::string& At(const Words& aWords, size_t aIndex)
+    {
+        if (aIndex >= aWords.size()) Fail("Something is missing at the end of the line");
+        return aWords[aIndex];
+    }
+
+    // A place on the screen: `at X Y`, or a text and then any of `in "window"`, `nth N`, `left` or
+    // `right` (just beside it) and `by X Y`. The text has to be a whole one, so a click never lands on
+    // something else that has the word in it; `partly` takes a part. Numbers are for scale 1.
+    // Reads from aIndex on, up to `to`.
+    ImVec2 Place(const Words& aWords, size_t& aIndex)
+    {
+        const float s = s_Options.Scale;
+        if (At(aWords, aIndex) == "at")
+        {
+            const ImVec2 p{Number(At(aWords, aIndex + 1)) * s, Number(At(aWords, aIndex + 2)) * s};
+            aIndex += 3;
+            return p;
+        }
+        const std::string text = aWords[aIndex++];
+        std::string window;
+        int   nth = 0, side = 0;
+        bool  part = false;
+        float dx = 0.0f, dy = 0.0f;
+        for (; aIndex < aWords.size() && aWords[aIndex] != "to"; ++aIndex)
+        {
+            const std::string& w = aWords[aIndex];
+            if (w == "in") window = At(aWords, ++aIndex);
+            else if (w == "nth") nth = static_cast<int>(Number(At(aWords, ++aIndex)));
+            else if (w == "partly") part = true;
+            else if (w == "left") side = -1;
+            else if (w == "right") side = 1;
+            else if (w == "by") { dx = Number(At(aWords, ++aIndex)) * s; dy = Number(At(aWords, ++aIndex)) * s; }
+            else Fail("Unknown word " + w);
+        }
+        ScreenText::Place p;
+        if (!ScreenText::Find(text, window, nth, part, p)) Fail("\"" + text + "\" isn't on the screen");
+        const float high = p.Max.y - p.Min.y;
+        const float x = side < 0 ? p.Min.x - high * 0.8f : side > 0 ? p.Max.x + high * 0.8f : (p.Min.x + p.Max.x) * 0.5f;
+        return {std::floor(x + dx), std::floor((p.Min.y + p.Max.y) * 0.5f + dy)};
+    }
+
+    bool Shown(const ImGuiWindow* aWindow) { return aWindow->Active && !aWindow->Hidden; }
+
+    // The front window with this in its name, else with this text in it (the boxes and buttons on the
+    // screen are named after ids that differ in every run).
+    const ImGuiWindow* FindWindow(const std::string& aName)
+    {
+        const ImGuiWindow* found = nullptr;
+        for (const ImGuiWindow* w : GImGui->Windows) // the front one is last
+            if (Shown(w) && !(w->Flags & ImGuiWindowFlags_ChildWindow) && std::string(w->Name).find(aName) != std::string::npos) found = w;
+        if (found) return found;
+        for (const ScreenText::Run& r : ScreenText::Read())
+            if (r.Text.find(aName) != std::string::npos)
+                found = ImGui::FindWindowByName(r.Window.substr(0, r.Window.find('/')).c_str());
+        if (!found) Fail("No window called " + aName);
+        return found;
+    }
+
+    void SavePicture(const std::string& aFile, ImVec2 aMin, ImVec2 aMax)
+    {
+        Renderer::Draw();
+        const int x0 = std::max(0, static_cast<int>(aMin.x)), y0 = std::max(0, static_cast<int>(aMin.y));
+        const int x1 = std::min(s_Options.Width, static_cast<int>(std::ceil(aMax.x))), y1 = std::min(s_Options.Height, static_cast<int>(std::ceil(aMax.y)));
+        Renderer::SavePng(Renderer::Read(), (s_Out / fs::u8path(aFile)).wstring(), x0, y0, x1 - x0, y1 - y0);
+        std::printf("  %s: %d x %d\n", aFile.c_str(), x1 - x0, y1 - y0);
+    }
+
+    // shot FILE [pad N] ["window"...]: the whole screen, or just around those windows.
+    void Shot(const Words& w)
+    {
+        Frames(2);
+        const float s = s_Options.Scale;
+        size_t i = 2;
+        float pad = 0.0f;
+        if (i < w.size() && w[i] == "pad") { pad = Number(At(w, i + 1)) * s; i += 2; }
+        ImRect area(FLT_MAX, FLT_MAX, -FLT_MAX, -FLT_MAX);
+        if (i >= w.size()) area = ImRect({0, 0}, ImGui::GetIO().DisplaySize);
+        for (; i < w.size(); ++i) area.Add(FindWindow(w[i])->Rect());
+        area.Expand(pad);
+        SavePicture(At(w, 1), area.Min, area.Max);
+    }
+
+    void Load()
+    {
+        if (s_Loaded) Fail("It's loaded already");
+        if (s_Options.Width <= 0) Fail("The script needs `screen W H` first");
+        Renderer::Start(s_Options.Width, s_Options.Height);
+        if (!s_BackgroundFile.empty()) s_Background = Renderer::LoadPng(s_BackgroundFile.data(), s_BackgroundFile.size());
+        MakeHome();
+        s_NextFrame = Clock::now();
+        FakeNexus::Load(s_Options);
+        s_Loaded = true;
+        Frames(10);
+    }
+
+    void Run(const Words& w, const fs::path& aScriptDir)
+    {
+        const std::string& c = w[0];
+        // Before the addon is loaded.
+        if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
+        if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
+        if (c == "map") { s_Options.MapId = static_cast<uint32_t>(Number(At(w, 1))); return; }
+        if (c == "setup") { s_Group = At(w, 1); return; }
+        if (c == "due") { s_DueMacro = At(w, 1); return; }
+        if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
+        if (c == "background")
+        {
+            std::ifstream in(aScriptDir / fs::u8path(At(w, 1)), std::ios::binary);
+            if (!in) Fail("Can't read the background");
+            s_BackgroundFile.assign(std::istreambuf_iterator<char>(in), {});
+            return;
+        }
+        if (c == "load") return Load();
+        if (!s_Loaded) Fail("`" + c + "` needs `load` first");
+
+        size_t i = 1;
+        if (c == "open")
+        {
+            static const std::map<std::string, const char*> binds = {{"library", "KB_CHATMSG_TOGGLE"}, {"menu", "KB_CHATMSG_QUICKMENU"}, {"settings", "KB_CHATMSG_SETTINGS"}};
+            const auto it = binds.find(At(w, 1));
+            if (it == binds.end()) Fail("Can't open " + w[1]);
+            FakeNexus::Press(it->second);
+            Frames(8);
+        }
+        else if (c == "place") // place "window" X Y [W H]
+        {
+            const float s = s_Options.Scale;
+            const std::string name = FindWindow(At(w, 1))->Name;
+            ImGui::SetWindowPos(name.c_str(), {Number(At(w, 2)) * s, Number(At(w, 3)) * s});
+            if (w.size() > 4) ImGui::SetWindowSize(name.c_str(), {Number(At(w, 4)) * s, Number(At(w, 5)) * s});
+            Frames(4);
+        }
+        else if (c == "move") MoveTo(Place(w, i));
+        else if (c == "click" || c == "rightclick")
+        {
+            const int button = c == "click" ? 0 : 1;
+            MoveTo(Place(w, i));
+            Button(button, true);
+            Button(button, false);
+        }
+        else if (c == "drag")
+        {
+            const ImVec2 from = Place(w, i);
+            if (At(w, i) != "to") Fail("drag needs `to`");
+            const ImVec2 to = Place(w, ++i);
+            MoveTo(from);
+            Button(0, true);
+            MoveTo({(from.x + to.x) * 0.5f, (from.y + to.y) * 0.5f});
+            MoveTo(to);
+            Button(0, false);
+        }
+        else if (c == "park") { s_Mouse = {-1000.0f, -1000.0f}; Frames(3); }
+        else if (c == "pointer") s_Pointer = At(w, 1) == "on";
+        else if (c == "wheel") { ImGui::GetIO().MouseWheel = Number(At(w, 1)); Frame(); ImGui::GetIO().MouseWheel = 0.0f; Frames(3); }
+        else if (c == "type") Type(At(w, 1));
+        else if (c == "key") Key(At(w, 1));
+        else if (c == "wait") Wait(static_cast<int>(Number(At(w, 1))));
+        else if (c == "waitfor") // waitfor "text" SECONDS
+        {
+            ScreenText::Place p;
+            const auto until = Clock::now() + std::chrono::seconds(static_cast<int>(Number(At(w, 2))));
+            while (!ScreenText::Find(w[1], "", 0, true, p))
+            {
+                if (Clock::now() > until) Fail("\"" + w[1] + "\" never came");
+                Frame();
+            }
+        }
+        else if (c == "expect" || c == "never")
+        {
+            ScreenText::Place p;
+            if (ScreenText::Find(At(w, 1), "", 0, true, p) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
+        }
+        else if (c == "caption") { s_Caption = w.size() > 1 ? w[1] : std::string(); Frame(); }
+        else if (c == "shot") Shot(w);
+        else if (c == "record")
+        {
+            s_Video.Open((s_Out / fs::u8path(At(w, 1))).wstring(), s_Options.Width, s_Options.Height, kFps);
+            s_Frames    = 0;
+            s_NextFrame = Clock::now();
+        }
+        else if (c == "stop")
+        {
+            s_Video.Close();
+            std::printf("  clip: %.1f seconds\n", static_cast<double>(s_Frames) / kFps);
+        }
+        else if (c == "texts") // to write a script with
+        {
+            for (const ScreenText::Run& r : ScreenText::Read())
+                std::printf("  %5.0f %5.0f  %-40s  [%s]\n", r.Starts.front() / s_Options.Scale, r.Top / s_Options.Scale, r.Text.c_str(), r.Window.c_str());
+            std::printf("  keyboard: item %08x in %s\n", GImGui->ActiveId, GImGui->ActiveIdWindow ? GImGui->ActiveIdWindow->Name : "no window");
+            for (const ImGuiWindow* x : GImGui->Windows)
+                if (Shown(x) && !(x->Flags & ImGuiWindowFlags_ChildWindow))
+                    std::printf("  window %s: %.0f %.0f %.0f %.0f\n", x->Name, x->Pos.x / s_Options.Scale, x->Pos.y / s_Options.Scale, x->Size.x / s_Options.Scale, x->Size.y / s_Options.Scale);
+        }
+        else Fail("Unknown command " + c);
+    }
+
+    // A crash (the addon's, or ours): where, by name, so it's never silent.
+    LONG WINAPI Crashed(EXCEPTION_POINTERS* aWhat)
+    {
+        std::printf("CRASHED (0x%08lx) at:\n", aWhat->ExceptionRecord->ExceptionCode);
+        const HANDLE process = GetCurrentProcess();
+        SymSetOptions(SYMOPT_LOAD_LINES | SYMOPT_UNDNAME | SYMOPT_FAIL_CRITICAL_ERRORS);
+        SymInitialize(process, (s_Options.Addon.parent_path().u8string()).c_str(), TRUE);
+        void* frames[40];
+        const USHORT count = CaptureStackBackTrace(0, IM_ARRAYSIZE(frames), frames, nullptr);
+        for (USHORT i = 0; i < count; ++i)
+        {
+            alignas(SYMBOL_INFO) char room[sizeof(SYMBOL_INFO) + 256] = {};
+            auto* symbol = reinterpret_cast<SYMBOL_INFO*>(room);
+            symbol->SizeOfStruct = sizeof(SYMBOL_INFO);
+            symbol->MaxNameLen   = 255;
+            IMAGEHLP_LINE64 line{};
+            line.SizeOfStruct = sizeof(line);
+            DWORD column = 0;
+            const auto at = reinterpret_cast<DWORD64>(frames[i]);
+            const bool named = SymFromAddr(process, at, nullptr, symbol) != FALSE;
+            const bool lined = SymGetLineFromAddr64(process, at, &column, &line) != FALSE;
+            HMODULE module = nullptr;
+            char    file[MAX_PATH] = "?";
+            GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, static_cast<const char*>(frames[i]), &module);
+            if (module) GetModuleFileNameA(module, file, MAX_PATH);
+            const char* name = std::strrchr(file, '\\');
+            std::printf("  %s+%llx %s (%s:%lu)\n", name ? name + 1 : file, at - reinterpret_cast<DWORD64>(module), named ? symbol->Name : "?",
+                        lined ? line.FileName : "?", lined ? line.LineNumber : 0UL);
+        }
+        TerminateProcess(process, 3);
+        return EXCEPTION_EXECUTE_HANDLER;
+    }
+}
+
+int wmain(int argc, wchar_t** argv)
+{
+    SetConsoleOutputCP(CP_UTF8);
+    std::setvbuf(stdout, nullptr, _IONBF, 0);
+    SetUnhandledExceptionFilter(Crashed);
+    if (argc != 6)
+    {
+        std::printf("Usage: DocPictures.exe <script> <addon dll> <nexus dll> <work folder> <output folder>\n");
+        return 2;
+    }
+    const fs::path script = fs::absolute(argv[1]);
+    int  line = 0;
+    int  code = 0;
+    try
+    {
+        s_Options.Addon = fs::absolute(argv[2]);
+        s_Options.Nexus = fs::absolute(argv[3]);
+        s_Work = fs::absolute(argv[4]);
+        s_Out  = fs::absolute(argv[5]);
+        fs::create_directories(s_Work);
+        fs::create_directories(s_Out);
+
+        ImGui::CreateContext();
+        ImGuiIO& io    = ImGui::GetIO();
+        io.IniFilename = nullptr;
+        const int keys[][2] = {{ImGuiKey_Tab, VK_TAB}, {ImGuiKey_LeftArrow, VK_LEFT}, {ImGuiKey_RightArrow, VK_RIGHT}, {ImGuiKey_UpArrow, VK_UP},
+                               {ImGuiKey_DownArrow, VK_DOWN}, {ImGuiKey_PageUp, VK_PRIOR}, {ImGuiKey_PageDown, VK_NEXT}, {ImGuiKey_Home, VK_HOME},
+                               {ImGuiKey_End, VK_END}, {ImGuiKey_Insert, VK_INSERT}, {ImGuiKey_Delete, VK_DELETE}, {ImGuiKey_Backspace, VK_BACK},
+                               {ImGuiKey_Space, VK_SPACE}, {ImGuiKey_Enter, VK_RETURN}, {ImGuiKey_Escape, VK_ESCAPE}, {ImGuiKey_KeyPadEnter, VK_RETURN},
+                               {ImGuiKey_A, 'A'}, {ImGuiKey_C, 'C'}, {ImGuiKey_V, 'V'}, {ImGuiKey_X, 'X'}, {ImGuiKey_Y, 'Y'}, {ImGuiKey_Z, 'Z'}};
+        for (const auto& k : keys) io.KeyMap[k[0]] = k[1];
+
+        std::ifstream in(script);
+        if (!in) Fail("Can't read the script");
+        for (std::string text; std::getline(in, text);)
+        {
+            ++line;
+            if (!text.empty() && text.back() == '\r') text.pop_back();
+            const Words words = Split(text);
+            if (!words.empty()) Run(words, script.parent_path());
+        }
+        if (s_Video.IsOpen()) Fail("The script ended without `stop`");
+    }
+    catch (const std::exception& e)
+    {
+        std::printf("FAILED, %s line %d: %s\n", script.filename().u8string().c_str(), line, e.what());
+        code = 1;
+        if (s_Loaded)
+            try { SavePicture(script.stem().u8string() + "_failed.png", {0, 0}, ImGui::GetIO().DisplaySize); }
+            catch (const std::exception&) {}
+    }
+    try
+    {
+        FakeNexus::Unload();
+        if (s_Loaded) Renderer::Stop();
+    }
+    catch (const std::exception& e)
+    {
+        std::printf("FAILED while closing: %s\n", e.what());
+        code = 1;
+    }
+    return code;
+}

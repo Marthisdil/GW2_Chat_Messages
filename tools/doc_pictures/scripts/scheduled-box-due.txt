@@ -1,0 +1,11 @@
+# docs/screenshots.md #110. Takes up to a minute: the box is due when the next minute begins.
+screen 1920 1200
+scale 1.5
+setup "6. The quick menu"
+due "Squad advert"
+load
+expect "next in"
+waitfor "due " 65
+wait 6000 # the border's pulse
+texts
+shot scheduled-box-due.png pad 40 "Squad advert"

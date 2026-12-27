@@ -1,0 +1,72 @@
+# Pictures and clips without the game
+
+`DocPictures.exe` takes the pictures for the README and the wiki, and makes short clips, without
+the game. It loads the real addon DLL with a stand-in for Nexus (`FakeNexus.*`), fills in the
+screenshot mode's made-up library, and runs a script that clicks, types and takes the pictures. So
+they show the addon's real windows, not drawings of them.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File tools\doc_pictures\run.ps1 -Script library-window
+```
+
+Without `-Script` it runs them all. The results go to `build\doc_pictures\out\`. Look at them, then
+copy the good ones to `docs\images\` by hand (`docs/screenshots.md` says what each has to show).
+
+It needs Visual Studio, `ffmpeg` on the PATH (for clips) and Nexus installed on the PC. Nothing is
+sent, and the player's files, clipboard, keyboard and the internet are out of its reach (the top
+of `FakeNexus.h`).
+
+## What it can't show
+
+- The game itself: chat, the map, other players.
+- Nexus' own windows (its options, keybinds and alerts). Our Settings window has the same tabs as
+  our page in Nexus' options.
+- A send that worked: every send is refused.
+
+Never make such a picture up. Those are taken in the game.
+
+## Nexus' look
+
+Nexus' fonts and colours are read from the Nexus on the PC at each run. They're not ours to share, so
+don't add them to the repository. A newer Nexus may keep them elsewhere: then the program stops and
+says so (`ReadNexus` in `FakeNexus.cpp`).
+
+## Scripts
+
+One command a line, `#` starts a comment, texts with spaces go in quotes. A script stops at the first
+thing that isn't as it says, and leaves a picture ending in `_failed.png`. So a picture whose screen
+has changed fails instead of coming out wrong: use `expect` for what it has to show.
+
+Before `load`:
+
+| Command | What it does |
+|---|---|
+| `screen W H` | The screen's size in pixels |
+| `scale N` | Everything N times as big. All other numbers in a script are for scale 1 |
+| `setup "2. The library window"` | The library and settings of that group in `docs/screenshots.md` |
+| `map ID` | Where the player is (50, Lion's Arch, without it) |
+| `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
+| `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
+| `background "FILE"` | A picture behind everything, instead of the plain one |
+| `load` | Loads the addon |
+
+After it:
+
+| Command | What it does |
+|---|---|
+| `open library`, `menu` or `settings` | As with its key |
+| `place "WINDOW" X Y [W H]` | Moves a window, and sizes it |
+| `move PLACE`, `click PLACE`, `rightclick PLACE` | The mouse |
+| `drag PLACE to PLACE` | |
+| `park` | The mouse goes off the screen |
+| `wheel N`, `type "TEXT"`, `key NAME` | `key ctrl+a`, `enter`, `escape`, `down` ... |
+| `wait MS`, `waitfor "TEXT" SECONDS` | Time passes as it does in the game |
+| `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen |
+| `pointer on` | Shows the mouse in pictures (a clip always does) |
+| `shot FILE [pad N] ["WINDOW"...]` | A PNG of the screen, or just around those windows |
+| `record FILE`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second |
+| `texts` | Lists every text and window on the screen, to write a script with |
+
+A `PLACE` is `at X Y`, or a text on the screen: `"New"`, and after it any of `in "WINDOW"`, `nth N`
+(from the top), `left` or `right` (just beside it, for a tick box), `by X Y` and `partly` (the text
+may be a part of a longer one). A `WINDOW` is a part of its name in ImGui, or a text in it.
