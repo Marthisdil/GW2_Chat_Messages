@@ -234,6 +234,7 @@ namespace
             {"SendInput", reinterpret_cast<void*>(NoInput)},
             {"OpenClipboard", reinterpret_cast<void*>(NoClipboard)},
             {"GetAsyncKeyState", reinterpret_cast<void*>(NoKeys)},
+            {"GetKeyState", reinterpret_cast<void*>(NoKeys)}, // the Ctrl, Alt and Shift of a hotkey
             {"RegisterHotKey", reinterpret_cast<void*>(FreeHotKey)},
             {"UnregisterHotKey", reinterpret_cast<void*>(NoHotKey)},
             {"GetCursorInfo", reinterpret_cast<void*>(NoCursor)},
