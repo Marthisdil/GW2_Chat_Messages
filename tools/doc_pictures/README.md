@@ -47,6 +47,7 @@ Before `load`:
 | `map ID` | Where the player is (50, Lion's Arch, without it) |
 | `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
 | `sound "FILE" SECONDS` | A silent WAV file in the player's `sounds` folder |
+| `savedkeys` | The player has saved their game keys (Save Bindings): the game's own, but for Autorun |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
 | `background "FILE"` | A picture behind everything, instead of the plain one |
 | `load` | Loads the addon |
@@ -61,6 +62,7 @@ After it:
 | `drag PLACE to PLACE` | With the left button. `hold` instead of `drag` keeps it down for a picture, until `drop` |
 | `park` | The mouse goes off the screen |
 | `wheel N`, `type "TEXT"`, `key NAME` | `key ctrl+a`, `enter`, `escape`, `down` ... |
+| `press F1` | A key pressed in the game, `F1` to `F12`: for the addon's hotkeys, not for its text boxes |
 | `wait MS`, `waitfor "TEXT" SECONDS` | Time passes as it does in the game |
 | `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen. Behind another window or a tooltip isn't enough for `expect`, but too much for `never` |
 | `pointer on` | Shows the mouse in pictures (a clip always does) |

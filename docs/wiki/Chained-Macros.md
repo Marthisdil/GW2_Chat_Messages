@@ -97,8 +97,7 @@ folders is level 6.
   Chains with a copy of every macro in the folder and in its sub-folders, in order. The copies lose
   the same things as below. The folder isn't changed.
 
-<!-- screenshot: move-to-chain.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Move to chain... window.*
+![The Move to chain... window](../images/move-to-chain.png)
 
 ### What a macro loses on the way in
 

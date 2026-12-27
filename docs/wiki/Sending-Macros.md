@@ -47,8 +47,7 @@ click **Close preview**. `{random}` and the time are filled in again when you re
 they can differ. `{map}` only uses map names the addon already knows: the first time on a map,
 the preview may ask you to try again in a moment while the name is looked up.
 
-<!-- screenshot: send-preview.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the preview under Send now.*
+![The preview under Send now](../images/send-preview.png)
 
 ## Hotkeys
 
@@ -106,11 +105,9 @@ Each macro can have its own hotkey. In the macro editor, open **Hotkey and favou
 - If a hotkey send fails, a Nexus alert says why, since the library may be closed, and the
   [error window](Safety-and-Troubleshooting) opens (without taking focus) with the details.
 
-<!-- screenshot: hotkey-game-key.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the hotkey row with the yellow note saying what the key does in the game.*
+![The hotkey row with the yellow note saying what the key does in the game](../images/hotkey-game-key.png)
 
-<!-- screenshot: hotkey-set.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a macro's hotkey row.*
+![A macro's hotkey row](../images/hotkey-set.png)
 
 ### Cooldown
 

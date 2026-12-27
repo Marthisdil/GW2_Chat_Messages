@@ -37,8 +37,7 @@ From top to bottom:
 A folder's details have the same header (with **...** for Rename and Delete), then its level,
 what's in it, **Favourite**, **Pin to Favourites**, **Show a button on the screen** and **Where it's active**.
 
-<!-- screenshot: pin-to-favourites-box.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked.*
+![The Hotkey and favourite section with Favourite, Pin to Favourites and Show a button on the screen ticked](../images/pin-to-favourites-box.png)
 
 ## Note
 
@@ -49,8 +48,7 @@ hover over the macro in the [quick menu](Sending-Macros#quick-menu), and the lib
 (about 1000 letters, fewer with accents); it's exported and imported with the macro. A
 [chain](Chained-Macros#a-chains-note) can have a note too.
 
-<!-- screenshot: editor-note.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a macro's editor with a note.*
+![A macro's editor with a note](../images/editor-note.png)
 
 ## Duplicate
 
@@ -89,8 +87,7 @@ The starter library has one to try: Examples > Basics > **Welcome (random)**.
 A macro in a [chain](Chained-Macros) doesn't have this box: a chain's step always sends all its
 lines.
 
-<!-- screenshot: random-line.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the editor with Send one line at random ticked, and the tag in the library.*
+![The editor with Send one line at random ticked, and the tag in the library](../images/random-line.png)
 
 ### Editing the lines
 
@@ -103,11 +100,9 @@ step at a time. A whisper line has its **Recipient** box in the row, and a squad
 In a narrow window the message box gets a row of its own. **Add line** adds one at the end, on
 the same channel as the last line.
 
-<!-- screenshot: macro-editor-lines.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a macro's lines.*
+![A macro's lines](../images/macro-editor-lines.png)
 
-<!-- screenshot: line-drag.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: dragging a line by its handle, with the drop line and the tooltip.*
+![Dragging a line by its handle, with the drop line and the tooltip](../images/line-drag.png)
 
 | Channel | Command | Notes |
 |---|---|---|
@@ -179,8 +174,7 @@ On the **Current** channel, a command at the start of the line (like `/e` for an
 the first line only: the new line is plain chat in whichever tab is open. Add the command to it
 yourself if you want both lines as emotes.
 
-<!-- screenshot: split-long-line.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a line over 199 characters with its Split into two lines button.*
+![A line over 199 characters with its Split into two lines button](../images/split-long-line.png)
 
 ## Special characters
 
@@ -248,8 +242,7 @@ the game's chat can show.
   can't be sent from your PC.
 - To close it, press **Escape**, click the icon again, or click anywhere else.
 
-<!-- screenshot: special-characters.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the special character window with the Symbols tab open and a character's tooltip.*
+![The special character window with the Symbols tab open and a character's tooltip](../images/special-characters.png)
 
 **"?" in the message box:** the box's font doesn't have most of these characters, so it shows a
 **?** for them. The **In chat:** line under the box shows the real ones, and those are what's sent.
@@ -295,12 +288,11 @@ There's nothing to turn on: only lines that need it are pasted, every other line
 always.
 
 Under each such line the editor shows a red line: "This line will be pasted into chat, not
-typed: it has ★ (U+2605), which can't be typed on this PC...". Its **Why?** link opens this
-section. **Preview** says "(the message is pasted with Ctrl+V, not typed)".
+typed: it has ★ (U+2605), which can't be typed on this PC..." (the red line itself shows
+"?" for the character). Its **Why?** link opens this section. **Preview** says "(the message is
+pasted with Ctrl+V, not typed)".
 
-<!-- screenshot: editor-pasted-line.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a line with ★ and its red "will be pasted" line with the Why? link, and a
-> line with ☀ whose red line asks to replace it with a space.*
+![A line with ★ and its red "will be pasted" line with the Why? link, and a line with ☀ whose red line asks to replace it with a space](../images/editor-pasted-line.png)
 
 **Why paste?** Guild Wars 2 takes characters in two ways:
 

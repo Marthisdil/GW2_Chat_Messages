@@ -50,6 +50,7 @@ namespace
     std::string        s_DueMacro;  // its box is about to be due
     json               s_Settings = json::object(); // put over the set-up's
     std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
+    bool               s_SavedKeys = false; // the player has saved their game keys
     Renderer::Texture  s_Background;
     std::vector<char>  s_BackgroundFile;
     bool               s_Loaded  = false;
@@ -152,15 +153,33 @@ namespace
         for (int i = 0; i < 40 && (fs::remove_all(s_Options.Home, error), error); ++i) std::this_thread::sleep_for(std::chrono::milliseconds(250));
         if (error) Fail("The work folder from the run before can't be deleted");
         fs::create_directories(s_Options.Home / "no_documents");
+        if (s_SavedKeys) // what the game's Save Bindings writes: only what isn't as the game starts with
+        {
+            const fs::path folder = s_Options.Home / "no_documents" / "Guild Wars 2" / "InputBinds";
+            fs::create_directories(folder);
+            std::ofstream out(folder / "My keys.xml", std::ios::binary);
+            out << "<InputBindings>\n    <action name=\"Autorun\" id=\"7\" device=\"Keyboard\" button=\"4\" mod=\"6\"/>\n</InputBindings>\n";
+            if (!out) Fail("Can't write the saved keys");
+        }
         WriteJson(s_Options.Home / "macros.json", demo.Library.ToJson());
         WriteJson(s_Options.Home / "settings.json", demo.Settings);
         // The names of the maps the demo library uses, as the game's API gives them: there's no internet here.
+        // And every one with "lion" in it, for filter-map-search.txt (from /v2/maps, 2026-12-26).
         WriteJson(s_Options.Home / "maps.json",
-                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 38, 50, 1043}}, {"listed_at", static_cast<int64_t>(now)},
+                  {{"format", 2}, {"lang", "en"}, {"listed", {18, 38, 50, 929, 973, 987, 1043, 1155, 1465, 1478, 1482, 1483, 1485}}, {"listed_at", static_cast<int64_t>(now)},
                    {"maps", {{{"id", 18}, {"name", "Divinity's Reach"}, {"region_name", "Kryta"}},
                              {{"id", 38}, {"name", "Eternal Battlegrounds"}, {"region_name", "World vs. World"}},
                              {{"id", 50}, {"name", "Lion's Arch"}, {"region_name", "Kryta"}},
-                             {{"id", 1043}, {"name", "Auric Basin"}, {"region_name", "Heart of Maguuma"}}}}});
+                             {{"id", 1043}, {"name", "Auric Basin"}, {"region_name", "Heart of Maguuma"}},
+                             {{"id", 929}, {"name", "The Crown Pavilion"}, {"region_name", "Kryta"}},
+                             {{"id", 973}, {"name", "The Evacuation of Lion's Arch"}, {"region_name", "Kryta"}},
+                             {{"id", 987}, {"name", "Lion's Arch: Honored Guests"}, {"region_name", "Kryta"}},
+                             {{"id", 1155}, {"name", "Lion's Arch Aerodrome"}, {"region_name", "Kryta"}},
+                             {{"id", 1465}, {"name", "Thousand Seas Pavilion"}, {"region_name", "Cantha"}},
+                             {{"id", 1478}, {"name", "The Battle for Lion's Arch (Private Squad)"}, {"region_name", "Kryta"}},
+                             {{"id", 1482}, {"name", "The Battle For Lion's Arch (Public)"}, {"region_name", "Kryta"}},
+                             {{"id", 1483}, {"name", "Memory of Old Lion's Arch"}, {"region_name", "Kryta"}},
+                             {{"id", 1485}, {"name", "Old Lion's Court"}, {"region_name", "Kryta"}}}}});
         for (const auto& [name, seconds] : s_Sounds) MakeSound(s_Options.Home / "sounds", name, seconds);
         if (!demo.LinkFile.empty())
         {
@@ -313,6 +332,18 @@ namespace
         Frames(2);
     }
 
+    // A key pressed in the game's window: only the addon's hooks see it (its hotkeys), ImGui doesn't.
+    void Press(const std::string& aName)
+    {
+        int number = 0;
+        try { if (aName.size() > 1 && aName[0] == 'F') number = std::stoi(aName.substr(1)); } catch (const std::exception&) {}
+        if (number < 1 || number > 12 || aName != "F" + std::to_string(number)) Fail("press needs F1 to F12, not " + aName);
+        FakeNexus::Message(WM_KEYDOWN, static_cast<uint64_t>(VK_F1 + number - 1));
+        Frames(2);
+        FakeNexus::Message(WM_KEYUP, static_cast<uint64_t>(VK_F1 + number - 1));
+        Frames(3);
+    }
+
     // --- Scripts ------------------------------------------------------------------------------------------
 
     Words Split(const std::string& aLine)
@@ -462,7 +493,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "sound", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "sound", "savedkeys", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -471,6 +502,7 @@ namespace
         if (c == "due") { s_DueMacro = At(w, 1); return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
         if (c == "sound") { s_Sounds[At(w, 1)] = Number(At(w, 2)); return; }
+        if (c == "savedkeys") { s_SavedKeys = true; return; }
         if (c == "background")
         {
             std::ifstream in(aScriptDir / fs::u8path(At(w, 1)), std::ios::binary);
@@ -523,6 +555,7 @@ namespace
         else if (c == "wheel") { ImGui::GetIO().MouseWheel = Number(At(w, 1)); Frame(); ImGui::GetIO().MouseWheel = 0.0f; Frames(3); }
         else if (c == "type") Type(At(w, 1));
         else if (c == "key") Key(At(w, 1));
+        else if (c == "press") Press(At(w, 1));
         else if (c == "wait") Wait(static_cast<int>(Number(At(w, 1))));
         else if (c == "waitfor") // waitfor "text" SECONDS
         {

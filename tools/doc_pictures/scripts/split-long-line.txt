@@ -1,0 +1,17 @@
+# docs/screenshots.md #48
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild ad" partly in "##tree"
+move "Split into two lines"
+wait 900
+pointer on
+expect "Over 199 characters"
+expect "Moves the end of the message"
+texts
+shot split-long-line.png at 494 114 752 221
