@@ -91,4 +91,85 @@ namespace Sound
     private:
         double m_Last = -1.0e9;
     };
+
+    // --- WAV files (untrusted: Windows' own may have been replaced) ----------------------------------------
+    // Uncompressed PCM, 16 or 24 bit, mono or stereo. One outside the limits is refused, never cut.
+
+    constexpr uint64_t kMaxFileBytes = 6 * 1024 * 1024;
+    constexpr int      kMinRate      = 8000;
+    constexpr int      kMaxRate      = 96000;
+    constexpr int      kMaxSeconds   = 10;
+    constexpr int      kMaxChunks    = 1000; // without it, empty ones could be a hundred thousand reads
+
+    enum class EProblem : uint8_t
+    {
+        None,
+        NotFound, // not on this PC
+        CantOpen,
+        TooBig,
+        NotWav,
+        Format,   // compressed, or neither 16 nor 24 bit
+        Channels, // more than two
+        Rate,
+        TooLong,
+        Damaged,  // or empty
+        Newer,    // a newer version's sound
+    };
+
+    struct Check
+    {
+        EProblem Problem = EProblem::None;
+        int      Seconds = 0; // TooLong: its length, rounded up
+        bool Ok() const { return Problem == EProblem::None; }
+    };
+
+    struct Format
+    {
+        uint16_t Channels = 0;
+        uint16_t Bits     = 0;
+        uint32_t Rate     = 0;
+        uint64_t DataAt   = 0; // where its samples begin in the file
+        uint64_t Frames   = 0; // a frame is one sample for each channel
+    };
+
+    // Reads aBytes at aOffset; false when it can't give all of them.
+    using ReadAt = std::function<bool(uint64_t aOffset, void* aOut, size_t aBytes)>;
+    // Only the headers: whether a file can be played, without reading its samples.
+    Check ReadFormat(const ReadAt& aRead, uint64_t aFileSize, Format& aOut);
+
+    struct Wave
+    {
+        int                  Channels = 0;
+        int                  Rate     = 0;
+        std::vector<int16_t> Samples;
+        double Seconds() const { return Rate > 0 && Channels > 0 ? static_cast<double>(Samples.size()) / Channels / Rate : 0.0; }
+    };
+    Check ReadWave(const std::vector<uint8_t>& aFile, Wave& aOut); // aOut only when it's Ok, and then never empty
+
+    int16_t To16(int32_t a24);                       // a 24-bit sample, rounded
+    int16_t AtVolume(int16_t aSample, int aPercent); // squared (50% is a quarter): about how loud it sounds
+    void    SetVolume(Wave& aWave, int aPercent);
+
+    std::string Why(const Check& aCheck); // one sentence (TR); empty when it's Ok
+
+    // --- What's on this PC, and texts (TR, any thread) ------------------------------------------------------
+
+    struct Entry
+    {
+        std::string Name;
+        Check       State;
+    };
+    struct List // kWindows, Windows' sounds that are there, then the player's files
+    {
+        std::vector<Entry> Items;
+        const Entry* Find(const std::string& aName) const;
+    };
+
+    // Whether aName can be played here; Ok while there's no list yet (null).
+    Check StateOf(const std::string& aName, const List* aList);
+
+    std::string Label(const std::string& aName);                    // "Chimes", "horn.wav", "from a newer version"
+    std::string Title(const std::string& aName, const List* aList); // the same with "(not found)" or "(can't be used)"
+    // A macro's own choice, for the import preview: "sound: Chimes", "no sound"; empty: as in General.
+    std::string PreviewText(const Choice& aChoice, const List* aList);
 }
