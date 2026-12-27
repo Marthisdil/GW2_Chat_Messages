@@ -338,6 +338,16 @@ namespace
 
     void WriteTo(const fs::path& aFile, const std::string& aBytes) { std::ofstream(aFile, std::ios::binary) << aBytes; }
 
+    // Another program (Dropbox, a virus scanner) may hold a new file for a moment.
+    bool Clear(const fs::path& aDir)
+    {
+        return WaitFor([&aDir] {
+            std::error_code ec;
+            fs::remove_all(aDir, ec);
+            return !ec;
+        });
+    }
+
     // The player's own folder, with real files in build\tests\. Only the device is made up.
     struct Own
     {
@@ -347,8 +357,7 @@ namespace
 
         Own()
         {
-            std::error_code ec;
-            fs::remove_all(Dir, ec);
+            CHECK(Clear(Dir));
             fs::create_directories(Dir / "sub");
             Parts p;
             p.Start = [this](const Wave& aWave, void*) {
@@ -368,8 +377,7 @@ namespace
                 Shutdown();
                 SetParts({});
                 SetFolder({});
-                std::error_code ec;
-                fs::remove_all(Dir, ec);
+                CHECK(Clear(Dir));
             }
             catch (...) // out of memory
             {
