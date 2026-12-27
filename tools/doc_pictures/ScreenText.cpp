@@ -43,6 +43,22 @@ namespace
         }
         aRun.Starts.insert(aRun.Starts.end(), aRun.Text.size() - before, aX);
     }
+
+    // Whether a window in front of the text's own one is over this point.
+    bool Covered(const std::string& aWindow, const ImVec2& aPoint)
+    {
+        const ImGuiWindow* own = ImGui::FindWindowByName(aWindow.c_str());
+        if (!own) return false;
+        bool front = false;
+        for (const ImGuiWindow* w : GImGui->Windows) // the front one is last
+        {
+            if (w == own->RootWindow) front = true;
+            else if (front && w->Active && !w->Hidden && w->RootWindow != own->RootWindow &&
+                     !(w->Flags & (ImGuiWindowFlags_ChildWindow | ImGuiWindowFlags_NoBackground)) && w->Rect().Contains(aPoint))
+                return true;
+        }
+        return false;
+    }
 }
 
 std::vector<ScreenText::Run> ScreenText::Read()
@@ -115,7 +131,7 @@ std::vector<ScreenText::Run> ScreenText::Read()
     return out;
 }
 
-bool ScreenText::Find(const std::string& aText, const std::string& aWindow, int aNth, bool aPart, Place& aOut)
+bool ScreenText::Find(const std::string& aText, const std::string& aWindow, int aNth, bool aPart, bool aCovered, Place& aOut)
 {
     std::vector<Place> found;
     for (const Run& r : Read())
@@ -123,7 +139,8 @@ bool ScreenText::Find(const std::string& aText, const std::string& aWindow, int 
         if (!aWindow.empty() && r.Window.find(aWindow) == std::string::npos) continue;
         const size_t at = r.Text.find(aText);
         if (at == std::string::npos || (!aPart && r.Text != aText)) continue;
-        found.push_back({{r.Starts[at], r.Top}, {r.Starts[at + aText.size()], r.Bottom}});
+        const Place p{{r.Starts[at], r.Top}, {r.Starts[at + aText.size()], r.Bottom}};
+        if (aCovered || !Covered(r.Window, {(p.Min.x + p.Max.x) * 0.5f, (p.Min.y + p.Max.y) * 0.5f})) found.push_back(p);
     }
     if (aNth > 0)
         std::stable_sort(found.begin(), found.end(), [](const Place& a, const Place& b) { return a.Min.y < b.Min.y; });

@@ -55,6 +55,7 @@ namespace
     bool               s_Pointer = false; // drawn in pictures too (always in a clip)
     ImVec2             s_Mouse{-1000.0f, -1000.0f};
     std::string        s_Caption;
+    fs::path           s_VideoFile;
     Renderer::Video    s_Video;
     int                s_Frames = 0; // of the clip
     Clock::time_point  s_NextFrame;
@@ -355,7 +356,7 @@ namespace
             else Fail("Unknown word " + w);
         }
         ScreenText::Place p;
-        if (!ScreenText::Find(text, window, nth, part, p)) Fail("\"" + text + "\" isn't on the screen");
+        if (!ScreenText::Find(text, window, nth, part, false, p)) Fail("\"" + text + "\" isn't on the screen, or it's covered");
         const float high = p.Max.y - p.Min.y;
         const float x = side < 0 ? p.Min.x - high * 0.8f : side > 0 ? p.Max.x + high * 0.8f : (p.Min.x + p.Max.x) * 0.5f;
         return {std::floor(x + dx), std::floor((p.Min.y + p.Max.y) * 0.5f + dy)};
@@ -363,12 +364,16 @@ namespace
 
     bool Shown(const ImGuiWindow* aWindow) { return aWindow->Active && !aWindow->Hidden; }
 
-    // The front window with this in its name, else with this text in it (the boxes and buttons on the
-    // screen are named after ids that differ in every run).
+    // The front window with this title, else with this in its name ("Chat Messages" is in our error
+    // window's too), else with this text in it (the boxes and buttons on the screen are named after ids
+    // that differ in every run).
     const ImGuiWindow* FindWindow(const std::string& aName)
     {
         const ImGuiWindow* found = nullptr;
         for (const ImGuiWindow* w : GImGui->Windows) // the front one is last
+            if (Shown(w) && !(w->Flags & ImGuiWindowFlags_ChildWindow) && std::string(static_cast<const char*>(w->Name), ImGui::FindRenderedTextEnd(w->Name)) == aName) found = w;
+        if (found) return found;
+        for (const ImGuiWindow* w : GImGui->Windows)
             if (Shown(w) && !(w->Flags & ImGuiWindowFlags_ChildWindow) && std::string(w->Name).find(aName) != std::string::npos) found = w;
         if (found) return found;
         for (const ScreenText::Run& r : ScreenText::Read())
@@ -418,7 +423,8 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        // Before the addon is loaded.
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "background"})
+            if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
         if (c == "map") { s_Options.MapId = static_cast<uint32_t>(Number(At(w, 1))); return; }
@@ -481,7 +487,7 @@ namespace
         {
             ScreenText::Place p;
             const auto until = Clock::now() + std::chrono::seconds(static_cast<int>(Number(At(w, 2))));
-            while (!ScreenText::Find(w[1], "", 0, true, p))
+            while (!ScreenText::Find(w[1], "", 0, true, false, p))
             {
                 if (Clock::now() > until) Fail("\"" + w[1] + "\" never came");
                 Frame();
@@ -490,18 +496,21 @@ namespace
         else if (c == "expect" || c == "never")
         {
             ScreenText::Place p;
-            if (ScreenText::Find(At(w, 1), "", 0, true, p) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
+            if (ScreenText::Find(At(w, 1), "", 0, true, c == "never", p) != (c == "expect")) Fail("\"" + w[1] + (c == "expect" ? "\" isn't on the screen" : "\" is on the screen"));
         }
         else if (c == "caption") { s_Caption = w.size() > 1 ? w[1] : std::string(); Frame(); }
         else if (c == "shot") Shot(w);
         else if (c == "record")
         {
-            s_Video.Open((s_Out / fs::u8path(At(w, 1))).wstring(), s_Options.Width, s_Options.Height, kFps);
+            if (s_Video.IsOpen()) Fail("The clip before this one needs `stop` first");
+            s_VideoFile = s_Out / fs::u8path(At(w, 1));
+            s_Video.Open(s_VideoFile.wstring(), s_Options.Width, s_Options.Height, kFps);
             s_Frames    = 0;
             s_NextFrame = Clock::now();
         }
         else if (c == "stop")
         {
+            if (!s_Video.IsOpen()) Fail("`stop` needs `record` first");
             s_Video.Close();
             std::printf("  clip: %.1f seconds\n", static_cast<double>(s_Frames) / kFps);
         }
@@ -585,12 +594,22 @@ int wmain(int argc, wchar_t** argv)
 
         std::ifstream in(script);
         if (!in) Fail("Can't read the script");
+        std::vector<Words> lines;
         for (std::string text; std::getline(in, text);)
         {
             ++line;
             if (!text.empty() && text.back() == '\r') text.pop_back();
-            const Words words = Split(text);
-            if (!words.empty()) Run(words, script.parent_path());
+            lines.push_back(Split(text));
+        }
+        // What it made the time before goes first: if it fails now, an old picture mustn't pass for a new one.
+        fs::remove(s_Out / fs::u8path(script.stem().u8string() + "_failed.png"));
+        for (const Words& w : lines)
+            if (w.size() > 1 && (w[0] == "shot" || w[0] == "record")) fs::remove(s_Out / fs::u8path(w[1]));
+        line = 0;
+        for (const Words& w : lines)
+        {
+            ++line;
+            if (!w.empty()) Run(w, script.parent_path());
         }
         if (s_Video.IsOpen()) Fail("The script ended without `stop`");
     }
@@ -598,6 +617,12 @@ int wmain(int argc, wchar_t** argv)
     {
         std::printf("FAILED, %s line %d: %s\n", script.filename().u8string().c_str(), line, e.what());
         code = 1;
+        if (s_Video.IsOpen()) // half a clip is no use
+        {
+            try { s_Video.Close(); } catch (const std::exception&) {}
+            std::error_code ignored;
+            fs::remove(s_VideoFile, ignored);
+        }
         if (s_Loaded)
             try { SavePicture(script.stem().u8string() + "_failed.png", {0, 0}, ImGui::GetIO().DisplaySize); }
             catch (const std::exception&) {}

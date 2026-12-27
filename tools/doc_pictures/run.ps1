@@ -30,7 +30,11 @@ if (-not $Addon)
     $toolset = (Get-ChildItem (Join-Path $vs "MSBuild\Microsoft\VC") -Directory -Filter "v1*" | Sort-Object Name | Select-Object -Last 1).Name
     $toolset = if ($toolset -eq "v180") { "v145" } else { "v143" }
     # What the linker kept of the last build: after a big change it can't use it (LNK1318).
-    Remove-Item (Join-Path $out "addon_obj\*") -Include *.iobj, *.ipdb
+    foreach ($kept in "iobj", "ipdb")
+    {
+        $file = Join-Path $out "addon_obj\GW2_Chat_Messages.$kept"
+        if (Test-Path $file) { Remove-Item $file }
+    }
     $env:_CL_ = "/Z7" # no compile-time PDB: those fail in a Dropbox folder (CLAUDE.md)
     & (Join-Path $vs "MSBuild\Current\Bin\MSBuild.exe") (Join-Path $root "GW2_Chat_Messages.vcxproj") /m /v:m /nologo /p:Configuration=Release `
         /p:Platform=x64 "/p:PlatformToolset=$toolset" /p:ChatMsgNoPerfRecorder=true "/p:SolutionDir=$root\\" `

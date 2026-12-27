@@ -61,7 +61,7 @@ After it:
 | `park` | The mouse goes off the screen |
 | `wheel N`, `type "TEXT"`, `key NAME` | `key ctrl+a`, `enter`, `escape`, `down` ... |
 | `wait MS`, `waitfor "TEXT" SECONDS` | Time passes as it does in the game |
-| `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen |
+| `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen. Behind another window isn't enough for `expect`, but too much for `never` |
 | `pointer on` | Shows the mouse in pictures (a clip always does) |
 | `shot FILE [pad N] ["WINDOW"...]` | A PNG of the screen, or just around those windows |
 | `record FILE`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second |
@@ -69,4 +69,4 @@ After it:
 
 A `PLACE` is `at X Y`, or a text on the screen: `"New"`, and after it any of `in "WINDOW"`, `nth N`
 (from the top), `left` or `right` (just beside it, for a tick box), `by X Y` and `partly` (the text
-may be a part of a longer one). A `WINDOW` is a part of its name in ImGui, or a text in it.
+may be a part of a longer one). A `WINDOW` is its title, a part of its name in ImGui, or a text in it.
