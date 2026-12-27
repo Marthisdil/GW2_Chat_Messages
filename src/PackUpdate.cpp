@@ -275,6 +275,17 @@ namespace PackUpdate
 
     std::map<std::string, const Node*> ByKey(const Node& aTop) { return PackContents(&aTop).At; }
 
+    std::set<int> OldVersions(const Tree& aTree, const std::string& aId, int aTo)
+    {
+        std::vector<const Node*> folders;
+        for (const ESection section : kSections) FindMarked(aTree.Top(section), aId, folders);
+        std::set<int> out;
+        for (const Node* f : folders)
+            if (f->Pack->Version < aTo) out.insert(f->Pack->Version);
+        while (out.size() > kMaxOldVersions) out.erase(out.begin());
+        return out;
+    }
+
     Plan Compare(const Tree& aTree, const std::string& aId, int aTo, const std::map<int, PackLibrary::PackagePtr>& aVersions, bool aTrashOn)
     {
         Plan out;
@@ -376,6 +387,21 @@ namespace PackUpdate
             }
             SettleRemovals(top);
         }
+    }
+
+    bool SameRows(const Plan& aA, const Plan& aB)
+    {
+        const auto sameRow = [](const Row& a, const Row& b)
+        {
+            return a.Kind == b.Kind && a.Mine == b.Mine && a.Ticked == b.Ticked && a.LinkFile == b.LinkFile && a.TooDeep == b.TooDeep
+                && a.TakeCooldown == b.TakeCooldown && a.TakeSchedule == b.TakeSchedule && a.Key == b.Key;
+        };
+        const auto sameTop = [&](const Top& a, const Top& b)
+        {
+            return a.Folder == b.Folder && a.Section == b.Section && a.From == b.From && a.HadOld == b.HadOld
+                && std::equal(a.Rows.begin(), a.Rows.end(), b.Rows.begin(), b.Rows.end(), sameRow);
+        };
+        return aA.Id == aB.Id && aA.To == aB.To && std::equal(aA.Tops.begin(), aA.Tops.end(), aB.Tops.begin(), aB.Tops.end(), sameTop);
     }
 
     std::vector<std::string> Lost(const Plan& aPlan)

@@ -672,6 +672,16 @@ namespace ScheduleBoxes
         while (Find(0)) Erase(0);
     }
 
+    void List::Restart(uint64_t aId, const Setting& aSetting, const Now& aNow)
+    {
+        Box* b = aId != 0 ? FindMutable(aId) : nullptr;
+        if (!b || !aSetting.IsSet() || !Schedule::Valid(aSetting)) return;
+        b->Times = aSetting;
+        b->Times.Extra.reset();
+        Begin(*b, aNow);
+        Changed();
+    }
+
     void List::SetPlace(uint64_t aId, const Spot& aPlace)
     {
         Box* b = FindMutable(aId);

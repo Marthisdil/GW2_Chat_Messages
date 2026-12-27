@@ -7,6 +7,7 @@
 #include <initializer_list>
 #include <map>
 #include <memory>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -494,6 +495,33 @@ namespace
         CHECK(TextOf(InChains(t, std::string(kChain) + ">Kept")) == "mine");
     }
 
+    // What Update... downloads to compare with: each version the player's folders have, below the new one.
+    void TestOldVersions()
+    {
+        const Fill v = ChainPack({"A=1"});
+        Tree t;
+        CHECK(PackUpdate::OldVersions(t, kId, 9).empty());
+        Import(t, v, 3);
+        Import(t, v, 1);
+        Import(t, v, 3);
+        Import(t, v, 9);
+        Import(t, v, 12);
+        Import(t, v, 2, true, "another-pack");
+        CHECK((PackUpdate::OldVersions(t, kId, 9) == std::set<int>{1, 3}));
+        // One in another folder, and one in the trash bin.
+        Node* mine = InChains(t, "End of Dragons (2)");
+        Node* deep = t.AddFolder(&t.Chains(), "Deep").Target;
+        CHECK(mine && deep);
+        if (mine && deep) CHECK(t.Move(*mine, *deep, MacroTree::EDrop::Into).Ok);
+        CHECK((PackUpdate::OldVersions(t, kId, 9) == std::set<int>{1, 3}));
+        if (mine) t.MoveToTrash(*mine, kWhen);
+        CHECK((PackUpdate::OldVersions(t, kId, 9) == std::set<int>{3}));
+        // A made-up library can't ask for hundreds of downloads: the newest few.
+        for (int i = 20; i < 60; i++) Import(t, v, i);
+        const std::set<int> many = PackUpdate::OldVersions(t, kId, 100);
+        CHECK(many.size() == PackUpdate::kMaxOldVersions && !many.empty() && *many.rbegin() == 59 && *many.begin() == 60 - static_cast<int>(many.size()));
+    }
+
     void TestSeveralFolders()
     {
         const Fill v1 = ChainPack({"A=1", "B=1"}), v2 = ChainPack({"A=2", "B=1"}), v3 = ChainPack({"A=3", "B=3"});
@@ -837,6 +865,37 @@ namespace
         CHECK(!Run(t, p).Ok && t.Chains().Children.empty());
     }
 
+    // Update was clicked on a preview the library has moved on from: only the very same rows go ahead.
+    void TestSameRows()
+    {
+        using PackUpdate::SameRows;
+        const Fill v1 = ChainPack({"A=1", "B=1"});
+        const Files files{{1, PackOf(v1)}, {2, PackOf(ChainPack({"A=2", "B=1", "C=2"}))}};
+        Tree t;
+        Import(t, v1, 1);
+        const Plan shown = CompareTo(t, 2, files);
+        CHECK(shown.Tops.size() == 1 && SameRows(shown, shown) && SameRows(Plan(), Plan()) && !SameRows(shown, Plan()));
+        // Something else in the library.
+        Macro(t, nullptr, "Mine", "mine");
+        CHECK(SameRows(shown, CompareTo(t, 2, files)));
+        // Another tick.
+        Plan other = CompareTo(t, 2, files);
+        if (!other.Tops.empty()) Tick(other.Tops[0], "Gang War>A", false);
+        CHECK(!SameRows(shown, other));
+        // The player changed a macro of the pack: another kind of row.
+        Node* a = InChains(t, std::string(kChain) + ">A");
+        CHECK(a);
+        if (a) a->Lines[0].Message = "mine";
+        CHECK(!SameRows(shown, CompareTo(t, 2, files)));
+        // It was that already, but the text that would be lost is another one now: the same row.
+        const Plan changed = CompareTo(t, 2, files);
+        if (a) a->Lines[0].Message = "mine, too";
+        CHECK(SameRows(changed, CompareTo(t, 2, files)));
+        // Another copy of the pack came in, or the folder's version is another one.
+        Import(t, v1, 1);
+        CHECK(!SameRows(changed, CompareTo(t, 2, files)));
+    }
+
     void TestMergeOrder()
     {
         using PackUpdate::MergeOrder;
@@ -934,6 +993,7 @@ void RunPackUpdateTests()
     TestNotes();
     TestFoldersOwnFields();
     TestLost();
+    TestOldVersions();
     TestSeveralFolders();
     TestNewPart();
     TestRenamed();
@@ -945,6 +1005,7 @@ void RunPackUpdateTests()
     TestLinkedMacros();
     TestNothingTicked();
     TestKeepTicks();
+    TestSameRows();
     TestMergeOrder();
     TestOrder();
     TestOfficial();

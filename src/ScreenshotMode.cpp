@@ -199,6 +199,7 @@ namespace ScreenshotMode
             {"###chatmsg_tests", 620.0f, 700.0f},    {"###chatmsg_shots", 560.0f, 640.0f},
             {"###chatmsg_charlab", 600.0f, 700.0f},  {"###chatmsg_chatwait", 0.0f, 0.0f}, // sizes itself
             {kReportWindow, 560.0f, 640.0f},          {"###chatmsg_packs", 760.0f, 560.0f},
+            {"###chatmsg_packupdate", 660.0f, 480.0f},
         };
         return s_Windows;
     }

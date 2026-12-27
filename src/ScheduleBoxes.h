@@ -185,6 +185,9 @@ namespace ScheduleBoxes
         // After a library change: closes the boxes of macros that are gone, and starts a box again
         // whose schedule changed.
         void Sync(const LookupFn& aLookup, const Now& aNow);
+        // As just opened, in its place: its macro has other messages now (a pack's update). A send under way
+        // doesn't count for the new run. Says nothing in the events. Nothing without a box or a schedule.
+        void Restart(uint64_t aId, const Schedule::Setting& aSetting, const Now& aNow);
 
         void SetPlace(uint64_t aId, const Spot& aPlace);
         void SetLocked(uint64_t aId, bool aOn);

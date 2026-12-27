@@ -10,6 +10,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 
@@ -78,6 +79,11 @@ namespace PackUpdate
         std::vector<Top> Tops;
     };
 
+    // The versions below aTo that the player's folders of this pack have: what to compare with. The newest kMaxOldVersions,
+    // since each is a download. Walks the library.
+    constexpr size_t kMaxOldVersions = 10;
+    std::set<int> OldVersions(const MacroTree::Tree& aTree, const std::string& aId, int aTo);
+
     // Every folder marked with this pack and an older version than aTo, compared with aVersions (without
     // aTo in it there's no plan). Never offers an older version. Walks the library.
     Plan Compare(const MacroTree::Tree& aTree, const std::string& aId, int aTo,
@@ -89,6 +95,9 @@ namespace PackUpdate
     // After the library changed and aTo was made again: the ticks of aFrom, by folder and key. A row whose Kind changed
     // starts as it should.
     void KeepTicks(const Plan& aFrom, Plan& aTo);
+    // Whether both say the same: the same rows and ticks for the same folders. A plan is only applied while it says what
+    // was shown.
+    bool SameRows(const Plan& aA, const Plan& aB);
     // The names of the ticked rows whose items are gone for good when the trash bin is off.
     std::vector<std::string> Lost(const Plan& aPlan);
 

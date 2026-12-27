@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "PackLibrary.h"
+#include "PackUpdate.h"
 #include "Perf.h"
 #include "TestCheck.h"
 
@@ -191,8 +192,37 @@ static void PrintPackSearch(size_t aPacks, const char* aQuery, bool aFound)
     std::printf("Pack library: searching %zu packs for \"%s\" took %.2f ms\n", aPacks, aQuery, static_cast<double>(us) / 1000.0);
 }
 
+// Update...'s comparison, made again after every change to the library while its window is open: a pack of 1,000 macros with
+// every second one changed, in a library of 2,000.
+static void PrintPackCompare()
+{
+    const auto pack = [](const char* aText)
+    {
+        auto p = std::make_shared<Exchange::Package>();
+        MacroTree::Node* top = p->Items.AddFolder(&p->Items.Chains(), "Pack").Target;
+        for (int c = 0; top && c < 50; c++)
+        {
+            MacroTree::Node* chain = p->Items.AddChain(top, "Chain " + std::to_string(c)).Target;
+            for (int m = 0; chain && m < 20; m++)
+                if (MacroTree::Node* macro = p->Items.AddMacro(chain, "Macro " + std::to_string(m)).Target)
+                    macro->Lines = {{MacroTree::EChannel::Squad, m % 2 ? "The same" : aText, "", false}, {MacroTree::EChannel::Say, "Second line", "", false}};
+        }
+        if (top) top->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{"pack", 1, "Pack", "Me"});
+        return p;
+    };
+    MacroTree::Tree library = std::move(pack("Old")->Items);
+    for (int m = 0; m < 1000; m++) library.AddMacro(nullptr, "Mine " + std::to_string(m));
+    const std::map<int, PackLibrary::PackagePtr> versions{{1, pack("Old")}, {2, pack("New")}};
+    const auto start = std::chrono::steady_clock::now();
+    const PackUpdate::Plan plan = PackUpdate::Compare(library, "pack", 2, versions, true);
+    const auto us = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - start).count();
+    CHECK(plan.Tops.size() == 1 && plan.Tops[0].Rows.size() == 500);
+    std::printf("Pack update: comparing 1,000 macros took %.2f ms\n", static_cast<double>(us) / 1000.0);
+}
+
 void RunPerfTests()
 {
+    PrintPackCompare();
     for (const size_t packs : {size_t{48}, size_t{5000}})
     {
         PrintPackSearch(packs, "soo-won", true);      // in every pack's last name, so all of it is read
