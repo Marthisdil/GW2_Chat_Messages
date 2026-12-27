@@ -13,7 +13,7 @@ website in between: everything is in the code itself.
 
 ![The message after Copy share code](../images/share-code.png)
 
-The message under the toolbar says how many characters the code has:
+The message at the top of the library says how many characters the code has:
 
 - **Up to 2,000 characters** fits in one Discord message. That's most macros, and many chains.
 - **Longer** codes are copied too, but don't fit in one Discord message, and the message says so.
@@ -30,6 +30,9 @@ The message under the toolbar says how many characters the code has:
    **Import selected**.
 
 Nothing changes in your library before that click, and **Undo import** puts it back.
+
+<!-- screenshot: share-code-paste.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Import window after Paste from clipboard, with the code's preview.*
 
 ## What's in a code
 

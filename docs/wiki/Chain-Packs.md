@@ -63,6 +63,10 @@ shows from version 2026.12.24.1435 on.
 
 [Get packs](Get-Packs) has the details.
 
+![The Get packs window with a pack selected](../images/get-packs.png)
+
+![A pack's import preview, with a macro's lines](../images/get-packs-preview.png)
+
 ## Or import a pack from the website
 
 1. Click the pack in the table, then **Download** on its page. Keep the name ending in `.json`.
@@ -74,6 +78,9 @@ shows from version 2026.12.24.1435 on.
 
 The folder is now under **Chains** in your library. No [advanced option](Advanced-Options) is
 needed, the packs bring no hotkeys, and nothing is sent by importing.
+
+<!-- screenshot: chain-packs-website.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a pack's page on the website, with its Download button.*
 
 ## Use a chain
 
@@ -88,11 +95,19 @@ Away from the chain's map its window is dimmed. Start times in a chain's note ar
 Read a chain's lines before your first run and change whatever you like: they're your macros
 now.
 
+<!-- screenshot: chain-pack-library.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a pack's folder under Chains, with a chain selected.*
+
 ## Getting a newer copy of a pack
 
-Importing again doesn't update your chains: the new ones are added beside the old, with " (2)"
-on their names. To replace a pack, delete its folder under **Chains** first, then get the pack again. Export
-anything you changed in it before you delete it.
+Open **Import and export** > **Get packs...** and click **Check for updates**. Select a pack marked
+**Newer version** and click **Update...**: you see what would change first, and your own changes are
+kept. See [Update a pack](Get-Packs#update-a-pack).
+
+If the pack isn't marked as one you have, it was imported with an older version of the addon:
+[connect its folder](Get-Packs#connect-a-folder-to-its-pack) once.
+
+Don't import the file again to update: that adds the chains a second time, beside the old ones.
 
 ## Credits
 

@@ -57,6 +57,9 @@ free number). It has the same lines, filters, cooldown and note. It has **no hot
 belongs to one macro), isn't a favourite, and isn't linked to a text file. Folders can't be
 duplicated.
 
+<!-- screenshot: editor-more-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the ... menu in the editor's header.*
+
 ## Lines
 
 Each line is one chat message, sent to its own channel. When the macro is sent, the lines go

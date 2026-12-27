@@ -71,6 +71,9 @@ this section and runs the check.
 
 ![Check my setup in the settings' General tab, after Check now](../images/setup-check.png)
 
+<!-- screenshot: setup-check-problem.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: Check my setup with the Chat key not set.*
+
 ## Messages you may see
 
 | Message | What to do |

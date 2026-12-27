@@ -1,0 +1,27 @@
+# docs/screenshots.md #51
+screen 1920 1500
+scale 1.5
+setup "1. First run and updates"
+load
+wait 1000
+click "Not now"
+place "Chat Messages" 60 50 1010 640
+rightclick "Examples" in "##tree"
+wait 300
+click "Delete" partly
+wait 500
+rightclick "Example: Battle in Tarir" partly in "##tree"
+wait 300
+click "Delete" partly
+wait 500
+click "Import and export"
+wait 300
+click "Export all"
+wait 500
+click "Copy to clipboard"
+wait 500
+place "chatmsg_error" 350 300
+park
+texts
+expect "Copied."
+shot report-github.png pad 6 "chatmsg_error" "chatmsg_report"

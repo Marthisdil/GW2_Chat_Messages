@@ -27,6 +27,7 @@ namespace FakeNexus
         float    Scale = 1.0f;       // 1.5: everything one and a half times as big
         int      Width = 0, Height = 0;
         uint32_t MapId = 50;         // Lion's Arch
+        bool     ChatBound = true;   // the Chat key is set in Nexus
     };
 
     void Load(const Options& aOptions); // throws std::runtime_error

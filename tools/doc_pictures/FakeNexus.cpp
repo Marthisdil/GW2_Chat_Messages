@@ -26,6 +26,7 @@ namespace
     FakeNexus::Options s_Options;
     std::string        s_Home; // for the API, which wants char*
     std::wstring       s_Documents;
+    bool               s_ChatBound = true;
     HMODULE            s_Dll = nullptr;
     AddonDefinition_t* s_Def = nullptr;
     AddonAPI_t         s_Api{};
@@ -282,6 +283,16 @@ namespace
     BOOL  WINAPI NoBeep(UINT) { return TRUE; }
     MMRESULT WINAPI NoSpeakers(LPHWAVEOUT, UINT, LPCWAVEFORMATEX, DWORD_PTR, DWORD_PTR, DWORD) { return MMSYSERR_NODRIVER; }
     BOOL  WINAPI NoMessage(HWND, UINT, WPARAM, LPARAM) { return FALSE; }
+    // The addon finds Nexus by its functions, which are in this program: it gets the real Nexus' file, for
+    // the version its error texts name.
+    DWORD WINAPI NexusFile(HMODULE aModule, LPWSTR aPath, DWORD aSize)
+    {
+        if (aModule != GetModuleHandleW(nullptr)) return GetModuleFileNameW(aModule, aPath, aSize);
+        const std::wstring path = s_Options.Nexus.wstring();
+        const DWORD n = std::min(static_cast<DWORD>(path.size()), aSize ? aSize - 1 : 0);
+        if (aSize) { std::copy_n(path.data(), n, aPath); aPath[n] = L'\0'; }
+        return n < path.size() ? aSize : n; // as Windows does when it doesn't fit
+    }
 
     // Puts aOurs in the place of a function the addon imports by name. False if it doesn't import it.
     bool Replace(HMODULE aModule, const char* aName, void* aOurs)
@@ -337,6 +348,7 @@ namespace
             {"MessageBeep", reinterpret_cast<void*>(NoBeep)},
             {"waveOutOpen", reinterpret_cast<void*>(NoSpeakers)},
             {"PostMessageW", reinterpret_cast<void*>(NoMessage)},
+            {"GetModuleFileNameW", reinterpret_cast<void*>(NexusFile)},
         };
         for (const auto& g : guards)
             if (!Replace(aModule, g.Name, g.Ours))
@@ -386,7 +398,7 @@ namespace
         s_Api.WndProc_Register   = [](WNDPROC_CALLBACK aHook) { s_Hooks.push_back(aHook); };
         s_Api.WndProc_Deregister = [](WNDPROC_CALLBACK aHook) { s_Hooks.erase(std::remove(s_Hooks.begin(), s_Hooks.end(), aHook), s_Hooks.end()); };
         s_Api.InputBinds_RegisterWithString = [](const char* aId, INPUTBINDS_PROCESS aProcess, const char*) { s_Binds[aId] = aProcess; };
-        s_Api.GameBinds_IsBound = [](EGameBinds) { return true; };
+        s_Api.GameBinds_IsBound = [](EGameBinds aBind) { return s_ChatBound || aBind != GB_UiChatFocus; };
         s_Api.DataLink_Get = [](const char* aId) -> void* {
             if (!std::strcmp(aId, DL_NEXUS_LINK)) return &s_Link;
             if (!std::strcmp(aId, DL_MUMBLE_LINK)) return &s_Mumble;
@@ -431,6 +443,7 @@ void FakeNexus::Load(const Options& aOptions)
 {
     s_Options   = aOptions;
     s_Home      = aOptions.Home.u8string();
+    s_ChatBound = aOptions.ChatBound;
     s_Documents = (aOptions.Home / "no_documents").wstring();
     ReadNexus();
     s_Link.Width      = static_cast<uint32_t>(aOptions.Width);

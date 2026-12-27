@@ -276,6 +276,15 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   (back to "Needed" if its picture is now out of date). Also add, change or remove the checks in
   `docs/in-game-tests.md` that the change affects, and keep its "Progress" table current with the
   user's results.
+- **Pictures are part of the feature (owner, 2026-12-27):** a session that builds or changes a feature
+  also takes its pictures, in the same PR: a script in `tools/doc_pictures/scripts/` for each new or
+  changed screen, run it, look at the result, put it in `docs/images/` and run
+  `tools\update_screenshots.ps1`. When a screen changes, search `docs/images/` for every picture that
+  shows it and run those scripts again. Plain pictures, **Advanced options** off unless the picture
+  is about an option that needs them. Only what the tool can't show (the game's chat, the map,
+  Nexus' own windows, the clipboard, a send that worked) stays **Needed**, is added to "What you take in
+  the game" in `docs/screenshots.md`, and is named to the owner. The PR body says "Pictures: ..." (made,
+  left for the owner, or "no change").
 - **Order of both lists (owner, 2026-11-27):** each file's "How this list is ordered" section
   has the rules; follow them for every new or moved check and picture. In short: in-game
   sessions are in four priority tiers (1 game input and sending, 2 your macros' safety and what

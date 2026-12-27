@@ -1,0 +1,20 @@
+# docs/screenshots.md #120
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+setting advanced_options "false"
+setting game_keys_asked true
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Ready check" partly in "##tree"
+wait 300
+park
+expect "Ctrl+F3"
+expect "Change..."
+never "Also set on"
+texts
+shot quick-start-hotkey.png at 494 499 752 82

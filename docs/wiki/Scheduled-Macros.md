@@ -94,6 +94,9 @@ You can tick both, neither or one. With both, whichever comes first ends it.
 **Days:** **Once** (the first time it comes after you open the box), **Every day**, or **Chosen
 days**.
 
+<!-- screenshot: scheduled-set-time.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the Schedule section with At a set time.*
+
 **Times are your PC's local time**, shown the way Windows shows them (7:30 pm or 19:30). You can type
 them either way: `7:30 pm`, `7pm`, `19:30` or `1930`. A time that can't be read is red until you fix
 it. When the clocks change, the times stay the same on the clock.
@@ -156,6 +159,9 @@ It isn't there when there's nothing to skip to: before Start for **Once**, or wi
 open its box again whenever you like. To close them all, right-click **Scheduled** in the library >
 **Cancel all...**; it asks first.
 
+<!-- screenshot: scheduled-cancel-all.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the question before all boxes are cancelled.*
+
 ## A turn you don't answer
 
 Nothing is sent. When the next turn comes, it takes the old one's place, and the old one is listed as
@@ -167,6 +173,9 @@ If the macro has a [filter](Filters) (its own or a folder's) that doesn't allow 
 says **Not set for this map** in yellow, and its button reads **Force Start** or **Force Send**. It
 works: the click sends the macro here anyway. It only passes over the filter; all other checks are the
 same.
+
+<!-- screenshot: scheduled-box-force.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: a box on a map it isn't set for, with its Force button.*
 
 ## A sound when it's time
 
@@ -255,6 +264,9 @@ The addon has nothing to do with these sites, and sites change: check that the s
 - They're also hidden during loading screens, character select and cutscenes. A turn that came
   meanwhile is there when you're back.
 - Open boxes count toward the 50 [on-screen buttons](Sending-Macros#on-screen-buttons) you can have.
+
+<!-- screenshot: scheduled-box-menu.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: the right-click menu of a box.*
 
 ## After you close the game
 

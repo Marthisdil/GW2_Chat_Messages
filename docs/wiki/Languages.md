@@ -20,7 +20,7 @@ Open **Nexus > Options**, go to the addon's page (the **Look and language** tab)
   otherwise set it in Nexus.)
 - Or pick a language, to use it whatever Nexus is set to.
 
-Each language shows how much of it is translated, e.g. **Deutsch (100%)**. Texts that aren't
+A language that isn't fully translated shows how much of it is, e.g. **Nederlands (40%)**. Texts that aren't
 translated are shown in English. The choice is remembered.
 
 The names of the addon's keybinds in **Nexus > Options > Keybinds**, and the chat bubble icon's

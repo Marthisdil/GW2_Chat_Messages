@@ -1,0 +1,18 @@
+# docs/screenshots.md #122
+screen 1920 1500
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+maplist "../files/map-ids.json"
+savedkeys
+nochatkey
+load
+open settings
+place "chatmsg_settings" 40 40 640 900
+click "Check now"
+wait 1500
+park
+expect "Chat key: not set in Nexus"
+never "checking"
+texts
+shot setup-check-problem.png at 40 240 640 300

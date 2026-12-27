@@ -1,0 +1,46 @@
+# docs/screenshots.md #102
+screen 1920 1500
+scale 1.5
+setup "1. First run and updates"
+load
+wait 1000
+click "Not now"
+place "Chat Messages" 60 50 1010 640
+rightclick "Examples" in "##tree"
+wait 300
+click "Delete" partly
+wait 500
+rightclick "Example: Battle in Tarir" partly in "##tree"
+wait 300
+click "Delete" partly
+wait 500
+click "Import and export"
+wait 300
+click "Export all"
+wait 500
+click "Copy to clipboard"
+wait 500
+click "Open the bug report form"
+wait 500
+place "chatmsg_error" 1000 900 # out of the picture
+place "chatmsg_reportform" 40 40 672 860
+place "Chat Messages" 760 40 500 640 # beside it
+click "What happened, and what did you expect?" by 0 40
+type "I clicked Export all and got an error. I expected a file."
+click "Steps to make it happen again" partly by 0 40
+type "1. Empty the library"
+key enter
+type "2. Click Import and export, then Export all"
+click "When it happened" by 0 24
+key ctrl+a
+type "This evening, after a raid"
+click "Choose..."
+wait 300
+click "Every time" partly
+wait 300
+park
+expect "Open it on GitHub"
+expect "The error" partly
+never "Nexus unknown" partly
+texts
+shot report-form.png pad 6 "chatmsg_reportform"

@@ -1,0 +1,18 @@
+# docs/screenshots.md #119
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+setting advanced_options "false"
+setting game_keys_asked true
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild hello" partly in "##tree"
+click "Set..." partly right by -22 0
+wait 500
+park
+expect "Press a key or mouse button" partly
+texts
+shot hotkey-press.png at 494 499 752 82

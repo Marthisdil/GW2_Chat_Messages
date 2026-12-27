@@ -14,6 +14,9 @@ it from the Nexus library) and forgets its own settings for the addon (such as
 whether it's enabled). If the addon can't be unloaded while the game runs, Nexus says so and
 finishes removing it the next time you start the game.
 
+<!-- screenshot: uninstall-nexus.png (docs/screenshots.md) -->
+> 📷 *Screenshot to come: Uninstall for Chat Messages on Nexus' Addons page.*
+
 ## Uninstall by hand
 
 1. Close the game.
@@ -27,8 +30,9 @@ Neither way touches the addon's own folder, `<GW2>\addons\GW2_Chat_Messages\`. I
 - `macros.json` and `macros.json.bak`: your library (folders, macros, hotkeys, favourites,
   filters, notes and the trash bin);
 - `settings.json` and `settings.json.bak`: your settings;
-- `backups\`, `exports\`, `imports\`, `links\` and `localization\`: your backups, the files you
-  exported or put there to import, linked text files and your own language files;
+- `backups\`, `exports\`, `imports\`, `links\`, `sounds\` and `localization\`: your backups, the
+  files you exported or put there to import, linked text files, your own sounds and your own
+  language files;
 - `maps.json`: a cache of map names.
 
 [Files and data](Files-and-Data) explains each file.
