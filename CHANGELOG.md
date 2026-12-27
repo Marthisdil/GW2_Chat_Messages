@@ -25,6 +25,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 - The first-run welcome says where to find ready-made macros.
 
+### Fixed
+- The name box (**New** > **Macro**, **Folder**, **Chained macro** or **Scheduled macro**, and **Rename**) didn't
+  take your typing the first time it opened after the addon loaded, until you clicked in it. The search box
+  in **New** > **Button** didn't either, every time. Now you can type as soon as they open.
+
 ## [2026.12.26.0130] - 2026-12-26 (Rel)
 
 ### Good to know after this update
