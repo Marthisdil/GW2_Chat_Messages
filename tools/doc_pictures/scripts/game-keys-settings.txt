@@ -10,7 +10,7 @@ open settings
 place "chatmsg_settings" 40 40 640 900
 wait 1000
 pointer on
-move "xml, 2026" partly in "chatmsg_settings" right by 51 0
+move "My keys.xml" partly in "chatmsg_settings" right by 90 0
 wait 700
 expect "InputBinds.json"
 expect "Nexus keybinds: 4 read."
