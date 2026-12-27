@@ -29,22 +29,27 @@ namespace Renderer
 
     Texture LoadPng(const void* aData, size_t aSize); // also JPEG: whatever Windows can read
 
-    void  Draw();  // what ImGui::Render left
+    // What ImGui::Render left. aZoom times as big from aX, aY on, for a closer view: what ImGui left
+    // stays as it was, so a text is still found where it is on the whole screen.
+    void  Draw(float aX = 0.0f, float aY = 0.0f, float aZoom = 1.0f);
     Image Read();  // the picture drawn last
 
     void SavePng(const Image& aImage, const std::wstring& aFile, int aX, int aY, int aWidth, int aHeight);
 
-    // An H.264 video through ffmpeg (on the PATH), a frame at a time.
+    // An H.264 video through ffmpeg (on the PATH), a frame at a time. Or a GIF, if the name ends in
+    // .gif: aGifWidth pixels wide, with fewer frames.
     class Video
     {
     public:
         ~Video();
-        void Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps);
+        void Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps, int aGifWidth);
         void Add(const Image& aFrame);
         void Close(); // throws if ffmpeg failed
         bool IsOpen() const { return m_Pipe != nullptr; }
 
     private:
-        FILE* m_Pipe = nullptr;
+        FILE*        m_Pipe = nullptr;
+        std::wstring m_Gif;            // the GIF to make at the end, else empty
+        int          m_GifWidth = 0;
     };
 }

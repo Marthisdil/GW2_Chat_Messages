@@ -28,6 +28,8 @@ on.
 
 ## How it works in one minute
 
+![Clip: a chain's window moves from its first step to its last with Next, then starts over](../images/clip-run-a-chain.gif)
+
 1. Make a chain and put macros in it, in the order you'll need them (**New** > **Chained
    macro**).
 2. Tick **Show a button on the screen** on the chain. A small window appears in the game.

@@ -280,7 +280,8 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   also takes its pictures, in the same PR: a script in `tools/doc_pictures/scripts/` for each new or
   changed screen, run it, look at the result, put it in `docs/images/` and run
   `tools\update_screenshots.ps1`. When a screen changes, search `docs/images/` for every picture that
-  shows it and run those scripts again. Plain pictures, **Advanced options** off unless the picture
+  shows it and run those scripts again, also the moving ones ("Clips" in `docs/screenshots.md`;
+  `docs/videos.md`). Plain pictures, **Advanced options** off unless the picture
   is about an option that needs them. Only what the tool can't show (the game's chat, the map,
   Nexus' own windows, the clipboard, a send that worked) stays **Needed**, is added to "What you take in
   the game" in `docs/screenshots.md`, and is named to the owner. The PR body says "Pictures: ..." (made,

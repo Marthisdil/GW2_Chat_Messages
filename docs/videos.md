@@ -1,0 +1,117 @@
+# Walkthrough videos
+
+The plan for the addon's videos (owner, 2026-12-27): one overview, and a short clip for each thing
+a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
+without the game.
+
+**Status (2026-12-27):** the first three wiki clips are made. Next: the overview, which still needs the
+tool's cards and scenes, and the game shot.
+
+## What they're for
+
+- **The overview** shows a player on GitHub or Raidcore why the addon is worth installing.
+- **A wiki clip** shows how to do one thing, on the page that explains it.
+
+They must make sense without sound. They aren't a full manual: the wiki is.
+
+## What was decided
+
+| Question | Decision | Not chosen, and why |
+|---|---|---|
+| Where the overview lives | YouTube, uploaded by the owner | GitHub's video uploads: 10 MB on a free account, and not confirmed to play on a wiki page |
+| Where the wiki clips live | GIFs in `docs/images/` | YouTube: a video can't be replaced, so every redo has a new address. A video file in the repository or on a release shows as a link, without a player |
+| Sound | None: captions only, no voice, no music | A voice has to be made again with every change |
+| A message arriving in chat | The owner records one shot in the game | Leaving it out: it's the moment that explains the addon |
+
+My calls, open to change: English first (the captions are in the scripts, so other languages can
+follow), **Advanced options** off unless a clip is about one, and made-up names only.
+
+## The overview
+
+About 75 seconds, 1920 x 1080, 30 frames a second.
+
+| Seconds | On the screen | Caption |
+|---|---|---|
+| 4 | Title card | GW2 Chat Messages: chat macros for Guild Wars 2 |
+| 8 | The library: folders opened, a search | Keep your messages in folders, and find them fast |
+| 12 | A macro is made | Pick a channel for each line and type your message |
+| 8 | A hotkey, the quick menu, an on-screen button | Send it with a hotkey, a menu or a button |
+| 6 | The game shot | It's typed into chat for you |
+| 11 | A chain's window, **Next** clicked | Chains: the right message at each step of an event |
+| 9 | A scheduled macro's box becomes due | Scheduled macros remind you when it's time. You press send. |
+| 10 | **Get packs**, a pack's preview | Get ready-made packs, and see every line before you add them |
+| 7 | End card, with the address and ArenaNet's notice | Free, for Nexus. Unofficial fan-made addon. |
+
+It's published after the next full release, since it shows **Get packs**. The video itself stays out of
+the repository. The README, the wiki's Home and the Raidcore page (`nexus-library-listing.md` and its
+HTML copy) link to it with a clickable picture. Whether Raidcore's page can play a video isn't
+confirmed, so the plan doesn't need it to.
+
+## The wiki clips
+
+Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to read the text.
+
+**First batch**
+
+| Clip | Wiki page | What it shows | Length |
+|---|---|---|---|
+| `clip-make-a-macro.gif` | Quick start guide, step 3 | **New**, **Macro**, a name, a channel, a message, **Preview** | 15 to 20 s |
+| `clip-hotkey-quick-menu.gif` | Sending macros | A hotkey set, then the same macro found in the quick menu window | 20 s |
+| `clip-run-a-chain.gif` | Chained macros | The step read, **Next** to the last step, **Start over** | 20 to 25 s |
+
+**Later, once the owner has seen the first batch**, in this order: scheduled macros, Get packs, share
+codes, organising the library, filters, undo and restore.
+
+## What's never faked
+
+The tool can't show the game's chat, the map, Nexus' own windows or a send that worked. A clip stops
+before the send, and its caption says what happens next.
+
+**The game shot (the owner records it):**
+
+1. Go somewhere quiet, with no other player's name or chat in view.
+2. Clear the chat window or use an empty chat tab, and make the chat box large enough to read.
+3. Have a macro with a made-up line for **Say** and a hotkey.
+4. Record at 1920 x 1080 or more, 30 frames a second or more, without game sound.
+5. Wait 2 seconds, press the hotkey, then wait 3 seconds with the message in view.
+
+It's cropped to the chat box and the character's name is blurred. The recording itself is never
+committed.
+
+## ArenaNet's terms
+
+From the [Content Terms of Use](https://www.arena.net/en/legal/content-terms-of-use) (last updated
+2025-10-28, read 2026-12-27): fan videos must be non-commercial (YouTube's own advertising programme
+is allowed), clearly unofficial, and carry ArenaNet's notice. They may not promote add-ons that break
+the User Agreement, so a clip never shows a use that the wiki's ArenaNet's policies page advises
+against. The notice goes on the end card and in the video's description, copied from the wiki's
+Home. Read the terms again before each upload.
+
+## Keeping them current
+
+- Each clip has a script in `tools/doc_pictures/scripts/`, which stops when a text it needs has
+  changed.
+- `docs/screenshots.md` gets a **Clips** section: each clip, its script, the screens it shows and the
+  pages that use it.
+- A PR that changes a screen makes its GIFs again, like the pictures. The name stays the same, so
+  the links do too.
+- The overview is only made again when it would mislead someone. That means a new upload, and new
+  links in the README, the wiki and on Raidcore.
+
+## Additions to the picture tool
+
+- **A closer view:** zoom in on a part of the screen during a clip, and back out.
+- **Cards:** a title and an end card.
+- **GIFs:** `record` with a name ending in `.gif`.
+- **Scenes:** the overview is joined from short clips, one of them the game shot. Until that's there,
+  a plain card marks its place, and a video with that card is never published.
+
+## Order of work
+
+1. The owner checks this plan.
+2. The tool's additions.
+3. The three GIFs, each shown to the owner before it's linked anywhere.
+4. A PR with the tool, the GIFs, their wiki links and the **Clips** section.
+5. The overview, finished with the game shot, and shown to the owner.
+6. After the release: the owner uploads it, with a title and description written here. A second PR
+   adds its links.

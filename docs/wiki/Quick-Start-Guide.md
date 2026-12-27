@@ -44,6 +44,8 @@ More: [The macro library](The-Macro-Library), [the Examples folder](The-Macro-Li
    open in game): open the channel dropdown to pick another, like **Say**, **Party** or **Squad**.
    Click **Add line** for more lines, each with its own channel.
 
+![Clip: a new macro gets a name, a channel and a message, and is previewed](../images/clip-make-a-macro.gif)
+
 ![The toolbar's New menu open](../images/new-menu.png)
 
 ![A new macro in the editor with one line typed, its channel dropdown, and Send now and Preview in its header](../images/quick-start-macro.png)

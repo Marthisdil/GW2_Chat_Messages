@@ -68,6 +68,8 @@ namespace
     fs::path           s_VideoFile;
     Renderer::Video    s_Video;
     int                s_Frames = 0; // of the clip
+    struct View { float X = 0.0f, Y = 0.0f, Zoom = 1.0f; };
+    View               s_View; // the part of the screen a clip shows
     Clock::time_point  s_NextFrame;
 
     [[noreturn]] void Fail(const std::string& aText) { throw std::runtime_error(aText); }
@@ -278,13 +280,17 @@ namespace
     {
         if (s_Caption.empty()) return;
         ImFont* font = FakeNexus::CaptionFont();
-        const float s = s_Options.Scale;
+        // As big in a closer view, and in the same place: only what's behind it comes closer.
+        const View  view = s_Video.IsOpen() ? s_View : View();
+        const float s = s_Options.Scale / view.Zoom, high = font->FontSize / view.Zoom;
         const ImVec2 screen = ImGui::GetIO().DisplaySize;
         const ImVec2 size = font->CalcTextSizeA(font->FontSize, FLT_MAX, 0.0f, s_Caption.c_str());
-        const ImVec2 at{std::floor((screen.x - size.x) * 0.5f), std::floor(screen.y - size.y - 36.0f * s)};
+        const ImVec2 at{view.X + std::floor((screen.x - size.x) * 0.5f) / view.Zoom,
+                        view.Y + std::floor(screen.y - size.y - 36.0f * s_Options.Scale) / view.Zoom};
         ImDrawList* list = ImGui::GetForegroundDrawList();
-        list->AddRectFilled({at.x - 20 * s, at.y - 10 * s}, {at.x + size.x + 20 * s, at.y + size.y + 10 * s}, IM_COL32(12, 14, 18, 235), 8.0f * s);
-        list->AddText(font, font->FontSize, at, IM_COL32_WHITE, s_Caption.c_str());
+        list->AddRectFilled({at.x - 20 * s, at.y - 10 * s}, {at.x + size.x / view.Zoom + 20 * s, at.y + high + 10 * s}, IM_COL32(12, 14, 18, 235), 8.0f * s);
+        list->AddRect({at.x - 20 * s, at.y - 10 * s}, {at.x + size.x / view.Zoom + 20 * s, at.y + high + 10 * s}, IM_COL32(150, 170, 185, 255), 8.0f * s, ImDrawCornerFlags_All, 1.5f * s);
+        list->AddText(font, high, at, IM_COL32_WHITE, s_Caption.c_str());
     }
 
     // Only what the addon draws, in a plain window without a title: nothing around it may look like Nexus'.
@@ -318,7 +324,7 @@ namespace
         if (s_NextFrame > now) std::this_thread::sleep_for(s_NextFrame - now);
         s_NextFrame = std::max(s_NextFrame, now - std::chrono::milliseconds(200)) + std::chrono::microseconds(1000000 / (clip ? kFps : 60));
         if (!clip) return;
-        Renderer::Draw();
+        Renderer::Draw(s_View.X, s_View.Y, s_View.Zoom);
         s_Video.Add(Renderer::Read());
         ++s_Frames;
     }
@@ -521,6 +527,31 @@ namespace
         std::printf("  %s: %d x %d\n", aFile.c_str(), x1 - x0, y1 - y0);
     }
 
+    // view all [MS], or view X Y WIDTH [MS]: the part of the screen a clip shows, as high as its shape
+    // asks for. It moves there, or starts there when the clip hasn't begun.
+    void SetView(const Words& w)
+    {
+        const bool  all = At(w, 1) == "all";
+        const float s = s_Options.Scale, width = static_cast<float>(s_Options.Width), height = static_cast<float>(s_Options.Height);
+        View to;
+        if (!all) to = {Number(w[1]) * s, Number(At(w, 2)) * s, width / (Number(At(w, 3)) * s)};
+        if (!(to.Zoom >= 1.0f && to.Zoom <= 8.0f) || to.X < 0.0f || to.Y < 0.0f || to.X + width / to.Zoom > width + 0.5f || to.Y + height / to.Zoom > height + 0.5f)
+            Fail("That view isn't inside the screen");
+        const size_t time = all ? 2 : 4;
+        const View   from = s_View;
+        const int    steps = s_Video.IsOpen() ? std::max(1, static_cast<int>(kFps * (w.size() > time ? Number(w[time]) : 700.0f) / 1000.0f)) : 0;
+        for (int i = 1; i <= steps; ++i)
+        {
+            const float t = static_cast<float>(i) / static_cast<float>(steps);
+            const float e = t * t * (3.0f - 2.0f * t);
+            // The width goes evenly, so both edges stay between where they were and where they go.
+            const float part = 1.0f / from.Zoom + (1.0f / to.Zoom - 1.0f / from.Zoom) * e;
+            s_View = {from.X + (to.X - from.X) * e, from.Y + (to.Y - from.Y) * e, 1.0f / part};
+            Frame();
+        }
+        s_View = to;
+    }
+
     // shot FILE [pad N] ["window"...]: the whole screen, or just around those windows. Or
     // shot FILE at X Y W H: that part of the screen.
     void Shot(const Words& w)
@@ -649,11 +680,12 @@ namespace
         }
         else if (c == "caption") { s_Caption = w.size() > 1 ? w[1] : std::string(); Frame(); }
         else if (c == "shot") Shot(w);
-        else if (c == "record")
+        else if (c == "view") SetView(w);
+        else if (c == "record") // record FILE [WIDTH]: the width is a GIF's
         {
             if (s_Video.IsOpen()) Fail("The clip before this one needs `stop` first");
             s_VideoFile = s_Out / fs::u8path(At(w, 1));
-            s_Video.Open(s_VideoFile.wstring(), s_Options.Width, s_Options.Height, kFps);
+            s_Video.Open(s_VideoFile.wstring(), s_Options.Width, s_Options.Height, kFps, w.size() > 2 ? static_cast<int>(Number(w[2])) : 960);
             s_Frames    = 0;
             s_NextFrame = Clock::now();
         }
@@ -661,6 +693,7 @@ namespace
         {
             if (!s_Video.IsOpen()) Fail("`stop` needs `record` first");
             s_Video.Close();
+            s_View = View();
             std::printf("  clip: %.1f seconds\n", static_cast<double>(s_Frames) / kFps);
         }
         else if (c == "texts") // to write a script with

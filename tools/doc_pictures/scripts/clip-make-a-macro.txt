@@ -1,0 +1,46 @@
+# docs/videos.md: the clip on the wiki's Quick start guide, step 3
+screen 1440 900
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+
+move at 420 420
+
+record clip-make-a-macro.gif
+caption "Click New, then Macro"
+wait 1200
+click "New"
+wait 500
+click "Macro"
+wait 500
+caption "Give it a name"
+wait 500
+type "Greeting"
+wait 500
+key enter
+expect "At the top level. Active everywhere."
+wait 400
+caption "Pick a channel"
+view 288 62 672
+wait 300
+click "Current chann" partly
+wait 600
+click "Say"
+wait 500
+caption "Type your message"
+click "Message"
+type "Hello everyone!"
+wait 900
+caption "Preview shows how it reads in chat. Nothing is sent."
+click "Preview"
+move at 700 400 # off the button: its tooltip covers the preview
+expect "Close preview"
+wait 2600
+caption "Send now types it into chat for you"
+move "Send now"
+wait 2600
+stop

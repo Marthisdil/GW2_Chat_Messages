@@ -1,0 +1,48 @@
+# docs/videos.md: the clip on the wiki's Sending macros page
+screen 1440 900
+scale 1.5
+setup "3. The macro editor"
+setting advanced_options "false"
+setting game_keys_asked true
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild hello" partly in "##tree"
+move at 700 380
+wheel -20
+wait 300
+move at 420 470
+
+record clip-hotkey-quick-menu.gif
+caption "Give a macro a hotkey: click Set..."
+wait 1400
+click "Set..." partly right by -22 0
+wait 700
+caption "Press the key you want"
+expect "Press a key or mouse button" partly
+wait 1300
+press F9
+move at 720 470 # off the button: its tooltip covers the row
+expect "[F9]"
+caption "That key now sends it while you play"
+wait 2200
+open library
+move at 330 90
+caption "No key? Open the quick menu"
+open menu
+wait 1500
+caption "Find a macro by its name"
+click "Search (arrows pick" partly
+move at 700 300 # its tooltip covers the list
+type "guild hello"
+wait 900
+move "Guild hello" partly
+expect "/g"
+wait 700
+caption "Click it, and it's typed into chat for you"
+wait 2800
+stop

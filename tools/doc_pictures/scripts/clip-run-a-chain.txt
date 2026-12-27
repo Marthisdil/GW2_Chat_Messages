@@ -1,0 +1,53 @@
+# docs/videos.md: the clip on the wiki's Chained macros page
+screen 1440 900
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+map 1043
+setting scheduled_boxes "[]"
+load
+rightclick "Boss pull"
+click "Hide this button"
+rightclick "Ready check"
+click "Hide this button"
+rightclick "Siege up"
+click "Hide this button"
+rightclick "Raids"
+click "Hide this button"
+rightclick "Meta formups"
+click "Hide this button"
+drag at 585 252 to at 70 90 # by its grip
+click "< Prev" # the first step
+move at 330 480
+wait 300
+expect "1/6"
+
+view 50 62 810
+record clip-run-a-chain.gif
+caption "A chain keeps an event's messages in order"
+wait 2600
+caption "The big button sends the step it shows"
+move "Formup" # its tooltip has the message and every step
+wait 3600
+caption "Next moves on. Nothing is sent."
+wait 500
+click "Next >"
+move at 330 480
+expect "2/6"
+wait 1500
+click "Next >"
+wait 200
+click "Next >"
+wait 200
+click "Next >"
+wait 200
+click "Next >"
+move at 330 480
+expect "6/6"
+caption "On the last step, Start over goes back to the first"
+wait 1800
+click "Start over"
+move at 330 480
+expect "1/6"
+wait 2000
+stop

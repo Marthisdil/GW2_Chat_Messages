@@ -116,12 +116,32 @@ Renderer::Texture Renderer::LoadPng(const void* aData, size_t aSize)
     return t;
 }
 
-void Renderer::Draw()
+void Renderer::Draw(float aX, float aY, float aZoom)
 {
+    ImDrawData* data = ImGui::GetDrawData();
+    std::vector<ImVector<ImDrawVert>> corners;
+    std::vector<ImVector<ImDrawCmd>>  commands;
+    const bool closer = aX != 0.0f || aY != 0.0f || aZoom != 1.0f;
+    for (int i = 0; closer && i < data->CmdListsCount; ++i)
+    {
+        ImDrawList* list = data->CmdLists[i];
+        corners.push_back(list->VtxBuffer);
+        commands.push_back(list->CmdBuffer);
+        for (ImDrawVert& v : list->VtxBuffer) v.pos = {(v.pos.x - aX) * aZoom, (v.pos.y - aY) * aZoom};
+        for (ImDrawCmd& c : list->CmdBuffer)
+            c.ClipRect = {(c.ClipRect.x - aX) * aZoom, (c.ClipRect.y - aY) * aZoom, (c.ClipRect.z - aX) * aZoom, (c.ClipRect.w - aY) * aZoom};
+    }
+
     const float clear[4] = {0.0f, 0.0f, 0.0f, 1.0f};
     s_Context->OMSetRenderTargets(1, s_View.GetAddressOf(), nullptr);
     s_Context->ClearRenderTargetView(s_View.Get(), clear);
-    ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+    ImGui_ImplDX11_RenderDrawData(data);
+
+    for (size_t i = 0; i < corners.size(); ++i)
+    {
+        data->CmdLists[i]->VtxBuffer.swap(corners[i]);
+        data->CmdLists[i]->CmdBuffer.swap(commands[i]);
+    }
 }
 
 Renderer::Image Renderer::Read()
@@ -176,13 +196,18 @@ Renderer::Video::~Video()
     if (m_Pipe) _pclose(m_Pipe);
 }
 
-void Renderer::Video::Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps)
+void Renderer::Video::Open(const std::wstring& aFile, int aWidth, int aHeight, int aFps, int aGifWidth)
 {
-    if (aFile.find(L'"') != std::wstring::npos) throw std::runtime_error("The video's name can't have a quote in it");
+    if (aFile.find_first_of(L"\"%") != std::wstring::npos) throw std::runtime_error("The video's name can't have a quote or a % in it");
+    const bool gif = aFile.size() > 4 && aFile.compare(aFile.size() - 4, 4, L".gif") == 0;
+    m_Gif      = gif ? aFile : std::wstring();
+    m_GifWidth = aGifWidth;
+    // A GIF's colours are picked from all of its frames, so those go to a lossless video first.
+    const std::wstring format = gif ? L" -i - -an -c:v libx264rgb -preset ultrafast -qp 0 \"" + aFile + L".mkv\""
+                                    : L" -i - -an -c:v libx264 -preset medium -crf 18 -vf scale=out_color_matrix=bt709 -colorspace bt709"
+                                      L" -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -movflags +faststart \"" + aFile + L"\"";
     const std::wstring command = L"ffmpeg -hide_banner -loglevel error -y -f rawvideo -pixel_format bgra -video_size " +
-                                 std::to_wstring(aWidth) + L"x" + std::to_wstring(aHeight) + L" -framerate " + std::to_wstring(aFps) +
-                                 L" -i - -an -c:v libx264 -preset medium -crf 18 -vf scale=out_color_matrix=bt709 -colorspace bt709"
-                                 L" -color_primaries bt709 -color_trc bt709 -pix_fmt yuv420p -movflags +faststart \"" + aFile + L"\"";
+                                 std::to_wstring(aWidth) + L"x" + std::to_wstring(aHeight) + L" -framerate " + std::to_wstring(aFps) + format;
     m_Pipe = _wpopen(command.c_str(), L"wb");
     if (!m_Pipe) throw std::runtime_error("ffmpeg couldn't be started");
 }
@@ -197,5 +222,20 @@ void Renderer::Video::Close()
 {
     FILE* pipe = m_Pipe;
     m_Pipe     = nullptr;
-    if (pipe && _pclose(pipe) != 0) throw std::runtime_error("ffmpeg failed");
+    const bool failed = pipe && _pclose(pipe) != 0;
+    if (m_Gif.empty())
+    {
+        if (failed) throw std::runtime_error("ffmpeg failed");
+        return;
+    }
+    const std::wstring gif = std::move(m_Gif), frames = gif + L".mkv", colours = gif + L".png";
+    m_Gif.clear();
+    // 12.5 frames a second: a GIF counts in hundredths of a second, and this is 8 of them.
+    const std::wstring size  = L"fps=25/2,scale=" + std::to_wstring(m_GifWidth) + L":-1:flags=lanczos";
+    const std::wstring start = L"ffmpeg -hide_banner -loglevel error -y -i \"" + frames + L"\" ";
+    const bool made = !failed && _wsystem((start + L"-vf " + size + L",palettegen \"" + colours + L"\"").c_str()) == 0 &&
+                      _wsystem((start + L"-i \"" + colours + L"\" -lavfi " + size + L"[v];[v][1:v]paletteuse=dither=none:diff_mode=rectangle \"" + gif + L"\"").c_str()) == 0;
+    _wremove(frames.c_str());
+    _wremove(colours.c_str());
+    if (!made) throw std::runtime_error("ffmpeg failed");
 }
