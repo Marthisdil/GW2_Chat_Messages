@@ -1,0 +1,15 @@
+# docs/screenshots.md #75
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+load
+drag at 776 411 to at 1000 800 # Example: Battle in Tarir, by its grip
+drag at 776 571 to at 1000 900 # Meta formups, by its grip
+drag at 776 134 to at 776 412 # Boss pull, by its grip: its tooltip covers what is under it
+move "Boss pull"
+wait 700
+pointer on
+expect "Drag the grip"
+texts
+shot screen-buttons.png at 628 150 652 509

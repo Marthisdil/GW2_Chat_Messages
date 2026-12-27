@@ -48,6 +48,7 @@ namespace
     FakeNexus::Options s_Options;
     std::string        s_Group;     // the screenshot mode's set-up
     std::string        s_DueMacro;  // its box is about to be due
+    bool               s_DueSoon = true; // when the next minute begins; false: in just under 15 minutes
     json               s_Settings = json::object(); // put over the set-up's
     std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
     bool               s_SavedKeys = false; // the player has saved their game keys
@@ -86,8 +87,9 @@ namespace
         return nullptr;
     }
 
-    // A scheduled macro sends every minute and its run began earlier today, so its box is due when the
-    // next minute begins. Nothing is ever sent (FakeNexus.h).
+    // A scheduled macro's run began earlier today, as if the game was closed since. `due`: it sends every
+    // minute, so its box is due when the next one begins. `started`: every 15, from this minute, so its
+    // box counts down. Nothing is ever sent (FakeNexus.h).
     void MakeDue(ScreenshotMode::Demo& aDemo, std::time_t aNow)
     {
         MacroTree::Node* macro = FindMacro(aDemo.Library.Scheduled(), s_DueMacro);
@@ -95,12 +97,12 @@ namespace
         std::tm local{};
         localtime_s(&local, &aNow);
         const int minute = local.tm_hour * 60 + local.tm_min;
-        if (minute < 20 || minute > 23 * 60) Fail("\"due\" doesn't work around midnight: try again later");
+        if (minute < 20 || minute > 23 * 60) Fail("\"due\" and \"started\" don't work around midnight: try again later");
         macro->Schedule = Schedule::Setting();
         macro->Schedule.Kind     = Schedule::EKind::Every;
-        macro->Schedule.EveryMin = 1;
+        macro->Schedule.EveryMin = s_DueSoon ? 1 : 15;
         macro->Schedule.Hours    = true;
-        macro->Schedule.From     = minute - 15;
+        macro->Schedule.From     = s_DueSoon ? minute - 15 : minute;
         macro->Schedule.To       = minute + 45;
         char id[17], day[16];
         std::snprintf(id, sizeof(id), "%016llx", static_cast<unsigned long long>(macro->Id));
@@ -520,13 +522,13 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "sound", "savedkeys", "gamefolder", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "started", "setting", "sound", "savedkeys", "gamefolder", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
         if (c == "map") { s_Options.MapId = static_cast<uint32_t>(Number(At(w, 1))); return; }
         if (c == "setup") { s_Group = At(w, 1); return; }
-        if (c == "due") { s_DueMacro = At(w, 1); return; }
+        if (c == "due" || c == "started") { s_DueMacro = At(w, 1); s_DueSoon = c == "due"; return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
         if (c == "sound") { s_Sounds[At(w, 1)] = Number(At(w, 2)); return; }
         if (c == "savedkeys") { s_SavedKeys = true; return; }

@@ -1,0 +1,10 @@
+# docs/screenshots.md #109
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+started "Squad advert"
+load
+park
+wait 1500
+expect "next in 14:"
+shot scheduled-box-waiting.png pad 40 "Squad advert"

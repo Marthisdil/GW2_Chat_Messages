@@ -207,8 +207,7 @@ bottom left and **Next >** at the bottom right. The window is as wide as the cha
 step, so it doesn't change size while you step through, and **Prev** and **Next** stay where your
 mouse expects them.
 
-<!-- screenshot: chain-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the chain window for Example: Battle in Tarir on step 2/6, with the main button's tooltip open.*
+![The chain window for Example: Battle in Tarir on step 2/6, with the main button's tooltip open](../images/chain-window.png)
 
 ### Every part of the window
 
@@ -221,8 +220,7 @@ mouse expects them.
 | **Start over** (only on the **last** step of a chain of two or more, between Prev and Next) | Goes back to step 1. Nothing is sent. | Step 1's macro and lines, and "Click to go back to the first step. Nothing is sent." |
 | **The grip** (the dotted strip on the left, only while the window is unlocked) | Drag to move the window (it can't leave the screen). The title row drags it too. | "Drag to move the button." Right-click it for the window's menu too. |
 
-<!-- screenshot: chain-window-next-tooltip.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the mouse over Next, with the next step's macro and its lines, and the numbered list of titles.*
+![The mouse over Next, with the next step's macro and its lines, and the numbered list of titles](../images/chain-window-next-tooltip.png)
 
 **The tooltips' list of titles.** Every tooltip ends with the chain's macros numbered in order,
 the current one marked "(you are here)": up to 20 around the current one, with "..." when there
@@ -272,11 +270,9 @@ over** or the grip) for:
 | **Hide this button** | Unticks the chain's **Show a button on the screen** box: the window goes. |
 | **Open in the library** | Opens the library with the chain selected. |
 
-<!-- screenshot: chain-window-last-step.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the chain window on its last step: Next greyed, Start over between Prev and Next, and the right-click menu open.*
+![The chain window on its last step: Next greyed, Start over between Prev and Next, and the right-click menu open](../images/chain-window-last-step.png)
 
-<!-- screenshot: chain-window-dimmed.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the chain window dimmed outside its map, with the tooltip saying "Not set for this map or game mode".*
+![The chain window dimmed outside its map, with the tooltip saying "Not set for this map or game mode"](../images/chain-window-dimmed.png)
 
 ### Your keys and the mouse
 
@@ -308,8 +304,7 @@ Neither has a key until you set one.
 - They're Nexus keybinds, so they work like the addon's other keybinds; the chain's macros still
   can't have hotkeys of their own.
 
-<!-- screenshot: chain-windows-keys.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: two chain windows, the one the keys move underlined, with its title's tooltip.*
+![Two chain windows, the one the keys move underlined, with its title's tooltip](../images/chain-windows-keys.png)
 
 <!-- screenshot: chain-keybinds.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the two chain keybinds in Nexus > Options > Keybinds.*
@@ -344,11 +339,9 @@ same way) and the chains.
   it's too easy to press Enter out of habit at the end of a search.) Enter still sends the
   highlighted ordinary macro.
 
-<!-- screenshot: quick-menu-chains.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu with its Chains row open: a folder of chains and two chains, one with its tooltip.*
+![The quick menu with its Chains row open: a folder of chains and two chains, one with its tooltip](../images/quick-menu-chains.png)
 
-<!-- screenshot: quick-menu-chain-search.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu with a chain's name typed in the search: the Chains heading and the found chain.*
+![The quick menu with a chain's name typed in the search: the Chains heading and the found chain](../images/quick-menu-chain-search.png)
 
 ## Walk-through: the Battle in Tarir chain
 

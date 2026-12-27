@@ -1,0 +1,19 @@
+# docs/screenshots.md #35
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+open library
+place "Chat Messages" 440 60 780 500
+move at 30 60
+open menu
+wait 300
+click "Raids" nth 1 in "chatmsg_quickmenu"
+wait 300
+park
+expect "Recently sent"
+expect "Guild hello  *"
+texts
+shot quick-menu-favourites.png at 10 40 1230 560

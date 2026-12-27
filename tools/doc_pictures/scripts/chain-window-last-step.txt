@@ -1,0 +1,23 @@
+# docs/screenshots.md #85
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting scheduled_boxes "[]"
+load
+drag at 776 571 to at 1000 900 # Meta formups, by its grip
+drag at 776 411 to at 208 512 # Example: Battle in Tarir, by its grip
+click "Example: Battle in Tarir" by 105 52 # Next
+click "Example: Battle in Tarir" by 105 52 # Next
+click "Example: Battle in Tarir" by 105 52 # Next
+click "Example: Battle in Tarir" by 105 52 # Next
+wait 300
+expect "6/6"
+rightclick "Example: Battle in Tarir" by 120 57 # the corner of Next: the menu opens clear of the window
+wait 300
+park
+wait 300
+expect "Hide this button"
+expect "Open in the library"
+texts
+shot chain-window-last-step.png at 160 461 480 235

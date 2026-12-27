@@ -1,0 +1,18 @@
+# docs/screenshots.md #70
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+move at 200 100
+open menu
+wait 300
+rightclick "Guild hello" partly by 240 0
+wait 300
+move "Move up"
+wait 300
+pointer on
+expect "Unpin"
+expect "Move down"
+shot quick-menu-pinned.png at 160 60 460 556

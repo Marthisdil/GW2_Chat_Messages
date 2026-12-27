@@ -1,0 +1,16 @@
+# docs/screenshots.md #76
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting scheduled_boxes "[]"
+load
+drag at 776 411 to at 1000 800 # Example: Battle in Tarir, by its grip
+drag at 776 571 to at 1000 900 # Meta formups, by its grip
+click "Raids"
+wait 400
+click "Wing 3"
+wait 300
+park
+expect "Stack up"
+texts
+shot screen-button-folder.png at 728 80 396 412

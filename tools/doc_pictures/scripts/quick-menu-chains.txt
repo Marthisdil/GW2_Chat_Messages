@@ -1,0 +1,24 @@
+# docs/screenshots.md #90
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting scheduled_boxes "[]"
+load
+click "Meta formups" by 105 52 # Next
+wait 300
+expect "3/4"
+drag at 776 571 to at 1000 900 # Meta formups, by its grip
+move at 20 40
+open menu
+wait 300
+click "Chains" partly
+wait 300
+click "Meta trains"
+wait 300
+move "Example: Battle in Tarir: 2/6" partly by -60 0
+wait 700
+pointer on
+expect "It doesn't move the chain"
+texts
+shot quick-menu-chains.png at 0 10 746 791

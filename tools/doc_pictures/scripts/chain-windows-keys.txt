@@ -1,0 +1,19 @@
+# docs/screenshots.md #92
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+map 1043
+setting scheduled_boxes "[]"
+load
+drag at 776 411 to at 208 512 # Example: Battle in Tarir, by its grip
+drag at 776 571 to at 208 632 # Meta formups, by its grip
+click "Meta formups" by 105 52 # Next
+click "Meta formups" by -30 52 # < Prev
+wait 300
+expect "2/4"
+move "Meta formups" by 130 0
+wait 700
+pointer on
+expect "keybinds move this chain."
+texts
+shot chain-windows-keys.png at 160 461 926 432

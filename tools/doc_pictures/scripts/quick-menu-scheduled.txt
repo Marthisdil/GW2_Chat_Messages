@@ -1,0 +1,26 @@
+# docs/screenshots.md #111
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+started "Squad advert"
+setting screen_buttons "[]"
+load
+wait 1000 # a press right after a box opens does not count
+click at 575 371 # Cancel, Missions tonight
+wait 1000
+click at 705 531 # Cancel, Guild rally
+wait 300
+never "Missions tonight"
+never "Guild rally"
+drag at 469 132 to at 1000 800 # Squad advert, by its grip
+move at 40 60
+open menu
+wait 300
+click "Scheduled" partly
+wait 300
+click "Guild evenings"
+wait 300
+park
+expect "next in"
+texts
+shot quick-menu-scheduled.png pad 40 "chatmsg_quickmenu"
