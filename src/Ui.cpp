@@ -6681,9 +6681,11 @@ namespace
         return SoundPlayer::Listed();
     }
 
-    void SoundProblemTooltip(const Sound::Check& aState, bool aInstead)
+    // aName: a name to show above the reason, when its row was too narrow for it.
+    void SoundProblemTooltip(const Sound::Check& aState, bool aInstead, const std::string& aName = {})
     {
         std::string text = Sound::Why(aState);
+        if (!aName.empty()) text = text.empty() ? aName : aName + "\n" + text;
         if (aInstead) text += std::string("\n") + T("Windows' default sound plays instead.");
         ImGui::BeginTooltip();
         UiFont::PushTooltipWrap();
@@ -6692,13 +6694,82 @@ namespace
         ImGui::EndTooltip();
     }
 
+    // The rows of the open list, made when another list arrives (or the language or text size changes): with 200 files,
+    // not every frame.
+    struct SoundRows
+    {
+        std::shared_ptr<const Sound::List> List;
+        const Localization::Catalog*       Lang = nullptr;
+        float                              Size = 0.0f;
+        std::vector<std::string>           Texts;
+        float                              Width = 0.0f; // of the widest, the lines around them too
+        size_t                             Files = 0;    // where the player's own begin
+    };
+    SoundRows s_SoundRows;
+
+    const SoundRows& RowsOf(const std::shared_ptr<const Sound::List>& aList)
+    {
+        SoundRows& r = s_SoundRows;
+        if (r.List == aList && r.Lang == Localization::Active() && r.Size == ImGui::GetFontSize()) return r;
+        r = {aList, Localization::Active(), ImGui::GetFontSize(), {}, 0.0f, 0};
+        if (!aList) return r;
+        for (const char* text : {T("No WAV files in the sounds folder yet"), T("Open sounds folder")}) r.Width = std::max(r.Width, UiFont::TextWidth(text));
+        r.Files = aList->Items.size();
+        for (size_t i = 0; i < aList->Items.size(); i++)
+        {
+            const Sound::Entry& e = aList->Items[i];
+            if (Sound::IsFile(e.Name)) r.Files = std::min(r.Files, i);
+            r.Texts.push_back(LabelText::Label(Sound::Title(e.Name, aList.get())));
+            r.Width = std::max(r.Width, UiFont::TextWidth(r.Texts.back().c_str()));
+        }
+        return r;
+    }
+
+    // Inside the open list: Windows' sounds, the player's own, and their folder. aItem draws one row.
+    template <typename F>
+    void DrawSoundList(const std::shared_ptr<const Sound::List>& aList, const std::string& aName, bool aAppearing, const F& aItem)
+    {
+        if (!aList) aItem(Sound::kWindows, Sound::Label(Sound::kWindows), Sound::Check{}, aName == Sound::kWindows); // not looked at yet
+        else
+        {
+            const SoundRows&    rows  = RowsOf(aList);
+            const Sound::Entry* now   = aList->Find(aName); // a file's name may be written another way
+            const auto          index = [&] { return now ? static_cast<size_t>(now - aList->Items.data()) : aList->Items.size(); }();
+            const auto          row   = [&](size_t i) { aItem(aList->Items[i].Name, rows.Texts[i], aList->Items[i].State, i == index); };
+            for (size_t i = 0; i < rows.Files; i++) row(i);
+            ImGui::Separator();
+            ImGui::TextDisabled("%s", T("Your sounds"));
+            const float height = ImGui::GetTextLineHeightWithSpacing();
+            // A picked one further down isn't drawn at first, so it can't be scrolled to by itself.
+            if (aAppearing && now && index >= rows.Files)
+                ImGui::SetScrollFromPosY(ImGui::GetCursorPosY() - ImGui::GetScrollY() + (static_cast<float>(index - rows.Files) + 0.5f) * height);
+            ImGuiListClipper clip;
+            clip.Begin(static_cast<int>(rows.Texts.size() - rows.Files), height);
+            while (clip.Step())
+                for (int i = clip.DisplayStart; i < clip.DisplayEnd; ++i) row(rows.Files + static_cast<size_t>(i));
+            if (rows.Files == rows.Texts.size()) ImGui::TextDisabled("%s", T("No WAV files in the sounds folder yet"));
+            if (aList->More) ImGui::TextDisabled("%s", T("Only the first 200 files are listed."));
+        }
+        ImGui::Separator();
+        if (ImGui::Selectable(T("Open sounds folder"))) Storage::MakeSoundsFolderLater(); // SoundsStep opens it
+        if (ImGui::IsItemHovered())
+            ImGui::SetTooltip("%s", T("Put your own sounds here: WAV files, uncompressed (PCM), 16 or 24 bit,\nup to 10 seconds and 6 MB. Then open this list again."));
+    }
+
+    // Once a frame: the sounds folder is opened once the writer thread has made it.
+    void SoundsStep()
+    {
+        if (Storage::SoundsFolderReady()) OpenFolderOrError(Storage::SoundsDir(), T("Open sounds folder"));
+    }
+
     // The list of sounds with its Play button, in aRow. aFor: a macro's id, or 0 for General's. aDefault: "Default (Chimes)"
     // comes first (a macro's). aOn: whether it can be used. True when one was picked, also the same one again.
     bool DrawSoundPicker(uint64_t aFor, std::string& aName, bool aDefault, bool aOn, UiFont::Row& aRow)
     {
         const std::shared_ptr<const Sound::List> list = SoundList();
         const auto title = [&list](const std::string& aSound) {
-            return aSound == Sound::kDefault ? Fmt(T("Default (%s)"), Sound::Title(s_Sound.Name, list.get()).c_str()) : Sound::Title(aSound, list.get());
+            return LabelText::Label(aSound == Sound::kDefault ? Fmt(T("Default (%s)"), Sound::Title(s_Sound.Name, list.get()).c_str())
+                                                              : Sound::Title(aSound, list.get()));
         };
         const auto played = [](const std::string& aSound) { return aSound == Sound::kDefault ? s_Sound.Name : aSound; };
         const Sound::Check state = Sound::StateOf(played(aName), list.get());
@@ -6713,31 +6784,37 @@ namespace
             ImGui::PushItemFlag(ImGuiItemFlags_Disabled, true);
         }
         if (!state.Ok()) ImGui::PushStyleColor(ImGuiCol_Text, kWarnColor);
-        const bool open = ImGui::BeginCombo("##sound", LabelText::Label(title(aName)).c_str());
+        // As wide as its longest name, up to a limit, and high enough to show the player's own below Windows'.
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const float       rows  = std::max(RowsOf(list).Width, aDefault ? UiFont::TextWidth(title(Sound::kDefault).c_str()) : 0.0f);
+        const float       wide  = rows + style.WindowPadding.x * 2.0f + style.ScrollbarSize;
+        const float       popup = std::clamp(wide, width, std::max(width, Px(420.0f)));
+        ImGui::SetNextWindowSizeConstraints(ImVec2(popup, 0.0f), ImVec2(popup, ImGui::GetTextLineHeightWithSpacing() * 20.0f + style.WindowPadding.y * 2.0f));
+        const bool open = ImGui::BeginCombo("##sound", title(aName).c_str());
         if (!state.Ok()) ImGui::PopStyleColor();
         if (open)
         {
-            if (ImGui::IsWindowAppearing()) SoundPlayer::Refresh(); // a file may have come or gone
-            const auto item = [&](const std::string& aSound, const Sound::Check& aState) {
+            const bool appearing = ImGui::IsWindowAppearing();
+            if (appearing) SoundPlayer::Refresh(); // a file may have come or gone
+            const auto item = [&](const std::string& aSound, const std::string& aText, const Sound::Check& aState, bool aNow) {
                 ImGui::PushID(aSound.c_str());
-                const bool now = aSound == aName;
-                if (ImGui::Selectable(LabelText::Label(title(aSound)).c_str(), now, aState.Ok() ? 0 : ImGuiSelectableFlags_Disabled))
+                const bool clipped = UiFont::TextWidth(aText.c_str()) > ImGui::GetContentRegionAvail().x;
+                if (ImGui::Selectable(aText.c_str(), aNow, aState.Ok() ? 0 : ImGuiSelectableFlags_Disabled))
                 {
                     aName  = aSound;
                     picked = true;
                 }
-                if (!aState.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) SoundProblemTooltip(aState, false);
-                if (now && ImGui::IsWindowAppearing()) ImGui::SetScrollHereY();
+                if ((!aState.Ok() || clipped) && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+                    SoundProblemTooltip(aState, false, clipped ? Sound::Label(aSound) : std::string());
+                if (aNow && appearing) ImGui::SetScrollHereY();
                 ImGui::PopID();
             };
             if (aDefault)
             {
-                item(Sound::kDefault, {});
+                item(Sound::kDefault, title(Sound::kDefault), {}, aName == Sound::kDefault);
                 ImGui::Separator();
             }
-            if (!list) item(Sound::kWindows, {}); // not looked at yet
-            else
-                for (const Sound::Entry& e : list->Items) item(e.Name, e.State);
+            DrawSoundList(list, aName, appearing, item);
             ImGui::EndCombo();
         }
         const bool why = !open && !state.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
@@ -6766,6 +6843,7 @@ namespace
         {
             s_TestSound    = SoundPlayer::Play(played(aName), s_Sound.Volume);
             s_TestSoundFor = aFor;
+            if (!state.Ok()) SoundPlayer::Refresh(); // the file may be there by now
         }
         return picked;
     }
@@ -10761,6 +10839,7 @@ namespace
     // preview still open makes way.
     void OpenImport(uint64_t aTarget)
     {
+        s_SoundsLooked = false; // the preview says which sounds aren't on this PC: look again
         if (s_ImportMode == EImportMode::Pack) CloseImport();
         s_ImportTarget = aTarget;
         s_ShowImport   = true;
@@ -10770,6 +10849,7 @@ namespace
     // added before Import selected.
     void OpenPackImport(Exchange::Package aPkg)
     {
+        s_SoundsLooked = false;
         CloseImport();
         SetImportMode(EImportMode::Pack);
         LoadImport(std::move(aPkg));
@@ -16740,6 +16820,7 @@ void Ui::Shutdown()
     s_SoundSpacing = Sound::Spacing{};
     s_TestSound = s_TestSoundFor = 0;
     s_SoundsLooked = false;
+    s_SoundRows    = {};
     s_FolderWin = FolderWin{};
     s_QuickMenuToggleRequest = false;
     s_MenuSent = false;
@@ -16797,6 +16878,7 @@ void Ui::Render()
         const PerfRec::Scope perf(Perf::Section::Windows);
         KeepLibrarySorted();  // after a library change, before anything is drawn (unless arranged by hand)
         SyncChainPositions(); // after a library change: a chain whose current macro left it moves on
+        SoundsStep();         // the sounds folder, once it's made
         StepBoxes();          // the scheduled macros' boxes: their turns, the send log, what's saved
         DrawScreenButtons();
         DrawBoxes();

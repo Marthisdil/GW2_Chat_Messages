@@ -46,6 +46,7 @@ Before `load`:
 | `setup "2. The library window"` | The library and settings of that group in `docs/screenshots.md` |
 | `map ID` | Where the player is (50, Lion's Arch, without it) |
 | `setting NAME "JSON"` | One of `settings.json`'s settings, instead of the set-up's |
+| `sound "FILE" SECONDS` | A silent WAV file in the player's `sounds` folder |
 | `due "MACRO"` | That scheduled macro's box is due when the next minute begins |
 | `background "FILE"` | A picture behind everything, instead of the plain one |
 | `load` | Loads the addon |

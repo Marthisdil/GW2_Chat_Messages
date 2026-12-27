@@ -70,7 +70,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 117).
+  next one (the last given is 118).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -285,4 +285,5 @@ its row goes back to **Needed** in the list above.
 | 107 | `scheduled-move-popup.png` | With **Advanced options** off: a macro with a hotkey, **Favourite** ticked and an on-screen button dragged onto **Scheduled**: the **Move it to Scheduled?** pop-up listing what it loses, the grey line about **Copy to Scheduled...**, and **Move** / **Cancel**. | Scheduled macros | Captured (2026-12-26) |
 | 73 | `quick-menu-window.png` | With **Advanced options** off (the same with it on): the quick menu window opened by its key over the game: the thin strip at the top, **Keep it here** (unticked) and the addon's name, the empty search box, **Favourites** (one favourite folder opened in place, indented under it), and in the folders below one folder opened in place with a sub-folder open inside it (rows indented like the library tree), **Open macro library** at the bottom. The mouse over the strip so its "Drag to move the menu." tooltip shows. Crop to the window and a little of the game around it. | Sending macros | Captured (2026-12-26) |
 | 110 | `scheduled-box-due.png` | With **Advanced options** off (the same with it on): the same box when it's due (set it to every 1 minute first): the gold border, "due 7:45 pm", the gold **Send** button, **Skip** and **Cancel**. Wait until the border's pulse is over, so it's bright. Same crop. | Scheduled macros, Quick start guide | Captured (2026-12-26) |
-| 117 | `scheduled-sound-macro.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, with a sound of its own: **Play a sound when it's due** ticked, its list open under **Default (...)** with **Tada** picked, **Play** and **Use General's** beside it. Crop to the **Schedule** section. | Scheduled macros | Captured (2026-12-26) |
+| 117 | `scheduled-sound-macro.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, with a sound of its own: **Play a sound when it's due** ticked, **Tada** picked, **Play** and **Use General's** beside it. Crop to the **Schedule** section. | Scheduled macros | Captured (2026-12-27) |
+| 118 | `scheduled-own-sounds.png` | With **Advanced options** off (the same with it on): `Guild rally` as in the picture above, its list of sounds open: Windows' sounds, then **Your sounds** with Airhorn, Bell tower, Meta fanfare (grey: it's too long), Squad horn (picked) and Whole song, and **Open sounds folder** at its end. Crop to the details pane. | Scheduled macros | Captured (2026-12-27) |

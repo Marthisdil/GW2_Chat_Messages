@@ -29,6 +29,7 @@ namespace Sound
 
     constexpr size_t kMaxIdLen    = 32;
     constexpr size_t kMaxFileName = 120; // bytes
+    constexpr size_t kMaxFiles    = 200; // of the player's, in the list
 
     struct WindowsSound
     {
@@ -42,6 +43,7 @@ namespace Sound
     // Whether aName can be a sound's: never "off" or "default".
     bool ValidName(const std::string& aName);
     bool IsFile(const std::string& aName);
+    bool IsWav(const std::string& aFile); // whether a file's name ends in ".wav" (or ".WAV")
     bool IsNewer(const std::string& aName); // an id this version doesn't know
 
     // --- A macro's own choice -----------------------------------------------------------------------
@@ -113,6 +115,7 @@ namespace Sound
         Rate,
         TooLong,
         Damaged,  // or empty
+        NameTooLong, // more than kMaxFileName: it couldn't be saved
         Newer,    // a newer version's sound
     };
 
@@ -158,10 +161,14 @@ namespace Sound
     {
         std::string Name;
         Check       State;
+        std::string Key; // a file's: its name as List::Fold gives it
     };
-    struct List // kWindows, Windows' sounds that are there, then the player's files
+    struct List // kWindows, Windows' sounds that are there, then the player's files (A to Z)
     {
         std::vector<Entry> Items;
+        bool               More = false; // there are more files than kMaxFiles
+        std::string (*Fold)(const std::string& aName) = nullptr; // upper and lower case alike, as Windows' file names are
+        // A file's name is looked up as it's written first, then without regard to case.
         const Entry* Find(const std::string& aName) const;
     };
 

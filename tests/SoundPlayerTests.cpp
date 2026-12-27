@@ -12,6 +12,8 @@
 
 #include <atomic>
 #include <chrono>
+#include <filesystem>
+#include <fstream>
 #include <functional>
 #include <map>
 #include <mutex>
@@ -295,8 +297,199 @@ namespace
     }
 }
 
+namespace fs = std::filesystem;
+
+namespace
+{
+    // A mono 16-bit file whose samples are all aSample.
+    std::string WavBytes(int16_t aSample, int aFrames = 80, int aChannels = 1)
+    {
+        const auto le = [](uint32_t aValue, int aBytes) {
+            std::string s;
+            for (int i = 0; i < aBytes; i++) s += static_cast<char>(aValue >> (8 * i));
+            return s;
+        };
+        std::string data;
+        for (int i = 0; i < aFrames * aChannels; i++) data += le(static_cast<uint16_t>(aSample), 2);
+        return "RIFF" + le(static_cast<uint32_t>(36 + data.size()), 4) + "WAVEfmt " + le(16, 4) + le(1, 2) + le(static_cast<uint32_t>(aChannels), 2) + le(8000, 4) +
+               le(static_cast<uint32_t>(16000 * aChannels), 4) + le(static_cast<uint32_t>(2 * aChannels), 2) + le(16, 2) + "data" + le(static_cast<uint32_t>(data.size()), 4) + data;
+    }
+
+    void WriteTo(const fs::path& aFile, const std::string& aBytes) { std::ofstream(aFile, std::ios::binary) << aBytes; }
+
+    // The player's own folder, with real files in build\tests\. Only the device is made up.
+    struct Own
+    {
+        fs::path          Dir = fs::path("build") / "tests" / "sounds";
+        std::atomic<int>  First{0}; // the first sample of what was played last
+        std::atomic<int>  Beeps{0};
+
+        Own()
+        {
+            std::error_code ec;
+            fs::remove_all(Dir, ec);
+            fs::create_directories(Dir / "sub");
+            Parts p;
+            p.Start = [this](const Wave& aWave, void*) {
+                First = aWave.Samples[0];
+                return true;
+            };
+            p.Done  = [] { return true; };
+            p.Close = [] {};
+            p.Beep  = [this] { Beeps++; };
+            SetParts(std::move(p));
+            SetFolder(fs::absolute(Dir));
+        }
+        ~Own()
+        {
+            Shutdown();
+            SetParts({});
+            SetFolder({});
+            std::error_code ec;
+            fs::remove_all(Dir, ec);
+        }
+
+        int Played(const std::string& aName) // 0: Windows' default sound, or none
+        {
+            First = 0;
+            Beeps = 0;
+            Play(aName, 100);
+            CHECK(Quiet());
+            const int first = First;
+            return first == 101 || first == 102 || first == 103 || first == 104 || first == 105 ? first : 0;
+        }
+    };
+
+    std::shared_ptr<const Sound::List> Look()
+    {
+        const auto before = Listed();
+        Refresh();
+        CHECK(WaitFor([&] { return Listed() != before; }));
+        return Listed();
+    }
+
+    // The player's files of a list: "a.wav|b.wav|".
+    std::string OwnNames(const Sound::List& aList)
+    {
+        std::string s;
+        for (const Sound::Entry& e : aList.Items)
+            if (Sound::IsFile(e.Name)) s += e.Name.substr(5) + "|";
+        return s;
+    }
+
+    void TestOwnFiles()
+    {
+        Own pc;
+        CHECK(OwnNames(*Look()).empty());
+        WriteTo(pc.Dir / "horn.wav", WavBytes(101));
+        WriteTo(pc.Dir / "Bell 10.wav", WavBytes(102));
+        WriteTo(pc.Dir / "bell 2.WAV", WavBytes(103));
+        WriteTo(pc.Dir / L"\u00c9t\u00e9 \u0416.wav", WavBytes(104)); // "Été Ж.wav"
+        WriteTo(pc.Dir / "sub" / "inner.wav", WavBytes(105));
+        WriteTo(pc.Dir / "notes.txt", "x");
+        WriteTo(pc.Dir / "song.mp3", "x");
+        WriteTo(pc.Dir / "horn.wave", WavBytes(105));
+        WriteTo(pc.Dir / ".wav", WavBytes(105));
+        fs::create_directories(pc.Dir / "folder.wav");
+
+        const auto list = Look();
+        CHECK(OwnNames(*list) == "bell 2.WAV|Bell 10.wav|\xC3\x89t\xC3\xA9 \xD0\x96.wav|horn.wav|" && !list->More);
+        for (const Sound::Entry& e : list->Items) CHECK(e.State.Ok() || !Sound::IsFile(e.Name));
+        bool own = false; // they come last
+        for (const Sound::Entry& e : list->Items)
+        {
+            CHECK(!own || Sound::IsFile(e.Name));
+            own = own || Sound::IsFile(e.Name);
+        }
+
+        // Upper and lower case alike, for every letter; an accent isn't case.
+        CHECK(list->Find("file:HORN.wav") == list->Find("file:horn.wav") && list->Find("file:HORN.WAV"));
+        CHECK(list->Find("file:\xC3\xA9T\xC3\x89 \xD0\xB6.wav") && !list->Find("file:ete \xD0\xB6.wav"));
+        CHECK(pc.Played("file:horn.wav") == 101 && pc.Played("file:HORN.Wav") == 101 && pc.Played("file:BELL 2.wav") == 103);
+        CHECK(pc.Played("file:\xC3\xA9T\xC3\x89 \xD0\xB6.wav") == 104);
+
+        // Nothing but a listed file, also where the name would lead to one.
+        for (const char* name : {"file:sub\\inner.wav", "file:sub/inner.wav", "file:..\\sounds\\horn.wav", "file:.\\horn.wav", "file:horn.wav ", "file:horn.wav.",
+                                 "file:horn.wav::$DATA", "file:notes.txt", "file:folder.wav", "file:.wav", "file:horn.wave", "file:", "horn.wav", "file:NUL.wav", "file:horn*.wav", "file:hor?.wav"})
+            CHECK(pc.Played(name) == 0);
+        CHECK(pc.Played("file:" + fs::absolute(pc.Dir / "horn.wav").string()) == 0);
+
+        // Gone since the list was made.
+        fs::remove(pc.Dir / "horn.wav");
+        CHECK(pc.Played("file:horn.wav") == 0 && Sound::StateOf("file:horn.wav", Look().get()).Problem == EProblem::NotFound);
+        SetFolder(fs::absolute(pc.Dir / "nowhere"));
+        CHECK(OwnNames(*Look()).empty() && pc.Played("file:bell 2.wav") == 0);
+    }
+
+    void TestOwnProblems()
+    {
+        Own pc;
+        WriteTo(pc.Dir / "a text.wav", std::string(100, 'x'));
+        WriteTo(pc.Dir / "b empty.wav", "");
+        WriteTo(pc.Dir / "c long.wav", WavBytes(101, 8000 * 10 + 1));
+        WriteTo(pc.Dir / "d five.wav", WavBytes(101, 80, 5));
+        WriteTo(pc.Dir / "e big.wav", WavBytes(101));
+        fs::resize_file(pc.Dir / "e big.wav", Sound::kMaxFileBytes + 1);
+        const std::string fits = "f" + std::string(Sound::kMaxFileName - 5, 'n') + ".wav", over = "g" + fits;
+        WriteTo(pc.Dir / fits, WavBytes(102));
+        WriteTo(pc.Dir / over, WavBytes(101));
+        WriteTo(pc.Dir / "h busy.wav", WavBytes(101));
+        const HANDLE busy = CreateFileW((pc.Dir / "h busy.wav").c_str(), GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+        CHECK(busy != INVALID_HANDLE_VALUE);
+
+        const auto list  = Look();
+        const auto state = [&](const std::string& aFile) {
+            const Sound::Entry* e = list->Find("file:" + aFile);
+            CHECK(e != nullptr);
+            return e ? e->State.Problem : EProblem::None;
+        };
+        CHECK(state("a text.wav") == EProblem::NotWav && state("b empty.wav") == EProblem::Damaged && state("c long.wav") == EProblem::TooLong);
+        CHECK(state("d five.wav") == EProblem::Channels && state("e big.wav") == EProblem::TooBig && state("h busy.wav") == EProblem::CantOpen);
+        CHECK(state(fits) == EProblem::None && state(over) == EProblem::NameTooLong);
+        CHECK(pc.Played("file:" + fits) == 102 && pc.Played("file:" + over) == 0 && pc.Played("file:h busy.wav") == 0 && pc.Played("file:e big.wav") == 0);
+        CloseHandle(busy);
+        CHECK(pc.Played("file:h busy.wav") == 101);
+    }
+
+    // A link isn't followed, wherever it leads. Making one needs a right that not every PC gives.
+    void TestOwnLinks()
+    {
+        Own pc;
+        const fs::path target = fs::absolute(pc.Dir / "sub" / "target.wav");
+        WriteTo(target, WavBytes(105));
+        constexpr DWORD kUnprivileged = 0x2; // SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE
+        if (!CreateSymbolicLinkW((pc.Dir / "link.wav").c_str(), target.c_str(), kUnprivileged)) return;
+        CHECK(OwnNames(*Look()).empty() && pc.Played("file:link.wav") == 0);
+    }
+
+    void TestOwnMany()
+    {
+        Own pc;
+        for (int i = 1; i <= 201; i++) WriteTo(pc.Dir / ("s" + std::to_string(i) + ".wav"), WavBytes(101, 1));
+        auto list = Look();
+        CHECK(list->More && list->Find("file:s200.wav") && !list->Find("file:s201.wav"));
+        CHECK(pc.Played("file:s200.wav") == 101 && pc.Played("file:s201.wav") == 0); // what isn't listed isn't played
+        fs::remove(pc.Dir / "s7.wav");
+        list = Look();
+        CHECK(!list->More && list->Find("file:s201.wav"));
+
+        // Sounds that come while it's read go first, and the list still arrives.
+        Refresh();
+        for (int i = 0; i < 5; i++) CHECK(pc.Played("file:s3.wav") == 101);
+        CHECK(WaitFor([&] { return Listed() != list; }) && Listed()->Items.size() == list->Items.size());
+        Refresh();
+        const auto from = Clock::now();
+        Shutdown(); // in the middle of it
+        CHECK(Since(from) < 1.0 && !Listed());
+    }
+}
+
 void RunSoundPlayerTests()
 {
+    TestOwnFiles();
+    TestOwnProblems();
+    TestOwnLinks();
+    TestOwnMany();
     TestPlays();
     TestReplaces();
     TestMissing();

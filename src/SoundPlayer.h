@@ -8,6 +8,7 @@
 // No Nexus or ImGui dependency. Tested by tests/SoundPlayerTests.cpp with made-up parts.
 
 #include <cstdint>
+#include <filesystem>
 #include <functional>
 #include <memory>
 #include <string>
@@ -27,6 +28,8 @@ namespace SoundPlayer
 
     // Where problems go (each sound's once), called on the player's thread. Before the first Play.
     void SetLog(std::function<void(const std::string&)> aLog);
+    // Where the player's own files are; only files right in it count, no links. It needn't be there. Before the first Play or Refresh.
+    void SetFolder(std::filesystem::path aFolder);
 
     void Shutdown(); // ends the sound at once and joins the thread. A later Play starts it again.
 

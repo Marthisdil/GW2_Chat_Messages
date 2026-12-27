@@ -285,21 +285,21 @@ the list with its **Play**, used by both places.
 
 **Files:** Modify `src/SoundPlayer.*`, `src/Sound.*`, `src/Storage.*` (`SoundsDir()`, `OpenSoundsFolder()`), their tests.
 
-- [ ] **Step 1: Write the failing tests,** on a folder under `build\`: A to Z without regard to case; no subfolders, links or other endings; 200 files at most; a name over 120 bytes is listed with its reason
+- [x] **Step 1: Write the failing tests,** on a folder under `build\`: A to Z without regard to case; no subfolders, links or other endings; 200 files at most; a name over 120 bytes is listed with its reason
   (new `EProblem::NameTooLong`); each unusable file has its reason; `file:HORN.wav` finds `horn.wav`; a name that isn't in the list opens nothing.
-- [ ] **Step 2: Implement.** The path to open is always the listed file's, never built from a macro's name; opened with `FILE_FLAG_OPEN_REPARSE_POINT`, and refused if it's a link.
-- [ ] **Step 3: Tests. Commit** "List the player's own sounds".
+- [x] **Step 2: Implement.** The path to open is always the listed file's, never built from a macro's name; opened with `FILE_FLAG_OPEN_REPARSE_POINT`, and refused if it's a link.
+- [x] **Step 3: Tests. Commit** "List the player's own sounds".
 
 ### Task 9: Your sounds in both lists
 
-- [ ] **Step 1:** **Your sounds** after Windows' ones, unusable files greyed with the reason on hover, then **Open sounds folder**, which makes the folder (on the writer thread). The rows' texts are made when the list arrives.
-- [ ] **Step 2: Tests and Release build. Commit** "Pick your own sound files".
+- [x] **Step 1:** **Your sounds** after Windows' ones, unusable files greyed with the reason on hover, then **Open sounds folder**, which makes the folder (on the writer thread). The rows' texts are made when the list arrives.
+- [x] **Step 2: Tests and Release build. Commit** "Pick your own sound files".
 
 ### Task 10: Texts, docs and the pull request
 
-- [ ] **Step 1:** Open each link of the design's "Where to get more sounds" again and check one file of each site against the limits. Then the wiki: the folder and its limits, the sites, MP3 to WAV, "the file's name is shared, never the file"; `Files-and-Data` (`sounds\`).
-- [ ] **Step 2:** Translations, changelog, in-game checks, screenshots, design, security review, rules. Both todo entries move to section 7, Completed.
-- [ ] **Step 3:** Verify, ask about the reviews, and open the PR as in task 7.
+- [x] **Step 1:** Open each link of the design's "Where to get more sounds" again and check one file of each site against the limits. Then the wiki: the folder and its limits, the sites, MP3 to WAV, "the file's name is shared, never the file"; `Files-and-Data` (`sounds\`).
+- [x] **Step 2:** Translations, changelog, in-game checks, screenshots, design, security review, rules. Both todo entries move to section 7, Completed (after the merge, in a session of its own: every todo change runs on Sonnet).
+- [x] **Step 3:** Verify, ask about the reviews, and open the PR as in task 7.
 
 ## For pull request 2
 

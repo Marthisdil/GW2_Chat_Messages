@@ -25,18 +25,14 @@ namespace Sound
         // A plain file name: nothing that Windows reads as a folder, a drive, a stream or a wildcard.
         bool ValidFile(const std::string& aFile)
         {
-            constexpr size_t kEnding = 4; // ".wav"
-            if (aFile.size() <= kEnding || aFile.size() > kMaxFileName) return false;
+            if (aFile.size() > kMaxFileName) return false;
             for (const char c : aFile)
             {
                 const auto u = static_cast<unsigned char>(c);
                 if (u < 0x20 || u == 0x7F || std::string("\\/:*?\"<>|").find(c) != std::string::npos) return false;
             }
-            std::string ending = aFile.substr(aFile.size() - kEnding);
-            for (char& c : ending)
-                if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
             std::string text = aFile;
-            return ending == ".wav" && !ChatLine::RepairUtf8(text);
+            return IsWav(aFile) && !ChatLine::RepairUtf8(text);
         }
     }
 
@@ -63,6 +59,16 @@ namespace Sound
     }
 
     bool IsFile(const std::string& aName) { return aName.rfind(kFilePrefix, 0) == 0; }
+
+    bool IsWav(const std::string& aFile)
+    {
+        constexpr size_t kEnding = 4; // ".wav"
+        if (aFile.size() <= kEnding) return false;
+        std::string ending = aFile.substr(aFile.size() - kEnding);
+        for (char& c : ending)
+            if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+        return ending == ".wav";
+    }
 
     bool ValidName(const std::string& aName)
     {
@@ -266,6 +272,7 @@ namespace Sound
         case EProblem::Rate:     return TR("Its sample rate has to be from 8,000 to 96,000 Hz.");
         case EProblem::TooLong:  return Localization::Fmt(TR("It's %d seconds long. The limit is 10."), aCheck.Seconds);
         case EProblem::Damaged:  return TR("It's empty or damaged.");
+        case EProblem::NameTooLong: return TR("The file's name is too long.");
         case EProblem::Newer:    return TR("It's from a newer version of the addon.");
         }
         return {};
@@ -277,6 +284,10 @@ namespace Sound
     {
         for (const Entry& e : Items)
             if (e.Name == aName) return &e;
+        if (!Fold || !IsFile(aName)) return nullptr;
+        const std::string key = Fold(aName);
+        for (const Entry& e : Items)
+            if (!e.Key.empty() && e.Key == key) return &e;
         return nullptr;
     }
 
