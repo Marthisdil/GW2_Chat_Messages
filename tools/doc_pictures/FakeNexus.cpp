@@ -186,6 +186,14 @@ namespace
     UINT  WINAPI NoInput(UINT, LPINPUT, int) { return 0; }
     BOOL  WINAPI NoClipboard(HWND) { return FALSE; }
     SHORT WINAPI NoKeys(int) { return 0; }
+    // The addon asks Windows for a hotkey for an instant, to see if another program has it: the answer
+    // would be this PC's, and the key would be ours while the game may be running.
+    BOOL  WINAPI FreeHotKey(HWND, int, UINT, UINT) { return TRUE; }
+    BOOL  WINAPI NoHotKey(HWND, int) { return TRUE; }
+    // Tooltips open clear of the mouse cursor, by its size: always a normal one, not the one this PC
+    // shows while the picture is taken.
+    BOOL  WINAPI NoCursor(CURSORINFO*) { return FALSE; }
+    int   WINAPI NormalCursor(int) { return 32; } // asked for the cursor's size only
     BOOL  WINAPI NoBeep(UINT) { return TRUE; }
     BOOL  WINAPI NoMessage(HWND, UINT, WPARAM, LPARAM) { return FALSE; }
 
@@ -224,6 +232,10 @@ namespace
             {"SendInput", reinterpret_cast<void*>(NoInput)},
             {"OpenClipboard", reinterpret_cast<void*>(NoClipboard)},
             {"GetAsyncKeyState", reinterpret_cast<void*>(NoKeys)},
+            {"RegisterHotKey", reinterpret_cast<void*>(FreeHotKey)},
+            {"UnregisterHotKey", reinterpret_cast<void*>(NoHotKey)},
+            {"GetCursorInfo", reinterpret_cast<void*>(NoCursor)},
+            {"GetSystemMetrics", reinterpret_cast<void*>(NormalCursor)},
             {"MessageBeep", reinterpret_cast<void*>(NoBeep)},
             {"PostMessageW", reinterpret_cast<void*>(NoMessage)},
         };

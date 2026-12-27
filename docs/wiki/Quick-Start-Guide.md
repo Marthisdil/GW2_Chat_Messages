@@ -132,8 +132,7 @@ Thursdays. A box on the screen reminds you; nothing is sent until you click.
 3. Click **Start** in the box to send the first message. When the box turns gold, click **Send** for the
    next one, or **Skip**. **Cancel** turns it off.
 
-<!-- screenshot: scheduled-box-due.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a due box with its gold border and Send button.*
+![A due box with its gold border and Send button](../images/scheduled-box-due.png)
 
 More: [Scheduled macros](Scheduled-Macros).
 

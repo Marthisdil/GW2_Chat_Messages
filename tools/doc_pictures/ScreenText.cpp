@@ -48,12 +48,12 @@ namespace
     bool Covered(const std::string& aWindow, const ImVec2& aPoint)
     {
         const ImGuiWindow* own = ImGui::FindWindowByName(aWindow.c_str());
-        if (!own) return false;
+        if (!own || (own->RootWindow->Flags & ImGuiWindowFlags_Tooltip)) return false; // over everything, and clicks go through it
         bool front = false;
         for (const ImGuiWindow* w : GImGui->Windows) // the front one is last
         {
             if (w == own->RootWindow) front = true;
-            else if (front && w->Active && !w->Hidden && w->RootWindow != own->RootWindow &&
+            else if (front && !(w->Flags & ImGuiWindowFlags_Tooltip) && w->Active && !w->Hidden && w->RootWindow != own->RootWindow &&
                      !(w->Flags & (ImGuiWindowFlags_ChildWindow | ImGuiWindowFlags_NoBackground)) && w->Rect().Contains(aPoint))
                 return true;
         }

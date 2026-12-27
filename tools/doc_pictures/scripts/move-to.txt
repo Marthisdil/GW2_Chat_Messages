@@ -1,0 +1,20 @@
+# docs/screenshots.md #50
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+rightclick "Boss pull" partly in "##tree"
+click "Move to..."
+wait 300
+place "chatmsg_moveto" 640 90 420 440
+click "Guild" in "chatmsg_moveto"
+move "Wing 3" in "chatmsg_moveto"
+wait 900
+pointer on
+expect "It's in this folder now."
+shot move-to.png pad 10 "chatmsg_moveto"

@@ -1,0 +1,14 @@
+# docs/screenshots.md #77
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "New"
+move "Chained macro"
+wait 900
+pointer on
+expect "Scheduled macro"
+expect "A new chain" partly
+shot new-menu.png at 50 40 1030 250

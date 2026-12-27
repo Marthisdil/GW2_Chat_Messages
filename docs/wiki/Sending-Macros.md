@@ -196,8 +196,7 @@ you clicked in it; after a click on the game or another window, Escape is the ga
 you change map, and when you switch to another program. Clicking a
 folder, **Keep it here** or **Open macro library** never counts as a send.
 
-<!-- screenshot: quick-menu-window.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the quick menu window with the strip and Keep it here at the top, and folders opened in place.*
+![The quick menu window with the strip and Keep it here at the top, and folders opened in place](../images/quick-menu-window.png)
 
 <!-- screenshot: quick-menu-settings.png (docs/screenshots.md) -->
 > 📷 *Screenshot to come: the settings' Quick menu part with Keep the quick menu open and the idle seconds.*

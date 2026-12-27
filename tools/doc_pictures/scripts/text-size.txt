@@ -1,0 +1,19 @@
+# docs/screenshots.md #17
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+open settings
+click "Look and language"
+click "Nexus font" partly in "chatmsg_settings"
+wait 300
+click "large" partly
+wait 500
+place "Chat Messages" 40 40 1000 700
+place "chatmsg_settings" 560 170 680 500
+click "large" partly in "chatmsg_settings"
+wait 300
+park
+shot text-size.png pad 12 "Chat Messages" "chatmsg_settings"

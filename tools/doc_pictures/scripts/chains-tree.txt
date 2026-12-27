@@ -1,0 +1,16 @@
+# docs/screenshots.md #79
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 690
+click "Collapse all"
+click "Chains" partly in "##tree" left
+click "Meta trains" partly in "##tree" left
+click "Meta formups" partly in "##tree" left
+click "Meta formups" partly in "##tree"
+park
+expect "(current step)" partly
+expect "New macro inside"
+shot chains-tree.png pad 12 "Chat Messages"

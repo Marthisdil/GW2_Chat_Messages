@@ -1,0 +1,14 @@
+# docs/screenshots.md #96
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "Raids" partly in "##tree" left
+move "Stack up" in "##tree" by -100 0
+wait 900
+pointer on
+expect "The library is sorted A-Z."
+shot tree-grab-sorted.png at 64 124 645 336

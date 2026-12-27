@@ -1,0 +1,14 @@
+# docs/screenshots.md #68
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "?"
+move "Report a problem"
+wait 900
+pointer on
+expect "Suggest a feature"
+expect "FAQ"
+shot help-menu.png at 50 40 1140 250

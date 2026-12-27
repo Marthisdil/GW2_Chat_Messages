@@ -1,0 +1,16 @@
+# docs/screenshots.md #58
+screen 2700 1200
+scale 1.5
+setup "2. The library window"
+setting channel_tags true
+load
+open library
+place "Chat Messages" 40 50 1740 640
+click "Collapse all"
+click "Guild" in "##tree" left
+click "LA" partly in "##tree" left
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+park
+expect "[W: Guild Friend 1]" partly
+shot channel-tags.png pad 6 "##tree"

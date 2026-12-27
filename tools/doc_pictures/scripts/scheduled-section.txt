@@ -1,0 +1,15 @@
+# docs/screenshots.md #106
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 40 40 1200 640
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Guild evenings" partly in "##tree" left
+click "Guild rally" partly in "##tree"
+park
+expect "Only between"
+expect "Lines (1)"
+shot scheduled-section.png at 494 114 752 372

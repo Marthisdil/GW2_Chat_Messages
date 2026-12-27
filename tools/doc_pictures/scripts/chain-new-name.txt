@@ -1,0 +1,15 @@
+# docs/screenshots.md #88
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 300 270 820 500
+click "Collapse all"
+click "New"
+click "Chained macro"
+wait 300
+type "Example: Battle in Tarir"
+expect "New chain name:"
+park
+shot chain-new-name.png at 290 262 600 240

@@ -12,8 +12,7 @@ second export of the same name is saved as `Name (2).json`.
 The library's toolbar has an **Import and export** menu with **Get packs...** (ready-made macros and
 chains, see [Get packs](Get-Packs)), **Import...**, **Export all**, **Export some...** and **Exports folder**.
 
-<!-- screenshot: import-export-menu.png (docs/screenshots.md) -->
-*Screenshot to come: the toolbar's Import and export menu.*
+![The toolbar's Import and export menu](../images/import-export-menu.png)
 
 - **Exports folder** (in the toolbar's **Import and export** menu) opens the exports folder in
   Windows Explorer.

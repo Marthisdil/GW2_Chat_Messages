@@ -75,8 +75,7 @@ paste passwords or API keys.
 
 ## Ideas
 
-<!-- screenshot: suggest-feature.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Suggest a feature form.*
+![The Suggest a feature form](../images/suggest-feature.png)
 
 Use the **Idea or request** form. Ideas are collected and discussed before anything is built,
 and some won't fit, for example anything close to what

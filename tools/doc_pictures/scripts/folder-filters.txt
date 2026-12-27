@@ -1,0 +1,21 @@
+# docs/screenshots.md #37
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+load
+open library
+place "Chat Messages" 60 50 1010 680
+click "Collapse all"
+click "WvW" in "##tree" left
+click "Roaming" partly in "##tree"
+click "Find a map by name or id"
+type "Eternal"
+wait 700
+click "Eternal Battlegrounds" partly in "##details"
+click "Eternal" in "##details"
+key ctrl+a
+key delete
+wait 500
+park
+expect "Not active here" partly
+shot folder-filters.png pad 12 "Chat Messages"
