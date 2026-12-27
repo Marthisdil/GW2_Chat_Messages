@@ -6,8 +6,7 @@ Open them in the macro editor under **Where it's active**. Folders can have filt
 "Everywhere", "PvE, PvP" or "PvE on 2 maps", and "(not here)" when the macro isn't active where
 you are.
 
-<!-- screenshot: filters.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the "Where it's active" section.*
+![The "Where it's active" section](../images/filters.png)
 
 ## What filters change
 
@@ -54,8 +53,7 @@ anyway).
 The editor says whether the macro is active where you are now ("Active here" / "Not active
 here").
 
-<!-- screenshot: filter-map-search.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the map search with a few matches, and the "Maps you've been to" list.*
+![The map search with a few matches, and the "Maps you've been to" list](../images/filter-map-search.png)
 
 ### The map list
 

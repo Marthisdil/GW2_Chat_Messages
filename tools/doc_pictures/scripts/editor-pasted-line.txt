@@ -1,0 +1,16 @@
+# docs/screenshots.md #69
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Stars" partly in "##tree"
+park
+expect "This line will be pasted"
+expect "Characters the game can't show in chat"
+expect "In chat:"
+texts
+shot editor-pasted-line.png at 494 114 752 322

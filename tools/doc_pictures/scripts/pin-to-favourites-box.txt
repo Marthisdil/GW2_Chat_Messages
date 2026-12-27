@@ -1,0 +1,20 @@
+# docs/screenshots.md #71
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Boss pull" partly in "##tree"
+click "Note:" partly in "##details"
+click "Pin to Favourites" partly left
+click "Show a button on the screen" partly left
+move "Pin to Favourites" partly
+wait 900
+pointer on
+expect "Puts it at the top of the quick menu's Favourites"
+texts
+shot pin-to-favourites-box.png at 494 575 790 182

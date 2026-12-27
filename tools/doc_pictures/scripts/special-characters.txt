@@ -1,0 +1,20 @@
+# docs/screenshots.md #104
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Stars" partly in "##tree"
+click "Ω" nth 1 in "##details"
+wait 300
+click "Symbols"
+wait 300
+move at 840 453
+wait 900
+pointer on
+expect "Pasted into chat (no Alt code)"
+texts
+shot special-characters.png at 494 114 752 590

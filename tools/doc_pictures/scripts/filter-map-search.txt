@@ -1,0 +1,18 @@
+# docs/screenshots.md #25
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild hello" partly in "##tree"
+click "Find a map by name or id"
+type "lion"
+wait 700
+park
+expect "Lion's Arch - Kryta (50)"
+expect "(been there)"
+texts
+shot filter-map-search.png at 494 282 752 364

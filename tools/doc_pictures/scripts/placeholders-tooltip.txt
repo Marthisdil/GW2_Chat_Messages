@@ -1,0 +1,18 @@
+# docs/screenshots.md #12
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Boss pull" partly in "##tree"
+move "Placeholders (?)"
+wait 900
+pointer on
+expect "{nexus}"
+expect "Anything else in { }"
+texts
+shot placeholders-tooltip.png at 494 114 790 357

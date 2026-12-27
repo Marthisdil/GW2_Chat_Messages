@@ -1,0 +1,16 @@
+# docs/screenshots.md #59
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 940
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Guild hello" partly in "##tree"
+click "Set..." partly right by -22 0
+wait 300
+park
+expect "Done, read them now"
+texts
+shot key-steps.png pad 6 "Your game keys"

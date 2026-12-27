@@ -98,8 +98,7 @@ What it doesn't do: nothing from these files is sent to chat, to the internet or
 it isn't saved in the addon's own files, and none of your keys are changed. The addon keeps what
 it read in memory while the game runs, only to show these warnings.
 
-<!-- screenshot: key-clash.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the pop-up after pressing a key that's already a game key.*
+![The pop-up after pressing a key that's already a game key](../images/key-clash.png)
 
 ## Saving your bindings
 
@@ -114,8 +113,7 @@ the settings too):
 Do it again whenever you change your keys. If you set your game keys in Nexus instead (Nexus >
 Options > Game Keybinds), Nexus' copy is newer and is used; there's nothing to save.
 
-<!-- screenshot: key-steps.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the "Your game keys" pop-up with the steps.*
+![The "Your game keys" pop-up with the steps](../images/key-steps.png)
 
 ## In the settings
 

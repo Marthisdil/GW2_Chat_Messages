@@ -1,0 +1,15 @@
+# docs/screenshots.md #42
+screen 1920 1500
+scale 1.5
+setup "3. The macro editor"
+load
+open library
+place "Chat Messages" 40 40 1200 790
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Boss pull" partly in "##tree"
+park
+expect "Needs commander tag"
+texts
+shot editor-note.png pad 6 "Chat Messages"
