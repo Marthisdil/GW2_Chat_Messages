@@ -497,6 +497,7 @@ namespace PackUpdate
                 const Node* pack = aRow.Pack;
                 if (!mine || !pack || mine->Type != pack->Type || mine->IsChain() != pack->IsChain()) return false;
                 if (aRow.Kind == EKind::YouChanged && m_TrashOn) m_Tree.CopyToTrash(*mine, m_When);
+                const bool changed = aRow.TakeCooldown || aRow.TakeSchedule || !SameContent(*mine, *pack); // more than its sound
                 mine->GameModes = pack->GameModes;
                 mine->MapIds    = pack->MapIds;
                 if (mine->IsFolder())
@@ -514,7 +515,7 @@ namespace PackUpdate
                 }
                 if (aRow.TakeSound) mine->Schedule.Sound = pack->Schedule.Sound;
                 Fit(*mine);
-                m_Done.Changed.push_back(mine->Id);
+                if (changed) m_Done.Changed.push_back(mine->Id);
                 return true;
             }
 

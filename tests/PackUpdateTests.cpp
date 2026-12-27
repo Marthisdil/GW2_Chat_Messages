@@ -447,7 +447,8 @@ namespace
                 const Plan p = CompareTo(t, 2, {{1, PackOf(v1)}, {2, PackOf(v2)}});
                 CHECK(p.Tops.size() == 1 && p.Tops[0].Rows.size() == (every != 15 ? 1 : c.Rows));
                 if (p.Tops.size() == 1 && !p.Tops[0].Rows.empty()) CHECK(p.Tops[0].Rows[0].Kind == EKind::Updated && p.Tops[0].Rows[0].Ticked);
-                Run(t, p);
+                const PackUpdate::Done d = Run(t, p);
+                CHECK(d.Changed.size() == (every != 15 ? 1u : 0u)); // only the sound: its open box goes on
                 CHECK(timer->Schedule.EveryMin == every && Sound::Same(timer->Schedule.Sound, c.After) && VersionOf(At(t, ESection::Scheduled, "End of Dragons")) == 2);
             }
     }

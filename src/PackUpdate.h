@@ -110,7 +110,7 @@ namespace PackUpdate
 
     struct Done
     {
-        std::vector<uint64_t> Changed; // the player's macros that have other contents now
+        std::vector<uint64_t> Changed; // the player's macros that have other contents now, for their open boxes: not for another sound
         size_t                Count = 0; // rows applied
         bool                  Ok = true; // false: something ticked couldn't be done (it changed since the plan was made)
     };
