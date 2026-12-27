@@ -6739,7 +6739,7 @@ namespace
                 for (const Sound::Entry& e : list->Items) item(e.Name, e.State);
             ImGui::EndCombo();
         }
-        else if (!state.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) SoundProblemTooltip(state, true);
+        const bool why = !open && !state.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
 
         const bool  playing = s_TestSound != 0 && s_TestSoundFor == aFor && SoundPlayer::Playing() == s_TestSound;
         const bool  can     = playing || (aOn && s_Sound.Volume > 0);
@@ -6754,6 +6754,7 @@ namespace
             ImGui::PopItemFlag();
             ImGui::PopStyleVar();
         }
+        if (why) SoundProblemTooltip(state, true); // here: a greyed row would make it see-through
         if (clicked && playing) SoundPlayer::Stop();
         else if (clicked && can)
         {
