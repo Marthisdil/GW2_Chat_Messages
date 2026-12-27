@@ -1,6 +1,6 @@
 # Sounds for Scheduled Macros Implementation Plan (todo 3h and 3i)
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Each scheduled macro can have its own sound, or none, with a default for all of them in General.
 
@@ -121,7 +121,7 @@ namespace Sound
 
 `Schedule::Setting` gets `Sound::Choice Sound`. `Schedule::FromJson(aJson, bool* aProblem = nullptr, bool* aSoundProblem = nullptr)`.
 
-- [ ] **Step 1: Write the failing tests.**
+- [x] **Step 1: Write the failing tests.**
 
 ```cpp
 // SoundTests
@@ -144,12 +144,12 @@ CHECK(FromJson(everyWithBadSound, &p, &sp).IsSet() && !p && sp);
 // ScheduleBoxesTests: Sync after a changed sound keeps Begun, Turns and State, and gives no event.
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (`Sound.h`).
-- [ ] **Step 3: Implement.** `"sound"` joins `Schedule::Fields()`. The tests that used it as an unknown field use `"glow"` instead.
+- [x] **Step 2: Run the tests.** Expected: fails (`Sound.h`).
+- [x] **Step 3: Implement.** `"sound"` joins `Schedule::Fields()`. The tests that used it as an unknown field use `"glow"` instead.
   The warning: `TR("Macro \"%s\": its sound isn't valid and was removed. It uses the one from the settings.")`.
-- [ ] **Step 4: The schema:** `sound` in `scheduleTimes`, its `examples` the ids, checked against `WindowsSounds()` in `SchemaTests`. Samples:
+- [x] **Step 4: The schema:** `sound` in `scheduleTimes`, its `examples` the ids, checked against `WindowsSounds()` in `SchemaTests`. Samples:
   `FillLibrary` gets an id and a `file:` one; bad: `schedule_sound_path.json`, `schedule_sound_not_text.json`.
-- [ ] **Step 5: Run the tests.** Expected: pass. **Commit** "Give a schedule a sound of its own".
+- [x] **Step 5: Run the tests.** Expected: pass. **Commit** "Give a schedule a sound of its own".
 
 ### Task 2: The WAV reader and the volume
 
@@ -171,7 +171,7 @@ void  SetVolume(Wave& aWave, int aPercent);
 std::string Why(const Check& aCheck);       // the reason, one sentence each (TR)
 ```
 
-- [ ] **Step 1: Write the failing tests,** with a builder that makes a WAV from parts: every limit on both sides (7,999, 8,000, 96,000 and 96,001 Hz;
+- [x] **Step 1: Write the failing tests,** with a builder that makes a WAV from parts: every limit on both sides (7,999, 8,000, 96,000 and 96,001 Hz;
   exactly 10 s and one frame more; 6,291,456 bytes and one more; 0 to 3 channels; 8, 16, 24 and 32 bit); tags 1, 2, 3, the extensible
   form with the PCM and the float subtype; a file cut at every length of its header (never `Ok`, never a read past the end); chunk and
   `data` sizes `0xFFFFFFFF`, `0xFFFFFFF8` and 0; an odd-sized chunk; chunks before and after `data`; no `fmt `; no `data`; `data` before `fmt `;
@@ -183,10 +183,10 @@ CHECK(AtVolume(32767, 100) == 32767 && AtVolume(-32768, 50) == -8192 && AtVolume
 // Windows' own eight: Ok, when the file is there.
 ```
 
-- [ ] **Step 2: Run the tests.** Expected: fails (`ReadFormat`).
-- [ ] **Step 3: Implement.** One walk over the chunks for both functions, positions in 64 bits. The checks in this order: size, `RIFF`/`WAVE`,
+- [x] **Step 2: Run the tests.** Expected: fails (`ReadFormat`).
+- [x] **Step 3: Implement.** One walk over the chunks for both functions, positions in 64 bits. The checks in this order: size, `RIFF`/`WAVE`,
   format, channels, rate, damaged, length.
-- [ ] **Step 4: Run the tests.** Expected: pass. **Commit** "Read WAV files within limits".
+- [x] **Step 4: Run the tests.** Expected: pass. **Commit** "Read WAV files within limits".
 
 ### Task 3: The player
 
@@ -216,18 +216,18 @@ namespace SoundPlayer // no ImGui; the log goes through a function, so the tests
 }
 ```
 
-- [ ] **Step 1: Write the failing tests** with made-up parts: a played sound ends and closes the device; a second `Play` replaces the first;
+- [x] **Step 1: Write the failing tests** with made-up parts: a played sound ends and closes the device; a second `Play` replaces the first;
   of three quick ones only the last is loaded; `Stop`; `Playing` is set as soon as `Play` returns; a missing sound plays `windows` with one log line,
   and none the second time; `windows` that can't be read beeps; turned off in Windows: neither sound nor beep; volume 0: nothing at all; `Start` false: `Playing`
   is 0 again and the next one is tried; `Done` never true with a 0.1 s sound: over within 3 s; `Shutdown` during a 10 s sound: under 500 ms, and the waiting one isn't loaded.
-- [ ] **Step 2: Run the tests.** Expected: fails (`SoundPlayer.h`).
-- [ ] **Step 3: Implement.** One Win32 event wakes the thread, for a new ask and as `waveOutOpen`'s `CALLBACK_EVENT`. While playing it waits for the length
+- [x] **Step 2: Run the tests.** Expected: fails (`SoundPlayer.h`).
+- [x] **Step 3: Implement.** One Win32 event wakes the thread, for a new ask and as `waveOutOpen`'s `CALLBACK_EVENT`. While playing it waits for the length
   plus 2 seconds at most. Close is always `waveOutReset`, `waveOutUnprepareHeader`, `waveOutClose`. Files: `CreateFileW` with `FILE_SHARE_READ`, ordinary
   disk files only, the size checked before reading. The eight: `GetSystemWindowsDirectoryW` + `\Media\` + the table's file. `windows`: the default value of
   `HKCU\AppEvents\Schemes\Apps\.Default\.Default\.Current`, variables expanded; empty means turned off.
   The list in this PR is `windows` and the eight that are there; a `file:` name isn't in it, so it's `NotFound`.
-- [ ] **Step 4: `entry.cpp`:** `SoundPlayer::Shutdown()` right after `Ui::Shutdown()`.
-- [ ] **Step 5: Run the tests** (three times: they use time) and build Release. Listen once with a small program under `build\`. **Commit** "Play sounds on a thread of their own".
+- [x] **Step 4: `entry.cpp`:** `SoundPlayer::Shutdown()` right after `Ui::Shutdown()`.
+- [x] **Step 5: Run the tests** (three times: they use time) and build Release. Listen once with a small program under `build\`. **Commit** "Play sounds on a thread of their own".
 
 ### Task 4: General's settings, and the box plays
 
@@ -237,13 +237,13 @@ namespace SoundPlayer // no ImGui; the log goes through a function, so the tests
 "(not found)" or "(can't be used)"; a null list adds nothing. In `Ui.cpp`: `bool DrawSoundPicker(const char* aId, std::string& aName, bool aWithDefault, bool aOn)`,
 the list with its **Play**, used by both places.
 
-- [ ] **Step 1: Write the failing tests** for `Label` and `Title`. Run: fails.
-- [ ] **Step 2: Implement** them, and in `Ui.cpp`: `Sound::General s_Sound` in place of `s_BoxSound`; `DrawScheduledSoundOption` with the box, **Default sound**, **Play** or
+- [x] **Step 1: Write the failing tests** for `Label` and `Title`. Run: fails.
+- [x] **Step 2: Implement** them, and in `Ui.cpp`: `Sound::General s_Sound` in place of `s_BoxSound`; `DrawScheduledSoundOption` with the box, **Default sound**, **Play** or
   **Stop**, and **Volume** (0 to 100%, never typed). Opening a list calls `Refresh`; so does the first look at a chosen sound. A missing one is yellow, with the reason and
   "Windows' default sound plays instead." on hover. **Play** at volume 0 is greyed: "The volume is 0."
-- [ ] **Step 3: The box** (`DrawBox`): on an alert, `Resolve` the macro's choice as it is now, then `Spacing::Allow`, then `SoundPlayer::Play`. `MessageBeep` goes from `Ui.cpp`.
-- [ ] **Step 4: The help text:** the default for every scheduled macro; its own choice in its **Schedule** section; 0 silences all; the game's sound sliders don't change it, the game's place in Windows' volume mixer does.
-- [ ] **Step 5: Tests and Release build. Commit** "Choose the scheduled macros' default sound and its volume".
+- [x] **Step 3: The box** (`DrawBox`): on an alert, `Resolve` the macro's choice as it is now, then `Spacing::Allow`, then `SoundPlayer::Play`. `MessageBeep` goes from `Ui.cpp`.
+- [x] **Step 4: The help text:** the default for every scheduled macro; its own choice in its **Schedule** section; 0 silences all; the game's sound sliders don't change it, the game's place in Windows' volume mixer does.
+- [x] **Step 5: Tests and Release build. Commit** "Choose the scheduled macros' default sound and its volume".
 
 ### Task 5: A macro's own sound, and the import preview
 
@@ -251,31 +251,31 @@ the list with its **Play**, used by both places.
 
 **Interfaces, produces:** `Sound::PreviewText(choice, const List*)`: empty (as in General), "no sound", "sound: Default", "sound: Chimes", "sound: horn.wav, not on this PC".
 
-- [ ] **Step 1: Write the failing tests** for `PreviewText`. Run: fails. Implement.
-- [ ] **Step 2: The row** `DrawScheduleSound(Node&)`, after the schedule in words, only while the schedule `IsSet`: the box, the list starting with **Default (<General's>)**, **Play**, then grey "as in General" or
+- [x] **Step 1: Write the failing tests** for `PreviewText`. Run: fails. Implement.
+- [x] **Step 2: The row** `DrawScheduleSound(Node&)`, after the schedule in words, only while the schedule `IsSet`: the box, the list starting with **Default (<General's>)**, **Play**, then grey "as in General" or
   **Use General's**. It wraps with `UiFont::Row`. Every change goes through `MarkDirty()`. The states are the design's table.
-- [ ] **Step 3: The import preview** (`DrawPlanItems`): the text after the schedule, yellow when it's not on this PC.
-- [ ] **Step 4: Tests and Release build. Commit** "Give each scheduled macro a sound choice".
+- [x] **Step 3: The import preview** (`DrawPlanItems`): the text after the schedule, yellow when it's not on this PC.
+- [x] **Step 4: Tests and Release build. Commit** "Give each scheduled macro a sound choice".
 
 ### Task 6: Packs
 
 **Files:** Modify `src/PackUpdate.*`, `src/Ui.cpp` (the row's tooltip), `tools/pack_check/PackCheck.cpp`, `tests/{PackUpdate,PackCheck}Tests.cpp`.
 
-- [ ] **Step 1: Write the failing tests.** Updates: new times and the player's own sound: the times change, the sound stays. The pack's new sound: taken when the player's is the pack's old one, else not. Only the sound changed:
+- [x] **Step 1: Write the failing tests.** Updates: new times and the player's own sound: the times change, the sound stays. The pack's new sound: taken when the player's is the pack's old one, else not. Only the sound changed:
   still an update. `PackCheck`: `chimes`, `off` and `default` pass and are in the file it writes; `file:horn.wav` is refused with "nobody else has it"; `bell` with "newer version"; checking again changes nothing.
-- [ ] **Step 2: Run them.** Expected: fails. **Step 3: Implement** `Row::TakeSound`, compared with `Sound::Same`, and "Its sound changes too: %s" in the tooltip.
-- [ ] **Step 4: The tests and `tools\pack_check\build.ps1 -Test`.** Expected: pass. **Commit** "Keep the player's sound when a pack is updated".
+- [x] **Step 2: Run them.** Expected: fails. **Step 3: Implement** `Row::TakeSound`, compared with `Sound::Same`, and "Its sound changes too: %s" in the tooltip.
+- [x] **Step 4: The tests and `tools\pack_check\build.ps1 -Test`.** Expected: pass. **Commit** "Keep the player's sound when a pack is updated".
 
 ### Task 7: Texts, docs and the pull request
 
-- [ ] **Step 1: Translate** the new texts.
-- [ ] **Step 2: The wiki:** `Scheduled-Macros` ("A sound when it's time": both places, the three states, the list, the volume, what plays for a missing one, sharing), `Files-and-Data` (settings), `Import-and-Export` and `Share-Codes` if they list what a scheduled macro carries.
-- [ ] **Step 3: In-game checks,** session AV: AV12 rewritten with a re-test label; new AV22 to AV26: a macro's own sound and its three states; two boxes due together; volume 0 and the mixer; a restart and an import with sounds; unloading during **Play**.
+- [x] **Step 1: Translate** the new texts.
+- [x] **Step 2: The wiki:** `Scheduled-Macros` ("A sound when it's time": both places, the three states, the list, the volume, what plays for a missing one, sharing), `Files-and-Data` (settings), `Import-and-Export` and `Share-Codes` if they list what a scheduled macro carries.
+- [x] **Step 3: In-game checks,** session AV: AV12 rewritten with a re-test label; new AV22 to AV26: a macro's own sound and its three states; two boxes due together; volume 0 and the mixer; a restart and an import with sounds; unloading during **Play**.
   **Screenshots:** #113 rewritten, #106 gets the new row, new #117 `scheduled-sound-macro.png`.
-- [ ] **Step 4: Docs:** `docs/design.md` (built; this plan's decisions; the owner's 2026-12-27 decision), `CHANGELOG.md`, `docs/security-review.md` (the WAV files, the names), `docs/security-audit.md` (`Sound` area A, `SoundPlayer` area D), `docs/security-findings.md` (the next release's
+- [x] **Step 4: Docs:** `docs/design.md` (built; this plan's decisions; the owner's 2026-12-27 decision), `CHANGELOG.md`, `docs/security-review.md` (the WAV files, the names), `docs/security-audit.md` (`Sound` area A, `SoundPlayer` area D), `docs/security-findings.md` (the next release's
   audit covers both), `docs/performance.md` if a rule needs it, `.claude/rules/`. `docs/todo.md` stays as it is.
-- [ ] **Step 5: Verify:** the tests, `run_audit.ps1 -Changed -Tests`, the Release build with 0 new warnings. Ask the owner about code review and quick audit.
-- [ ] **Step 6: Open the PR** with the wiki, saved files (additive), render-thread budget, Advanced options, code review and audit lines. Fill in "For pull request 2" below.
+- [x] **Step 5: Verify:** the tests, `run_audit.ps1 -Changed -Tests`, the Release build with 0 new warnings. Ask the owner about code review and quick audit.
+- [x] **Step 6: Open the PR** with the wiki, saved files (additive), render-thread budget, Advanced options, code review and audit lines. Fill in "For pull request 2" below.
 
 ---
 
@@ -303,7 +303,22 @@ the list with its **Play**, used by both places.
 
 ## For pull request 2
 
-*(Filled in at the end of pull request 1.)*
+- **Where the list is made:** `ReadList()` in `src/SoundPlayer.cpp`, on the player's thread. Add the folder's files after Windows'
+  sounds. `Load()` is the one place that turns a name into a file: for `file:`, look the name up in a list read just then, and open the
+  listed file's path. Today `WindowsPath()` gives nothing for `file:`, so it's `NotFound`.
+- **`class File`** in that file opens an ordinary disk file and checks its size. It doesn't refuse links yet: `FILE_FLAG_OPEN_REPARSE_POINT`
+  and the attribute check are for the player's folder only, since Windows' own files may be links.
+- **The folder's path** has to come in from outside, as the log does (`SetLog`, called in `entry.cpp` before `Ui::Init`): `SoundPlayer` has no Nexus dependency.
+- **`Sound::List::Find` and `StateOf`** compare exactly. A `file:` name has to match without regard to case (`HORN.WAV` finds `horn.wav`), for
+  every letter and not only A to Z.
+- **`EProblem::NameTooLong`** is new; add its text to `Why`. A name over 120 bytes can't be saved (`ValidName`), so it can only be listed, greyed.
+- **`Ui.cpp`:** `DrawSoundPicker` draws both lists: add **Your sounds** and **Open sounds folder** there, once. Its rows' texts are made while the list is open;
+  with up to 200 files, make them when `SoundPlayer::Listed()` gives another list, and clip the rows. A language change has to make them again.
+  `SoundList()` asks once in a session, and opening a list asks again.
+- **The device part has no test** beyond listening: a small program under `build\` that plays `windows` and `chimes` and stops one in the
+  middle was enough (2026-12-27: 1.45 s, 1.31 s, and `Shutdown` took 17 ms).
+- **In-game checks:** AV25 covers a missing file; its steps change when files can be found. AV12's list gets longer.
+- **Texts:** `Sound::Why` has every reason but the name's length, translated.
 
 ## Not in this plan
 

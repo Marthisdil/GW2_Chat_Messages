@@ -93,7 +93,9 @@ scheduled macro and used its box the same day, and it worked as expected. **AU**
 **Can wait** and are still to run in full.
 
 **AW** (Get packs, new 2026-12-26) is **Before** for the release that ships it: it goes online and puts
-other people's macros into your library.
+other people's macros into your library. The scheduled macros' sounds ship in the same release (owner,
+2026-12-27), so their checks, **AV12** and **AV22 to AV26**, are **Before** too: a new thread has to stop when the
+addon or the game does.
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -139,7 +141,7 @@ current build.
 | 22 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 23 | AQ. Chained macros: sending | 2 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
 | 46 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
-| 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. All new (2026-12-24). | Not run yet | Can wait |
+| 47 | AV. Scheduled macros: the boxes | 2 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV12 changed, and AV22 to AV26 new (2026-12-27). | Not run yet | AV12 and AV22 to AV26: Before. The rest: Can wait |
 | 48 | AW. Get packs | 2 | A backup of the addon's folder first. Internet, and a way to turn it off (AW8). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12, AW20: session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: a pack with a newer version whose messages changed. AW18: the internet off. All new (2026-12-26). | Not run yet | Before |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
@@ -1017,7 +1019,7 @@ Start or Send**. If anything goes out by itself, stop and report it: that's a fa
 Start with **Advanced options** off; AV19 runs it on.
 
 **Waiting time:** use short schedules. AV2 to AV9, AV12 and AV13 need 1 to 3 minutes each with **Every 1
-minute**; AV10 about 5 minutes; AV5 one 35 minute wait, in the background while you do other checks. A turn
+minute** (AV22 to AV24 too); AV10 about 5 minutes; AV5 one 35 minute wait, in the background while you do other checks. A turn
 over midnight or a clock change isn't needed in game: the unit tests cover them.
 
 **Setup:** in **Scheduled**, `Advert`: one line to `/party` (or `/squad`), **Repeating**, **Every** 1
@@ -1082,9 +1084,10 @@ goes, comes back gold when it's due, and goes again after **Send**. While it's h
 shows it. **Show/hide on-screen buttons** (its key): all boxes go with the buttons; wait past a turn, show
 them again: it's due, and nothing was sent. During a loading screen no box shows.
 
-**AV12. The sound.** gear > **General** > **Scheduled macros**: **Play a sound when a scheduled macro
-is due**, unticked. Tick it: when `Advert` is due, Windows' default sound plays once, also with the boxes
-hidden (once they're shown). **Open box** itself is silent. Untick it: silent.
+**AV12. The default sound.** *(re-test, 2026-12-27: the sound and its volume can be chosen)* gear > **General** > **Scheduled
+macros**: **Play a sound when a scheduled macro is due**, unticked the first time. The list has Windows' default sound and
+up to eight more; **Play** plays each one and reads **Stop** while it does (try **Alarm** and stop it). Pick **Chimes** and tick the box: when `Advert`
+is due, it plays once, also with the boxes hidden (once they're shown). **Open box** itself is silent. Untick it: silent.
 
 **AV13. Not set for this map.** Give `Advert` a filter for a mode you're not in. Its box says **Not
 set for this map** in yellow, with **Force Start**, then **Force Send**: both send here, once each. **Send now** in the library works as before. Clear the filter: the box
@@ -1122,6 +1125,25 @@ and button fits, **Send** is easy to read on gold, and the box doesn't jump side
 
 **AV21. Frame rate.** Three open boxes over the game, one due: no stutter each second, and the frame
 rate is the same as with the boxes closed.
+
+**AV22. A macro's own sound.** `Advert`'s **Schedule** section has **Play a sound when it's due**, "as in General", with
+**Default (Chimes)**. General unticked: tick it on `Advert` and pick **Tada**: it's **Tada** when it's due, and `Rally` is silent.
+General ticked and `Advert` unticked: `Advert` is silent (its list is faded), and `Rally` plays **Chimes**. **Use General's**: "as in General" again. Change
+`Advert`'s sound while its box counts down: **the box goes on counting**, and nothing is sent.
+
+**AV23. Two at once.** `Advert` and `Rally` with different sounds, due in the same minute: one sound, not both. With **Alarm** on the
+first and the second due a few seconds later: the second one takes its place.
+
+**AV24. The volume.** Drag **Volume** to 30% and click **Play**: quieter. At 0: **Play** is faded ("The volume is 0."), and a due box pulses
+without a sound. Set it back. The game's own volume sliders change nothing; the game's volume in Windows' volume mixer does.
+
+**AV25. Kept and shared.** Restart the game: General's sound and volume and `Advert`'s **Tada** are as you left them. Export `Advert`
+and import it: the preview says "sound: Tada" beside its schedule, and the new macro has it. Then a missing one: with the game closed, change `"tada"` to `"file:horn.wav"` in
+that export (Notepad) and import it: the preview says "horn.wav, not on this PC" in yellow, the macro shows "horn.wav (not found)" in yellow
+with the reason on hover, and **Play** plays Windows' default sound.
+
+**AV26. Stopping and frame rate.** With **Alarm** playing: disable the addon in Nexus: it's silent at once, and the game goes on. Enable
+it again. Then play **Alarm** and close the game: it closes as fast as always. Opening the list and **Play** cost no stutter.
 
 ### AW. Get packs (before release)
 
@@ -2080,7 +2102,7 @@ AO5
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):
 AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
 AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21:
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV26 (did the game hang?):
 AW1  AW2 (did a letter reach the game?):  AW3  AW4  AW5 (did a hotkey come along, or was anything sent?):  AW6 (was your own folder changed?):  AW7  AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW10 (language and text size of anything cut off):  AW11  AW12 (frame rate, closed and open):  AW13 (did a macro change?):  AW14 (was anything of yours changed or lost?):  AW15  AW16  AW17 (was anything sent?):  AW18  AW19 (what was sent?):  AW20 (language and text size of anything cut off):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
 R7

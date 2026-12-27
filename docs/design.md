@@ -2227,7 +2227,7 @@ box closes itself. No hours: **Ready**, with "Done: 10 of 10".
   click does ("Click to start: this sends the first message."), and the schedule in words.
 - **Attention:** when the box becomes **Ready** or **Due** (not when it's just been opened) its
   border pulses for 5 seconds. **Play a sound when a scheduled macro is due** (General tab, off by
-  default) plays Windows' default sound (`MessageBeep`).
+  default) plays a sound; each macro can have its own ("Sounds for scheduled macros" below).
 - **Not in gameplay** (loading, character select, cutscenes): not drawn; the time goes on, and a
   due box is there when the player is back. "Show/hide on-screen buttons" hides these boxes too,
   and turns then pass as missed; opening a box shows them all again.
@@ -2437,12 +2437,13 @@ What the second PR settled beyond the design above.
   strictly: at most 50, ids of macros in Scheduled with a schedule, each once; a wrong field is as if it
   weren't there; nothing read from it can start a run or send.
 
-## Sounds for scheduled macros (designed 2026-12-26, not built yet)
+## Sounds for scheduled macros (designed 2026-12-26; the choice is built, your own files aren't yet)
 
 **This is one piece of work: todo 3h and 3i are built together, at the same time (owner, 2026-12-26).** They
 are the entries "A sound checkbox per scheduled macro" (3h) and "Custom sound choices for the per-macro sound"
 (3i) in `docs/todo.md`, section 3; both point here. When work on either starts, start from this design and do
-both. Until it's built, "Scheduled macros" above says how the sound works.
+both. **Built so far (2026-12-27):** PR 1, the choice. The player's own files (the `sounds` folder) come with PR 2.
+The plan for both is `docs/superpowers/plans/2026-12-27-scheduled-sounds.md`.
 
 **Why:** today one setting covers every scheduled macro, and it plays one sound. The owner looked for
 the sound on the macro and didn't find it there. With a sound per macro, a player can tell by ear
@@ -2465,6 +2466,8 @@ address; a sound picked on a macro that then doesn't play and doesn't say why.
 4. No sounds are shipped in the DLL. The choices are Windows' own sounds and the player's files.
 5. The player's files are **WAV only**, within the limits below.
 6. The wiki links sites with sounds that are WAV and public domain (CC0), and only those.
+7. The sounds ship in the same release as **Get packs** (owner, 2026-12-27). That release's full audit runs
+   once, after both sounds PRs are merged.
 
 ### Approaches
 
@@ -2545,6 +2548,26 @@ found)", "horn.wav (can't be used)". The tooltip gives the reason and says that 
 - **Changed for players:** the sound now belongs to the game in Windows' volume mixer, not to "System
   Sounds". The game's own volume sliders still don't change it, but muting the game in the mixer does. The help text,
   the wiki and the changelog say so.
+
+### As built (PR 1, 2026-12-27)
+
+What the design left open, decided with the plan (approved by the owner, 2026-12-27) or while building:
+
+- **A pack's update keeps the player's sound.** It's compared on its own (`PackUpdate::Row::TakeSound`): the pack's new
+  sound goes in only when the player hadn't picked another, and new times never replace the player's sound. A pack
+  where only the sound changed is an update too. An open box isn't started again for it.
+- **`pack_check`** refuses a newer version's id as well as `file:`.
+- **Play** on a macro is greyed with its list while the box isn't ticked. **Use General's** also forgets the picked sound;
+  unticking keeps it until the game closes.
+- **The volume** counts from the next sound on, and is saved when the slider is let go. It can't be typed.
+- **The import preview** says "no sound" for a macro that's off, and nothing for one that's as in General.
+- **A sound is over** at the latest 2 seconds after its length, whatever the sound device says.
+- **Windows' default sound** is only read from a file on a drive. For anything else in the registry `MessageBeep`
+  plays it.
+- **The WAV reader** stops after 1,000 chunks and calls the file damaged.
+- **The settings' names** are in `Sound` now (`kOnSetting` was `ScheduleBoxes::kSoundSetting`); the keys are the same.
+- **The rows' texts** are made while the list is open (nine at most). PR 2, with up to 200 files, makes them when
+  the list arrives, as planned below.
 
 ### The player's own files
 

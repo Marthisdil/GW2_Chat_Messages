@@ -97,8 +97,8 @@ changes.
 | Taken out of the pack, but you changed it | No | Yours stays |
 | You added it, or only you changed it | Not in the list | It's never touched |
 
-- **Always yours:** hotkeys, favourites, on-screen buttons, names, colours and places. A cooldown or
-  schedule you changed stays too.
+- **Always yours:** hotkeys, favourites, on-screen buttons, names, colours and places. A cooldown,
+  schedule or sound you changed stays too.
 - **Changed by you** means its lines, where it's active, **Send one line at random**, or its note.
 - **A macro you renamed or moved out of the pack's folder** counts as one of your own. The pack's is then one
   you deleted: it stays gone.
@@ -107,7 +107,7 @@ changes.
 - **A chain's macros** take the pack's new order. If you had put them in an order of your own, yours stays. Macros
   you added stay behind the one they followed.
 - **An open box** of a [scheduled macro](Scheduled-Macros) that's updated stays where it is and starts
-  again. Nothing is sent by it.
+  again (not when only its sound is new). Nothing is sent by it.
 - After **Update** the folder has the new version, also when you unticked things, so the same update isn't
   offered again.
 
