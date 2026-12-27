@@ -120,7 +120,8 @@ namespace SoundPlayer
             return Sound::ReadWave(bytes, aOut);
         }
 
-        // The sound that's chosen in Windows for "Default Beep". Only a file on a drive: Beep plays the rest.
+        // The sound that's chosen in Windows for "Default Beep". Only a file on a drive of this PC: Beep plays the rest. A network
+        // drive that's gone could keep this thread waiting, and Shutdown with it.
         Sound::Check LoadDefault(Sound::Wave& aOut)
         {
             wchar_t value[MAX_PATH * 2] = {};
@@ -134,6 +135,8 @@ namespace SoundPlayer
             if (n == 0 || n > MAX_PATH * 2) return {Sound::EProblem::CantOpen};
             const bool letter = (path[0] >= L'A' && path[0] <= L'Z') || (path[0] >= L'a' && path[0] <= L'z');
             if (!letter || path[1] != L':' || path[2] != L'\\') return {Sound::EProblem::CantOpen};
+            const wchar_t drive[] = {path[0], L':', L'\\', L'\0'};
+            if (GetDriveTypeW(drive) == DRIVE_REMOTE) return {Sound::EProblem::CantOpen};
             return LoadFile(path, aOut);
         }
 

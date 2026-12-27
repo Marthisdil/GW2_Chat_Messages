@@ -60,7 +60,7 @@ to scan, where untrusted data comes in, which bug classes matter here, and how p
      check that `Sound::ValidName` takes only a short plain id, or `file:` and a plain `.wav` file name (no
      folder, drive, stream, wildcard or control character); that a wrong one costs only the sound; and that
      **a name never becomes a path**: `src/SoundPlayer.cpp` opens only the fixed files of `WindowsSounds()` in Windows' Media folder,
-     and the player's own registry value for Windows' default sound when it's on a drive. A `file:` name opens nothing.
+     and the player's own registry value for Windows' default sound when it's on a drive of this PC. A `file:` name opens nothing.
    - **WAV files** (since 2026-12-27, `Sound::ReadFormat` and `ReadWave`): check that every size in the file is compared
      with the bytes there are before it's used, in 64 bits; that the limits (6 MB, 10 seconds, 1,000
      chunks, 8,000 to 96,000 Hz, one or two channels, 16 or 24 bit) hold before anything is reserved for the samples;

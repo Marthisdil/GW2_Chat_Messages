@@ -6741,7 +6741,12 @@ namespace
         }
         const bool why = !open && !state.Ok() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled);
 
-        const bool  playing = s_TestSound != 0 && s_TestSoundFor == aFor && SoundPlayer::Playing() == s_TestSound;
+        bool playing = s_TestSound != 0 && s_TestSoundFor == aFor && SoundPlayer::Playing() == s_TestSound;
+        if (playing && !aOn) // just turned off: its Stop is greyed now
+        {
+            SoundPlayer::Stop();
+            playing = false;
+        }
         const bool  can     = playing || (aOn && s_Sound.Volume > 0);
         const float buttonW = std::max(UiFont::ButtonWidth(T("Play")), UiFont::ButtonWidth(T("Stop")));
         aRow.Next(buttonW);

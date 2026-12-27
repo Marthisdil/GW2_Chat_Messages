@@ -2563,13 +2563,13 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
   sound goes in only when the player hadn't picked another, and new times never replace the player's sound. A pack
   where only the sound changed is an update too. An open box isn't started again for it.
 - **`pack_check`** refuses a newer version's id as well as `file:`.
-- **Play** on a macro is greyed with its list while the box isn't ticked. **Use General's** also forgets the picked sound;
+- **Play** on a macro is greyed with its list while the box isn't ticked, and unticking it ends a sound it was playing. **Use General's** also forgets the picked sound;
   unticking keeps it until the game closes.
 - **The volume** counts from the next sound on, and is saved when the slider is let go. It can't be typed.
 - **The import preview** says "no sound" for a macro that's off, and nothing for one that's as in General.
 - **A sound is over** at the latest 2 seconds after its length, whatever the sound device says.
-- **Windows' default sound** is only read from a file on a drive. For anything else in the registry `MessageBeep`
-  plays it.
+- **Windows' default sound** is only read from a file on a drive of this PC. For anything else in the registry `MessageBeep`
+  plays it; a network drive too, since one that's gone could keep the unload waiting.
 - **The WAV reader** stops after 1,000 chunks and calls the file damaged.
 - **The settings' names** are in `Sound` now (`kOnSetting` was `ScheduleBoxes::kSoundSetting`); the keys are the same.
 - **The rows' texts** are made while the list is open (nine at most). PR 2, with up to 200 files, makes them when
