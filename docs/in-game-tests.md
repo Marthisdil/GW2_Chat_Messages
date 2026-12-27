@@ -1167,6 +1167,7 @@ rate is the same as with the boxes closed.
 
 **AV22. A macro's own sound.** `Advert`'s **Schedule** section has **Play a sound when it's due**, "as in General", with
 **Default (Chimes)**. General unticked: tick it on `Advert` and pick **Tada**: it's **Tada** when it's due, and `Rally` is silent.
+Untick `Advert` while its **Play** plays **Alarm**: it's silent at once.
 General ticked and `Advert` unticked: `Advert` is silent (its list is faded), and `Rally` plays **Chimes**. **Use General's**: "as in General" again. Change
 `Advert`'s sound while its box counts down: **the box goes on counting**, and nothing is sent.
 
