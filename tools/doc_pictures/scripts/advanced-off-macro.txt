@@ -1,0 +1,17 @@
+# docs/screenshots.md #40
+screen 1920 1500
+scale 1.5
+setup "4. The macro editor with Advanced options on"
+setting advanced_options false
+load
+open library
+place "Chat Messages" 40 40 1200 580
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Boss pull" partly in "##tree"
+park
+expect "(advanced option)"
+expect "Open the Advanced tab"
+texts
+shot advanced-off-macro.png pad 6 "Chat Messages"

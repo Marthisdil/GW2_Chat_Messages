@@ -25,8 +25,7 @@ A macro linked to a text file can't be sent at all while the box is off:
 - it keeps all its settings. Its hotkey is kept too, and still counts as in use: if another macro
   active in the same place has the same key, the key sends nothing there (as the editor warns).
 
-<!-- screenshot: advanced-off-macro.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: a linked macro in the library while Advanced options is off.*
+![A linked macro in the library while Advanced options is off](../images/advanced-off-macro.png)
 
 Turn the box back on and everything works again where it left off.
 
@@ -131,5 +130,4 @@ editor says why). A macro too big for its file isn't written to it either; the e
 
 Two macros can't be linked to the same file. Links aren't included in exports.
 
-<!-- screenshot: link-file.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Text file link section of a linked macro.*
+![The Text file link section of a linked macro](../images/link-file.png)
