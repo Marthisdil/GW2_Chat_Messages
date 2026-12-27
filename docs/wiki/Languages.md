@@ -28,8 +28,7 @@ tooltip, follow Nexus' language.
 
 ![The Language dropdown on the addon's options page](../images/language-options.png)
 
-<!-- screenshot: library-german.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the library in German.*
+![The library in German](../images/library-german.png)
 
 ## More languages
 

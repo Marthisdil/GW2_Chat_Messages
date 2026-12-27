@@ -1,0 +1,34 @@
+# docs/screenshots.md #24
+screen 1920 1200
+scale 1.5
+setup "9. Another language"
+file "maps.json" "../files/maps-de.json"
+load
+# The examples in German, as on a first run in German: the set-up's are in English.
+open settings
+place "chatmsg_settings" 40 40 760 700
+click "Bibliothek" in "chatmsg_settings"
+wait 300
+click "Beispielmakros hinzufügen"
+wait 300
+click "Ersetzen"
+wait 500
+open settings
+place "Chat Messages" 60 50 1100 670
+click "Guild" in "##tree" left
+click "LA" partly in "##tree" left
+click "Raids" partly in "##tree" left
+click "WvW" in "##tree" left
+click "Ketten" partly in "##tree" left
+click "Geplant" partly in "##tree" left
+click "Zwei Kanäle" in "##tree"
+park
+waitfor "Neue Elemente kommen nach: Grundlagen" 5
+wait 12000
+never "frische Kopie"
+expect "Suchen (Ctrl+F)"
+expect "Nur in PvE auf Löwenstein (50) aktive"
+expect "Zeilen (2)"
+expect "Papierkorb"
+texts
+shot library-german.png pad 12 "Chat Messages"
