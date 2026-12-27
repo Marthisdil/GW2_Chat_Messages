@@ -457,9 +457,9 @@ namespace PackUpdate
             {
                 for (const Row& r : m_Top.Rows)
                     if (r.Ticked && (r.Kind == EKind::Updated || r.Kind == EKind::YouChanged)) Count(Replace(r));
+                TakeOut(); // first: a folder that's a chain now needs its name. What goes isn't in the new version, so nothing below asks for it.
                 for (const Row& r : m_Top.Rows)
                     if (r.Ticked && r.Adds()) Count(!m_Mine.Find(r.Key) && Added(r.Key, r.Pack) != nullptr);
-                TakeOut();
                 Order();
                 if (Node* top = m_Mine.Find({})) top->Pack = m_Mark;
             }

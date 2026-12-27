@@ -744,6 +744,28 @@ namespace
         CHECK(Run(t, p, false).Ok && !InChains(t, kChain) && t.Trash().empty());
     }
 
+    // A folder that's a chain of the same name in the new version, and the other way round: the old one makes room first, so
+    // the next update still knows it.
+    void TestFolderTurnedChain()
+    {
+        const Fill folder = [](Tree& t) { Macro(t, t.AddChain(t.AddFolder(t.AddFolder(&t.Chains(), "End of Dragons").Target, "Gang War").Target, "Part").Target, "A", "1"); };
+        for (const bool bin : {true, false})
+            for (const bool toChain : {true, false})
+            {
+                const Fill v1 = toChain ? folder : ChainPack({"A=1"}), v2 = toChain ? ChainPack({"A=1"}) : folder;
+                Tree t;
+                Import(t, v1, 1);
+                Plan p = CompareTo(t, 2, {{1, PackOf(v1)}, {2, PackOf(v2)}}, bin);
+                CHECK(p.Tops.size() == 1);
+                if (p.Tops.empty()) continue;
+                for (size_t i = 0; i < p.Tops[0].Rows.size(); i++) SetTick(p.Tops[0], i, true);
+                CHECK(Run(t, p, bin).Ok);
+                CHECK(NamesIn(InChains(t, "End of Dragons")) == Keys{"Gang War"});
+                const Node* now = InChains(t, kChain);
+                CHECK(now && now->IsChain() == toChain && t.Trash().size() == (bin ? 1u : 0u));
+            }
+    }
+
     // The section's part of the pack is gone from the new version.
     void TestPartTakenOut()
     {
@@ -1000,6 +1022,7 @@ void RunPackUpdateTests()
     TestDeletedChain();
     TestNewChain();
     TestChainTakenOut();
+    TestFolderTurnedChain();
     TestPartTakenOut();
     TestTooDeep();
     TestLinkedMacros();
