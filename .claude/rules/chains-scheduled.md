@@ -42,6 +42,8 @@ paths:
 - `src/SoundPlayer.*`: the thread that plays them, the only place that uses `waveOut`, Windows' sound files and the
   registry's default sound. Everything but `Shutdown` returns at once, so the render thread may call it. One sound at a time: a new
   one replaces the one before. `Shutdown` runs right after `Ui::Shutdown`. No Nexus or ImGui dependency (the log
-  comes in with `SetLog`). Tested by `tests/SoundPlayerTests.cpp` with made-up files and a made-up device. `Ui.cpp`: `DrawSoundPicker` (both lists and
+  comes in with `SetLog`). Tested by `tests/SoundPlayerTests.cpp` with made-up files and a made-up device, and with
+  real files in `build\tests\sounds`. The player's own files (`SetFolder`: `<addon>\sounds`) are listed first (`ReadFolder`: no folders, no links,
+  200 at most), and a `file:` name is only looked up in that list: **the path that's opened is made from the listed file's name**. `Ui.cpp`: `DrawSoundPicker` with `DrawSoundList` (both lists and
   **Play**), `DrawScheduleSound` (a macro's row) and `DrawScheduledSoundOption` (General's). **A changed sound never ends
   a run** (`Schedule::SameTimes` leaves it out, and a pack's update doesn't restart a box for it), and nothing here sends or skips a turn.

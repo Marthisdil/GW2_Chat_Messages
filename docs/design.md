@@ -2448,12 +2448,12 @@ What the second PR settled beyond the design above.
   strictly: at most 50, ids of macros in Scheduled with a schedule, each once; a wrong field is as if it
   weren't there; nothing read from it can start a run or send.
 
-## Sounds for scheduled macros (designed 2026-12-26; the choice is built, your own files aren't yet)
+## Sounds for scheduled macros (designed 2026-12-26, built 2026-12-27)
 
 **This is one piece of work: todo 3h and 3i are built together, at the same time (owner, 2026-12-26).** They
 are the entries "A sound checkbox per scheduled macro" (3h) and "Custom sound choices for the per-macro sound"
 (3i) in `docs/todo.md`, section 3; both point here. When work on either starts, start from this design and do
-both. **Built so far (2026-12-27):** PR 1, the choice. The player's own files (the `sounds` folder) come with PR 2.
+both. **Built (2026-12-27):** PR 1, the choice (#370, #371), and PR 2, the player's own files (the `sounds` folder).
 The plan for both is `docs/superpowers/plans/2026-12-27-scheduled-sounds.md`.
 
 **Why:** today one setting covers every scheduled macro, and it plays one sound. The owner looked for
@@ -2577,8 +2577,22 @@ What the design left open, decided with the plan (approved by the owner, 2026-12
   plays it; a network drive too, since one that's gone could keep the unload waiting.
 - **The WAV reader** stops after 1,000 chunks and calls the file damaged.
 - **The settings' names** are in `Sound` now (`kOnSetting` was `ScheduleBoxes::kSoundSetting`); the keys are the same.
-- **The rows' texts** are made while the list is open (nine at most). PR 2, with up to 200 files, makes them when
-  the list arrives, as planned below.
+
+### As built (PR 2, 2026-12-27)
+
+- **The folder** isn't made when the addon loads, only by **Open sounds folder**: the writer thread makes it, and the next frame
+  opens it. `SoundPlayer` gets its path from outside (`SetFolder`).
+- **Looking a name up:** as it's written first, then without regard to case, by the rules of Windows' file names (`LCMapStringEx`), so
+  `É.wav` is `é.wav` but never `e.wav`. The folder is listed again for each sound that's played, and the path that's opened is made
+  from the listed file's own name. A file beyond the first 200 isn't found either; the list then says that it isn't complete.
+- **Left out of the list:** folders, links (also refused when a file is opened, should one take its place), other endings, and names with
+  a control character. At most 20,000 entries of the folder are looked at. The `sounds` folder itself may be a link: only the
+  player can make it one.
+- **A to Z** as in the library: accents ignored, and "Bell 2" before "Bell 10".
+- **Reading the list gives way** to a new sound and to **Stop**, and is done again after it. Unloading ends it between two files.
+- **The rows' texts** are made when another list arrives, or the language or text size changes, and only the rows in view are drawn.
+  The list is as wide as its longest name, up to a limit; pointing at a cut name shows all of it.
+- **The list is read again** when a dropdown or the Import window opens, and after **Play** on a sound that's missing or can't be used.
 
 ### The player's own files
 
@@ -2695,7 +2709,9 @@ Read at the source on 2026-12-26. Each is WAV and CC0: no permission, payment or
 The page also says: check that the sound's own page still says CC0, since sites change; the addon has nothing to do
 with these sites; and how to turn an MP3 into a WAV with a free program (Audacity: export as WAV, 16-bit).
 
-**Before PR 2 publishes it**, open each link again, and check one file of each against the limits.
+**Checked again for PR 2 (2026-12-27):** all three open and still say CC0, and one file of each fits the limits by its page or
+header (44,100 Hz, 16 bit, up to 10 seconds). Freesound's results also have FLAC files, and Kenney's set has 99 or 100 files,
+so the wiki says "about 100".
 
 **Not linked:** SoundBible (the licence differs per sound, and some are MP3 only), ObsydianX's Interface SFX Pack 2
 (paid, needs credit), and Zapsplat, Mixkit and Wyzowl (terms not confirmed). **Open:** OpenGameArt and

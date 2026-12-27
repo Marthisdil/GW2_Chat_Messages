@@ -195,7 +195,7 @@ schedule. So you can tell by ear which macro is due, and keep the others quiet.
 
 ![A macro's own sound in its Schedule section](../images/scheduled-sound-macro.png)
 
-**The sounds** are Windows' own: Windows' default sound (the one you chose in Windows), **Chimes**, **Ding**, **Tada**,
+**The sounds** are Windows' own, and [your own](#your-own-sounds): Windows' default sound (the one you chose in Windows), **Chimes**, **Ding**, **Tada**,
 **Notify**, **Calendar**, **Message**, **Alarm** and **Ring**. One that isn't on your PC isn't listed.
 
 - **The volume** counts for all of them. At 0 nothing plays: that's how to silence them all at once. The
@@ -205,6 +205,44 @@ schedule. So you can tell by ear which macro is due, and keep the others quiet.
   Windows' default sound plays instead. If you turned that one off in Windows, you hear nothing.
 - **In exports, share codes and packs** a macro's own choice goes along. The import preview shows it beside the
   schedule ("sound: Chimes"). The General tab's settings never do.
+
+### Your own sounds
+
+![The list of sounds with your own files under Windows' sounds](../images/scheduled-own-sounds.png)
+
+1. Open the list of sounds, in the General tab or on a macro, and click **Open sounds folder** at the bottom. It makes
+   the folder the first time (`<GW2>\addons\GW2_Chat_Messages\sounds\`).
+2. Put your WAV files in it. Folders inside it, shortcuts and links don't count.
+3. Open the list again: your files are under **Your sounds**. **Play** lets you hear the one you picked.
+
+| A file has to be | |
+|---|---|
+| Format | `.wav`, uncompressed (PCM), 16 or 24 bit, mono or stereo |
+| Sample rate | 8,000 to 96,000 Hz |
+| Length | up to 10 seconds |
+| Size | up to 6 MB |
+| Name | up to 120 characters (fewer with accents or other alphabets) |
+
+A file that doesn't fit is grey in the list, and pointing at it says why. It's never cut to fit. The list shows
+200 files at most.
+
+**An MP3 or another format:** turn it into a WAV file first, with a free program such as
+[Audacity](https://www.audacityteam.org/): open it, cut it to 10 seconds or less, and export it as WAV, 16-bit PCM.
+
+**Sharing:** an export, share code or link has the file's **name**, never the file. A reader without a file of
+that name hears Windows' default sound, and the import preview tells them ("not on this PC"). Send them the file
+too, and they can put it in their own `sounds` folder. Upper and lower case in the name don't matter.
+
+**Where to get more sounds.** These sites have free WAV files in the public domain (CC0): no permission, payment or credit is
+needed.
+
+| Site | What to know |
+|---|---|
+| [BigSoundBank](https://bigsoundbank.com/) | Real bells and alarms. Take one marked "Free and royalty-free" ([what that means](https://bigsoundbank.com/droit.html)), and pick WAV on its page |
+| [Freesound, CC0 only](https://freesound.org/search/?q=chime&f=license:%22Creative+Commons+0%22) | The biggest choice. A free account is needed to download. Other sounds there have other licences, so this link has the CC0 filter on. Not every sound is a WAV file |
+| [Kenney's Interface Sounds, as WAV](https://github.com/Calinou/kenney-interface-sounds) | About 100 short clicks and tones. No account: **Code** > **Download ZIP** |
+
+The addon has nothing to do with these sites, and sites change: check that the sound's own page still says CC0.
 
 ## Moving, locking and hiding the box
 

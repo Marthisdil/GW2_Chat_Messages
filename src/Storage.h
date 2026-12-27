@@ -43,6 +43,7 @@ namespace Storage
     std::filesystem::path ImportsDir(); // <addon>\imports, the same
     std::filesystem::path LocalizationDir(); // <addon>\localization (language files), the same
     std::filesystem::path BackupsDir(); // <addon>\backups, the same
+    std::filesystem::path SoundsDir(); // <addon>\sounds (the player's own sound files), NOT created: see MakeSoundsFolderLater
     std::filesystem::path PerfDir();    // <addon>\perf (the frame recorder's files), the same
     // The user's Documents folder (where Blish HUD keeps its settings), or empty. Only on a click.
     std::filesystem::path DocumentsDir();
@@ -107,6 +108,9 @@ namespace Storage
         std::string Error;
     };
     FolderCheck LastFolderCheck();
+    // Makes SoundsDir() on the writer thread; SoundsFolderReady is true once when that's done (or failed: opening it says so).
+    void MakeSoundsFolderLater();
+    bool SoundsFolderReady();
     // SaveMacrosLater, then waits for it (at unload). False if it couldn't be written.
     bool SaveMacros(const MacroTree::Tree& aTree);
 

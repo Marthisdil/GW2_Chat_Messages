@@ -77,6 +77,7 @@ namespace
     // "Check my setup"'s test write (CheckFolderLater).
     std::atomic<uint64_t> s_FolderSeq{0};
     Storage::FolderCheck  s_LastFolder; // guarded by s_ResultMutex
+    std::atomic<bool>     s_SoundsReady{false}; // MakeSoundsFolderLater's folder was made
 
     fs::path LookUpAddonDir()
     {
@@ -326,6 +327,12 @@ fs::path Storage::ImportsDir() { return SubDir("imports"); }
 fs::path Storage::LocalizationDir() { return SubDir("localization"); }
 fs::path Storage::BackupsDir() { return SubDir("backups"); }
 fs::path Storage::PerfDir() { return SubDir("perf"); }
+
+fs::path Storage::SoundsDir()
+{
+    const fs::path dir = AddonDir();
+    return dir.empty() ? dir : dir / "sounds";
+}
 
 fs::path Storage::DocumentsDir()
 {
@@ -622,6 +629,18 @@ namespace
         aOut.Ok = true;
     }
 }
+
+void Storage::MakeSoundsFolderLater()
+{
+    s_Writer.Post([dir = SoundsDir()] {
+        std::error_code ec;
+        if (!dir.empty()) fs::create_directories(dir, ec);
+        if (ec) LogF(LOGL_WARNING, "The sounds folder couldn't be made: %s", ec.message().c_str());
+        s_SoundsReady = true;
+    }, "sounds_folder");
+}
+
+bool Storage::SoundsFolderReady() { return s_SoundsReady.load() && s_SoundsReady.exchange(false); }
 
 uint64_t Storage::CheckFolderLater()
 {

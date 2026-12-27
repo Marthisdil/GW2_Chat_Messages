@@ -49,6 +49,7 @@ namespace
     std::string        s_Group;     // the screenshot mode's set-up
     std::string        s_DueMacro;  // its box is about to be due
     json               s_Settings = json::object(); // put over the set-up's
+    std::map<std::string, float> s_Sounds; // the player's own sound files: their seconds
     bool               s_SavedKeys = false; // the player has saved their game keys
     Renderer::Texture  s_Background;
     std::vector<char>  s_BackgroundFile;
@@ -111,6 +112,30 @@ namespace
         Fail(s_DueMacro + " has no box in this set-up");
     }
 
+    // A silent WAV file (8,000 Hz, mono, 16 bit) in the player's sounds folder.
+    void MakeSound(const fs::path& aDir, const std::string& aName, float aSeconds)
+    {
+        const auto data = static_cast<uint32_t>(aSeconds * 8000.0f) * 2;
+        fs::create_directories(aDir);
+        std::ofstream out(aDir / fs::u8path(aName), std::ios::binary);
+        const auto put = [&out](uint32_t aValue, int aBytes) {
+            for (int i = 0; i < aBytes; i++) out.put(static_cast<char>(aValue >> (8 * i)));
+        };
+        out << "RIFF";
+        put(36 + data, 4);
+        out << "WAVEfmt ";
+        put(16, 4);
+        put(1, 2);
+        put(1, 2);
+        put(8000, 4);
+        put(16000, 4);
+        put(2, 2);
+        put(16, 2);
+        out << "data";
+        put(data, 4);
+        out << std::string(data, '\0');
+    }
+
     void MakeHome()
     {
         const ScreenshotMode::GroupSetup* group = ScreenshotMode::FindGroup(s_Group);
@@ -155,6 +180,7 @@ namespace
                              {{"id", 1482}, {"name", "The Battle For Lion's Arch (Public)"}, {"region_name", "Kryta"}},
                              {{"id", 1483}, {"name", "Memory of Old Lion's Arch"}, {"region_name", "Kryta"}},
                              {{"id", 1485}, {"name", "Old Lion's Court"}, {"region_name", "Kryta"}}}}});
+        for (const auto& [name, seconds] : s_Sounds) MakeSound(s_Options.Home / "sounds", name, seconds);
         if (!demo.LinkFile.empty())
         {
             fs::create_directories(s_Options.Home / "links");
@@ -467,7 +493,7 @@ namespace
     void Run(const Words& w, const fs::path& aScriptDir)
     {
         const std::string& c = w[0];
-        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "savedkeys", "background"})
+        for (const char* first : {"screen", "scale", "map", "setup", "due", "setting", "sound", "savedkeys", "background"})
             if (s_Loaded && c == first) Fail("`" + c + "` has to come before `load`");
         if (c == "screen") { s_Options.Width = static_cast<int>(Number(At(w, 1))); s_Options.Height = static_cast<int>(Number(At(w, 2))); return; }
         if (c == "scale") { s_Options.Scale = Number(At(w, 1)); return; }
@@ -475,6 +501,7 @@ namespace
         if (c == "setup") { s_Group = At(w, 1); return; }
         if (c == "due") { s_DueMacro = At(w, 1); return; }
         if (c == "setting") { s_Settings[At(w, 1)] = json::parse(At(w, 2)); return; }
+        if (c == "sound") { s_Sounds[At(w, 1)] = Number(At(w, 2)); return; }
         if (c == "savedkeys") { s_SavedKeys = true; return; }
         if (c == "background")
         {

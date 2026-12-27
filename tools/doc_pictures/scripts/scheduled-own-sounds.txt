@@ -1,0 +1,28 @@
+# docs/screenshots.md #118
+screen 1920 1200
+scale 1.5
+setup "2. The library window"
+sound "Airhorn.wav" 2
+sound "Bell tower.wav" 6
+sound "Squad horn.wav" 1.5
+sound "Whole song.wav" 9.9
+sound "Meta fanfare.wav" 14
+load
+open library
+place "Chat Messages" 40 40 1200 740
+click "Collapse all"
+click "Scheduled" partly in "##tree" left
+click "Guild evenings" partly in "##tree" left
+click "Guild rally" partly in "##tree"
+click "Play a sound when it's due" partly left
+click "Default (" partly in "##details"
+wait 300
+click "Squad horn.wav"
+wait 300
+click "Squad horn.wav" partly in "##details"
+wait 300
+park
+expect "Your sounds"
+expect "Meta fanfare.wav (can't be used)"
+expect "Open sounds folder"
+shot scheduled-own-sounds.png at 494 114 752 664

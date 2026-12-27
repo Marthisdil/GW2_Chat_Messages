@@ -308,6 +308,19 @@ namespace
         CHECK(PreviewText({EUse::On, "chimes"}, &list) == "sound: Chimes" && PreviewText({EUse::On, "file:horn.wav"}, &list) == "sound: horn.wav, not on this PC");
         CHECK(PreviewText({EUse::On, "ding"}, &list) == "sound: Ding" && PreviewText({EUse::On, "bell"}, &list) == "sound: from a newer version");
         CHECK(Why({}).empty());
+
+        // A file is found as it's written first, then however it's written; nothing else is.
+        List files;
+        files.Fold = [](const std::string& s) {
+            std::string low = s;
+            for (char& c : low)
+                if (c >= 'A' && c <= 'Z') c = static_cast<char>(c - 'A' + 'a');
+            return low;
+        };
+        files.Items = {{"chimes", {}, {}}, {"file:Horn.wav", {}, "file:horn.wav"}, {"file:HORN.wav", {EProblem::TooBig}, "file:horn.wav"}};
+        CHECK(files.Find("file:HORN.wav") == &files.Items[2] && files.Find("file:horn.WAV") == &files.Items[1] && files.Find("file:Horn.wav") == &files.Items[1]);
+        CHECK(!files.Find("CHIMES") && !files.Find("file:horn2.wav") && !files.Find("file:") && Title("file:horn.WAV", &files) == "horn.WAV");
+        CHECK(IsWav("a.wav") && IsWav("a.b.WaV") && !IsWav(".wav") && !IsWav("a.wave") && !IsWav("awav") && !IsWav(""));
         for (int p = 1; p <= static_cast<int>(EProblem::Newer); p++) CHECK(!Why({static_cast<EProblem>(p)}).empty());
     }
 }

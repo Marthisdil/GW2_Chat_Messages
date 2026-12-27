@@ -14,13 +14,7 @@ click "Default (" partly in "##details"
 wait 300
 click "Tada"
 wait 300
-click "Tada" partly in "##details"
-wait 300
-move "Chimes" # up to the first one
-wheel 1
-wait 200
 park
 expect "Use General's"
-expect "Default (Windows' default sound)"
-expect "Chimes"
-shot scheduled-sound-macro.png at 494 114 752 450
+expect "Tada"
+shot scheduled-sound-macro.png at 494 114 752 286
