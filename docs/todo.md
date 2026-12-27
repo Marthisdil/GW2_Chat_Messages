@@ -531,51 +531,38 @@ Points to settle:
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
 
-### h) A sound checkbox per scheduled macro (added 2026-12-26, owner)
+### h) A sound checkbox per scheduled macro (added 2026-12-26, owner; designed 2026-12-26, not built yet; built together with item i)
+
+**Designed, together with item i. Build both at the same time (owner, 2026-12-26):** start from
+`docs/design.md`, "Sounds for scheduled macros". It has every decision, the saved fields and the two PRs.
+Don't build this item on its own.
 
 The owner's words: "a per-macro sound checkbox".
 
 - **Why:** today there is one setting for all scheduled macros, **Play a sound when a scheduled
   macro is due** (Settings > General > Scheduled macros; `settings.json` `"scheduled_sound"`, off
   by default). The owner looked for it on the macro and on its box and didn't find it there.
-- **Suggested place:** the **Schedule** section of the macro's editor.
-- **To decide (open):**
-  - how it works with the general setting: does it replace it, override it, or does the general
-    one become the default for new scheduled macros?
-  - what existing scheduled macros get after the update.
-- **For the build:**
-  - It would be saved with the macro's schedule in `macros.json`, so the PR must say additive or
-    breaking (`docs/design.md`, "Saved files").
-  - Exports and share codes carry the schedule: decide whether they carry this too.
-  - The sound is played in `src/Ui.cpp` on the writer thread (`Storage::Post`,
-    `MessageBeep(MB_OK)`) and must stay off the render thread.
+- **Settled in the design:** the general setting becomes the default, with a default sound of its own; each
+  macro can have its own choice in its **Schedule** section. After the update every macro follows the
+  general setting, so nothing changes by itself.
 
-**Advanced option?** Suggested no: it's a per-macro choice, off unless ticked, and sends nothing.
+**Advanced option?** No (proposed in the design): it's a per-macro choice, off unless ticked, and sends nothing.
 
-### i) Custom sound choices for the per-macro sound (added 2026-12-26, owner)
+### i) Custom sound choices for the per-macro sound (added 2026-12-26, owner; designed 2026-12-26, not built yet; built together with item h)
+
+**Designed, together with item h. Build both at the same time (owner, 2026-12-26):** start from
+`docs/design.md`, "Sounds for scheduled macros". It has every decision, the saved fields and the two PRs.
+Don't build this item on its own.
 
 The owner's words: "custom sound choices on the per macro sound option (research available
-open-source/public domain sounds that we could potentially include)". Needs item h first.
+open-source/public domain sounds that we could potentially include)".
 
-- **First step:** research short notification sounds whose licence allows shipping them in the
-  addon (public domain/CC0 preferred, other open licences if their terms fit), reading each
-  licence at its source. Give the owner a list with source, licence, length and size to pick from.
-- **For the build:**
-  - The GitHub updater ships only the DLL, so sounds must be embedded in it as resources: keep
-    them few, short and small.
-  - Credit them per `CLAUDE.md`, "Attribution" (wiki page, and README and
-    `THIRD-PARTY-NOTICES.txt` as the licence asks).
-  - Playing never waits on the render thread, and a playing sound is stopped before the addon
-    unloads.
-  - Windows' default sound stays as a choice.
-- **To decide (open):**
-  - which sounds;
-  - a way to hear one before choosing it;
-  - whether players may use their own sound file (an untrusted input, so it would need the
-    security review rules).
+- **Settled in the design:** the choices are Windows' own sounds and the player's own files (WAV only, with
+  limits), with a **Play** button and a volume. No sounds are shipped in the addon. Instead the wiki links
+  sites with free WAV sounds; the research (2026-12-26) and the list are in the design.
 
-**Advanced option?** Suggested no: it belongs to the per-macro sound choice and nothing about it
-is surprising. If the player's own files are ever allowed, decide that part separately.
+**Advanced option?** No (proposed in the design), for the player's own files too: a file can only come from the
+addon's `sounds` folder, and nothing is sent.
 
 ### j) Brainstorm: chained, scheduled macros (added 2026-12-26, owner)
 
