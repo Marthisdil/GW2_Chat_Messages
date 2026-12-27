@@ -6750,6 +6750,45 @@ namespace
         return picked;
     }
 
+    // The macro's own choice, or as in General. A changed sound never ends a run of its box.
+    void DrawScheduleSound(Node& aMacro)
+    {
+        using Sound::EUse;
+        Sound::Choice& choice = aMacro.Schedule.Sound;
+        const bool own = choice.Use != EUse::AsGeneral; // as it's drawn: a click below counts from the next frame
+        bool on = own ? choice.Use == EUse::On : s_Sound.On;
+        ImGui::PushID("schedule_sound");
+        UiFont::Row row;
+        if (ImGui::Checkbox(T("Play a sound when it's due"), &on))
+        {
+            choice.Use = on ? EUse::On : EUse::Off;
+            MarkDirty();
+        }
+        std::string name = own ? choice.Name : std::string(Sound::kDefault);
+        if (DrawSoundPicker(aMacro.Id, name, true, on, row))
+        {
+            choice = {EUse::On, name};
+            MarkDirty();
+        }
+        if (own)
+        {
+            row.Next(UiFont::ButtonWidth(T("Use General's")));
+            if (ImGui::Button(T("Use General's")))
+            {
+                choice = {};
+                MarkDirty();
+            }
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Follows Settings > General > Scheduled macros again."));
+        }
+        else
+        {
+            row.Next(UiFont::TextWidth(T("as in General")));
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("%s", T("as in General"));
+        }
+        ImGui::PopID();
+    }
+
     void DrawScheduleSection(Node& aMacro)
     {
         using Schedule::EKind;
@@ -6793,6 +6832,7 @@ namespace
                 DrawTimeProblem(s_TimeAt);
             }
             ImGui::TextWrapped("%s", Schedule::Words(s, s_12Hours).c_str());
+            DrawScheduleSound(aMacro);
             ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
             ImGui::TextWrapped("%s", s.Kind == EKind::Every
                                          ? T("Start sends the first message, then each turn waits for your click. Nothing is sent by itself.")
@@ -10337,6 +10377,15 @@ namespace
                 if (src.Schedule.UsesDays()) ImGui::TextDisabled(T("%s, your local time"), when.c_str());
                 else if (src.Schedule.IsSet()) ImGui::TextDisabled("%s", when.c_str());
                 else ImGui::TextColored(kWarnColor, T("Schedule: %s"), when.c_str());
+                // And a sound of its own.
+                if (const Sound::Choice& sound = src.Schedule.Sound; src.Schedule.IsSet() && sound.Use != Sound::EUse::AsGeneral)
+                {
+                    const std::shared_ptr<const Sound::List> sounds = SoundList();
+                    const bool here = sound.Use == Sound::EUse::Off || sound.Name == Sound::kDefault || Sound::StateOf(sound.Name, sounds.get()).Ok();
+                    ImGui::SameLine();
+                    if (here) ImGui::TextDisabled("%s", Sound::PreviewText(sound, sounds.get()).c_str());
+                    else ImGui::TextColored(kWarnColor, "%s", Sound::PreviewText(sound, sounds.get()).c_str());
+                }
             }
             DrawPlanFlags(item);
             // A pack always goes into new folders: there's nothing to choose.
