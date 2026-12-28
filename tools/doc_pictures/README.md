@@ -20,8 +20,9 @@ of `FakeNexus.h`).
 ## What it can't show
 
 - The game itself: chat, the map, other players.
-- Nexus' own windows (its options, keybinds and alerts). Our own page in Nexus' options can be shown
-  (`open options`): only what the addon draws, with nothing of Nexus around it.
+- Nexus' own windows (its options, keybinds and alerts) and its bar with our icon. Our own page in Nexus' options can be shown
+  (`open options`), and the menu on our icon (`open iconmenu`): only what the addon draws, with nothing of
+  Nexus around it.
 - A send that worked: every send is refused.
 
 Never make such a picture up. Those are taken in the game.
@@ -77,6 +78,8 @@ After it:
 |---|---|
 | `open library`, `menu` or `settings` | As with its key |
 | `open options` | Our page in Nexus' options, as a window without a title called `##options_page` |
+| `open iconmenu` | The menu a right-click on our icon opens, where the mouse is |
+| `chat open`, `chat closed` | The addon is told that the game's chat box is open, or not: for what it shows then. The box itself is the game's, so it's never drawn |
 | `place "WINDOW" X Y [W H]` | Moves a window, and sizes it |
 | `move PLACE`, `click PLACE`, `rightclick PLACE` | The mouse |
 | `drag PLACE to PLACE` | With the left button. `hold` instead of `drag` keeps it down for a picture, until `drop` |
@@ -88,6 +91,7 @@ After it:
 | `wait MS`, `waitfor "TEXT" SECONDS` | Time passes as it does in the game |
 | `expect "TEXT"`, `never "TEXT"` | Stops unless the text is, or isn't, on the screen. Behind another window or a tooltip isn't enough for `expect`, but too much for `never` |
 | `pointer on` | Shows the mouse in pictures (a clip always does) |
+| `playmark` | A plain play mark in the middle, over everything: for a picture that links to a video |
 | `shot FILE [pad N] ["WINDOW"...]` | A PNG of the screen, or just around those windows |
 | `shot FILE at X Y W H` | A PNG of that part of the screen |
 | `record FILE [WIDTH]`, `caption ["TEXT"]`, `stop` | A clip, 30 frames a second. A name ending in `.gif` makes a GIF: 12.5 frames a second and `WIDTH` pixels wide (960 without it) |

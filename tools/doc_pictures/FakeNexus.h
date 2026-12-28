@@ -42,6 +42,8 @@ namespace FakeNexus
     void BeforeFrame();
     void DrawAddon();
     void DrawOptions(); // the addon's part of Nexus' options, in the window the caller has begun
+    void DrawIconMenu(); // the addon's menu on its icon in Nexus' bar, in the pop-up the caller has begun
+    void ChatBox(bool aOpen); // the player has the game's chat box open: only what the addon is told
 
     void    Press(const char* aBind);            // an input bind ("KB_CHATMSG_TOGGLE")
     void    Message(unsigned aMessage, uint64_t aParam); // a window message, for the addon's hooks only

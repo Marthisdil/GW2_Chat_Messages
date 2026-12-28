@@ -1,0 +1,22 @@
+# docs/screenshots.md #3. The menu on our icon: only what the addon draws, without Nexus' bar.
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+move at 60 60
+open iconmenu
+move "Examples"
+wait 500
+move "Basics"
+wait 500
+move "Two channels"
+wait 900
+pointer on
+expect "Search (arrows pick" partly
+expect "A quick hello to everyone nearby."
+expect "Send log"
+texts
+shot quick-menu.png at 41 40 1070 526

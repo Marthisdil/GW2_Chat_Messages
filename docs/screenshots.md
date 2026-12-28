@@ -55,7 +55,7 @@ on, group 1 needs no fresh addon folder.
 `tools/doc_pictures/run.ps1` takes pictures of the addon's own windows without the game, from a
 script for each (`tools/doc_pictures/README.md`; owner, 2026-12-26: the trial's look is fine, so the
 rest is made this way, one group at a time; groups 1, 2, 7 and 9 are
-done, groups 3 and 4 but for the two that need a send that worked, the error and report windows of group 5, and groups 6 and 8 but for the four
+done, groups 3 and 4 but for the two that need a send that worked, the error and report windows and the waiting box of group 5, and groups 6 and 8 but for the four
 that need the game or Nexus itself). Our page in Nexus' options is shown without Nexus around it. The results land in
 `build\doc_pictures\out\`: compare them with their rows below before copying them to
 `docs\images\`. When a screen changes, run its script again instead of taking the picture by hand.
@@ -70,8 +70,8 @@ Only these need you. Everything else marked **Needed** below is made with the pi
 |---|---|
 | 3. The macro editor | `send-status.png` |
 | 4. Advanced options on | `hotkey-cooldown.png` |
-| 5. Sending in game | `chat-result.png` (retake), `send-alert.png`, `chat-wait-box.png`, `send-log.png`, `send-log-scheduled.png` |
-| 6. The quick menu | `quick-menu.png` (retake), `chain-keybinds.png` |
+| 5. Sending in game | `chat-result.png` (retake), `send-alert.png`, `send-log.png`, `send-log-scheduled.png` |
+| 6. The quick menu | `chain-keybinds.png` |
 | 8. The options page in Nexus | `tooltip-cursor.png`, `nexus-game-keybinds.png`, `uninstall-nexus.png` |
 | 10. Pie UI's colours | `pie-ui-theme.png` |
 
@@ -85,7 +85,7 @@ come up. With every change:
 - **A new picture** goes into the group of its screen, placed where its screen comes up; when
   none fits, a new group goes where its setup fits the order.
 - **The `#` is the picture's id:** it's never reused or renumbered, and a new picture takes the
-  next one (the last given is 146).
+  next one (the last given is 148).
 - **A row whose screen changed** gets a new description, and goes back to **Needed** (moving
   from [Done](#done) to its group) if its picture is out of date.
 - Each group says what to set up first; keep that line current when a row is added or moved.
@@ -127,23 +127,21 @@ What's left needs the game: tick **Advanced options** (options page, Advanced ta
 
 ### 5. Sending in game
 
-Chat visible, in a party or squad if you can (so every line shows), and the library closed for `send-alert.png`. For `chat-wait-box.png`, tick **Wait until I've finished typing in chat** (settings, General tab) first. For `send-log.png`, send a few macros first (Send now, a hotkey, the quick menu), one refused or stopped, one held while typing in chat, and a hotkey pressed twice quickly.
+Chat visible, in a party or squad if you can (so every line shows), and the library closed for `send-alert.png`. For `send-log.png`, send a few macros first (Send now, a hotkey, the quick menu), one refused or stopped, one held while typing in chat, and a hotkey pressed twice quickly.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
 | 2 | `chat-result.png` | The game's chat box right after sending a multi-line macro, showing two or three lines in different channels (e.g. squad, party, map). | README | Captured (2026-11-25), retake |
 | 15 | `send-alert.png` | A Nexus alert on screen from a hotkey that couldn't send, with the error window it also opens. Easiest: give two macros that are both active here the same hotkey, then press it with the library closed. | Safety and troubleshooting | Needed |
-| 64 | `chat-wait-box.png` | With **Wait until I've finished typing in chat** ticked: the small waiting box near the top centre with `"Say hello": sends in 2 s` and **Cancel**, right after you closed chat (a macro picked in the quick menu while you were typing). The game's chat area visible below it, if it fits. | Sending macros | Needed |
 | 57 | `send-log.png` | The **Send log** window after a few sends: rows newest first with the time, macro, **Send now** / **Hotkey** (its key in grey) / **Quick menu**, the channels, and the results: two or three **Sent** (green), one **Refused** or **Failed** (yellow or red, with its reason, e.g. Escape pressed while sending), and one **Ignored x2** (grey, a hotkey pressed twice quickly), and one **Sent** with "(Waited N s for chat.)" (a macro held while typing). The library's toolbar with its **Send log** button behind it, if it fits. | Sending macros | Needed |
 | 112 | `send-log-scheduled.png` | With **Advanced options** off (the same with it on): the **Send log** after a few turns of a scheduled macro set to every 1 minute: **Scheduled box, Start** and **Scheduled box** (green, Sent), one **Skipped** (grey), one **Missed x2** (yellow) and one **Cancelled** (grey). Crop to the window. | Scheduled macros | Needed |
 
 ### 6. The quick menu
 
-What's left needs the game: a macro with a note in a folder for `quick-menu.png`, and keys set for this addon in Nexus > Options > Keybinds for `chain-keybinds.png`.
+What's left needs Nexus: keys set for this addon in Nexus > Options > Keybinds for `chain-keybinds.png`.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 3 | `quick-menu.png` | The quick menu open from right-clicking the chat bubble icon: the empty search box at the top, nested folders under it, and the mouse over a macro (one with a note) so its note and line preview show. | README, Quick start guide, Sending macros | Captured (2026-11-25), retake |
 | 93 | `chain-keybinds.png` | Nexus > Options > Keybinds, this addon's whole list: the library, the settings, the quick menu, **Show/hide on-screen buttons**, **Chained macros: previous step** and **Chained macros: next step**, with keys set for the quick menu and the chain steps (added 2026-12-17; the whole list since 2026-12-27, so other pages can use it). Crop to the addon's keybinds. | Chained macros | Needed |
 
 ### 7. Import and export
@@ -188,7 +186,6 @@ its row in the list moves to Done.
 | Image | What to change | Noted |
 |---|---|---|
 | `chat-result.png` | The middle line is the game's red "No one hears you." because nobody was near for the **Say** line. Retake with someone nearby, or with a macro whose lines go to Party and Squad, so every line shows as sent. | 2026-11-25 |
-| `quick-menu.png` | No line preview shows: retake with the mouse resting over a macro (e.g. **Two channels**, given a short note first) so its note (in grey) and lines appear next to the menu, as the row asks. The search box's hint was also cut off ("Search (Enter sends the f..."); since 2026-12-02 it reads "Search (arrows pick, Enter sends)" and the box is as wide as the hint, so retake with a build from then on. | 2026-11-25 |
 
 ## Clips
 
@@ -348,3 +345,7 @@ its row goes back to **Needed** in the list above.
 | 134 | `restore-confirm.png` | The question after **Restore...** on the Restore tab, before your library is replaced. Crop to the pop-up. | Backups and restore | Captured (2026-12-27) |
 | 141 | `licences.png` | The **Licences** window opened from the settings. | The macro library | Captured (2026-12-27) |
 | 124 | `share-code-paste.png` | With **Advanced options** off: the Import window after **Paste from clipboard** with a made-up share code, its preview, and the mouse over a macro to show its line. Crop to the window. | Share codes | Captured (2026-12-27) |
+| 64 | `chat-wait-box.png` | With **Wait until I've finished typing in chat** ticked and **Advanced options** off: the small waiting box with `"Guild hello": sends in 2 s` and **Cancel**, right after chat was closed (a macro picked in the quick menu while chat was open). Crop to the box. | Sending macros | Captured (2026-12-28) |
+| 147 | `error-window-send.png` | With **Advanced options** off: the error window after a send that was refused (**Send now** while the game's chat box is open): the error, "What you did", **OK** and **Copy to clipboard**, and under them **Check my setup** and **Send log** with their explanations. Crop to the window. | Safety and troubleshooting | Captured (2026-12-28) |
+| 148 | `overview-video.png` | The picture that links to the overview video (`docs/videos.md`, "The upload"), 1280 x 720: the library with a macro open, a play mark of our own over it, and the line "GW2 Chat Messages: see what it does". | README, wiki Home and Raidcore page (once the video is up), YouTube's thumbnail | Captured (2026-12-28) |
+| 3 | `quick-menu.png` | With **Advanced options** off: the menu from right-clicking the chat bubble icon, without Nexus' bar around it: the empty search box, **Favourites**, **Recently sent**, the folders with **Chains** and **Scheduled**, **Open macro library**, **Settings** and **Send log**, two folders open beside it, and the mouse over a macro with a note, so its note and lines show. | README, Raidcore page, Quick start guide, Sending macros | Captured (2026-12-28) |

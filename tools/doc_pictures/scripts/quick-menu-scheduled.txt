@@ -6,9 +6,9 @@ started "Squad advert"
 setting screen_buttons "[]"
 load
 wait 1000 # a press right after a box opens does not count
-click at 575 371 # Cancel, Missions tonight
+click "Cancel" nth 2 # Missions tonight, the second box
 wait 1000
-click at 705 531 # Cancel, Guild rally
+click "Cancel" nth 2 # Guild rally, now the second
 wait 300
 never "Missions tonight"
 never "Guild rally"
