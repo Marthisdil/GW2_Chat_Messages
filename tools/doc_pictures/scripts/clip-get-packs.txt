@@ -52,12 +52,9 @@ click "Import selected"
 move at 760 440
 expect "Added Official New"
 wait 1000
-caption "Show in library selects it. Close this window to see it."
+caption "Show in library takes you to your new macros"
 click "Show in library"
-wait 600
-click at 929 23 # its X
 move at 760 440
-never "Check for updates"
 expect "Show in Get packs"
 wait 2600
 stop
