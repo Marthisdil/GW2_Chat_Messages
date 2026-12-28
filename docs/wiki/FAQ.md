@@ -16,6 +16,10 @@ gear), then **Report a problem** or **Suggest a feature**. A form opens in the g
 in what it knows, shows you all of it, and opens GitHub's form in your browser for you to submit. You
 need a (free) GitHub account. See [Reporting a problem](Reporting-a-Problem).
 
+To talk about the addon on Discord, choose **Discord Post** in the same menu, or open
+[its post on the Raidcore Discord](https://discord.com/channels/410828272679518241/1580590791758323772).
+You need to be signed in to Discord and in the Raidcore server.
+
 ## Does the addon send reports or data by itself?
 
 No. A report only goes along when you fill in the form, click **Open it on GitHub** and submit it

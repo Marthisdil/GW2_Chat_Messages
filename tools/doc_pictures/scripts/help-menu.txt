@@ -11,4 +11,5 @@ wait 900
 pointer on
 expect "Suggest a feature"
 expect "FAQ"
+expect "Discord Post"
 shot help-menu.png at 50 40 1140 250

@@ -3080,20 +3080,25 @@ added by the owner the same day); all in `Ui.cpp`'s `DrawToolbar`.)*
 - **Where:** a **?** button at the end of the library window's toolbar, just before the settings
   gear (the gear stays last). A square button a frame high, like the gear, in the same wrapping
   row (`UiFont::Row`), so it moves to the next line with the gear when the window is narrow.
-  Its tooltip: "Help: report a problem, suggest a feature, or read the FAQ and the wiki."
+  Its tooltip: "Help: report a problem, suggest a feature, read the FAQ and the wiki, or open the
+  Discord post."
 - **The menu** (`##help_menu`, the pop-up style of **Import and export**: `BeginPopup` and
-  `MenuItem`, opened at the main window's ID level) has four entries:
+  `MenuItem`, opened at the main window's ID level) has five entries:
   1. **Report a problem** and
   2. **Suggest a feature** open the addon's own form (since 2026-12-23: "Reports from the game",
      below);
   3. **FAQ**: the wiki's FAQ page (`kFaqUrl`);
-  4. **Wiki**: the wiki's Home page (`kWikiUrl`).
-  The last two are built-in addresses, opened by `Storage::OpenWebPage` (`https://` only), with a
+  4. **Wiki**: the wiki's Home page (`kWikiUrl`);
+  5. **Discord Post** (owner, 2026-12-28): the addon's Community Addons post on the Raidcore Discord
+     (`kDiscordPostUrl`). A `discord.com/channels` address only opens for someone signed in and in
+     that server, and the tooltip says so. No invite link.
+  The last three are built-in addresses, opened by `Storage::OpenWebPage` (`https://` only), with a
   tooltip showing the address; nothing from the library, the settings or the game goes into them.
 - **Advanced options (owner, 2026-12-12):** **not** behind the box. It's help for everyone and
-  touches no input. The same four entries show with the box off (the default) and on.
+  touches no input. The same five entries show with the box off (the default) and on. **Discord
+  Post** (owner, 2026-12-28) is not behind it either.
 - **Saved files:** no change. **Render-thread budget:** one more button per frame (and its
-  tooltip while hovered); the menu's four items are drawn only while it's open.
+  tooltip while hovered); the menu's five items are drawn only while it's open.
 
 ## Reports from the game
 

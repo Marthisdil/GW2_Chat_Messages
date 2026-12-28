@@ -348,9 +348,11 @@ The buttons are in groups:
 - **Send log**: your last sends and what happened to each (see
   [Sending macros](Sending-Macros#send-log)).
 - **?** (Help): a menu with **Report a problem** and **Suggest a feature**, which open a form here
-  in the game (see [Reporting a problem](Reporting-a-Problem)), and links to the **FAQ** and the
-  **Wiki** (this wiki), which open in your web browser. In full screen, the browser opens behind the
-  game: switch to it with Alt+Tab.
+  in the game (see [Reporting a problem](Reporting-a-Problem)), and links to the **FAQ**, the
+  **Wiki** (this wiki) and **Discord Post**, which open in your web browser. **Discord Post** is
+  this addon's post in the Community Addons forum on the Raidcore Discord: you need to be signed
+  in to Discord and in that server. In full screen, the browser opens behind the game: switch to it
+  with Alt+Tab.
 - **The gear** (last): opens and closes the [Settings window](#settings).
 
 When the window is too narrow, the buttons that don't fit continue on the next line.

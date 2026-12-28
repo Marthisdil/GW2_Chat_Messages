@@ -83,6 +83,9 @@ chat for you, from a hotkey, a menu or a button.
 - **Reports from the game:** report a problem or suggest a feature from the library's **?** menu.
   The addon fills in what it knows, shows you all of it, and opens GitHub's form in your browser
   for you to check and submit. It never sends anything by itself.
+- **Discord:** talk about the addon in its
+  [Community Addons post on the Raidcore Discord](https://discord.com/channels/410828272679518241/1580590791758323772)
+  (you need to be in that server), also under **Discord Post** in the **?** menu.
 - **Backups:** copies of your library every few hours, days, weeks or months, as many as you
   choose, named with the date and time in UTC; a weekly safety copy if you leave them off. The
   Restore tab puts one back (with undo).
