@@ -416,7 +416,10 @@ namespace Checklist
             {
                 const std::string raw = Join(body);
                 check->Steps = SplitSteps(raw);
-                check->Hash = HashOf(check->Id + "\n" + check->Title + "\n" + raw);
+                // "[P1] Opening a box": the priority label isn't hashed, so marks survive it.
+                const std::string& name = check->Title;
+                const bool labelled = name.size() > 5 && StartsWith(name, "[P") && IsDigit(name[2]) && name.compare(3, 2, "] ") == 0;
+                check->Hash = HashOf(check->Id + "\n" + name.substr(labelled ? 5 : 0) + "\n" + raw);
                 // "**A1. Loading.** *(re-test, 2026-12-03: why)* ...": moved back from Done.
                 const size_t first = raw.find_first_not_of(" \t");
                 check->Retest = first != std::string::npos && raw.compare(first, 9, "*(re-test") == 0;
