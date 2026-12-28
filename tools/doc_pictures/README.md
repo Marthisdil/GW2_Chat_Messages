@@ -11,7 +11,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\doc_pictures\run.ps1 -
 
 Without `-Script` it runs them all. The results go to `build\doc_pictures\out\`. Look at them, then
 copy the good ones to `docs\images\` by hand (`docs/screenshots.md` says what each has to show). The
-clips' scripts start with `clip-` (`docs/videos.md`).
+clips' scripts start with `clip-` (`docs/videos.md`, which also says when a feature needs a new one and
+how to make it).
+
+Don't take the pictures of the scheduled macros' boxes from 23:00 to 00:20: their times run past midnight,
+and the scripts stop.
 
 It needs Visual Studio, `ffmpeg` on the PATH (for clips) and Nexus installed on the PC. Nothing is
 sent, and the player's files, clipboard, keyboard and the internet are out of its reach (the top

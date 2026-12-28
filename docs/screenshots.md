@@ -190,8 +190,8 @@ its row in the list moves to Done.
 ## Clips
 
 Short moving pictures (GIF) on the wiki pages, made by the picture tool; `docs/videos.md` has the plan
-behind them. A PR that changes a screen a clip shows runs its script again and replaces the file in
-`docs/images/` under the same name.
+behind them, and says when a new feature needs one ("When a feature needs a clip"). A PR that changes a
+screen a clip shows runs its script again and replaces the file in `docs/images/` under the same name.
 
 | Clip | Script | What it shows | Used in |
 |---|---|---|---|

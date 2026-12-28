@@ -286,9 +286,20 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   shows it and run those scripts again, also the moving ones ("Clips" in `docs/screenshots.md`;
   `docs/videos.md`). Plain pictures, **Advanced options** off unless the picture
   is about an option that needs them. Only what the tool can't show (the game's chat, the map,
-  Nexus' own windows, the clipboard, a send that worked) stays **Needed**, is added to "What you take in
+  Nexus' own windows, a send that worked) stays **Needed**, is added to "What you take in
   the game" in `docs/screenshots.md`, and is named to the owner. The PR body says "Pictures: ..." (made,
   left for the owner, or "no change").
+- **Say whether a feature needs a clip (owner, 2026-12-28):** for every new or clearly changed feature,
+  tell the owner, unasked, whether it needs a new clip or a new version of one, and why, by the test in
+  `docs/videos.md`, "When a feature needs a clip". Suggest the clip's name, wiki page, what it shows and
+  its length; make it once the owner agrees, in the same PR if it's still open. A suggestion with no
+  answer yet goes into "Suggested clips" there. Also say so when the overview video would now mislead. The
+  PR body says "Clips: ..." (made, made again, suggested, or "none needed"). The build or cleanup report
+  names the clips still open, next to the screenshots.
+- **Media check before every Rel release (owner, 2026-12-28):** in the release PR, go through the
+  changelog's new section and check that each feature a player sees has its pictures, and its clip if it
+  needs one, on the wiki, in the README and on the Raidcore listing. Tell the owner what's missing and
+  what's left on "What you take in the game". The PR body says "Media check: ...".
 - **Order of both lists (owner, 2026-11-27):** each file's "How this list is ordered" section
   has the rules; follow them for every new or moved check and picture. In short: in-game
   sessions are in four priority tiers (1 game input and sending, 2 your macros' safety and what
