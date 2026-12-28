@@ -56,31 +56,17 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run what's left, across the sessions: first the 8 checks the next release still waits for, then
-the other 155 in rounds, the most important first. Stop after any round: what's left matters less.
+order to run the 151 checks that are left, across the sessions: in rounds, the most important first. The next
+release waits for none of them. Stop after any round: what's left matters less.
 
-### Before the next release: 8 checks
+### Before the next release: nothing left
 
-The release has **Get packs**, the scheduled macros' sounds and the name box fix. Until it's out, only
-fixes go in. The full security audit starts once these have been run, and the pictures still to
-take in the game don't hold it up. These can hurt a player: a game that hangs, or a damaged library. Of the 14,
-A8, AW1, AW5, AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28). Run the rest in this order, which needs the fewest
-restarts.
+All 14 checks the next release waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
+`233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
+sounds, the name box fix and the **Discord Post** link. Until it's out, only fixes go in. The full security audit
+comes next, and the pictures still to take in the game don't hold it up.
 
-**Have ready:** a copy of the addon's folder; the build under test; administrator rights (AW8); a macro
-`Long` (A3) for L2.
-
-| Step | Checks | Good to know |
-|---|---|---|
-| 1 | AW9 | Do the unloading before the quitting: step 2 needs the game closed. |
-| 2 | AW8 | Blocks two web addresses for a while. Take them out again at the end. |
-| 3 | AW13, AW14 | In this order: AW14 uses AW13's folder. The game is closed once, to edit `macros.json`. |
-| 4 | AW15, AW16 | In this order. Delete AW5's copy of the pack first. |
-| 5 | AW19 | **Undo import** after AW16 leaves a folder with an update waiting: use that one. |
-| 6 | L2 | Delete `maps.json` while the addon is unloaded. |
-| 7 | L1 | Not one of the 8: a last look that keys, mouse and chat work as always. It's in [Done](#done-passed-checks). |
-
-### After the release: the other 155
+### After the release: 151 checks
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -88,14 +74,14 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | Round | Checks | Why here | Setup |
 |---|---|---|---|
 | **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP2, AP3, AQ20, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
-| **2. Your library and your private details** | R5, AI3, AW18, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
+| **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
 | **3. The rest of this release's new things, and the first run** | AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP1, AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU2, AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
-| **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, AI8, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. A Discord account in the Raidcore server for AI8. |
-| **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, AW17, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
-| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AW20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
+| **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
+| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
@@ -160,7 +146,8 @@ addon or the game does.
 **The owner's decision (2026-12-28):** a shorter round is enough before that release: A8, L2, AV12, AV26, AV27, AW1,
 AW5, AW8, AW9, AW13 to AW16 and AW19. The other 17 (AV22 to AV25, AV28, AV29, AW2 to AW4, AW6, AW7, AW10 to AW12,
 AW17, AW18 and AW20) moved to **Can wait**: [What to run next](#what-to-run-next). The first round the same day
-(`233e5e4`) passed A8, AV12, AV26, AV27, AW1 and AW5; L2, AW8, AW9, AW13 to AW16 and AW19 are left.
+(`233e5e4`) passed A8, AV12, AV26, AV27, AW1 and AW5; the second one (`cd8f408`) passed the other 8, and
+AW17, AW18, AW20 and AI8.
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -185,7 +172,7 @@ current build.
 | 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet | Can wait |
 | 2 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. All new (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28, in Done). AN11 skipped (no macro linked to a text file). | Can wait |
 | 3 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
-| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | L1 and L3 passed (`2ca43dd`, in Done). L2 to re-test (2026-12-26): downloads work differently inside. | Before |
+| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | Done: L1 and L3 passed (`2ca43dd`), L2 again (`cd8f408`, 2026-12-28). | Done |
 | 5 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
 | 6 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
 | 7 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
@@ -200,19 +187,19 @@ current build.
 | 16 | P. Search box | 1 | A3, F1. | Done: P1 to P6, P8 and P9 passed (`2ca43dd`), P7 and P10 again (`233e5e4`, 2026-12-28). | Done |
 | 17 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 18 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 19 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. All new (2026-12-26). | AW1 to AW7 and AW10 to AW12 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet | AW8, AW9, AW13 to AW16 and AW19: Before. The rest: Can wait |
-| 20 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
-| 21 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
-| 22 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R4, R6 and R8 passed (`2ca43dd`, in Done). R5 is due again (2026-12-27): an open library comes in front after a restore. R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
-| 23 | J. Import and export | 2 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. J16 (lines in the preview) is new (2026-12-26). | Can wait |
-| 24 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W2 to W5 passed (`b07d110`, `2ca43dd`, `8f37fc8`), in Done. W1 to re-test (2026-12-26): the welcome has a new line about Get packs. | Can wait |
-| 25 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V11 (new, 2026-12-26): a macro with a `★`. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V11 not run yet. V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
-| 26 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
-| 27 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
-| 28 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
+| 19 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
+| 20 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
+| 21 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R4, R6 and R8 passed (`2ca43dd`, in Done). R5 is due again (2026-12-27): an open library comes in front after a restore. R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
+| 22 | J. Import and export | 2 | A3, F1. J2, J7, J10: Advanced options on. J12: Blish HUD with Chat Shorts macros (or a copy of its `macros.db`). J9: a local build for the Copy buttons (or type the commands). J14, J15: Discord or Notepad, a chain (the example one), J15's last part Advanced options on. | J1 to J8, J10, J11 and J13 passed (`2ca43dd`, in Done). J12 passed its re-test (`24b8ded`). J9 (crafted files): the owner asked for a Copy button for each command (2026-12-13); they're in (the In-game tests window shows a **Copy** button for each command, since 2026-12-13; X11 passed). The owner's 2026-12-18 report (with `05e35d1`) asked for them again, so they weren't seen: to find out why. **J9 failed again with `8f37fc8`** (2026-12-19): the owner asked for each **Copy** button under the step it belongs to instead of all at the bottom, in every check with commands. Built 2026-12-23: J9 needs running again with a build that has it. J14 and J15 (share codes, new 2026-12-22) not run yet. J16 (lines in the preview) is new (2026-12-26). | Can wait |
+| 23 | W. First-run welcome, tour and What's new | 2 | A copy of the addon folder (W renames it). W4: a test build with a changelog section. | W2 to W5 passed (`b07d110`, `2ca43dd`, `8f37fc8`), in Done. W1 to re-test (2026-12-26): the welcome has a new line about Get packs. | Can wait |
+| 24 | V. The macro editor layout | 2 | A3, F1 (`Say` on Ctrl+F1). V5: Advanced options on. V6: nothing more. V7 (new, 2026-11-30): the trash bin on. V8 (new, 2026-12-01): a macro with 3 lines. V9 (new, 2026-12-02): nothing more. V10 (new, 2026-12-10): a keyboard with a number pad, the wiki's Editing macros page open; Advanced options off, then on. V11 (new, 2026-12-26): a macro with a `★`. V7's toolbar has a **Send log** button now (2026-12-02). | V1 to V6 and V8 passed (`2ca43dd`, in Done). V7 and V9 passed their re-test (`05e35d1`, 2026-12-18, in Done). V11 not run yet. V10 (Alt codes and pasting in the editor) needs a keyboard with a number pad: the owner's has none (2026-12-13, 2026-12-18, again 2026-12-19), so it stays open for someone who has one. | Can wait |
+| 25 | G. Quick menu | 2 | A3, F1. G2: a key for the quick menu. | G1, G4 to G6 passed (`2ca43dd`, in Done). G2 passed its re-test (`05e35d1`, 2026-12-18, in Done). G3 (action camera) skipped with `05e35d1` (2026-12-18). G7 (names with `##`) is new, not run yet. | Can wait |
+| 26 | AM. Quick menu window | 2 | A3's `Test` folder with a sub-folder, F1 (`Say` on Ctrl+F1), a key for the quick menu. AM3: AB's setting and a long macro. AM8: a waypoint to another map. AM10: many folders or session X's sample library, session M's text sizes. AM12: Advanced options on. AM14: session K's linked macro, Advanced options off. AM13: a text editor for `settings.json` with the game closed. All new (2026-12-16). | AM1 to AM3 and AM5 to AM13 passed (`05e35d1`, 2026-12-18, in Done; AM9: no key reached the game that shouldn't have; AM12 passed without its linked-macro part, kept open as **AM14**, not run yet). AM4 passed (`8f37fc8`, 2026-12-19, in Done; the first report's failure was a note box left focused). AM14 not run yet. | Can wait |
+| 27 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
+| 28 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. All new (2026-12-26). | Done: AW1 to AW7 and AW10 to AW12 passed (`233e5e4`), AW8, AW9 and AW13 to AW20 (`cd8f408`), all 2026-12-28. Two parts of AW17 can't be run yet (no pack has them). | Done |
 | 29 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 30 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 31 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. AI8: your Discord account, in the Raidcore server. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). AI8 to run (Discord Post). | Can wait |
+| 31 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`), AI8 (`cd8f408`, 2026-12-28), all in Done. AI3 to AI7 to run (the forms in the game). | Can wait |
 | 32 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on, and administrator rights (it edits the Windows `hosts` file for a while). | Not run yet | Can wait |
 | 33 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
@@ -466,18 +453,12 @@ then it does. Open the game's chat and type a message, pressing the step keys in
 doesn't move (whatever the keys type in the message is Nexus' and the game's business).
 Set the keys back to none afterwards if you like.
 
-### L. Final checks (before release: L2)
+### L. Final checks
 
-L1 and L3 passed (`2ca43dd`): their text is in [Done](#done-passed-checks). L1 is still
+Every L check passed (L1 and L3 with `2ca43dd`, L2 again with `cd8f408`): their text is in
+[Done](#done-passed-checks). L1 is still
 worth a quick look at the end of any play session with a new build: game input works as
 normal and no key feels stuck.
-
-**L2. Unloading.** *(re-test, 2026-12-26: downloads work differently inside)* Send `Long`
-and, while it's sending, unload the addon in Nexus > Addons: the game doesn't freeze and the unload
-finishes within about a second. Do the same right after sending `{map}` on a map that isn't looked
-up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's
-there. Then unload and load it about five times with nothing sending (SEC-036): each unload
-finishes at once.
 
 ### AE. Characters the game shows
 
@@ -583,70 +564,6 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 
 Losing or damaging macros (saving, packs, imports, backups), and the screens every player meets: the
 first run, the editor and the quick menu.
-
-### AW. Get packs (before release: AW8, AW9, AW13 to AW16, AW19)
-
-New (2026-12-26). The **Get packs** window finds packs in the macro pack library. Keep a copy of the addon's
-folder first. Each pack you get counts in its public number of downloads, so one or two are enough. Run it
-with **Advanced options** off. AW13 to AW20 are about updating a pack. AW1 to AW7 and AW10 to AW12 passed
-(`233e5e4`): their text is in [Done](#done-passed-checks).
-
-**AW8. The pack library can't be reached.** *(rewritten 2026-12-28, before it was run: GW2 can't be played offline, so only
-the library's two addresses are blocked, as in I6)*
-- Close the game. Open Notepad as administrator, open `C:\Windows\System32\drivers\etc\hosts`, add these two lines at the
-  end and save: `0.0.0.0 marthisdil.github.io github.com` and `:: marthisdil.github.io github.com`. Then run
-  `ipconfig /flushdns` in PowerShell.
-- Start the game and open the window: it says why the list can't be loaded, and the game doesn't stop.
-- With the game running, take both lines out, save, run `ipconfig /flushdns` again and click **Try again**: the list comes.
-- Put the lines back, save, flush, and click **Get this pack**: the reason is in the details, not in the error window.
-- **Take both lines out again**, save and flush: GitHub doesn't open in your browser while they're there.
-
-**AW9. Closing in the middle.** Click **Get this pack** and close the window at once: no preview comes up later. Do
-it again and quit the game at once, and once more and unload the addon in Nexus: neither hangs.
-
-**AW13. Connect a folder.** Import version 1 of a small pack, whose file doesn't say what it is:
-[Visions of Eternity, version 1](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/visions-of-eternity-v1/visions-of-eternity.json).
-Rename its folder and move it into another folder under **Chains**. In Get packs, select the pack: "Your folder "..." looks like
-this pack", with the right folder. Click **Get this pack**: nothing is downloaded, and **Get a new copy** is next to **No**. Click
-**No**: a small **Connect** stays, also after a restart. Click it: the folder is connected, its details show whose it is, and the
-pack says you have the newest version (versions 1 and 2 of it are the same). No macro changed.
-
-**AW14. Update, with your own changes.** Quit the game. In `macros.json`, in that folder's `"pack"`, change `"version": 2` to `1`.
-Start the game. In the folder's chain change one message, delete one macro, add one of your own, and drag one to another
-place. Right-click the folder > **Check for updates**: the window opens at the pack, "1 of your 2 packs have a newer version" (the 2 is
-how many packs you have), and it has **Newer version**. Click **Update...**: only the deleted macro is listed, unticked ("you deleted it: stays gone"). Click
-**Update**: everything is as you left it, and the pack says you have the newest version. **Undo import**: it's version 1 again. Do
-it once more with the deleted macro ticked: it's back, and nothing else changed.
-
-**AW15. The update's rows.** Version 3 of Living World Season 2 changed some messages (2026-12-27). Delete the copy you got in
-AW5, if you have one. Import
-[version 2](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/living-world-season-2-v2/living-world-season-2.json)
-of it. In its chain **Dry Top**, change the message of **Sandstorm**, and give **Formup** a hotkey, a colour and another place in
-the chain. **Check for updates**, then **Update...**: ticked are **Formup**, **Locked chests** (new), **Chests** (taken out),
-**Time Out** and the two chains (their notes); **Sandstorm** is listed, unticked ("you changed it: yours stays"). Point at the rows: yours and the
-pack's lines show. Click **Update**: the ticked rows are done, and your **Sandstorm** is as you left it. **Formup** has the new
-message, and still your hotkey, colour and place. **Chests** is in the trash bin. **Undo import**, change the message of **Chests** too, and click
-**Update...** again: now **Chests** starts unticked, and it stays after **Update**.
-
-**AW16. The trash bin.** *Needs AW15's folder at version 2: **Undo import** first.* Tick a macro you had changed and update: the pack's is in its place and yours is in the
-bin. **Undo import**, turn the trash bin off, and tick it again: **Update** asks first and names it. **Cancel**: nothing happened.
-**Turn on the trash bin and update**: yours is in the bin, and the setting is on.
-
-**AW17. A chain, a box and a linked macro.** *Needs AW15's folder at version 2: **Undo import** first; for the link **Advanced options** on.*
-Add a macro of your own behind **Favor**, and link **Formup** to a text file. **Update...**: the linked macro starts
-unticked and says why. **Update**: your own macro is still behind **Favor**. *Can't be run yet, no pack has it (2026-12-27):* with a
-new order in the pack's chain, the chain takes the new order. An open box of a scheduled macro that's updated stays in its place, starts again and sends nothing.
-
-**AW18. The library can't be reached while updating.** *(rewritten 2026-12-28, before it was run: GW2 can't be played offline)*
-Do AW14's first steps again. Block the library's two addresses as in AW8. **Check for updates**, **Update...** and **Yes** (on a folder
-without a mark) each say why it doesn't work, the list from before stays, and nothing in your library changed. The game doesn't stop.
-Take the two lines out of `hosts` again and flush.
-
-**AW19. Updating while sending.** Send a macro with three lines and a wait between them, and click **Update** (AW14) before the last line: the macro is sent
-to its end, and nothing else is.
-
-**AW20. The update window's looks.** With the smallest and the biggest text size, in German and French: every text and button in **Update a
-pack**, and the third row in Get packs, can be read. With **Advanced options** on, AW14 works the same. With the window open, the frame rate is as with it closed.
 
 ### AU. Scheduled macros: the library
 
@@ -1109,6 +1026,12 @@ and its arrow fit, the toolbar wraps without a gap in front of a moved group, an
 its rows and its buttons fit. Take the tour from the options page: step 2 outlines the toolbar,
 **New** included.
 
+### AW. Get packs
+
+Every AW check passed (AW1 to AW7 and AW10 to AW12 with `233e5e4`, AW8, AW9 and AW13 to AW20 with `cd8f408`,
+2026-12-28): their text is in [Done](#done-passed-checks). Two parts of AW17 can't be run until a pack has them: a
+new order in a pack's chain, and an updated scheduled macro whose box is open.
+
 ### T. Saved files: older and newer versions
 
 Every T check passed (`2ca43dd`): their text is in [Done](#done-passed-checks).
@@ -1131,9 +1054,9 @@ Features many players use, and the Advanced options box with it off (the default
 
 ### AI. Help menu
 
-AI1 and AI2 passed (`107273f`): their text is in [Done](#done-passed-checks). AI3 to AI7 are new
+AI1 and AI2 passed (`107273f`), and AI8 (`cd8f408`): their text is in [Done](#done-passed-checks). AI3 to AI7 are new
 (2026-12-23): **Report a problem** and **Suggest a feature** open a form here in the game. You need a
-web browser and your GitHub account. AI8 (2026-12-28) needs your Discord account. **Never submit the issue** in these checks: close the page.
+web browser and your GitHub account. **Never submit the issue** in these checks: close the page.
 
 **AI3. The form shows everything.** *(new, 2026-12-23)* With **Advanced options** off, click **?** >
 **Report a problem**: a form opens in front, with **When it happened** filled in (your time and the
@@ -1173,12 +1096,6 @@ again: the yellow line goes.
 idea and why; the page opens as **Idea or request** with them and the version filled in. At the
 smallest and the biggest text size, and with the window made small, every box and button of both
 forms can be reached. In German, the forms' texts fit.
-
-**AI8. Discord Post.** *(new, 2026-12-28)* With **Advanced options** off, click **?** and hover
-**Discord Post** (the last entry): the tooltip says it opens this addon's Community Addons post on the
-Raidcore Discord, that you need to be signed in and in that server, and shows the address. Click it:
-your browser (or the Discord app, if your PC opens such links there) shows the addon's post. In full
-screen it opens behind the game: Alt+Tab. With **Advanced options** on, the entry is the same.
 
 ### H. Filters (where a macro is active)
 
@@ -1911,8 +1828,6 @@ Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system) 
 AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV28  AV29 (did the game hang or stutter?):
 AN11
 AQ12  AQ20 (did a step key send anything?):
-L2 (did the game freeze?):
-AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW13 (did a macro change?):  AW14 (was anything of yours changed or lost?):  AW15  AW16  AW17 (was anything sent?):  AW18  AW19 (what was sent?):  AW20 (language and text size of anything cut off):
 AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):
 R5  R7
@@ -1922,7 +1837,7 @@ V10 (any Alt code giving another character?):  V11 (at which width did a bar sho
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AO5
-AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7  AI8
+AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
@@ -2290,6 +2205,18 @@ under their old names, and start again: your own library, no examples added.
 | AW10 | Passed | `233e5e4` | Looks. |
 | AW11 | Passed | `233e5e4` | Advanced options on. |
 | AW12 | Passed | `233e5e4` | Frame rate. |
+| L2 | Passed after a re-test | `cd8f408` | Unloading while sending and after `{map}`, and five times in a row: no freeze. |
+| AW8 | Passed | `cd8f408` | The pack library can't be reached. |
+| AW9 | Passed | `cd8f408` | Closing in the middle. |
+| AW13 | Passed | `cd8f408` | Connect a folder. |
+| AW14 | Passed | `cd8f408` | Update, with your own changes. |
+| AW15 | Passed | `cd8f408` | The update's rows. |
+| AW16 | Passed | `cd8f408` | The trash bin. |
+| AW17 | Passed, two parts can't be run | `cd8f408` | A chain and a linked macro. No pack has a new order in a chain or a scheduled macro yet. |
+| AW18 | Passed | `cd8f408` | The library can't be reached while updating. |
+| AW19 | Passed | `cd8f408` | Updating while sending. |
+| AW20 | Passed | `cd8f408` | The update window's looks. |
+| AI8 | Passed | `cd8f408` | Discord Post. |
 
 **A4. The line editor.** On `Two`:
 - *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
@@ -3934,3 +3861,72 @@ one) can be got with the box off too: its macros are blocked until it's on.
 
 **AW12. Frame rate.** With the window open and a pack selected, scroll the list and type in the search box: the frame rate is
 the same as with the window closed.
+
+**L2. Unloading.** Send `Long`
+and, while it's sending, unload the addon in Nexus > Addons: the game doesn't freeze and the unload
+finishes within about a second. Do the same right after sending `{map}` on a map that isn't looked
+up yet (delete `maps.json` first): done within a few seconds. Load the addon again: everything's
+there. Then unload and load it about five times with nothing sending (SEC-036): each unload
+finishes at once.
+
+**AW8. The pack library can't be reached.**
+- Close the game. Open Notepad as administrator, open `C:\Windows\System32\drivers\etc\hosts`, add these two lines at the
+  end and save: `0.0.0.0 marthisdil.github.io github.com` and `:: marthisdil.github.io github.com`. Then run
+  `ipconfig /flushdns` in PowerShell.
+- Start the game and open the window: it says why the list can't be loaded, and the game doesn't stop.
+- With the game running, take both lines out, save, run `ipconfig /flushdns` again and click **Try again**: the list comes.
+- Put the lines back, save, flush, and click **Get this pack**: the reason is in the details, not in the error window.
+- **Take both lines out again**, save and flush: GitHub doesn't open in your browser while they're there.
+
+**AW9. Closing in the middle.** Click **Get this pack** and close the window at once: no preview comes up later. Do
+it again and quit the game at once, and once more and unload the addon in Nexus: neither hangs.
+
+**AW13. Connect a folder.** Import version 1 of a small pack, whose file doesn't say what it is:
+[Visions of Eternity, version 1](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/visions-of-eternity-v1/visions-of-eternity.json).
+Rename its folder and move it into another folder under **Chains**. In Get packs, select the pack: "Your folder "..." looks like
+this pack", with the right folder. Click **Get this pack**: nothing is downloaded, and **Get a new copy** is next to **No**. Click
+**No**: a small **Connect** stays, also after a restart. Click it: the folder is connected, its details show whose it is, and the
+pack says you have the newest version (versions 1 and 2 of it are the same). No macro changed.
+
+**AW14. Update, with your own changes.** Quit the game. In `macros.json`, in that folder's `"pack"`, change `"version": 2` to `1`.
+Start the game. In the folder's chain change one message, delete one macro, add one of your own, and drag one to another
+place. Right-click the folder > **Check for updates**: the window opens at the pack, "1 of your 2 packs have a newer version" (the 2 is
+how many packs you have), and it has **Newer version**. Click **Update...**: only the deleted macro is listed, unticked ("you deleted it: stays gone"). Click
+**Update**: everything is as you left it, and the pack says you have the newest version. **Undo import**: it's version 1 again. Do
+it once more with the deleted macro ticked: it's back, and nothing else changed.
+
+**AW15. The update's rows.** Version 3 of Living World Season 2 changed some messages (2026-12-27). Delete the copy you got in
+AW5, if you have one. Import
+[version 2](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/living-world-season-2-v2/living-world-season-2.json)
+of it. In its chain **Dry Top**, change the message of **Sandstorm**, and give **Formup** a hotkey, a colour and another place in
+the chain. **Check for updates**, then **Update...**: ticked are **Formup**, **Locked chests** (new), **Chests** (taken out),
+**Time Out** and the two chains (their notes); **Sandstorm** is listed, unticked ("you changed it: yours stays"). Point at the rows: yours and the
+pack's lines show. Click **Update**: the ticked rows are done, and your **Sandstorm** is as you left it. **Formup** has the new
+message, and still your hotkey, colour and place. **Chests** is in the trash bin. **Undo import**, change the message of **Chests** too, and click
+**Update...** again: now **Chests** starts unticked, and it stays after **Update**.
+
+**AW16. The trash bin.** *Needs AW15's folder at version 2: **Undo import** first.* Tick a macro you had changed and update: the pack's is in its place and yours is in the
+bin. **Undo import**, turn the trash bin off, and tick it again: **Update** asks first and names it. **Cancel**: nothing happened.
+**Turn on the trash bin and update**: yours is in the bin, and the setting is on.
+
+**AW17. A chain, a box and a linked macro.** *Needs AW15's folder at version 2: **Undo import** first; for the link **Advanced options** on.*
+Add a macro of your own behind **Favor**, and link **Formup** to a text file. **Update...**: the linked macro starts
+unticked and says why. **Update**: your own macro is still behind **Favor**. *Can't be run yet, no pack has it (2026-12-27):* with a
+new order in the pack's chain, the chain takes the new order. An open box of a scheduled macro that's updated stays in its place, starts again and sends nothing.
+
+**AW18. The library can't be reached while updating.**
+Do AW14's first steps again. Block the library's two addresses as in AW8. **Check for updates**, **Update...** and **Yes** (on a folder
+without a mark) each say why it doesn't work, the list from before stays, and nothing in your library changed. The game doesn't stop.
+Take the two lines out of `hosts` again and flush.
+
+**AW19. Updating while sending.** Send a macro with three lines and a wait between them, and click **Update** (AW14) before the last line: the macro is sent
+to its end, and nothing else is.
+
+**AW20. The update window's looks.** With the smallest and the biggest text size, in German and French: every text and button in **Update a
+pack**, and the third row in Get packs, can be read. With **Advanced options** on, AW14 works the same. With the window open, the frame rate is as with it closed.
+
+**AI8. Discord Post.** With **Advanced options** off, click **?** and hover
+**Discord Post** (the last entry): the tooltip says it opens this addon's Community Addons post on the
+Raidcore Discord, that you need to be signed in and in that server, and shows the address. Click it:
+your browser (or the Discord app, if your PC opens such links there) shows the addon's post. In full
+screen it opens behind the game: Alt+Tab. With **Advanced options** on, the entry is the same.
