@@ -87,6 +87,8 @@ Examples
 
 ## Folders and macros
 
+![Clip: a new folder is made, a macro is dragged into it, it gets a colour, and the search finds macros](../images/clip-organise.gif)
+
 - Folders can be nested up to **6 levels** deep, for example *Raids › Wing 3 › Escort*. Macros can
   sit in any folder, or at the top level.
 - Names are up to 100 characters (fewer with accents or symbols, which take more room). Two items in the same folder can't have the same name.
