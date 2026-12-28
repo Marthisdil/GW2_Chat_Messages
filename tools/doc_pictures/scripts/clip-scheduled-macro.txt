@@ -1,0 +1,64 @@
+# docs/videos.md: the clip on the wiki's Scheduled macros page. Takes up to two minutes: the box really becomes due.
+# Can't be made from 23:00 to 00:20.
+screen 1440 900
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+move at 420 420
+
+record clip-scheduled-macro.gif
+caption "Click New, then Scheduled macro"
+wait 1000
+click "New"
+wait 400
+click "Scheduled macro"
+wait 400
+type "World boss"
+wait 300
+key enter
+wait 500
+caption "Choose when: every few minutes, or at a set time"
+view 288 62 672 400
+wait 800
+click "At a set time" partly
+move at 800 330
+wait 500
+caption "Type the time"
+click at 470 211 # the time
+key ctrl+a
+typetime 40
+key enter
+move at 800 330
+wait 900
+caption "Pick a channel and type your message"
+click "Current chann" partly
+wait 300
+click "Map" in "##Combo"
+wait 300
+click "Message"
+type "World boss up now, join us!"
+wait 700
+caption "Open box turns the schedule on. Nothing is sent."
+click "Open box"
+wait 1100
+pause
+open library
+move at 640 430
+view 340 170 600 # the box alone
+resume
+wait 2000
+pause
+waitfor "due " 125
+resume
+caption "When it's time, the box turns gold"
+wait 2500
+caption "Click Send, and it's typed into chat for you"
+move "Send"
+wait 2400
+stop
