@@ -166,6 +166,8 @@ them into chat for you, from a hotkey, a menu or a button.
 - **Check my setup** shows what the addon needs and what to do about anything missing.
 - **Report a problem** or **Suggest a feature** from the library's **?** menu. GitHub's form
   opens in your browser, filled in, for you to check and submit. Nothing is sent by itself.
+- **Discord Post** in the same menu opens the addon's
+  [Community Addons post on the Raidcore Discord](https://discord.com/channels/410828272679518241/1580590791758323772).
 - **Backups** on the schedule you choose, with restore (and a weekly safety copy while they're
   off).
 - **Getting going:** an Examples folder, a short tour, and **What's new** after updates.

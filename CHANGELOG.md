@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- **Discord Post** in the library's **?** menu opens this addon's Community Addons post on the Raidcore
+  Discord in your browser. You need to be signed in to Discord and in that server.
 - **Get packs.** Find ready-made macros and chains in the macro pack library and add them without leaving
   the game: callouts for meta events and world bosses, and packs from other players. Open it with
   **Import and export** > **Get packs...**, or right-click **Chains**.

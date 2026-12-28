@@ -966,6 +966,8 @@ namespace
     // The toolbar's Help (?) menu (docs/design.md, "Help menu"): built-in addresses only.
     constexpr const char* kFaqUrl  = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki/FAQ";
     constexpr const char* kWikiUrl = "https://github.com/Marthisdil/GW2_Chat_Messages/wiki";
+    // The addon's post in the Community Addons forum on the Raidcore Discord.
+    constexpr const char* kDiscordPostUrl = "https://discord.com/channels/410828272679518241/1580590791758323772";
     bool s_ReportAsk   = false; // the question is up (until answered or closed)
     bool s_ReportFocus = false; // bring it forward once, when Copy was clicked
     // The error that was copied, for the report form: it may be gone from the queue by then.
@@ -12873,10 +12875,10 @@ namespace
         nextGroup(UiFont::ButtonWidth(T("Send log")));
         if (ImGui::Button(T("Send log"))) OpenSendLog();
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Your last sends and what happened to each: sent, or why not."));
-        // Help (?): links to the forms and the wiki, for everyone (not behind Advanced options).
+        // Help (?): links to the forms, the wiki and the Discord post, for everyone (not behind Advanced options).
         row.Next(ImGui::GetFrameHeight());
         if (ImGui::Button("?##help_menu", ImVec2(ImGui::GetFrameHeight(), 0.0f))) ImGui::OpenPopup("##help_menu");
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Help: report a problem, suggest a feature, or read the FAQ and the wiki."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Help: report a problem, suggest a feature, read the FAQ and the wiki, or open the Discord post."));
         if (ImGui::BeginPopup("##help_menu"))
         {
             const auto link = [](const char* aLabel, const char* aUrl, const char* aWhat)
@@ -12892,6 +12894,9 @@ namespace
                 ImGui::SetTooltip("%s", T("Opens a form here in the game for your idea.\nYou send it on GitHub in your browser."));
             link(T("FAQ"), kFaqUrl, T("Opens the wiki's FAQ in your browser:"));
             link(T("Wiki"), kWikiUrl, T("Opens the wiki's home page in your browser:"));
+            link(T("Discord Post"), kDiscordPostUrl,
+                 T("Opens this addon's Community Addons post on the Raidcore Discord\n"
+                   "in your browser. You need to be signed in and in that server:"));
             ImGui::EndPopup();
         }
         row.Next(ImGui::GetFrameHeight());
