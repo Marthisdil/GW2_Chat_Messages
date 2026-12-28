@@ -3263,6 +3263,10 @@ by `tests/ChecklistTests.cpp`; the windows are in `Ui.cpp`.)*
     say which list was used: a "List: in-game-tests.md, last changed ..." line under "Build:".
   - **Marks carry over:** they're kept by id with a hash of the text, however it was read. A check
     moved back as *(re-test)* has a new text, so an old Pass shows as changed and not as passed.
+  - **The priority label** in front of a check's name (`**AV1. [P1] Opening a box.**`, owner,
+    2026-12-28) shows as part of the title but is left out of the hash, so giving a check a label
+    or changing it keeps its mark. It's after the id so that a build without this rule still reads
+    the list.
 - **What's read from them.** Tests: the sessions under
   the "Priority" headings up to "Report template", each check's id, title and text, a session's
   "needs" from the Progress table, and the template. Screenshots: the rows not yet "Captured",

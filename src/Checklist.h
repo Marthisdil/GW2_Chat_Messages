@@ -53,7 +53,7 @@ namespace Checklist
         std::string Id;    // "A1", "J3b"
         std::string Title; // "Loading"
         std::vector<Step> Steps; // its text (SplitSteps)
-        std::string Hash;  // of its id, title and text as written
+        std::string Hash;  // of its id, title (without a "[P1] " label) and text as written
         bool        Retest = false; // its text starts with "*(re-test": it passed before and is due again
     };
 

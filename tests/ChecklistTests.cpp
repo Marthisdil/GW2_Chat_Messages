@@ -113,6 +113,17 @@ namespace
         CHECK(t2.Sessions[0].Checks[0].Hash != a.Checks[0].Hash);
         CHECK(t2.Sessions[0].Checks[1].Hash == a.Checks[1].Hash);
         CHECK(ParseTests(std::string(kTests)).Sessions[0].Checks[0].Hash == a.Checks[0].Hash);
+        // A priority label shows in the title but isn't part of the hash: marks stay.
+        std::string labelled = kTests;
+        labelled.replace(labelled.find("**A1. Loading."), 14, "**A1. [P2] Loading.");
+        const Tests t3 = ParseTests(labelled);
+        CHECK(t3.Sessions[0].Checks[0].Title == "[P2] Loading");
+        CHECK(t3.Sessions[0].Checks[0].Hash == a.Checks[0].Hash);
+        labelled.replace(labelled.find("[P2]"), 4, "[P1]");
+        CHECK(ParseTests(labelled).Sessions[0].Checks[0].Hash == a.Checks[0].Hash);
+        // Anything else in brackets is part of the title.
+        labelled.replace(labelled.find("[P1]"), 4, "[PC]");
+        CHECK(ParseTests(labelled).Sessions[0].Checks[0].Hash != a.Checks[0].Hash);
         // LF files read the same as CRLF ones.
         std::string lf;
         for (const char c : std::string(kTests))

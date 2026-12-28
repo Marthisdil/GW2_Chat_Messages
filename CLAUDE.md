@@ -306,7 +306,9 @@ same PR. A rule that must always hold, above all "Input safety", stays in this f
   every player sees, 3 everyday features, 4 looks, languages and rare cases), setup sessions
   first within a tier; letters and check ids never change (a new session takes the next letter,
   a new check the next number in its session), and the Progress table and report template
-  follow the same order. The checks themselves are ordered across the sessions in "What to run next"
+  follow the same order. Every open check is also labelled with its own priority after its id
+  (`**AV1. [P1] Name.**`, owner, 2026-12-28) and sorted by it within its session, P1 first,
+  except where a check needs another run first; a check moved to Done loses its label. The checks themselves are ordered across the sessions in "What to run next"
   at the top (owner, 2026-12-28: what the next release waits for, then rounds): every open check is
   in it once. Screenshots are grouped by area and setup (one sitting per group), in
   the order to take them; the `#` is a fixed id (`docs/screenshots.md` says the last one

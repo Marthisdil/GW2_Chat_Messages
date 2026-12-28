@@ -27,14 +27,27 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
   something up for others comes before them, then the rest by how many players it touches.
 - **[What to run next](#what-to-run-next)** orders the checks themselves, across the sessions. Every open check is in it
   once: keep it that way with each check added, moved back or passed.
+- **Every open check has its own priority (owner, 2026-12-28),** labelled after its id:
+  `**AV1. [P1] Opening a box.**`. A session's checks are in that order, P1 first.
+  - **P1:** a fault would disturb keys or mouse, stop a send, or send something you didn't click.
+  - **P2:** lose or damage macros, expose private details, or break what every player sees (the
+    first run, the editor, the quick menu).
+  - **P3:** break an everyday feature that you'd notice and could work around.
+  - **P4:** only looks, languages, rare cases or tools only in local builds.
+
+  A check takes the most urgent of what it sets out to test: a whole step about keys, mouse or
+  sending counts, a passing "and nothing is sent" doesn't. Checks that set up, or delete, what
+  others need stay in run order, so a check can sit above a more urgent one. The label isn't part
+  of the check's text to the In-game tests window: changing it keeps your mark.
 - **A session keeps its letter** (A to W, then X, Y, Z, AA...): reports, the Done table and
   `docs\testing results.txt` use the letters, so they never change. A new session takes the next
   letter and goes into its tier; a new check goes into the session of its feature, numbered
-  after the last one (B6, F10, ...), placed where it runs in that session.
+  after the last one (B6, F10, ...), labelled and placed by its priority.
 - **Its row in the Progress table** says its tier and what it needs from other sessions, and
   the report template lists its checks in the same order.
-- A check that passes moves to [Done](#done-passed-checks); one a change makes due again moves
-  back to its session and the Progress table.
+- A check that passes moves to [Done](#done-passed-checks), without its priority label (the ones
+  moved before 2026-12-28 never had one); one a change makes due again moves back to its session,
+  labelled, and to the Progress table.
 - **Passed, then due again (owner, 2026-12-02):** a check that moves back from Done is labelled
   right after its title: `**A1. Loading.** *(re-test, YYYY-MM-DD: what changed)* ...`. The
   In-game tests window shows it with a yellow **Re-test** tag, and its old Pass shows as changed.
@@ -273,18 +286,18 @@ over midnight or a clock change isn't needed in game: the unit tests cover them.
 **Setup:** in **Scheduled**, `Advert`: one line to `/party` (or `/squad`), **Repeating**, **Every** 1
 minute, nothing else ticked. `Rally`: a line to `/party` and a note, **At a set time**.
 
-**AV1. Opening a box.** Select `Advert`: its editor's header has **Open box**, and so has its
+**AV1. [P1] Opening a box.** Select `Advert`: its editor's header has **Open box**, and so has its
 right-click menu. Click it: a small box appears near the middle of the screen, a plain border, `Advert`,
 "Every 1 min", **Start** and **Cancel**. **Nothing was sent.** Click **Open box** again: no second box, its border
 pulses. A macro whose schedule is "not set" (copy one in from the library) has **Open box** greyed, with the reason in its
 tooltip. Drag the box by its grip and by its title: it moves, and can't leave the screen.
 
-**AV2. Start, the countdown and Send.** Click **Start**: the line is in chat once, and the box is
+**AV2. [P1] Start, the countdown and Send.** Click **Start**: the line is in chat once, and the box is
 small and says "next in 0:5x", counting down each second. At 0:00: its border pulses gold for about 5 seconds
 and stays gold, and there's a big gold **Send**. **Wait 10 seconds: nothing is sent.** Click **Send**: the line goes out
 once, and the box counts down to the next minute as counted from **Start**, not from your click.
 
-**AV3. Clicks that must not send.** With `Advert` due:
+**AV3. [P1] Clicks that must not send.** With `Advert` due:
 - hold the left (then the right) mouse button on the game world, turn the camera so the pointer is over
   **Send**, and let go: nothing is sent;
 - press on **Send**, move off it, let go: nothing is sent;
@@ -293,103 +306,103 @@ once, and the box counts down to the next minute as counted from **Start**, not 
 - walk, use skills and press Enter, Space and Tab with the pointer over the box: the game gets
   every key as usual, and the box does nothing.
 
-**AV4. Skip.** While it counts down, **Skip**: the countdown jumps to the next turn after, and
+**AV4. [P1] Skip.** While it counts down, **Skip**: the countdown jumps to the next turn after, and
 nothing is sent. When it's due, **Skip**: nothing is sent and it counts down. On `Rally` (**Every
 day**, a time an hour away) open the box: **Skip** moves it to "tomorrow". Set it to **Once**: no **Skip** before its time.
 
-**AV5. A turn you don't answer.** Leave `Advert` due for 3 minutes: it stays due with the newest time,
+**AV5. [P1] A turn you don't answer.** Leave `Advert` due for 3 minutes: it stays due with the newest time,
 nothing is sent, and the send log has one entry `Advert`, "Missed x2" or so, counting up. Set `Rally` to a
 time 2 minutes away, **Once**, open its box and don't answer (go on with other checks): 30 minutes after its time the box closes by itself, with one
 **Missed** entry and nothing sent.
 
-**AV6. A send that doesn't go out uses nothing up.** With **Stop after** 3 times on `Advert`, click
+**AV6. [P1] A send that doesn't go out uses nothing up.** With **Stop after** 3 times on `Advert`, click
 **Start** ("1/3"). When it's due ("2/3"): open the game's chat, type a letter and click **Send**: refused as for an on-screen
 button (an alert), and the box is still due with "2/3". Close chat, click **Send**: sent, and
 "3/3" next. After the third: "Done: 3 of 3" and **Start** again, which starts at 1/3.
 
-**AV7. Waiting for chat.** Tick **Wait until I've finished typing in chat**. With `Advert` due and
+**AV7. [P1] Waiting for chat.** Tick **Wait until I've finished typing in chat**. With `Advert` due and
 chat open, click **Send**: the waiting box shows and the scheduled box's buttons are faded. Close chat:
 it's sent, and only then the box counts down. Again, and click **Cancel** in the waiting box: nothing is
 sent and the box is still due. Once more, and with chat still open use **Cancel all...** (AV14): the waiting box
 goes too, and nothing is sent when chat closes.
 
-**AV8. Hours.** Set `Advert` to **Only between**, from 2 minutes from now for an hour, **Every day**. Open its box:
+**AV8. [P1] Hours.** Set `Advert` to **Only between**, from 2 minutes from now for an hour, **Every day**. Open its box:
 "Starts ..." with a greyed **Start**. When the hours begin: it pulses and **Start** can be clicked;
 nothing is sent. Click **Start**: sent, then turns come on whole minutes. Set the hours to have ended an hour ago: "tomorrow".
 
-**AV9. A set time.** `Rally` 2 minutes from now, **Every day**: its box says "At ..." with a greyed
+**AV9. [P1] A set time.** `Rally` 2 minutes from now, **Every day**: its box says "At ..." with a greyed
 **Send**. At the time: gold, **Send**; click it: sent, and the box says "tomorrow".
 
-**AV10. Restart.** `Advert` with the hours of AV8 and started, `Rally` waiting, and a third macro due
+**AV10. [P1] Restart.** `Advert` with the hours of AV8 and started, `Rally` waiting, and a third macro due
 or waiting without hours. Close the game and start it again: the three boxes are where they were;
 `Advert` goes on counting (no **Start** needed), the one without hours is back at **Start**, and **nothing is
 sent** at the start, on the character select or after a map change. A **Once** whose time passed while the game was closed is
 gone, with one **Missed** entry.
 
-**AV11. The right-click menu and hiding.** Right-click a box: **Hide until due**, **Lock**, **Open in the library**.
-**Lock**: the grip is gone and it can't be dragged; **Unlock**. **Hide until due** on a started `Advert`: it
-goes, comes back gold when it's due, and goes again after **Send**. While it's hidden, **Open box**
-shows it. **Show/hide on-screen buttons** (its key): all boxes go with the buttons; wait past a turn, show
-them again: it's due, and nothing was sent. During a loading screen no box shows.
-
-**AV13. Not set for this map.** Give `Advert` a filter for a mode you're not in. Its box says **Not
-set for this map** in yellow, with **Force Start**, then **Force Send**: both send here, once each. **Send now** in the library works as before. Clear the filter: the box
-says **Start** or **Send** again.
-
-**AV14. Cancel and Cancel all.** **Cancel** on a box: it's gone at once, with one **Cancelled** entry in the send log. With
-two boxes open, right-click **Scheduled** in the library > **Cancel all...**: it asks, **Cancel** keeps
-them, and the other button closes both. With none open it's greyed.
-
-**AV15. Changing the macro.** With `Advert` started: change its name, its line and its note: the box
-and its tooltip follow, and it goes on counting. Change its schedule: the box is back at **Start** with the new times, and the log
-says **Cancelled**. Delete it: the box closes; **Restore**: no box. Move `Rally` out of Scheduled with its box
-open: the box closes, and nothing is sent.
-
-**AV16. The quick menu and New > Button.** The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
+**AV16. [P1] The quick menu and New > Button.** The quick menu (its key, and the icon's right-click menu) has a green **Scheduled**
 row after **Chains**, with folders and each macro's schedule; an open one shows a tick and "next in ...". **A click opens
 its box and sends nothing**; on an open one the border pulses. Type `Adv` in the
 search box: it's under **Scheduled**; press Enter and the arrow keys: nothing is sent, opened or picked there. **New** > **Button** lists them:
 a pick opens the box and selects the macro.
 
-**AV17. The send log.** After the checks above: **Scheduled box, Start** and **Scheduled box** as the
-source of what you sent, and **Skipped**, **Missed** and **Cancelled** entries with the time they were due.
-
-**AV18. On-screen buttons and chains as before.** A button and a chain window still drag by the grip, lock,
+**AV18. [P1] On-screen buttons and chains as before.** A button and a chain window still drag by the grip, lock,
 send on a click and don't send after a camera drag that ends over them (AN and AQ in short: their
 window code is now shared with the boxes).
 
-**AV19. Advanced options on.** Tick **Advanced options**: AV1 and AV2 work the same. Link `Advert` to a text file
+**AV11. [P3] The right-click menu and hiding.** Right-click a box: **Hide until due**, **Lock**, **Open in the library**.
+**Lock**: the grip is gone and it can't be dragged; **Unlock**. **Hide until due** on a started `Advert`: it
+goes, comes back gold when it's due, and goes again after **Send**. While it's hidden, **Open box**
+shows it. **Show/hide on-screen buttons** (its key): all boxes go with the buttons; wait past a turn, show
+them again: it's due, and nothing was sent. During a loading screen no box shows.
+
+**AV13. [P3] Not set for this map.** Give `Advert` a filter for a mode you're not in. Its box says **Not
+set for this map** in yellow, with **Force Start**, then **Force Send**: both send here, once each. **Send now** in the library works as before. Clear the filter: the box
+says **Start** or **Send** again.
+
+**AV14. [P3] Cancel and Cancel all.** **Cancel** on a box: it's gone at once, with one **Cancelled** entry in the send log. With
+two boxes open, right-click **Scheduled** in the library > **Cancel all...**: it asks, **Cancel** keeps
+them, and the other button closes both. With none open it's greyed.
+
+**AV15. [P3] Changing the macro.** With `Advert` started: change its name, its line and its note: the box
+and its tooltip follow, and it goes on counting. Change its schedule: the box is back at **Start** with the new times, and the log
+says **Cancelled**. Delete it: the box closes; **Restore**: no box. Move `Rally` out of Scheduled with its box
+open: the box closes, and nothing is sent.
+
+**AV17. [P3] The send log.** After the checks above: **Scheduled box, Start** and **Scheduled box** as the
+source of what you sent, and **Skipped**, **Missed** and **Cancelled** entries with the time they were due.
+
+**AV19. [P3] Advanced options on.** Tick **Advanced options**: AV1 and AV2 work the same. Link `Advert` to a text file
 (session K) with its box open and untick the box: a click is refused with the reason, and the turn isn't used
 up. Tick it again and unlink it.
 
-**AV20. Looks.** Boxes in all states (Ready, waiting, due, not set for this map, done, a long name) at the smallest and the biggest
-text size, in German and French, with a 24-hour clock, and with Pie UI's colours if you have it: every text
-and button fits, **Send** is easy to read on gold, and the box doesn't jump sideways when its state changes.
-
-**AV21. Frame rate.** Three open boxes over the game, one due: no stutter each second, and the frame
+**AV21. [P3] Frame rate.** Three open boxes over the game, one due: no stutter each second, and the frame
 rate is the same as with the boxes closed.
 
-**AV22. A macro's own sound.** `Advert`'s **Schedule** section has **Play a sound when it's due**, "as in General", with
+**AV22. [P3] A macro's own sound.** `Advert`'s **Schedule** section has **Play a sound when it's due**, "as in General", with
 **Default (Chimes)**. General unticked: tick it on `Advert` and pick **Tada**: it's **Tada** when it's due, and `Rally` is silent.
 Untick `Advert` while its **Play** plays **Alarm**: it's silent at once.
 General ticked and `Advert` unticked: `Advert` is silent (its list is faded), and `Rally` plays **Chimes**. **Use General's**: "as in General" again. Change
 `Advert`'s sound while its box counts down: **the box goes on counting**, and nothing is sent.
 
-**AV23. Two at once.** `Advert` and `Rally` with different sounds, due in the same minute: one sound, not both. With **Alarm** on the
+**AV23. [P3] Two at once.** `Advert` and `Rally` with different sounds, due in the same minute: one sound, not both. With **Alarm** on the
 first and the second due a few seconds later: the second one takes its place.
 
-**AV24. The volume.** Drag **Volume** to 30% and click **Play**: quieter. At 0: **Play** is faded ("The volume is 0."), and a due box pulses
+**AV24. [P3] The volume.** Drag **Volume** to 30% and click **Play**: quieter. At 0: **Play** is faded ("The volume is 0."), and a due box pulses
 without a sound. Set it back. The game's own volume sliders change nothing; the game's volume in Windows' volume mixer does.
 
-**AV25. Kept and shared.** Restart the game: General's sound and volume and `Advert`'s **Tada** are as you left them. Export `Advert`
+**AV25. [P3] Kept and shared.** Restart the game: General's sound and volume and `Advert`'s **Tada** are as you left them. Export `Advert`
 and import it: the preview says "sound: Tada" beside its schedule, and the new macro has it. Then a missing one: with the game closed, change `"tada"` to `"file:horn.wav"` in
 that export (Notepad) and import it: the preview says "horn.wav, not on this PC" in yellow, the macro shows "horn.wav (not found)" in yellow
 with the reason on hover, and **Play** plays Windows' default sound. (Have no `horn.wav` in the `sounds` folder yet.)
 
-**AV28. A file that goes and comes back.** *(new, 2026-12-27)* With `horn.wav` picked, rename the file to `horn2.wav` and open the list: "horn.wav (not found)" in yellow, and
+**AV20. [P4] Looks.** Boxes in all states (Ready, waiting, due, not set for this map, done, a long name) at the smallest and the biggest
+text size, in German and French, with a 24-hour clock, and with Pie UI's colours if you have it: every text
+and button fits, **Send** is easy to read on gold, and the box doesn't jump sideways when its state changes.
+
+**AV28. [P4] A file that goes and comes back.** *(new, 2026-12-27)* With `horn.wav` picked, rename the file to `horn2.wav` and open the list: "horn.wav (not found)" in yellow, and
 **Play** plays Windows' default sound. Rename it to `HORN.WAV` and open the list: found again, the row is marked, and **Play** plays it.
 
-**AV29. Many files.** *(new, 2026-12-27)* Copy `horn.wav` until the folder has more than 200 files (select all, copy, paste). Opening the list and
+**AV29. [P4] Many files.** *(new, 2026-12-27)* Copy `horn.wav` until the folder has more than 200 files (select all, copy, paste). Opening the list and
 scrolling it costs no stutter, it ends with "Only the first 200 files are listed.", and with one from the middle picked it opens at that one. Click
 **Play** right after opening it: no wait you can notice. Then disable the addon in Nexus while the list is open: the game doesn't hang. Delete the copies.
 
@@ -402,7 +415,7 @@ button sends it, a folder's opens a window beside it with what's inside (`docs/d
 folder (with `Test > Inner` and a macro in it, as for AM), `Say`, `Two` and a long macro, and a
 key for **Show/hide on-screen buttons** in Nexus > Options > Keybinds (no key by default).
 
-**AN11. Advanced options on, and a blocked macro.** Tick **Advanced options**: AN1 to AN3 and
+**AN11. [P3] Advanced options on, and a blocked macro.** Tick **Advanced options**: AN1 to AN3 and
 AN6 look and work the same (the buttons aren't behind the box). With a macro linked to a text
 file (session K), show its button, then untick **Advanced options**: the button is greyed, the
 tooltip says why, and a click sends nothing; in a folder window the macro is greyed with
@@ -421,21 +434,7 @@ another map (AP7's way), the trash bin on, a key for **Show/hide on-screen butto
 **Open Chat Messages quick menu**, and a spare character's chat to read the lines (they go to
 Say).
 
-**AQ12. The quick menu's Chains row.** *(re-test, 2026-12-28: the row is only there where one of your chains
-is active)* First stand on a map that one of your chains is set for, or use `Meta`, whose other steps are active
-everywhere: with no chain active where you are, there's no **Chains** row. Open the quick menu with its key: after the folders a light
-blue **Chains** row; click it: it opens in place with `Trains` (a folder of chains, opens in
-place) and the chain row `Meta: 3/4 Step 3` in `Step 3`'s channel colour. Hover it: the chain
-tooltip with the line, the titles with "(you are here)" and "Click to send this step. It doesn't
-move the chain: use its on-screen window's Next." Click it: the line goes to Say, the menu
-closes, the step is still `3/4`. Do the same from the chat bubble's right-click menu: **Chains** is a
-sub-menu, and a click sends and closes it. With the current step set for another map (AQ8) but
-`Step 2` still active: the row is faded and a click does nothing. With every macro of `Meta` set
-for another map: `Meta` is gone from the menu, and with nothing else in Chains so is the **Chains**
-row. A chain isn't offered under Favourites or pinned (right-click its row: no pin menu). There
-is no **Prev** or **Next** in the menu.
-
-**AQ20. Keys for Prev and Next.** *(new, 2026-12-17)* In Nexus > Options > Keybinds, this addon's
+**AQ20. [P1] Keys for Prev and Next.** *(new, 2026-12-17)* In Nexus > Options > Keybinds, this addon's
 list has **Chained macros: previous step** and **Chained macros: next step**, next to each other,
 with no key. Set free keys for both (e.g. Ctrl+Shift+F3 and Ctrl+Shift+F4). With only `Meta`'s
 window shown, on `1/4`: press the next-step key: `2/4`, nothing is sent (no line in Say, nothing
@@ -452,6 +451,20 @@ two chain windows shown and press next-step before clicking either: neither move
 then it does. Open the game's chat and type a message, pressing the step keys in it: the chain
 doesn't move (whatever the keys type in the message is Nexus' and the game's business).
 Set the keys back to none afterwards if you like.
+
+**AQ12. [P2] The quick menu's Chains row.** *(re-test, 2026-12-28: the row is only there where one of your chains
+is active)* First stand on a map that one of your chains is set for, or use `Meta`, whose other steps are active
+everywhere: with no chain active where you are, there's no **Chains** row. Open the quick menu with its key: after the folders a light
+blue **Chains** row; click it: it opens in place with `Trains` (a folder of chains, opens in
+place) and the chain row `Meta: 3/4 Step 3` in `Step 3`'s channel colour. Hover it: the chain
+tooltip with the line, the titles with "(you are here)" and "Click to send this step. It doesn't
+move the chain: use its on-screen window's Next." Click it: the line goes to Say, the menu
+closes, the step is still `3/4`. Do the same from the chat bubble's right-click menu: **Chains** is a
+sub-menu, and a click sends and closes it. With the current step set for another map (AQ8) but
+`Step 2` still active: the row is faded and a click does nothing. With every macro of `Meta` set
+for another map: `Meta` is gone from the menu, and with nothing else in Chains so is the **Chains**
+row. A chain isn't offered under Favourites or pinned (right-click its row: no pin menu). There
+is no **Prev** or **Next** in the menu.
 
 ### L. Final checks
 
@@ -573,19 +586,19 @@ The boxes on the screen, the quick menu's Scheduled row and the sound are in ses
 closed here. **Nothing is ever sent by itself**: if anything is, that's a fail of the worst kind.
 Start with **Advanced options** off; AU17 runs it on.
 
-**AU1. A backup first.** With the game closed, copy the whole
+**AU1. [P2] A backup first.** With the game closed, copy the whole
 `<GW2>\addons\GW2_Chat_Messages` folder somewhere safe (or, in the game, gear > Backups > **Back up
 now**). Do this before anything else: as soon as something is in **Scheduled**, the release before
 scheduled macros (2026.12.24.1435) opens this library **read-only**. AU13 says how to go back.
 
-**AU2. The Scheduled node.** Under **Chains**, just above **Trash bin**: **Scheduled (0)** in light
+**AU2. [P3] The Scheduled node.** Under **Chains**, just above **Trash bin**: **Scheduled (0)** in light
 green. Hover it: a tooltip says what it is. Click it: the details pane explains scheduled macros,
 says "Contains 0 scheduled macro(s)" and has **New scheduled macro** and **New folder**, but no
 Rename or Delete. It can't be dragged. Right-click it: **New scheduled macro**, **New folder**,
 **Expand all inside**, **Collapse all inside** and a greyed **Cancel all...** only (and **Sort contents
 A-Z** with **Arrange the library by hand** ticked).
 
-**AU3. Making them.** **New** > **Scheduled macro** with nothing selected: the pop-up says "New
+**AU3. [P3] Making them.** **New** > **Scheduled macro** with nothing selected: the pop-up says "New
 scheduled macro title:"; name it `Advert`: it's in **Scheduled**, which is now **Scheduled (1)**, open,
 and its row ends with "every 15 min" in grey. Make a folder `Guild` in **Scheduled**, select it, and
 **New** > **Scheduled macro** `Rally`: it's inside `Guild`. With `Guild` selected **New** > **Macro**
@@ -594,7 +607,25 @@ and **New** > **Folder** go into it too, and the grey "New items go into:" line 
 macro**: at the top of **Scheduled**. A second `Advert` there is refused. Give each a line to
 `/party`; delete the extra ones.
 
-**AU4. A repeating schedule.** Select `Rally`. The first section, above its lines, is **Schedule:
+**AU6. [P1] Moving in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto **Scheduled**: a
+pop-up "Move it to Scheduled?" lists what it loses (its hotkey Ctrl+F1, its favourite mark, its
+on-screen button). **Cancel**: nothing changes. Drag it again, **Move**: it's in **Scheduled** with
+"every 15 min", no hotkey, no `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends
+nothing**. Drag it back to `Test`: a pop-up "Move it out of Scheduled?" says its schedule is removed.
+**Move**: no schedule in its row, and no hotkey (give it Ctrl+F1, Favourite and its button again).
+Then the same with the right-click menu: **Move to Scheduled...** opens a window with **Scheduled**
+already picked and the same loss lines above **Move**, with no second question. **Move to...** on a
+scheduled macro lists the library and **Scheduled**. **Move to chain...** on `Rally` says its schedule
+goes; **Cancel**.
+
+**AU10. [P1] Sending and preview.** **Send now** on `Rally` sends its line and **Preview** shows it, as for
+any macro; its schedule doesn't change. The quick menu's **Recently sent** lists it as
+`Rally  (Scheduled > Guild)`: a click sends it, and right-clicking it there doesn't offer **Pin to
+Favourites** (nor for a chain's macro). Move AD's macro with **Send one line at random** into
+**Scheduled**: it keeps the box, and one line goes each time. Leave the game running for 20 minutes
+with `Advert` on every 15 minutes and its box closed: **nothing is sent and nothing opens**.
+
+**AU4. [P3] A repeating schedule.** Select `Rally`. The first section, above its lines, is **Schedule:
 every 15 minutes**. **Repeating** is picked. Then:
 - type 20 in **Every**: the header, the line in words and the row in the tree follow at once;
 - pick **hours**: it becomes 1; type 30: it stops at 24; pick **minutes** and set 15 again;
@@ -606,7 +637,7 @@ every 15 minutes**. **Repeating** is picked. Then:
 - fold the section, select `Advert` and come back: it's still folded, and the header still says
   the schedule. Open it again.
 
-**AU5. A set time, and wrong times.** On `Advert` pick **At a set time**: a time and **Days** show.
+**AU5. [P3] A set time, and wrong times.** On `Advert` pick **At a set time**: a time and **Days** show.
 Type `19:15`, then click elsewhere: it's shown as Windows shows times (`7:15 pm` or `19:15`). Try
 `7pm`, `1930` and `19.30`: taken. Type `7:75 pm`, then `abc`, then empty the box: the text is red,
 and a red line says it isn't a time and which time stays. Click elsewhere: it's still red. Select
@@ -614,61 +645,7 @@ and a red line says it isn't a time and which time stays. Click elsewhere: it's 
 the same: red, "The two times can't be the same."; change the other one, and both are used. Pick **Repeating** on `Advert` and then **At a set
 time** again: its time is still there.
 
-**AU6. Moving in and out.** Drag `Say` (hotkey, favourite, on-screen button) onto **Scheduled**: a
-pop-up "Move it to Scheduled?" lists what it loses (its hotkey Ctrl+F1, its favourite mark, its
-on-screen button). **Cancel**: nothing changes. Drag it again, **Move**: it's in **Scheduled** with
-"every 15 min", no hotkey, no `*`, its on-screen button is gone, and **Ctrl+F1 in the game sends
-nothing**. Drag it back to `Test`: a pop-up "Move it out of Scheduled?" says its schedule is removed.
-**Move**: no schedule in its row, and no hotkey (give it Ctrl+F1, Favourite and its button again).
-Then the same with the right-click menu: **Move to Scheduled...** opens a window with **Scheduled**
-already picked and the same loss lines above **Move**, with no second question. **Move to...** on a
-scheduled macro lists the library and **Scheduled**. **Move to chain...** on `Rally` says its schedule
-goes; **Cancel**.
-
-**AU7. Copies.** Right-click `Two` > **Copy to Scheduled...** > **Copy**: `Two` stays where it is and
-the copy is in **Scheduled**, every 15 minutes. **Duplicate** on `Rally`: `Rally (2)` has the same
-schedule. **Copy to Scheduled...** on `Rally`, into the top: that copy has it too. **Copy to
-chain...** on `Rally` into `Meta`: a yellow line says the copy has no schedule. Delete the copies.
-
-**AU8. Refused moves.** Drag `Test > Inner` onto **Scheduled**, `Meta` (a chain) onto **Scheduled**, and
-the folder `Guild` from Scheduled into the library: each is refused with a reason in the drag
-tooltip, and nothing moves. Folders in **Scheduled** go at most 6 deep.
-
-**AU9. Never a hotkey, favourite, pin or button.** `Rally`'s editor has a grey line "In Scheduled: no
-hotkey, cooldown, favourite or on-screen button." and no **Hotkey and favourite** section; its
-right-click menu and that of `Guild` have no **Favourite**; `Guild`'s details have no **Favourite**,
-**Pin to Favourites** or **Show a button on the screen**. In the quick menu they're only in its own
-**Scheduled** row, never among the library's folders (AV16).
-
-**AU10. Sending and preview.** **Send now** on `Rally` sends its line and **Preview** shows it, as for
-any macro; its schedule doesn't change. The quick menu's **Recently sent** lists it as
-`Rally  (Scheduled > Guild)`: a click sends it, and right-clicking it there doesn't offer **Pin to
-Favourites** (nor for a chain's macro). Move AD's macro with **Send one line at random** into
-**Scheduled**: it keeps the box, and one line goes each time. Leave the game running for 20 minutes
-with `Advert` on every 15 minutes and its box closed: **nothing is sent and nothing opens**.
-
-**AU11. Search and filters.** Type `Rally` in the library's search box: **Scheduled** and `Guild` open
-with it marked; a word from its line or note finds it too. Give `Guild` a filter (WvW only): in PvE
-it and `Rally` are dimmed, and with **Only active in...** ticked they're hidden. Clear both.
-
-**AU12. The trash bin.** Delete `Rally`: the bin shows `Rally  (scheduled)`, and its details say
-"Scheduled macro in the trash bin", its lines and its schedule. **Restore**: it's back in `Guild` with
-the same schedule. Delete `Rally`, then `Guild`; restore `Rally`: a pop-up offers **Recreate the
-folders** and **Put it at the top of Scheduled**; try the second. Restore `Guild`.
-
-**AU13. Saved, and read again.** Restart the game: **Scheduled**, its folder, macros and schedules are
-all back. With the game closed, `macros.json` says `"format": 3` and has a `"scheduled"` section; there's
-a `macros.json.v1.bak` or `macros.json.v2.bak` from before. Then, at the very end of this session (after
-AU14): delete everything in **Scheduled** and empty the trash bin: `macros.json` says `"format": 2`
-(or 1 without chains) and has no `"scheduled"`, and release 2026.12.24.1435 can edit it again.
-
-**AU14. The release before.** With something in **Scheduled**, close the game and put release
-2026.12.24.1435's DLL in place: the library window says the macros are **read-only** (saved by a newer
-version), they still send, and an edit isn't saved: `macros.json` still has its `"scheduled"` section
-after closing the game. **Back up now** makes a copy as it is, and **Restore...** is refused. Put this
-build back: everything is there and editable.
-
-**AU15. Export, import and share codes.** **Export some...**: a **Scheduled** heading with `Guild` and
+**AU15. [P2] Export, import and share codes.** **Export some...**: a **Scheduled** heading with `Guild` and
 `Advert`; tick only `Guild`, save it, and import that file: the preview has a **Scheduled** heading,
 each macro with its schedule and "your local time" where it has times. Import it: `Guild (2)` is in
 **Scheduled**, whatever folder was picked; a taken name's list has no **Merge**. **Undo import**.
@@ -678,20 +655,56 @@ import it: the macro comes in, its **Schedule** section says in yellow that this
 that kind. Change it to `"every_min": 0` with the kind `"every"` instead: a warning, and the macro
 comes in "not set". Undo both.
 
-**AU16. The order.** Sorted A-Z (the default), scheduled folders come first, then macros, A-Z. With
+**AU12. [P2] The trash bin.** Delete `Rally`: the bin shows `Rally  (scheduled)`, and its details say
+"Scheduled macro in the trash bin", its lines and its schedule. **Restore**: it's back in `Guild` with
+the same schedule. Delete `Rally`, then `Guild`; restore `Rally`: a pop-up offers **Recreate the
+folders** and **Put it at the top of Scheduled**; try the second. Restore `Guild`.
+
+**AU14. [P2] The release before.** With something in **Scheduled**, close the game and put release
+2026.12.24.1435's DLL in place: the library window says the macros are **read-only** (saved by a newer
+version), they still send, and an edit isn't saved: `macros.json` still has its `"scheduled"` section
+after closing the game. **Back up now** makes a copy as it is, and **Restore...** is refused. Put this
+build back: everything is there and editable.
+
+**AU7. [P3] Copies.** Right-click `Two` > **Copy to Scheduled...** > **Copy**: `Two` stays where it is and
+the copy is in **Scheduled**, every 15 minutes. **Duplicate** on `Rally`: `Rally (2)` has the same
+schedule. **Copy to Scheduled...** on `Rally`, into the top: that copy has it too. **Copy to
+chain...** on `Rally` into `Meta`: a yellow line says the copy has no schedule. Delete the copies.
+
+**AU8. [P3] Refused moves.** Drag `Test > Inner` onto **Scheduled**, `Meta` (a chain) onto **Scheduled**, and
+the folder `Guild` from Scheduled into the library: each is refused with a reason in the drag
+tooltip, and nothing moves. Folders in **Scheduled** go at most 6 deep.
+
+**AU9. [P3] Never a hotkey, favourite, pin or button.** `Rally`'s editor has a grey line "In Scheduled: no
+hotkey, cooldown, favourite or on-screen button." and no **Hotkey and favourite** section; its
+right-click menu and that of `Guild` have no **Favourite**; `Guild`'s details have no **Favourite**,
+**Pin to Favourites** or **Show a button on the screen**. In the quick menu they're only in its own
+**Scheduled** row, never among the library's folders (AV16).
+
+**AU11. [P3] Search and filters.** Type `Rally` in the library's search box: **Scheduled** and `Guild` open
+with it marked; a word from its line or note finds it too. Give `Guild` a filter (WvW only): in PvE
+it and `Rally` are dimmed, and with **Only active in...** ticked they're hidden. Clear both.
+
+**AU16. [P3] The order.** Sorted A-Z (the default), scheduled folders come first, then macros, A-Z. With
 **Arrange the library by hand** ticked they can be dragged into another order and moved up and down,
 and **Sort contents A-Z** sorts them.
 
-**AU17. Advanced options on.** Tick **Advanced options**: AU4 to AU6 work the same; `Rally`'s
+**AU17. [P3] Advanced options on.** Tick **Advanced options**: AU4 to AU6 work the same; `Rally`'s
 **Advanced** section has no cooldown row. Link `Rally` to a text file (session K) and edit the file:
 the lines follow, the schedule stays. Untick **Advanced options**: `Rally` is dimmed with "(advanced
 option)". Tick it again and unlink it.
 
-**AU18. Text size, 24 hours and languages.** At the smallest and the biggest text size: the Schedule
+**AU18. [P4] Text size, 24 hours and languages.** At the smallest and the biggest text size: the Schedule
 section's rows wrap and nothing is cut off, also in German; the pop-ups and the Move to Scheduled
 window fit. Set Windows to a 24-hour clock (Settings > Time & language > Language & region > Regional
 format) and reload the addon: times show as `19:30` in the section, the tree and the import preview.
 Set it back.
+
+**AU13. [P2] Saved, and read again.** Restart the game: **Scheduled**, its folder, macros and schedules are
+all back. With the game closed, `macros.json` says `"format": 3` and has a `"scheduled"` section; there's
+a `macros.json.v1.bak` or `macros.json.v2.bak` from before. Then, at the very end of this session (after
+AU14): delete everything in **Scheduled** and empty the trash bin: `macros.json` says `"format": 2`
+(or 1 without chains) and has no `"scheduled"`, and release 2026.12.24.1435 can edit it again.
 
 ### AP. Chained macros: the library
 
@@ -702,14 +715,14 @@ are session AQ (2026-12-16), so nothing here steps through a chain. Start with *
 folder (with `Test > Inner`), `Say` on Ctrl+F1 (F1), ticked as a favourite and with **Show a
 button on the screen** ticked, `Two`, and the trash bin on.
 
-**AP1. The Chains node.** Under the library's last row, just above **Scheduled** and **Trash bin**:
+**AP1. [P3] The Chains node.** Under the library's last row, just above **Scheduled** and **Trash bin**:
 **Chains (0)** in light blue. Hover it: a tooltip says what chains are. Click it: the details pane explains
 chains and has **New chain** and **New folder for chains**, but no Rename or Delete. It can't be
 dragged, and right-clicking it gives **New chain**, **New folder for chains**, **Expand all inside** and **Collapse all inside** only (and **Sort contents
 A-Z** with **Arrange the library by hand** ticked). **New** > **Chained macro** in the
 toolbar makes a chain too (session AQ1).
 
-**AP2. Making chains and folders.** Right-click **Chains** > **New chain**, name it `Meta`: it's
+**AP2. [P3] Making chains and folders.** Right-click **Chains** > **New chain**, name it `Meta`: it's
 under **Chains**, shown as `Meta  (chain, 0)`, and selected. Its details: "Chain with 0
 macro(s)...", a colour row, the filters and **New macro inside**, but no Favourite or on-screen
 button box. Click **New macro inside**, name it `Step 1`, give it a line to `/party`, and make
@@ -721,7 +734,7 @@ in `Meta`; with `Trains` selected, **New** > **Folder** puts the folder in `Trai
 of chains 6 deep: a chain fits in the 5th (level 6), but the 6th's right-click menu has **New
 chain inside** greyed. Delete the extra ones.
 
-**AP3. Moving a macro in (it loses its hotkey).** Drag `Say` onto `Meta`: a pop-up "Move it into
+**AP3. [P1] Moving a macro in (it loses its hotkey).** Drag `Say` onto `Meta`: a pop-up "Move it into
 the chain?" lists what it loses (its hotkey Ctrl+F1, its favourite mark, its on-screen button)
 and says moving it out doesn't bring them back. **Cancel**: nothing changes. Drag it again and
 click **Move**: `Say` is last in `Meta`, with no hotkey in its row, no `*`, its on-screen button
@@ -731,79 +744,7 @@ back without a hotkey (give it Ctrl+F1 again, tick Favourite and its button). Ri
 pick `Meta`: the same loss lines show above **Move**, and **Move** moves it with no second
 question. Move it back to `Test` with **Move to...** (the window lists the library and Chains).
 
-**AP4. Copy to chain and Make a chain from this folder.** Right-click `Two` > **Copy to
-chain...**, pick `Meta`, **Copy**: `Two` stays in `Test`, a copy is last in `Meta` (selected),
-and a line says so. Do it again: the copy is `Two (2)` and the line says why. Right-click `Test`
-> **Make a chain from this folder**: a chain `Test` appears at the top of Chains with a copy of
-every macro in `Test` and `Test > Inner`, in the library's order, none with a hotkey; the folder
-`Test` is unchanged. With no chains at all, **Move to chain...** and **Copy to chain...** are
-greyed with a tooltip saying how to make one.
-
-**AP5. The order and the editor.** *(2026-12-17: the chain's own macros can be reordered whichever way the setting is; the Sort A-Z buttons need **Arrange the library by hand** ticked)* In `Meta`, drag `Step 2` above `Step 1`: the order changes,
-and the chain's details number them in the new order. **Move up** on the first macro and **Move
-down** on the last are greyed (a macro never leaves its chain that way). A chain's right-click
-menu has no **Sort contents A-Z** and no **Favourite**; with **Arrange the library by hand** ticked, the toolbar's **Sort A-Z** (after its **Confirm**) sorts the
-library and the folders of chains, never inside `Meta`. Select `Step 1`: the editor has the
-lines, filters and note, a grey line "In a chain: no hotkey...", no **Hotkey and favourite**
-section and no **Send one line at random** box. **Send now** and **Preview** work. Open the quick menu: its macros aren't listed
-in the folders or found by its search (the **Chains** row, AQ12, shows the chain itself), but
-**Recently sent** lists `Meta: Step 1`, and a click sends it.
-
-**AP6. Refused moves.** Drag `Test > Inner` onto **Chains** or a chain: the drag tooltip says why
-it can't go there ("Make a chain from this folder" instead), and nothing moves. Drag `Trains` (a
-folder of chains) into the library, and `Meta` onto `Test`: refused, with the reason in the
-tooltip. Drag a library macro onto **Chains** itself: refused ("a macro has to be inside a
-chain").
-
-**AP7. Filters.** Give `Meta` a filter (WvW only) in its details: in PvE, `Meta` and its macros
-are dimmed, and with **Only active here** ticked they're hidden (and **Chains** with them when
-nothing else shows). Give `Trains` PvE only: `Night` follows it. Clear both filters.
-
-**AP8. Search.** Type `Step` in the library's search box: **Chains** opens, showing `Meta` with
-`Step 1` and `Step 2` marked; the library's folders without a match are hidden. A word only in a
-chain macro's line or note finds it too. Clear the search: the tree is as it was.
-
-**AP9. The trash bin.** Delete `Step 2`: the bin shows `Step 2  (from a chain)`; select it:
-"Macro from a chain, in the trash bin", from `Chains > Meta`. **Restore**: it's back in `Meta`
-at its old place. Delete `Step 2` again, then delete `Meta`: the bin shows `Meta (chain, N
-inside)`. Restore `Step 2` first: a pop-up offers **Recreate the chain** and **Put it at the
-library's top level**; pick **Recreate the chain**: a chain `Meta` holding only `Step 2` is back
-under **Chains**. Delete it, and restore the other `Meta` from the bin: it comes back whole.
-Turn the trash bin off in the options page, delete `Night`: the pop-up says "Delete the chain"
-and that its macros go too. Turn the bin on again.
-
-**AP10. Saved, and read again.** Close the game (or reload the addon in Nexus) and start again:
-**Chains**, its folders, chains, their order, colours and filters are all back, **Chains** open.
-With the game closed, open `macros.json` in a text editor: `"format": 2` at the top, a
-`"chains"` section next to `"root"`, and `Say`'s hotkey only in the library. Close it without
-saving.
-
-**AP11. Export and import.** **Import and export** > **Export...**: the window lists the library,
-then a **Chains** heading with `Trains` and `Meta`; tick only `Meta` and save it as a .json file.
-Import it (**Import...**, the file from `exports`, after copying it to `imports`, or paste it):
-the preview lists it under **Chains**, as `Meta (2)` (a chain is never merged), whatever folder
-is picked under "Import into"; import it: `Meta (2)` is at the top of Chains. **Undo import**
-takes it away. Import your own `macros.json` as **A whole library**: the chains come in a folder
-of the library's name under **Chains**, and renaming the new folder in step 2 renames both.
-Undo it.
-
-**AP12. Advanced options on.** Tick **Advanced options**: AP3 to AP5 work the same; a chain
-macro's **Advanced** section has **Edit the lines as** and the link file, but no cooldown row.
-Link `Step 1` to a text file (session K), then untick **Advanced options**: `Step 1` is dimmed
-with "(advanced option)" and **Send now** says why; tick it again and unlink it.
-
-**AP13. Text size.** At the biggest and the smallest text size (session M): the Chains node, the
-"Move it into the chain?" pop-up, the Move to chain window and the chain's details fit, and long
-chain names wrap.
-
-**AP14. An older version.** *(new, 2026-12-16: format 2)* Back up the `addons` folder's
-`GW2_Chat_Messages` folder and DLL first. Put release 2026.12.13.2018's DLL in place and start
-the game: the library window says the macros are **read-only** (saved by a newer version), the
-macros still send, and an edit isn't saved (`macros.json` unchanged, still with its chains). Put
-this build back: everything is there and editable. Then delete every chain and folder of chains
-and empty them from the trash bin: `macros.json` says `"format": 1` and has no `"chains"`.
-
-**AP15. A chain's note.** *(new, 2026-12-22)* Run it with **Advanced options** off, then on: it's
+**AP15. [P2] A chain's note.** *(new, 2026-12-22)* Run it with **Advanced options** off, then on: it's
 the same. Select `Meta`: under **Where it's active** is **Note: none**, open unless you
 folded it before: a grey text says what it's for, with a box about 3 lines tall. Type `Starts at 01:00 UTC`, Enter, `Bring a tag`;
 close the section: its header says "Note: Starts at 01:00 UTC...". Select another chain and come
@@ -819,7 +760,68 @@ back: each keeps its own. Then:
   macros' notes have that line. **Undo import**;
 - restart the game: the note is still there. A folder of chains has no **Note** section.
 
-**AP16. No random line in a chain.** *(new, 2026-12-22)* In `Test`, make `Greet` with three Say
+**AP5. [P3] The order and the editor.** *(2026-12-17: the chain's own macros can be reordered whichever way the setting is; the Sort A-Z buttons need **Arrange the library by hand** ticked)* In `Meta`, drag `Step 2` above `Step 1`: the order changes,
+and the chain's details number them in the new order. **Move up** on the first macro and **Move
+down** on the last are greyed (a macro never leaves its chain that way). A chain's right-click
+menu has no **Sort contents A-Z** and no **Favourite**; with **Arrange the library by hand** ticked, the toolbar's **Sort A-Z** (after its **Confirm**) sorts the
+library and the folders of chains, never inside `Meta`. Select `Step 1`: the editor has the
+lines, filters and note, a grey line "In a chain: no hotkey...", no **Hotkey and favourite**
+section and no **Send one line at random** box. **Send now** and **Preview** work. Open the quick menu: its macros aren't listed
+in the folders or found by its search (the **Chains** row, AQ12, shows the chain itself), but
+**Recently sent** lists `Meta: Step 1`, and a click sends it.
+
+**AP7. [P3] Filters.** Give `Meta` a filter (WvW only) in its details: in PvE, `Meta` and its macros
+are dimmed, and with **Only active here** ticked they're hidden (and **Chains** with them when
+nothing else shows). Give `Trains` PvE only: `Night` follows it. Clear both filters.
+
+**AP8. [P3] Search.** Type `Step` in the library's search box: **Chains** opens, showing `Meta` with
+`Step 1` and `Step 2` marked; the library's folders without a match are hidden. A word only in a
+chain macro's line or note finds it too. Clear the search: the tree is as it was.
+
+**AP9. [P2] The trash bin.** Delete `Step 2`: the bin shows `Step 2  (from a chain)`; select it:
+"Macro from a chain, in the trash bin", from `Chains > Meta`. **Restore**: it's back in `Meta`
+at its old place. Delete `Step 2` again, then delete `Meta`: the bin shows `Meta (chain, N
+inside)`. Restore `Step 2` first: a pop-up offers **Recreate the chain** and **Put it at the
+library's top level**; pick **Recreate the chain**: a chain `Meta` holding only `Step 2` is back
+under **Chains**. Delete it, and restore the other `Meta` from the bin: it comes back whole.
+Turn the trash bin off in the options page, delete `Night`: the pop-up says "Delete the chain"
+and that its macros go too. Turn the bin on again.
+
+**AP10. [P2] Saved, and read again.** Close the game (or reload the addon in Nexus) and start again:
+**Chains**, its folders, chains, their order, colours and filters are all back, **Chains** open.
+With the game closed, open `macros.json` in a text editor: `"format": 2` at the top, a
+`"chains"` section next to `"root"`, and `Say`'s hotkey only in the library. Close it without
+saving.
+
+**AP11. [P2] Export and import.** **Import and export** > **Export...**: the window lists the library,
+then a **Chains** heading with `Trains` and `Meta`; tick only `Meta` and save it as a .json file.
+Import it (**Import...**, the file from `exports`, after copying it to `imports`, or paste it):
+the preview lists it under **Chains**, as `Meta (2)` (a chain is never merged), whatever folder
+is picked under "Import into"; import it: `Meta (2)` is at the top of Chains. **Undo import**
+takes it away. Import your own `macros.json` as **A whole library**: the chains come in a folder
+of the library's name under **Chains**, and renaming the new folder in step 2 renames both.
+Undo it.
+
+**AP4. [P3] Copy to chain and Make a chain from this folder.** Right-click `Two` > **Copy to
+chain...**, pick `Meta`, **Copy**: `Two` stays in `Test`, a copy is last in `Meta` (selected),
+and a line says so. Do it again: the copy is `Two (2)` and the line says why. Right-click `Test`
+> **Make a chain from this folder**: a chain `Test` appears at the top of Chains with a copy of
+every macro in `Test` and `Test > Inner`, in the library's order, none with a hotkey; the folder
+`Test` is unchanged. With no chains at all, **Move to chain...** and **Copy to chain...** are
+greyed with a tooltip saying how to make one.
+
+**AP6. [P3] Refused moves.** Drag `Test > Inner` onto **Chains** or a chain: the drag tooltip says why
+it can't go there ("Make a chain from this folder" instead), and nothing moves. Drag `Trains` (a
+folder of chains) into the library, and `Meta` onto `Test`: refused, with the reason in the
+tooltip. Drag a library macro onto **Chains** itself: refused ("a macro has to be inside a
+chain").
+
+**AP12. [P3] Advanced options on.** Tick **Advanced options**: AP3 to AP5 work the same; a chain
+macro's **Advanced** section has **Edit the lines as** and the link file, but no cooldown row.
+Link `Step 1` to a text file (session K), then untick **Advanced options**: `Step 1` is dimmed
+with "(advanced option)" and **Send now** says why; tick it again and unlink it.
+
+**AP16. [P3] No random line in a chain.** *(new, 2026-12-22)* In `Test`, make `Greet` with three Say
 lines and **Send one line at random** ticked, nothing else (no hotkey, not a favourite). Drag it
 onto `Meta`: the pop-up says "It no longer sends one line at random: in a chain, all its lines are
 sent." **Cancel**: it's still `[random (3)]` in `Test`. Right-click it > **Copy to chain...** and
@@ -830,7 +832,7 @@ go each time. Now move `Greet` itself into `Meta` (delete the copy first) and ba
 box is there again, unticked. **Make a chain from this folder** on a folder with a random macro: the
 copy sends every line.
 
-**AP17. The move windows' buttons.** *(new, 2026-12-26)* Give a macro in `Test` a hotkey, tick
+**AP17. [P3] The move windows' buttons.** *(new, 2026-12-26)* Give a macro in `Test` a hotkey, tick
 **Favourite** and give it an on-screen button. Right-click it > **Move to chain...**: **Move** and
 **Cancel** are at the bottom, with an empty space above them. Then:
 - pick `Meta`: the yellow lines fill that space. The list and the buttons don't move, and nothing has
@@ -842,12 +844,23 @@ copy sends every line.
 - the same look at **Copy to chain...**, **Move to Scheduled...**, **Copy to Scheduled...** and **Move
   to...**: the buttons are always in view, at the biggest text size too.
 
+**AP13. [P4] Text size.** At the biggest and the smallest text size (session M): the Chains node, the
+"Move it into the chain?" pop-up, the Move to chain window and the chain's details fit, and long
+chain names wrap.
+
+**AP14. [P2] An older version.** *(new, 2026-12-16: format 2)* Back up the `addons` folder's
+`GW2_Chat_Messages` folder and DLL first. Put release 2026.12.13.2018's DLL in place and start
+the game: the library window says the macros are **read-only** (saved by a newer version), the
+macros still send, and an edit isn't saved (`macros.json` unchanged, still with its chains). Put
+this build back: everything is there and editable. Then delete every chain and folder of chains
+and empty them from the trash bin: `macros.json` says `"format": 1` and has no `"chains"`.
+
 ### R. Backups and restore
 
 Open the addon's page in **Nexus > Options**. Keep a UTC clock at hand (search "UTC time" on the
 web) to compare the times.
 
-**R5. Restore.** *(re-test, 2026-12-27: an open library comes in front)* On the Restore tab, the list is newest first, with the date and time (UTC),
+**R5. [P2] Restore.** *(re-test, 2026-12-27: an open library comes in front)* On the Restore tab, the list is newest first, with the date and time (UTC),
 folder and macro counts that match the library at that time, and the type (Backup or Safety
 copy); hovering a date shows the file name. Rename a macro and delete another, then click
 **Restore...** on a backup from before: it asks, with the date, time and counts. Click
@@ -856,13 +869,13 @@ with **Undo restore** above the tree. Do it once more with the library already o
 comes in front. Click **Undo restore**: your changes are back. Restore
 again and restart the game: the library is still the restored one.
 
-**R7. A linked macro.** With a macro linked to a `.txt` file (session K), edit the file, then
+**R7. [P3] A linked macro.** With a macro linked to a `.txt` file (session K), edit the file, then
 restore a backup from before the edit: the macro shows the file's text, and the file isn't
 changed.
 
 ### J. Import and export
 
-**J9. Crafted files.** *(re-test, 2026-12-23: each command and its Copy button are now right under the step that needs them)* Five files made
+**J9. [P2] Crafted files.** *(re-test, 2026-12-23: each command and its Copy button are now right under the step that needs them)* Five files made
 to slow the game down; none should. Open the Import window once first (it makes the `imports`
 folder). In **In-game tests** (local builds), each command below has a **Copy** button right under
 its own step, with the command beside it (none are collected at the bottom of the check): it copies
@@ -898,7 +911,7 @@ Delete the five files afterwards:
 `Set-Location -LiteralPath <addon>\imports ; Remove-Item broken.json, braces.txt, spaces.txt, long.json, far.json`.
 Also pass if each **Copy** button's command, pasted into PowerShell, makes its file.
 
-**J14. Copy a share code.** *(new, 2026-12-22)* Give `Say` the hotkey Ctrl+F1 and a note. Right-click it >
+**J14. [P2] Copy a share code.** *(new, 2026-12-22)* Give `Say` the hotkey Ctrl+F1 and a note. Right-click it >
 **Export** > **Copy share code** (hover it first: the tooltip is readable). The message under the
 toolbar gives the number of characters and says notes aren't in it, and stays long enough to read.
 Paste into Discord or Notepad: one line starting with `CHATMSG1:`. Do the same with the `Test` folder
@@ -906,7 +919,7 @@ and with a chain (the example chain under **Chains** will do). For something lon
 whole **Examples** folder, or a folder with many macros), the message says it's too long for one
 Discord message and to send a file, and the code is still copied.
 
-**J15. Paste a share code.** *(new, 2026-12-22)* Copy `Say`'s code out of Discord or Notepad, open the Import window
+**J15. [P2] Paste a share code.** *(new, 2026-12-22)* Copy `Say`'s code out of Discord or Notepad, open the Import window
 and click **Paste from clipboard**: the preview shows `Say` (**NAME TAKEN**). Import it: the copy has
 the same lines and filters, no hotkey, and a note with only "Imported ... from a share code."
 Paste the folder's and the chain's codes too: the folder comes with everything inside, the chain
@@ -916,7 +929,7 @@ after it: both say the code is damaged or only partly copied, and nothing is lis
 library** chosen, paste a good code: the window switches to **Macros** and shows it. Delete what you
 imported.
 
-**J16. Lines in the preview.** *(new, 2026-12-26)* Load any export in the Import window and point at a macro in the
+**J16. [P3] Lines in the preview.** *(new, 2026-12-26)* Load any export in the Import window and point at a macro in the
 preview: its lines show with their channels, its note, and for a long one "...and N more line(s)". A macro that
 sends one line at random says so. The tick box beside it keeps its own tooltip. The same in a preview from Blish HUD
 and from a share code.
@@ -929,7 +942,7 @@ has a new line.
 Close the game first, and keep a copy of the addon folder (`<GW2>\addons\GW2_Chat_Messages\`).
 Run it with **Advanced options** off (the default on a new install).
 
-**W1. The welcome.** *(re-test, 2026-12-26: a new line about Get packs)* Rename the addon folder to `GW2_Chat_Messages.keep` (a real first run).
+**W1. [P2] The welcome.** *(re-test, 2026-12-26: a new line about Get packs)* Rename the addon folder to `GW2_Chat_Messages.keep` (a real first run).
 Start the game and load a character:
 - on the loading screen and at character select nothing opens; once in game, the library opens
   by itself with the **Examples** folder already in it (selected and open), and the **Welcome to
@@ -955,7 +968,7 @@ Start the game and load a character:
 V1 to V6 and V8 passed with `2ca43dd`, V7 and V9 (their re-test after the one **New** button) with
 `05e35d1`: their text is in [Done](#done-passed-checks).
 
-**V10. Special characters from Alt codes and pasting.** *(new, 2026-12-10; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Checks what the
+**V10. [P4] Special characters from Alt codes and pasting.** *(new, 2026-12-10; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Checks what the
 wiki's chart says (Editing macros, "Special characters"). Advanced options off, then on (the same
 result). In `Test`, make a macro `Chars`, Say:
 - click into its message box, hold **Alt**, type `0149` on the number pad (Num Lock on), let go:
@@ -966,7 +979,7 @@ result). In `Test`, make a macro `Chars`, Say:
 - **Send now**: `•€–©é` arrives in Say as written;
 - the same Alt codes in **Raw text** (Advanced options on: **Edit the lines as: Raw text**).
 
-**V11. No sideways scrolling for nothing.** *(new, 2026-12-26)* Advanced options off, then on:
+**V11. [P4] No sideways scrolling for nothing.** *(new, 2026-12-26)* Advanced options off, then on:
 - select `Two`: **Placeholders (?)** shows in full, with its last ")", and the editor has no scrollbar at
   its bottom edge;
 - drag the library window's right edge slowly in and out, from wide to as narrow as it goes and back:
@@ -982,10 +995,10 @@ The details pane was rearranged (`docs/design.md`, "Macro editor layout"). Run V
 
 ### G. Quick menu
 
-**G3. Action camera (question).** *(skipped with `05e35d1`, 2026-12-18)* Turn on action camera (mouse hidden), press the quick menu key.
+**G3. [P4] Action camera (question).** *(skipped with `05e35d1`, 2026-12-18)* Turn on action camera (mouse hidden), press the quick menu key.
 Where does it appear, and can you use it? We may need a "centre of the screen" option.
 
-**G7. A name with `##` shows in full (SEC-052).** Make a macro named `A##B` and a folder named
+**G7. [P4] A name with `##` shows in full (SEC-052).** Make a macro named `A##B` and a folder named
 `C##D`, and mark both as favourites. Open the quick menu: the macro shows as `A# #B` and the
 folder as `C# #D` (a space is added between the two `#`, nothing is cut off), and both still
 open and send as before. Type `A#` in the quick menu's search box: the macro is found and shows
@@ -1009,7 +1022,7 @@ Ctrl+F1 (F1), and a key for **Open Chat Messages quick menu** in Nexus > Options
 Settings > Library > **Quick menu** has the two new options (defaults: **Keep the quick menu
 open until I send a macro** ticked, **Close the quick menu after this many idle seconds** 0).
 
-**AM14. A linked macro with Advanced options off.** *(split from AM12, 2026-12-18; needs session K's linked macro)* With a macro linked to a text file (session K) and **Advanced options** off, it's greyed out with "(advanced option)" in the quick menu window and clicking it sends nothing; the window stays open.
+**AM14. [P3] A linked macro with Advanced options off.** *(split from AM12, 2026-12-18; needs session K's linked macro)* With a macro linked to a text file (session K) and **Advanced options** off, it's greyed out with "(advanced option)" in the quick menu window and clicking it sends nothing; the window stays open.
 
 ### AO. The New button
 
@@ -1021,7 +1034,7 @@ All new (2026-12-16). The library's toolbar has one **New** button in place of *
 A3's `Test` folder (with `Test > Inner`), `Say` and `Two`, the trash bin on, and a key for
 **Show/hide on-screen buttons** (as for AN).
 
-**AO5. Text size and the tour.** At the biggest and the smallest text size (session M): **New**
+**AO5. [P4] Text size and the tour.** At the biggest and the smallest text size (session M): **New**
 and its arrow fit, the toolbar wraps without a gap in front of a moved group, and the picker,
 its rows and its buttons fit. Take the tour from the options page: step 2 outlines the toolbar,
 **New** included.
@@ -1058,7 +1071,7 @@ AI1 and AI2 passed (`107273f`), and AI8 (`cd8f408`): their text is in [Done](#do
 (2026-12-23): **Report a problem** and **Suggest a feature** open a form here in the game. You need a
 web browser and your GitHub account. **Never submit the issue** in these checks: close the page.
 
-**AI3. The form shows everything.** *(new, 2026-12-23)* With **Advanced options** off, click **?** >
+**AI3. [P1] The form shows everything.** *(new, 2026-12-23)* With **Advanced options** off, click **?** >
 **Report a problem**: a form opens in front, with **When it happened** filled in (your time and the
 offset from UTC). At the bottom, **Your settings**, **Setup check** and (after at least one send)
 **Your last sends** are ticked, with their whole text under them. Check that no line's text, whisper
@@ -1073,7 +1086,7 @@ name, character name or account name is in them. Then:
   **Setup check** says whether the addon folder can be written, with no "checking..." left in it;
 - turn **Advanced options** on: the form is the same, and a new report says "Advanced options: on".
 
-**AI4. GitHub's form, filled in (signed in).** *(new, 2026-12-23)* Be signed in to GitHub in your
+**AI4. [P3] GitHub's form, filled in (signed in).** *(new, 2026-12-23)* Be signed in to GitHub in your
 browser. Fill in every box of the form, with `ü`, `★`, `&`, `#`, `%` and a line break in **What
 happened**, and click **Open it on GitHub**. The browser opens the **Bug report** form with the
 title ("[Bug] " and yours), **Error report**, version, build, Nexus version, time, what happened, the
@@ -1081,65 +1094,48 @@ steps, **How often** and the settings filled in, exactly as in the game. The for
 it's open in your browser. Your clipboard is as it was. (**How often** and the new texts only work once
 this change is on `main`: GitHub reads the forms from there.)
 
-**AI5. GitHub's form after signing in.** *(new, 2026-12-23)* Sign out of GitHub in the browser (or
+**AI5. [P3] GitHub's form after signing in.** *(new, 2026-12-23)* Sign out of GitHub in the browser (or
 make a private window your default browser's front window) and do AI4 again: GitHub asks you to sign
 in first. After signing in (with your second step, if you use one) the form is still filled in. If it
 isn't: note it, and check that **Copy it all** in the game and Ctrl+V in **Error report** gives the
 whole report.
 
-**AI6. Too long.** *(new, 2026-12-23)* Paste a long text (about 6,000 characters) into **What
-happened**: the yellow line at the bottom names what's too long to fill in. **Open it on GitHub**: the
-page opens with the rest filled in, and Ctrl+V gives the whole report. Make the long text shorter
-again: the yellow line goes.
-
-**AI7. Suggest a feature, and text sizes.** *(new, 2026-12-23)* **?** > **Suggest a feature**: title,
+**AI7. [P3] Suggest a feature, and text sizes.** *(new, 2026-12-23)* **?** > **Suggest a feature**: title,
 idea and why; the page opens as **Idea or request** with them and the version filled in. At the
 smallest and the biggest text size, and with the window made small, every box and button of both
 forms can be reached. In German, the forms' texts fit.
 
+**AI6. [P4] Too long.** *(new, 2026-12-23)* Paste a long text (about 6,000 characters) into **What
+happened**: the yellow line at the bottom names what's too long to fill in. **Open it on GitHub**: the
+page opens with the rest filled in, and Ctrl+V gives the whole report. Make the long text shorter
+again: the yellow line goes.
+
 ### H. Filters (where a macro is active)
 
-**H1. Game modes.** On `Emote`, open **Where it's active**: by default it's everywhere. Untick
-PvE. In the open world: `Emote` is dimmed in the library, missing from the quick menu, and its
-mouse hotkey does nothing; **Send now** still sends it. Unticking the last game mode is refused (error window).
-
-**H2. Maps.** **Add this map** adds the map you're on, shown by name (and `maps.json` appears in
-the addon folder). The macro is then active only on this map: check on another map, then remove it
-with its **x**. While the current map is in the list, **Add this map** is greyed out, and
-**Add id** with the same number opens the error window: it's already in the list.
-
-**H3. Same hotkey, different modes.** Give `Say` a WvW-only filter and `Two` a PvE-only filter, both
+**H3. [P1] Same hotkey, different modes.** Give `Say` a WvW-only filter and `Two` a PvE-only filter, both
 with the same hotkey: no warning in the editor, and the hotkey sends the right one in each mode.
 Make both PvE: now the editor warns, and pressing it in PvE shows the "set on 2 macros" alert.
 Clear the filters and `Two`'s hotkey afterwards.
 
-**H4. What mode is this map? (question)** The editor's "Active here (mode, map name (id))" line
-shows the mode it thinks you're in. Visit as many of these as you can and note the mode and map number for
-each: Heart of the Mists, Edge of the Mists, Armistice Bastion, a WvW borderland, a fractal, a
-raid, a strike mission, your home instance, a guild hall, a story instance, a PvP match. Note
-any that land in the wrong mode. On a map where no macro is active, the quick menu says "No macros
-for this map."
+**H1. [P3] Game modes.** On `Emote`, open **Where it's active**: by default it's everywhere. Untick
+PvE. In the open world: `Emote` is dimmed in the library, missing from the quick menu, and its
+mouse hotkey does nothing; **Send now** still sends it. Unticking the last game mode is refused (error window).
 
-**H5. Finding a map.** On `Emote`'s **Where it's active**, type `lions` in **Find a map by name or
+**H2. [P3] Maps.** **Add this map** adds the map you're on, shown by name (and `maps.json` appears in
+the addon folder). The macro is then active only on this map: check on another map, then remove it
+with its **x**. While the current map is in the list, **Add this map** is greyed out, and
+**Add id** with the same number opens the error window: it's already in the list.
+
+**H5. [P3] Finding a map.** On `Emote`'s **Where it's active**, type `lions` in **Find a map by name or
 id**: "Lion's Arch - ..." is listed with its region and id; click it and it's added. Type `15`:
 Queensdale is found by its id. A map already in the list is greyed out. Type `zzzz`: nothing
 listed, no error. Remove the maps afterwards.
 
-**H6. Maps you've been to.** Visit two or three maps, then open **Maps you've been to**: they're
+**H6. [P3] Maps you've been to.** Visit two or three maps, then open **Maps you've been to**: they're
 listed newest first, marked "(been there)" in the search results too. Picking one adds it.
 Restart the game: the list is still there.
 
-**H7. A map the API doesn't list.** **Add id** `99999`: it's shown in yellow with **(!)**, and
-hovering it says the GW2 API doesn't list that map. Remove it.
-
-**H8. The map list on the options page.** *(advanced option: Refresh map list)* With **Advanced options** on, on the addon's page in
-**Nexus > Options**, **Library** tab: "Map list: N maps, from (date)." Click **Refresh map list**: it says it's loading, then shows the new date,
-and the game doesn't stutter. Block the GW2 API (GW2 can't be
-played offline): in `C:\Windows\System32\drivers\etc\hosts`, opened in Notepad as administrator, add
-`0.0.0.0 api.guildwars2.com` and `:: api.guildwars2.com`, save and run `ipconfig /flushdns`. Click it again: the old count stays
-and a yellow line says the refresh failed and why. Take the lines out and flush again.
-
-**H9. Filters on folders.** **New** > **Folder** `Roam`: the name box has **Active in:** PvE, WvW,
+**H9. [P3] Filters on folders.** **New** > **Folder** `Roam`: the name box has **Active in:** PvE, WvW,
 PvP, all ticked; try to untick all three: the last one stays. Untick PvE and PvP and create it:
 the tree shows `Roam  [WvW]`. In PvE it's dimmed, with everything in it. Move `Say` into it:
 `Say` is dimmed in PvE, its hotkey does nothing there and it's gone from the quick menu, and its
@@ -1147,7 +1143,7 @@ editor says "Also limited by the folders above it: Roam (WvW)". Go to WvW (or Ar
 Bastion): all of it is active, not dimmed, and the hotkey sends. In `Say`'s filter, tick only
 PvE: the editor warns it can't be active anywhere. Put it back to all modes.
 
-**H10. Folder maps, sub-folders and sharing.** Select `Roam`, open **Where it's active** in its
+**H10. [P3] Folder maps, sub-folders and sharing.** Select `Roam`, open **Where it's active** in its
 details, and **Add this map**: the tag becomes `[WvW, 1 map]`. Make a sub-folder inside it with
 the map of a different WvW borderland: the sub-folder and everything in it are never active
 (its details warn), and it's dimmed everywhere. Remove that map again. Rename `Roam`: the name box
@@ -1157,36 +1153,34 @@ shows WvW ticked; tick PvE too and rename: the tag says `[PvE, WvW, 1 map]`. Giv
 it as a copy (**Keep both**): the copy has the same tag. Restart the game: the folder filters are
 still there. Move `Say` back out of `Roam` and delete the test folders.
 
+**H4. [P4] What mode is this map? (question)** The editor's "Active here (mode, map name (id))" line
+shows the mode it thinks you're in. Visit as many of these as you can and note the mode and map number for
+each: Heart of the Mists, Edge of the Mists, Armistice Bastion, a WvW borderland, a fractal, a
+raid, a strike mission, your home instance, a guild hall, a story instance, a PvP match. Note
+any that land in the wrong mode. On a map where no macro is active, the quick menu says "No macros
+for this map."
+
+**H7. [P4] A map the API doesn't list.** **Add id** `99999`: it's shown in yellow with **(!)**, and
+hovering it says the GW2 API doesn't list that map. Remove it.
+
+**H8. [P4] The map list on the options page.** *(advanced option: Refresh map list)* With **Advanced options** on, on the addon's page in
+**Nexus > Options**, **Library** tab: "Map list: N maps, from (date)." Click **Refresh map list**: it says it's loading, then shows the new date,
+and the game doesn't stutter. Block the GW2 API (GW2 can't be
+played offline): in `C:\Windows\System32\drivers\etc\hosts`, opened in Notepad as administrator, add
+`0.0.0.0 api.guildwars2.com` and `:: api.guildwars2.com`, save and run `ipconfig /flushdns`. Click it again: the old count stays
+and a yellow line says the refresh failed and why. Take the lines out and flush again.
+
 ### AR. The library's order
 
 New (2026-12-17). The library is sorted A-Z by itself; **Arrange the library by hand** (gear >
 Library tab, under *How macros look*, off by default) gives the old drag-and-sort back. Start with
 that box unticked, **Advanced options** off, and a library with folders and macros named out of
 order (use `Test`, plus `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma` at the top level).
-Run AR2 to AR6 and AR9 with **Advanced options** off, then AR2 and AR9 once more with it on. AR1
-passed (`11a9624`): its text is in [Done](#done-passed-checks).
+Run AR2 to AR6 and AR9 with **Advanced options** off, then AR2 and AR9 once more with it on. AR5
+ticks the box and AR6 is run from there: after AR6, untick it again (with **Confirm**) for AR2 to
+AR4. AR1 passed (`11a9624`): its text is in [Done](#done-passed-checks).
 
-**AR2. Dragging and Move up / down while sorted.** Every row's grab handle is faded; hover one:
-the tooltip says to drag the row onto a folder and where the setting is (gear > Library tab).
-Drag a macro over another macro: no drop marker, and the drag tooltip says why in red; drop: nothing
-moves. Drag a macro onto a folder (its middle framed, "Into ..."): it goes in, at its sorted
-place. Drag a folder into another folder, a folder or macro onto the empty space under the tree
-("To the top level"), and a macro onto the trash bin: all work. Right-click an item: **Move up**
-and **Move down** are greyed out with the same tooltip; **Move to...** works and puts the item at
-its sorted place. With a search typed, or **Only active...** ticked, the handles are faded with
-that tooltip instead.
-
-**AR3. What's hidden while sorted.** The toolbar has no **Sort A-Z**. The empty space's menu has
-**New folder at the top level**, **New macro at the top level**, **Expand all**, **Collapse
-all** and no **Sort A-Z**. A folder's menu and **Chains**' menu have no **Sort contents A-Z**.
-
-**AR4. Chains.** Under **Chains**, in a chain with three macros (`Step 1` to `Step 3`): drag
-`Step 3` above `Step 1`: it moves, and the chain's details number the new order. **Move up** and
-**Move down** work on its macros (greyed only at the ends). Rename `Step 1` to `Zzz`: it stays
-where it is (never sorted). Rename the chain, and a folder of chains: they take their sorted places
-under **Chains**, folders first.
-
-**AR5. Arrange the library by hand ticked.** Tick it. Handles are no longer faded; dragging above
+**AR5. [P2] Arrange the library by hand ticked.** Tick it. Handles are no longer faded; dragging above
 and below rows and into folders, **Move up** / **Move down** (including out of a folder at its
 ends), and a folder's **Sort contents A-Z** work as before, and the toolbar's and the empty space's
 **Sort A-Z** are back. Put `Zeta` first by hand: it stays there (nothing re-sorts). Click the
@@ -1197,14 +1191,44 @@ again, **Confirm**: the whole library (and the folders under Chains) sorts, and 
 ticked. Do the same from the empty space's **Sort A-Z**. A folder's **Sort contents A-Z** sorts
 that folder at once, with no window.
 
-**AR6. Unticking asks first.** With it ticked and the library in your own order, untick it: the
+**AR6. [P2] Unticking asks first.** With it ticked and the library in your own order, untick it: the
 same kind of window asks, saying it sorts the library now, keeps it sorted and makes a backup
 first. **Cancel**: the box stays ticked and nothing moves. Untick again, **Confirm**: the library
 is sorted, the box is unticked, and in the gear > **Restore** tab there's a new backup (or a
 safety copy, with backups off) dated now. Tick the box again and restore that backup: your hand
 order is back (and it sorts again once the box is unticked).
 
-**AR7. Updating with a library you arranged by hand.** With the previous release (2026.12.17.1920)
+**AR8. [P2] A new install.** With a fresh addon folder (rename yours first, as W1 does): the library
+(the Examples folder) is sorted, **Arrange the library by hand** is unticked, and the example
+chain sits in **Chains**. Add some macros: they sort on their own.
+
+**AR2. [P3] Dragging and Move up / down while sorted.** Every row's grab handle is faded; hover one:
+the tooltip says to drag the row onto a folder and where the setting is (gear > Library tab).
+Drag a macro over another macro: no drop marker, and the drag tooltip says why in red; drop: nothing
+moves. Drag a macro onto a folder (its middle framed, "Into ..."): it goes in, at its sorted
+place. Drag a folder into another folder, a folder or macro onto the empty space under the tree
+("To the top level"), and a macro onto the trash bin: all work. Right-click an item: **Move up**
+and **Move down** are greyed out with the same tooltip; **Move to...** works and puts the item at
+its sorted place. With a search typed, or **Only active...** ticked, the handles are faded with
+that tooltip instead.
+
+**AR3. [P3] What's hidden while sorted.** The toolbar has no **Sort A-Z**. The empty space's menu has
+**New folder at the top level**, **New macro at the top level**, **Expand all**, **Collapse
+all** and no **Sort A-Z**. A folder's menu and **Chains**' menu have no **Sort contents A-Z**.
+
+**AR4. [P3] Chains.** Under **Chains**, in a chain with three macros (`Step 1` to `Step 3`): drag
+`Step 3` above `Step 1`: it moves, and the chain's details number the new order. **Move up** and
+**Move down** work on its macros (greyed only at the ends). Rename `Step 1` to `Zzz`: it stays
+where it is (never sorted). Rename the chain, and a folder of chains: they take their sorted places
+under **Chains**, folders first.
+
+**AR9. [P3] The quick menu and the on-screen folder windows.** Sorted: open the quick menu and a
+folder in it, and a folder's on-screen button window: the macros and folders are in the same A-Z
+order as the library, and a new macro shows in its place. **Favourites** keep the pinned order
+and **Recently sent** the newest first. With the box ticked and a hand order set: the same views
+follow that order.
+
+**AR7. [P4] Updating with a library you arranged by hand.** With the previous release (2026.12.17.1920)
 in game, arrange a few folders by hand (not A-Z), then update to this build (the DLL replaced,
 game restarted): nothing is reordered, **Arrange the library by hand** is ticked, and **What's
 new** (open on its own) starts with "Your library keeps its order." with where to untick it.
@@ -1212,17 +1236,7 @@ Close and reopen the game: the box is still ticked and the line doesn't come bac
 a library that was already in A-Z order (or has only the Examples folder, or is empty): after the
 update it's sorted, the box is unticked, and there is no such line.
 
-**AR8. A new install.** With a fresh addon folder (rename yours first, as W1 does): the library
-(the Examples folder) is sorted, **Arrange the library by hand** is unticked, and the example
-chain sits in **Chains**. Add some macros: they sort on their own.
-
-**AR9. The quick menu and the on-screen folder windows.** Sorted: open the quick menu and a
-folder in it, and a folder's on-screen button window: the macros and folders are in the same A-Z
-order as the library, and a new macro shows in its place. **Favourites** keep the pinned order
-and **Recently sent** the newest first. With the box ticked and a hand order set: the same views
-follow that order.
-
-**AR10. Looks.** At the biggest text size and in German: the **Sort A-Z?** window and the
+**AR10. [P4] Looks.** At the biggest text size and in German: the **Sort A-Z?** window and the
 faded-handle tooltip fit and wrap; the setting's **(?)** tooltip in the Library tab opens clear of
 the cursor.
 
@@ -1233,17 +1247,7 @@ Run U1, U2 and U4 to U6 with **Advanced options** off, then once more with it on
 library is sorted A-Z by default: tick **Arrange the library by hand** (gear > Library tab) before
 U4 to U7 and untick it after (session AR has the sorted case).
 
-**U1. Duplicate.** Give `Say` a hotkey, tick **Favourite**, and add a game mode filter (untick
-PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn't copied):
-- `Say (2)` appears right below `Say`, selected, with the same line and filter;
-- it has no hotkey, **Favourite** is off, and with Advanced options on it isn't linked to a
-  file even if `Say` is; `Say` keeps its hotkey and favourite;
-- duplicate `Say (2)`: the new one is `Say (3)`; duplicate `Say` again: `Say (4)`, right below
-  `Say`;
-- a folder's right-click menu has no **Duplicate**;
-- close the game and start it again: the copies are still there; delete them.
-
-**U2. Notes.** Select `Two`. Open the **Note: none** section: a grey line says what it's for
+**U2. [P2] Notes.** Select `Two`. Open the **Note: none** section: a grey line says what it's for
 (never typed into chat), with a box about 3 lines tall under it:
 - type `Before each boss`, Enter, `Needs commander tag`; select another macro and come back:
   the note is still there; spaces you type at the end stay while you're typing;
@@ -1260,7 +1264,17 @@ PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn'
   "...").
 - With a big text size (Text size, the largest): the box and the warning fit the pane.
 
-**U4. Move up and down out of a folder.** *(new, 2026-11-30)* With **Arrange the library by hand** ticked, in `Test`, make a folder `Sub`
+**U1. [P3] Duplicate.** Give `Say` a hotkey, tick **Favourite**, and add a game mode filter (untick
+PvP). Right-click `Say` > **Duplicate** (hover first: the tooltip says what isn't copied):
+- `Say (2)` appears right below `Say`, selected, with the same line and filter;
+- it has no hotkey, **Favourite** is off, and with Advanced options on it isn't linked to a
+  file even if `Say` is; `Say` keeps its hotkey and favourite;
+- duplicate `Say (2)`: the new one is `Say (3)`; duplicate `Say` again: `Say (4)`, right below
+  `Say`;
+- a folder's right-click menu has no **Duplicate**;
+- close the game and start it again: the copies are still there; delete them.
+
+**U4. [P3] Move up and down out of a folder.** *(new, 2026-11-30)* With **Arrange the library by hand** ticked, in `Test`, make a folder `Sub`
 with two macros `S1` and `S2`. Right-click `S1` (first in `Sub`) and hover **Move up**: the
 tooltip says it moves out of the folder. Click it: `S1` is now in `Test`, just above `Sub`.
 **Move up** again: `S1` is at the top level, just above `Test`. Hover a top-level item that's
@@ -1270,7 +1284,7 @@ macro `Say` at the top level and another `Say` in `Sub`, first: **Move up** twic
 click shows an error that the name is taken, and nothing moves. Search something: **Move up**
 and **Move down** are greyed out. Tidy up afterwards (Move to... does it quickly).
 
-**U5. The empty space's menu.** *(new, 2026-11-30)* Select a macro inside a folder, then
+**U5. [P3] The empty space's menu.** *(new, 2026-11-30)* Select a macro inside a folder, then
 right-click the empty space under the tree: a menu with **New folder at the top level**, **New
 macro at the top level**, **Expand all**, **Collapse all**, **Sort A-Z** (shown only with
 **Arrange the library by hand** ticked). Both **New** items
@@ -1280,7 +1294,7 @@ all** do what the toolbar's buttons do; **Sort A-Z** asks first in a **Sort A-Z?
 Right-clicking an item still opens the item's menu; dragging onto the empty space still moves
 to the top level.
 
-**U6. Move to...** *(new, 2026-11-30)* Right-click `S1` > **Move to...**: a window **Move to...**
+**U6. [P3] Move to...** *(new, 2026-11-30)* Right-click `S1` > **Move to...**: a window **Move to...**
 (its text names `S1`) with **Top level** and every folder, indented; the folder it's in is greyed out (hover:
 "It's in this folder now."; for a top-level item, **Top level** says "It's at the top level
 now."). The text at the top says "It's put in its A-Z place in that folder." (with **Arrange the library
@@ -1302,7 +1316,7 @@ folder: it moves at once. Then:
 - with a search typed in the library, **Move to...** still works;
 - at the biggest text size: the window and its rows fit; with Advanced options on: the same.
 
-**U7. Grab handles in the tree.** *(new, 2026-12-01)* *(re-test, 2026-12-17: library sorted A-Z by default)* Tick **Arrange the library by hand** first (gear > Library tab, *How macros look*): the library is sorted A-Z by default now, and these steps need the hand order. (AR2 has the faded handles of the sorted library.) In the `Test` folder:
+**U7. [P3] Grab handles in the tree.** *(new, 2026-12-01)* *(re-test, 2026-12-17: library sorted A-Z by default)* Tick **Arrange the library by hand** first (gear > Library tab, *How macros look*): the library is sorted A-Z by default now, and these steps need the hand order. (AR2 has the faded handles of the sorted library.) In the `Test` folder:
 - every row has a dotted handle at the tree's left edge, in one column whatever the depth;
   hover it: it lights up and says "Drag to move it"; clicking it selects the row;
 - drag a macro by its handle over a folder's middle: the folder is framed and lightly filled,
@@ -1322,7 +1336,7 @@ folder: it moves at once. Then:
 - with a long name deep in folders, scroll the tree sideways: the handles scroll with the rows
   and stay lined up; at the biggest text size the handles grow with the text.
 
-**U3. The map list after a game update** (only on a patch day, or skip). Before the update, note
+**U3. [P4] The map list after a game update** (only on a patch day, or skip). Before the update, note
 the map list's time on the options page. After the game updates and you're in a map for a
 minute or two: the Nexus log (Advanced options on: **Nexus > Log**, filter "Chat Messages") says
 "Map list: the game was updated (build ...)", and within a couple of minutes the options page
@@ -1336,7 +1350,7 @@ order you choose (`docs/design.md`, "Favourites and recently sent"). Start with 
 options** off; AL8 runs it on. Needs A3's `Test` folder with a few macros (`Say`, `Two`,
 `Whisper`, `Fill`...) and enough room to mark four favourites.
 
-**AL1. Pin from the editor.** Open `Say`: next to **Favourite** there is a **Pin to Favourites**
+**AL1. [P3] Pin from the editor.** Open `Say`: next to **Favourite** there is a **Pin to Favourites**
 box. Tick it: **Favourite** ticks too. Do the same for `Two` and `Fill` (in that order). Open the
 quick menu: **Favourites** lists `Say`, `Two`, `Fill`, each with a small pin at its left, and the
 rows line up. Untick **Favourite** on `Two`: it leaves the list and its **Pin to Favourites** box
@@ -1344,40 +1358,40 @@ is unticked. Tick **Pin to Favourites** on `Two` again: it comes back, last amon
 Untick **Pin to Favourites** on `Say` only: `Say` stays a favourite but moves below the pinned
 ones, in library order, without a pin.
 
-**AL2. Pin and unpin from the quick menu.** Right-click `Whisper` in the quick menu's folders
+**AL2. [P3] Pin and unpin from the quick menu.** Right-click `Whisper` in the quick menu's folders
 (or in **Recently sent**, or in a search result): **Pin to Favourites**. It joins the pinned
 at the end and becomes a favourite (a `*` in the library). Right-click it in **Favourites**:
 **Unpin**, **Move up**, **Move down**. **Unpin** keeps it a favourite. Try the pop-up menu and
 the Quick Access right-click menu: both do it.
 
-**AL3. The order.** With `Two`, `Fill`, `Whisper` pinned: **Move up** on `Whisper` puts it above
+**AL3. [P3] The order.** With `Two`, `Fill`, `Whisper` pinned: **Move up** on `Whisper` puts it above
 `Fill`; **Move down** on the last one and **Move up** on the first are greyed out. Right-click a
 search result that's pinned: **Unpin** shows, with no Move entries (the order isn't shown while
 searching). Close and reopen the game: the order is the same.
 
-**AL4. The settings list.** Settings > Library > **Quick menu**: **Pinned favourites, in the
+**AL4. [P3] The settings list.** Settings > Library > **Quick menu**: **Pinned favourites, in the
 order they're listed** shows the pinned with a grab handle, up and down arrows and an **X**. Drag
 `Fill`'s handle onto another row: the drop line shows where it lands and the quick menu agrees.
 The arrows move it one place; **X** unpins (it stays a favourite). With nothing pinned the list
 says **None yet.** Try the biggest text size: nothing overlaps.
 
-**AL5. The limit of 10.** Mark 10 favourites in all (some pinned, some not). The **Pin to
+**AL6. [P3] Folders.** Pin a folder (its details: **Pin to Favourites**): it opens as a sub-menu as
+a favourite folder does; a macro inside it that's pinned or a favourite is listed on its own too.
+Delete a pinned macro to the trash bin and restore it: it comes back a favourite, no longer pinned.
+
+**AL7. [P3] Where it's active.** Pin a macro whose filter excludes the map you're on: its row is
+faded (and its pin), it still sends, and its hotkey still follows its filters.
+
+**AL8. [P3] Advanced options on.** Tick **Advanced options**: everything above looks and works the
+same (pinning isn't behind the box).
+
+**AL5. [P4] The limit of 10.** Mark 10 favourites in all (some pinned, some not). The **Pin to
 Favourites** box of an eleventh macro is greyed out, with a tooltip about unpinning or unticking;
 its right-click **Pin to Favourites** is greyed out too. A favourite that isn't pinned can still
 be pinned with the 10 full. Unpin nothing, untick one **Favourite**: the box of the eleventh works
 again.
 
-**AL6. Folders.** Pin a folder (its details: **Pin to Favourites**): it opens as a sub-menu as
-a favourite folder does; a macro inside it that's pinned or a favourite is listed on its own too.
-Delete a pinned macro to the trash bin and restore it: it comes back a favourite, no longer pinned.
-
-**AL7. Where it's active.** Pin a macro whose filter excludes the map you're on: its row is
-faded (and its pin), it still sends, and its hotkey still follows its filters.
-
-**AL8. Advanced options on.** Tick **Advanced options**: everything above looks and works the
-same (pinning isn't behind the box).
-
-**AL9. Files.** Export a pinned macro: the export has no `"pinned"` and imports it as an
+**AL9. [P2] Files.** Export a pinned macro: the export has no `"pinned"` and imports it as an
 ordinary macro, not pinned and not a favourite. **Duplicate** a pinned macro: the copy isn't a
 favourite or pinned. Open `macros.json` (game closed) in a text editor: a top-level `"pinned"`
 list of ids, in your order. Take the line out and start the game: the favourites are in library
@@ -1390,7 +1404,7 @@ N1 to N3 and N5 passed (`2ca43dd`): their text is in [Done](#done-passed-checks)
 These look at the error window itself. The other sessions have already opened it many times:
 note anything odd you saw there too.
 
-**N4. Report it on GitHub.** *(re-test, 2026-12-23: the button opens a form in the game with the error
+**N4. [P1] Report it on GitHub.** *(re-test, 2026-12-23: the button opens a form in the game with the error
 in it)* Make an error (N1's `test` folder). Click **Copy to clipboard**: a small **Report it on
 GitHub?** window opens in front of the error window, in the middle of the screen, saying the error is
 copied, that a form opens here in the game and that nothing is sent before you submit it on GitHub.
@@ -1416,7 +1430,7 @@ Use `Fill` from A3 and change its line for each check.
 The others passed (I1 to I4 and I7 to I9 with `2ca43dd`, I6 with `6baa4ee`): their text is in
 [Done](#done-passed-checks).
 
-**I5. Map name.** *(re-test, 2026-12-26: downloads work differently inside)*
+**I5. [P3] Map name.** *(re-test, 2026-12-26: downloads work differently inside)*
 `/s Hello from {map}`: sends the map name, also right after you arrive on a map you haven't
 visited this session.
 
@@ -1429,7 +1443,7 @@ are due again and Y10 is new (2026-12-22): Advanced options have their own tab. 
 The addon's settings in a window of its own (new, 2026-11-28), the same as its page in Nexus >
 Options. Start with **Advanced options** off.
 
-**Y5. Advanced options.** *(re-test, 2026-12-22: the box has its own Advanced tab)* With the box
+**Y5. [P3] Advanced options.** *(re-test, 2026-12-22: the box has its own Advanced tab)* With the box
 off, the window's last tab is **Advanced**: **Advanced options** unticked, its **[?]** and text,
 and "Tick it and these places get advanced options:" with four rows (Settings' General and Library
 tabs, the macro editor, the Import window). **General** has no Advanced options section any more
@@ -1441,7 +1455,7 @@ Library tab with one with **Refresh map list**, in the window and on the page (c
 **Advanced** section. In a local build the frame recorder, the test checklists' and the character
 lab's buttons are under the note. Untick it again.
 
-**Y7. Tabs and sections.** *(re-test, 2026-12-22: the new Advanced tab)* With **Advanced options** off, then on, in the
+**Y7. [P3] Tabs and sections.** *(re-test, 2026-12-22: the new Advanced tab)* With **Advanced options** off, then on, in the
 window and on the Nexus page:
 - **General:** sections *Your library* (where the macros are saved, **Open macro library**,
   **Take the tour**), *Updates* (**Show what's new after each update** with a grey **(?)**),
@@ -1465,7 +1479,7 @@ window and on the Nexus page:
 - pick the Library tab, close the window and open it again: it's still on Library (until the
   game restarts).
 
-**Y10. Open the Advanced tab.** *(new, 2026-12-22)* With a macro linked to a text file (session
+**Y10. [P3] Open the Advanced tab.** *(new, 2026-12-22)* With a macro linked to a text file (session
 K) and **Advanced options** off:
 - select the macro: under the yellow note in its editor is **Open the Advanced tab**. Click it:
   the Settings window opens in front at the **Advanced** tab, with the box at the top;
@@ -1483,7 +1497,7 @@ K) and **Advanced options** off:
   with a name that's taken) has no such button.
 Try it in German once (session Q): the button and the tab's rows fit and wrap.
 
-**Y11. Licences.** *(new, 2026-12-24)* With **Advanced options** off, then on, at the end of any
+**Y11. [P4] Licences.** *(new, 2026-12-24)* With **Advanced options** off, then on, at the end of any
 tab:
 - **Licences** is under the **ArenaNet's macro policy** link, underlined like it; hovering it shows
   the hand and a tooltip. Click it in our Settings window, then on Nexus' page: each time a
@@ -1501,36 +1515,17 @@ tab:
 Have Notepad ready. "Within a second" means after you save, not after you switch back. Text file
 links are an advanced option: **Advanced options** must be ticked (see "Before you start").
 
-**K1. New file.** On `Two`, open **Advanced** at the bottom; under **Text file link: none**, type `test.txt`, click **Link**:
+**K1. [P3] New file.** On `Two`, open **Advanced** at the bottom; under **Text file link: none**, type `test.txt`, click **Link**:
 `<GW2>\addons\GW2_Chat_Messages\links\test.txt` appears with `Two`'s lines, and the status says the
 file was created.
 
-**K2. Both ways.** **Open file**, add `/s from notepad` and save: within a second `Two` shows it
-(Lines and Raw text). Edit `Two` in the addon: within a second the file changes (Notepad asks to
-reload when you switch to it). Keep Notepad open on the file while you type in the addon's
-message box: no stutter, nothing lost, hotkeys still work.
-
-**K3. Existing file and duplicates.** Make `links\other.txt` with one line, link `Say` to it:
-`Say` now has that line. Link `Emote` to `TEST.txt`: refused, the error window says it's "already linked".
-
-**K4. Gone and back.** Delete `test.txt`: the editor says the file isn't there. Edit `Two`: the
-file is **not** recreated. Click **Recreate the file**: it's back with `Two`'s lines.
-
-**K5. Edited while closed.** Close the game, edit `test.txt`, start the game: `Two` has the new
-lines. **Unlink**: the macro and the file both stay; editing either no longer changes the other.
-
-**K6. A file that isn't UTF-8.** Make `links\ansi.txt` in Notepad with `/s Käse`, saved with
+**K6. [P2] A file that isn't UTF-8.** Make `links\ansi.txt` in Notepad with `/s Käse`, saved with
 Encoding **ANSI**. Make a new macro `Ansi` in `Test` and link it to `ansi.txt`: it shows `�` (or
 `?`) for `ä`, and the library still saves (no "couldn't be saved" message). Wait a few seconds
 without editing: the file isn't rewritten (Notepad doesn't ask to reload). Edit `Ansi` in the
 addon: the file is rewritten as UTF-8, with `�` for the `ä`. Delete `Ansi`.
 
-**K7. Several links.** Link five macros to five files (`k1.txt` to `k5.txt`). Edit all five
-files in Notepad and save them one after another: within about 2 seconds every macro shows its
-file's text. Edit the five macros in the addon: every file changes within about 2 seconds. Unlink
-one and delete another macro: no error, and the other three still follow their files.
-
-**K8. Network and refused paths.** On a macro with no link, type `\\server\share\k8.txt` and
+**K8. [P2] Network and refused paths.** On a macro with no link, type `\\server\share\k8.txt` and
 click **Link**: refused, the error window says network and device paths can't be linked. Same
 for `//server/share/k8.txt`, and `COM1.txt` is refused as a device's name. Close the game, copy `macros.json` aside, and in `macros.json` set
 one macro's `"link_file"` to `"\\\\server\\share\\k8.txt"` and another's to
@@ -1541,7 +1536,26 @@ Windows sign-in or network prompt appears. Edit one of them and wait a few secon
 appears anywhere. Close the game: `macros.json` still holds both values. Start it again and
 **Unlink** both: the warnings go. Put the copied `macros.json` back.
 
-**K9. Open file and Open folder.** On `Two` (linked to `test.txt`), **Open file**: Notepad
+**K2. [P3] Both ways.** **Open file**, add `/s from notepad` and save: within a second `Two` shows it
+(Lines and Raw text). Edit `Two` in the addon: within a second the file changes (Notepad asks to
+reload when you switch to it). Keep Notepad open on the file while you type in the addon's
+message box: no stutter, nothing lost, hotkeys still work.
+
+**K3. [P3] Existing file and duplicates.** Make `links\other.txt` with one line, link `Say` to it:
+`Say` now has that line. Link `Emote` to `TEST.txt`: refused, the error window says it's "already linked".
+
+**K4. [P3] Gone and back.** Delete `test.txt`: the editor says the file isn't there. Edit `Two`: the
+file is **not** recreated. Click **Recreate the file**: it's back with `Two`'s lines.
+
+**K5. [P3] Edited while closed.** Close the game, edit `test.txt`, start the game: `Two` has the new
+lines. **Unlink**: the macro and the file both stay; editing either no longer changes the other.
+
+**K7. [P3] Several links.** Link five macros to five files (`k1.txt` to `k5.txt`). Edit all five
+files in Notepad and save them one after another: within about 2 seconds every macro shows its
+file's text. Edit the five macros in the addon: every file changes within about 2 seconds. Unlink
+one and delete another macro: no error, and the other three still follow their files.
+
+**K9. [P3] Open file and Open folder.** On `Two` (linked to `test.txt`), **Open file**: Notepad
 opens it. **Open folder**: Explorer shows `links\`. With Notepad's `.txt` association intact,
 no error appears. Then, from the toolbar's Help (?) menu, **FAQ** opens in the browser, and the
 options page's **Open the backups folder** opens Explorer; none shows an error. Now rename
@@ -1554,7 +1568,7 @@ back.
 The checkbox in the options page's **Advanced** tab. Have K's `test.txt` linked to
 `Two`, and `Say` with Ctrl+F1 and a **Cooldown:** of `10`.
 
-**S1. Linked macros with the box off.** Give `Two` a hotkey (e.g. Ctrl+F7) and give `Emote` the
+**S1. [P3] Linked macros with the box off.** Give `Two` a hotkey (e.g. Ctrl+F7) and give `Emote` the
 same one. Untick **Advanced options**:
 - the options page's **Advanced** tab shows two yellow lines: 1 macro linked to a text file, 1 macro with a cooldown;
 - no macro's editor has the **Advanced** section any more (no text file link, cooldown or Raw text);
@@ -1573,7 +1587,7 @@ same one. Untick **Advanced options**:
 - edit `test.txt` in Notepad and save: `Two` doesn't change. Edit `Two` in the addon: the file
   doesn't change.
 
-**S2. The other features with the box off.** Still unticked:
+**S2. [P3] The other features with the box off.** Still unticked:
 - `Say`'s editor has no **Cooldown:** row, only a grey "Cooldown: 10 s, ignored while advanced
   options are off." under the header. Press Ctrl+F1, wait 2 seconds, press it again: sent both times (only the
   1-second guard applies);
@@ -1590,7 +1604,7 @@ same one. Untick **Advanced options**:
   pointing at Refresh map list (only if you can make the list empty, e.g. offline on a first
   run: skip otherwise).
 
-**S3. Back on.** Tick **Advanced options** again:
+**S3. [P3] Back on.** Tick **Advanced options** again:
 - within a second `Two` has the lines you saved in Notepad in S1 (the file wins, as when both
   change), the **Advanced** section is back at the bottom with its text file link, and Ctrl+F7
   sends it;
@@ -1607,7 +1621,7 @@ wiki's facts (`docs/todo.md`, section 1a, item b). They aren't built into the ad
 Download them from the [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) (**Download** on the pack's page).
 Advanced options off (nothing in them needs the box).
 
-**AS1. Import the Heart of Thorns pack.** *(re-test, 2026-12-22: the note is now the chain's, not the
+**AS1. [P3] Import the Heart of Thorns pack.** *(re-test, 2026-12-22: the note is now the chain's, not the
 Formup step's)* Put the library's `heart-of-thorns.json` into `<addon>\imports\` and open the Import
 window: the preview lists it under a **Chains** heading as the folder **Heart of Thorns** with four
 chains and 25 macros, all new, with no warnings or flags. Import it: the folder is at the top of
@@ -1615,17 +1629,17 @@ chains and 25 macros, all new, with no warnings or flags. Import it: the folder 
 its **Note** has the pack and map, the UTC start times, the wiki credit, the wiki revisions and the
 build time, all readable and not cut. A step's note has only the "Imported ... from" line.
 
-**AS3. Import the world boss pack.** The same with `world-bosses.json`: the folder **World
+**AS3. [P3] Import the world boss pack.** The same with `world-bosses.json`: the folder **World
 bosses** with 13 chains and 59 macros, all new, no warnings. Each chain's note is readable and not
 cut (look at **Bloodtide Coast: Triple Trouble**, the longest). Away from a chain's map, its
 window is dimmed.
 
-**AS4. Run one world boss with its chain.** Pick a boss that starts soon, show its chain's window on
+**AS4. [P3] Run one world boss with its chain.** Pick a boss that starts soon, show its chain's window on
 its map and step through it. Check that the waypoint link in **Formup** is the one you'd use (the
 links are the wiki's event timer's), that no step is wrong for the fight, and that no step comes at
 the wrong time.
 
-**AS5. Import the other packs.** Download these into `<addon>\imports\` and import each: the preview
+**AS5. [P3] Import the other packs.** Download these into `<addon>\imports\` and import each: the preview
 shows one folder of chains, all new, with no warnings, and the counts match.
 
 | File | Folder | Chains | Macros |
@@ -1641,12 +1655,12 @@ shows one folder of chains, all new, with no warnings, and the counts match.
 | `janthir-wilds.json` | Janthir Wilds | 6 | 30 |
 | `visions-of-eternity.json` | Visions of Eternity | 4 | 21 |
 
-**AS6. Run one meta per pack.** For each pack in AS5 that you want to hand out, run one of its
+**AS6. [P3] Run one meta per pack.** For each pack in AS5 that you want to hand out, run one of its
 chains at its meta as in AS4: the **Formup** waypoint is the one you'd use (many are picked from the
 waypoint's name, not named by the wiki: the pack PR lists them), no step is wrong for the fight, and
 the steps come in the right order. Note the pack and chain for each.
 
-**AS7. Import one pack per language and send an accented message.** Download
+**AS7. [P3] Import one pack per language and send an accented message.** Download
 `heart-of-thorns-de.json`, `heart-of-thorns-fr.json` and
 `heart-of-thorns-es.json` into `<addon>\imports\` and import each: under **Chains** are the
 folders **Heart of Thorns (DE)**, **(FR)** and **(ES)**, four chains and 25 macros each, no
@@ -1671,7 +1685,7 @@ Text size, the languages, tools only in local builds, and what needs a number pa
 Languages are on the addon's page in **Nexus > Options** (the **Look and language** tab), under **Text size**. The German, French
 and Spanish texts were made by AI: if you speak one of them, note any text that reads oddly.
 
-**Q6. A file of your own.** Run it with **Advanced options** off (it no longer matters). Under the
+**Q6. [P4] A file of your own.** Run it with **Advanced options** off (it no longer matters). Under the
 Language dropdown, **Use language files from the localization folder** is unticked (the default),
 with a grey line saying what it's for, and there's no **Open localization folder** or **Reload
 language files**. Tick it: the two buttons and the text about adding a language appear. Click
@@ -1682,13 +1696,13 @@ translate one text, e.g. `"Open macro library": "Macrobibliotheek openen"`. Clic
 language files**: **Nederlands (0%) - file from your localization folder** is in the list. Pick
 it: that one text is in Dutch, the rest in English.
 
-**Q7. A bad file.** In `nl.json`, change a text with a `%s` so the `%s` is missing (e.g. `"Sent
+**Q7. [P4] A bad file.** In `nl.json`, change a text with a `%s` so the `%s` is missing (e.g. `"Sent
 %s from the quick menu": "Verzonden"`), then click **Reload language files**: the error window
 says one text was left out, and that text shows in English. Then break the file (delete the last
 `}`) and reload: the error window says the file wasn't loaded and why, and the dropdown falls
 back. Put the last `}` back and reload, for Q9.
 
-**Q9. Files from other versions, and the opt-in (new 2026-11-26).** With Q6's `nl.json` (fixed
+**Q9. [P4] Files from other versions, and the opt-in (new 2026-11-26).** With Q6's `nl.json` (fixed
 again) and **Nederlands** picked:
 - in `nl.json`, change `"Format": 1` to `"Format": 2`, add `"Plurals": {"one": 1},` on the next
   line, and add a text this version doesn't have under `Texts` (`"A text from a newer version":
@@ -1710,7 +1724,7 @@ Delete `nl.json`, reload, and untick the box afterwards.
 New, 2026-12-04. AA1 and AA2 passed with `44fe326` (2026-12-13, in Done). For
 AA2, Pie UI isn't installed (or is turned off in Nexus' addon list); AA3 and AA4 need it.
 
-**AA3. With Pie UI.** Install Pie UI and pick a theme in it (a colourful one shows it best).
+**AA3. [P4] With Pie UI.** Install Pie UI and pick a theme in it (a colourful one shows it best).
 Restart the game. The grey "isn't loaded" line is gone. Tick the box: the library, the quick menu,
 the Settings window, the send log, Import, Export and the error window (as in N1) take Pie UI's
 colours (backgrounds, buttons, title bars, frames). The addon's page in Nexus > Options, Nexus'
@@ -1720,7 +1734,7 @@ and are still easy to read. Change the theme in Pie UI (try **Nyan Cat** too): o
 within a frame or two. Untick the box: back to Nexus' look at once. Tick it and restart: it's
 still on, and the colours come back by themselves.
 
-**AA4. Load order** (question). With the box ticked, in Nexus' addon list unload Pie UI, then load
+**AA4. [P4] Load order** (question). With the box ticked, in Nexus' addon list unload Pie UI, then load
 it again while the game runs: do our windows get its colours back? While it's unloaded, do they
 keep its last colours (expected: yes, until you untick the box or restart)? Then load our addon
 after Pie UI (unload and load Chat Messages): the colours are there. Note anything in the Nexus
@@ -1730,7 +1744,7 @@ log mentioning Pie UI or `Chat Messages`.
 
 New, 2026-12-04 (AC5 2026-12-17). AC1 to AC3 passed with `44fe326` (2026-12-13, in Done).
 
-**AC4. Restore tab columns.** *(re-test, 2026-12-27: each date broke over two lines on Nexus' options page; fixed)* Needs at least one backup and one safety copy
+**AC4. [P4] Restore tab columns.** *(re-test, 2026-12-27: each date broke over two lines on Nexus' options page; fixed)* Needs at least one backup and one safety copy
 (session R, or **Back up now**). At the biggest **Text size**, open the **Restore** tab and make
 the Settings window narrow, then slowly wider. The last column is just as wide as the
 **Restore...** button. Widening the window first widens **Type**, until "Safety copy" fits on
@@ -1740,7 +1754,7 @@ columns never flicker while you hold the window still. Try the smallest Text siz
 French and Spanish (session Q), and **Advanced options** on: the same.
 Then open the addon's page in Nexus' options, **Restore** tab: every date and time is on one line, also
 with Nexus' own font (**Text size** as Nexus has it).
-**AC5. The tabs stay at the top.** *(new, 2026-12-17; six tabs since 2026-12-22)* With **Advanced options** off, at the
+**AC5. [P4] The tabs stay at the top.** *(new, 2026-12-17; six tabs since 2026-12-22)* With **Advanced options** off, at the
 biggest **Text size**, open the Settings window (the gear) and make it short, so the **General**
 tab doesn't fit. Scroll down with the mouse wheel and by dragging the scroll bar: only the tab's
 contents move; the six tabs and the line under them stay at the top, and the scroll bar starts
@@ -1754,7 +1768,7 @@ Options**: the grey "also under the gear" line and the tabs stay put while the t
 the page itself doesn't scroll (or only a little, when Nexus' window is very short). Tick
 **Advanced options**, and try Pie UI's colours (session AA) and the smallest Text size: the same.
 
-**AC6. The reworded help texts.** *(new, 2026-12-23)* With **Advanced options** off, hover or open
+**AC6. [P4] The reworded help texts.** *(new, 2026-12-23)* With **Advanced options** off, hover or open
 each of these and check it reads well, fits (no cut-off or very wide tooltip) and names what it
 should:
 - the **(?)** of **Wait until I've finished typing in chat** (General tab): on-screen buttons;
@@ -1779,7 +1793,7 @@ first release (a Rel version), re-check X1 on a local build. Turn **Advanced opt
 Advanced tab). The recorder and the test checklists' buttons sit under the box. `docs/performance.md`, "The frame recorder", explains
 the file; `docs/design.md`, "Test checklists", the checklists.
 
-**X19. Old notes in the In-game tests window.** *(new, 2026-12-24)* Copy `in-game-tests.md` and
+**X19. [P4] Old notes in the In-game tests window.** *(new, 2026-12-24)* Copy `in-game-tests.md` and
 `screenshots.md` into a folder of their own and pick it with **Choose folder...** (pick your usual
 folder again afterwards). Use two checks you haven't marked yet:
 - mark both **Fail**, each with a note. In the copy, add `*(re-test, 2026-12-24: test)*` after both
@@ -1806,7 +1820,7 @@ smallest (in [Done](#done-passed-checks)); the results are in
 `docs/reference/gw2-chat-characters.md`, "Pasted, every character" and "The smallest font
 size".
 
-**AG6. Alt codes straight into the game's chat.** *(question; new, 2026-12-12; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Press Enter to
+**AG6. [P4] Alt codes straight into the game's chat.** *(question; new, 2026-12-12; needs a keyboard with a number pad: the owner's has none, 2026-12-12)* Press Enter to
 open chat, then with Num Lock on, hold **Alt**, type the number on the number pad and let go:
 `0169` (`©` expected), `0149` (`•`), then `3` (♥ in old DOS codes), `1` (☺) and `14` (♫).
 Escape to close chat without sending. What appeared for each (the character, `?`, another
@@ -1825,11 +1839,11 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV28  AV29 (did the game hang or stutter?):
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV16 (did Enter send or open anything?):  AV18  AV11  AV13  AV14  AV15  AV17  AV19  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV20 (language and text size of what doesn't fit):  AV28  AV29 (did the game hang or stutter?):
 AN11
-AQ12  AQ20 (did a step key send anything?):
-AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
-AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):
+AQ20 (did a step key send anything?):  AQ12
+AU1  AU2  AU3  AU6 (did Ctrl+F1 send anything after the move?):  AU10 (was anything ever sent by itself?):  AU4  AU5 (any time that should be taken but isn't?):  AU15  AU12  AU14 (read-only, and nothing lost?):  AU7  AU8  AU9  AU11  AU16  AU17  AU18:  AU13
+AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP15 (was the note ever sent?):  AP5  AP7  AP8  AP9  AP10  AP11  AP4  AP6  AP12  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):  AP13  AP14
 R5  R7
 J9  J14  J15 (did a cut-off code ever list anything?):  J16
 W1
@@ -1837,15 +1851,15 @@ V10 (any Alt code giving another character?):  V11 (at which width did a bar sho
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AO5
-AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
-H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
-AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
-U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
-AL1  AL2  AL3  AL4  AL5  AL6  AL7  AL8  AL9
+AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI7  AI6
+H3  H1  H2  H5  H6  H9  H10  H4 (map: mode, map id):  H7  H8
+AR5  AR6  AR8  AR2 (did a macro row take a drop?):  AR3  AR4  AR9  AR7  AR10 (the Sort A-Z? window's text):
+U2  U1  U4 (did the name clash show an error?):  U5  U6  U7  U3
+AL1  AL2  AL3  AL4  AL6  AL7  AL8  AL5  AL9
 N4
 I5
 Y5  Y7  Y10  Y11
-K1  K2  K3  K4  K5  K6  K7  K8  K9
+K1  K6  K8  K2  K3  K4  K5  K7  K9
 S1  S2  S3
 AS1  AS3  AS4 (which boss, any wrong step or waypoint?):  AS5  AS6 (packs and chains run, any wrong step or waypoint?):  AS7 (did any letter arrive wrong?):
 Q6  Q7  Q9   Translations that read oddly:
