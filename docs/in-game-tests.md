@@ -57,7 +57,7 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
 order to run what's left, across the sessions: first the 8 checks the next release still waits for, then
-the other 154 in rounds, the most important first. Stop after any round: what's left matters less.
+the other 155 in rounds, the most important first. Stop after any round: what's left matters less.
 
 ### Before the next release: 8 checks
 
@@ -80,7 +80,7 @@ restarts.
 | 6 | L2 | Delete `maps.json` while the addon is unloaded. |
 | 7 | L1 | Not one of the 8: a last look that keys, mouse and chat work as always. It's in [Done](#done-passed-checks). |
 
-### After the release: the other 154
+### After the release: the other 155
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
@@ -93,7 +93,7 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
 | **5. Chains** | AP1, AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU2, AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
-| **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
+| **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, AI8, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. A Discord account in the Raidcore server for AI8. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, AW17, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
 | **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AW20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
@@ -212,7 +212,7 @@ current build.
 | 28 | AO. The New button | 2 | A3's `Test` folder with `Test > Inner`, `Say` and `Two`, the trash bin on, a key for **Show/hide on-screen buttons**. AO2: A2's folders 6 deep. AO5: session M's text sizes. AO6: Advanced options on, and session K's linked macro (or skip that part). All new (2026-12-16). | AO1 and AO2 passed (`05e35d1`, 2026-12-18), AO3, AO4 and AO6 (`8f37fc8`, 2026-12-19), all in Done. AO5 (text sizes and the tour) not run yet. | Can wait |
 | 29 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
 | 30 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
-| 31 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). | Can wait |
+| 31 | AI. Help menu | 3 | Nothing from other sessions: a web browser. Advanced options off, then on (AI1). AI2: the smallest and the biggest text size (session M's dropdown). AI3 to AI7 (new, 2026-12-23): your GitHub account; AI5 signed out first. AI8: your Discord account, in the Raidcore server. | AI1 and AI2 passed (`107273f`, in Done). AI3 to AI7 to run (the forms in the game). AI8 to run (Discord Post). | Can wait |
 | 32 | H. Filters (where a macro is active) | 3 | A3, F2 (`Emote` on Ctrl+Mouse 4). H8: Advanced options on, and administrator rights (it edits the Windows `hosts` file for a while). | Not run yet | Can wait |
 | 33 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
 | 34 | U. Duplicate, notes, and the map list after a game update | 3 | A3. U4 to U7 (moving items, new 2026-11-30; U7 2026-12-01): the `Test` folder, **Arrange the library by hand** ticked (2026-12-17); U7 also the trash bin on. | U7 to re-test (2026-12-17: library sorted A-Z by default; it passed with `757aa8a`). The rest not run yet | Can wait |
@@ -1133,7 +1133,7 @@ Features many players use, and the Advanced options box with it off (the default
 
 AI1 and AI2 passed (`107273f`): their text is in [Done](#done-passed-checks). AI3 to AI7 are new
 (2026-12-23): **Report a problem** and **Suggest a feature** open a form here in the game. You need a
-web browser and your GitHub account. **Never submit the issue** in these checks: close the page.
+web browser and your GitHub account. AI8 (2026-12-28) needs your Discord account. **Never submit the issue** in these checks: close the page.
 
 **AI3. The form shows everything.** *(new, 2026-12-23)* With **Advanced options** off, click **?** >
 **Report a problem**: a form opens in front, with **When it happened** filled in (your time and the
@@ -1173,6 +1173,12 @@ again: the yellow line goes.
 idea and why; the page opens as **Idea or request** with them and the version filled in. At the
 smallest and the biggest text size, and with the window made small, every box and button of both
 forms can be reached. In German, the forms' texts fit.
+
+**AI8. Discord Post.** *(new, 2026-12-28)* With **Advanced options** off, click **?** and hover
+**Discord Post** (the last entry): the tooltip says it opens this addon's Community Addons post on the
+Raidcore Discord, that you need to be signed in and in that server, and shows the address. Click it:
+your browser (or the Discord app, if your PC opens such links there) shows the addon's post. In full
+screen it opens behind the game: Alt+Tab. With **Advanced options** on, the entry is the same.
 
 ### H. Filters (where a macro is active)
 
@@ -1916,7 +1922,7 @@ V10 (any Alt code giving another character?):  V11 (at which width did a bar sho
 G3 (where did it appear?):  G7 (did the names show in full?):
 AM14
 AO5
-AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
+AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7  AI8
 H1  H2  H3  H4 (map: mode, map id):  H5  H6  H7  H8  H9  H10
 AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 U1  U2  U4 (did the name clash show an error?):  U5  U6  U7  U3
