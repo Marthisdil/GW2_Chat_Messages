@@ -22,6 +22,8 @@ off and on.
 
 ## How it works in one minute
 
+![Clip: a scheduled macro is made for a set time, its box is opened, and the box turns gold when it's time](../images/clip-scheduled-macro.gif)
+
 1. In the library, click **New** > **Scheduled macro**, name it and write its line.
 2. Choose its times in the **Schedule** section, at the top of its editor.
 3. Click **Open box**. A small box appears in the game. **An open box means the schedule is on**;
