@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2026.12.28.2303] - 2026-12-28 (Rel)
+
 ### Added
 - **Discord Post** in the library's **?** menu opens this addon's Community Addons post on the Raidcore
   Discord in your browser. You need to be signed in to Discord and in that server.

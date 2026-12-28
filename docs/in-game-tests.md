@@ -77,7 +77,7 @@ release waits for none of them. Stop after any round: what's left matters less.
 All 14 checks the next release waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
 `233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
 sounds, the name box fix and the **Discord Post** link. Until it's out, only fixes go in. The full security audit
-comes next, and the pictures still to take in the game don't hold it up.
+is done (2026-12-28), and the pictures still to take in the game don't hold it up.
 
 ### After the release: 151 checks
 
@@ -86,12 +86,12 @@ setup, so each awkward setup is done once. The checks of a round are in run orde
 
 | Round | Checks | Why here | Setup |
 |---|---|---|---|
-| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP2, AP3, AQ20, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
+| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP1, AP2, AP3, AQ20, AU2, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP1 and AU2 look at an empty **Chains** and an empty **Scheduled**, so each comes right before the check that fills it. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
 | **2. Your library and your private details** | R5, AI3, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
 | **3. The rest of this release's new things, and the first run** | AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
 | **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
-| **5. Chains** | AP1, AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
-| **6. Scheduled macros** | AU2, AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
+| **5. Chains** | AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
+| **6. Scheduled macros** | AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
 | **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
 | **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
@@ -1673,8 +1673,8 @@ arrives in chat exactly as written, with its accented letters (and the Spanish o
 ### Z. Send log
 
 All new (2026-12-02). The **Send log** lists your last 50 sends and what happened to each. Z1 to
-Z4 and Z6 passed (`107273f`, in [Done](#done-passed-checks)); Z5 is left (it needs session K's
-link).
+Z4 and Z6 passed (`107273f`), and so did Z5 (`8f37fc8`, 2026-12-19); all are in
+[Done](#done-passed-checks).
 
 ## Priority 4: looks, languages and rare cases
 

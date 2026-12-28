@@ -31,7 +31,7 @@ chat for you, from a hotkey, a menu or a button.
   When there's a newer version, you choose what to take: your own changes stay.
 - **Scheduled macros:** give a macro times, like every 15 minutes between 7:30 and 10:00 pm, or
   Thursdays at 7:15 pm. When one comes, a small box on the screen reminds you, and your click sends
-  the macro. Nothing is ever sent by itself.
+  the macro. Nothing is ever sent by itself. It can play a sound too: one of Windows' or your own.
 - **Multi-line macros:** each macro sends one or more lines, and each line goes to its own
   channel: say, map, party, squad (with squad broadcast when you're commander), team, guild 1–6,
   whisper, emote, reply, or whichever channel is open. Edit them line by line, or as raw text
