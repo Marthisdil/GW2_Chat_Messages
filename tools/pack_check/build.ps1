@@ -39,6 +39,44 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 $script:passed = 0
 $script:cases  = 0
 
+# Runs a program and returns its exit code. Not Start-Process: in PowerShell 5.1 its process object
+# keeps no handle, so the exit code of a program that already ended can come back empty. This one
+# holds the handle from the start. No new window; a stream without a file goes where the script's does.
+function Invoke-Exe([string]$File, [string]$Arguments, [string]$StdOut, [string]$StdErr)
+{
+    $info = New-Object System.Diagnostics.ProcessStartInfo
+    $info.FileName = $File
+    $info.Arguments = $Arguments
+    $info.UseShellExecute = $false
+    $info.RedirectStandardOutput = [bool]$StdOut
+    $info.RedirectStandardError = [bool]$StdErr
+    $process = [System.Diagnostics.Process]::Start($info)
+    $files = @()
+    $copies = @()
+    try
+    {
+        # Both pipes are read while the program runs: reading one after the other can deadlock.
+        if ($StdOut)
+        {
+            $files += [IO.File]::Create($StdOut)
+            $copies += $process.StandardOutput.BaseStream.CopyToAsync($files[-1])
+        }
+        if ($StdErr)
+        {
+            $files += [IO.File]::Create($StdErr)
+            $copies += $process.StandardError.BaseStream.CopyToAsync($files[-1])
+        }
+        foreach ($copy in $copies) { $copy.Wait() }
+        $process.WaitForExit()
+        return $process.ExitCode
+    }
+    finally
+    {
+        foreach ($stream in $files) { $stream.Dispose() }
+        $process.Dispose()
+    }
+}
+
 function Test-Case([string]$Name, [string]$Pack, [string]$PackName, [int]$Want)
 {
     $script:cases++
@@ -47,10 +85,10 @@ function Test-Case([string]$Name, [string]$Pack, [string]$PackName, [int]$Want)
     $request = @{ pack = $Pack; name = $PackName; max_format = 2 } | ConvertTo-Json
     [IO.File]::WriteAllText("$dir\request.json", $request, $utf8)
     [IO.File]::WriteAllText("$dir\pack.json", "from an earlier run", $utf8)
-    # Its own window-less process: a message on stderr would stop this script (PowerShell 5.1).
-    $p = Start-Process $exe -ArgumentList "check", "`"$dir\request.json`"", "`"$dir`"" -Wait -PassThru -NoNewWindow -RedirectStandardError "$dir\stderr.txt"
+    # Its stderr goes to a file: a message there would stop this script (PowerShell 5.1).
+    $code = Invoke-Exe $exe "check `"$dir\request.json`" `"$dir`"" "" "$dir\stderr.txt"
     $problem = ""
-    if ($p.ExitCode -ne $Want) { $problem = "exit code $($p.ExitCode), not $Want" }
+    if ($code -ne $Want) { $problem = "exit code $code, not $Want" }
     elseif ($Want -ne 2 -and -not (Test-Path "$dir\result.json")) { $problem = "no result.json" }
     elseif ((Test-Path "$dir\pack.json") -ne ($Want -eq 0)) { $problem = "pack.json is there, or isn't, against its exit code" }
     elseif ($Want -eq 0)
@@ -73,8 +111,8 @@ Test-Case "missing_file" "$work\no-such-file.json" "Heart of Thorns" 2
 function Test-Official([string]$Name, [int]$Want)
 {
     $script:cases++
-    $p = Start-Process $exe -ArgumentList "official", "`"$work\$Name`"" -Wait -PassThru -NoNewWindow -RedirectStandardOutput "$work\$Name.txt" -RedirectStandardError "$work\$Name.err.txt"
-    if ($p.ExitCode -ne $Want) { Write-Host "FAIL PackCheck official, ${Name}: exit code $($p.ExitCode), not $Want" } else { $script:passed++ }
+    $code = Invoke-Exe $exe "official `"$work\$Name`"" "$work\$Name.txt" "$work\$Name.err.txt"
+    if ($code -ne $Want) { Write-Host "FAIL PackCheck official, ${Name}: exit code $code, not $Want" } else { $script:passed++ }
 }
 function Add-Pack([string]$Folder, [string]$Id, [string]$Lang, [string]$From)
 {
