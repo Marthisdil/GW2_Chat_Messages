@@ -146,7 +146,7 @@ current build.
 | 48 | AW. Get packs | 2 | A backup of the addon's folder first. Internet, and a way to turn it off (AW8). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12, AW20: session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. AW18: the internet off. All new (2026-12-26). | Not run yet | Before |
 | 24 | P. Search box | 2 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
 | 25 | T. Saved files: older and newer versions | 2 | A3. T3's link parts: K1 and Advanced options on (or skip them). | Done: T1 to T6 passed (`2ca43dd`). | Done |
-| 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R6 and R8 passed (`2ca43dd`, in Done). R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
+| 26 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R4, R6 and R8 passed (`2ca43dd`, in Done). R5 is due again (2026-12-27): an open library comes in front after a restore. R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
 | 27 | O. Trash bin | 2 | Nothing. | Done: O1 to O5 passed (`2ca43dd`). | Done |
 | 28 | Y. The Settings window | 3 | A library with a few macros. Y4: a backup (R1, or **Back up now**). Y5, Y7: Advanced options off, then on. Y8 (new): your Chat and Squad Broadcast keys noted (they're cleared and put back), a macro linked to a text file (session K; Y10 too). Y9 (new, 2026-12-02): A3's macros (a whisper, `Two`), a squad broadcast line. | Y5 and Y7 to re-test and Y10 new (2026-12-22: the Advanced tab); Y11 new (2026-12-24: the Licences link). Y1 to Y4, Y6, Y8 and Y9 passed (`2ca43dd`, in Done). | Can wait |
 | 43 | AR. The library's order | 3 | A library with folders and macros out of order (`Test`, `Boss 10`, `Boss 2`, `Zeta`, `alpha`, `Émile`, `Emma`). Advanced options off, then on (AR1, AR2, AR9). AR6: backups on (or off, for the safety copy). AR7: the previous release (2026.12.17.1920) to update from, with a hand-arranged library. AR8: a fresh addon folder (W1). All new (2026-12-17). | AR1 passed (`11a9624`, 2026-12-24). The rest not run yet | Can wait |
@@ -1353,6 +1353,15 @@ of the file first, and put it back after the check. Edit with Notepad and keep t
 Open the addon's page in **Nexus > Options**. Keep a UTC clock at hand (search "UTC time" on the
 web) to compare the times.
 
+**R5. Restore.** *(re-test, 2026-12-27: an open library comes in front)* On the Restore tab, the list is newest first, with the date and time (UTC),
+folder and macro counts that match the library at that time, and the type (Backup or Safety
+copy); hovering a date shows the file name. Rename a macro and delete another, then click
+**Restore...** on a backup from before: it asks, with the date, time and counts. Click
+**Restore**: the library window opens with the old library, and "Restored the backup from ..."
+with **Undo restore** above the tree. Do it once more with the library already open behind the settings: it
+comes in front. Click **Undo restore**: your changes are back. Restore
+again and restart the game: the library is still the restored one.
+
 **R7. A linked macro.** With a macro linked to a `.txt` file (session K), edit the file, then
 restore a backup from before the edit: the macro shows the file's text, and the file isn't
 changed.
@@ -2168,7 +2177,7 @@ AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ct
 AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV26 (did the game hang?):  AV27 (which file was wrongly grey, or not?):  AV28  AV29 (did the game hang or stutter?):
 AW1  AW2 (did a letter reach the game?):  AW3  AW4  AW5 (did a hotkey come along, or was anything sent?):  AW6 (was your own folder changed?):  AW7  AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW10 (language and text size of anything cut off):  AW11  AW12 (frame rate, closed and open):  AW13 (did a macro change?):  AW14 (was anything of yours changed or lost?):  AW15  AW16  AW17 (was anything sent?):  AW18  AW19 (what was sent?):  AW20 (language and text size of anything cut off):
 P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
-R7
+R5  R7
 Y5  Y7  Y10  Y11
 AR2 (did a macro row take a drop?):  AR3  AR4  AR5  AR6  AR7  AR8  AR9  AR10 (the Sort A-Z? window's text):
 AI3 (anything private in it?):  AI4 (any field not filled in?):  AI5 (still filled in after signing in?):  AI6  AI7
@@ -3307,14 +3316,6 @@ settings are kept.
 
 **R4. Only when changed** (optional, takes an hour). With hourly backups on, change nothing for
 just over an hour: no new backup. Then rename a macro: a new backup appears within a minute.
-
-**R5. Restore.** On the Restore tab, the list is newest first, with the date and time (UTC),
-folder and macro counts that match the library at that time, and the type (Backup or Safety
-copy); hovering a date shows the file name. Rename a macro and delete another, then click
-**Restore...** on a backup from before: it asks, with the date, time and counts. Click
-**Restore**: the library window opens with the old library, and "Restored the backup from ..."
-with **Undo restore** above the tree. Click **Undo restore**: your changes are back. Restore
-again and restart the game: the library is still the restored one.
 
 **R6. Other files in the folder.** Put a `notes.txt` into `backups\`, and a text file named
 `macros_backup_2020-01-01_00-00-00_UTC.json` containing just `{`. Click **Refresh**: `notes.txt`

@@ -1392,7 +1392,7 @@ coming, we decide again.
   `05e35d1`).
 - **Restore:** a pop-up asks first (date, time, counts; "the trash bin too"). The file is read
   and checked into a new tree before anything changes; then the whole library is replaced, the
-  library window opens, and **Undo restore** (the Undo import bar) puts the old one back until
+  library window opens or comes in front (2026-12-27), and **Undo restore** (the Undo import bar) puts the old one back until
   the game closes. Link files sync as at a start (the file wins), so a restore never writes old
   lines into a linked `.txt`.
 
