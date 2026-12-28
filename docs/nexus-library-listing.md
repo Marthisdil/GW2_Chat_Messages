@@ -11,8 +11,9 @@ listed; only approved, public addons with a signature and a release source show 
 
 **Status (2026-12-23):** approved and live. Submitted on 2026-12-09; the page was 14 days old on
 2026-12-23, with 107 downloads. The steps below are done and kept for reference. The page content
-and the short summary below were updated on 2026-12-26 for version 2026.12.26.0130, and the
-owner pasted both into the page the same day. Raidcore drops text in angle brackets, even written as
+was updated on 2026-12-28 for version 2026.12.28.2303 (**Get packs**, its picture, and the scheduled macros'
+sounds): paste it into the page once that release is out. The short summary below didn't change. The page has had
+the version for 2026.12.26.0130 since 2026-12-26. Raidcore drops text in angle brackets, even written as
 `&lt;...&gt;`, so the page content has none.
 
 ## Steps
@@ -75,15 +76,19 @@ them into chat for you, from a hotkey, a menu or a button.
 - **Chains:** put macros in the order you'll send them. A small on-screen window shows the
   current step: one button sends it, and **< Prev** and **Next >** move along (you can set keys
   for them). Nothing is sent or moves by itself, and the addon remembers your step.
-- **Ready-made packs:** 12
-  [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) with 117
+- **Ready-made packs:** open **Get packs** in the library to find macros and chains and add them
+  without leaving the game. My 12
+  [meta chain packs](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Chain-Packs) have 117
   chains for the game's meta events and world bosses, from core Tyria to Visions of Eternity,
-  with callouts and waypoint links. They're in English, German, French and
-  Spanish. Read them and download the ones you want in the
-  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/),
-  then import the files. You can share your own chains and macros there too.
+  with callouts and waypoint links, in English, German, French and Spanish. You see every line
+  before anything is added. When a pack has a newer version, you choose what to take, and your
+  own changes stay. You can share your own chains and macros in the
+  [macro pack library](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) too.
+  [How Get packs works](https://github.com/Marthisdil/GW2_Chat_Messages/wiki/Get-Packs)
 
 ![The window of a chain, on its second step](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/chain-window.png)
+
+![The Get packs window with a pack selected](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/get-packs.png)
 
 ### Scheduled macros
 
@@ -91,6 +96,8 @@ them into chat for you, from a hotkey, a menu or a button.
   minutes between 7:30 and 10:00 pm, or Thursdays at 7:15 pm.
 - **Your click sends it:** when it's time, a small box on the screen shows a **Send** button. Nothing
   is ever sent by itself, and you can skip one or cancel the rest.
+- **A sound if you want one:** one of Windows' sounds or your own WAV file, the same for all of
+  them or a different one for each macro.
 
 ![A scheduled macro's box when its message is due](https://raw.githubusercontent.com/Marthisdil/GW2_Chat_Messages/main/docs/images/scheduled-box-due.png)
 

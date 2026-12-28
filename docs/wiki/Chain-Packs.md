@@ -51,7 +51,7 @@ Good to know before you use one:
 
 ## What you need
 
-The **Get packs** window comes with the next version of the addon. To import a file you need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
+The **Get packs** window needs version 2026.12.28.2303 of the addon or newer. To import a file you need version 2026.12.17.1920 or newer. The note on each chain (start times and sources)
 shows from version 2026.12.24.1435 on.
 
 ## Get a pack in the game
