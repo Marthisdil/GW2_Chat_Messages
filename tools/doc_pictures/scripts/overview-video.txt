@@ -1,0 +1,18 @@
+# docs/screenshots.md #148. The picture that links to the overview video, and its picture on YouTube.
+screen 1280 720
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 14 820 392
+click "Collapse all"
+click "Raids" partly in "##tree" left
+click "Wing 3" partly in "##tree" left
+click "Boss pull" partly in "##tree"
+wait 300
+park
+expect "Boss pull"
+caption "GW2 Chat Messages: see what it does"
+playmark
+shot overview-video.png

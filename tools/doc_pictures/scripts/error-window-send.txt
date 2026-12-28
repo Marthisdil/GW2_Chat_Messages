@@ -1,0 +1,20 @@
+# docs/screenshots.md #147. The game's chat box is only said to be open: nothing is sent.
+screen 1920 1500
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 60 50 1010 640
+click "Hello" in "##tree"
+wait 300
+chat open
+click "Send now"
+wait 1000
+place "chatmsg_error" 350 760
+park
+expect "A text box is open in game." partly
+expect "What you did" partly
+expect "Check my setup"
+texts
+shot error-window-send.png pad 6 "chatmsg_error"

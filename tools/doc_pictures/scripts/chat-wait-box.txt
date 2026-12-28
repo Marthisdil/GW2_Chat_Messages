@@ -1,0 +1,21 @@
+# docs/screenshots.md #64. The game's chat box is only said to be open, then closed: nothing is sent.
+screen 1920 1500
+scale 1.5
+setup "6. The quick menu"
+setting advanced_options "false"
+setting scheduled_boxes "[]"
+setting screen_buttons "[]"
+setting wait_for_chat true
+load
+move at 60 300
+chat open
+open menu
+click "Guild hello" partly
+wait 500
+expect "waiting for chat to close" partly
+chat closed
+park
+wait 400
+expect "sends in" partly
+texts
+shot chat-wait-box.png pad 24 "chatmsg_chatwait"

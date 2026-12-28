@@ -34,7 +34,7 @@ namespace
     Mumble::Data       s_Mumble{};
     Mumble::Identity   s_Identity{};
 
-    GUI_RENDER                                s_Render = nullptr, s_OptionsRender = nullptr;
+    GUI_RENDER                                s_Render = nullptr, s_OptionsRender = nullptr, s_MenuRender = nullptr;
     std::vector<WNDPROC_CALLBACK>             s_Hooks;
     std::map<std::string, INPUTBINDS_PROCESS> s_Binds;
     std::map<std::string, Texture_t>          s_Textures;
@@ -390,6 +390,7 @@ namespace
             if (s_Render == aRender) s_Render = nullptr;
             if (s_OptionsRender == aRender) s_OptionsRender = nullptr;
         };
+        s_Api.QuickAccess_AddContextMenu = [](const char*, const char*, GUI_RENDER aRender) { s_MenuRender = aRender; };
         s_Api.Log = [](ELogLevel aLevel, const char*, const char* aText) {
             if (aLevel <= LOGL_WARNING) std::printf("  addon: %s\n", aText);
         };
@@ -492,6 +493,9 @@ void FakeNexus::DrawOptions()
     s_OptionsRender();
     ImGui::PopFont();
 }
+
+void FakeNexus::DrawIconMenu() { if (s_MenuRender) s_MenuRender(); }
+void FakeNexus::ChatBox(bool aOpen) { s_Mumble.Context.IsTextboxFocused = aOpen ? 1 : 0; }
 
 void FakeNexus::Press(const char* aBind)
 {

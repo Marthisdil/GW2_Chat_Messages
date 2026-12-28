@@ -49,7 +49,8 @@ To make it: run the `overview-*` scripts with `tools/doc_pictures/run.ps1`, then
 
 It's published after the next full release, since it shows **Get packs**. The video itself stays out of
 the repository. The README, the wiki's Home and the Raidcore page (`nexus-library-listing.md` and its
-HTML copy) link to it with a clickable picture. Whether Raidcore's page can play a video isn't
+HTML copy) link to it with a clickable picture, `docs/images/overview-video.png` (script
+`overview-video`). Whether Raidcore's page can play a video isn't
 confirmed, so the plan doesn't need it to.
 
 ## The upload (when the owner posts the overview)
@@ -68,6 +69,8 @@ owner (`CLAUDE.md`, "Raidcore listing").
 
 **Settings:** category Gaming, language English, not made for children, no paid promotion. Set it to
 **Unlisted** first, check the video, the links and the chapters, then make it **Public**.
+
+**Thumbnail:** `docs/images/overview-video.png` (1280 x 720), the same picture the links use.
 
 **Title** (YouTube's limit is 100 characters):
 
@@ -121,7 +124,8 @@ The times are from the finished video of 2026-12-27 (75.8 seconds). YouTube want
 and each one at least 10 seconds long, so chains and scheduled macros share one.
 
 **After it:** the owner sends the video's address, and the second PR adds the links (README, the wiki's
-Home, `nexus-library-listing.md` and its HTML copy). Write the address here too.
+Home, `nexus-library-listing.md` and its HTML copy), each as `overview-video.png` linked to the
+video. Write the address here too.
 
 ## The wiki clips
 

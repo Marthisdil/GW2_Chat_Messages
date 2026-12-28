@@ -57,5 +57,6 @@ paths:
   internet: a new one the addon uses goes there too. Downloads only get the files a script gives
   (`FakeNexus::Serve`, `files/`), so a picture never counts as a pack's download. Nexus' fonts and look are read from the installed
   Nexus and never committed. `FakeNexus::DrawOptions`
-  draws our page of Nexus' options in a plain window: never Nexus' own frame or tabs around it. `ScreenText.*` finds a text on the screen, so scripts click by name.
+  draws our page of Nexus' options in a plain window, and `DrawIconMenu` the menu on our icon: never
+  Nexus' own frame, tabs or bar around them. `ChatBox` only tells the addon that chat is open. `ScreenText.*` finds a text on the screen, so scripts click by name.
   Never part of the DLL.

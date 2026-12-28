@@ -61,6 +61,8 @@ namespace
     Renderer::Texture  s_Background;
     std::string        s_BackgroundFile;
     bool               s_Loaded  = false;
+    bool               s_IconMenuWanted = false; // the menu on our icon opens with the next frame
+    bool               s_PlayMark = false;    // over everything: this picture links to a video
     bool               s_OptionsOpen = false; // our page of Nexus' options
     bool               s_Pointer = false; // drawn in pictures too (always in a clip)
     ImVec2             s_Mouse{-1000.0f, -1000.0f};
@@ -359,6 +361,18 @@ namespace
         }
     }
 
+    // A plain play mark of our own, never a video site's.
+    void DrawPlayMark()
+    {
+        if (!s_PlayMark) return;
+        const float  s    = s_Options.Scale;
+        const ImVec2 at   = {ImGui::GetIO().DisplaySize.x * 0.5f, ImGui::GetIO().DisplaySize.y * 0.5f};
+        ImDrawList*  list = ImGui::GetForegroundDrawList();
+        list->AddCircleFilled(at, 52.0f * s, IM_COL32(12, 16, 22, 225), 96);
+        list->AddCircle(at, 52.0f * s, IM_COL32(236, 240, 243, 255), 96, 3.0f * s);
+        list->AddTriangleFilled({at.x - 15.0f * s, at.y - 26.0f * s}, {at.x + 30.0f * s, at.y}, {at.x - 15.0f * s, at.y + 26.0f * s}, IM_COL32(236, 240, 243, 255));
+    }
+
     // Only what the addon draws, in a plain window without a title: nothing around it may look like Nexus'.
     void DrawOptionsPage()
     {
@@ -368,6 +382,16 @@ namespace
         if (ImGui::Begin("##options_page", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse))
             FakeNexus::DrawOptions();
         ImGui::End();
+    }
+
+    // The menu a right-click on the addon's icon opens, where the mouse is. The icon and its bar are Nexus'.
+    void DrawIconMenu()
+    {
+        if (s_IconMenuWanted) ImGui::OpenPopup("##icon_menu");
+        s_IconMenuWanted = false;
+        if (!ImGui::BeginPopup("##icon_menu")) return;
+        FakeNexus::DrawIconMenu();
+        ImGui::EndPopup();
     }
 
     void Frame()
@@ -382,9 +406,11 @@ namespace
         DrawBackground();
         FakeNexus::DrawAddon();
         if (s_OptionsOpen) DrawOptionsPage();
+        DrawIconMenu();
         if ((clip || s_Pointer) && s_Card.Lines.empty()) DrawPointer();
         DrawCard();
         DrawCaption();
+        DrawPlayMark();
         ImGui::Render();
         // The addon has clocks and threads of its own, so time passes as fast here as in the game.
         const auto now = Clock::now();
@@ -689,6 +715,7 @@ namespace
 
         size_t i = 1;
         if (c == "open" && At(w, 1) == "options") { s_OptionsOpen = true; Frames(8); }
+        else if (c == "open" && w[1] == "iconmenu") { s_IconMenuWanted = true; Frames(8); }
         else if (c == "open")
         {
             static const std::map<std::string, const char*> binds = {{"library", "KB_CHATMSG_TOGGLE"}, {"menu", "KB_CHATMSG_QUICKMENU"}, {"settings", "KB_CHATMSG_SETTINGS"}};
@@ -727,6 +754,7 @@ namespace
         }
         else if (c == "park") { s_Mouse = {-1000.0f, -1000.0f}; Frames(3); }
         else if (c == "pointer") s_Pointer = At(w, 1) == "on";
+        else if (c == "playmark") { s_PlayMark = true; Frame(); }
         else if (c == "wheel") { ImGui::GetIO().MouseWheel = Number(At(w, 1)); Frame(); ImGui::GetIO().MouseWheel = 0.0f; Frames(3); }
         else if (c == "type") Type(At(w, 1));
         else if (c == "clipboard") FakeNexus::SetClipboard(ReadFile(aScriptDir / fs::u8path(At(w, 1))));
@@ -741,6 +769,12 @@ namespace
         }
         else if (c == "key") Key(At(w, 1));
         else if (c == "press") Press(At(w, 1));
+        else if (c == "chat") // chat open, chat closed
+        {
+            if (At(w, 1) != "open" && w[1] != "closed") Fail("chat is `open` or `closed`");
+            FakeNexus::ChatBox(w[1] == "open");
+            Frames(4);
+        }
         else if (c == "wait") Wait(static_cast<int>(Number(At(w, 1))));
         else if (c == "waitfor") // waitfor "text" SECONDS
         {

@@ -401,8 +401,7 @@ out once you're done:
 - The [send log](#send-log) shows it as **Waiting for chat**, then **Sent** with how long it
   waited ("Sent 1 line. (Waited 7 s for chat.)"), or **Not sent** with the reason.
 
-<!-- screenshot: chat-wait-box.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the waiting box with its countdown and Cancel.*
+![The waiting box with its countdown and Cancel](../images/chat-wait-box.png)
 
 ![The Sending macros setting in the General tab, with its tooltip](../images/chat-wait-setting.png)
 

@@ -47,6 +47,8 @@ also show a Nexus alert, and their window opens without taking focus, so you can
 
 ![The error window](../images/error-window.png)
 
+![The error window after a macro couldn't be sent, with Check my setup and Send log](../images/error-window-send.png)
+
 ## Check my setup
 
 In the settings' **General** tab (the gear at the end of the library's toolbar), **Check my
