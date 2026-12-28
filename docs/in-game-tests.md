@@ -1817,8 +1817,13 @@ to the top level.
 **U6. Move to...** *(new, 2026-11-30)* Right-click `S1` > **Move to...**: a window **Move to...**
 (its text names `S1`) with **Top level** and every folder, indented; the folder it's in is greyed out (hover:
 "It's in this folder now."; for a top-level item, **Top level** says "It's at the top level
-now."). Pick `Sub` and click **Move**: `S1` is at the end of `Sub`, which
-opens, and `S1` is selected. Again with a double-click on a folder: it moves at once. Then:
+now."). The text at the top says "It's put in its A-Z place in that folder." (with **Arrange the library
+by hand** ticked: "It's added at the end of that folder."). Pick `Sub` and click **Move**: `S1` is in
+`Sub`, at the place the text said; `Sub` opens, and `S1` is selected. Again with a double-click on a
+folder: it moves at once. Then:
+- right-click a macro inside a chain > **Move to...**, with the library sorted A-Z: the text says "In a
+  folder it's put in its A-Z place; in a chain it's added at the end."; move it to another chain: it's
+  that chain's last macro;
 - right-click the `Test` folder > **Move to...**: `Test` itself and the folders inside it are
   greyed out with the reason; a folder 6 levels deep is greyed out for a folder with
   subfolders ("more than 6 levels"); a folder holding a macro of the same name is greyed out;
