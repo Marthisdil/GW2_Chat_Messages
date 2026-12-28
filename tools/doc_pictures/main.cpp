@@ -729,6 +729,7 @@ namespace
         else if (c == "pointer") s_Pointer = At(w, 1) == "on";
         else if (c == "wheel") { ImGui::GetIO().MouseWheel = Number(At(w, 1)); Frame(); ImGui::GetIO().MouseWheel = 0.0f; Frames(3); }
         else if (c == "type") Type(At(w, 1));
+        else if (c == "clipboard") FakeNexus::SetClipboard(ReadFile(aScriptDir / fs::u8path(At(w, 1))));
         else if (c == "typetime") // typetime SECONDS: the first full minute that's at least that far away, like "7:15 pm"
         {
             const std::time_t at = (std::time(nullptr) + static_cast<int>(Number(At(w, 1))) + 59) / 60 * 60;

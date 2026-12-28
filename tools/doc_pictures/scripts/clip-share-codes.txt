@@ -1,0 +1,60 @@
+# docs/videos.md: the clip on the wiki's Share codes page. The clipboard is the tool's own, never the PC's.
+screen 1440 900
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "Guild" in "##tree" left
+click "Import and export" # once before the clip, to put the window in its place
+click "Import..."
+wait 300
+place "Import macros" 16 12 928 500
+click at 929 23 # its X
+move at 420 420
+
+record clip-share-codes.gif
+caption "Right-click a macro, folder or chain"
+wait 1100
+rightclick "Guild missions" partly in "##tree"
+wait 500
+caption "Export, then Copy share code"
+click "Export"
+wait 500
+click "Copy share code"
+move at 640 420
+expect "Copied a share code for" partly
+wait 700
+caption "Paste the code into Discord, or anywhere that takes text"
+wait 2600
+caption "Got a code? Copy it, then click Import and export, Import"
+clipboard "../files/friend-code.txt"
+wait 1200
+click "Import and export"
+wait 400
+click "Import..."
+wait 600
+caption "Click Paste from clipboard"
+click "Paste from clipboard"
+move at 640 330
+wait 900
+wheel -20 # down to the preview
+move at 500 440
+view 16 125 640 500
+wait 300
+caption "Point at a macro to read its lines"
+move "Break the bar" partly
+expect "Break the bar now!" partly
+wait 2200
+caption "Nothing is added until you click Import selected"
+wait 900
+click "Import selected"
+view all 300
+move at 640 420
+expect "Fractal night"
+caption "Changed your mind? Undo import takes it back."
+move "Undo import"
+wait 2600
+stop

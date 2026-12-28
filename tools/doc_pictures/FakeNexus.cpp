@@ -512,5 +512,6 @@ bool FakeNexus::TakesCharacter(uint16_t aUnit)
     return false;
 }
 
+void FakeNexus::SetClipboard(std::string aText) { s_Clipboard = std::move(aText); }
 ImFont* FakeNexus::CaptionFont() { return FindFont("caption")->Built; }
 ImFont* FakeNexus::TitleFont() { return FindFont("title")->Built; }

@@ -1,0 +1,22 @@
+# docs/screenshots.md #124
+screen 1920 1500
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 40 40 1010 640
+clipboard "../files/friend-code.txt"
+click "Import and export"
+wait 200
+click "Import..."
+wait 300
+open library # closed: the window stays
+place "Import macros" 60 40 860 790
+click "Paste from clipboard"
+wait 300
+move "Break the bar" partly
+wait 900
+pointer on
+expect "Break the bar now!" partly
+shot share-code-paste.png pad 6 "Import macros"

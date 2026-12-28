@@ -72,7 +72,6 @@ Only these need you. Everything else marked **Needed** below is made with the pi
 | 4. Advanced options on | `hotkey-cooldown.png` |
 | 5. Sending in game | `chat-result.png` (retake), `send-alert.png`, `chat-wait-box.png`, `send-log.png`, `send-log-scheduled.png` |
 | 6. The quick menu | `quick-menu.png` (retake), `chain-keybinds.png` |
-| 7. Import and export | `share-code-paste.png` |
 | 8. The options page in Nexus | `tooltip-cursor.png`, `nexus-game-keybinds.png`, `uninstall-nexus.png` |
 | 10. Pie UI's colours | `pie-ui-theme.png` |
 
@@ -149,11 +148,10 @@ What's left needs the game: a macro with a note in a folder for `quick-menu.png`
 
 ### 7. Import and export
 
-What's left for you is `share-code-paste.png`, because the picture tool can't reach the clipboard: a made-up macro and **Advanced options** off. The tool and a browser made the rest. The tool reads the pack library's list from a file, so no picture counts as a download.
+Nothing left to take: the picture tool and a browser made them all (2026-12-27). Share codes are pasted from the tool's own clipboard, never the PC's. The tool reads the pack library's list from a file, so no picture counts as a download.
 
 | # | File name | What to capture | Used in | Status |
 |---|---|---|---|---|
-| 124 | `share-code-paste.png` | **In the game.** Copy a share code first (right-click a macro with made-up lines > **Export** > **Copy share code**), then **Import and export** > **Import...** > **Paste from clipboard**: the Import window with the pasted code's preview. Crop to the window. | Share codes | Needed |
 
 ### 8. The options page in Nexus
 
@@ -205,6 +203,7 @@ behind them. A PR that changes a screen a clip shows runs its script again and r
 | `clip-run-a-chain.gif` | `clip-run-a-chain.txt` | A chain's window from its first step to its last, and its tooltips | Chained macros |
 | `clip-scheduled-macro.gif` | `clip-scheduled-macro.txt` | The **New** menu, the name pop-up, the **Schedule** section with **At a set time**, a scheduled macro's box waiting and due, and its tooltip | Scheduled macros |
 | `clip-get-packs.gif` | `clip-get-packs.txt` | The **Import and export** menu, the Get packs window with a search and a pack, before and after it's added, its import preview, and the pack's folder in the library | Get packs |
+| `clip-share-codes.gif` | `clip-share-codes.txt` | A macro's right-click menu with **Export**, the message after **Copy share code**, the **Import and export** menu, the Import window with a pasted code's preview, and **Undo import** | Share codes |
 
 ## Done
 
@@ -345,3 +344,4 @@ its row goes back to **Needed** in the list above.
 | 140 | `backups-off.png` | The settings' **Backups** tab with backups off, and what it says about the weekly safety copy. | Backups and restore | Captured (2026-12-27) |
 | 134 | `restore-confirm.png` | The question after **Restore...** on the Restore tab, before your library is replaced. Crop to the pop-up. | Backups and restore | Captured (2026-12-27) |
 | 141 | `licences.png` | The **Licences** window opened from the settings. | The macro library | Captured (2026-12-27) |
+| 124 | `share-code-paste.png` | With **Advanced options** off: the Import window after **Paste from clipboard** with a made-up share code, its preview, and the mouse over a macro to show its line. Crop to the window. | Share codes | Captured (2026-12-27) |

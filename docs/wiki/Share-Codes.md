@@ -5,6 +5,8 @@ A share code is a macro (a [scheduled](Scheduled-Macros) one too), a folder or a
 paste it into Discord, and your friend pastes it into their Import window. No file to send, no
 website in between: everything is in the code itself.
 
+![Clip: a macro is copied as a share code, and a friend's code is pasted, checked in the preview and added](../images/clip-share-codes.gif)
+
 ## Share something
 
 1. In the library, right-click the macro, folder or chain.
@@ -31,8 +33,7 @@ The message at the top of the library says how many characters the code has:
 
 Nothing changes in your library before that click, and **Undo import** puts it back.
 
-<!-- screenshot: share-code-paste.png (docs/screenshots.md) -->
-> 📷 *Screenshot to come: the Import window after Paste from clipboard, with the code's preview.*
+![The Import window after Paste from clipboard, with the code's preview](../images/share-code-paste.png)
 
 ## What's in a code
 

@@ -46,6 +46,7 @@ namespace FakeNexus
     void    Press(const char* aBind);            // an input bind ("KB_CHATMSG_TOGGLE")
     void    Message(unsigned aMessage, uint64_t aParam); // a window message, for the addon's hooks only
     bool    TakesCharacter(uint16_t aUnit);      // the addon took it (its text field has the keyboard)
+    void SetClipboard(std::string aText);        // the addon's clipboard here: never the PC's
     ImFont* CaptionFont();                       // Nexus' font, big
     ImFont* TitleFont();                         // and bigger, for a card
 }
