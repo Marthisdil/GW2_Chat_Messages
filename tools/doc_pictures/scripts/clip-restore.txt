@@ -1,0 +1,60 @@
+# docs/videos.md: the clip on the wiki's Backups and restore page
+screen 1440 900
+scale 1.5
+setup "8. The options page in Nexus"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "Guild" in "##tree" left
+open settings # once before the clip, to put the window in its place
+place "chatmsg_settings" 60 122 840 380 # below the library's message and its Undo restore
+click "Restore"
+wait 1500
+click "Backups"
+open settings # closed
+move at 420 420
+
+record clip-restore.gif
+caption "Deleted a macro by mistake?"
+wait 1000
+rightclick "Guild missions" in "##tree"
+wait 500
+click "Delete" partly
+move at 640 400
+expect "to the trash bin" partly
+wait 700
+caption "It's in the trash bin, at the bottom of the library"
+wait 700
+click "Trash bin" partly in "##tree" left
+move at 640 400
+wait 2600 # the message at the top goes, and the tree moves up: click after that
+never "to the trash bin" partly
+caption "Click it, then Restore"
+click "Guild missions" in "##tree"
+wait 700
+click "Restore" in "##details"
+move at 640 400
+caption "It's back where it was"
+expect "In Guild. Active everywhere."
+expect "Trash bin (1/2)"
+wait 1700
+expect "Guild missions" in "##tree"
+caption "Need an older library? Click the gear, then Restore"
+click at 578 72
+wait 700
+click "Restore" in "chatmsg_settings"
+move at 640 420
+wait 1800
+caption "Pick a copy. It asks first, then replaces the whole library"
+click "Restore..." nth 1
+wait 2600
+click "Restore" in "Restore this backup?"
+move at 640 440
+wait 1000
+caption "Changed your mind? Undo restore puts yours back"
+expect "Undo restore"
+move "Undo restore"
+wait 2600
+stop
