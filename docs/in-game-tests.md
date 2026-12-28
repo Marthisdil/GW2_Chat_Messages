@@ -56,57 +56,52 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run what's left, across the sessions: first the 14 checks the next release waits for, then
-the other 193 in rounds, the most important first. Stop after any round: what's left matters less.
+order to run what's left, across the sessions: first the 8 checks the next release still waits for, then
+the other 154 in rounds, the most important first. Stop after any round: what's left matters less.
 
-### Before the next release: 14 checks
+### Before the next release: 8 checks
 
 The release has **Get packs**, the scheduled macros' sounds and the name box fix. Until it's out, only
 fixes go in. The full security audit starts once these have been run, and the pictures still to
-take in the game don't hold it up. These 14 can hurt a player: letters that reach the game, a game that
-hangs, or a damaged library. Run them in this order, which needs the fewest restarts.
+take in the game don't hold it up. These can hurt a player: a game that hangs, or a damaged library. Of the 14,
+A8, AW1, AW5, AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28). Run the rest in this order, which needs the fewest
+restarts.
 
-**Have ready:** a copy of the addon's folder; the build under test; administrator rights (AW8); a
-macro `Long` (A3) for L2; a scheduled macro `Advert` with one line to `/party`, every 1 minute, for the
-sounds; for AV27 a copy of `C:\Windows\Media\chimes.wav` named `horn.wav`, a copy of
-`C:\Windows\Media\Ring05.wav` (13 seconds, so too long), and any MP3.
+**Have ready:** a copy of the addon's folder; the build under test; administrator rights (AW8); a macro
+`Long` (A3) for L2.
 
 | Step | Checks | Good to know |
 |---|---|---|
-| 1 | A8 | First of all: the fault only shows the first time the name box opens after a start. It restarts the game once. |
-| 2 | AW1, AW5 | Keep the pack of AW5 for now (import it again after **Undo import**). |
-| 3 | AW9 | Do the unloading before the quitting: step 4 needs the game closed. |
-| 4 | AW8 | Blocks two web addresses for a while. Take them out again at the end. |
-| 5 | AW13, AW14 | In this order: AW14 uses AW13's folder. The game is closed once, to edit `macros.json`. |
-| 6 | AW15, AW16 | In this order. Delete AW5's copy of the pack first. |
-| 7 | AW19 | **Undo import** after AW16 leaves a folder with an update waiting: use that one. |
-| 8 | AV12, AV27 | Skip AV27's last sentence (it uses a macro from AV25). |
-| 9 | L2 | Delete `maps.json` while the addon is unloaded. |
-| 10 | L1 | Not one of the 14: a last look that keys, mouse and chat work as always. It's in [Done](#done-passed-checks). |
-| 11 | AV26 | Last: it ends with closing the game. |
+| 1 | AW9 | Do the unloading before the quitting: step 2 needs the game closed. |
+| 2 | AW8 | Blocks two web addresses for a while. Take them out again at the end. |
+| 3 | AW13, AW14 | In this order: AW14 uses AW13's folder. The game is closed once, to edit `macros.json`. |
+| 4 | AW15, AW16 | In this order. Delete AW5's copy of the pack first. |
+| 5 | AW19 | **Undo import** after AW16 leaves a folder with an update waiting: use that one. |
+| 6 | L2 | Delete `maps.json` while the addon is unloaded. |
+| 7 | L1 | Not one of the 8: a last look that keys, mouse and chat work as always. It's in [Done](#done-passed-checks). |
 
-### After the release: the other 193
+### After the release: the other 154
 
 Re-ordered on 2026-12-28 by what a fault would cost a player, then by how many players meet it, then by
 setup, so each awkward setup is done once. The checks of a round are in run order.
 
 | Round | Checks | Why here | Setup |
 |---|---|---|---|
-| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, P7, P10, AN1, AN2, AN4, AP2, AP3, AQ2 to AQ4, AQ7, AQ13, AQ20, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. P10's linked macro: leave it for round 8. |
-| **2. Your library and your private details** | R5, AI3, AW6, AW7, AW18, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
-| **3. The rest of this release's new things, and the first run** | AW2 to AW4, AW11, AW12, AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, W1, AR8, AQ15 | The newest code, which players have used the least. W1, AR8 and AQ15 are what a new player sees. | W1, AR8 and AQ15 together: one fresh addon folder does all three. |
-| **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AN3, AN5 to AN9, AN12, AP7, AQ8, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AQ8, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
-| **5. Chains** | AP1, AP4 to AP6, AP8, AP15, AP16, AQ1, AQ5, AQ6, AQ9 to AQ12, AQ14, AQ19 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
+| **1. Nothing is sent, and no key or click goes astray, unless you clicked** | AU1, AP2, AP3, AQ20, AU3, AU6, AU10, AV1 to AV4, AV6 to AV8, AV10, AV16 | The worst that can go wrong: a message you didn't ask for, a stuck or lost key, a click the game never gets. All of it is already in players' hands. | A3's `Test` folder, F1's `Say` on Ctrl+F1. AP2 makes the chain `Meta`, AU3 makes `Advert` and `Rally`: most later rounds use them, so keep them. |
+| **2. Your library and your private details** | R5, AI3, AW18, AP9 to AP11, AU12, AU15, AU13, AU14, AR5, AR6, J14, J15, J9 | Losing or damaging macros can't be undone by an update, and AI3 checks that a report has nothing private in it. | A copy of the addon's folder. AU14 needs release 2026.12.24.1435's DLL. Leave AU13's last part (emptying **Scheduled**) until round 9 is done. |
+| **3. The rest of this release's new things, and the first run** | AV22 to AV25, AV28, AV29, J16, I5, AP17, V11, W1, AR8 | The newest code, which players have used the least. W1 and AR8 are what a new player sees. | W1 and AR8 together: one fresh addon folder does both. |
+| **4. Filters and on-screen buttons** | H1 to H3, H5 to H7, H9, H10, AP7, AU11, AV13 | Everyday features. Session H has never been run, and AP7, AU11 and AV13 are the same rules in chains and scheduled macros. | Two or three maps to visit, and WvW or Armistice Bastion. |
+| **5. Chains** | AP1, AP4 to AP6, AP8, AP15, AP16, AQ12 | What's left of chains once rounds 1 and 2 have checked the sending and the saving. | Round 1's `Meta`. |
 | **6. Scheduled macros** | AU2, AU4, AU5, AU7 to AU9, AU16, AV5, AV9, AV11, AV14, AV15, AV17, AV18, AV21 | The same for scheduled macros. | Round 1's `Advert` and `Rally`. Start AV5's 35 minute wait first and do the others meanwhile. |
 | **7. Order, moving, favourites and reports** | AR2 to AR4, AR9, U1, U2, U4 to U7, AL1 to AL7, AL9, G7, AI4 to AI6, N4, Y11, AC6 | Things a player notices at once and can work around. | **Arrange the library by hand** off for AR2 to AR4, on for U4 to U7. A GitHub account for AI4, AI5 and N4. |
-| **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AQ17, AU17, AV19, AW17, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`; also P10's linked macro point from round 1. |
-| **9. Text sizes, languages and colours** | AN10, AO5, AP13, AQ18, AU18, AV20, AW10, AW20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
+| **8. Linked files and Advanced options** | K1 to K9, R7, AM14, AN11, AP12, AU17, AV19, AW17, S1 to S3, Y5, Y7, Y10, H8, AL8 | Off by default, so few players meet it. Every check that needs a linked macro is here, so session K's links are made once. | **Advanced options** on. K1's `test.txt` linked to `Two`. P10 and AQ17 passed without a linked macro: do their linked macro parts here too (texts in [Done](#done-passed-checks)). |
+| **9. Text sizes, languages and colours** | AO5, AP13, AU18, AV20, AW20, AR10, AI7, AC4, AC5, Q6, Q7, Q9, AA3, AA4 | Looks only. The documentation's pictures show most of these screens already, at the normal size and in English. | Pick a text size once and go through all the screens, then the next size, then German. Pie UI for AA3 and AA4. |
 
 Outside the rounds:
 
 | | Checks | Why |
 |---|---|---|
-| **Any time it fits** | AS4, AS6, AS7, AQ16, H4, U3 | At a world boss or a meta (AS4, AS6, AQ16), on a map you happen to visit (H4), on a patch day (U3). **AS4 and AS6 matter more now:** with **Get packs** every player is one click from these packs. A wrong step is fixed in the pack library, without an addon release. |
+| **Any time it fits** | AS4, AS6, AS7, H4, U3 | At a world boss or a meta (AS4, AS6), on a map you happen to visit (H4), on a patch day (U3). **AS4 and AS6 matter more now:** with **Get packs** every player is one click from these packs. A wrong step is fixed in the pack library, without an addon release. |
 | **Last, or drop them** | AP14, AR7, AS1, AS3, AS5, X19, G3 | AP14: AU14 checks the same read-only library with a newer release. AR7: about updating from 2026.12.17.1920, which players have done since. AS1, AS3, AS5: the pack library checks every file with the addon's own code, and AW5 and AW15 import one. X19: only in local builds. G3: a question, not a fault. |
 | **Can't be run here** | AG6, V10 | They need a keyboard with a number pad. |
 
@@ -164,7 +159,8 @@ addon or the game does.
 
 **The owner's decision (2026-12-28):** a shorter round is enough before that release: A8, L2, AV12, AV26, AV27, AW1,
 AW5, AW8, AW9, AW13 to AW16 and AW19. The other 17 (AV22 to AV25, AV28, AV29, AW2 to AW4, AW6, AW7, AW10 to AW12,
-AW17, AW18 and AW20) moved to **Can wait**: [What to run next](#what-to-run-next).
+AW17, AW18 and AW20) moved to **Can wait**: [What to run next](#what-to-run-next). The first round the same day
+(`233e5e4`) passed A8, AV12, AV26, AV27, AW1 and AW5; L2, AW8, AW9, AW13 to AW16 and AW19 are left.
 
 The rest (**Can wait** in the Progress table) can be tested after the release: those six, Z, H,
 U, K, S, and all of priority 4 (M, Q, AA, AC). Most of it is behind Advanced options or only
@@ -186,25 +182,25 @@ current build.
 
 | # | Session | Priority | Needs | State | First release |
 |---|---|---|---|---|---|
-| 1 | A. Loading and the library | 1 | Nothing. A2 (re-test) needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. A8 (new, 2026-12-26): a build with the name box fix, and a fresh game start for each of its two parts. | A8 not run yet. A1 and A1b passed (`fe94522`), A3 to A6 passed (`95b3a16`), A7 passed (`24b8ded`), A2 passed its re-test (`05e35d1`, 2026-12-18), all in Done. | Before |
-| 2 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV12 changed, and AV22 to AV29 new (2026-12-27). AV27: a few WAV files and an MP3. | Not run yet | AV12, AV26 and AV27: Before. The rest: Can wait |
-| 3 | AN. On-screen buttons | 1 | A3's `Test` folder with `Test > Inner` (as for AM), `Say`, `Two` and a long macro, F1 (`Say` on Ctrl+F1), a key for **Show/hide on-screen buttons**. AN2: session Z's send log, AB's setting. AN5, AN6: a waypoint to another map. AN6: many folders or session X's sample library. AN7: session H's filters, the trash bin on. AN10: session M's text sizes. AN11: Advanced options on, and session K's linked macro (or skip that part). AN12: a text editor for `settings.json` with the game closed. All new (2026-12-16). | Not run yet | Can wait |
-| 4 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), the trash bin on, a key for **Show/hide on-screen buttons** and one for the quick menu. AQ5: a note. AQ7: the camera (hold the mouse on the world). AQ8: session H's map filter. AQ11: a waypoint to another map. AQ14: session Z's send log, AB's setting, session B's `Long`. AQ15: a fresh addon folder (W1's way). AQ16: Auric Basin and a squad or a friend (and the game in German, French or Spanish for one part). AQ17: Advanced options on, and session K's linked macro (or skip that part). AQ18 and AQ19: session M's text sizes. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ19 and AQ20 new (2026-12-17). AO1, AO6 and AP1 changed with it (**Chained macro** is on). | Not run yet | Can wait |
-| 5 | P. Search box | 1 | A3, F1. P7 changed and P10 new (2026-12-02): the quick menu's arrow keys. | P1 to P6, P8 and P9 passed (`2ca43dd`, in Done). P7 and P10 re-test (2026-12-16: the quick menu window, its box not focused on opening). | Can wait |
-| 6 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | L1 and L3 passed (`2ca43dd`, in Done). L2 to re-test (2026-12-26): downloads work differently inside. | Before |
-| 7 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
-| 8 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
-| 9 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
-| 10 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | Done: AJ13 to AJ16 passed (`11a9624`, 2026-12-24; AJ15's step with the Chat key unbound skipped), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
-| 11 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
-| 12 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
-| 13 | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
-| 14 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
-| 15 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
-| 16 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
+| 1 | AV. Scheduled macros: the boxes | 1 | Session AU's `Advert` and `Rally`, a party or squad (or your own guild chat), a key for **Show/hide on-screen buttons** and one for the quick menu. AV5: a 35 minute wait beside other checks. AV7: AB's setting. AV10: the game restarted once. AV13: session H's filters. AV18: an on-screen button (AN) and a chain window (AQ). AV19: Advanced options on, and session K's text file link (or skip that part). AV20: session M's text sizes, Pie UI if you have it. AV24: Windows' volume mixer. AV25: session J's import window, Notepad and a restart. All new (2026-12-24); AV22 to AV25, AV28 and AV29 new (2026-12-27). | AV12, AV26 and AV27 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet | Can wait |
+| 2 | AN. On-screen buttons | 1 | AN11: `Say` with its on-screen button, a folder with one, Advanced options on, and session K's linked macro. All new (2026-12-16). | AN1 to AN10 and AN12 passed (`233e5e4`, 2026-12-28, in Done). AN11 skipped (no macro linked to a text file). | Can wait |
+| 3 | AQ. Chained macros: sending | 1 | AP2's chain `Meta` with four macros (`Step 1` to `Step 4`), a key for **Show/hide on-screen buttons** and one for the quick menu. AQ12: a map one of your chains is set for. AQ20: two free keys for the chain keybinds and a second chain. All new (2026-12-16); AQ20 new (2026-12-17). | AQ1 to AQ11 and AQ13 to AQ19 passed (`233e5e4`, 2026-12-28, in Done). AQ12 to run again: no chain was active on that map, so the quick menu rightly had no **Chains** row. AQ20 skipped: later (owner). | Can wait |
+| 4 | L. Final checks | 1 | A3 (`Long`). L1 again at the end of every play session. | L1 and L3 passed (`2ca43dd`, in Done). L2 to re-test (2026-12-26): downloads work differently inside. | Before |
+| 5 | AE. Characters the game shows | 1 | Nothing from other sessions: any build since `1a03e90`, `docs/reference/charset-test-1252.json`, your home instance, a Western PC (Windows-1252). All new (2026-12-10); the owner put it first. | Done: AE1 to AE3 passed (`a8017f3`, 2026-12-10: 7 characters don't show, see Done), AE4 and AE5 passed (`625d6dc`). | Done |
+| 6 | AF. Character lab (local builds only) | 1 | A build made on your own PC (not a GitHub download), Advanced options on, Notepad, your home instance, not in a party (AF5). All new (2026-12-10): experiments for `docs/todo.md`, section 7, "Special characters the code page lacks", step 2. | Done (`625d6dc`, 2026-12-11): AF1 to AF3 and AF8 answered (no message types ★, no paste way works); AF4 to AF7 not needed. | Done |
+| 7 | AH. Character lab: Ctrl+V with SendInput (local builds only) | 1 | A build made on your own PC (not a GitHub download) from `feature/char-lab-e6` or newer, Advanced options on, Notepad, your home instance, not in a party (AH7). All new (2026-12-12): lab tries E6a to E6c for `docs/todo.md`, section 7, "Special characters the code page lacks", step 4's B. | Done (`643d72d`, 2026-12-12): AH1 to AH8 passed or answered (E6b and E6c paste, E6a doesn't), see Done. | Done |
+| 8 | AJ. Pasted lines | 1 | A build with the paste path (`feature/paste-path` or newer), a Western PC (Windows-1252), Notepad, your home instance. AJ2: a hotkey free (Ctrl+Shift+F2). AJ6: Windows 11 Notepad and a Chromium browser (Edge or Chrome). AJ7: clipboard history on (Win+V). AJ8: someone to whisper (or yourself on an alt). AJ9: a free action in Control Options to bind Ctrl+V to for a moment. AJ11: the game's frame limiter. Advanced options off, then on (AJ1, AJ12, AJ13). All new (2026-12-12); AJ12 new (2026-12-13). AJ13 to AJ15 (new, 2026-12-22): Paint, a hotkey on `Paste`, Excel or Word (or skip that part). AJ16: a PowerShell window. | Done: AJ13 to AJ16 passed (`11a9624`, 2026-12-24; AJ15's step with the Chat key unbound skipped), AJ2, AJ5 and AJ6 passed their re-test (`11a9624`, 2026-12-24), AJ1, AJ4, AJ7, AJ10 and AJ11 passed (`107273f`, 2026-12-13), AJ3 and AJ8 (`a5a22d0`), AJ9 (after its fix) and AJ12 (`6baa4ee`, 2026-12-13). | Done |
+| 9 | AK. Typing in the addon's text fields | 1 | Nothing from other sessions: a build with the typing fix (`feature/text-input-queue` or newer), your home instance. AK4: `Say` on Ctrl+Shift+F1 (F1). AK1: a local build for the In-game tests window's note (or skip that field), Advanced options off, then on. AK3: another addon with a text field, if you have one. AK5: Notepad. All new (2026-12-12). | Done: AK1 to AK5 passed (`44fe326`, 2026-12-13). | Done |
+| 10 | A. Loading and the library | 1 | Nothing. A2 needs the setting **Arrange the library by hand** ticked. A2 and A3 make the `Test` folder and macros the other sessions use. | Done: A1 and A1b passed (`fe94522`), A3 to A6 (`95b3a16`), A7 (`24b8ded`), A2 its re-test (`05e35d1`, 2026-12-18), A8 (`233e5e4`, 2026-12-28). | Done |
+| 11 | B. Sending: does the game take our keys? | 1 | A3. B7: a friend to whisper, a commander tag for its last part (or skip it). | Done: B1, B3, B5 passed (`95b3a16`), B4 after its fix (`757aa8a`), B2 again and B6 (`c474e28`, after SEC-045), B3b again and B7 (`81c6e37`, 2026-12-24). | Done |
+| 12 | C. Whispers and Tab | 1 | A3 | All done (see [Done](#done-passed-checks)) | Done |
+| 13 | D. Refusals and recovery | 1 | A3. | Done: D1 passed (PR #83), D2 to D6 passed (`757aa8a`). | Done |
+| 14 | F. Hotkeys | 1 | A3 (`Fill` for F8). F9: Advanced options on. | Done: F2 to F9 passed (`bd31bfc`); F1 (with Ctrl+Shift+F1) and F10 to F15 passed (`dd81092`). | Done |
+| 15 | AB. Waiting for chat | 1 | A3 (`Say`, `Two`), F1 (`Say` on Ctrl+Shift+F1). AB7: a waypoint to another map, and the trash bin on. Advanced options off, then on (AB8). | Done: AB1 to AB8 passed (`dd81092`). | Done |
+| 16 | P. Search box | 1 | A3, F1. | Done: P1 to P6, P8 and P9 passed (`2ca43dd`), P7 and P10 again (`233e5e4`, 2026-12-28). | Done |
 | 17 | E. Commander | 1 | A3, and a commander tag (skip without one). | Done: E1 passed (`9b2c948`). | Done |
 | 18 | AD. Send one line at random | 1 | A3, F1 (`Say` on Ctrl+Shift+F1, a free key for AD3). Advanced options off, then on (AD1). All new (2026-12-06). | Done: AD1 to AD8 passed (`9b2c948`). | Done |
-| 19 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW3: a character on a map of one of the packs. AW7: the web browser. AW10: session M's text sizes. AW11: Advanced options on. AW12, AW20: session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. All new (2026-12-26). | Not run yet | AW1, AW5, AW8, AW9, AW13 to AW16 and AW19: Before. The rest: Can wait |
+| 19 | AW. Get packs | 2 | A backup of the addon's folder first. Internet. AW8, AW18: administrator rights (they edit the Windows `hosts` file for a while). AW20: session M's text sizes, and session X's frame recorder (a local build) or Nexus' own counter. AW13, AW14: the web browser and a text editor. AW15 to AW17: version 3 of Living World Season 2 in the library (2026-12-27); AW17 also Advanced options on. All new (2026-12-26). | AW1 to AW7 and AW10 to AW12 passed (`233e5e4`, 2026-12-28, in Done). The rest not run yet | AW8, AW9, AW13 to AW16 and AW19: Before. The rest: Can wait |
 | 20 | AU. Scheduled macros: the library | 2 | A backup of the addon's folder first (AU1). A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, AP2's chain `Meta`, the trash bin on. AU10: AD's three-line macro with **Send one line at random**. AU11: session H's filters. AU13: a text editor for `macros.json` with the game closed. AU14: release 2026.12.24.1435's DLL. AU15: session J's import window, Notepad. AU17: Advanced options on, and session K's text file link (or skip that part). AU18: session M's text sizes, Windows' region settings. All new (2026-12-24). | Not run yet | Can wait |
 | 21 | AP. Chained macros: the library | 2 | A3's `Test` folder with `Test > Inner`, `Say` on Ctrl+F1 (F1) as a favourite with an on-screen button, `Two`, the trash bin on. AP7: session H's filters. AP10: a text editor for `macros.json` with the game closed. AP11: session J's import window. AP12: Advanced options on, and session K's text file link (or skip that part). AP13: session M's text sizes. AP14: release 2026.12.13.2018's DLL. AP15: AQ2's chain window. AP16: AD's three-line macro with **Send one line at random**. All new (2026-12-16); AP15 and AP16 new (2026-12-22). AP17 new (2026-12-26). AO1 changed with it (the greyed **Chained macro**'s tooltip). 2026-12-16: AP1 and AP5 changed (**Chained macro** is on, the quick menu's Chains row). | Not run yet | Can wait |
 | 22 | R. Backups and restore | 2 | A library with a few macros. R7: K (or skip it). | R1 to R4, R6 and R8 passed (`2ca43dd`, in Done). R5 is due again (2026-12-27): an open library comes in front after a restore. R7 skipped again with `8f37fc8` (2026-12-19; needs session K's link, the report said "skip"). | Can wait |
@@ -276,35 +272,14 @@ If these fail, the addon can't be trusted in game: it might disturb normal input
 what you didn't ask for. The sessions with something left to run come first, then the ones that are
 done.
 
-### A. Loading and the library (before release: A8)
-
-A1, A1b, A3 to A6 passed (`95b3a16`), A7 with `24b8ded` and A2 with `05e35d1` (its re-test after
-the A-Z order): their text is in [Done](#done-passed-checks). A2 and A3 make the `Test` folder and
-macros the other sessions use. A8 is new (2026-12-26).
-
-**A8. Typing as soon as the name box opens.** The fault only shows the first time the box opens after a
-start, so don't open it before this. Don't click in any box here.
-- Start the game, open the library, **New** > **Macro** and type `First` straight away: it replaces "New
-  macro", and no letter reaches the game (no window opens, your character doesn't move). Enter makes the
-  macro, and typing goes on in its message box.
-- **New** > **Macro** again, type `First`, Enter: the error says the name is taken. **OK**, and type `Second`
-  straight away: it goes into the name box. Enter.
-- **New** > **Folder**, untick **WvW** and press W: no letter goes into the name box. **Cancel**,
-  close the library and walk with your keys: they work as always.
-- Restart the game. Right-click `First` > **Rename** and type `Third` straight away: it replaces the old
-  name. Enter.
-- **New** > **Button** and type `thi` straight away: it goes into the search box and `Third` is listed.
-  Escape clears the box, Escape again closes the list. Do it once more: the same.
-- Delete `Second` and `Third`.
-
-### AV. Scheduled macros: the boxes (before release: AV12, AV26, AV27)
+### AV. Scheduled macros: the boxes
 
 All new (2026-12-24). The boxes on the screen (`docs/design.md`, "Scheduled macros"; the wiki's
 Scheduled macros page). The rule to watch in every check: **nothing is ever sent without your click on
 Start or Send**. If anything goes out by itself, stop and report it: that's a fail of the worst kind.
 Start with **Advanced options** off; AV19 runs it on.
 
-**Waiting time:** use short schedules. AV2 to AV9, AV12 and AV13 need 1 to 3 minutes each with **Every 1
+**Waiting time:** use short schedules. AV2 to AV9 and AV13 need 1 to 3 minutes each with **Every 1
 minute** (AV22 to AV24 too); AV10 about 5 minutes; AV5 one 35 minute wait, in the background while you do other checks. A turn
 over midnight or a clock change isn't needed in game: the unit tests cover them.
 
@@ -370,11 +345,6 @@ goes, comes back gold when it's due, and goes again after **Send**. While it's h
 shows it. **Show/hide on-screen buttons** (its key): all boxes go with the buttons; wait past a turn, show
 them again: it's due, and nothing was sent. During a loading screen no box shows.
 
-**AV12. The default sound.** *(re-test, 2026-12-27: the sound and its volume can be chosen)* gear > **General** > **Scheduled
-macros**: **Play a sound when a scheduled macro is due**, unticked the first time. The list has Windows' default sound and
-up to eight more; **Play** plays each one and reads **Stop** while it does (try **Alarm** and stop it). Pick **Chimes** and tick the box: when `Advert`
-is due, it plays once, also with the boxes hidden (once they're shown). **Open box** itself is silent. Untick it: silent.
-
 **AV13. Not set for this map.** Give `Advert` a filter for a mode you're not in. Its box says **Not
 set for this map** in yellow, with **Force Start**, then **Force Send**: both send here, once each. **Send now** in the library works as before. Clear the filter: the box
 says **Start** or **Send** again.
@@ -429,15 +399,6 @@ and import it: the preview says "sound: Tada" beside its schedule, and the new m
 that export (Notepad) and import it: the preview says "horn.wav, not on this PC" in yellow, the macro shows "horn.wav (not found)" in yellow
 with the reason on hover, and **Play** plays Windows' default sound. (Have no `horn.wav` in the `sounds` folder yet.)
 
-**AV26. Stopping and frame rate.** With **Alarm** playing: disable the addon in Nexus: it's silent at once, and the game goes on. Enable
-it again. Then play **Alarm** and close the game: it closes as fast as always. Opening the list and **Play** cost no stutter.
-
-**AV27. Your own sounds.** *(new, 2026-12-27)* `Advert`'s list of sounds > **Open sounds folder**, at its end: the folder opens, new and empty, and the list
-said "No WAV files in the sounds folder yet". Put in a short WAV file called `horn.wav`, one longer than 10 seconds, an MP3 renamed to `.wav`, and a folder with
-another WAV file in it. Open the list again: **Your sounds** has the first three, A to Z, two of them grey with the reason when you point at them, and nothing from the folder.
-Pick `horn.wav`: **Play** plays it, and so does `Advert`'s box when it's due. General's **Default sound** has the same list. AV25's
-macro with `"file:horn.wav"` plays it now too.
-
 **AV28. A file that goes and comes back.** *(new, 2026-12-27)* With `horn.wav` picked, rename the file to `horn2.wav` and open the list: "horn.wav (not found)" in yellow, and
 **Play** plays Windows' default sound. Rename it to `HORN.WAV` and open the list: found again, the row is marked, and **Play** plays it.
 
@@ -449,87 +410,10 @@ scrolling it costs no stutter, it ends with "Only the first 200 files are listed
 
 All new (2026-12-16). A macro or a folder can have a small button on the screen: a macro's
 button sends it, a folder's opens a window beside it with what's inside (`docs/design.md`,
-"On-screen buttons"). Start with **Advanced options** off; AN11 runs it on. Needs A3's `Test`
+"On-screen buttons"). Every check but AN11 passed (`233e5e4`): their text is in
+[Done](#done-passed-checks). AN11 needs A3's `Test`
 folder (with `Test > Inner` and a macro in it, as for AM), `Say`, `Two` and a long macro, and a
 key for **Show/hide on-screen buttons** in Nexus > Options > Keybinds (no key by default).
-
-**AN1. Turn one on.** Select `Say`: next to **Favourite** and **Pin to Favourites** there's
-**Show a button on the screen**. Tick it: a button appears near the middle of the screen, with a
-thin bar in `Say`'s channel colour, the name, and a dotted grip on its left. Tick it for `Two`
-and for the `Test` folder too: each new button appears a little lower and to the right of the
-last; the folder's has a small folder shape in the folder's colour instead of the bar. Give a
-macro a very long name: its label is cut with "..." and the tooltip shows the full name. Untick
-the box for `Two`: its button goes.
-
-**AN2. A macro's button sends.** Click `Say`'s button: it's sent, and the send log (session Z)
-says "On-screen button". Hover it: the tooltip shows its lines with their channels, as they're
-typed. Click it twice quickly: it's sent once (the second click is in the send log as ignored,
-within a second of its last send). While the long macro is sending, click `Say`'s button: the
-button is faded, nothing is sent and the log says another macro was still sending. With **Wait
-until I've finished typing in chat** ticked (session AB), open chat and click the button: it
-waits for chat, then goes once you close it.
-
-**AN3. Move and lock.** Hover the grip: the pointer becomes a hand and a tooltip says "Drag to
-move the button.". Drag it by the grip: the button follows and stops at every screen edge
-(never partly off it); let go: it stays there. Restart the game: it's in the same place. Change
-the game's window size or resolution: it's in the same relative place, fully on the screen. A
-drag by the grip never sends. Right-click the button: **Lock**, **Hide this button** and **Open
-in the library**. Click **Lock**: the grip goes (the button can't be moved); right-click >
-**Unlock** brings it back.
-
-**AN4. Clicks never reach the game, and a drag never sends (most important).**
-- Click the button: you don't target anything, move or turn the camera.
-- Start a left-drag on the game world (turning the camera) and let go over a button: nothing is
-  sent. Do the same over a row in a folder button's window (AN6): nothing is sent.
-- Start a right-drag on the game world and let go over a button: nothing happens. Do the same
-  over a row in a folder button's window, and over a row in the quick menu window: no Pin to
-  Favourites menu opens.
-- Press the left button on a button, move off it and let go on the game world: nothing is sent.
-- With buttons on the screen, walk, use skills and chat with your usual keys: the game gets
-  every key (the buttons never take the keyboard), and Ctrl+F1 still sends `Say`.
-**(question)** Did any key or click ever reach the game when it shouldn't, or not reach it when
-it should?
-
-**AN5. Hidden while not playing, and the show/hide key.** Take a waypoint: the buttons are gone
-during the loading screen and come back after it. Go to character select: no buttons. Press the
-**Show/hide on-screen buttons** key: every button goes; press it again: they're back. Right-click
-the chat bubble icon: **Hide on-screen buttons** (or **Show on-screen buttons**) does the same.
-Restart the game while they're hidden: they stay hidden. Hide them, then tick **Show a button on
-the screen** for another macro: they all show again.
-
-**AN6. A folder's button.** Click `Test`'s button: a window opens right beside it (on the right,
-or on the left when the button is near the right edge), listing what's in `Test` as the quick
-menu does, with the folder's name at the top. It can't be dragged. Click `Inner`: it opens in
-place and stays open. Click a macro in it: it's sent and the window closes. Open it again and:
-- click `Test`'s button again: it closes;
-- click on the game world or on the library window: it closes;
-- open it, then click another folder button (make one for `Inner`): the first closes and the
-  second opens;
-- open it and take a waypoint: it's closed after the loading screen; open it and Alt+Tab: it
-  closes;
-- move the button to each screen edge and corner and open it: the whole window always shows;
-- with many folders open (or session X's sample library), it grows to about 60% of the
-  screen's height, then scrolls inside (mouse wheel, scroll bar).
-There's no idle timer: it stays open until one of the above.
-
-**AN7. Dimmed and greyed buttons.** Give `Say` a filter for another map (session H): its button
-is faded, a click sends nothing, and the tooltip says it isn't set for this map. Give every
-macro in `Inner` that filter: `Inner`'s button is faded and a click opens nothing. Put `Two`
-(with its button shown) in the trash bin: its button is greyed and says it's in the trash bin;
-restore it: the button works again. Delete a macro with a button for good (empty the bin): the
-button is greyed, says it's gone, and right-click > **Hide this button** removes it.
-
-**AN8. Random-line macros.** Tick **Send one line at random** on a macro with three lines and
-show its button: the tooltip says "One of these, at random:" and lists every line with text.
-Click it a few times (a second apart): a different line goes each time, as from the library.
-
-**AN9. Open in the library.** Close the library, then right-click a button inside `Test > Inner`
-> **Open in the library**: the library opens with that macro selected and its folders open. Then open the settings window, drag it
-over the library and do it again: the library comes in front.
-
-**AN10. Text size.** Try the biggest and the smallest text size (session M): the buttons, their
-labels and the folder window grow and shrink with it; nothing overlaps or is cut off (only a
-long name, with "...").
 
 **AN11. Advanced options on, and a blocked macro.** Tick **Advanced options**: AN1 to AN3 and
 AN6 look and work the same (the buttons aren't behind the box). With a macro linked to a text
@@ -537,125 +421,22 @@ file (session K), show its button, then untick **Advanced options**: the button 
 tooltip says why, and a click sends nothing; in a folder window the macro is greyed with
 "(advanced option)".
 
-**AN12. Saved settings.** With the game closed, look in `settings.json`: `screen_buttons` lists
-each button (`id`, `locked`, `shown`, and `x`, `y`, `screen_w`, `screen_h` once it's been moved),
-and `screen_buttons_shown` is there once you've used the show/hide key. Change one button's `x`
-to `"left"` and start the game: that button is back near the middle, and nothing else is lost.
-Export a folder that has a button (Import and export): the exported file has no button in it.
-
 ### AQ. Chained macros: sending
 
 All new (2026-12-16). The sending side of chained macros (`docs/design.md`, "Chained macros",
 "Sending"): a chain's current step, its on-screen window with **Prev**, **Next** and **Start
 over**, the quick menu's Chains entry, **New** > **Chained macro** and the example chain. It's in
 tier 1 with AN (on-screen buttons) and AV: every send goes through the normal send path, and
-only a click sends, but AQ7 and AQ13 check the mouse and Enter. Start with **Advanced options** off;
-AQ17 runs it on. Needs AP2's chain `Meta` with four macros, `Step 1` to `Step 4`, each one Say line
+only a click sends. Every check but AQ12 and AQ20 passed (`233e5e4`): their text is in
+[Done](#done-passed-checks). Needs AP2's chain `Meta` with four macros, `Step 1` to `Step 4`, each one Say line
 with its own text (`Step 1` ...), the first line of `Step 3` a **Say** and its map filter set to
 another map (AP7's way), the trash bin on, a key for **Show/hide on-screen buttons** and one for
 **Open Chat Messages quick menu**, and a spare character's chat to read the lines (they go to
 Say).
 
-**AQ1. New > Chained macro.** Hover **New** > **Chained macro**: it's on (not greyed), and its
-tooltip says it makes a new chain that goes into the selected folder of chains, else at the top
-of Chains. Click it with nothing selected: the name pop-up "New chain name:" opens with "New
-chain"; confirm: the chain is at the top of **Chains**, selected, `New chain  (chain, 0)`, with
-**Show a button on the screen** unticked. Select a folder of chains (`Trains` from AP2), **New** >
-**Chained macro**: it goes into that folder. Select a macro inside `Meta` and do it again: the new
-chain goes next to `Meta` (into the folder that holds it, or the top of Chains), never inside `Meta`. Select a folder of chains at level 6 (AP2's):
-**New** > **Chained macro** opens the error window ("Clicked New > Chained macro with ... selected").
-Delete what you made.
-
-**AQ2. Turning the window on.** Select `Meta`, tick **Show a button on the screen**: a small window
-appears near the middle of the screen: a title row `Meta` with `1/4` in the normal text colour
-(as easy to read as the buttons' text, not grey), the main button `Step 1` across the whole window
-with its name centred and a thin bar in its channel colour, and below it **< Prev** (greyed) at
-the bottom left and **Next >** at the bottom right, their outer edges in line with the main
-button's. Give `Step 2` a long name (about 30 letters): the window is that wide on every step, and
-**Next >** doesn't move as you step (layout changed 2026-12-17). Hover the box: its
-tooltip says what the window does. Untick it: the window goes; tick it again: it comes back where it
-was. Drag the dotted grip: it moves and can't leave the screen; right-click > **Lock**: the grip
-goes; **Unlock**: it's back. Use your show/hide key: the window goes and comes back; the chat bubble's right-click
-menu has **Hide on-screen buttons** / **Show on-screen buttons** too. Open **New** > **Button**: after
-the library's items a light blue **Chains** heading lists `Meta  (chain)` and your folders of chains
-(faded, not pickable); pick `Meta` with its box unticked: it ticks and the library selects it. A
-word typed in the picker's search finds a chain by its name or its macros' text; a chain's macros
-aren't listed. Take another chain and tick its box too: two windows, each moves on its own. Untick
-the extra one.
-
-**AQ3. The main button sends, and stays.** Click the main button: `Step 1` is sent to Say, the
-send log (session Z) says "On-screen button" and names the macro `Meta: Step 1`, and the window
-still says `1/4 Step 1`. Click it again after a second: it sends again. Click it twice quickly: the
-second click is ignored. While it's sending, the main button is faded and a click does nothing.
-With **Wait until I've finished typing in chat** on (session AB) and the game's chat open, a click
-waits and sends when you close chat.
-
-**AQ4. Prev, Next and Start over.** On `1/4`, **Prev** is greyed (a click does nothing). Click
-**Next**: `2/4 Step 2`, and nothing is sent (check the chat and the send log). **Next** twice more:
-`4/4 Step 4`; **Next** is greyed now and **Start over** appears in the middle between **Prev** and
-**Next** (the window keeps its width). Click **Prev**: `3/4`;
-**Start over** goes away. Back on `4/4`, click **Start over**: `1/4`, nothing sent. A chain with one
-macro has no **Start over**. While a long macro is sending (session B's `Long`), **Prev** and
-**Next** still move the chain.
-
-**AQ5. The tooltips.** Hover the main button: "Chain: Meta", "Step 1 of 4: Step 1", its line with
-its channel, then the four titles numbered with "(you are here)" after the first, then "Click to
-send this step. It stays on this step: Next moves on." and "Drag the grip on its left to move it.
-Right-click for more." (locked: only "Right-click for more."). Hover the title row: the same
-with "The chain's name and its step. Right-click for Start over." Hover **Next**: step 2's macro
-and its line, the titles, "Click to move on to this step. Nothing is sent." Hover the greyed
-**Prev**: "This is the chain's first step." On `3/4` hover **Prev**: step 2's macro and "Click to go
-back to this step. Nothing is sent." On `4/4` hover **Next**: "This is the chain's last step:
-Start over goes back to the first." and **Start over**: step 1's macro and "Click to go back to
-the first step. Nothing is sent." Give a macro a note: the tooltip shows it in grey above the
-lines (the chain's own note is AP15). A chain of 25
-macros: the titles are cut to about 20 around the current one, with "...".
-
-**AQ6. The right-click menu.** Right-click the title row, the main button, **Prev**, **Next**,
-**Start over** (on `4/4`) and the grip in turn: each opens the same menu with **Start over** (greyed on step 1), **Lock** or
-**Unlock**, **Hide this button** and **Open in the library**. **Start over** from the menu
-goes to step 1. **Lock** hides the grip. **Hide this button** removes the window and unticks the
-chain's box. **Open in the library** opens the library with the chain selected.
-
-**AQ7. A press must start on the button.** Hold the left mouse button
-on the game world, turn the camera and let go over the main button, **Next**, **Prev** and
-**Start over** in turn: nothing is sent and the step doesn't move. Do the same with the right
-button: no menu opens. A normal click on each still works.
-
-**AQ8. Dimmed outside the chain's map.** Give `Meta` a filter for another map (its **Where it's
-active**, AP7's way) so it's not active here: the window is dimmed, the main button does nothing
-and its tooltip says "Not set for this map or game mode: the button doesn't send here.". **Prev**,
-**Next** and **Start over** still work and change the step. Take the filter off. Give only `Step
-3` a filter for another map and step to `3/4`: the main button is dimmed with that reason, while
-`Step 2` and `Step 4` still send. **Next** and **Prev** don't skip `Step 3`.
-
-**AQ9. Make this the current step.** Select `Step 3`: its header has **Make this the current
-step** beside **Send now** and **Preview**; hover it: the tooltip says the button and the quick
-menu send it next and nothing is sent now. Click it: the window says `3/4 Step 3`, the button is faded
-with the tooltip "It's the chain's current step...", and the tree row `Step 3  (current step)`
-shows it. Right-click `Step 1` in the tree: **Make this the current step** is there; pick it: the
-step is 1 and the mark moves. Right-click the current macro: the item is ticked and greyed.
-Select `Meta`: its details number the macros with "(current step)" after the current one, a grey
-"Step 1/4" and **Start over** (greyed on step 1; hover: "Goes back to the chain's first macro.
-Nothing is sent."). **Send now** and **Preview** on `Step 2` send it and show it, and the step
-doesn't move.
-
-**AQ10. Deleting, moving out, the trash bin.** Make `Step 2` current, then delete it: the step
-goes to the macro in its place (`Step 3`, now 2/3). Make the last macro current and delete it:
-the step is the new last. Restore the deleted ones from the bin (they come back at their old
-place). Move the current macro out of the chain into `Test`: the same rule.
-Put `Meta` at `3/4`, delete `Meta` (to the bin), then restore it: the window and the step are back
-(`3/4`). With `Meta` in the bin, its window is greyed with "It's in the trash bin: restore it to
-use this button."; empty the bin (or delete it for good): the window is greyed as missing, its
-tooltip says so, and **Hide this button** removes it.
-
-**AQ11. Kept across maps and restarts.** Put `Meta` at `3/4`, change map (a waypoint to
-another map and back): still `3/4`. Reorder the chain so `Step 3` is first (AP5): the step stays on
-`Step 3` (now 1/4). Close the game (or reload the addon in Nexus) and start again: still on `Step
-3`, and the window is where you left it (and locked, if you locked it). With the game closed,
-`settings.json` has `"chain_positions"` with the chain's id, `"macro"` and `"step"`.
-
-**AQ12. The quick menu's Chains row.** Open the quick menu with its key: after the folders a light
+**AQ12. The quick menu's Chains row.** *(re-test, 2026-12-28: the row is only there where one of your chains
+is active)* First stand on a map that one of your chains is set for, or use `Meta`, whose other steps are active
+everywhere: with no chain active where you are, there's no **Chains** row. Open the quick menu with its key: after the folders a light
 blue **Chains** row; click it: it opens in place with `Trains` (a folder of chains, opens in
 place) and the chain row `Meta: 3/4 Step 3` in `Step 3`'s channel colour. Hover it: the chain
 tooltip with the line, the titles with "(you are here)" and "Click to send this step. It doesn't
@@ -666,57 +447,6 @@ sub-menu, and a click sends and closes it. With the current step set for another
 for another map: `Meta` is gone from the menu, and with nothing else in Chains so is the **Chains**
 row. A chain isn't offered under Favourites or pinned (right-click its row: no pin menu). There
 is no **Prev** or **Next** in the menu.
-
-**AQ13. The quick menu's search: names only, no Enter.** Open the quick menu and click its search
-box. Type `meta`: under a **Chains** heading `Meta` is listed (after any macros that match). Type
-`Step`: the macros `Step 1` ... are not listed here (they're in a chain, found only by the chain's name),
-and `Meta` isn't either (the name has no "step"). Type `ME` and then `méta`: case and accents are
-ignored. With `Meta` the only result: press **Enter**: **nothing is sent** and the menu stays
-open; the arrow keys skip it. Click it: it sends. Then type a word that finds an ordinary macro
-and a chain: **Enter** sends the highlighted ordinary macro as before.
-
-**AQ14. Other ways to send never move the chain.** At `2/4`: **Send now** on `Step 4`, **Preview** on
-`Step 1`, a click on `Meta: Step 1` in the quick menu's **Recently sent**: each sends or shows its macro
-and the step stays `2/4`. The send log names the macro `Meta: Step 4` in every case. Chain macros
-have no hotkey (their editor has no hotkey section).
-
-**AQ15. The example chain.** With a fresh addon folder (W1's way, then put your own back): the
-library's **Chains** node says **Chains (1)** and holds **Example: Battle in Tarir** with six macros,
-`Formup` to `Thanks`, each one Squad line; select the chain: **Where it's active** lists **Auric
-Basin**. Its window (tick its box) is dimmed outside Auric Basin and bright inside it. The library
-is saved as format 2 (`macros.json` says `"format": 2`). Delete the chain, then **Add the example
-macros** on the options page: it asks about the Examples folder as before and, once you confirm, the
-chain comes back (a second one is not added while one with that name is at the top of Chains). Rename it and add the
-examples again: a fresh copy of the chain is added.
-
-**AQ16. The waypoint links, in game.** In Auric Basin, with a squad (or ask a friend to read it),
-send `Formup` and `Pylons: split up` from the chain window: each `[&...]` code shows in the chat
-as a waypoint name (`Forgotten City Waypoint`, and `Northwatch`, `Eastwatch`, `Southwatch`,
-`Westwatch Waypoint`); clicking one shows that waypoint on the map. With the game in German,
-French or Spanish the names are in that language. The macro's own lines in the editor show the
-codes as typed.
-
-**AQ17. Advanced options on and off.** Tick **Advanced options**: AQ1 to AQ6 work the same. With
-session K's linked macro (or skip this part): link `Step 2` to a text file, step the chain to it,
-then untick **Advanced options**: the main button is greyed with the reason, a click does nothing,
-and **Prev** and **Next** still work; the quick menu's row is faded. Tick it again and unlink the macro.
-
-**AQ18. Text size.** At the biggest and the smallest text size (session M): the chain window's title,
-main button, **Prev**, **Next** and **Start over** fit (the main button's name centred, Prev and
-Next at its left and right edges, Start over never over either), a long chain name or macro name is cut with "..."
-(the tooltip shows it in full), the window still drags and stays on the screen, and the quick menu's
-Chains row, its tooltip and the chain's details (**Start over**, "Step 2/4") fit.
-
-**AQ19. The title row: a little space, and it drags.** *(new, 2026-12-17)* On `Meta`'s window:
-between the name `Meta` and `1/4` there's a clear gap (about the width of two letters), also at
-the biggest and the smallest text size (session M). With the window unlocked, press on the title
-row and drag: the window follows and can't leave the screen; let go and change map or restart:
-it's where you left it. A click on the title alone does nothing (no send, no step, and the window
-doesn't shift). Hold the left
-mouse button on the game world (the camera turns) and let go over the title row: the window
-doesn't move. Hover the main button: its tooltip ends "Drag the grip on its left or its title to
-move it. Right-click for more." Right-click > **Lock**: the title row no longer drags (the grip is
-gone too); **Unlock** again. The dotted grip still drags as before.
 
 **AQ20. Keys for Prev and Next.** *(new, 2026-12-17)* In Nexus > Options > Keybinds, this addon's
 list has **Chained macros: previous step** and **Chained macros: next step**, next to each other,
@@ -735,46 +465,6 @@ two chain windows shown and press next-step before clicking either: neither move
 then it does. Open the game's chat and type a message, pressing the step keys in it: the chain
 doesn't move (whatever the keys type in the message is Nexus' and the game's business).
 Set the keys back to none afterwards if you like.
-
-### P. Search box
-
-P7 and P10 are back for a re-test (2026-12-16: the quick menu window). Every other P check passed
-(`2ca43dd`): their text is in [Done](#done-passed-checks).
-
-**P7. Search in the quick menu window.** *(re-test, 2026-12-16: the key's menu is a window now,
-and the cursor isn't put in its box)* Open the quick menu with its key: the search box at the
-top, whose hint says "Search (arrows pick, Enter sends)", is **not** active (walk with your
-movement keys: the character moves). Click the box and type `say`: the list becomes a flat list,
-`Say  (Test)`, coloured by channel, with its hotkey on the right and the line preview on hover;
-it's highlighted (the only result). Press **Enter**: `Say` is sent and the window closes. Open it
-again: the box is empty and the folders are back. Type `zzz`: "No macro active here matches".
-**(question)** While typing in the box, did any letter, or the Enter, also reach the game (chat
-opening, a skill, movement)?
-
-**P10. Arrow keys in the quick menu's search.** *(re-test, 2026-12-16: the key's menu is a
-window now, with its own scrolling list)* Open the quick menu with its key, click the search
-box and type `t` (so `Test`'s macros all match: several results):
-- the first result is highlighted (a filled box behind it, its text still readable); press
-  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
-  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
-  which one arrives in chat) and the window closes;
-- type a different text: the highlight starts on the first result again;
-- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
-  the hovered one; clicking sends the clicked one;
-- with **Advanced options** off and a macro linked to a text file among the results (session K):
-  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
-  is highlighted and Enter does nothing;
-- with a few hundred matches (P9's library), arrow down past the bottom of the list: the list
-  scrolls inside the window to keep the highlight in view (only the first 30 are listed), and
-  the search box stays at the top;
-- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
-  the same, and that menu closes on Enter as before;
-- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
-  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
-  arrow keys for movement.
-
-
-Use the `Test` folder from A3 (with `Say` on Ctrl+F1 from F1, and the `Accents` macro).
 
 ### L. Final checks (before release: L2)
 
@@ -848,6 +538,12 @@ and nothing goes missing in the game afterwards. Use your home instance. A typin
 Every AK check passed (AK1 to AK5 with `44fe326`, 2026-12-13): their text is in
 [Done](#done-passed-checks).
 
+### A. Loading and the library
+
+Every A check passed (A1 and A1b with `fe94522`, A3 to A6 with `95b3a16`, A7 with `24b8ded`, A2's re-test with
+`05e35d1`, A8 with `233e5e4`): their text is in [Done](#done-passed-checks). A2 and A3 make the `Test` folder and
+macros the other sessions use.
+
 ### B. Sending: does the game take our keys?
 
 Every B check passed (B4 after the leftover-text fix in PR #142; B2 again and B6 after the code
@@ -870,6 +566,11 @@ Every F check passed (F2 to F9 with `bd31bfc`; F1, with Ctrl+Shift+F1, and F10 t
 
 Every AB check passed (`dd81092`): their text is in [Done](#done-passed-checks).
 
+### P. Search box
+
+Every P check passed (P7 and P10 again with `233e5e4`, the rest with `2ca43dd`): their text is in
+[Done](#done-passed-checks).
+
 ### E. Commander
 
 E1 passed (`9b2c948`): its text is in [Done](#done-passed-checks).
@@ -883,47 +584,12 @@ Every AD check passed (`9b2c948`): their text is in [Done](#done-passed-checks).
 Losing or damaging macros (saving, packs, imports, backups), and the screens every player meets: the
 first run, the editor and the quick menu.
 
-### AW. Get packs (before release: AW1, AW5, AW8, AW9, AW13 to AW16, AW19)
+### AW. Get packs (before release: AW8, AW9, AW13 to AW16, AW19)
 
 New (2026-12-26). The **Get packs** window finds packs in the macro pack library. Keep a copy of the addon's
 folder first. Each pack you get counts in its public number of downloads, so one or two are enough. Run it
-with **Advanced options** off, then AW11 with it on. AW13 to AW20 are about updating a pack.
-
-**AW1. Open it.** **Import and export** > **Get packs...** (the first item): the window opens, says it's
-loading, then lists the packs in your language, the most downloaded first. The game doesn't stop while it
-loads. Close it and open it from right-click **Chains** > **Get packs...**: the list is there at once.
-In that menu, point at **New folder for chains** and at **Get packs...**: each has its own tooltip.
-
-**AW2. Search.** Type `soo-won`: only packs with it are left, and a row says where it was found (a macro, a tag).
-Add a second word that's in none of them: "No pack has all of that." Type a German word like `drachen` with
-**English** chosen: it says how many are in other languages, and **Show all languages** shows them. Escape and
-the x clear the box. No letter reaches the game.
-
-**AW3. The filters.** Pick a **Type** and a **Language**, and sort by **Newest** and **A-Z**: the list follows. Tick
-**Only for the map I'm on** on a pack's map: only packs for it are left, and still so after you change maps. Tick
-**Only my packs**: "You have no pack from the library yet." Restart the game and open the window: type, language and
-sorting are as you left them, both ticks are off.
-
-**AW4. The details.** Click a few packs: description, maps, tags, version, and the names, with the first chain open.
-Folders open and close. Point at the marks: each says what it means. **Report a problem** opens GitHub's
-form in your browser with the pack's name filled in (don't send it).
-
-**AW5. Get a pack.** Click **Get this pack** on a small one (Living World Season 2): the import preview opens,
-with whose pack it is at the top and no choice of where it goes. Point at a macro: its lines show. **Cancel**: nothing
-was added. Get it again and click **Import selected**: a new folder is under **Chains**, no hotkey came along
-and nothing was sent. Its details say "From the macro pack library: ... (CC BY 4.0)" and **Show in Get packs** opens
-the window at it. The pack now has **Added**, **Check for updates** and **Show in library**, which selects the folder and
-brings the library in front of Get packs: click it with the two windows on top of each other, then with the library
-closed. **Get packs** stays open. **Undo import**: the folder
-is gone, and the pack can be got again.
-
-**AW6. A taken name.** Make a folder under **Chains** with the same name as the pack, then get the pack: the preview says
-yours stays and the new one becomes "... (2)". Import it: your folder is as it was. Delete both.
-
-**AW7. A file from the website.** Download a pack on the
-[website](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and import the file (**Import...**): its folder has
-the credit too, and Get packs shows the pack as **Added**. Move and rename the folder, and restart the game:
-still so. Export the folder and import the export: the copy has the credit too.
+with **Advanced options** off. AW13 to AW20 are about updating a pack. AW1 to AW7 and AW10 to AW12 passed
+(`233e5e4`): their text is in [Done](#done-passed-checks).
 
 **AW8. The pack library can't be reached.** *(rewritten 2026-12-28, before it was run: GW2 can't be played offline, so only
 the library's two addresses are blocked, as in I6)*
@@ -937,16 +603,6 @@ the library's two addresses are blocked, as in I6)*
 
 **AW9. Closing in the middle.** Click **Get this pack** and close the window at once: no preview comes up later. Do
 it again and quit the game at once, and once more and unload the addon in Nexus: neither hangs.
-
-**AW10. Looks.** The smallest and the biggest text size, German and French, and the window as narrow as it goes (the
-details move below the list): every text and button can be read and reached. With Pie UI's colours too, if you
-have it.
-
-**AW11. Advanced options on.** AW1 and AW5 work the same. A pack marked **Uses Advanced options** (if there is
-one) can be got with the box off too: its macros are blocked until it's on.
-
-**AW12. Frame rate.** With the window open and a pack selected, scroll the list and type in the search box: the frame rate is
-the same as with the window closed.
 
 **AW13. Connect a folder.** Import version 1 of a small pack, whose file doesn't say what it is:
 [Visions of Eternity, version 1](https://github.com/Marthisdil/GW2_Chat_Messages_Macro_Packs/releases/download/visions-of-eternity-v1/visions-of-eternity.json).
@@ -2246,13 +1902,11 @@ Every AT check passed (`81c6e37`): their text is in [Done](#done-passed-checks).
 
 ```
 Build: (stamp from the log)   Nexus version: (Nexus version)   System: (system)   Nexus and addon language: (languages)   Game language:
-A8 (did a letter reach the game?):
-AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV12  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV26 (did the game hang?):  AV27 (which file was wrongly grey, or not?):  AV28  AV29 (did the game hang or stutter?):
-AN1  AN2  AN3  AN4 (any key or click where it shouldn't be?):  AN5  AN6  AN7  AN8  AN9  AN10  AN11  AN12
-AQ1  AQ2  AQ3  AQ4  AQ5  AQ6  AQ7 (did anything send or move after a camera drag ended over a button?):  AQ8  AQ9  AQ10  AQ11  AQ12  AQ13 (did Enter send a chain?):  AQ14  AQ15  AQ16 (what did each link show?):  AQ17  AQ18  AQ19 (did a camera drag ending over the title move the window?):  AQ20 (did a step key send anything?):
-P7 (did a letter or Enter reach the game?):  P10 (did the arrows or Enter reach the game?):
+AV1  AV2 (was anything sent without a click?):  AV3 (which click or key did something it shouldn't?):  AV4  AV5  AV6  AV7  AV8  AV9  AV10 (was anything sent after the restart?):  AV11  AV13  AV14  AV15  AV16 (did Enter send or open anything?):  AV17  AV18  AV19  AV20 (language and text size of what doesn't fit):  AV21  AV22 (did the box start again, or was anything sent?):  AV23  AV24  AV25  AV28  AV29 (did the game hang or stutter?):
+AN11
+AQ12  AQ20 (did a step key send anything?):
 L2 (did the game freeze?):
-AW1  AW2 (did a letter reach the game?):  AW3  AW4  AW5 (did a hotkey come along, or was anything sent?):  AW6 (was your own folder changed?):  AW7  AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW10 (language and text size of anything cut off):  AW11  AW12 (frame rate, closed and open):  AW13 (did a macro change?):  AW14 (was anything of yours changed or lost?):  AW15  AW16  AW17 (was anything sent?):  AW18  AW19 (what was sent?):  AW20 (language and text size of anything cut off):
+AW8 (did the game stop?):  AW9 (did the game hang on closing?):  AW13 (did a macro change?):  AW14 (was anything of yours changed or lost?):  AW15  AW16  AW17 (was anything sent?):  AW18  AW19 (what was sent?):  AW20 (language and text size of anything cut off):
 AU1  AU2  AU3  AU4  AU5 (any time that should be taken but isn't?):  AU6 (did Ctrl+F1 send anything after the move?):  AU7  AU8  AU9  AU10 (was anything ever sent by itself?):  AU11  AU12  AU13  AU14 (read-only, and nothing lost?):  AU15  AU16  AU17  AU18:
 AP1  AP2  AP3 (did Ctrl+F1 send anything after the move?):  AP4  AP5  AP6  AP7  AP8  AP9  AP10  AP11  AP12  AP13  AP14  AP15 (was the note ever sent?):  AP16 (did a chain step ever send only one of its lines?):  AP17 (was a button ever out of view?):
 R5  R7
@@ -2585,6 +2239,51 @@ under their old names, and start again: your own library, no examples added.
 | AT4 | Passed | `81c6e37` | It closes, and the game keeps its keys. |
 | AT5 | Passed | `81c6e37` | Nexus' fonts. |
 | AT6 | Passed | `81c6e37` | Raw text and undo (Advanced options on). |
+| A8 | Passed | `233e5e4` | Typing as soon as the name box opens: no letter reached the game. |
+| AV12 | Passed | `233e5e4` | The default sound: every sound plays, and once when a box is due. |
+| AV26 | Passed | `233e5e4` | Quitting or unloading while a sound plays: no hang. |
+| AV27 | Passed | `233e5e4` | Own WAV files; the last sentence needs AV25's macro. |
+| AN1 | Passed | `233e5e4` | Turn one on. |
+| AN2 | Passed | `233e5e4` | A macro's button sends. |
+| AN3 | Passed | `233e5e4` | Move and lock. |
+| AN4 | Passed | `233e5e4` | Clicks never reach the game, and a drag never sends (most important). |
+| AN5 | Passed | `233e5e4` | Hidden while not playing, and the show/hide key. |
+| AN6 | Passed | `233e5e4` | A folder's button. |
+| AN7 | Passed | `233e5e4` | Dimmed and greyed buttons. |
+| AN8 | Passed | `233e5e4` | Random-line macros. |
+| AN9 | Passed | `233e5e4` | Open in the library. |
+| AN10 | Passed | `233e5e4` | Text size. |
+| AN12 | Passed | `233e5e4` | Saved settings. |
+| AQ1 | Passed | `233e5e4` | New > Chained macro. |
+| AQ2 | Passed | `233e5e4` | Turning the window on. |
+| AQ3 | Passed | `233e5e4` | The main button sends, and stays. |
+| AQ4 | Passed | `233e5e4` | Prev, Next and Start over. |
+| AQ5 | Passed | `233e5e4` | The tooltips. |
+| AQ6 | Passed | `233e5e4` | The right-click menu. |
+| AQ7 | Passed | `233e5e4` | A press must start on the button. |
+| AQ8 | Passed | `233e5e4` | Dimmed outside the chain's map. |
+| AQ9 | Passed | `233e5e4` | Make this the current step. |
+| AQ10 | Passed | `233e5e4` | Deleting, moving out, the trash bin. |
+| AQ11 | Passed | `233e5e4` | Kept across maps and restarts. |
+| AQ13 | Passed | `233e5e4` | The quick menu's search: names only, no Enter. |
+| AQ14 | Passed | `233e5e4` | Other ways to send never move the chain. |
+| AQ15 | Passed | `233e5e4` | The example chain. |
+| AQ16 | Passed | `233e5e4` | The waypoint links, in game. |
+| AQ17 | Passed | `233e5e4` | Advanced options on and off. The part with a linked macro wasn't run (no linked macro). |
+| AQ18 | Passed | `233e5e4` | Text size. |
+| AQ19 | Passed | `233e5e4` | The title row: a little space, and it drags. |
+| P7 | Passed after a re-test | `233e5e4` | Passed its re-test: the search in the quick menu window. |
+| P10 | Passed after a re-test | `233e5e4` | Passed its re-test: the arrow keys. The linked macro point wasn't run (no linked macro). |
+| AW1 | Passed | `233e5e4` | Open it. |
+| AW2 | Passed | `233e5e4` | Search. |
+| AW3 | Passed | `233e5e4` | The filters. |
+| AW4 | Passed | `233e5e4` | The details. |
+| AW5 | Passed | `233e5e4` | Get a pack. |
+| AW6 | Passed | `233e5e4` | A taken name. |
+| AW7 | Passed | `233e5e4` | A file from the website. |
+| AW10 | Passed | `233e5e4` | Looks. |
+| AW11 | Passed | `233e5e4` | Advanced options on. |
+| AW12 | Passed | `233e5e4` | Frame rate. |
 
 **A4. The line editor.** On `Two`:
 - *(advanced option)* Open **Advanced** at the bottom and pick **Edit the lines as: Raw text**: it
@@ -3890,3 +3589,342 @@ number order), `Émile` before `Emma`. Create a macro and a folder, rename one, 
 place in the order at once. Close and reopen the game: the order is the same, and `macros.json`
 lists them in that order. **Chains** (at the bottom) is never moved by the sorting, and its
 folders and chains are sorted too: folders first, then chains.
+
+**A8. Typing as soon as the name box opens.** The fault only shows the first time the box opens after a
+start, so don't open it before this. Don't click in any box here.
+- Start the game, open the library, **New** > **Macro** and type `First` straight away: it replaces "New
+  macro", and no letter reaches the game (no window opens, your character doesn't move). Enter makes the
+  macro, and typing goes on in its message box.
+- **New** > **Macro** again, type `First`, Enter: the error says the name is taken. **OK**, and type `Second`
+  straight away: it goes into the name box. Enter.
+- **New** > **Folder**, untick **WvW** and press W: no letter goes into the name box. **Cancel**,
+  close the library and walk with your keys: they work as always.
+- Restart the game. Right-click `First` > **Rename** and type `Third` straight away: it replaces the old
+  name. Enter.
+- **New** > **Button** and type `thi` straight away: it goes into the search box and `Third` is listed.
+  Escape clears the box, Escape again closes the list. Do it once more: the same.
+- Delete `Second` and `Third`.
+
+**AV12. The default sound.** gear > **General** > **Scheduled
+macros**: **Play a sound when a scheduled macro is due**, unticked the first time. The list has Windows' default sound and
+up to eight more; **Play** plays each one and reads **Stop** while it does (try **Alarm** and stop it). Pick **Chimes** and tick the box: when `Advert`
+is due, it plays once, also with the boxes hidden (once they're shown). **Open box** itself is silent. Untick it: silent.
+
+**AV26. Stopping and frame rate.** With **Alarm** playing: disable the addon in Nexus: it's silent at once, and the game goes on. Enable
+it again. Then play **Alarm** and close the game: it closes as fast as always. Opening the list and **Play** cost no stutter.
+
+**AV27. Your own sounds.** `Advert`'s list of sounds > **Open sounds folder**, at its end: the folder opens, new and empty, and the list
+said "No WAV files in the sounds folder yet". Put in a short WAV file called `horn.wav`, one longer than 10 seconds, an MP3 renamed to `.wav`, and a folder with
+another WAV file in it. Open the list again: **Your sounds** has the first three, A to Z, two of them grey with the reason when you point at them, and nothing from the folder.
+Pick `horn.wav`: **Play** plays it, and so does `Advert`'s box when it's due. General's **Default sound** has the same list. AV25's
+macro with `"file:horn.wav"` plays it now too.
+
+**AN1. Turn one on.** Select `Say`: next to **Favourite** and **Pin to Favourites** there's
+**Show a button on the screen**. Tick it: a button appears near the middle of the screen, with a
+thin bar in `Say`'s channel colour, the name, and a dotted grip on its left. Tick it for `Two`
+and for the `Test` folder too: each new button appears a little lower and to the right of the
+last; the folder's has a small folder shape in the folder's colour instead of the bar. Give a
+macro a very long name: its label is cut with "..." and the tooltip shows the full name. Untick
+the box for `Two`: its button goes.
+
+**AN2. A macro's button sends.** Click `Say`'s button: it's sent, and the send log (session Z)
+says "On-screen button". Hover it: the tooltip shows its lines with their channels, as they're
+typed. Click it twice quickly: it's sent once (the second click is in the send log as ignored,
+within a second of its last send). While the long macro is sending, click `Say`'s button: the
+button is faded, nothing is sent and the log says another macro was still sending. With **Wait
+until I've finished typing in chat** ticked (session AB), open chat and click the button: it
+waits for chat, then goes once you close it.
+
+**AN3. Move and lock.** Hover the grip: the pointer becomes a hand and a tooltip says "Drag to
+move the button.". Drag it by the grip: the button follows and stops at every screen edge
+(never partly off it); let go: it stays there. Restart the game: it's in the same place. Change
+the game's window size or resolution: it's in the same relative place, fully on the screen. A
+drag by the grip never sends. Right-click the button: **Lock**, **Hide this button** and **Open
+in the library**. Click **Lock**: the grip goes (the button can't be moved); right-click >
+**Unlock** brings it back.
+
+**AN4. Clicks never reach the game, and a drag never sends (most important).**
+- Click the button: you don't target anything, move or turn the camera.
+- Start a left-drag on the game world (turning the camera) and let go over a button: nothing is
+  sent. Do the same over a row in a folder button's window (AN6): nothing is sent.
+- Start a right-drag on the game world and let go over a button: nothing happens. Do the same
+  over a row in a folder button's window, and over a row in the quick menu window: no Pin to
+  Favourites menu opens.
+- Press the left button on a button, move off it and let go on the game world: nothing is sent.
+- With buttons on the screen, walk, use skills and chat with your usual keys: the game gets
+  every key (the buttons never take the keyboard), and Ctrl+F1 still sends `Say`.
+**(question)** Did any key or click ever reach the game when it shouldn't, or not reach it when
+it should?
+
+**AN5. Hidden while not playing, and the show/hide key.** Take a waypoint: the buttons are gone
+during the loading screen and come back after it. Go to character select: no buttons. Press the
+**Show/hide on-screen buttons** key: every button goes; press it again: they're back. Right-click
+the chat bubble icon: **Hide on-screen buttons** (or **Show on-screen buttons**) does the same.
+Restart the game while they're hidden: they stay hidden. Hide them, then tick **Show a button on
+the screen** for another macro: they all show again.
+
+**AN6. A folder's button.** Click `Test`'s button: a window opens right beside it (on the right,
+or on the left when the button is near the right edge), listing what's in `Test` as the quick
+menu does, with the folder's name at the top. It can't be dragged. Click `Inner`: it opens in
+place and stays open. Click a macro in it: it's sent and the window closes. Open it again and:
+- click `Test`'s button again: it closes;
+- click on the game world or on the library window: it closes;
+- open it, then click another folder button (make one for `Inner`): the first closes and the
+  second opens;
+- open it and take a waypoint: it's closed after the loading screen; open it and Alt+Tab: it
+  closes;
+- move the button to each screen edge and corner and open it: the whole window always shows;
+- with many folders open (or session X's sample library), it grows to about 60% of the
+  screen's height, then scrolls inside (mouse wheel, scroll bar).
+There's no idle timer: it stays open until one of the above.
+
+**AN7. Dimmed and greyed buttons.** Give `Say` a filter for another map (session H): its button
+is faded, a click sends nothing, and the tooltip says it isn't set for this map. Give every
+macro in `Inner` that filter: `Inner`'s button is faded and a click opens nothing. Put `Two`
+(with its button shown) in the trash bin: its button is greyed and says it's in the trash bin;
+restore it: the button works again. Delete a macro with a button for good (empty the bin): the
+button is greyed, says it's gone, and right-click > **Hide this button** removes it.
+
+**AN8. Random-line macros.** Tick **Send one line at random** on a macro with three lines and
+show its button: the tooltip says "One of these, at random:" and lists every line with text.
+Click it a few times (a second apart): a different line goes each time, as from the library.
+
+**AN9. Open in the library.** Close the library, then right-click a button inside `Test > Inner`
+> **Open in the library**: the library opens with that macro selected and its folders open. Then open the settings window, drag it
+over the library and do it again: the library comes in front.
+
+**AN10. Text size.** Try the biggest and the smallest text size (session M): the buttons, their
+labels and the folder window grow and shrink with it; nothing overlaps or is cut off (only a
+long name, with "...").
+
+**AN12. Saved settings.** With the game closed, look in `settings.json`: `screen_buttons` lists
+each button (`id`, `locked`, `shown`, and `x`, `y`, `screen_w`, `screen_h` once it's been moved),
+and `screen_buttons_shown` is there once you've used the show/hide key. Change one button's `x`
+to `"left"` and start the game: that button is back near the middle, and nothing else is lost.
+Export a folder that has a button (Import and export): the exported file has no button in it.
+
+**AQ1. New > Chained macro.** Hover **New** > **Chained macro**: it's on (not greyed), and its
+tooltip says it makes a new chain that goes into the selected folder of chains, else at the top
+of Chains. Click it with nothing selected: the name pop-up "New chain name:" opens with "New
+chain"; confirm: the chain is at the top of **Chains**, selected, `New chain  (chain, 0)`, with
+**Show a button on the screen** unticked. Select a folder of chains (`Trains` from AP2), **New** >
+**Chained macro**: it goes into that folder. Select a macro inside `Meta` and do it again: the new
+chain goes next to `Meta` (into the folder that holds it, or the top of Chains), never inside `Meta`. Select a folder of chains at level 6 (AP2's):
+**New** > **Chained macro** opens the error window ("Clicked New > Chained macro with ... selected").
+Delete what you made.
+
+**AQ2. Turning the window on.** Select `Meta`, tick **Show a button on the screen**: a small window
+appears near the middle of the screen: a title row `Meta` with `1/4` in the normal text colour
+(as easy to read as the buttons' text, not grey), the main button `Step 1` across the whole window
+with its name centred and a thin bar in its channel colour, and below it **< Prev** (greyed) at
+the bottom left and **Next >** at the bottom right, their outer edges in line with the main
+button's. Give `Step 2` a long name (about 30 letters): the window is that wide on every step, and
+**Next >** doesn't move as you step (layout changed 2026-12-17). Hover the box: its
+tooltip says what the window does. Untick it: the window goes; tick it again: it comes back where it
+was. Drag the dotted grip: it moves and can't leave the screen; right-click > **Lock**: the grip
+goes; **Unlock**: it's back. Use your show/hide key: the window goes and comes back; the chat bubble's right-click
+menu has **Hide on-screen buttons** / **Show on-screen buttons** too. Open **New** > **Button**: after
+the library's items a light blue **Chains** heading lists `Meta  (chain)` and your folders of chains
+(faded, not pickable); pick `Meta` with its box unticked: it ticks and the library selects it. A
+word typed in the picker's search finds a chain by its name or its macros' text; a chain's macros
+aren't listed. Take another chain and tick its box too: two windows, each moves on its own. Untick
+the extra one.
+
+**AQ3. The main button sends, and stays.** Click the main button: `Step 1` is sent to Say, the
+send log (session Z) says "On-screen button" and names the macro `Meta: Step 1`, and the window
+still says `1/4 Step 1`. Click it again after a second: it sends again. Click it twice quickly: the
+second click is ignored. While it's sending, the main button is faded and a click does nothing.
+With **Wait until I've finished typing in chat** on (session AB) and the game's chat open, a click
+waits and sends when you close chat.
+
+**AQ4. Prev, Next and Start over.** On `1/4`, **Prev** is greyed (a click does nothing). Click
+**Next**: `2/4 Step 2`, and nothing is sent (check the chat and the send log). **Next** twice more:
+`4/4 Step 4`; **Next** is greyed now and **Start over** appears in the middle between **Prev** and
+**Next** (the window keeps its width). Click **Prev**: `3/4`;
+**Start over** goes away. Back on `4/4`, click **Start over**: `1/4`, nothing sent. A chain with one
+macro has no **Start over**. While a long macro is sending (session B's `Long`), **Prev** and
+**Next** still move the chain.
+
+**AQ5. The tooltips.** Hover the main button: "Chain: Meta", "Step 1 of 4: Step 1", its line with
+its channel, then the four titles numbered with "(you are here)" after the first, then "Click to
+send this step. It stays on this step: Next moves on." and "Drag the grip on its left to move it.
+Right-click for more." (locked: only "Right-click for more."). Hover the title row: the same
+with "The chain's name and its step. Right-click for Start over." Hover **Next**: step 2's macro
+and its line, the titles, "Click to move on to this step. Nothing is sent." Hover the greyed
+**Prev**: "This is the chain's first step." On `3/4` hover **Prev**: step 2's macro and "Click to go
+back to this step. Nothing is sent." On `4/4` hover **Next**: "This is the chain's last step:
+Start over goes back to the first." and **Start over**: step 1's macro and "Click to go back to
+the first step. Nothing is sent." Give a macro a note: the tooltip shows it in grey above the
+lines (the chain's own note is AP15). A chain of 25
+macros: the titles are cut to about 20 around the current one, with "...".
+
+**AQ6. The right-click menu.** Right-click the title row, the main button, **Prev**, **Next**,
+**Start over** (on `4/4`) and the grip in turn: each opens the same menu with **Start over** (greyed on step 1), **Lock** or
+**Unlock**, **Hide this button** and **Open in the library**. **Start over** from the menu
+goes to step 1. **Lock** hides the grip. **Hide this button** removes the window and unticks the
+chain's box. **Open in the library** opens the library with the chain selected.
+
+**AQ7. A press must start on the button.** Hold the left mouse button
+on the game world, turn the camera and let go over the main button, **Next**, **Prev** and
+**Start over** in turn: nothing is sent and the step doesn't move. Do the same with the right
+button: no menu opens. A normal click on each still works.
+
+**AQ8. Dimmed outside the chain's map.** Give `Meta` a filter for another map (its **Where it's
+active**, AP7's way) so it's not active here: the window is dimmed, the main button does nothing
+and its tooltip says "Not set for this map or game mode: the button doesn't send here.". **Prev**,
+**Next** and **Start over** still work and change the step. Take the filter off. Give only `Step
+3` a filter for another map and step to `3/4`: the main button is dimmed with that reason, while
+`Step 2` and `Step 4` still send. **Next** and **Prev** don't skip `Step 3`.
+
+**AQ9. Make this the current step.** Select `Step 3`: its header has **Make this the current
+step** beside **Send now** and **Preview**; hover it: the tooltip says the button and the quick
+menu send it next and nothing is sent now. Click it: the window says `3/4 Step 3`, the button is faded
+with the tooltip "It's the chain's current step...", and the tree row `Step 3  (current step)`
+shows it. Right-click `Step 1` in the tree: **Make this the current step** is there; pick it: the
+step is 1 and the mark moves. Right-click the current macro: the item is ticked and greyed.
+Select `Meta`: its details number the macros with "(current step)" after the current one, a grey
+"Step 1/4" and **Start over** (greyed on step 1; hover: "Goes back to the chain's first macro.
+Nothing is sent."). **Send now** and **Preview** on `Step 2` send it and show it, and the step
+doesn't move.
+
+**AQ10. Deleting, moving out, the trash bin.** Make `Step 2` current, then delete it: the step
+goes to the macro in its place (`Step 3`, now 2/3). Make the last macro current and delete it:
+the step is the new last. Restore the deleted ones from the bin (they come back at their old
+place). Move the current macro out of the chain into `Test`: the same rule.
+Put `Meta` at `3/4`, delete `Meta` (to the bin), then restore it: the window and the step are back
+(`3/4`). With `Meta` in the bin, its window is greyed with "It's in the trash bin: restore it to
+use this button."; empty the bin (or delete it for good): the window is greyed as missing, its
+tooltip says so, and **Hide this button** removes it.
+
+**AQ11. Kept across maps and restarts.** Put `Meta` at `3/4`, change map (a waypoint to
+another map and back): still `3/4`. Reorder the chain so `Step 3` is first (AP5): the step stays on
+`Step 3` (now 1/4). Close the game (or reload the addon in Nexus) and start again: still on `Step
+3`, and the window is where you left it (and locked, if you locked it). With the game closed,
+`settings.json` has `"chain_positions"` with the chain's id, `"macro"` and `"step"`.
+
+**AQ13. The quick menu's search: names only, no Enter.** Open the quick menu and click its search
+box. Type `meta`: under a **Chains** heading `Meta` is listed (after any macros that match). Type
+`Step`: the macros `Step 1` ... are not listed here (they're in a chain, found only by the chain's name),
+and `Meta` isn't either (the name has no "step"). Type `ME` and then `méta`: case and accents are
+ignored. With `Meta` the only result: press **Enter**: **nothing is sent** and the menu stays
+open; the arrow keys skip it. Click it: it sends. Then type a word that finds an ordinary macro
+and a chain: **Enter** sends the highlighted ordinary macro as before.
+
+**AQ14. Other ways to send never move the chain.** At `2/4`: **Send now** on `Step 4`, **Preview** on
+`Step 1`, a click on `Meta: Step 1` in the quick menu's **Recently sent**: each sends or shows its macro
+and the step stays `2/4`. The send log names the macro `Meta: Step 4` in every case. Chain macros
+have no hotkey (their editor has no hotkey section).
+
+**AQ15. The example chain.** With a fresh addon folder (W1's way, then put your own back): the
+library's **Chains** node says **Chains (1)** and holds **Example: Battle in Tarir** with six macros,
+`Formup` to `Thanks`, each one Squad line; select the chain: **Where it's active** lists **Auric
+Basin**. Its window (tick its box) is dimmed outside Auric Basin and bright inside it. The library
+is saved as format 2 (`macros.json` says `"format": 2`). Delete the chain, then **Add the example
+macros** on the options page: it asks about the Examples folder as before and, once you confirm, the
+chain comes back (a second one is not added while one with that name is at the top of Chains). Rename it and add the
+examples again: a fresh copy of the chain is added.
+
+**AQ16. The waypoint links, in game.** In Auric Basin, with a squad (or ask a friend to read it),
+send `Formup` and `Pylons: split up` from the chain window: each `[&...]` code shows in the chat
+as a waypoint name (`Forgotten City Waypoint`, and `Northwatch`, `Eastwatch`, `Southwatch`,
+`Westwatch Waypoint`); clicking one shows that waypoint on the map. With the game in German,
+French or Spanish the names are in that language. The macro's own lines in the editor show the
+codes as typed.
+
+**AQ17. Advanced options on and off.** Tick **Advanced options**: AQ1 to AQ6 work the same. With
+session K's linked macro (or skip this part): link `Step 2` to a text file, step the chain to it,
+then untick **Advanced options**: the main button is greyed with the reason, a click does nothing,
+and **Prev** and **Next** still work; the quick menu's row is faded. Tick it again and unlink the macro.
+
+**AQ18. Text size.** At the biggest and the smallest text size (session M): the chain window's title,
+main button, **Prev**, **Next** and **Start over** fit (the main button's name centred, Prev and
+Next at its left and right edges, Start over never over either), a long chain name or macro name is cut with "..."
+(the tooltip shows it in full), the window still drags and stays on the screen, and the quick menu's
+Chains row, its tooltip and the chain's details (**Start over**, "Step 2/4") fit.
+
+**AQ19. The title row: a little space, and it drags.** On `Meta`'s window:
+between the name `Meta` and `1/4` there's a clear gap (about the width of two letters), also at
+the biggest and the smallest text size (session M). With the window unlocked, press on the title
+row and drag: the window follows and can't leave the screen; let go and change map or restart:
+it's where you left it. A click on the title alone does nothing (no send, no step, and the window
+doesn't shift). Hold the left
+mouse button on the game world (the camera turns) and let go over the title row: the window
+doesn't move. Hover the main button: its tooltip ends "Drag the grip on its left or its title to
+move it. Right-click for more." Right-click > **Lock**: the title row no longer drags (the grip is
+gone too); **Unlock** again. The dotted grip still drags as before.
+
+**P7. Search in the quick menu window.** Open the quick menu with its key: the search box at the
+top, whose hint says "Search (arrows pick, Enter sends)", is **not** active (walk with your
+movement keys: the character moves). Click the box and type `say`: the list becomes a flat list,
+`Say  (Test)`, coloured by channel, with its hotkey on the right and the line preview on hover;
+it's highlighted (the only result). Press **Enter**: `Say` is sent and the window closes. Open it
+again: the box is empty and the folders are back. Type `zzz`: "No macro active here matches".
+**(question)** While typing in the box, did any letter, or the Enter, also reach the game (chat
+opening, a skill, movement)?
+
+**P10. Arrow keys in the quick menu's search.** Open the quick menu with its key, click the search
+box and type `t` (so `Test`'s macros all match: several results):
+- the first result is highlighted (a filled box behind it, its text still readable); press
+  **down**: the highlight moves to the next one; **up** goes back; up on the first goes round to
+  the last, down on the last to the first. Press **Enter**: the highlighted macro is sent (check
+  which one arrives in chat) and the window closes;
+- type a different text: the highlight starts on the first result again;
+- hover a different result with the mouse and press Enter: the *highlighted* one is sent, not
+  the hovered one; clicking sends the clicked one;
+- with **Advanced options** off and a macro linked to a text file among the results (session K):
+  the highlight skips it (it's faded with "(advanced option)"); if it's the only result, nothing
+  is highlighted and Enter does nothing;
+- with a few hundred matches (P9's library), arrow down past the bottom of the list: the list
+  scrolls inside the window to keep the highlight in view (only the first 30 are listed), and
+  the search box stays at the top;
+- in the Quick Access menu (right-click the chat bubble), click the box, type and use the arrows:
+  the same, and that menu closes on Enter as before;
+- **(question)** while pressing the arrows (hold one down too) and Enter in the box, does anything
+  happen in the game: the character moving or turning, the camera, chat opening? Note if you use
+  arrow keys for movement.
+
+**AW1. Open it.** **Import and export** > **Get packs...** (the first item): the window opens, says it's
+loading, then lists the packs in your language, the most downloaded first. The game doesn't stop while it
+loads. Close it and open it from right-click **Chains** > **Get packs...**: the list is there at once.
+In that menu, point at **New folder for chains** and at **Get packs...**: each has its own tooltip.
+
+**AW2. Search.** Type `soo-won`: only packs with it are left, and a row says where it was found (a macro, a tag).
+Add a second word that's in none of them: "No pack has all of that." Type a German word like `drachen` with
+**English** chosen: it says how many are in other languages, and **Show all languages** shows them. Escape and
+the x clear the box. No letter reaches the game.
+
+**AW3. The filters.** Pick a **Type** and a **Language**, and sort by **Newest** and **A-Z**: the list follows. Tick
+**Only for the map I'm on** on a pack's map: only packs for it are left, and still so after you change maps. Tick
+**Only my packs**: "You have no pack from the library yet." Restart the game and open the window: type, language and
+sorting are as you left them, both ticks are off.
+
+**AW4. The details.** Click a few packs: description, maps, tags, version, and the names, with the first chain open.
+Folders open and close. Point at the marks: each says what it means. **Report a problem** opens GitHub's
+form in your browser with the pack's name filled in (don't send it).
+
+**AW5. Get a pack.** Click **Get this pack** on a small one (Living World Season 2): the import preview opens,
+with whose pack it is at the top and no choice of where it goes. Point at a macro: its lines show. **Cancel**: nothing
+was added. Get it again and click **Import selected**: a new folder is under **Chains**, no hotkey came along
+and nothing was sent. Its details say "From the macro pack library: ... (CC BY 4.0)" and **Show in Get packs** opens
+the window at it. The pack now has **Added**, **Check for updates** and **Show in library**, which selects the folder and
+brings the library in front of Get packs: click it with the two windows on top of each other, then with the library
+closed. **Get packs** stays open. **Undo import**: the folder
+is gone, and the pack can be got again.
+
+**AW6. A taken name.** Make a folder under **Chains** with the same name as the pack, then get the pack: the preview says
+yours stays and the new one becomes "... (2)". Import it: your folder is as it was. Delete both.
+
+**AW7. A file from the website.** Download a pack on the
+[website](https://marthisdil.github.io/GW2_Chat_Messages_Macro_Packs/) and import the file (**Import...**): its folder has
+the credit too, and Get packs shows the pack as **Added**. Move and rename the folder, and restart the game:
+still so. Export the folder and import the export: the copy has the credit too.
+
+**AW10. Looks.** The smallest and the biggest text size, German and French, and the window as narrow as it goes (the
+details move below the list): every text and button can be read and reached. With Pie UI's colours too, if you
+have it.
+
+**AW11. Advanced options on.** AW1 and AW5 work the same. A pack marked **Uses Advanced options** (if there is
+one) can be got with the box off too: its macros are blocked until it's on.
+
+**AW12. Frame rate.** With the window open and a pack selected, scroll the list and type in the search box: the frame rate is
+the same as with the window closed.
