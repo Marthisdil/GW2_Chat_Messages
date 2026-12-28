@@ -69,15 +69,15 @@ Owner, 2026-11-27. Every change that adds or changes a check follows these rules
 ## What to run next
 
 Owner, 2026-12-28. The sessions below keep their letters and their own text. This section says in which
-order to run the 151 checks that are left, across the sessions: in rounds, the most important first. The next
-release waits for none of them. Stop after any round: what's left matters less.
+order to run the 151 checks that are left, across the sessions: in rounds, the most important first. No
+release waits for them. Stop after any round: what's left matters less.
 
 ### Before the next release: nothing left
 
-All 14 checks the next release waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
+All 14 checks release 2026.12.28.2303 waited for passed on 2026-12-28: A8, AW1, AW5, AV12, AV26 and AV27 with
 `233e5e4`, and L2, AW8, AW9, AW13 to AW16 and AW19 with `cd8f408`. The release has **Get packs**, the scheduled macros'
-sounds, the name box fix and the **Discord Post** link. Until it's out, only fixes go in. The full security audit
-is done (2026-12-28), and the pictures still to take in the game don't hold it up.
+sounds, the name box fix and the **Discord Post** link. It was published on 2026-12-28 as 2026.12.28.2303, after the full
+security audit. The next release has no checks of its own yet.
 
 ### After the release: 151 checks
 
