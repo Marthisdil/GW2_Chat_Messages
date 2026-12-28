@@ -4,7 +4,7 @@ The plan for the addon's videos (owner, 2026-12-27): one overview, and a short c
 a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
 without the game.
 
-**Status (2026-12-27):** the first four wiki clips are made. The overview is finished,
+**Status (2026-12-27):** the first five wiki clips are made. The overview is finished,
 and the owner uploads it after the next full release.
 
 ## What they're for
@@ -68,9 +68,9 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | Clip | Wiki page | What it shows | Length |
 |---|---|---|---|
 | `clip-scheduled-macro.gif` | Scheduled macros | One made for a set time, **Open box**, the box when it's time | 26 s |
+| `clip-get-packs.gif` | Get packs | A pack found, read in the preview, added, **Show in library** | 23 s |
 
-**Still to come**, in this order: Get packs, share codes, organising the library, filters, undo and
-restore.
+**Still to come**, in this order: share codes, organising the library, filters, undo and restore.
 
 ## What's never faked
 

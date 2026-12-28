@@ -11,6 +11,8 @@ Open it in one of these ways:
 - **Import and export** > **Get packs...** in the library's toolbar;
 - right-click **Chains** > **Get packs...**.
 
+![Clip: a pack is found with the search, its lines are read in the preview, and it's added and shown in the library](../images/clip-get-packs.gif)
+
 ![The Get packs window with a pack selected](../images/get-packs.png)
 
 ## Find a pack
