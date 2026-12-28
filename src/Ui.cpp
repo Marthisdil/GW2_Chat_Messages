@@ -8501,7 +8501,7 @@ namespace
     uint64_t              s_ChainKeyTarget  = 0;  // what the keybinds move, from the last frame's windows
     std::vector<uint64_t> s_ChainWinsShown;       // the chain windows drawn in the last frame (kept: no allocation per frame)
     uint64_t              s_OpenInLibraryId      = 0;     // a button's "Open in the library": applied before the library draws
-    bool                  s_OpenInLibraryFront   = false; // with it: the library comes in front of our other windows
+    bool                  s_OpenInLibraryFront   = false; // with it, or alone (RestoreBackup): the library comes in front of our other windows
 
     // A button's or a box's "Open in the library", and Get packs' "Show in library": the next
     // ApplyOpenInLibrary also brings the library to the front, once.
@@ -10020,9 +10020,10 @@ namespace
         const bool front = s_OpenInLibraryFront;
         s_OpenInLibraryFront = false;
         Node* n = id ? s_Tree.Find(id) : nullptr;
-        if (!n) return;
+        if (id && !n) return;
         // A library that wasn't open comes up in front by itself; one that was stays behind without this.
         if (front) ImGui::SetWindowFocus(Ui::kMainWindowName);
+        if (!n) return;
         s_SelectedId     = id;
         s_TrashSelId     = 0;
         s_ShowMainWindow = true;
@@ -15470,7 +15471,8 @@ namespace
         s_RawForId   = 0;
         CancelCapture();
         MarkDirty();
-        s_ShowMainWindow = true;
+        s_ShowMainWindow     = true;
+        s_OpenInLibraryFront = true; // its message and Undo restore are there: not behind the settings
     }
 
     void DrawRestoreBackupPopup()
