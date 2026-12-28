@@ -21,18 +21,19 @@ notes written before that use the old numbers.)
 
 ## 1. Next, after the first release
 
-Seven releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
+Eight releases are out (all Rel, numbers-only versions): 2026.12.09.0548 (the first, a regular
 GitHub release presented as a beta), 2026.12.09.1951 (the SEC-045 fix and the LGPL licence),
 2026.12.10.1514, 2026.12.13.2018 (the paste path, the replace-with-a-space question and the typing
-fix), 2026.12.17.1920, 2026.12.24.1435 and 2026.12.26.0130 (scheduled macros; the latest,
-2026-12-26). The addon has been listed in
+fix), 2026.12.17.1920, 2026.12.24.1435, 2026.12.26.0130 (scheduled macros) and 2026.12.28.2303
+(Get packs and sounds for scheduled macros; the latest, 2026-12-28). The addon has been listed in
 Raidcore's library since about 2026-12-09: https://raidcore.gg/gw2/addons/chat-messages (confirmed
 2026-12-23, owner).
 
-**Now (2026-12-26, owner):** scheduled macros (section 7, item x) are released, after a full security
-audit and a short in-game check. In-game sessions AU and AV (`docs/in-game-tests.md`) are still to run
-in full. Next, the Get packs window (section 1a, item a) is built, with a second full audit before its
-own release, from commit `cc37d73`.
+**Now (2026-12-28):** scheduled macros (section 7, item x), the Get packs window (section 1a, item a)
+and the scheduled macros' sounds (section 7, items z and aa) are released, after a full security audit.
+Next come items i (the cut-off error message) and j (unloading waits for a slow sound file) below,
+which the owner put after this release. The 151 open in-game checks are in `docs/in-game-tests.md`,
+"What to run next". The next release's security scans start from commit `9ea52a3`.
 
 What's left over from getting there (refreshed 2026-12-23):
 
@@ -229,7 +230,7 @@ Model: Opus, effort high.
 
 ### e) Get packs: show only the packs you don't have (added 2026-12-28, owner)
 
-**Waits until after the next release:** only fixes go in before it (owner, 2026-12-28).
+**Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
 
 **The owner's words:** "in the get packs window, have a checkbox where the user can select to have
 the window only show packs they do NOT have. when unchecked it shows all packs"
@@ -248,7 +249,7 @@ nothing surprising in it.
 
 ### f) A Get packs button in the library's toolbar (added 2026-12-28, owner)
 
-**Waits until after the next release:** only fixes go in before it (owner, 2026-12-28).
+**Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
 
 **The owner's words:** "have a Get Packs button at the top alongside the other buttons"
 
@@ -266,8 +267,8 @@ nothing surprising in it.
 
 ### g) Brainstorm: chained, scheduled macros (added 2026-12-26, owner; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n)
 
-**Waits until after the next release:** only fixes go in before it (owner, 2026-12-28). It's for a
-brainstorm session: nothing here is a decided design.
+**Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner, 2026-12-28).
+It's for a brainstorm session: nothing here is a decided design.
 
 **The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
 "scheduled macros that can be chained? basically a series of chained macros with different
@@ -321,8 +322,8 @@ steps would ever send by themselves, which is not proposed (ArenaNet's macro pol
 
 ### h) Show a button on the screen from the library's right-click menu (added 2026-12-28, owner)
 
-**Waits until after the next release:** it's a new feature, and only fixes go in before it (owner,
-2026-12-28).
+**Waited for release 2026.12.28.2303,** which is out: it's a new feature, and only fixes went in before
+it (owner, 2026-12-28).
 
 **The owner's words:** "when right clicking a macro or folder in the library, add show a button on
 the screen"
@@ -344,7 +345,7 @@ in one more place.
 **Reminder, do this after the next Rel release** (owner, 2026-12-28: "the error message fix we can
 do after"). Once the Rel release with Get packs and sounds is published, remind the owner that this
 fix is next. It doesn't go into that release, although "only fixes before the next release" would
-have allowed it.
+have allowed it. **That release is out (2026.12.28.2303), so this can be done now.**
 
 **The owner's words:** "the yellow, on-screen message, when there's an error gets cut off on the
 right side of the screen. make sure that that error message shows and is properly wrapped based on
@@ -375,7 +376,8 @@ game's resolution and Nexus' text size.
 
 ### j) Unloading the addon can wait for a slow sound file (added 2026-12-28, owner; a bug)
 
-To do in the next update or bug-fix session, after the Rel release with Get packs and sounds.
+To do in the next update or bug-fix session, after the Rel release with Get packs and sounds. That
+release is out (2026.12.28.2303), so this can be done now.
 
 **The owner's words:** "accept it and note the fix to be done for the next update/bug fix/feature
 session work"
@@ -425,8 +427,9 @@ pack for an event, raid, whatever."
   2. **The addon's Get packs window:** all three pull requests are built: the list, search and downloads
      ([PR #359](https://github.com/Marthisdil/GW2_Chat_Messages/pull/359)), and the window with **Get this
      pack** ([PR #362](https://github.com/Marthisdil/GW2_Chat_Messages/pull/362)), and **Check for updates**, **Update...** and
-     connecting a folder without a mark (2026-12-26, branch `feature/pack-updates`). Still open: in-game session AW and the
-     full audit before the release (changes since `cc37d73`). Its design was settled with the owner on 2026-12-26
+     connecting a folder without a mark (2026-12-26, branch `feature/pack-updates`). Released in 2026.12.28.2303: every
+     check in in-game session AW passed (two parts of AW17 can't be run yet) and the full audit is done.
+     Its design was settled with the owner on 2026-12-26
      ([PR #350](https://github.com/Marthisdil/GW2_Chat_Messages/pull/350); `docs/design.md`, "Macro
      pack library", "The Get packs window" and "Updates"); the plan is
      `docs/superpowers/plans/2026-12-26-get-packs-window.md`.
@@ -455,7 +458,8 @@ pack for an event, raid, whatever."
          player and more to build and audit, only to save one click).
        - **Advanced options:** no (suggested, not confirmed by the owner): an everyday feature, and
          nothing is sent without the player.
-       - **Waits until after the next release:** only fixes go in before it (owner, 2026-12-28).
+       - **Waited for release 2026.12.28.2303,** which is out: only fixes went in before it (owner,
+         2026-12-28).
 - **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
 
 ### b) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
