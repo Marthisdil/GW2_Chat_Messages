@@ -1657,7 +1657,7 @@ blocked while the box is off.
   relative place, fully on the screen). Locked, the grip is hidden.
 - **Right-click a button** (or its grip): **Lock** / **Unlock**, **Hide this button** (unticks
   the box; a button whose macro or folder is gone is removed), **Open in the library** (selects
-  it and opens its folders; greyed when it isn't in the library). The choice is applied after
+  it and opens its folders and brings the library in front; greyed when it isn't in the library). The choice is applied after
   every button is drawn; "Open in the library" runs before the library window draws, never while
   the tree is.
 - **Hidden while not in gameplay** (`IsGameplay`: loading screens, character select,
@@ -3955,7 +3955,8 @@ Search: [soo-won            x]  Type [All v]  Language [English v]
   target to pick, unlike an ordinary import. A taken name gets " (2)", and the window says so. For a
   folder without a mark it offers to connect that one first ("Connecting a folder without a mark").
 - **A pack the player has** shows **Show in library** instead, with **Check for updates**, or
-  **Update...** when there's a newer version. To get it afresh, delete its folder first.
+  **Update...** when there's a newer version. To get it afresh, delete its folder first. **Show in
+  library** brings the library in front of the window, which stays open (2026-12-27).
 - **The import preview shows a macro's lines** when you point at it, for every import (Claude's call):
   until now it showed only the names, so a stranger's messages couldn't be read before importing.
 - **Best rated**, **Read comments** and the stars come with part 3 and aren't shown before. **Report a

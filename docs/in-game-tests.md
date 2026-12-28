@@ -547,7 +547,8 @@ show its button: the tooltip says "One of these, at random:" and lists every lin
 Click it a few times (a second apart): a different line goes each time, as from the library.
 
 **AN9. Open in the library.** Close the library, then right-click a button inside `Test > Inner`
-> **Open in the library**: the library opens with that macro selected and its folders open.
+> **Open in the library**: the library opens with that macro selected and its folders open. Then open the settings window, drag it
+over the library and do it again: the library comes in front.
 
 **AN10. Text size.** Try the biggest and the smallest text size (session M): the buttons, their
 labels and the folder window grow and shrink with it; nothing overlaps or is cut off (only a
@@ -1227,7 +1228,9 @@ form in your browser with the pack's name filled in (don't send it).
 with whose pack it is at the top and no choice of where it goes. Point at a macro: its lines show. **Cancel**: nothing
 was added. Get it again and click **Import selected**: a new folder is under **Chains**, no hotkey came along
 and nothing was sent. Its details say "From the macro pack library: ... (CC BY 4.0)" and **Show in Get packs** opens
-the window at it. The pack now has **Added**, **Check for updates** and **Show in library**, which selects the folder. **Undo import**: the folder
+the window at it. The pack now has **Added**, **Check for updates** and **Show in library**, which selects the folder and
+brings the library in front of Get packs: click it with the two windows on top of each other, then with the library
+closed. **Get packs** stays open. **Undo import**: the folder
 is gone, and the pack can be got again.
 
 **AW6. A taken name.** Make a folder under **Chains** with the same name as the pack, then get the pack: the preview says

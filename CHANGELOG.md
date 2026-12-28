@@ -36,6 +36,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   game's own volume sliders still don't change it.
 
 ### Fixed
+- **Open in the library**, from the right-click menu of an on-screen button or a scheduled macro's box, now
+  brings the library in front of your other Chat Messages windows. It could stay hidden behind one.
 - The name box (**New** > **Macro**, **Folder**, **Chained macro** or **Scheduled macro**, and **Rename**) didn't
   take your typing the first time it opened after the addon loaded, until you clicked in it. The search box
   in **New** > **Button** didn't either, every time. Now you can type as soon as they open.
