@@ -295,6 +295,31 @@ pack for an event, raid, whatever."
      pack library", "The Get packs window" and "Updates"); the plan is
      `docs/superpowers/plans/2026-12-26-get-packs-window.md`.
   3. **Ratings and sharing from the game:** open.
+     - **Idea: submit a pack from the addon with a share code** (added 2026-12-28, owner; not decided).
+       The owner asked: "is it possible to have a feature in the addon where a user can submit a chain
+       macro pack directly?" Nearly: the addon can do everything but the last click, which stays on
+       GitHub's page.
+       - **The idea,** on top of the designed **Share to the pack library...** window (`docs/design.md`,
+         "Rating and sharing from the game"): the addon copies the pack to the clipboard as a share code
+         and opens GitHub's **Share a pack** form, and the player pastes it with Ctrl+V instead of
+         dragging a file in (a link can't attach a file). Saving the file and dragging it in stays as
+         the fallback.
+       - **In the pack library's repository** (`GW2_Chat_Messages_Macro_Packs`): a text field for the
+         code in the `share-a-pack.yml` form, the file no longer required (one of the two must be
+         there), and the submission check reading a share code as well as a file. A code is an
+         untrusted input there, like the file.
+       - **To decide or find out:** how large a pack fits as a code (GitHub limits an issue's length:
+         measure it, and try our own largest packs) and what the window says when one doesn't fit;
+         whether what the player already typed in the addon's window (name, description, tags, name to
+         credit) goes into the address, within the limits measured for the report forms
+         (`docs/design.md`, "Reports from the game"; dropdowns and ticks can't be filled in).
+       - **Advised against:** a server of our own (cost, upkeep, spam; already ruled out in the
+         library's design); a GitHub token in the DLL (anyone could take it out; ruled out for the
+         reports); the player signing in to GitHub from the addon (a token to keep safe for each
+         player and more to build and audit, only to save one click).
+       - **Advanced options:** no (suggested, not confirmed by the owner): an everyday feature, and
+         nothing is sent without the player.
+       - **Waits until after the next release:** only fixes go in before it (owner, 2026-12-28).
 - **Not in the design, kept from the old text:** the addon fetches packs through `Http`.
 
 ### b) Meta chain packs from the GW2 wiki: pilot (HoT) (added 2026-12-19, owner) (moved from section 4 to section 1, 2026-12-22, owner; was 4n) (moved from section 1, 2026-12-23, owner; was 1f)
