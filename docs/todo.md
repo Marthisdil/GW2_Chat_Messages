@@ -319,6 +319,58 @@ decided): treat them as two features, and design the timed chain first, as it fi
 already work with the box off. A time on a step only changes when a box is due. Reconsider only if
 steps would ever send by themselves, which is not proposed (ArenaNet's macro policy).
 
+### h) Show a button on the screen from the library's right-click menu (added 2026-12-28, owner)
+
+**Waits until after the next release:** it's a new feature, and only fixes go in before it (owner,
+2026-12-28).
+
+**The owner's words:** "when right clicking a macro or folder in the library, add show a button on
+the screen"
+
+**Show a button on the screen** is today a box in the macro's editor and in a folder's details, and
+**New** > **Button** picks one from a list. New: the same choice in the library's right-click menu,
+as an item with a tick, like **Favourite** there. It goes through the same function as the box
+(`SetScreenButton`), so the limit on buttons and its error window stay the same.
+
+**To decide:**
+- A chain has the same box (it shows the chain's window). Suggested: its right-click menu gets the
+  item too. Macros inside a chain or in Scheduled can't have a button, so it isn't shown there.
+
+**Advanced option?** Suggested, not confirmed by the owner: **no**. It's an existing everyday feature
+in one more place.
+
+### i) Error alerts get cut off on the right side of the screen (added 2026-12-28, owner; a bug)
+
+**Open:** it's a bug, so by "only fixes before the next release" (owner, 2026-12-28) it could still go
+into that release. The owner hasn't decided whether it goes in before or after.
+
+**The owner's words:** "the yellow, on-screen message, when there's an error gets cut off on the
+right side of the screen. make sure that that error message shows and is properly wrapped based on
+the side of the screen/window"
+
+These messages are Nexus alerts (found in the code, not tested in game). `Alert()` in `src/Ui.cpp`
+puts "Chat Messages: " in front and passes one text to Nexus' `GUI_SendAlert`, and Nexus draws it.
+That function takes only the text: no width, wrapping or position. Alerts are used when a hotkey,
+quick menu or on-screen button send fails, for cooldowns, for a dropped waiting macro and for
+hotkeys that do nothing. See also the clipboard note under item a (AJ4).
+
+**Ways to look at (to decide):**
+- (a) Put line breaks into the text ourselves, worked out from the game window's width and the text.
+  First check in game whether Nexus' alert shows line breaks, which font it uses and where it sits.
+- (b) Draw our own message instead of Nexus' alert, wrapped to the window. It must never take the
+  mouse or keyboard from the game.
+- (c) Shorter texts. It helps with either, but isn't enough alone: macro names and translations can
+  be long.
+- Also worth doing: ask Nexus' author to wrap alerts.
+
+It has to hold at small game windows, big text sizes and in all four languages, with a long macro
+name.
+
+**To find out from the owner:** the full text of a message that was cut off, or a screenshot, and the
+game's resolution and Nexus' text size.
+
+**Advanced option?** Suggested, not confirmed by the owner: **no**. It fixes a message everyone sees.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
