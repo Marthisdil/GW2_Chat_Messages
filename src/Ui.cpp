@@ -10281,7 +10281,8 @@ namespace
         return out;
     }
 
-    // "Move to...": a list of the folders; the picked one gets the item at its end. The move is an
+    // "Move to...": a list of the folders; the picked one gets the item at its end (sorted A-Z, it
+    // then goes to its place: the text at the top says which). The move is an
     // EAction::Move (Flag: from this window) applied right after this window's End: the library
     // window, whose ApplyPending runs the queue, may be closed meanwhile, and the tree isn't being
     // drawn here.
@@ -10312,10 +10313,16 @@ namespace
             return;
         }
         ImGui::PushTextWrapPos(0.0f);
+        const bool sorted = !s_ManualSort; // KeepLibrarySorted puts it in its place right after the move
         const char* intro = s_MoveToMode == EMoveTo::ToChain     ? T("Pick the chain the macro \"%s\" goes into. It's added at the end of the chain.")
                           : s_MoveToMode == EMoveTo::CopyToChain ? T("Pick the chain a copy of the macro \"%s\" goes into. It's added at the end of the chain; the macro stays where it is.")
                           : s_MoveToMode == EMoveTo::ToScheduled ? T("Pick where the macro \"%s\" goes: the top of Scheduled, or a folder there.")
                           : s_MoveToMode == EMoveTo::CopyToScheduled ? T("Pick where a copy of the macro \"%s\" goes: the top of Scheduled, or a folder there. The macro stays where it is.")
+                          : sorted && node->IsChain()  ? T("Pick where the chain \"%s\" goes. It's put in its A-Z place in that folder, with its macros.")
+                          : sorted && node->IsFolder() ? T("Pick where the folder \"%s\" goes. It's put in its A-Z place in that folder, with everything in it.")
+                          : sorted && SectionOf(*node) == ESection::Chains // its list has chains too, and those are never sorted
+                              ? T("Pick where the macro \"%s\" goes. In a folder it's put in its A-Z place; in a chain it's added at the end.")
+                          : sorted                               ? T("Pick where the macro \"%s\" goes. It's put in its A-Z place in that folder.")
                           : node->IsChain()                      ? T("Pick where the chain \"%s\" goes. It's added at the end of that folder, with its macros.")
                           : node->IsFolder() ? T("Pick where the folder \"%s\" goes. It's added at the end of that folder, with everything in it.")
                                              : T("Pick where the macro \"%s\" goes. It's added at the end of that folder.");

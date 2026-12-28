@@ -145,7 +145,9 @@ reading a newer one (someone going back a version, or importing a friend's expor
     (no macros, no collapsing), and a search box (`Search::Fold`, a folder's name; while
     searching it's a flat list of paths). A place `Tree::CanMove` refuses (the item itself, its
     own subfolders, too deep, a name taken) and the folder it's in now are greyed out, the
-    reason on hover. **Move** (or a double-click) appends it to the picked folder with
+    reason on hover. The text at the top says where the item lands: at the end of the folder, or, while the
+    library is sorted A-Z, in its A-Z place (a chain's macros are never sorted, so a macro from a chain
+    gets a text for both). **Move** (or a double-click) appends it to the picked folder with
     `EAction::Move` (`Flag`: from this window, for the error text), applied right after the
     window's `End` (not through the library's `ApplyPending`: the library may be closed
     meanwhile); the folders above it open and it's selected. What the macro would lose is said

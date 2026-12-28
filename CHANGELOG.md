@@ -38,6 +38,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - **Open in the library**, from the right-click menu of an on-screen button or a scheduled macro's box, now
   brings the library in front of your other Chat Messages windows. It could stay hidden behind one.
+- **Move to...** says where the item really goes: while the library is sorted A-Z, that's its A-Z place in
+  the folder you pick, not the end of it.
 - **Restore...** on the **Restore** tab now brings the library in front of the settings, so you see that the
   backup was restored, and **Undo restore**. An open library stayed behind them.
 - The name box (**New** > **Macro**, **Folder**, **Chained macro** or **Scheduled macro**, and **Rename**) didn't
