@@ -5,12 +5,14 @@
 - raid-night-v1.json, raid-night-v2.json: two versions of a pack that isn't in the macro pack library;
 - raid-night-old.json: version 1 without what says which pack it is, for connecting a folder to its pack;
 - guild-evenings.json: scheduled macros, one with a sound file that isn't there, for the import's preview;
+- friend-code.txt: a friend's share code, a folder with three macros;
 - raid-night-list1.json, raid-night-list2.json: the library's list, with one and then the other.
 
 Usage: py tools/doc_pictures/files/make_files.py
 Every name and message is made up. The files with real content aren't made here: end-of-dragons.json is
 the macro pack library's own file (version 2), as tests/samples/packs_list_full.json lists it.
 """
+import base64
 import hashlib
 import json
 import pathlib
@@ -163,3 +165,17 @@ write("guild-evenings.json", json.dumps({
                       {"kind": "every", "every_min": 15, "from": "19:30", "to": "22:00", "days": "daily"}),
         ]},
     ]}}, indent=2) + "\n")
+
+
+# --- friend-code.txt (docs/wiki/Share-Codes.md, "How a code is made and read") ----------------------
+
+def macro(name, *messages):
+    return {"lines": [{"channel": "party", "message": m} for m in messages], "name": name, "type": "macro"}
+
+
+friend = {"format": 1, "root": {"children": [{"type": "folder", "name": "Fractal night", "children": [
+    macro("Ready?", "Ready? Food and utility on, please."),
+    macro("Break the bar", "Break the bar now!"),
+    macro("Well played", "Well played, see you tomorrow!"),
+]}]}}
+write("friend-code.txt", "CHATMSG1:" + base64.b64encode(json.dumps(friend, separators=(",", ":")).encode("utf-8")).decode("ascii"))
