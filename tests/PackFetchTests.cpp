@@ -104,7 +104,7 @@ namespace
         std::map<std::string, std::string> Pages;
         std::vector<Asked>                 Asks;
         std::string                        Offline; // this address has no internet
-        std::atomic<bool>                  Hang{false};  // waits until it's told to stop
+        std::atomic<bool>                  Hang{false};  // waits until it's told to stop, or Hang is off again
         std::atomic<bool>                  Throw{false};
         std::atomic<int>                   Hanging{0};
 
@@ -243,9 +243,11 @@ static void TestLoadList()
 
     const std::string packs = std::string(kSite) + "packs.json", ratings = std::string(kSite) + "ratings.json";
     web.Pages = {{packs, ReadSample("packs_list.json")}, {ratings, ReadSample("packs_ratings.json")}};
+    web.Hang = true; // busy can only be checked while the answer is held back
     PackFetch::LoadList();
     PackFetch::LoadList(); // nothing while one is on its way
     CHECK(PackFetch::ListBusy());
+    web.Hang = false;
     auto answer = WaitList();
     CHECK(answer && answer->Error.empty() && answer->List && answer->List->Packs.size() == 4 && answer->Index);
     CHECK(!PackFetch::ListBusy() && !PackFetch::TakeList());
@@ -290,8 +292,10 @@ static void TestGetPack()
     const std::string v1 = PackLibrary::FileUrl(eod.Id, 1), v2 = PackLibrary::FileUrl(eod.Id, 2);
     web.Pages = {{v1, EodV1()}, {v2, EodV2()}};
 
+    web.Hang = true;
     uint64_t ask = PackFetch::GetPack(eod);
     CHECK(ask != 0 && PackFetch::PackBusy());
+    web.Hang = false;
     auto answer = WaitPack();
     CHECK(answer && answer->Ask == ask && answer->Error.empty() && answer->Pack.Id == eod.Id);
     CHECK(answer && answer->Versions.size() == 1 && answer->Versions.count(2) && answer->Versions[2]);
@@ -386,8 +390,11 @@ static void TestConnect()
     const auto connect = [&](int aNewest, const std::shared_ptr<MacroTree::Node>& aMine)
     {
         web.Asks.clear();
+        web.Hang = true; // or the thread may be done before the check
         const uint64_t ask = PackFetch::Connect(listed(aNewest), ESection::Chains, aMine);
-        CHECK(ask != 0 && PackFetch::PackBusy());
+        // Without a folder the web isn't asked, so nothing holds the answer back.
+        CHECK(ask != 0 && (!aMine || PackFetch::PackBusy()));
+        web.Hang = false;
         auto a = WaitPack();
         CHECK(a && a->Ask == ask && a->Versions.empty());
         return a ? *a : PackFetch::PackAnswer{};
