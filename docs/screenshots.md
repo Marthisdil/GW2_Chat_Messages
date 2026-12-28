@@ -205,6 +205,7 @@ behind them. A PR that changes a screen a clip shows runs its script again and r
 | `clip-get-packs.gif` | `clip-get-packs.txt` | The **Import and export** menu, the Get packs window with a search and a pack, before and after it's added, its import preview, and the pack's folder in the library | Get packs |
 | `clip-share-codes.gif` | `clip-share-codes.txt` | A macro's right-click menu with **Export**, the message after **Copy share code**, the **Import and export** menu, the Import window with a pasted code's preview, and **Undo import** | Share codes |
 | `clip-organise.gif` | `clip-organise.txt` | The **New** menu, the New folder name box, a macro dragged onto a folder, a folder's details with its **Colour** row, and the search with its matches | The macro library |
+| `clip-filters.gif` | `clip-filters.txt` | A macro's and a folder's **Where it's active** with the game modes, faded items and a folder's `[WvW]` in the tree, and the tree with **Only active in** ticked | Filters |
 
 ## Done
 
