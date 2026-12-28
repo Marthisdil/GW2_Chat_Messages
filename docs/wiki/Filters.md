@@ -6,6 +6,8 @@ Open them in the macro editor under **Where it's active**. Folders can have filt
 "Everywhere", "PvE, PvP" or "PvE on 2 maps", and "(not here)" when the macro isn't active where
 you are.
 
+![Clip: a macro and then a folder are limited to WvW, and the library shows only what's active in PvE](../images/clip-filters.gif)
+
 ![The "Where it's active" section](../images/filters.png)
 
 ## What filters change
