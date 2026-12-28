@@ -8501,6 +8501,15 @@ namespace
     uint64_t              s_ChainKeyTarget  = 0;  // what the keybinds move, from the last frame's windows
     std::vector<uint64_t> s_ChainWinsShown;       // the chain windows drawn in the last frame (kept: no allocation per frame)
     uint64_t              s_OpenInLibraryId      = 0;     // a button's "Open in the library": applied before the library draws
+    bool                  s_OpenInLibraryFront   = false; // with it: the library comes in front of our other windows
+
+    // A button's or a box's "Open in the library", and Get packs' "Show in library": the next
+    // ApplyOpenInLibrary also brings the library to the front, once.
+    void OpenInLibraryInFront(uint64_t aId)
+    {
+        s_OpenInLibraryId    = aId;
+        s_OpenInLibraryFront = true;
+    }
 
     // What each button points at, found once per library change or list change (never a walk of
     // the library per frame). The pointers are only used while s_TreeGen is unchanged.
@@ -9270,7 +9279,7 @@ namespace
                                                                   : s_Buttons.Remove(aId))
                 SaveScreenButtons();
             break;
-        case EButtonAct::OpenInLibrary: s_OpenInLibraryId = aId; break;
+        case EButtonAct::OpenInLibrary: OpenInLibraryInFront(aId); break;
         case EButtonAct::StartOver:
             if (const Node* chain = ButtonRefOf(aId).Item; chain && chain->IsChain()) SetChainStep(*chain, 0);
             break;
@@ -9966,7 +9975,7 @@ namespace
         case EBoxAct::ShowAlways:    s_Boxes.SetHideUntilDue(aId, false); break;
         case EBoxAct::Lock:          s_Boxes.SetLocked(aId, true); break;
         case EBoxAct::Unlock:        s_Boxes.SetLocked(aId, false); break;
-        case EBoxAct::OpenInLibrary: s_OpenInLibraryId = aId; break;
+        case EBoxAct::OpenInLibrary: OpenInLibraryInFront(aId); break;
         }
     }
 
@@ -10002,14 +10011,18 @@ namespace
         if (act != EBoxAct::None) ApplyBoxAct(id, act, look);
     }
 
-    // A button's or a box's "Open in the library": selects it and opens the folders down to it. Run before the
-    // library is drawn, never while the tree is.
+    // Selects what was asked for and opens the folders down to it. Run before the library is drawn,
+    // never while the tree is.
     void ApplyOpenInLibrary()
     {
         const uint64_t id = s_OpenInLibraryId;
         s_OpenInLibraryId = 0;
+        const bool front = s_OpenInLibraryFront;
+        s_OpenInLibraryFront = false;
         Node* n = id ? s_Tree.Find(id) : nullptr;
         if (!n) return;
+        // A library that wasn't open comes up in front by itself; one that was stays behind without this.
+        if (front) ImGui::SetWindowFocus(Ui::kMainWindowName);
         s_SelectedId     = id;
         s_TrashSelId     = 0;
         s_ShowMainWindow = true;
@@ -11667,7 +11680,7 @@ namespace
     // Selects the pack's folder in the library.
     void DrawShowPackButton(const PackLibrary::OwnedPack& aMine)
     {
-        if (ImGui::Button(T("Show in library"))) s_OpenInLibraryId = aMine.FolderId; // before the library draws next
+        if (ImGui::Button(T("Show in library"))) OpenInLibraryInFront(aMine.FolderId); // before the library draws next
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Selects this pack's folder in your library."));
     }
 
@@ -16797,6 +16810,7 @@ void Ui::Shutdown()
     s_ChainKeyTarget  = 0;
     s_ChainWinsShown  = {};
     s_OpenInLibraryId = 0;
+    s_OpenInLibraryFront = false;
     s_Packs  = PacksWindow{};
     s_PackUpdate = PackUpdateWindow{};
     s_Picker = ButtonPickerState{};
