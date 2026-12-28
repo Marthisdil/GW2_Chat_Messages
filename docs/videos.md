@@ -4,7 +4,7 @@ The plan for the addon's videos (owner, 2026-12-27): one overview, and a short c
 a wiki page explains. They're made by `tools/doc_pictures/`, which draws the addon's real windows
 without the game.
 
-**Status (2026-12-27):** the first eight wiki clips are made. The overview is finished,
+**Status (2026-12-27):** all nine wiki clips are made. The overview is finished,
 and the owner uploads it after the next full release.
 
 ## What they're for
@@ -72,8 +72,9 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | `clip-share-codes.gif` | Share codes | A macro copied as a code, a friend's code pasted, read in the preview and added | 25 s |
 | `clip-organise.gif` | The macro library | A folder made, a macro dragged into it, a colour, the search | 22 s |
 | `clip-filters.gif` | Filters | A macro and a folder limited to WvW, **Only active in** ticked | 19 s |
+| `clip-restore.gif` | Backups and restore | A deleted macro back from the trash bin, then a backup restored | 28 s |
 
-**Still to come:** undo and restore.
+No more are planned.
 
 ## What's never faked
 

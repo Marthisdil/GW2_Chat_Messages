@@ -2360,7 +2360,6 @@ Progress table.
 | R2 | Passed | `2ca43dd` | The safety copy (backups off). |
 | R3 | Passed | `2ca43dd` | Backups on. |
 | R4 | Passed | `2ca43dd` | Only when changed. |
-| R5 | Passed | `2ca43dd` | Restore. |
 | R6 | Passed | `2ca43dd` | Other files in the folder. |
 | R8 | Passed | `2ca43dd` | Backups in the background. |
 | O1 | Passed | `2ca43dd` | Delete and restore. |

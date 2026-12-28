@@ -4,6 +4,8 @@ The addon can keep copies of your library on a schedule you choose. You can put 
 with one click. Both are on the addon's page in **Nexus > Options**, on the **Backups** and
 **Restore** tabs (also in the settings window: the gear at the end of the library's toolbar).
 
+![Clip: a deleted macro is restored from the trash bin, and a backup from the Restore tab](../images/clip-restore.gif)
+
 ## The Backups tab
 
 - **Make backups of my macros** turns backups on. It's off by default (see
@@ -80,7 +82,7 @@ A file that can't be read shows **Can't be read** (hover it to see why), and has
 button. **Refresh** reads the folder again, for example after you copy a file into it.
 
 **Restore...** asks first, then replaces your **whole library**, and the trash bin too, with the
-one in the copy. The library window opens and says which backup was restored. Until you close
+one in the copy. The library window opens, in front of the settings, and says which backup was restored. Until you close
 the game, **Undo restore** there puts your library back as it was. After the restore, your
 previous `macros.json` is also kept as `macros.json.bak` (see [Files and data](Files-and-Data)).
 

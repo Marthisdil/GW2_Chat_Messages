@@ -9,7 +9,7 @@ place "Chat Messages" 16 12 928 500
 click "Collapse all"
 click "Guild" in "##tree" left
 open settings # once before the clip, to put the window in its place
-place "chatmsg_settings" 60 122 840 380 # below the library's message and its Undo restore
+place "chatmsg_settings" 60 40 840 430 # over the library: a restore brings that in front
 click "Restore"
 wait 1500
 click "Backups"
