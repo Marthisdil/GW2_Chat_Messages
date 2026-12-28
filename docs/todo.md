@@ -264,6 +264,61 @@ of **Chains** (**Get packs...**).
 **Advanced option?** Suggested, not confirmed by the owner: **no**. It's an everyday feature with
 nothing surprising in it.
 
+### g) Brainstorm: chained, scheduled macros (added 2026-12-26, owner; with "Scheduled chains", added 2026-12-23, owner) (moved from sections 3 and 6 to section 1, 2026-12-28, owner; was 3h; was 3j; was 6n)
+
+**Waits until after the next release:** only fixes go in before it (owner, 2026-12-28). It's for a
+brainstorm session: nothing here is a decided design.
+
+**The owner's words:** "brainstorm the idea of chained, scheduled, macros" (2026-12-26), and
+"scheduled macros that can be chained? basically a series of chained macros with different
+repeating/timers" (2026-12-28).
+
+What it would be: a chain whose steps come due at set times, so a meta train follows the clock, for
+example a chain in the Scheduled section where each turn's **Send** sends the chain's next step.
+Chains and scheduled macros are both built (scheduled macros: section 7, item x). Every step is still
+sent only by the player's click (ArenaNet's macro policy). The times are also touched by section 6,
+items n (schedules in UTC) and o (event presets), and item m there covers snoozing a due box.
+
+**Starting point for the brainstorm** (Claude's suggestion, included at the owner's request; not
+decided): treat them as two features, and design the timed chain first, as it fits meta trains best.
+- A **timed chain:** steps in order, each with a clock time or a delay after the step before.
+- A **scheduled group:** scheduled macros with separate repeats, started and stopped together.
+
+**Points to consider:**
+- **When the steps come due:**
+  - One schedule for the whole chain (each turn is the next step), or a time on each step (step 1 at
+    7:30, step 2 at 7:45). A meta train may need its own times.
+  - A different repeat for each step, for example step 1 every 2 hours and step 2 every 30 minutes.
+    If the steps repeat independently, there is no clear "next step" any more.
+  - A timer that starts from the step before, for example step 2 comes due 5 minutes after step 1 was
+    sent. It keeps the order and suits events that don't start at a fixed time.
+- **The box and the current step:**
+  - The box shows the step before **Send** is clicked: its title and where it sits ("Next: step 3 of
+    7").
+  - What happens after the last step.
+  - Going back a step from the box.
+  - One saved step: the chain's on-screen window (**Next**) and a scheduled box must move the same
+    step, so they can't disagree.
+- **Missed, skipped and stopped:**
+  - Whether a skipped or missed turn moves the chain on.
+  - A missed turn on a step with its own time: sent late with a click, skipped, or shown as missed.
+  - A closed chain: one whose window is closed, or whose schedule is cancelled in the middle of a run,
+    keeps its saved step, so reopening resumes there, not at step 1. A chain deleted during a run
+    closes its box, and its schedule goes to the bin with it.
+- **Imports:** a chain from another expansion or a pack: an imported scheduled chain arrives not
+  started (an import never starts anything), and its times, which someone else wrote, are shown before
+  the player starts it.
+- **Sending:** a step for a map that isn't active here uses **Force Send**, as a scheduled macro does
+  today.
+- **The send log:** each step's send is logged with the chain's name, as "Recently sent" shows it.
+
+**Difficulty:** large. **Model:** Opus (it changes the saved schedule and chain formats, and
+`Ui.cpp`).
+
+**Advanced option?** No (proposed): nothing is sent without a click, and chains and scheduled macros
+already work with the box off. A time on a step only changes when a box is due. Reconsider only if
+steps would ever send by themselves, which is not proposed (ArenaNet's macro policy).
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
@@ -601,39 +656,6 @@ Points to settle:
 
 **Advanced option?** No (2026-11-26): a way to send, like the quick menu; it's off until the
 user turns the window on anyway.
-
-### h) Brainstorm: chained, scheduled macros (added 2026-12-26, owner) (was 3j)
-
-The owner's words: "brainstorm the idea of chained, scheduled, macros".
-
-What it would be: a chain whose steps come due at set times, so a meta train follows the clock.
-Each step is still sent by the player's click. Most of the core is already in section 6, item n
-(each turn's **Send** sends the chain's next step), and the times are in items o (schedules in UTC)
-and p (event presets); item m covers snoozing a due box. Only what is new here:
-
-- **Points to consider:**
-  - One schedule for the whole chain (each turn is the next step, as in item n), or a time on each
-    step (step 1 at 7:30, step 2 at 7:45). A meta train may need its own times.
-  - The box shows the step before **Send** is clicked: its title and where it sits ("Next: step 3
-    of 7").
-  - One saved step: the chain's on-screen window (**Next**) and a scheduled box must move the same
-    step, so they can't disagree.
-  - A missed turn on a step with its own time: sent late with a click, skipped, or shown as
-    missed. Whether a missed turn moves the chain on is item n's question.
-  - A closed chain: one whose window is closed, or whose schedule is cancelled in the middle of a
-    run, keeps its saved step, so reopening resumes there, not at step 1. A chain deleted during a
-    run closes its box, and its schedule goes to the bin with it.
-  - A chain from another expansion or a pack: an imported scheduled chain arrives not started (an
-    import never starts anything), and its times, which someone else wrote, are shown before the
-    player starts it. A step for a map that isn't active here uses **Force Send**, as a scheduled
-    macro does today.
-  - The send log: each step's send is logged with the chain's name, as "Recently sent" shows it.
-- **Difficulty:** large. **Model:** Opus (it changes the saved schedule and chain formats, and
-  `Ui.cpp`).
-
-**Advanced option?** No (proposed): nothing is sent without a click, and chains and scheduled
-macros already work with the box off. A time on a step only changes when a box is due. Reconsider
-only if steps would ever send by themselves, which is not proposed (ArenaNet's macro policy).
 
 ## 4. Bigger features
 
@@ -1237,16 +1259,7 @@ item x).
 **Advanced option?** No (proposed): one more button on the box, and nothing is sent without a
 click.
 
-### n) Scheduled chains (added 2026-12-23, owner)
-
-A chain in the Scheduled section: each turn's **Send** sends the chain's next step. Scheduled
-macros are built (section 7, item x).
-- Points to settle: what happens after the last step, whether a skipped or missed turn moves the
-  chain on, and going back a step from the box.
-
-**Advanced option?** No (proposed): chains and scheduled macros both work with the box off.
-
-### o) Schedules in UTC (added 2026-12-23, owner)
+### n) Schedules in UTC (added 2026-12-23, owner) (was 6o)
 
 A schedule's times given in UTC, so an event time doesn't shift when the player's clocks change
 (summer time, a change of time zone). Scheduled macros are built (section 7, item x).
@@ -1256,7 +1269,7 @@ A schedule's times given in UTC, so an event time doesn't shift when the player'
 **Advanced option?** Yes (proposed): a rare need, and a time that isn't the player's own clock is
 easy to get wrong.
 
-### p) Event presets for a schedule (added 2026-12-23, owner)
+### o) Event presets for a schedule (added 2026-12-23, owner) (was 6p)
 
 Pick a meta event from a list and its times are filled in. Scheduled macros are built (section 7,
 item x).
@@ -1266,7 +1279,7 @@ item x).
 
 **Advanced option?** No (proposed): it only fills in a schedule, which helps new players most.
 
-### q) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6m)
+### p) Re-explore repeating macros that send by themselves (added 2026-11-24, split 2026-12-23, owner; was part of 4f) (was 6q; was 6m)
 
 **Lowest priority (owner, 2026-12-23).** The notes below are the automatic sends taken out of
 "Scheduled and repeating macros"; the version that sends only on a click is built (section 7,

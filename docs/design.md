@@ -2368,9 +2368,9 @@ only a click sends), Advanced options (scheduled lines are no longer planned beh
 quick menu, import and share code pages; `docs/security-review.md`; in-game checks and screenshots. The
 new section is an untrusted input, so the release that has it needs the full audit.
 
-**Later ideas** (`docs/todo.md`, section 6): a Snooze choice, scheduled chains, schedules in UTC,
-event presets, and macros that repeat by themselves. A sound per macro and the player's own
-sound files are designed in "Sounds for scheduled macros", below.
+**Later ideas** (`docs/todo.md`, section 6; scheduled chains are in section 1): a Snooze choice,
+scheduled chains, schedules in UTC, event presets, and macros that repeat by themselves. A sound per
+macro and the player's own sound files are designed in "Sounds for scheduled macros", below.
 
 ### As built: the library side (2026-12-24)
 
