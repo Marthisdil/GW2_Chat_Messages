@@ -341,8 +341,10 @@ in one more place.
 
 ### i) Error alerts get cut off on the right side of the screen (added 2026-12-28, owner; a bug)
 
-**Open:** it's a bug, so by "only fixes before the next release" (owner, 2026-12-28) it could still go
-into that release. The owner hasn't decided whether it goes in before or after.
+**Reminder, do this after the next Rel release** (owner, 2026-12-28: "the error message fix we can
+do after"). Once the Rel release with Get packs and sounds is published, remind the owner that this
+fix is next. It doesn't go into that release, although "only fixes before the next release" would
+have allowed it.
 
 **The owner's words:** "the yellow, on-screen message, when there's an error gets cut off on the
 right side of the screen. make sure that that error message shows and is properly wrapped based on
