@@ -373,6 +373,33 @@ game's resolution and Nexus' text size.
 
 **Advanced option?** Suggested, not confirmed by the owner: **no**. It fixes a message everyone sees.
 
+### j) Unloading the addon can wait for a slow sound file (added 2026-12-28, owner; a bug)
+
+To do in the next update or bug-fix session, after the Rel release with Get packs and sounds.
+
+**The owner's words:** "accept it and note the fix to be done for the next update/bug fix/feature
+session work"
+
+**What happens:** `SoundPlayer::Shutdown` (`src/SoundPlayer.cpp`) waits for its thread. If the game or
+the addon's `sounds` folder is on a network drive that stops answering, that thread sits in a Windows
+call, and unloading or updating the addon can look frozen until Windows gives up. Found by reading the
+code, not reproduced. Library changes are saved before the wait. A pack, an import or a downloaded
+sound file can't cause it.
+
+**Ways to fix it (to decide):**
+- Let `Shutdown` stop the waiting call with `CancelSynchronousIo`, and look at the stop flag (`s_Stop`)
+  in the loop that lists the folder.
+- Maybe also don't use a `sounds` folder on a network drive, as Windows' default sound already isn't
+  used from one.
+
+**To test:** a drive that really stops answering. The change is in area A of the security audit, so
+that area needs a scan of it before the next release.
+
+It was accepted for this release in the security log (`docs/security-findings.md`, the release's
+audit).
+
+**Advanced option?** Suggested, not confirmed by the owner: **no**. It fixes a wait and adds no option.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
