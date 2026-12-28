@@ -150,7 +150,37 @@ Each is a GIF named `clip-<name>.gif`, under 3 MB, with a view close enough to r
 | `clip-filters.gif` | Filters | A macro and a folder limited to WvW, **Only active in** ticked | 19 s |
 | `clip-restore.gif` | Backups and restore | A deleted macro back from the trash bin, then a backup restored | 28 s |
 
-No more are planned.
+These nine cover what the addon does now. New features can need more: see below.
+
+## When a feature needs a clip
+
+Asked for every new or clearly changed feature (`CLAUDE.md`, "Say whether a feature needs a clip"). A clip is worth it when
+a picture and a few words can't show it well:
+
+- it takes three or more steps in a set order, or in more than one window;
+- or the movement is the point: dragging, a countdown, a box that appears;
+- and it's something many players will do, not a rare setting.
+
+A picture is enough for one window, one setting, or a new button in a window that's already shown. If
+the page has a clip of the same task, make that one again instead of adding a second: one clip for
+each task, and at most two on a page.
+
+**To make one:**
+
+1. Suggest it to the owner: the name, the wiki page, what it shows, the length (15 to 30 seconds).
+2. Write `tools/doc_pictures/scripts/clip-<name>.txt`. Start from the clip that's most like it; the commands
+   are in that folder's `README.md`.
+3. Run it, and watch the whole clip: every caption can be read in time, the text is large enough, and
+   there are only made-up names. Keep it under 3 MB (a closer view and fewer moving parts help).
+4. Show it to the owner.
+5. Put it in `docs/images/`, link it on its wiki page with a description, and add its row to the table
+   above and to "Clips" in `docs/screenshots.md`.
+
+**Suggested clips** (not made yet; a row goes once the clip is made or the owner says no):
+
+| Clip | Wiki page | What it shows | Length | Suggested |
+|---|---|---|---|---|
+| None now | | | | |
 
 ## What's never faked
 
@@ -185,6 +215,8 @@ Home. Read the terms again before each upload.
   pages that use it.
 - A PR that changes a screen makes its GIFs again, like the pictures. The name stays the same, so
   the links do too.
+- A new feature that needs a clip of its own: "When a feature needs a clip" above.
+- Before every full release, the media check (`CLAUDE.md`) looks for missing pictures and clips.
 - The overview is only made again when it would mislead someone. That means a new upload, and new
   links in the README, the wiki and on Raidcore.
 
