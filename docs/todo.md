@@ -227,6 +227,43 @@ the scripts that read `Ui.cpp` by name follow (`tools\localization.ps1`,
 `tools\check_doc_places.ps1`). Advanced options: doesn't apply, nothing the player sees changes.
 Model: Opus, effort high.
 
+### e) Get packs: show only the packs you don't have (added 2026-12-28, owner)
+
+**Waits until after the next release:** only fixes go in before it (owner, 2026-12-28).
+
+**The owner's words:** "in the get packs window, have a checkbox where the user can select to have
+the window only show packs they do NOT have. when unchecked it shows all packs"
+
+A third tick in the Get packs window, next to **Only for the map I'm on** and **Only my packs**.
+Ticked, the list leaves out the packs that are in your library; unticked, it shows all packs.
+
+**To decide:**
+- It's the opposite of **Only my packs**: what happens when both are ticked? For example, ticking
+  one unticks the other.
+- The tick's text.
+- Is it remembered? The two ticks there now aren't, so the window never opens nearly empty.
+
+**Advanced option?** Suggested, not confirmed by the owner: **no**. It's an everyday feature with
+nothing surprising in it.
+
+### f) A Get packs button in the library's toolbar (added 2026-12-28, owner)
+
+**Waits until after the next release:** only fixes go in before it (owner, 2026-12-28).
+
+**The owner's words:** "have a Get Packs button at the top alongside the other buttons"
+
+Read as: a **Get packs** button in the library window's toolbar, next to the buttons already there.
+Today the window opens from **Import and export** > **Get packs...** and from the right-click menu
+of **Chains** (**Get packs...**).
+
+**To decide:**
+- Do those two entries stay once there's a button?
+- Where in the toolbar it goes. The toolbar has to wrap well in a narrow window and at the biggest
+  text size.
+
+**Advanced option?** Suggested, not confirmed by the owner: **no**. It's an everyday feature with
+nothing surprising in it.
+
 ## 1a. Next, from the owner's list (added 2026-12-23)
 
 What the owner listed to be built next after section 1: the chain pack library and the meta
