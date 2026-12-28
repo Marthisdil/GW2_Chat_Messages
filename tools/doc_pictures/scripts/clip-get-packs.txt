@@ -1,0 +1,63 @@
+# docs/videos.md: the clip on the wiki's Get packs page. The list and the pack are files of ours: nothing is downloaded.
+screen 1440 900
+scale 1.5
+setup "7. Import and export"
+setting advanced_options "false"
+serve "packs.json" "../../../tests/samples/packs_list_full.json"
+serve "ratings.json" "../files/ratings.json"
+serve "end-of-dragons-v2/end-of-dragons.json" "../files/end-of-dragons.json"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "Import and export" # once before the clip, to put the window in its place
+click "Get packs..."
+waitfor "List from" 20
+place "Get packs" 16 12 928 500
+click at 929 23 # its X
+never "Check for updates"
+move at 420 420
+
+record clip-get-packs.gif
+caption "Click Import and export, then Get packs"
+wait 1200
+click "Import and export"
+wait 500
+click "Get packs..."
+wait 900
+caption "Search for an event, a map or an expansion"
+view 16 12 640 500
+click "Search" in "Get packs"
+move at 330 330 # its tooltip covers the list
+type "soo-won"
+wait 700
+click "End of Dragons" in "Get packs"
+move at 330 330
+wait 1500
+caption "Get this pack downloads it and shows a preview"
+click "Get this pack"
+waitfor "Check the preview" 20
+pause
+view all
+place "Import macros" 16 12 928 500
+wait 300
+resume
+wait 900
+caption "Point at a macro to read its lines"
+move "Three fronts" partly
+wait 2500
+caption "Nothing is added until you click Import selected"
+wait 1300
+click "Import selected"
+move at 760 440
+expect "Added Official New"
+wait 1000
+caption "Show in library selects it. Close this window to see it."
+click "Show in library"
+wait 600
+click at 929 23 # its X
+move at 760 440
+never "Check for updates"
+expect "Show in Get packs"
+wait 2600
+stop
