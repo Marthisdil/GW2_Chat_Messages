@@ -204,6 +204,7 @@ behind them. A PR that changes a screen a clip shows runs its script again and r
 | `clip-hotkey-quick-menu.gif` | `clip-hotkey-quick-menu.txt` | The editor's **Hotkey and favourite** section, the quick menu window and its search | Sending macros |
 | `clip-run-a-chain.gif` | `clip-run-a-chain.txt` | A chain's window from its first step to its last, and its tooltips | Chained macros |
 | `clip-scheduled-macro.gif` | `clip-scheduled-macro.txt` | The **New** menu, the name pop-up, the **Schedule** section with **At a set time**, a scheduled macro's box waiting and due, and its tooltip | Scheduled macros |
+| `clip-get-packs.gif` | `clip-get-packs.txt` | The **Import and export** menu, the Get packs window with a search and a pack, before and after it's added, its import preview, and the pack's folder in the library | Get packs |
 
 ## Done
 
