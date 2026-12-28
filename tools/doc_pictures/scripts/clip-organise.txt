@@ -1,0 +1,48 @@
+# docs/videos.md: the clip on the wiki's The macro library page
+screen 1440 900
+scale 1.5
+setup "2. The library window"
+setting advanced_options "false"
+load
+open library
+place "Chat Messages" 16 12 928 500
+click "Collapse all"
+click "LA" partly in "##tree" left # open: the clip takes a macro from it
+expect "Fractal run"
+move at 420 420
+
+record clip-organise.gif
+caption "Make a folder: click New, then Folder"
+wait 1200
+click "New"
+wait 500
+click "Folder"
+wait 500
+type "Fractals"
+wait 500
+key enter
+expect "At the top level. Active everywhere."
+wait 500
+caption "Drag a macro onto the folder to move it in"
+view 16 84 640 500
+wait 700
+drag "Fractal run" in "##tree" to "Fractals" in "##tree"
+move at 300 400
+expect "In Fractals. Active everywhere."
+wait 1800
+caption "Give the folder a colour"
+click "Fractals" in "##tree"
+wait 600
+click at 584 228 # teal
+wait 1500
+caption "Search looks in names, messages, notes and hotkeys"
+click "Search (Ctrl+F)"
+type "stack"
+move at 420 420
+expect "Found: 0 folder(s), 3 macro(s)"
+wait 3000
+caption "Clear the search, and everything is back"
+key escape
+wait 2200
+expect "Fractals" in "##tree"
+stop
