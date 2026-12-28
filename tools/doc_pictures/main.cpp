@@ -67,6 +67,7 @@ namespace
     std::string        s_Caption;
     fs::path           s_VideoFile;
     Renderer::Video    s_Video;
+    bool               s_Paused = false; // the clip leaves out what happens now
     int                s_Frames = 0; // of the clip
     struct View { float X = 0.0f, Y = 0.0f, Zoom = 1.0f; };
     View               s_View; // the part of the screen a clip shows
@@ -389,7 +390,7 @@ namespace
         const auto now = Clock::now();
         if (s_NextFrame > now) std::this_thread::sleep_for(s_NextFrame - now);
         s_NextFrame = std::max(s_NextFrame, now - std::chrono::milliseconds(200)) + std::chrono::microseconds(1000000 / (clip ? kFps : 60));
-        if (!clip) return;
+        if (!clip || s_Paused) return;
         Renderer::Draw(s_View.X, s_View.Y, s_View.Zoom);
         s_Video.Add(Renderer::Read());
         ++s_Frames;
@@ -728,6 +729,15 @@ namespace
         else if (c == "pointer") s_Pointer = At(w, 1) == "on";
         else if (c == "wheel") { ImGui::GetIO().MouseWheel = Number(At(w, 1)); Frame(); ImGui::GetIO().MouseWheel = 0.0f; Frames(3); }
         else if (c == "type") Type(At(w, 1));
+        else if (c == "typetime") // typetime SECONDS: the first full minute that's at least that far away, like "7:15 pm"
+        {
+            const std::time_t at = (std::time(nullptr) + static_cast<int>(Number(At(w, 1))) + 59) / 60 * 60;
+            std::tm local{};
+            localtime_s(&local, &at);
+            char text[16];
+            std::snprintf(text, sizeof(text), "%d:%02d %s", (local.tm_hour + 11) % 12 + 1, local.tm_min, local.tm_hour < 12 ? "am" : "pm");
+            Type(text);
+        }
         else if (c == "key") Key(At(w, 1));
         else if (c == "press") Press(At(w, 1));
         else if (c == "wait") Wait(static_cast<int>(Number(At(w, 1))));
@@ -764,7 +774,13 @@ namespace
             s_VideoFile = s_Out / fs::u8path(At(w, 1));
             s_Video.Open(s_VideoFile.wstring(), s_Options.Width, s_Options.Height, kFps, w.size() > 2 ? static_cast<int>(Number(w[2])) : 960);
             s_Frames    = 0;
+            s_Paused    = false;
             s_NextFrame = Clock::now();
+        }
+        else if (c == "pause" || c == "resume")
+        {
+            if (!s_Video.IsOpen()) Fail("`" + c + "` needs `record` first");
+            s_Paused = c == "pause";
         }
         else if (c == "stop")
         {
