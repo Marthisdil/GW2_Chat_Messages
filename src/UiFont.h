@@ -8,6 +8,8 @@
 // Fonts are read from Nexus' NexusLink every time they're used and never kept: Nexus sends null
 // pointers while it rebuilds its fonts, and the default font is used for those frames.
 
+#include <string_view>
+
 #include "imgui.h"
 
 namespace UiFont
@@ -59,6 +61,11 @@ namespace UiFont
     // The whole pixels a space needs for aText on one line with no wrapping (a fixed column's width):
     // its exact width rounded up, never down as CalcTextSize can.
     float OneLineWidth(const char* aText);
+
+    // For a Nexus alert (AlertText.h): the width of one line in the font Nexus draws alerts in, and how
+    // wide a line may be in the game window as it is now.
+    float AlertWidth(std::string_view aText);
+    float AlertMaxWidth();
 
     // Wraps text in a tooltip (or another window that sizes itself to its contents) at a
     // comfortable width. Pair with ImGui::PopTextWrapPos().

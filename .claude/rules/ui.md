@@ -1,9 +1,9 @@
 ---
 paths:
   - "src/{Ui,QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker,CharTable}.*"
-  - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,CursorSize,GameCursor,PieTheme,PieUi}.*"
+  - "src/{SymbolFont,EditorLayout,Welcome,ReleaseNotes,TextSize,UiFont,AlertText,CursorSize,GameCursor,PieTheme,PieUi}.*"
   - "tests/{QuickLists,QuickWindow,OnScreenButtons,ButtonPicker,Advanced,CharPicker}Tests.cpp"
-  - "tests/{EditorLayout,Welcome,TextSize,CursorSize,PieTheme}Tests.cpp"
+  - "tests/{EditorLayout,Welcome,TextSize,AlertText,CursorSize,PieTheme}Tests.cpp"
   - "tools/build_symbol_font.py"
 ---
 
@@ -67,6 +67,12 @@ paths:
   `src/UiFont.*`: the ImGui side: `Push`/`Pop` the chosen font around our windows, `Px()` for
   fixed sizes, `WindowFit` for window sizes, `Row` for button rows that wrap. Never hard-code a
   pixel size in `Ui.cpp`: use `Px()` or measure the text. Our windows push `TextWrapPos(0)`.
+- `src/AlertText.*`: the lines of an on-screen alert (`docs/design.md`, "Alerts on the screen"): Nexus draws
+  an alert on one line and never wraps it, so `Fit` puts the line breaks in (`Break`), and stops after
+  `kMaxLines` when the error window has the whole text. The measuring comes in as a function:
+  `UiFont::AlertWidth` and `AlertMaxWidth`, in the font Nexus draws alerts in. Every alert goes through
+  `Alert` in `Ui.cpp`, never straight to `GUI_SendAlert`. No Nexus or ImGui dependency. Tested by
+  `tests/AlertTextTests.cpp`.
 - `src/CursorSize.*`: how far the game's cursor reaches from its hotspot (`Measure`, the
   visible pixels from its bitmaps) and the `style.MouseCursorScale` that keeps ImGui's tooltips
   clear of it (`ScaleFor`). No Nexus, ImGui or windows.h dependency. Tested by

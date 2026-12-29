@@ -9,6 +9,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "AlertText.h"
 #include "Globals.h"
 #include "Storage.h"
 #include "TextSize.h"
@@ -24,6 +25,14 @@ namespace
     float s_Scale = 1.0f; // chosen size / default size (what the layout was designed for), this frame
     std::vector<bool> s_PushStack; // per Push: whether it pushed a font (so Pop knows)
 
+    // What ImGui draws with when nothing is pushed (as Nexus set it up): the same rule as ImGui's own
+    // GetDefaultFont(), so it's right even while another font is pushed. nullptr: no font yet.
+    ImFont* DefaultFont()
+    {
+        const ImGuiIO& io = ImGui::GetIO();
+        return io.FontDefault ? io.FontDefault : (io.Fonts && io.Fonts->Fonts.Size > 0 ? io.Fonts->Fonts[0] : nullptr);
+    }
+
     // The fonts as Nexus has them right now. Read fresh every time: never keep an ImFont*. The
     // list is refilled in place (render thread only), so it doesn't allocate every frame; copy it
     // if something else may call this while you use it.
@@ -36,11 +45,7 @@ namespace
             const ImFont* f = static_cast<const ImFont*>(aFont);
             fonts.push_back({aKind, f, f && f->IsLoaded() ? f->FontSize : 0.0f});
         };
-        // The default is what ImGui draws with when nothing is pushed (as Nexus set it up): the
-        // same rule as ImGui's own GetDefaultFont(), so it's right even while another font is pushed.
-        const ImGuiIO& io = ImGui::GetIO();
-        ImFont* def = io.FontDefault ? io.FontDefault : (io.Fonts && io.Fonts->Fonts.Size > 0 ? io.Fonts->Fonts[0] : nullptr);
-        add(EFont::Default, def);
+        add(EFont::Default, DefaultFont());
         if (s_Nexus)
         {
             add(EFont::Nexus, s_Nexus->Font);
@@ -197,6 +202,33 @@ float UiFont::OneLineWidth(const char* aText)
     // back as 111, and the text wraps in a space that wide (in-game check AC4, 05e35d1).
     const float w = ImGui::GetFont()->CalcTextSizeA(ImGui::GetFontSize(), FLT_MAX, 0.0f, aText).x;
     return std::ceil(w);
+}
+
+namespace
+{
+    // The font Nexus draws alerts in: its big one, or ImGui's default while that's missing (Nexus
+    // pushes it as it is, and ImGui takes the default for none). Read fresh: never keep an ImFont*.
+    ImFont* AlertFont()
+    {
+        ImFont* f = s_Nexus ? static_cast<ImFont*>(s_Nexus->FontBig) : nullptr;
+        return f && f->IsLoaded() ? f : DefaultFont();
+    }
+    // As ImGui::PushFont works a font's size out. It follows the game's Interface Size (Nexus picks
+    // the font by it) and Windows' display scaling (Nexus puts it in FontGlobalScale).
+    float AlertFontSize(const ImFont& aFont) { return aFont.FontSize * aFont.Scale * ImGui::GetIO().FontGlobalScale; }
+}
+
+float UiFont::AlertWidth(std::string_view aText)
+{
+    const ImFont* f = AlertFont();
+    if (!f) return 0.0f;
+    return f->CalcTextSizeA(AlertFontSize(*f), FLT_MAX, 0.0f, aText.data(), aText.data() + aText.size()).x;
+}
+
+float UiFont::AlertMaxWidth()
+{
+    const ImFont* f = AlertFont();
+    return f ? AlertText::MaxWidth(ImGui::GetIO().DisplaySize.x, AlertFontSize(*f)) : 0.0f;
 }
 
 void UiFont::PushTooltipWrap() { ImGui::PushTextWrapPos(ImGui::GetFontSize() * 35.0f); }
