@@ -3731,6 +3731,19 @@ Added 2026-12-26 (owner), before building the window:
 14. **Folders without a mark can be connected** to a pack: the window asks, the player decides
     ("Connecting a folder without a mark").
 
+Added 2026-12-28 (owner), before building part 3 ("Rating and sharing from the game" has the details):
+
+15. **One addon release** for ratings and sharing. The packs repository's side goes live first, and
+    sharing is built before ratings.
+16. A pack is submitted as a **share code** that the player pastes into GitHub's form. Attaching the file
+    stays, for packs that are too big and for players who like it better.
+17. **Notes** go along only with a tick that's **off at first**. The window shows how many there are, and
+    lets the player read them.
+18. The player types the pack's **name, description, tags and name to credit in the addon**, and the link
+    fills them in.
+19. The **stars can be clicked only for a pack in the player's library.** Every pack shows its average.
+20. **Advanced options: no**, for both.
+
 ### Approaches (owner, 2026-12-25: A)
 
 - **A. Library, then window, then ratings (chosen).** Every part is useful by itself, the first
@@ -3739,6 +3752,22 @@ Added 2026-12-26 (owner), before building the window:
 - **B. Window first with only our packs, submissions later.** The 48 packs reach everyone soonest,
   but no player packs until later, and the list may have to change under a released addon.
 - **C. Everything at once.** One launch; the longest wait and the largest security review.
+
+**How ratings and sharing are released (owner, 2026-12-28: A):**
+
+- **A. One addon release (chosen).** One full audit instead of two. The form that takes a code and the
+  website's rating link are live before it, and **Copy share code** is in the released addon already, so
+  real submissions and the first votes come early. Costs: the share window waits for the stars.
+- **B. Two releases, sharing first.** The share window reaches players sooner. Costs: two full audits.
+
+**How a pack gets from the game to GitHub (owner, 2026-12-28: A):**
+
+- **A. A share code, pasted into the form (chosen).** No file to find and drag. The addon does everything
+  but the last click. Costs: a limit on the size, and a second way in for the check to read.
+- **B. Only the file, dragged in** (the first design). Nothing to change in the packs repository, but the
+  most work for the player.
+- **C. The addon submits by itself.** Ruled out: it needs a server of ours, a token in the DLL that anyone
+  could take out, or a GitHub sign-in in the addon with a token to keep safe for each player.
 
 **How an update is done (owner, 2026-12-26: B):**
 
@@ -3804,7 +3833,7 @@ there is checked before others download it.
 
 1. **Share a pack** is an issue form: name, description, type, language, tags, name to credit, "is
    this a new version of a pack? its id", machine-translated or not, the file
-   (GitHub's `upload` field, `.json` only), and
+   (GitHub's `upload` field, `.json` only) or a share code (part 3: "The form takes a code" below), and
    required ticks: I made this or may share it; CC BY 4.0; it follows ArenaNet's policies and holds
    no other player's name. The form says that the upload is public at once.
 2. **The check** runs when the issue is opened or edited, and answers in one comment that it keeps
@@ -3907,10 +3936,23 @@ as text, never as HTML.
 ### Ratings
 
 - The **Rate a pack** form has text fields `pack` (the id) and `rating` (a whole number from 1 to 5; GitHub
-  can't fill in a dropdown from a link), and an optional comment. Title: `[RATING] <pack name>`.
+  can't fill in a dropdown from a link), and an optional comment. Title: `[RATING] <pack name>`. The link
+  fills in only the id and the number; the script writes the title, so no pack's name goes into a link
+  (Claude's call, 2026-12-28).
 - A script reads all rating issues again each time. It counts one when the id exists and the number
   is 1 to 5, one per GitHub account and pack, the newest. The submitter's vote on their own pack
-  doesn't count. The issue is then labelled and closed; a bad one gets a comment saying why.
+  doesn't count. The issue is then labelled and closed; a bad one gets a comment saying why, and is read
+  again when its writer edits it.
+- **Which issues count:** those with the label `rating`, which the form sets and a stranger can't. Whether
+  one is open or closed doesn't matter. Taking the label off, or deleting the issue, takes the vote out.
+- **The numbers in `ratings.json`:** `votes`, `average`, `score` and `comments` are there only for a pack
+  with at least one counted vote. `score` is (the sum of its votes + 5 x the average of all counted votes)
+  / (its votes + 5).
+- **Finding a pack's comments:** a counted rating with a comment gets the label `rated:<id>`, cut to
+  GitHub's 50 characters. **Read comments** opens the issues with that label. A search for the id would also
+  find `end-of-dragons-de` for `end-of-dragons`. (Claude's call, 2026-12-28.)
+- **On the website** a pack's details get the average and **Rate this pack**, and the sorting gets **Best
+  rated**.
 - **Not by Claude (Claude's call):** a script counts within minutes and uses no Claude usage, and
   strangers' text never reaches an AI as something to act on.
 - **Best rated** uses `score`: the average pulled towards the average of all packs, as if everyone
@@ -4149,7 +4191,8 @@ The details (owner, 2026-12-26):
   `docs/macros.schema.json` gets the field.
 - **Credit, as CC BY asks:** the folder's details show "From the macro pack library: End of Dragons by
   Chat Messages, version 1 (CC BY 4.0)". Exports keep the field, so the credit goes along when a
-  folder is passed on (share codes leave it out, for room); PackCheck takes it out of a
+  folder is passed on (share codes leave it out, for room, but not the one made to share a pack with
+  the library); PackCheck takes it out of a
   submission, the packs repository's scripts show the reviewer whose pack it came from (they look at the
   file's top level and on its top folders) and write the pack's own. It's untrusted text like any other, and a false one
   can only lead to the approved pack of that id. The note line of an import (`SourceNoteLine`) gets a
@@ -4160,14 +4203,106 @@ The details (owner, 2026-12-26):
 
 ### Rating and sharing from the game
 
-- **Your rating:** clicking a star opens the form filled in; the player presses GitHub's submit
-  button. The addon keeps the player's own stars on the PC to show them, and can't know whether the
-  form was submitted, so it says "Your rating", never "counted". No token in the DLL (as in "Reports
-  from the game"), and the same rules for building the address (`src/ReportForm.*`).
-- **Share to the pack library...** (right-click a folder, chain or macro): a window with the pack's
-  name and what will be left out (hotkeys, link files) or should be looked at (notes, whisper names),
-  saves the file to `exports\`, opens that folder and the form. The player drags the file in: a link
-  can't attach one.
+*(Settled with the owner on 2026-12-28, not built. "Claude's call" marks what the owner saw as a proposal,
+or what was filled in while writing this down.)*
+
+**In both cases the addon sends nothing.** It opens GitHub's form in the browser, filled in, and the player
+submits it there. No token in the DLL, no server, no sign-in in the addon. The addresses are built in, and
+follow the rules of "Reports from the game".
+
+#### Ratings in the Get packs window
+
+```
+Sort [Most downloaded v]      <- "Best rated" is a new choice
+
+LIST                              DETAILS
+End of Dragons                    End of Dragons     by Chat Messages
+* 4.6 (12)  Downloads: 142        Official
+Heart of Thorns                   [Show in library] [Report a problem]
+Downloads: 98                     Rated 4.6 by 12 players  [Read comments (5)]
+                                  Your rating: * * * * -
+```
+
+- **The list** shows a star, the average and the number of votes on a row's second line, only for a pack
+  with votes. The details say **Not rated yet** for the others.
+- **Best rated** sorts by `score`; packs without votes come last, A-Z. **Most downloaded** stays the choice
+  at first.
+- **Your rating** is there only for a pack in the player's library. Clicking a star opens the rating form
+  with the pack's id and the number. The addon keeps the player's stars on this PC and shows them again. It
+  can't know whether the form was sent, so it never says "counted". Another click changes them, and opens
+  the form again: the newest vote counts.
+- **Read comments** is there when the list says the pack has some.
+- Nothing is added to the window's filter row or to the library's toolbar.
+- **The stars are drawn as shapes,** not as a character, so they look the same in every font and text size
+  (Claude's call).
+- **The numbers are untrusted:** votes from 1, an average and a score from 1 to 5, whole numbers where they
+  must be. Anything else counts as "no votes", for that pack alone.
+
+#### Sharing a pack
+
+Right-click a folder, chain or macro > **Export** > **Share to the pack library...**:
+
+```
+Share to the pack library
+Name            [Dragon's End: fast run      ]
+What is it for? [Callouts for a fast run ... ]
+Tags            [meta, jade sea, soo-won     ]
+Name to credit  [                            ]
+[ ] Include the 44 notes. Everyone can read them.   [Show them]
+Left out: 3 hotkeys, 1 link file.
+
+[Copy the pack and open GitHub's form]
+```
+
+- **The button** puts the pack on the clipboard as a share code and opens the form. The window stays open
+  and says what's left to do: paste the code, choose type and language, tick the boxes, submit. Type,
+  language and the ticks can't be filled in from a link.
+- **What's typed** follows the library's limits (name 3 to 60 characters, description 300, 15 tags of 30,
+  credit 60). A field that breaks one says so, and the button is grey until it's right. An empty field is
+  fine: GitHub asks for the ones it needs. The name starts as the folder's. The name to credit is
+  remembered.
+- **The code** is an ordinary share code (`CHATMSG1:`) with two differences: the notes when ticked, and the
+  mark of a library pack, so a reviewer sees that it was made from another pack. Hotkeys, link files,
+  favourites and ids are left out. The line an import put at the top of a note is left out too: it's about
+  the player's PC.
+- **Its size:** at most **60,000 characters**. GitHub allows 65,536 for an issue, and the form's other texts
+  need up to 2,500. Measured 2026-12-28 on our 48 packs with the addon's own code: at most 40,481 characters
+  (`core-tyria-fr`) without notes. With notes three are over it, Core Tyria in German, French and Spanish
+  (65,301 to 67,221); it has 58,349 in English, and the next biggest pack 27,389. **Not tested yet:**
+  whether the form's page takes that much. It's tried once with a real submission before the addon's part is
+  built, and only this number changes.
+- **Too big for a code:** the window says so. With the notes ticked, it says whether the pack fits without
+  them. The button is then **Save the file and open GitHub's form**: it saves the same contents as a
+  .json file in `exports\`, opens that folder and the form, and the player drags the file in.
+- **Too long for the link:** the caps are those of "Reports from the game" (5,000 characters, 5,500 for the
+  sign-in page's address). Every field at its limit needs about 2,600 in German or French; Chinese has room
+  for about 350 characters in all. What doesn't fit is left out whole, and the window names it with a **Copy**
+  button. The order: the pack's id, the name, the credit, the description, the tags.
+- **A new version:** when the folder has a library pack's mark, a tick says **This is a new version of
+  "<name>"**, off at first. Ticked, the pack's id goes into the form. Not ticked, a line says that a
+  changed copy of somebody else's pack has to name its author in the description. The library takes a new
+  version only from the account that shared the pack.
+- **A whisper to a written-out name** is refused by the library, so the window says how many there are
+  before the browser opens. It doesn't block the button: the library decides.
+- **One folder, chain or macro** at a time. A pack with parts in the library, in Chains and in Scheduled is
+  still sent as a file from the **Export** window.
+- When Windows can't open the page, the error window gives the form's plain address. The code stays on the
+  clipboard.
+
+#### The form takes a code
+
+In the packs repository:
+- **One form.** A text field **Share code** stands before the file, and neither is marked as required.
+  Exactly one must be filled in; the check says so otherwise. (A second form for codes would let GitHub
+  insist on the field, but two forms would have to be kept in step.)
+- The field is shown as a code block (`render: text`), so GitHub changes nothing in it.
+- **Strict reading, never a guess:** `CHATMSG1:`, then standard base64 with only white space skipped, at most
+  65,536 characters, decoded to at most 1 MB. A cut-off or changed code is refused as damaged, and a
+  higher number after `CHATMSG` as made by a newer addon. There's no compression, so nothing is unpacked.
+- What comes out is a file like any other: `PackCheck`, the reviewer's points, the pull request and the approval
+  are the same. Checked 2026-12-28: `PackCheck` takes the JSON out of a share code as it is.
+- **A code from the released addon works too** (right-click > **Export** > **Copy share code**). It never
+  holds notes or a mark.
 
 ### Our 48 packs
 
@@ -4205,7 +4340,11 @@ message for its session).
    must still leave it out of its output, at the top level and on folders, without a warning, with a
    test: otherwise the packs repository's checks fail when its pin moves. The **full audit is required**
    before that Rel release.
-3. **Ratings and sharing.** (Opus.) The form and script in the packs repository first, then the addon.
+3. **Ratings and sharing.** (Opus.) The packs repository first, then the addon, in one release (owner,
+   2026-12-28). The plans: `docs/superpowers/plans/2026-12-28-pack-library-codes-and-ratings.md` (the packs
+   repository, with the start message for its session) and
+   `docs/superpowers/plans/2026-12-28-rate-and-share-from-the-game.md` (the addon). The **full audit is
+   required** before the release: a new address is built from untrusted text, and the list has new numbers.
 
 ### Setting it up, step by step
 
@@ -4259,6 +4398,11 @@ For the owner. Menu names as of 2026-12-25; GitHub moves them now and then. Step
 - In the packs repository: the scripts on made-up issues (a wrong id, `5; rm`, a second vote, the
   submitter's own vote, an attachment from another address, HTML in a name, a retired id), and that
   publishing refuses a pack approved only by its submitter or by the bot.
+- Part 3, in `tests/`: the ratings' numbers out of range, the sorting, the player's own stars in
+  `settings.json`; the code for the library with and without notes, that no hotkey, link file or import
+  line is in it or in the file; the share address (only known fields, both caps, what's left out).
+- Part 3, in the packs repository: codes that are cut off, changed, too new, too long, or next to a file; the
+  label and the numbers for ratings; that a comment's text never gets into a list, a log or a command.
 - In game (part 2 on): search and filters, get, import and undo, update with changed macros and the
   bin on and off (with its pop-up), a pack downloaded from the website, no internet, closing the game
   during a download, and the frame rate with the window open.
