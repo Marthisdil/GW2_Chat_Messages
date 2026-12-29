@@ -151,7 +151,7 @@ namespace Exchange
     enum class EChoice : uint8_t { Rename, Skip, Replace, Merge /* folders only */ };
     const char* ChoiceLabel(EChoice aChoice);
     // Whether Merge is a choice for this item of a package: a folder of the library or of chains
-    // (not a macro, a chain or a folder of scheduled macros, which are kept apart instead).
+    // (not a macro, a chain, or anything in Scheduled or Schedule Chains, which are kept apart instead).
     bool CanMerge(const Node& aSrc);
 
     enum class EOutcome : uint8_t
@@ -231,6 +231,9 @@ namespace Exchange
         // The package's scheduled macros and their folders: always planned into the top of
         // Scheduled (docs/design.md, "Scheduled macros"), and never merged either.
         std::vector<PlanItem> ScheduledItems;
+        // The package's schedule chains and their folders: always planned into the top of Schedule
+        // Chains (docs/design.md, "Schedule chains"), and never merged.
+        std::vector<PlanItem> ScheduleChainItems;
         size_t NewFolders = 0, NewMacros = 0, Merged = 0, Renamed = 0, Replaced = 0, Skipped = 0, TooDeep = 0;
         size_t NotSelected = 0; // folders and macros unticked in the preview
         size_t Conflicts = 0;

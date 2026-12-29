@@ -225,6 +225,8 @@ namespace MacroTree
     const Node& MessageOf(const Node& aNode);
     // Gives such a stage the text it shows, to keep as its own (never the link file: one file, one macro).
     void OwnMessage(Node& aStage);
+    // Ticks a stage whose own text is the one the stage before it shows. Never the first one.
+    void FollowMessage(Node& aStage);
     // Keeps what every stage says while the stages of a schedule chain are moved, added or removed. Make it
     // before the change and call Restore after it: a stage whose text would have become another one gets
     // its text as its own, and so does a first one. Does nothing for any other node, or none.
@@ -315,6 +317,8 @@ namespace MacroTree
     // a folder anywhere inside it.
     bool HasUnknownChannel(const Node& aMacro);
     bool HasNewerData(const Node& aNode);
+    // The same, without what's inside it.
+    bool HasNewerDataItself(const Node& aNode);
 
     // Times in the files are UTC, "2026-11-21T14:03:00Z". False if aText isn't one.
     std::string UtcStamp(std::time_t aWhen);

@@ -555,6 +555,11 @@ namespace
         CHECK((PackUpdate::OldVersions(t, kId, 9) == std::set<int>{1, 3}));
         if (mine) t.MoveToTrash(*mine, kWhen);
         CHECK((PackUpdate::OldVersions(t, kId, 9) == std::set<int>{3}));
+        // Packs have no schedule chains yet: a mark that got there anyway counts for nothing.
+        Node* f = t.AddFolder(&t.ScheduleChains(), "End of Dragons").Target;
+        CHECK(f && t.AddSeries(f, "Rally").Ok);
+        if (f) f->Pack = std::make_shared<const PackMark::Mark>(PackMark::Mark{kId, 2});
+        CHECK((PackUpdate::OldVersions(t, kId, 9) == std::set<int>{3}));
         // A made-up library can't ask for hundreds of downloads: the newest few.
         for (int i = 20; i < 60; i++) Import(t, v, i);
         const std::set<int> many = PackUpdate::OldVersions(t, kId, 100);

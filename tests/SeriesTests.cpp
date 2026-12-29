@@ -12,6 +12,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "Exchange.h"
 #include "MacroTree.h"
 #include "TestCheck.h"
 
@@ -30,6 +31,13 @@ namespace
         std::stringstream ss;
         ss << f.rdbuf();
         return ss.str();
+    }
+
+    const Node* Child(const Node& aParent, const char* aName)
+    {
+        for (const auto& c : aParent.Children)
+            if (c->Name == aName) return c.get();
+        return nullptr;
     }
 
     Node* Child(Node& aParent, const char* aName)
@@ -529,6 +537,108 @@ namespace
         }
     }
 
+    void TestExchange()
+    {
+        Msg m;
+        m.s->Note         = "Every week";
+        m.s->Start.Kind   = EStart::At;
+        m.s->SeriesSound  = {Sound::EUse::On, "chimes"};
+        m.a->LinkFile     = "a.txt";
+        m.a->Note         = "First";
+        m.a->Stage        = {true, 3, 6, nullptr};
+        Node* group = m.t.AddFolder(&m.t.ScheduleChains(), "Group").Target;
+        m.t.AddSeries(group, "Inner");
+        m.t.AddMacro(nullptr, "Lib");
+        const std::string said = Said(*m.s);
+
+        // Out and in: whole, with new ids, at the top of Schedule Chains, never merged.
+        const json e = Exchange::ExportJson({&m.t.ScheduleChains()}, m.t.Format());
+        CHECK(e["format"] == 4 && e["kind"] == "export" && e["root"]["children"].empty() && e["schedule_chains"]["children"].size() == 2 && !e["schedule_chains"].contains("trash"));
+        CHECK(e.dump().find("a.txt") == std::string::npos);
+        const Exchange::Package p = Exchange::FromJsonText(e.dump());
+        CHECK(p.Ok() && p.Warnings.empty() && Clean(p.Items));
+        Tree mine;
+        Node* target = mine.AddFolder(nullptr, "Target").Target;
+        Exchange::Options o;
+        o.FolderConflict = o.MacroConflict = Exchange::EChoice::Merge;
+        Exchange::Plan plan = Exchange::BuildPlan(mine, *target, p.Items, o);
+        CHECK(plan.Items.empty() && plan.ScheduleChainItems.size() == 2 && plan.NewMacros == 5 && plan.NewFolders == 3);
+        CHECK(!Exchange::CanMerge(*plan.ScheduleChainItems[0].Src) && !Exchange::CanMerge(*plan.ScheduleChainItems[1].Src));
+        CHECK(Exchange::Apply(mine, *target, plan, o) == 8 && target->Children.empty() && Clean(mine));
+        Node* s = Child(mine.ScheduleChains(), "S");
+        CHECK(s && s->Id != m.s->Id && Said(*s) == said && s->Note == "Every week" && ScheduleChain::SameStart(s->Start, m.s->Start) && s->SeriesSound.Name == "chimes");
+        CHECK(s && Timer(*s->Children[0]) == "3x6" && s->Children[0]->LinkFile.empty() && s->Children[3]->RandomLine);
+        CHECK(Exchange::Apply(mine, *target, Exchange::BuildPlan(mine, *target, p.Items, o), o) == 8);
+        CHECK(Order(mine.ScheduleChains()) == "S, Group, S (2), Group (2)" && s->Children.size() == 5 && Clean(mine));
+        // Replace: the import's stages, start time and sound.
+        o.FolderConflict = Exchange::EChoice::Replace;
+        if (s) s->Start = {};
+        Exchange::Apply(mine, *target, Exchange::BuildPlan(mine, *target, p.Items, o), o);
+        CHECK(s && s->Start.Kind == EStart::At && Said(*s) == said && Clean(mine));
+        // Stage A left out: B gets the text, and C follows it.
+        Tree some;
+        Exchange::Options pickSome;
+        Exchange::SetSelected(pickSome, *Child(*Child(p.Items.ScheduleChains(), "S"), "A"), false);
+        Exchange::Apply(some, some.Root(), Exchange::BuildPlan(some, some.Root(), p.Items, pickSome), pickSome);
+        CHECK(Said(*Child(some.ScheduleChains(), "S")) == "B:a, C*:a, D:d, E*:d" && Clean(some));
+        Exchange::SelectAll(pickSome, p.Items, false);
+        CHECK(Exchange::BuildPlan(some, some.Root(), p.Items, pickSome).Changes() == 0);
+
+        // A share code: the same, without the notes.
+        const Exchange::Package code = Exchange::FromText("x", Exchange::ShareCodeText(*m.s, m.t.Format()));
+        const Node* cs = code.Ok() ? Child(code.Items.ScheduleChains(), "S") : nullptr;
+        CHECK(cs && code.Warnings.empty() && Said(*cs) == said && cs->Note.empty() && cs->Children[0]->Note.empty() && cs->Start.Kind == EStart::At && Timer(*cs->Children[0]) == "3x6");
+
+        // One stage on its own: an ordinary macro with the text it shows.
+        json one = Exchange::ExportJson({m.e}, 1);
+        const json& stage = one["root"]["children"][0];
+        CHECK(one["format"] == 1 && !one.contains("schedule_chains") && !stage.contains("stage") && !stage.contains("same_message"));
+        CHECK(stage["lines"][0]["message"] == "d" && stage["random_line"] == true);
+
+        // The Export window's ticks.
+        Exchange::Pick pick;
+        Exchange::SetPicked(pick, *m.b, true);
+        size_t folders = 0, macros = 0;
+        Exchange::CountPicked(pick, m.t, folders, macros);
+        CHECK(folders == 1 && macros == 1 && Exchange::IsPartlyPicked(pick, *m.s));
+        json some1 = Exchange::ExportPickedJson(m.t, pick);
+        const json& only = some1["schedule_chains"]["children"][0]["children"];
+        CHECK(some1["format"] == 4 && only.size() == 1 && only[0]["lines"][0]["message"] == "a" && !only[0].contains("same_message") && only[0].contains("stage"));
+        for (Node* n : {m.c, m.e}) Exchange::SetPicked(pick, *n, true);
+        CHECK(Said(*Child(Exchange::FromJsonText(Exchange::ExportPickedText(m.t, pick)).Items.ScheduleChains(), "S")) == "B:a, C*:a, E:d");
+        Exchange::PickAll(pick, m.t, true);
+        CHECK(Exchange::IsPicked(pick, *m.e) && Exchange::ExportPickedJson(m.t, pick)["schedule_chains"]["children"] == e["schedule_chains"]["children"]);
+
+        // A whole library: into a folder of its own, without its trash bin.
+        m.t.MoveToTrash(*m.d, "2026-12-28T10:00:00Z");
+        Exchange::Package lib = Exchange::FromJsonText(m.t.ToJson().dump());
+        const Node* wrapped = Exchange::WrapInFolder(lib, "From Alex");
+        CHECK(lib.Ok() && lib.Items.Trash().empty() && wrapped && wrapped == lib.Items.Root().Children[0].get());
+        CHECK(Order(lib.Items.ScheduleChains()) == "From Alex" && Child(*lib.Items.ScheduleChains().Children[0], "S") && Clean(lib.Items));
+        Exchange::Package bare = Exchange::FromJsonText(e.dump());
+        wrapped = Exchange::WrapInFolder(bare, "Bare");
+        CHECK(wrapped && wrapped == bare.Items.ScheduleChains().Children[0].get());
+
+        // Wrong or newer: said, and nothing lost beside it.
+        json odd = e;
+        odd["schedule_chains"]["children"][0]["start"]["at"] = "7:45";
+        odd["schedule_chains"]["children"][0]["children"][0]["stage"]["times"] = 100;
+        const Exchange::Package w = Exchange::FromJsonText(odd.dump());
+        CHECK(w.Ok() && w.Warnings.size() == 2 && Said(*w.Items.ScheduleChains().Children[0]) == said);
+        odd = e;
+        odd["schedule_chains"]["children"][0]["start"] = {{"kind", "utc"}, {"every_min", 120}};
+        const Exchange::Package newer = Exchange::FromJsonText(odd.dump());
+        plan = Exchange::BuildPlan(some, some.Root(), newer.Items, {});
+        CHECK(newer.Ok() && plan.FromNewer == 1 && plan.ScheduleChainItems[0].FromNewer);
+
+        // A pack's mark never goes on, or stays on, a folder there.
+        json marked = Exchange::ExportJson({group, m.t.Root().Children[0].get()}, 1);
+        marked["pack"] = {{"id", "some-pack"}, {"version", 1}};
+        marked["schedule_chains"]["children"][0]["pack"] = marked["pack"];
+        const Exchange::Package pk = Exchange::FromJsonText(marked.dump());
+        CHECK(pk.Ok() && pk.Items.ScheduleChains().Children.size() == 1 && !pk.Items.ScheduleChains().Children[0]->Pack);
+    }
+
     void TestCopier()
     {
         Lib l;
@@ -560,5 +670,6 @@ void RunSeriesTests()
     TestHostile();
     TestSameMessage();
     TestTextsStay();
+    TestExchange();
     TestCopier();
 }

@@ -806,7 +806,7 @@ namespace MacroTree
         return false;
     }
 
-    bool HasNewerData(const Node& aNode)
+    bool HasNewerDataItself(const Node& aNode)
     {
         if (aNode.Extra) return true;
         if (HasUnknownColour(aNode)) return true;
@@ -816,6 +816,12 @@ namespace MacroTree
         if (aNode.Schedule.IsSet() && aNode.Schedule.Sound.Use == Sound::EUse::On && Sound::IsNewer(aNode.Schedule.Sound.Name)) return true;
         for (const Line& l : aNode.Lines)
             if (l.Extra || !l.UnknownChannel.empty()) return true;
+        return false;
+    }
+
+    bool HasNewerData(const Node& aNode)
+    {
+        if (HasNewerDataItself(aNode)) return true;
         for (const auto& c : aNode.Children)
             if (HasNewerData(*c)) return true;
         return false;
@@ -1000,6 +1006,29 @@ namespace MacroTree
             return a.Channel == b.Channel && a.Message == b.Message && a.WhisperTo == b.WhisperTo && a.SquadBroadcast == b.SquadBroadcast &&
                    a.UnknownChannel == b.UnknownChannel && (a.Extra == b.Extra || (a.Extra && b.Extra && *a.Extra == *b.Extra));
         }
+
+        bool SameLines(const std::vector<Line>& a, const std::vector<Line>& b)
+        {
+            return std::equal(a.begin(), a.end(), b.begin(), b.end(), SameLine);
+        }
+    }
+
+    void FollowMessage(Node& aStage)
+    {
+        if (aStage.SameMessage || !SeriesOf(aStage)) return;
+        const Node* before = nullptr;
+        for (const auto& c : aStage.Parent->Children)
+        {
+            if (c.get() == &aStage) break;
+            before = c.get();
+        }
+        if (!before) return;
+        const Node& from = MessageOf(*before);
+        if (from.RandomLine != aStage.RandomLine || !SameLines(from.Lines, aStage.Lines)) return;
+        aStage.SameMessage = true;
+        aStage.Lines.clear();
+        aStage.RandomLine = false;
+        aStage.LinkFile.clear();
     }
 
     KeptMessages::KeptMessages(Node* aSeries) : m_Series(aSeries && aSeries->IsSeries() ? aSeries : nullptr)
@@ -1017,9 +1046,7 @@ namespace MacroTree
             const auto text = m_Texts.find(c->Id);
             if (!c->SameMessage || text == m_Texts.end()) continue;
             const Node& from = MessageOf(*c);
-            if (&from != c.get() && from.RandomLine == text->second.RandomLine &&
-                std::equal(from.Lines.begin(), from.Lines.end(), text->second.Lines.begin(), text->second.Lines.end(), SameLine))
-                continue;
+            if (&from != c.get() && from.RandomLine == text->second.RandomLine && SameLines(from.Lines, text->second.Lines)) continue;
             c->Lines       = std::move(text->second.Lines);
             c->RandomLine  = text->second.RandomLine;
             c->SameMessage = false;
