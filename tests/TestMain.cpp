@@ -29,6 +29,7 @@ void RunSoundTests();
 void RunSoundPlayerTests();
 void RunScheduleBoxesTests();
 void RunScheduledTests();
+void RunSeriesTests();
 void RunChainStepsTests();
 void RunLibraryOrderTests();
 void RunLocalizationTests();
@@ -103,6 +104,7 @@ int main()
     RunSoundPlayerTests();
     RunScheduleBoxesTests();
     RunScheduledTests();
+    RunSeriesTests();
     RunChainStepsTests();
     RunLibraryOrderTests();
     RunLocalizationTests();

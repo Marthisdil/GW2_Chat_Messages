@@ -564,14 +564,15 @@ namespace
     }
 
     // Adds a folder, chain or macro, with "Name (2)" if the plan's name is taken after all.
-    Node* AddNamed(Tree& aTree, Node& aDest, NameIndex& aIndex, ENodeType aType, const std::string& aName, bool aChain = false)
+    Node* AddNamed(Tree& aTree, Node& aDest, NameIndex& aIndex, ENodeType aType, const std::string& aName,
+                   MacroTree::EGroup aGroup = MacroTree::EGroup::Folder)
     {
         if (aType == ENodeType::Folder && Tree::FolderLevel(aDest) + 1 > kMaxFolderDepth) return nullptr;
         auto& names = aIndex.Of(aType);
         // NumberedName gives a new name for every n, so this ends.
         std::string name = Tree::CleanName(aName);
         for (int n = 2; name.empty() || names.count(Lower(name)); n++) name = Tree::NumberedName(aName, n);
-        Result r = aTree.AddKnownFree(&aDest, aType, name, aChain);
+        Result r = aTree.AddKnownFree(&aDest, aType, name, aGroup);
         if (!r.Ok) return nullptr;
         names.emplace(Lower(r.Target->Name), r.Target);
         return r.Target;
@@ -629,7 +630,7 @@ namespace
                 break;
             }
 
-            Node* added = AddNamed(aTree, aDest, index, src.Type, item.Name, src.IsChain());
+            Node* added = AddNamed(aTree, aDest, index, src.Type, item.Name, MacroTree::GroupOf(src));
             if (!added) continue;
             aCount++;
             if (src.IsFolder())

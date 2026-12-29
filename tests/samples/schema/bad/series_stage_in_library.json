@@ -1,0 +1,23 @@
+{
+  "must_fail_at": "$.root.children[0]",
+  "format": 4,
+  "root": {
+    "children": [
+      {
+        "type": "macro",
+        "id": "0000000000000001",
+        "name": "Stage 1",
+        "lines": [
+          {
+            "channel": "say",
+            "message": "Hello!"
+          }
+        ],
+        "stage": {
+          "every_min": 3,
+          "times": 6
+        }
+      }
+    ]
+  }
+}

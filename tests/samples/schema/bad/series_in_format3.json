@@ -1,0 +1,18 @@
+{
+  "must_fail_at": "$.format",
+  "format": 3,
+  "kind": "library",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [
+      {
+        "type": "schedule_chain",
+        "id": "0000000000000020",
+        "name": "Rally",
+        "children": []
+      }
+    ]
+  }
+}

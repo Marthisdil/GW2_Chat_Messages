@@ -72,7 +72,11 @@ namespace
         check("chains", ESavedObject::Chains, {&s["properties"]["chains"]});
         check("item", ESavedObject::Item,
               {&d["item"], &d["folder"], &d["chainFolder"], &d["chain"], &d["macro"], &d["chainStep"], &d["libraryMacro"],
-               &d["scheduledFolder"], &d["scheduledMacro"]});
+               &d["scheduledFolder"], &d["scheduledMacro"],
+               &d["scheduleChainFolder"], &d["scheduleChain"], &d["scheduleStage"]});
+        check("schedule chains", ESavedObject::ScheduleChains, {&s["properties"]["schedule_chains"]});
+        check("stage", ESavedObject::Stage, {&d["stageTimer"]});
+        check("start", ESavedObject::Start, {&d["scheduleStart"], &d["startTime"]});
         check("scheduled", ESavedObject::Scheduled, {&s["properties"]["scheduled"]});
         check("schedule", ESavedObject::Schedule, {&d["schedule"], &d["scheduleTimes"]});
         check("line", ESavedObject::Line, {&d["line"]});
@@ -96,13 +100,18 @@ namespace
         const json& schedule = d["scheduleTimes"]["properties"];
         CHECK(schedule["every_min"]["minimum"] == Schedule::kMinEvery && schedule["every_min"]["maximum"] == Schedule::kMaxEvery);
         CHECK(schedule["times"]["minimum"] == Schedule::kMinTimes && schedule["times"]["maximum"] == Schedule::kMaxTimes);
+        const json& timer = d["stageTimer"]["properties"];
+        CHECK(timer["every_min"]["minimum"] == Schedule::kMinEvery && timer["every_min"]["maximum"] == Schedule::kMaxEvery);
+        CHECK(timer["times"]["minimum"] == Schedule::kMinTimes && timer["times"]["maximum"] == Schedule::kMaxTimes);
+        CHECK(d["scheduleChain"]["properties"]["children"]["maxItems"] == ScheduleChain::kMaxStages);
+        CHECK(d["scheduleStart"]["properties"]["kind"]["pattern"] == d["schedule"]["properties"]["kind"]["pattern"]);
         const std::regex kind(d["schedule"]["properties"]["kind"]["pattern"].get<std::string>());
         CHECK(std::regex_match(std::string(Schedule::kMaxKindLen, 'a'), kind) && !std::regex_match(std::string(Schedule::kMaxKindLen + 1, 'a'), kind));
-        const std::regex sound(schedule["sound"]["pattern"].get<std::string>());
+        const std::regex sound(d["soundName"]["pattern"].get<std::string>());
         Names sounds = {Sound::kOff, Sound::kDefault, Sound::kWindows, "file:horn.wav"};
         for (const Sound::WindowsSound& w : Sound::WindowsSounds()) sounds.insert(w.Id);
-        CHECK(Same("sound", sounds, schedule["sound"]["examples"].get<Names>()));
-        CHECK(schedule["sound"]["maxLength"] == std::string(Sound::kFilePrefix).size() + Sound::kMaxFileName);
+        CHECK(Same("sound", sounds, d["soundName"]["examples"].get<Names>()));
+        CHECK(d["soundName"]["maxLength"] == std::string(Sound::kFilePrefix).size() + Sound::kMaxFileName);
         for (const Names& names : {sounds, Names{"file:a b.WAV", std::string(Sound::kMaxIdLen, 'a')}})
             for (const std::string& ok : names) CHECK(std::regex_match(ok, sound));
         for (const char* bad : {"", "Chimes", "file:.wav", "file:a.mp3", "file:..\\a.wav", "file:a/b.wav", "file:C:a.wav", "file:a\n.wav", "a b"})
@@ -215,6 +224,25 @@ namespace
         t.CopyToScheduled(*m, nullptr).Target->Schedule.Kind = Schedule::EKind::NotSet;
         CHECK(t.MoveToTrash(*t.CopyToScheduled(*m, rallies).Target, UtcStamp(0)).Ok);
         CHECK(t.MoveToTrash(*t.AddFolder(&t.Scheduled(), "Old rallies").Target, UtcStamp(0)).Ok);
+
+        // A schedule chain with every field, one without a start time and one that isn't set.
+        Node* events = t.AddFolder(&t.ScheduleChains(), "Events").Target;
+        Node* rally  = t.AddSeries(events, "WvW Rally").Target;
+        rally->Note          = "Reset nights";
+        rally->GameModes     = GM_WvW;
+        rally->SeriesSound   = {Sound::EUse::On, "chimes"};
+        rally->Start.Kind    = ScheduleChain::EStart::At;
+        rally->Start.Days    = Schedule::EDays::Chosen;
+        rally->Start.DayMask = Schedule::D_Tue | Schedule::D_Thu;
+        CHECK(t.CopyToSeries(*m, *rally).Ok);
+        Node* again = t.AddMacro(rally, "Again").Target;
+        again->SameMessage = true;
+        CHECK(t.MoveToTrash(*t.CopyToSeries(*m, *rally).Target, UtcStamp(0)).Ok);
+        CHECK(t.AddSeries(nullptr, "No start time").Ok);
+        Node* unset = t.AddSeries(nullptr, "Not set").Target;
+        unset->Start.Kind = ScheduleChain::EStart::NotSet;
+        t.AddMacro(unset, "Stage 1").Target->Stage.Set = false;
+        CHECK(t.MoveToTrash(*t.AddSeries(nullptr, "Old event").Target, UtcStamp(0)).Ok);
     }
 
     void Write(const fs::path& aFile, const json& aJson)
@@ -234,6 +262,7 @@ namespace
         Names used, all;
         CollectNames(library, used);
         for (ESavedObject o : {ESavedObject::File, ESavedObject::Root, ESavedObject::Chains, ESavedObject::Scheduled,
+                               ESavedObject::ScheduleChains, ESavedObject::Stage, ESavedObject::Start,
                                ESavedObject::Item, ESavedObject::Pack, ESavedObject::Schedule, ESavedObject::Line, ESavedObject::TrashItem})
             for (const std::string& f : SavedFields(o)) all.insert(f);
         for (const std::string& f : all)

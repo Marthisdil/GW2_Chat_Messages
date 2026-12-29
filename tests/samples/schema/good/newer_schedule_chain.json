@@ -1,0 +1,57 @@
+{
+  "format": 4,
+  "kind": "export",
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "collapsed_by": "x",
+    "children": [
+      {
+        "type": "schedule_chain",
+        "id": "0000000000000020",
+        "name": "Newer",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000001",
+            "name": "Stage 1",
+            "lines": [],
+            "stage": {
+              "every_min": 3,
+              "times": 6,
+              "after": "boss"
+            }
+          }
+        ],
+        "start": {
+          "kind": "utc",
+          "at": 7
+        },
+        "sound": "bell"
+      },
+      {
+        "type": "schedule_chain",
+        "id": "0000000000000021",
+        "name": "Not set",
+        "children": [
+          {
+            "type": "macro",
+            "id": "0000000000000002",
+            "name": "Stage 2",
+            "lines": []
+          },
+          {
+            "type": "macro",
+            "id": "0000000000000003",
+            "name": "Stage 3",
+            "same_message": true
+          }
+        ],
+        "start": {
+          "kind": "unset"
+        }
+      }
+    ]
+  }
+}

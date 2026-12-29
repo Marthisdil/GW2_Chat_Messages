@@ -1,0 +1,20 @@
+{
+  "must_fail_at": "$.schedule_chains.trash[0].item.same_message",
+  "format": 4,
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {
+    "children": [],
+    "trash": [
+      {
+        "item": {
+          "type": "macro",
+          "id": "0000000000000001",
+          "name": "Stage 1",
+          "same_message": true
+        }
+      }
+    ]
+  }
+}

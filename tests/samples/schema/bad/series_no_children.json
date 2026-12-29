@@ -1,0 +1,8 @@
+{
+  "must_fail_at": "$.schedule_chains",
+  "format": 4,
+  "root": {
+    "children": []
+  },
+  "schedule_chains": {}
+}
