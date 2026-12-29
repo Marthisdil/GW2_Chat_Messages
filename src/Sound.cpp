@@ -273,6 +273,7 @@ namespace Sound
         case EProblem::TooLong:  return Localization::Fmt(TR("It's %d seconds long. The limit is 10."), aCheck.Seconds);
         case EProblem::Damaged:  return TR("It's empty or damaged.");
         case EProblem::NameTooLong: return TR("The file's name is too long.");
+        case EProblem::Network:  return TR("The sounds folder is on a network drive. The addon only plays your own sounds from a drive of this PC.");
         case EProblem::Newer:    return TR("It's from a newer version of the addon.");
         }
         return {};
@@ -295,8 +296,8 @@ namespace Sound
     {
         if (IsNewer(aName)) return {EProblem::Newer};
         if (!aList || aName == kWindows) return {};
-        const Entry* e = aList->Find(aName);
-        return e ? e->State : Check{EProblem::NotFound};
+        if (const Entry* e = aList->Find(aName)) return e->State;
+        return {aList->Network && IsFile(aName) ? EProblem::Network : EProblem::NotFound};
     }
 
     std::string Label(const std::string& aName)
@@ -319,7 +320,8 @@ namespace Sound
         if (aChoice.Use == EUse::AsGeneral) return {};
         if (aChoice.Use == EUse::Off) return TR("no sound");
         if (aChoice.Name == kDefault) return TR("sound: Default");
-        if (StateOf(aChoice.Name, aList).Problem == EProblem::NotFound)
+        const EProblem problem = StateOf(aChoice.Name, aList).Problem;
+        if (problem == EProblem::NotFound || problem == EProblem::Network)
             return Localization::Fmt(TR("sound: %s, not on this PC"), Label(aChoice.Name).c_str());
         return Localization::Fmt(TR("sound: %s"), Label(aChoice.Name).c_str());
     }

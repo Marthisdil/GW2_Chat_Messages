@@ -218,6 +218,7 @@ schedule. So you can tell by ear which macro is due, and keep the others quiet.
 1. Open the list of sounds, in the General tab or on a macro, and click **Open sounds folder** at the bottom. It makes
    the folder the first time (`<GW2>\addons\GW2_Chat_Messages\sounds\`).
 2. Put your WAV files in it. Folders inside it, shortcuts and links don't count.
+   The folder has to be on a drive of your PC: on a network drive its files aren't used (see below).
 3. Open the list again: your files are under **Your sounds**. **Play** lets you hear the one you picked.
 
 | A file has to be | |
@@ -233,6 +234,13 @@ A file that doesn't fit is grey in the list, and pointing at it says why. It's n
 
 **An MP3 or another format:** turn it into a WAV file first, with a free program such as
 [Audacity](https://www.audacityteam.org/): open it, cut it to 10 seconds or less, and export it as WAV, 16-bit PCM.
+
+**On a network drive:** if the `sounds` folder is on a network drive or a NAS (the game installed there, or a link that leads there), the
+addon doesn't use its files: a drive that stops answering would keep the game waiting when the addon is unloaded or updated.
+The list then says there are no WAV files. A sound you had picked says "can't be used", and Windows' default
+sound plays instead. Windows' own sounds in the list work as always.
+
+If only the `sounds` folder leads there, replace the link with a real folder and copy your files into it: your choices play again.
 
 **Sharing:** an export, share code or link has the file's **name**, never the file. A reader without a file of
 that name hears Windows' default sound, and the import preview tells them ("not on this PC"). Send them the file

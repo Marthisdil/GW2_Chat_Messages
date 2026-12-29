@@ -309,6 +309,13 @@ namespace
         CHECK(PreviewText({EUse::On, "ding"}, &list) == "sound: Ding" && PreviewText({EUse::On, "bell"}, &list) == "sound: from a newer version");
         CHECK(Why({}).empty());
 
+        // The player's folder is on a network drive: their files can't be used, wherever a list is asked. Windows' own can.
+        List network = list;
+        network.Network = true;
+        CHECK(StateOf("file:horn.wav", &network).Problem == EProblem::Network && Title("file:horn.wav", &network) == "horn.wav (can't be used)");
+        CHECK(StateOf("file:horn.wav", &list).Problem == EProblem::NotFound && StateOf("chimes", &network).Ok() && StateOf("bell", &network).Problem == EProblem::Newer);
+        CHECK(PreviewText({EUse::On, "file:horn.wav"}, &network) == "sound: horn.wav, not on this PC");
+
         // A file is found as it's written first, then however it's written; nothing else is.
         List files;
         files.Fold = [](const std::string& s) {

@@ -31,6 +31,10 @@ namespace SoundPlayer
     // Where the player's own files are; only files right in it count, no links. It needn't be there. Before the first Play or Refresh.
     void SetFolder(std::filesystem::path aFolder);
 
+    // Whether aPath is on a network drive, also through a link: found out without asking the network, where a drive that's gone
+    // would keep the caller waiting. True as well for a link that can't be read. On the player's thread, and for the tests.
+    bool OnNetwork(const std::filesystem::path& aPath);
+
     void Shutdown(); // ends the sound at once and joins the thread. A later Play starts it again.
 
     // What's outside: for the tests. A null member is the real one.

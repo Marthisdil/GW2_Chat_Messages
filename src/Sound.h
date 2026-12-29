@@ -116,6 +116,7 @@ namespace Sound
         TooLong,
         Damaged,  // or empty
         NameTooLong, // more than kMaxFileName: it couldn't be saved
+        Network,  // the player's folder is on a network drive: nothing in it is looked at
         Newer,    // a newer version's sound
     };
 
@@ -166,7 +167,8 @@ namespace Sound
     struct List // kWindows, Windows' sounds that are there, then the player's files (A to Z)
     {
         std::vector<Entry> Items;
-        bool               More = false; // there are more files than kMaxFiles
+        bool               More    = false; // there are more files than kMaxFiles
+        bool               Network = false; // the player's folder is on a network drive: none of its files are here
         std::string (*Fold)(const std::string& aName) = nullptr; // upper and lower case alike, as Windows' file names are
         // A file's name is looked up as it's written first, then without regard to case.
         const Entry* Find(const std::string& aName) const;
