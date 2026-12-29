@@ -13,7 +13,7 @@ namespace
     // Every character is 10 wide (a UTF-8 character counts once), so 100 is ten characters.
     float TenEach(std::string_view aText)
     {
-        return 10.0f * std::count_if(aText.begin(), aText.end(), [](char c) { return (static_cast<unsigned char>(c) & 0xC0) != 0x80; });
+        return 10.0f * static_cast<float>(std::count_if(aText.begin(), aText.end(), [](char c) { return (static_cast<unsigned char>(c) & 0xC0) != 0x80; }));
     }
     std::string Break(const std::string& aText, float aWidth) { return AlertText::Break(aText, aWidth, TenEach); }
     std::string Fit(const std::string& aText, float aWidth, bool aInErrorWindow) { return AlertText::Fit(aText, aWidth, TenEach, aInErrorWindow); }
@@ -80,8 +80,9 @@ namespace
             "file, for example), which the paste would lose. Copy some text instead, or clear the clipboard, then send it again. The addon can "
             "clear it for you: turn on Advanced options in the settings' Advanced tab, then tick \"Clear a picture or file from my "
             "clipboard\" at the bottom of the General tab.";
-        for (float w = 100; w <= 1500; w += 70)
+        for (int width = 100; width <= 1500; width += 70)
         {
+            const float w = static_cast<float>(width);
             for (const bool window : {true, false})
             {
                 const std::string out = Fit(text, w, window);
