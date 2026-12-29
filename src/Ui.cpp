@@ -7472,7 +7472,7 @@ namespace
         const Node& from = MessageOf(aStage);
         ImGui::TextWrapped("%s", Fmt(T("These lines come from the stage \"%s\". Change them there."), from.Name.c_str()).c_str());
         if (ImGui::SmallButton(T("Go to that stage"))) s_SelectedId = from.Id;
-        ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.5f);
+        ImGui::PushStyleVar(ImGuiStyleVar_Alpha, ImGui::GetStyle().Alpha * 0.7f);
         if (from.RandomLine) ImGui::TextUnformatted(T("Each send picks one of these lines."));
         if (from.Lines.empty()) ImGui::TextUnformatted(T("No lines yet."));
         for (size_t i = 0; i < from.Lines.size(); i++)
@@ -10722,7 +10722,6 @@ namespace
         s_ImportOpt.Unselected.clear();
         s_ImportOpt.KeepHotkeys = false; // every import starts with hotkeys off, even after one that kept them
         s_ImportNoteSource = true;       // and with where it came from noted
-        Exchange::LeaveOutScheduleChains(aPkg); // the preview can't show them yet
         if (!aPkg.Ok())
         {
             if (aPkg.Source.empty()) ShowError(T("Opened it in the Import window"), std::string(T("It can't be imported.")) + " " + aPkg.Error);
@@ -10761,23 +10760,24 @@ namespace
     }
 
     // The new folder a library or Blish HUD's macros go into (the package's only top-level node).
-    // A library with chains or scheduled macros also gets a folder of the same name under Chains or
-    // Scheduled (Exchange::WrapInFolder): that one, or nullptr.
+    // A library with chains, scheduled macros or schedule chains also gets a folder of the same name in
+    // that section (Exchange::WrapInFolder): that one, or nullptr.
     Node* LibrarySectionFolder(ESection aSection)
     {
         if ((s_ImportMode != EImportMode::Library && s_ImportMode != EImportMode::Blish) || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Top(aSection).Children;
-        return top.size() == 1 && top[0]->IsFolder() && !top[0]->IsChain() ? top[0].get() : nullptr;
+        return top.size() == 1 && top[0]->IsPlainFolder() ? top[0].get() : nullptr;
     }
 
     Node* LibraryFolder()
     {
         if ((s_ImportMode != EImportMode::Library && s_ImportMode != EImportMode::Blish) || !s_ImportPkg) return nullptr;
         auto& top = s_ImportPkg->Items.Root().Children;
-        if (top.empty()) // a library with only chains, or only scheduled macros
+        if (top.empty()) // a library with only chains, scheduled macros or schedule chains
         {
-            Node* chains = LibrarySectionFolder(ESection::Chains);
-            return chains ? chains : LibrarySectionFolder(ESection::Scheduled);
+            for (const ESection section : {ESection::Chains, ESection::Scheduled, ESection::ScheduleChains})
+                if (Node* folder = LibrarySectionFolder(section)) return folder;
+            return nullptr;
         }
         return top.size() == 1 && top[0]->IsFolder() ? top[0].get() : nullptr;
     }
@@ -11164,6 +11164,17 @@ namespace
                                               "Untick Note where it came from to keep the whole note."));
     }
 
+    // A sound of its own, which an import brings along.
+    void DrawPlanSound(const Sound::Choice& aSound)
+    {
+        if (aSound.Use == Sound::EUse::AsGeneral) return;
+        const std::shared_ptr<const Sound::List> sounds = SoundList();
+        const bool here = aSound.Use == Sound::EUse::Off || aSound.Name == Sound::kDefault || Sound::StateOf(aSound.Name, sounds.get()).Ok();
+        ImGui::SameLine();
+        if (here) ImGui::TextDisabled("%s", Sound::PreviewText(aSound, sounds.get()).c_str());
+        else ImGui::TextColored(kWarnColor, "%s", Sound::PreviewText(aSound, sounds.get()).c_str());
+    }
+
     void DrawPlanItems(const std::vector<Exchange::PlanItem>& aItems)
     {
         using Exchange::EOutcome;
@@ -11222,14 +11233,28 @@ namespace
                 if (src.Schedule.UsesDays()) ImGui::TextDisabled(T("%s, your local time"), when.c_str());
                 else if (src.Schedule.IsSet()) ImGui::TextDisabled("%s", when.c_str());
                 else ImGui::TextColored(kWarnColor, T("Schedule: %s"), when.c_str());
-                // And a sound of its own.
-                if (const Sound::Choice& sound = src.Schedule.Sound; src.Schedule.IsSet() && sound.Use != Sound::EUse::AsGeneral)
+                if (src.Schedule.IsSet()) DrawPlanSound(src.Schedule.Sound);
+            }
+            else if (src.IsSeries()) // when it begins; its stages below have their timers
+            {
+                using ScheduleChain::EStart;
+                const std::string when = ScheduleChain::StartWords(src.Start, s_12Hours);
+                ImGui::SameLine();
+                if (src.Start.Kind == EStart::At) ImGui::TextDisabled(T("%s, your local time"), when.c_str());
+                else if (src.Start.Kind == EStart::None) ImGui::TextDisabled("%s", when.c_str());
+                else ImGui::TextColored(kWarnColor, T("Start time: %s"), when.c_str());
+                DrawPlanSound(src.SeriesSound);
+            }
+            else if (SeriesOf(src))
+            {
+                const std::string timer = ScheduleChain::StageWords(src.Stage);
+                ImGui::SameLine();
+                if (src.Stage.Set) ImGui::TextDisabled("%s", timer.c_str());
+                else ImGui::TextColored(kWarnColor, T("Timer: %s"), timer.c_str());
+                if (src.SameMessage)
                 {
-                    const std::shared_ptr<const Sound::List> sounds = SoundList();
-                    const bool here = sound.Use == Sound::EUse::Off || sound.Name == Sound::kDefault || Sound::StateOf(sound.Name, sounds.get()).Ok();
                     ImGui::SameLine();
-                    if (here) ImGui::TextDisabled("%s", Sound::PreviewText(sound, sounds.get()).c_str());
-                    else ImGui::TextColored(kWarnColor, "%s", Sound::PreviewText(sound, sounds.get()).c_str());
+                    ImGui::TextDisabled("%s", T("(same message)"));
                 }
             }
             DrawPlanFlags(item);
@@ -11413,6 +11438,7 @@ namespace
             if (ImGui::Checkbox("##pick", &on)) Exchange::SetPicked(s_ExportPick, n, on);
             if (ImGui::IsItemHovered())
                 ImGui::SetTooltip("%s", n.IsChain() ? T("Export this chain with the macros ticked in it.")
+                                      : n.IsSeries() ? T("Export this schedule chain with the stages ticked in it.")
                                       : n.IsFolder() ? T("Export this folder with everything ticked inside it.")
                                                      : T("Export this macro."));
             ImGui::SameLine();
@@ -11521,6 +11547,11 @@ namespace
             ImGui::TextColored(kScheduledColor, "%s", T("Scheduled"));
             DrawExportItems(s_Tree.Scheduled());
         }
+        if (!s_Tree.ScheduleChains().Children.empty())
+        {
+            ImGui::TextColored(kScheduledColor, "%s", T("Schedule Chains"));
+            DrawExportItems(s_Tree.ScheduleChains());
+        }
         ImGui::EndChild();
 
         ImGui::AlignTextToFramePadding();
@@ -11571,7 +11602,7 @@ namespace
     // A pack's part of the Import window: whose it is and where it goes, instead of the sources and choices.
     void DrawPackSource()
     {
-        for (const ESection section : {ESection::Library, ESection::Chains, ESection::Scheduled})
+        for (const ESection section : {ESection::Library, ESection::Chains, ESection::Scheduled}) // a pack has no schedule chains
         {
             const Node* top = PackLibrary::TopFolder(*s_ImportPkg, section);
             if (!top || !top->Pack) continue;
@@ -11586,7 +11617,7 @@ namespace
     void DrawPackRenames(const Exchange::Plan& aPlan)
     {
         const Exchange::PlanItem* last = nullptr; // a pack's folders in the library and in Chains often have the same name
-        for (const auto* items : {&aPlan.Items, &aPlan.ChainItems, &aPlan.ScheduledItems})
+        for (const auto* items : {&aPlan.Items, &aPlan.ChainItems, &aPlan.ScheduledItems, &aPlan.ScheduleChainItems})
             for (const Exchange::PlanItem& item : *items)
             {
                 if (!item.Conflict || item.Outcome != Exchange::EOutcome::Renamed) continue;
@@ -11645,7 +11676,7 @@ namespace
             {
                 const std::string clean = Tree::CleanName(s_LibraryName);
                 folder->Name = clean.empty() ? std::string(WrapFallback()) : clean;
-                for (const ESection section : {ESection::Chains, ESection::Scheduled}) // the same name there
+                for (const ESection section : {ESection::Chains, ESection::Scheduled, ESection::ScheduleChains}) // the same name there
                     if (Node* same = LibrarySectionFolder(section)) same->Name = folder->Name;
             }
             ImGui::TextDisabled(T("It's added at the top level of your library. If that name is taken, it gets \" (2)\"."));
@@ -11656,7 +11687,7 @@ namespace
             ImGui::Text(T("2. Choose where it goes (from %s)"), s_ImportPkg->Source.c_str());
             target = NodeOrRoot(s_ImportTarget);
             // Only a library folder: chains in the package go under Chains, scheduled macros to
-            // Scheduled, whatever is picked here.
+            // Scheduled and schedule chains to Schedule Chains, whatever is picked here.
             if (!target || !target->IsFolder() || SectionOf(*target) != ESection::Library) { s_ImportTarget = 0; target = &s_Tree.Root(); }
             ImGui::SetNextItemWidth(-(UiFont::TextWidth(T("Import into")) + ImGui::GetStyle().ItemInnerSpacing.x * 2.0f));
             if (ImGui::BeginCombo(T("Import into"), LabelText::Label(FolderPath(*target)).c_str()))
@@ -11767,6 +11798,12 @@ namespace
             ImGui::TextColored(kScheduledColor, "%s", T("Scheduled"));
             if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Importing them never opens a box or starts anything."));
             DrawPlanItems(plan.ScheduledItems);
+        }
+        if (!plan.ScheduleChainItems.empty()) // always in Schedule Chains
+        {
+            ImGui::TextColored(kScheduledColor, "%s", T("Schedule Chains"));
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Importing them never opens a box or starts anything."));
+            DrawPlanItems(plan.ScheduleChainItems);
         }
         ImGui::EndChild();
 

@@ -665,25 +665,10 @@ namespace
         }
     }
 
-    // Until the preview shows them they're taken out of an import, and that's said.
-    void TestLeftOut()
+    // A stage as text has the message it shows.
+    void TestStageAsText()
     {
         Msg m;
-        Node* loose = m.t.AddMacro(nullptr, "Loose").Target;
-        Exchange::Package both = Exchange::FromJsonText(Exchange::ExportJson({loose, m.s}).dump());
-        CHECK(both.Ok() && both.Warnings.empty());
-        Exchange::LeaveOutScheduleChains(both);
-        CHECK(both.Ok() && !both.Items.HasScheduleChains() && both.Items.Root().Children.size() == 1 && both.Warnings.size() == 1);
-        Exchange::LeaveOutScheduleChains(both);
-        CHECK(both.Ok() && both.Warnings.size() == 1); // nothing left to take out
-        Exchange::Package only = Exchange::FromJsonText(Exchange::ExportJson({m.s}).dump());
-        Exchange::LeaveOutScheduleChains(only);
-        CHECK(!only.Ok()); // nothing else in it
-        Exchange::Package bad = Exchange::FromJsonText("{");
-        const std::string error = bad.Error;
-        Exchange::LeaveOutScheduleChains(bad);
-        CHECK(!bad.Ok() && bad.Error == error);
-        // A stage as text has the message it shows.
         CHECK(Exchange::ExportText(*m.b) == Exchange::ExportText(*m.a) && !Exchange::ExportText(*m.b).empty());
     }
 
@@ -720,6 +705,6 @@ void RunSeriesTests()
     TestTextsStay();
     TestExchange();
     TestImportTooDeep();
-    TestLeftOut();
+    TestStageAsText();
     TestCopier();
 }

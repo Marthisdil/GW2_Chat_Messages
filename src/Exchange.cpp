@@ -1236,15 +1236,6 @@ namespace Exchange
         return chains ? chains : scheduled ? scheduled : series;
     }
 
-    void LeaveOutScheduleChains(Package& aPkg)
-    {
-        auto& chains = aPkg.Items.ScheduleChains().Children;
-        if (!aPkg.Ok() || chains.empty()) return;
-        chains.clear();
-        aPkg.Warnings.push_back(TR("Skipped the schedule chains: they weren't saved in a form this version can read."));
-        Finish(aPkg); // maybe there was nothing else in it
-    }
-
     const char* ChoiceLabel(EChoice aChoice)
     {
         switch (aChoice)
