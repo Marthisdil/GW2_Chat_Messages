@@ -754,6 +754,13 @@ namespace
         pc.Boxes.Cancel(1, EWhy::ByUser, pc.T);
         pc.Open(1, Every(5));
         CHECK(!pc.B().Place.Valid);
+        // A free place the addon picked is the open box's only: next time it's picked again, so
+        // the box never opens on top of one that took its place meanwhile.
+        pc.Boxes.SetFirstPlace(1, spot(5.0f));
+        CHECK(pc.B().Place.Valid && pc.B().Place.X == 5.0f && pc.Boxes.TakeUnsaved() && !pc.Boxes.TakePlacesUnsaved());
+        pc.Boxes.Cancel(1, EWhy::ByUser, pc.T);
+        pc.Open(1, Every(5));
+        CHECK(!pc.B().Place.Valid);
         pc.Boxes.SetPlace(1, spot(10.0f));
         CHECK(pc.Boxes.TakePlacesUnsaved() && !pc.Boxes.TakePlacesUnsaved());
         pc.Boxes.SetPlace(1, spot(30.0f)); // the last one counts
@@ -773,18 +780,22 @@ namespace
         next.Open(1, Every(5));
         CHECK(next.B().Place.Valid && next.B().Place.X == 30.0f && next.B().Place.ScreenW == 800.0f);
 
-        // Boxes saved by a build without places: theirs are taken over, also of a box that closes at once.
+        // An open box is read back in its place, but that may be one the addon picked: not remembered.
         Pc old(5, 1, 19, 0);
         old.Library[1] = Every(5);
-        old.Library[2] = AtTime(18 * 60, EDays::Once);
-        const std::string at = R"(,"x":7,"y":8,"screen_w":800,"screen_h":600)";
-        old.Boxes.FromJson(json::parse(R"([{"id":"0000000000000001")" + at + R"(},{"id":"0000000000000002","day":"2026-04-30")" + at + "}]"),
-                           old.Lookup(), old.T);
-        CHECK(old.Boxes.TakePlacesUnsaved() && old.Boxes.Boxes().size() == 1);
+        old.Boxes.FromJson(json::parse(R"([{"id":"0000000000000001","x":7,"y":8,"screen_w":800,"screen_h":600}])"), old.Lookup(), old.T);
+        CHECK(old.B().Place.X == 7.0f && !old.Boxes.TakePlacesUnsaved());
         old.Boxes.Cancel(1, EWhy::ByUser, old.T);
         old.Open(1, Every(5));
-        old.Open(2, Every(5));
-        CHECK(old.B(1).Place.X == 7.0f && old.B(2).Place.X == 7.0f);
+        CHECK(!old.B().Place.Valid);
+
+        // A box that closed by itself while it was dragged: where it got to is remembered.
+        old.Boxes.Cancel(1, EWhy::ByUser, old.T);
+        old.Boxes.RememberPlace(1, spot(70.0f));
+        old.Boxes.RememberPlace(1, QuickWindow::Spot{}); // no place: nothing changes
+        CHECK(old.Boxes.Empty() && old.Boxes.TakePlacesUnsaved());
+        old.Open(1, Every(5));
+        CHECK(old.B().Place.X == 70.0f);
 
         // Untrusted: wrong entries are left out, one by one.
         for (const char* none : {"null", "[]", "42", "{}", R"({"1":{"x":1,"y":1,"screen_w":8,"screen_h":6}})",

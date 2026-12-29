@@ -699,15 +699,22 @@ namespace ScheduleBoxes
 
     void List::SetPlace(uint64_t aId, const Spot& aPlace)
     {
+        if (!Find(aId)) return;
+        SetFirstPlace(aId, aPlace);
+        RememberPlace(aId, aPlace);
+    }
+
+    void List::SetFirstPlace(uint64_t aId, const Spot& aPlace)
+    {
         Box* b = FindMutable(aId);
         if (!b || !aPlace.Valid) return;
         b->Place  = aPlace;
         m_Unsaved = true;
-        RememberPlace(aId, aPlace);
     }
 
     void List::RememberPlace(uint64_t aId, const Spot& aPlace)
     {
+        if (aId == 0 || !aPlace.Valid) return;
         const auto it = std::find_if(m_Places.begin(), m_Places.end(), [aId](const auto& p) { return p.first == aId; });
         if (it != m_Places.end())
         {
@@ -772,7 +779,6 @@ namespace ScheduleBoxes
             b.Times = *s;
             b.Times.Extra.reset();
             b.Place        = ReadPlace(j);
-            if (b.Place.Valid) RememberPlace(b.Id, b.Place); // also of a box that closes below
             b.Locked       = ReadBool(j, "locked");
             b.HideUntilDue = ReadBool(j, "hide_until_due");
 

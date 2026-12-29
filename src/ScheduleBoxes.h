@@ -168,8 +168,8 @@ namespace ScheduleBoxes
         void FromJson(const nlohmann::json& aJson, const LookupFn& aLookup, const Now& aNow);
         nlohmann::json ToJson() const;
 
-        // The remembered places: an object, a macro's id (16 hex digits) -> its place. Read before
-        // FromJson, which adds the open boxes' own. A wrong entry is skipped; a place opens nothing.
+        // The remembered places: an object, a macro's id (16 hex digits) -> its place. A wrong entry
+        // is skipped; a place opens nothing.
         void PlacesFromJson(const nlohmann::json& aJson);
         nlohmann::json PlacesToJson() const;
 
@@ -197,7 +197,12 @@ namespace ScheduleBoxes
         // doesn't count for the new run. Says nothing in the events. Nothing without a box or a schedule.
         void Restart(uint64_t aId, const Schedule::Setting& aSetting, const Now& aNow);
 
-        void SetPlace(uint64_t aId, const Spot& aPlace); // remembered for the next time it opens too
+        // The player dragged it there: remembered for the next time it opens too.
+        void SetPlace(uint64_t aId, const Spot& aPlace);
+        // A free place picked for it: kept while it's open, never remembered (another box may be there next time).
+        void SetFirstPlace(uint64_t aId, const Spot& aPlace);
+        // For the next time only: a box that closed while it was dragged.
+        void RememberPlace(uint64_t aId, const Spot& aPlace);
         void SetLocked(uint64_t aId, bool aOn);
         void SetHideUntilDue(uint64_t aId, bool aOn);
         void ClearAlert(uint64_t aId); // it was seen
@@ -231,7 +236,6 @@ namespace ScheduleBoxes
         void AddRunEvent(const Box& aBox, EEvent aKind, const Now& aNow);
         void Add(Event aEvent);
         void Erase(uint64_t aId);
-        void RememberPlace(uint64_t aId, const Spot& aPlace);
 
         OffsetFn           m_Offset;
         std::vector<Box>   m_Boxes;

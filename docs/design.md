@@ -2349,8 +2349,10 @@ reason. The same macro's missed turns in a row count up in one entry, so a forgo
   of Scheduled, never merged, a taken name gets " (2)". "A whole library" wraps them in a folder, as chains.
 - **`settings.json`, additive** (2026-12-29): `"scheduled_box_places"`: where each box was last left, an object of a macro's
   id (16 hex digits) -> `x`, `y`, `screen_w`, `screen_h`. A box that opens again, after **Cancel**, its last turn or a restart,
-  opens there; only its place is kept, not **Lock** or **Hide until due**. Only a box that was dragged has one. An open box's own
-  place (below) is added when it's read, so boxes saved by an older build keep theirs. At most 500 (`kMaxPlaces`): past
+  opens there; only its place is kept, not **Lock** or **Hide until due**. Only a box that was dragged has one
+  (`SetPlace`): a free place picked for it (`SetFirstPlace`) is kept only while it's open, or it could open on top of a box
+  that took that place meanwhile. An open box's place (below) doesn't say which it was, so one dragged in an older build is
+  remembered from its next drag. At most 500 (`kMaxPlaces`): past
   that the first one goes. A macro deleted for good leaves its entry behind, so restoring a backup brings
   the place back too (ids are random 64-bit numbers, so no other macro takes it). Never exported.
 - **`settings.json`, additive:** `"scheduled_boxes"`: per open box its id, place, locked, hide until

@@ -9620,6 +9620,12 @@ namespace
             LogF(LOGL_WARNING, "The places of scheduled macros' boxes couldn't be saved.");
     }
 
+    // Its box closed by itself (its last turn is over, say) while it was dragged: the next one opens there.
+    void KeepDragged(uint64_t aId, const BoxWin& aWin)
+    {
+        if (aWin.Win.Dragging) s_Boxes.RememberPlace(aId, QuickWindow::SpotFor(aWin.Win.Pos, ScreenSize()));
+    }
+
     // Once a frame, after the sender's result and the held macro were looked at: a few compares while no
     // box is open. The states are checked once a second, and the macros in Scheduled looked up only
     // after the library or a box changed.
@@ -9654,7 +9660,11 @@ namespace
                     }, now);
                 FlushBoxes(); // while a closed box's name is still known
                 for (auto it = s_BoxWins.begin(); it != s_BoxWins.end();)
-                    it = s_Boxes.Find(it->first) ? std::next(it) : s_BoxWins.erase(it);
+                {
+                    if (s_Boxes.Find(it->first)) { ++it; continue; }
+                    KeepDragged(it->first, it->second);
+                    it = s_BoxWins.erase(it);
+                }
                 for (const ScheduleBoxes::Box& b : s_Boxes.Boxes())
                 {
                     BoxWin& w = s_BoxWins[b.Id];
@@ -9673,6 +9683,7 @@ namespace
         else if (!s_BoxWins.empty())
         {
             FlushBoxes();
+            for (const auto& kv : s_BoxWins) KeepDragged(kv.first, kv.second);
             s_BoxWins.clear();
             s_BoxItemsGen = ~0ull;
         }
@@ -9996,9 +10007,10 @@ namespace
                 OnScreenButtons::PressStartedIn({press.x, press.y}, {win->Pos.x, win->Pos.y}, {win->Pos.x + win->Size.x, win->Pos.y + win->Size.y}))
                 ImGui::OpenPopup("##boxctx");
             if (const EBoxAct menu = DrawBoxContext(aBox); menu != EBoxAct::None) act = menu;
-            // Its first place is kept too, so it stays put when another box closes.
-            if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen) || (!hidden && !aBox.Place.Valid && !w.Dragging))
+            if (DragButtonWindow(w, dragged || (!aBox.Locked && w.TitleHeld), screen))
                 s_Boxes.SetPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
+            else if (!hidden && !aBox.Place.Valid && !w.Dragging) // kept while it's open, so it stays put when another box closes
+                s_Boxes.SetFirstPlace(aBox.Id, QuickWindow::SpotFor(w.Pos, screen));
             w.Size = {win->Size.x, win->Size.y};
         }
         ImGui::End();
