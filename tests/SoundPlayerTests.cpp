@@ -276,6 +276,15 @@ namespace
 
         Play("tada", 100); // starts again
         CHECK(Quiet() && pc.Take() == "load tada|start 10000|close|");
+
+        // Stopped while a missing one is looked for: Windows' own isn't read for it any more, and nothing is said.
+        pc.HoldLoad = true;
+        Play("file:horn.wav", 100);
+        CHECK(WaitFor([&] { return pc.Loading.load(); }));
+        Stop();
+        pc.HoldLoad = false;
+        Shutdown();
+        CHECK(pc.Take() == "load file:horn.wav|" && pc.LogLines() == 0);
     }
 
     void TestList()
@@ -498,6 +507,76 @@ namespace
         CHECK(OwnNames(*Look()).empty() && pc.Played("file:link.wav") == 0);
     }
 
+    // Nobody answers there: the address is kept for documentation. Windows waits about 21 seconds for it.
+    constexpr const wchar_t* kNoServer = L"\\\\192.0.2.1\\x\\sounds";
+
+    bool Link(const fs::path& aLink, const fs::path& aTo) // to a folder
+    {
+        constexpr DWORD kUnprivileged = 0x2;
+        return CreateSymbolicLinkW(aLink.c_str(), aTo.c_str(), SYMBOLIC_LINK_FLAG_DIRECTORY | kUnprivileged) != 0;
+    }
+
+    void TestOnNetwork()
+    {
+        Own            pc;
+        const fs::path dir = fs::absolute(pc.Dir);
+        // Never asks the network (making a link to a server that's gone takes Windows a second, so only this is timed).
+        const auto network = [](const fs::path& aPath) {
+            const auto from = Clock::now();
+            const bool is   = OnNetwork(aPath);
+            CHECK(Since(from) < 1.0);
+            return is;
+        };
+        for (const wchar_t* path : {kNoServer, L"//192.0.2.1/x/sounds", L"\\\\?\\UNC\\192.0.2.1\\x\\sounds", L"\\\\.\\UNC\\192.0.2.1\\x", L"\\\\192.0.2.1"})
+            CHECK(network(path));
+        CHECK(!network(dir) && !network(pc.Dir) && !network(L"\\\\?\\" + dir.wstring()) && !network(dir.root_path()));
+        CHECK(!network(dir / "nowhere" / "sounds") && !network({}));
+
+        // Through a junction, which needs no right.
+        fs::create_directories(dir / "sub" / "deeper");
+        const std::string junction = "mklink /J \"" + (dir / "way").string() + "\" \"" + (dir / "sub").string() + "\" >nul";
+        CHECK(std::system(junction.c_str()) == 0);
+        CHECK(!network(dir / "way") && !network(dir / "way" / "deeper"));
+
+        if (!Link(dir / "net", kNoServer)) return;
+        CHECK(network(dir / "net") && network(dir / "net" / "more"));
+        CHECK(Link(dir / "sub" / "net", dir / "net")); // a link to a link, behind the junction
+        CHECK(network(dir / "way" / "net" / "more"));
+        CHECK(Link(dir / "near", "sub") && !network(dir / "near" / "deeper") && network(dir / "near" / "net"));
+        CHECK(Link(dir / "sub" / "up", "..\\net") && network(dir / "sub" / "up"));
+        CHECK(Link(dir / "round", dir / "round") && network(dir / "round")); // it can't be told
+    }
+
+    // SEC-087: the unload waited for a network drive that doesn't answer.
+    void TestOwnNetwork()
+    {
+        Own pc;
+        WriteTo(pc.Dir / "sub" / "horn.wav", WavBytes(101));
+        const auto unused = [&pc](const fs::path& aFolder) {
+            SetFolder(aFolder);
+            const auto from = Clock::now();
+            const auto list = Look();
+            CHECK(Since(from) < 2.0 && list && list->Network && OwnNames(*list).empty());
+            CHECK(Sound::StateOf("file:horn.wav", list.get()).Problem == EProblem::Network);
+            CHECK(pc.Played("file:horn.wav") == 0 && Since(from) < 2.0);
+            Refresh();
+            Play("file:horn.wav", 100);
+            std::this_thread::sleep_for(std::chrono::milliseconds(20)); // the thread is at it
+            const auto end = Clock::now();
+            Shutdown();
+            CHECK(Since(end) < 1.0);
+        };
+        unused(kNoServer);
+        if (!Link(pc.Dir / "net", kNoServer)) return;
+        unused(fs::absolute(pc.Dir / "net"));
+
+        // A link to a folder of this PC is as good as the folder.
+        CHECK(Link(pc.Dir / "near", "sub"));
+        SetFolder(fs::absolute(pc.Dir / "near"));
+        const auto list = Look();
+        CHECK(!list->Network && OwnNames(*list) == "horn.wav|" && pc.Played("file:horn.wav") == 101);
+    }
+
     void TestOwnMany()
     {
         Own pc;
@@ -525,6 +604,8 @@ void RunSoundPlayerTests()
     TestOwnFiles();
     TestOwnProblems();
     TestOwnLinks();
+    TestOnNetwork();
+    TestOwnNetwork();
     TestOwnMany();
     TestListWhilePlaying();
     TestPlays();
