@@ -15,6 +15,7 @@
 #include <mutex>
 #include <optional>
 #include <set>
+#include <string_view>
 #include <system_error>
 #include <thread>
 #include <utility>
@@ -448,11 +449,21 @@ namespace SoundPlayer
             };
             if ((text.compare(0, 4, L"\\\\?\\") == 0 || text.compare(0, 4, L"\\??\\") == 0) && disk(4)) text.erase(0, 4);
             if (!disk(0)) return true; // \\server\share, never asked about: that waits for the server too
+            path = text;
+
+            // A letter that stands for a folder (subst) is followed like a link, before Windows is asked about it: behind a link to a
+            // server that's gone, GetDriveTypeW waits too.
+            const wchar_t letter[]             = {text[0], L':', L'\0'};
+            wchar_t       device[MAX_PATH * 2] = {};
+            if (QueryDosDeviceW(letter, device, MAX_PATH * 2) != 0 && std::wstring_view(device).substr(0, 4) == L"\\??\\")
+            {
+                path = fs::path(device) / path.relative_path();
+                continue;
+            }
             const wchar_t drive[] = {text[0], L':', L'\\', L'\0'};
             if (GetDriveTypeW(drive) == DRIVE_REMOTE) return true;
 
             // Each folder on the way, up to the first link: that one is only read, not followed.
-            path = text;
             fs::path so_far = path.root_path(), target;
             const fs::path below = path.relative_path();
             auto part = below.begin();
@@ -461,7 +472,7 @@ namespace SoundPlayer
                 so_far /= *part;
                 const fs::file_type type = fs::symlink_status(so_far, ec).type();
                 if (type == fs::file_type::not_found) return false; // nothing there to wait for
-                if (type == fs::file_type::none) return true;
+                // One that can't be read is a folder like any other: Windows still lets a program pass through it.
                 if (type != fs::file_type::symlink && type != fs::file_type::junction) continue;
                 target = fs::read_symlink(so_far, ec);
                 if (ec || target.empty()) return true;

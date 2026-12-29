@@ -516,23 +516,43 @@ namespace
         return CreateSymbolicLinkW(aLink.c_str(), aTo.c_str(), SYMBOLIC_LINK_FLAG_DIRECTORY | kUnprivileged) != 0;
     }
 
-    // Windows has no single call for one.
-    bool Junction(const fs::path& aLink, const fs::path& aTo)
+    // One of Windows' own programs, without a window.
+    void RunTool(const wchar_t* aExe, const std::wstring& aArgs)
     {
-        wchar_t    cmd[MAX_PATH] = {};
-        const UINT n             = GetSystemDirectoryW(cmd, MAX_PATH);
-        if (n == 0 || n >= MAX_PATH) return false;
-        const std::wstring  exe  = std::wstring(cmd) + L"\\cmd.exe";
-        std::wstring        line = L"cmd.exe /d /c mklink /J \"" + aLink.wstring() + L"\" \"" + aTo.wstring() + L"\"";
+        wchar_t    folder[MAX_PATH] = {};
+        const UINT n                = GetSystemDirectoryW(folder, MAX_PATH);
+        if (n == 0 || n >= MAX_PATH) return;
+        const std::wstring  exe  = std::wstring(folder) + L"\\" + aExe;
+        std::wstring        line = std::wstring(aExe) + L" " + aArgs;
         STARTUPINFOW        start{};
         PROCESS_INFORMATION made{};
         start.cb = sizeof(start);
-        if (!CreateProcessW(exe.c_str(), line.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &start, &made)) return false;
+        if (!CreateProcessW(exe.c_str(), line.data(), nullptr, nullptr, FALSE, CREATE_NO_WINDOW, nullptr, nullptr, &start, &made)) return;
         WaitForSingleObject(made.hProcess, 10000);
         CloseHandle(made.hThread);
         CloseHandle(made.hProcess);
+    }
+
+    bool Junction(const fs::path& aLink, const fs::path& aTo)
+    {
+        RunTool(L"cmd.exe", L"/d /c mklink /J \"" + aLink.wstring() + L"\" \"" + aTo.wstring() + L"\"");
         return fs::symlink_status(aLink).type() == fs::file_type::junction;
     }
+
+    // A drive letter that stands for a folder, as subst makes one.
+    struct Letter
+    {
+        std::wstring Drive, To;
+        explicit Letter(const fs::path& aTo) : To(aTo.wstring())
+        {
+            for (wchar_t c = L'Z'; c > L'D' && Drive.empty(); c--)
+                if (!(GetLogicalDrives() & (1u << (c - L'A')))) Drive = {c, L':'};
+            CHECK(!Drive.empty() && DefineDosDeviceW(0, Drive.c_str(), To.c_str()));
+        }
+        ~Letter() { DefineDosDeviceW(DDD_REMOVE_DEFINITION | DDD_EXACT_MATCH_ON_REMOVE, Drive.c_str(), (L"\\??\\" + To).c_str()); }
+        Letter(const Letter&)            = delete;
+        Letter& operator=(const Letter&) = delete;
+    };
 
     void TestOnNetwork()
     {
@@ -555,7 +575,23 @@ namespace
         CHECK(Junction(dir / "way", dir / "sub"));
         CHECK(!network(dir / "way") && !network(dir / "way" / "deeper"));
 
+        // Through a folder that can't be read, which Windows lets a program pass: it's still a folder of this PC.
+        const fs::path shut = dir / "outer" / "shut";
+        fs::create_directories(shut / "sounds");
+        for (const fs::path& f : {shut, shut.parent_path()}) RunTool(L"icacls.exe", L"\"" + f.wstring() + L"\" /deny *S-1-1-0:(RD,RA)");
+        CHECK(GetFileAttributesW(shut.c_str()) == INVALID_FILE_ATTRIBUTES && GetFileAttributesW((shut / "sounds").c_str()) != INVALID_FILE_ATTRIBUTES);
+        CHECK(!network(shut / "sounds"));
+        for (const fs::path& f : {shut.parent_path(), shut}) RunTool(L"icacls.exe", L"\"" + f.wstring() + L"\" /remove:d *S-1-1-0");
+        {
+            const Letter local(dir / "sub");
+            CHECK(!network(local.Drive + L"\\") && !network(local.Drive + L"\\deeper"));
+        }
+
         if (!Link(dir / "net", kNoServer)) return;
+        {
+            const Letter letter(dir / "net" / "more");
+            CHECK(network(letter.Drive + L"\\") && network(letter.Drive + L"\\sounds"));
+        }
         CHECK(network(dir / "net") && network(dir / "net" / "more"));
         CHECK(Link(dir / "sub" / "net", dir / "net")); // a link to a link, behind the junction
         CHECK(network(dir / "way" / "net" / "more"));

@@ -2625,9 +2625,11 @@ the next, and for 61 s on the connection that died.
 **How it works:**
 
 - **Is it on the network?** `SoundPlayer::OnNetwork(path)`, asked on the sound thread each time before the folder is listed. It only looks at
-  what's on this PC: a path that starts with `\\` counts as network by its text (asking Windows about one takes 21 s too); a drive letter is asked
+  what's on this PC: a path that starts with `\\` counts as network by its text (asking Windows about one takes 21 s too); a letter that stands for a folder
+  (`subst`) is followed like a link (`QueryDosDeviceW`; `GetDriveTypeW` would wait for the server behind it); any other letter is asked
   with `GetDriveTypeW`; then each folder of the path is looked at in turn, and a link is followed by reading where it leads, which starts
-  the check again from there. More than 32 links, or one that can't be read, counts as network. `\\?\C:\` is `C:\`.
+  the check again from there. More than 32 links, or a link that can't be read, counts as network. A folder that
+  can't be read doesn't: Windows lets a program pass through it. `\\?\C:\` is `C:\`.
 - **Windows' default sound** goes through the same check, so a link to the network is caught there too.
 - **What the player sees:** a new reason, `EProblem::Network`: "The sounds folder is on a network drive. The addon only plays your own sounds from a
   drive of this PC." A macro or General with such a sound shows "horn.wav (can't be used)" with that reason, and Windows' default sound plays
@@ -2643,7 +2645,7 @@ that's slow to answer holds up the unload for the one call it's in.
 wait and adds no setting).
 
 **Tests** (`tests/SoundPlayerTests.cpp`, `tests/SoundTests.cpp`): a folder on a server that can't be reached, given as a path and through a link: the list
-arrives within two seconds and `Shutdown` returns within one (it failed before the fix); the forms of a path; links to links, junctions and one that goes round in circles; a link to a
+arrives within two seconds and `Shutdown` returns within one (it failed before the fix); the forms of a path; links to links, junctions and one that goes round in circles; a letter from `subst`; a folder that can't be read; a link to a
 folder of this PC still works; a sound that's stopped while its file is looked for. In the game: L5 (a server that doesn't answer) and AV30 (one that does), both through a link.
 Not tested: a mapped drive letter in the unit tests (the kind Windows gives for one was checked by hand), the stop between two entries of a long folder, and a real NAS that dies while it's in use.
 
